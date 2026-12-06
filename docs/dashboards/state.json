@@ -1,0 +1,8 @@
+{
+  "slug": "spartanlabsbuildframework",
+  "version": null,
+  "asIs": {"ref": "docs/issue-1-jvm-build-framework", "sha": "3cc91df", "date": "2026-12-06T22:36:10Z"},
+  "lastAmended": {"issue": 1, "title": "JVM build framework: convention plugins, version catalog and the organization's markers", "sha": "3cc91df"},
+  "written": {"sha": "3cc91df6084a86622f7edd0001f31039bc9bb6bf"},
+  "consumers": {"computed": {"sha": "3cc91df", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-06T22:55:05Z", "scanned": {"read": 8, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": []}
+}
