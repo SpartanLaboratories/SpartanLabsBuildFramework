@@ -369,6 +369,71 @@ library's move onto the framework involve?
   - **History.** `git log` on each `build-logic`.
 - **Findings:** [`codebase-blast-radius.md`](codebase-blast-radius.md)
 
+### 11. Building this repository with its own released plugins: what Gradle allows
+
+Once a release of the framework is on Maven Central, can the modules of this repository be built by the latest released
+version of its plugins, resolved from Central, while the same build produces the next version of those plugins? Which
+modules could they build, and how is "the latest release" taken: a pinned version moved after each release, or a dynamic
+version?
+
+- **Options.**
+  - The repository's own unpublished build logic builds every module, and the framework's plugins reach a build only in
+    the tests.
+  - From the first release on, the latest released plugins, at a pinned version, build the modules they support; the
+    build logic builds the rest, and built the first release.
+  - The latest released plugins build every module, once the plugins support every kind of module in this repository.
+  - The latest release taken by a dynamic version (`latest.release`, a `+` range), with or without dependency locking.
+- **Requirements.**
+  - **The first release.** Nothing is released before every part of the framework is built, and the first release is
+    `1.0.0` on both version lines, so no release exists to build it.
+  - **What the plugins support.** At `1.0.0` the publishing plugin publishes a Kotlin/JVM module only. A Kotlin module
+    with `java-gradle-plugin`, a version catalog and a Kotlin Multiplatform module are not supported; support for each
+    can arrive later as an addition.
+  - **This repository's modules.**
+    - The three plugin modules apply `java-gradle-plugin` and the Kotlin/JVM plugin, compile at Kotlin language and API
+      version 2.4 for Java 17, and carry the Kotlin Gradle plugin, detekt, Dokka, the binary-compatibility validator and
+      `com.vanniktech.maven.publish` at exact versions.
+    - The catalog module has no Kotlin plugin.
+    - The markers are Kotlin Multiplatform with one JVM target.
+    - Two unpublished Kotlin/JVM modules hold the TestKit harness and the acceptance tests.
+  - **The Kotlin Gradle plugin** fails when it is loaded in several subproject classloaders, so a multi-module build
+    hoists it to the root with `apply false`.
+  - **The release** is cut from the merged default branch by one invocation of the root build,
+    `./gradlew <:module:publishAndReleaseToMavenCentral …>`, and builds the same from its commit at any later time.
+  - **The tests.** The integration tests run each plugin on TestKit's injected classpath; the end-to-end and
+    nonfunctional tests resolve the plugins from a file repository this build publishes to.
+  - **A defective release** must not stop its own fix from being built.
+- **Evidence that settles it.**
+  - **Gradle 9.7.1's documentation and source** on:
+    - plugin resolution and the build script classpath;
+    - a plugin resolved from a repository whose coordinates are those of a project of the same build: substitution,
+      conflict resolution, and the classloaders that hold each;
+    - dynamic versions in the plugins DSL and in `pluginManagement`, and the dynamic-version cache;
+    - dependency locking of build script classpaths and of settings plugins;
+    - TestKit's injected classpath, and its in-process debug mode.
+  - **The Kotlin Gradle plugin's rule on loading once per build**, and the version Gradle resolves when an included
+    build's plugins and an external plugin carry different versions of it.
+  - **Dependabot and Renovate**: whether each moves a Gradle plugin version declared in a version catalog or a plugins
+    block, resolved from Maven Central.
+- **Findings:** [`self-hosting-gradle-mechanics.md`](self-hosting-gradle-mechanics.md)
+
+### 12. How published Gradle plugin projects build themselves with their own releases
+
+Which published Gradle plugin projects build themselves with a released or pinned earlier version of their own plugins,
+and how: where the version is pinned, who moves it and when, which of their modules it builds, how the first release was
+built, and how the project recovers when a release breaks its own build?
+
+- **Options.**
+  - **A bootstrap.** An earlier release, or a pinned development build, of the plugins builds the next version.
+  - **From source.** The build applies the plugins from an included build of its own source.
+  - **Separate build logic.** Build logic of the project's own configures the build, which never applies the plugins it
+    publishes.
+- **Requirements.** Those of question 11.
+- **Evidence that settles it.** The build scripts and history of published Gradle plugin projects, among them the Kotlin
+  repository's bootstrap of its own compiler and Gradle plugin, Spotless, detekt, `com.vanniktech.maven.publish`, Dokka,
+  Netflix's nebula plugins, ktlint-gradle and the binary-compatibility validator.
+- **Findings:** [`self-hosting-prior-art.md`](self-hosting-prior-art.md)
+
 ## Verification results
 
 The load-bearing claims at the end of each findings file were re-checked against their sources on 2026-12-06: about 218
