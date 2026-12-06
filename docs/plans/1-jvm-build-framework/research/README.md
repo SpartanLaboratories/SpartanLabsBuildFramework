@@ -446,3 +446,497 @@ The values the findings cite from the four repositories hold where they were che
 - **WebTools.** Kotlin 2.2.0.
 
 All other claims hold as written.
+
+## Summary
+
+### The plugins' form and how they are compiled
+
+[`plugin-implementation-and-compatibility.md`](plugin-implementation-and-compatibility.md)
+
+- **Binary plugins.** The three plugins are Kotlin classes implementing `Plugin<Project>` in `com.spartanlabs.build`,
+  registered under their ids with `java-gradle-plugin`. Dokka, detekt, the Kotlin Gradle plugin and
+  `com.vanniktech.maven.publish` are built the same way. Precompiled script plugins are not used, for three reasons:
+  - Gradle advises against publishing them.
+  - A script plugin's id is tied to its package and file name, so it cannot have an id under
+    `io.github.spartanlaboratories.build` while its code sits in `com.spartanlabs.build`.
+  - Every script in a `kotlin-dsl` module becomes a public plugin id with a marker artifact.
+- **The plugin modules' compiler settings.** The modules are built with the Kotlin Gradle plugin 2.5.0, not `kotlin-dsl`. The
+  language and API version are 2.4, and the bytecode is Java 17 (`jvmTarget`, `-Xjdk-release` and the Java compatibility), so
+  the published `org.gradle.jvm.version` is 17. Each value has a reason:
+  - **Language version.** A library's build scripts compile against the plugins' settings types with Gradle's embedded Kotlin:
+    2.4.0 on Gradle 9.7.1, 2.4.10 on 9.8.0, 2.4.21 on 9.9.2 (the distributions' `lib/` folders). A compiler of version X
+    reads metadata up to max(X+1, its language version), so the embedded compiler reads up to 2.5.0. The 2.5.0 compiler
+    writes metadata equal to the language version. Language version 2.4 leaves a margin. 2.5 sits at the limit, and the next
+    Kotlin the framework carries would break every library's script compile.
+  - **API version.** Gradle pins `kotlin-stdlib` on the build-script classpath to its embedded version, so calls to API
+    added in 2.5 would fail at run time. The API version is therefore 2.4 as well.
+  - **Bytecode.** Gradle 9 runs on Java 17 or newer, and a plugin's `org.gradle.jvm.version` must not exceed the JVM running
+    Gradle. `com.vanniktech.maven.publish` 0.37.0 and detekt 2.0.0-alpha.7 are class-file major 61 (Java 17) themselves.
+- **Carried plugins.**
+  - Each plugin module depends on the plugins it carries through `implementation` on their plugin jars, at exact versions,
+    and applies them by id.
+  - `kotlin-stdlib` is `compileOnly`, since Gradle supplies it.
+  - The JVM library plugin applies the base plugin by class.
+- **The Gradle range.**
+  - The plugins are tested on Gradle 9.7.1.
+  - The Kotlin Gradle plugin 2.5.0 documents support for Gradle 8.14 to 9.8.1, so a library on a later 9.x is outside that
+    documented range.
+  - A framework release that carries a newer Kotlin Gradle plugin widens the range.
+
+### Distribution and a library's setup
+
+[`plugin-distribution-and-consumer-setup.md`](plugin-distribution-and-consumer-setup.md)
+
+- **Settings.**
+  - A library's `settings.gradle.kts` adds `mavenCentral()` to both `pluginManagement.repositories` and
+    `dependencyResolutionManagement.repositories`.
+  - It imports `io.github.spartanlaboratories:build-catalog:<version>` under a name of its own beside `libs`.
+  - The catalog's coordinate is the library's one pin on the framework. The plugin aliases come from it, so the three
+    plugins cannot drift apart.
+- **The root project of a multi-module library.**
+  - The root applies the framework's plugins with `apply false`, and Dokka for the aggregate at the catalog's Dokka version.
+  - The Kotlin Gradle plugin 2.5.0 reports an error when it loads in several subproject classloaders. Dokka 2.3.0 warns and
+    asks for the same fix.
+  - One `plugins {}` block is one resolution and one classloader, and the modules inherit it parent-first.
+- **Plugin versions a library declares.** Gradle 9.7.1 treats a plugin request that carries a version as follows:
+  - **An ancestor scope already loaded the plugin.** The request is accepted when its version equals the loaded one, and
+    rejected when it differs.
+  - **The plugin arrived only as a dependency.** The request is rejected as an unknown version. The Kotlin Gradle plugin the
+    framework carries is such a plugin, so a module writes `kotlin("jvm")` with no version, or nothing at all, since the JVM
+    library plugin applies it.
+  - **One `plugins {}` block declares a version of a plugin the framework also carries.** The higher version wins, with no
+    warning.
+  - **A plugin the framework does not carry**, such as the serialization compiler plugin: it is requested in the root block
+    at the catalog's Kotlin version.
+- **No settings plugin.** A settings plugin of the framework would save the catalog block and the `apply false` lines, but:
+  - it cannot remove the `pluginManagement` repository line, because it is itself resolved from that line;
+  - it cannot be applied through a catalog alias;
+  - it would add a fourth Stable Core id.
+
+  Adding one later is additive.
+- **Central.**
+  - A verified namespace covers every group under it, hyphens included, so the plugins' marker artifacts publish under
+    `io.github.spartanlaboratories`.
+  - Marker artifacts use `pom` packaging: they need POM metadata and signatures, but no javadoc or sources jar.
+  - Central takes no `-SNAPSHOT`.
+- **A library's other plugins.** The foojay toolchain resolver is not on Central, so a library that keeps it also keeps
+  `gradlePluginPortal()` in its own `pluginManagement`.
+
+### The settings surface
+
+[`settings-dsl-shape.md`](settings-dsl-shape.md)
+
+- **One extension, `spartanBuild`, registered by the base plugin.**
+  - **What it holds.** The settings that describe the library: the Java floor and toolchain, the Kotlin language and API
+    version, the opt-in marker, the test sets and the static analysis.
+  - **The publishing plugin's blocks.** The repository, POM, API documentation and checks are extensions the publishing
+    plugin attaches to `spartanBuild`, so they exist only where it is applied.
+  - **The JVM library plugin registers no block.** The later multiplatform library plugin then reads the same settings.
+  - **Precedent.** Kotlin's `kotlin {}` and the Android plugin's `android {}` likewise hold one product's settings across
+    several plugins.
+  - **Gradle properties are not the API.** They are untyped, and every name would become a Stable Core string. The release
+    tag is the one input external by nature: it is read from a Gradle property whose name is a setting.
+- **Types.**
+  - Settings are abstract classes with Gradle-managed members: `Property`, `SetProperty`, `ListProperty`, `MapProperty` and
+    `ConfigurableFileCollection`.
+  - A nested block is a `@get:Nested` getter with an `Action<in T>` method.
+  - Defaults are `convention(...)` values the plugin sets.
+  - A version is a `Property<Int>` for Java and a `Property<String>` for Kotlin ("2.5"), parsed inside the plugin, so no third
+    party's enum enters a Stable Core signature.
+  - Where Gradle or Kotlin already holds a value (the toolchain), the framework sets a convention there, and the native DSL
+    still overrides it.
+- **Collection defaults.** On Gradle 9.7.1, `add` on a collection property that holds only a convention discards the
+  convention; only `append` extends it (verification results above). The barred logging modules are such a setting: the
+  library extends a default list. Either:
+  - the framework's own list stays out of the property, the property holds only the library's additions, and the check
+    combines the two; or
+  - the documented call is `append`.
+
+  The binary-compatibility validator's task-level marker set is a convention filled from its extension, so the same holds
+  there.
+- **Additive evolution.**
+  - A new setting arrives with a default that reproduces the earlier behaviour.
+  - No default, block shape or element type changes before 2.0.0.
+  - A new call is an overload, never a new parameter.
+  - Signatures name only Gradle's own types.
+  - Constructors are protected, and their KDoc says "not for subclassing".
+  - The framework's own binary-compatibility check covers its settings types.
+  - A TestKit test compiles each documented script snippet.
+- **Values shared by a library's modules.** Each module applies the plugins and has its own `spartanBuild`, and Isolated
+  Projects forbids reading another project's extension. A value every module repeats (the repository URL, the marker) is
+  written in each module's script or in the library's own convention. Property-backed conventions can be added later without
+  a break.
+- **Settings the libraries need besides the list.** These come from [`codebase-blast-radius.md`](codebase-blast-radius.md).
+  - **Test packages.** A test package root and an optional suffix (KotlinBottools' `bottools`).
+  - **Dokka.** The theme as a set of assets (MyGameTools has two logos); the footer as raw HTML; the default branch for
+    source links.
+  - **POM.** The organization URL (SpartanLabsGaming differs).
+  - **Java.** The toolchain, apart from the floor.
+  - **Checks.** The name of the release-tag property; the umbrella modules.
+
+  The POM's inception year and the footer's year have no home yet.
+- **Unconfirmed.** Three points need a TestKit script before the shape is final:
+  - that `spartanBuild { pom { } }` gets a type-safe accessor when a second plugin attaches `pom`;
+  - that `@DslMarker` works with Gradle's `Action` receivers;
+  - that Gradle instantiates an abstract extension with a protected constructor.
+
+### The publishing plugin
+
+[`publishing-plugin-shape.md`](publishing-plugin-shape.md)
+
+- **One plugin that adapts.**
+  - **What it applies.** Dokka and the base plugin of `com.vanniktech.maven.publish`.
+  - **What it configures once.** `publishToMavenCentral()`, `signAllPublications()` and `pom { }`.
+  - **The platform.** One `afterEvaluate` calls
+    `configureBasedOnAppliedPlugins(JavadocJar.Dokka("dokkaGeneratePublicationHtml"), SourcesJar.Sources())`. The
+    publishing plugin then detects the platform after every plugin is applied: multiplatform first, then
+    `java-gradle-plugin`, then Kotlin/JVM, then `version-catalog`.
+  - **Order.** Applying the publishing plugin before or after the library plugin therefore gives one result, and the later
+    multiplatform library plugin needs no change here.
+  - **Plugin modules.** A Kotlin module that also applies `java-gradle-plugin` publishes as a Gradle plugin: it reuses
+    `pluginMaven` and leaves the marker publications to Gradle.
+  - **Stability.** `configureBasedOnAppliedPlugins` is marked incubating.
+- **Rejected.**
+  - **Reacting to each plugin id with its own `configure(...)` call.** `configure` finalizes the platform, so a second call
+    fails, and a Kotlin module with `java-gradle-plugin` would make two. `configure(KotlinJvm(...))` also fails at once when
+    the Kotlin plugin is applied second.
+  - **One plugin per target.** It adds Stable Core ids that detection makes unnecessary.
+  - **A platform call made by each library plugin.** It leaves a module with no library plugin (a plugin module, the catalog)
+    unconfigured, and couples two published modules.
+- **Coordinates.** The plugin does not call `coordinates(...)`: Gradle's `group`, project name and `version` flow into every
+  publication. It reads the version lazily; KotlinBottools' release-metadata check reads it eagerly, which breaks order
+  independence.
+- **Failing fast.** When none of the Kotlin JVM, Kotlin multiplatform and `java-gradle-plugin` plugins is applied, the plugin
+  fails with one clear error. `com.vanniktech.maven.publish` only logs a warning.
+- **Dokka 2.3.0 with the Kotlin Gradle plugin 2.5.0.**
+  - It is the newest release (2026-11-05).
+  - ktlint builds on Kotlin 2.5.0 with Dokka 2.3.0 and `com.vanniktech.maven.publish` 0.37.0.
+  - V2 mode has been Dokka's default since 2.1.0, so a library needs no mode flag.
+  - The fix for Dokka issue 4620 (unresolved-type warnings for private members inherited from a library class) is merged but
+    in no release. Those warnings fail a build that runs with `failOnWarning`.
+- **Javadoc jars on each platform.**
+  - The publishing plugin's own tests prove the Dokka javadoc jar on Kotlin/JVM only.
+  - A multiplatform root and its `-jvm` publication each get one, and so does a Gradle plugin module. The framework's TestKit
+    scenarios have to prove those.
+- **The release-metadata check on other module kinds.** KotlinBottools' check expects a library variant and fails on a version
+  catalog. It has not met a Gradle plugin's marker publications or a multiplatform root.
+
+### The binary-compatibility check
+
+[`abi-validation-tool.md`](abi-validation-tool.md)
+
+- **The validator 0.18.2, applied per module, with a stated path to the Kotlin Gradle plugin's ABI validation.**
+  - **The Kotlin plugin's validation is experimental at Kotlin 2.5.0.** Its opt-in is an error-level `@RequiresOptIn` that
+    "may be changed or removed in any future release". Its task names and DSL changed in 2.3.20 and 2.4.0: `checkLegacyAbi`
+    became `checkKotlinAbi`, and `excluded {}` became `exclude {}` (the old spelling now throws).
+  - **The validator is in maintenance mode, not experimental.** 0.18.2 (2026-09-02) is its newest release.
+  - **KotlinBottools' move costs nothing.** The validator's tasks `apiDump` and `apiCheck` (on `check`), its
+    `api/<module>.api` dumps and its `nonPublicMarkers` are what KotlinBottools uses today.
+- **The path to the Kotlin plugin's validation.**
+  - Both tools write `api/<project name>.api`.
+  - Once the Kotlin plugin's validation drops its opt-in, the framework keeps the Stable Core names by registering `apiDump`
+    and `apiCheck` itself over `updateKotlinAbi` and `checkKotlinAbi`.
+  - The dumps' contents change once, so a library's `apiCheck` fails until it re-dumps. ktlint's move only deleted lines.
+- **Isolated projects.** The validator is safe only when applied per module. Applied at the root, it walks parent projects.
+- **The opt-in marker.** The validator's extension holds `nonPublicMarkers` as a plain mutable set, so the library's marker
+  must be resolved before it is added there. The task-level set takes a provider through `append`.
+- **Unproven on 2.5.0.** No public build applies the validator on Kotlin 2.5.0, so the framework's TestKit tests are the
+  evidence.
+
+### detekt
+
+[`detekt-version-and-baseline.md`](detekt-version-and-baseline.md)
+
+- **2.0.0-alpha.7, pinned exactly.**
+  - It is the newest release (2026-11-29), built on the Kotlin 2.4.10 analysis engine. A 2.4.10 compiler reads
+    `kotlin-stdlib` 2.5.0, whose metadata is 2.5.0.
+  - 1.23.8, the last 1.x, embeds Kotlin 2.0.21 and cannot read that stdlib, and no 1.x update is planned.
+  - alpha.6 has the same engine and rules, one release behind.
+  - detekt's move to Kotlin 2.5 is an open draft with no date.
+  - One public Kotlin 2.5.0 build runs alpha.7 green. None shows a rule firing on Kotlin 2.5 classes, so the framework needs
+    a seeded-violation test.
+- **The baseline.**
+  - **Where it lives.** A YAML file shipped as a resource of `build-base`, holding the one override:
+    `SuspendFunSwallowedCancellation` active.
+  - **How it reaches detekt.** A cacheable task writes it to a build file, which goes first in detekt's `config`, with
+    `buildUponDefaultConfig = true`. The library's `config/detekt/detekt.yml` goes last, and only when it exists.
+  - **How detekt merges files.** detekt folds the config files per key: a later file wins, and its defaults rank lowest. A
+    list is replaced whole. A missing path fails the run. Config validation is on, so an unknown key is fatal.
+  - **Rejected mechanisms.**
+    - A file written while the plugin is applied is gone after `clean` on a configuration-cache hit.
+    - detekt's DSL cannot activate a rule.
+    - Its Gradle plugin does not expose the CLI's `--config-resource`.
+- **Wiring to `check`.**
+  - detekt joins only its plain `detekt` task, which has no classpath, to `check`.
+  - The type-resolving tasks are `detekt<Compilation>` on Kotlin/JVM, and `detekt<Compilation><Target>` on multiplatform,
+    for `jvm` and `androidJvm` targets only.
+  - The base plugin joins them to `check` by reacting to the Kotlin plugin ids, naming no target, as detekt itself does.
+  - What the framework guarantees is that `check` type-resolves each compilation with the baseline. detekt's task names are
+    not part of that guarantee, because its 2.0 milestone may still change them.
+- **Upgrades.**
+  - **What alpha.7 changed.** The active rules went from 119 to 129, and 33 rules moved into a new rule set.
+  - **What a bump can do.** It can add findings, make a library's own `detekt.yml` invalid, and change the baseline file.
+  - **When a library sees it.** When it moves its framework pin. It absorbs the change with its own file or a
+    `detekt-baseline.xml`.
+
+### The version catalog
+
+[`version-catalog-publication.md`](version-catalog-publication.md)
+
+- **One TOML, two readers.**
+  - **The file.** `gradle/libs.versions.toml` holds the conventions' entries and nothing else: Kotlin 2.5.0 and its JVM
+    plugin, Dokka, detekt, the validator, `com.vanniktech.maven.publish`, the JUnit BOM, `kotlin-test-junit5` and logback.
+  - **The catalog module.** It applies `version-catalog` with `from(files(...))` on that file, and adds the three framework
+    plugins in code at the project's version. Gradle 9.7.1 documents mixing an import with later `plugin()` calls.
+  - **The plugin modules.** They read the same file as `libs` and depend on the carried plugins through it.
+  - **What else must stay out of it.** `from(files())` publishes every entry, so an entry only the framework's own build needs
+    (the markers' multiplatform plugin and stdlib) lives in a second catalog. A test pins the published alias set.
+- **Versions the plugins add to a library.** The JUnit BOM, `kotlin-test-junit5` and logback are generated from `libs` into
+  constants at build time, so the catalog and the constants cannot differ. The tool is `com.github.gmazzo.buildconfig`, as
+  detekt uses, or a small cacheable task. A plugin never reads the library's catalog.
+- **Publication.**
+  - `com.vanniktech.maven.publish` 0.37.0 has a `VersionCatalog` platform. Its integration test asserts the signed `.toml`,
+    POM and `.module`.
+  - Central accepts `toml` packaging with no sources or javadoc jar (Ktor 3.6.2, Kotlin Wrappers 2026.12.0).
+- **Drift guard.** Four tests:
+  - the published `[plugins]` hold exactly the three ids at the project's version;
+  - the alias set equals a pinned list;
+  - each plugin module's runtime classpath holds the catalog's version of each carried plugin;
+  - the generated constants equal the catalog.
+- **Rejected.**
+  - **A catalog declared in code, with the TOML generated from it.** The same build cannot import a generated TOML in its
+    settings.
+  - **Versions kept in the plugins, with the catalog generated from them.** The catalog module would read other projects'
+    state, which Isolated Projects forbids, and the markers' build would have no catalog.
+- **Aliases in a library's scripts.** A library's build scripts name the catalog's aliases, so renaming or removing one
+  breaks them.
+
+### The markers module
+
+[`markers-multiplatform-publication.md`](markers-multiplatform-publication.md)
+
+- **Kotlin Multiplatform with one `jvm()` target and its sources in `commonMain`, published with
+  `com.vanniktech.maven.publish` 0.37.0.**
+  - **The root POM** is rewritten with `pom.withXml` to depend on `markers-core-jvm`, as Okio 3.18.2 and AndroidX annotation
+    1.11.0 do on Central. Neither the Kotlin Gradle plugin 2.5.0 nor the publishing plugin has an option for this.
+  - **Gradle consumers** need no rewrite: the root `.module` already redirects them to `-jvm`.
+  - **How the rewrite reads the coordinates.** It reads the `-jvm` coordinates after the publishing plugin renames the
+    publications, and captures them as strings. Its configuration-cache behaviour is unmeasured.
+  - **A separate JVM-only artifact is rejected**, because adding targets later would change what users depend on.
+- **The non-JVM compile (R-1088).** A check-only module compiles `markers-core`'s `commonMain` for JavaScript, as WebTools'
+  common-check plugin does.
+  - **A guard.** The module checks that the shared directory holds sources. With no `expect` declaration, a wrong path would
+    pass silently.
+  - **An unpublished JavaScript target in `markers-core` is not possible.** A target's `publishable` is always true, and
+    disabling its publish tasks leaves the root `.module` pointing at a module that does not exist.
+- **Kotlin.**
+  - **Accepted language and API versions.** The Kotlin Gradle plugin 2.5.0 accepts 2.2, which is deprecated and warns, and
+    every later version. 2.0 and 2.1 are errors.
+  - **Metadata.** It equals the language version, and a Kotlin 2.2.0 compiler reads metadata up to 2.3.0.
+  - **Version 2.3** is the lowest that does not warn and that 2.2.0 still reads.
+  - **The stdlib.** `kotlin-stdlib` is declared in `commonMain` at the API version, 2.3.0. The default would publish a 2.5.0
+    stdlib requirement, which a 2.2.0 compiler cannot read.
+  - **The cost.** A Kotlin 2.2.0 consumer then resolves stdlib 2.3.0, which its compiler reads. No measured effect of that
+    bump was found.
+  - **The alternative.** Language version 2.2 with stdlib 2.2.0 leaves such a consumer's stdlib unchanged. It costs the
+    deprecation warning, and an edit once 2.2 is removed.
+- **Java 11.** The Kotlin Gradle plugin 2.5.0 never sets `org.gradle.jvm.version` on a multiplatform JVM target. The module
+  sets it by hand (`TARGET_JVM_VERSION_ATTRIBUTE` 11), with `jvmTarget` 11 and `-Xjdk-release=11`.
+- **Javadoc and release.**
+  - The publishing plugin puts a Dokka javadoc jar on every multiplatform publication.
+  - A Central upload carries only the projects whose upload ran, so the markers release on their own, at their own version.
+- **Adding targets later.**
+  - JavaScript and Wasm targets add `markers-core-js` and `markers-core-wasm-js`, and new variants in the root `.module`.
+    Nothing changes for JVM users.
+  - Consumers of those targets need Kotlin 2.5 or later, because the klib ABI is 2.5.0.
+  - The stdlib pin then splits by target, and the check-only module goes.
+- **Rehearsal before the first release.**
+  - Publish to a file repository and read both POMs and both `.module` files.
+  - Build a Kotlin 2.2.0 JVM project on Java 11 against them, and a plain Maven project.
+- **Consumers.** A library declares its own dependency on `markers-core`, as on any other library. No framework plugin adds
+  it.
+
+### Testing the plugins
+
+[`plugin-testing-harness.md`](plugin-testing-harness.md)
+
+- **Two sources for the plugins, split by test set.**
+  - **Why one source is not enough.** TestKit's injected classpath puts every plugin in one build-wide classloader scope. Four
+    behaviours can therefore be tested only against published artifacts:
+    - the root `apply false` rule;
+    - a library's own Kotlin plugin version;
+    - the catalog import by coordinates;
+    - resolution from Central alone.
+  - **Per-plugin behaviour** uses the injected classpath.
+  - **Everything about being a consumer** uses a file repository the build publishes to first,
+    `publishAllPublicationsToTestRepository`, which also publishes the plugin markers.
+- **Test sets.**
+  - **Gating, component and deterministic tests** start no nested build.
+  - **Integration tests** use the injected classpath: one class per plugin behaviour, in the module that owns it, ported from
+    KotlinBottools.
+  - **End-to-end tests** use the published repository. They cover:
+    - the acceptance of a library that applies the JVM library and publishing plugins;
+    - the multi-module build with the root `apply false` and the Dokka aggregate, with the negative case;
+    - a library that requests its own Kotlin plugin version;
+    - the catalog import;
+    - publication unsigned at a snapshot version, and signed with a throwaway key;
+    - a consumer resolving the published sample.
+  - **Nonfunctional tests** use the published repository too: configuration-cache store and reuse, and one run with
+    `--isolated-projects`.
+  - **Where they run.** The end-to-end and nonfunctional tests live in an unpublished module that depends on every published
+    module's test publication.
+  - **No user-acceptance set.**
+- **The harness.** An unpublished module in package `com.spartanlabs.testing.support.build`.
+  - **What it ports.** KotlinBottools' `ProjectWorkspace`, `NestedBuild`, `SampleProject`, `TestReports`, `ModuleMetadata`
+    and `JarClasses`, and WebTools' `PomFile`, `ResolutionReport` and `ThrowawayPgpKey`.
+  - **The plugin source.** A sealed `PluginSource`, either injected or published with repositories and a version, decides
+    the injection and the generated settings.
+  - **Isolation.** One TestKit home is shared, and serialised by the `TestKitHomeLock` build service. The projects live under
+    the build directory.
+  - **Expected values.** Tests write the expected ids, task names and versions out, and never import them from production
+    code.
+- **Snapshots and signing.**
+  - At a `-SNAPSHOT` version the publishing plugin needs no signing key.
+  - At a release version the test publication needs one, so the end-to-end run at the release commit needs a throwaway key,
+    or signing limited to Central.
+  - A snapshot published to a file repository is timestamped, so those tasks never report up to date. The repository is
+    deleted before each publish.
+- **Cost.**
+  - These nested builds have never been timed.
+  - `setup-gradle` caches only `caches` and `notifications`, so the TestKit home is cold on every CI run.
+  - Whether one CI job is enough is settled by the first full run.
+
+### The existing build logic, and each library's move
+
+[`codebase-blast-radius.md`](codebase-blast-radius.md)
+
+- **The split follows KotlinBottools' files.** `bottools.kotlin-library` becomes the base plugin plus the JVM library plugin,
+  and `bottools.published-library` becomes the publishing plugin. Its checks are already generic, apart from a few
+  hard-coded values:
+  - the `BotToolsBuild` constants;
+  - floor 21 and the group;
+  - the theme paths and the repository URLs;
+  - `bottools.releaseTag` and the marker name;
+  - the `bottools` test-package suffix.
+- **What each plugin takes.**
+  - **The base plugin:**
+    - the toolchain and floor settings;
+    - detekt with its baseline;
+    - the seven test-set tasks, registered from `classesDirs` and `classpath` so a multiplatform plugin can pass its JVM
+      test compilation's;
+    - the test dependencies.
+  - **The JVM library plugin:**
+    - Kotlin/JVM;
+    - the language and API version;
+    - `jvmTarget`, `-Xjdk-release` and the Java compatibility, from the floor;
+    - explicit API mode and the binary-compatibility check.
+  - **The publishing plugin:** Dokka, the publication, and the checks of what is published:
+    - the Java floor (the jars, the module metadata, the runtime classpath);
+    - the logging backend, since R-30 says "A library publishes no logging backend among its dependencies";
+    - the release metadata;
+    - the umbrella jars.
+- **The checks' generic forms.**
+  - **The Java-floor check** is KotlinBottools' version. Its `sources` input lets a module with no sources pass, where
+    WebTools' copy fails any jar with no class.
+  - **The logging-backend check** takes the library's additions to a barred list.
+  - **The release-metadata check** takes the release-tag property name and the strict pins.
+  - **The umbrella checks.** Both libraries' checks fit one shape: the archive, the module folder names, the root directory
+    and the modules' `.kt` sources, with the expectations derived from the real sources. MyGameTools' inline count and
+    package-name guards give way to it.
+- **The values the libraries differ on, each therefore a setting:**
+  - Java floor: KotlinBottools 21, WebTools 11, MyGameTools none, GeneralTools 17.
+  - Toolchain: KotlinBottools 21, WebTools none, MyGameTools 23, GeneralTools 17.
+  - Kotlin: KotlinBottools 2.5.0-RC, WebTools 2.2.0, MyGameTools 2.2.0, GeneralTools 2.4.21 at language version 2.2.
+  - Test packages:
+    - KotlinBottools: `com.spartanlabs.testing.<set>.bottools`;
+    - WebTools: `com.spartanlabs.testing.<set>`;
+    - MyGameTools: `com.spartanlabs.gaming.testing.<set>`;
+    - GeneralTools: one task filtered by a Gradle property.
+  - Dokka: the theme (MyGameTools has two logos and an HTML footer), `reportUndocumented`, the default branch (`main` in
+    KotlinBottools, `master` in WebTools) and `failOnWarning` (absent in MyGameTools).
+  - The organization: MyGameTools publishes under `io.github.spartanlabsgaming`.
+- **What the three plugins do not cover in a multi-module library.** Each library keeps these in its root build and settings
+  scripts:
+  - the root Dokka aggregate and its theme;
+  - the `apply false` lines;
+  - `verifyDocsAggregate` (KotlinBottools only);
+  - the foojay toolchain resolver;
+  - the wrapper;
+  - the Dokka mode flags, which Dokka no longer needs.
+
+  The serialization compiler plugin (KotlinBottools' `bottools-stats`, every MyGameTools module) is not carried; a library
+  requests it at the catalog's Kotlin version.
+- **Each library's later move, in an issue of its own.**
+  - **KotlinBottools** moves first and fully.
+    - It sets floor 21.
+    - Its `release.yml` passes `bottools.releaseTag`, which a setting keeps working.
+    - Its required CI job `build-logic (TestKit)` goes, so its GitHub ruleset changes.
+    - Its gating tests that read `build-logic/` need a new home.
+  - **WebTools.**
+    - Its three JVM modules can move.
+    - Its multiplatform modules and its two check modules wait for the multiplatform library plugin.
+    - The hand-built test-fixtures variant of `webtools-http` is not covered.
+  - **MyGameTools** is all JVM, and meets the most conventions for the first time: Kotlin 2.2.0 to 2.5.0, explicit API mode,
+    ABI dumps, detekt and a floor. Its `GameServerPortsLock` stays its own.
+  - **GeneralTools** is multiplatform (JVM, JavaScript, Wasm) on Gradle 9.0.0. It waits for the multiplatform library plugin,
+    and its `@SupportedExtension` needs markers with JavaScript and Wasm targets.
+- **Rules that name per-repository build logic.** They stay true until a library moves:
+  - R-1091, in R-133;
+  - R-134's worked example, which names WebTools;
+  - R-1017, R-1018 and R-1021, in R-104, with MyGameTools as an example;
+  - R-12's paragraph on a moved build file.
+- **Precedents for this repository's CI and site.**
+  - KotlinBottools' `ci.yml`: a build job that publishes to Maven Local and inspects the files, a Dokka job, and a
+    nested-build job split by test set.
+  - KotlinBottools' `pages.yml`: deploy permissions only on the deploy job.
+  - `setup-gradle` stays on the v5 line, as in KotlinBottools and WebTools.
+
+### Where the findings differ
+
+- **Which plugin joins detekt's type-resolving tasks to `check`.** The base plugin does, by reacting to the Kotlin plugin ids.
+  [`codebase-blast-radius.md`](codebase-blast-radius.md) places this in the JVM library plugin, over its compilations.
+  [`detekt-version-and-baseline.md`](detekt-version-and-baseline.md) places it in the base plugin. The base plugin holds
+  because:
+  - the base plugin carries detekt;
+  - detekt itself reacts to the Kotlin plugin ids;
+  - the multiplatform library plugin then needs no detekt code of its own.
+- **Whether the framework's own modules can apply the framework's publishing plugin.**
+  - [`publishing-plugin-shape.md`](publishing-plugin-shape.md) expects them to.
+  - [`version-catalog-publication.md`](version-catalog-publication.md) and [`plugin-testing-harness.md`](plugin-testing-harness.md)
+    say a module of the build that produces a plugin cannot apply it.
+  - Both hold, for different layouts. Within one build it is impossible. With the plugin modules in an included build, the
+    main build's catalog and markers modules could apply them from source, while the plugin modules themselves still could
+    not.
+  - The evidence favours this repository's own unpublished build logic over self-application:
+    - R-1091 already requires an included `build-logic` build for the markers' multiplatform configuration.
+    - `com.vanniktech.maven.publish` and Dokka build their published plugins with build logic of their own, not by applying
+      themselves.
+    - Precompiled script plugins suit unpublished build logic.
+  - Whichever layout is used, the framework's own build takes its plugins from source, never from Central.
+- **The catalog's alias names.** [`plugin-distribution-and-consumer-setup.md`](plugin-distribution-and-consumer-setup.md)
+  writes placeholder aliases. The aliases named in [`version-catalog-publication.md`](version-catalog-publication.md) match
+  the artifact names: `build-base`, `build-jvm-library` and `build-publishing`.
+
+### Gaps the design has to close
+
+- **The catalog's aliases and version entries.** A library's scripts name them. Whether they carry the same stability promise
+  as the plugin ids, settings and task names is not yet set.
+- **Versioning an upgrade.** How a framework release that moves detekt or Kotlin is versioned under R-25. Such a release can
+  add findings to a library's `check`.
+- **The move to the Kotlin plugin's ABI validation.** How its one-time dump change ships.
+- **The release-metadata check.** Its rule for a Gradle plugin module, the version catalog and a multiplatform root.
+- **Defaults with no single source in the libraries today:**
+  - the default branch for source links;
+  - the footer text;
+  - the POM's inception year.
+- **Signing.** How the end-to-end tests sign at a release version.
+- **Dokka issue 4620.** How a build with `failOnWarning` handles it until a Dokka release carries the fix.
+- **Gradle after 9.8.1.** How the framework treats Gradle releases after 9.8.1 while it carries the Kotlin Gradle plugin 2.5.0.
+- **Unmeasured behaviour.** None of the findings ran a build, so each of these rests on reading, not running:
+  - the validator on Kotlin 2.5.0;
+  - detekt alpha.7 on Kotlin 2.5 sources;
+  - the publishing plugin's detection in both application orders;
+  - the root POM rewrite under the configuration cache;
+  - nested settings accessors.
+
+  The framework's own TestKit tests are the first evidence for each.
