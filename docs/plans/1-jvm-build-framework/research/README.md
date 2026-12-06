@@ -31,8 +31,8 @@ and the summary of the findings follow them.
   - detekt's default rule set with `SuspendFunSwallowedCancellation` active, with the library's own
     `config/detekt/detekt.yml` layered on top;
   - the logging-backend check on and the umbrella-jar checks off.
-- **Distribution.** Maven Central only, with no Gradle Plugin Portal. The plugins work on Gradle 9.7.1, the version every
-  organization library builds with, and on later 9.x releases.
+- **Distribution.** Maven Central only, with no Gradle Plugin Portal. The plugins work on Gradle 9.7.1, which
+  KotlinBottools, WebTools, MyGameTools and MyGameServer build with, and on later 9.x releases.
 - **The catalog.** It holds the versions the conventions use and the framework's three plugins at the release version.
   There is no umbrella plugin.
 - **The markers module.**

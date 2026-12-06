@@ -60,8 +60,8 @@ one Gradle property with a generic name, the same in every library.
 - Each line keeps its own CHANGELOG: the root `CHANGELOG.md` for the framework line, `markers-core/CHANGELOG.md` for the
   markers. The root file names each markers release in one line, with a link to its section in the markers' file.
 
-**Gradle.** The plugins work on Gradle 9.7.1, which every organization library builds with, and are tested on it. Later
-9.x releases are meant to work.
+**Gradle.** The plugins work on Gradle 9.7.1, which KotlinBottools, WebTools, MyGameTools and MyGameServer build
+with, and are tested on it. Later 9.x releases are meant to work.
 
 **The catalog** holds the versions the conventions use and the framework's three plugins at the release version, nothing
 else.
@@ -87,7 +87,7 @@ requires, and its own project site.
 
 ## 2. Current state
 
-**Baseline.** `main` at `5227d77`. The repository holds a one-line `README.md` and `docs/plans/`. Nothing is built.
+**Baseline.** `main` at `5227d77`. The repository holds a one-line `README.md`. Nothing is built.
 
 **The source being made generic** is KotlinBottools' `build-logic` at `23d2ab4`:
 

@@ -44,8 +44,8 @@ apply the framework: Central takes no `-SNAPSHOT`, and the framework is publishe
 
 ## 2. Blast radius in this repository
 
-The repository holds a one-line `README.md` and `docs/plans/`, so every file the units add is new, and the README is the
-only existing file that changes.
+At the baseline the repository holds only a one-line `README.md`: everything the units build is new, and the README is
+the one file of the baseline they change.
 
 - **Build** (unit 1; [`architecture.md`](architecture.md#5-the-repositorys-layout) sections 5 and 6.1): the Gradle 9.7.1
   wrapper, `settings.gradle.kts`, the root `build.gradle.kts` with the Dokka aggregate, `gradle/libs.versions.toml`, the
@@ -97,9 +97,10 @@ own copies are removed in its move.
   library versions under R-25 by what its consumers see.
 - **`@SupportedExtension`** moves to package `com.spartanlabs.annotation` in `markers-core`. For the consumers of
   MyGameTools and GeneralTools that is a breaking change, in each library's own major release when it adopts the
-  markers. KotlinBottools has no release, so its adoption breaks no released API. A consumer on Kotlin 2.2.0 and Java 11
-  compiles against the markers and resolves the standard library 2.3.0 through them
-  ([`architecture.md`](architecture.md#67-the-markers-markers-core-markers-core-commoncheck) section 6.7).
+  markers. KotlinBottools has no release yet, so its adoption breaks no released API if it lands before KotlinBottools'
+  first release, [SpartanLaboratories/KotlinBottools#16](https://github.com/SpartanLaboratories/KotlinBottools/issues/16).
+  A consumer on Kotlin 2.2.0 and Java 11 compiles against the markers and resolves the standard library 2.3.0 through
+  them ([`architecture.md`](architecture.md#67-the-markers-markers-core-markers-core-commoncheck) section 6.7).
 
 ## 5. The organization's rules and documents
 
@@ -153,6 +154,17 @@ The seams the units on either side must agree on:
 
 ## 7. Neighbouring issues
 
+- **[SpartanLaboratories/KotlinBottools#65](https://github.com/SpartanLaboratories/KotlinBottools/issues/65)**, open:
+  adds to KotlinBottools' `bottools.published-library` the skip of its modules' test-fixtures variants from publication,
+  and a check that fails on a test-fixtures variant or capability in a published `.module` file. The publishing plugin
+  has neither
+  ([`architecture.md`](architecture.md#65-the-publishing-plugin-publication-and-api-documentation-build-publishing)
+  sections 6.5 and 6.6), so once it lands, KotlinBottools' move needs a home for both, which that move settles:
+  KotlinBottools' own scripts, or a setting a later framework release adds. Its detekt excludes are KotlinBottools' own
+  overrides, which the base plugin layers on the baseline.
+- **[SpartanLaboratories/KotlinBottools#16](https://github.com/SpartanLaboratories/KotlinBottools/issues/16)**, open:
+  KotlinBottools' first release. Whether KotlinBottools' adoption of the markers breaks a released API depends on which
+  of the two lands first (section 4).
 - **[SpartanLaboratories/SpartanGraphics#3](https://github.com/SpartanLaboratories/SpartanGraphics/issues/3)**, open:
   builds SpartanGraphics' own Kotlin/JVM, multiplatform and publishing conventions, not yet committed, while this work
   is built. Each convention it adds is one more for that library's move to replace, and the move waits for it
