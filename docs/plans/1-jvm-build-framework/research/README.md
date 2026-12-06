@@ -512,6 +512,33 @@ The values the findings cite from the four repositories hold where they were che
 
 All other claims hold as written.
 
+### Questions 11 and 12
+
+The 48 load-bearing claims of [`self-hosting-gradle-mechanics.md`](self-hosting-gradle-mechanics.md) (27) and
+[`self-hosting-prior-art.md`](self-hosting-prior-art.md) (21) were re-checked against their sources on 2026-12-06, each at
+the tag, version or commit it names, and each commit's message, author and date through GitHub's API. Every quote is where
+the claim puts it. These need a correction or a qualifier:
+
+- **[`self-hosting-gradle-mechanics.md`](self-hosting-gradle-mechanics.md), claim 5.** A plugin request with a version is
+  resolved as a required version; a plugin applied automatically, with no version, gets a preferred one. The framework's
+  plugins are always requested with a version, so the claim holds for them.
+- **[`self-hosting-gradle-mechanics.md`](self-hosting-gradle-mechanics.md), claim 8.** The injected class path that comes
+  first in Gradle's resolver order is TestKit's alone.
+- **[`self-hosting-gradle-mechanics.md`](self-hosting-gradle-mechanics.md), claim 3.** The quoted sentence sits in the
+  passage on turning substitution off to resolve a published version. It supports the claim's reading.
+- **[`self-hosting-prior-art.md`](self-hosting-prior-art.md), claim 11: unclear as worded.** Dokka's own build applies no
+  Dokka plugin, and its integration tests take the plugin from a local file repository. The sample projects under its
+  `examples/` folder, which are not part of its build, do apply it, so "no build file outside tests" is too broad. Nothing
+  rests on the samples.
+- **[`self-hosting-prior-art.md`](self-hosting-prior-art.md), claims 7, 15 and 20: dates.** detekt's `047cc28` is dated
+  2026-12-05. ktlint-gradle's `95f2db2` was written on 2026-09-13 and committed on 2026-11-23. Kotlin's bootstrap commits
+  carry their author dates; each was committed a day later.
+
+The claims that rest on this organization's own rules hold against them: the release process recognises a published
+module as one that applies `com.vanniktech.maven.publish`, directly or through a convention plugin, and declares
+`coordinates(group, artifactId, version)`; the framework's publishing plugin, as [`../architecture.md`](../architecture.md)
+section 6.5 designs it, applies the base plugin of `com.vanniktech.maven.publish` and sets no coordinates.
+
 ## Summary
 
 ### The plugins' form and how they are compiled
@@ -956,6 +983,76 @@ All other claims hold as written.
   - KotlinBottools' `pages.yml`: deploy permissions only on the deploy job.
   - `setup-gradle` stays on the v5 line, as in KotlinBottools and WebTools.
 
+### Building this repository with its own released plugins
+
+[`self-hosting-gradle-mechanics.md`](self-hosting-gradle-mechanics.md),
+[`self-hosting-prior-art.md`](self-hosting-prior-art.md)
+
+- **Gradle keeps a released version and the next version's source apart.** A plugin requested by id and version resolves
+  its marker and implementation artifacts from a repository onto the build script's class path. Gradle puts a project in
+  place of an external `group:name` only for an included build's projects; the main build's projects take that place only
+  when the build includes itself with `includeBuild(".")`. A module of this repository can therefore apply a released
+  framework plugin from Maven Central while the same build compiles the next version, with no error and no warning.
+  - The released classes are on the build script's class path only. The module's compilation, `validatePlugins`,
+    `pluginUnderTestMetadata`, the test JVM and TestKit's nested builds each use class paths of their own, so the two
+    versions never meet.
+  - TestKit's injected class path is consulted before any repository and ignores the requested version, so the
+    integration tests always run the code being built. The end-to-end and nonfunctional tests keep the file repository
+    exclusive for the organization's group, so a generated settings file cannot reach a release on Central.
+  - A project configuration that holds both a project and an external module of one `group:name` takes the newer version
+    unless it prefers project modules, so the released artifacts stay out of project configurations.
+- **Each carried tool loads once, at the newer of the two versions asked for.** Requested together in the root
+  `plugins {}` block with `apply false`, the repository's own conventions and a released framework plugin resolve into one
+  class path. A released plugin therefore runs on the Kotlin Gradle plugin the catalog names when that is newer than the
+  one it was built against; Kotlin states the stability of that plugin's API as an aim, not as a promise to other plugins.
+  Requested in a module block alone, a released plugin gives a mixed class path. The release needs the single load as well:
+  every published module uploads through one build service of `com.vanniktech.maven.publish` registered under a fixed
+  name, and Gradle does not check that a second registration is of the same type.
+- **What the released `1.0.0` plugins could build here.** The publishing plugin accepts a Kotlin/JVM module only, and none
+  of this repository's published modules is one: three Gradle plugin modules, a catalog and a multiplatform module.
+  - `test-harness` and `acceptance-tests`, unpublished Kotlin/JVM modules: entirely, through the JVM library plugin.
+    Explicit API mode and the binary-compatibility check then apply to them too, unless their scripts turn both off
+    through the Kotlin and validator DSLs.
+  - The three plugin modules: the compile, analysis and test conventions, but not the publication, the `java-gradle-plugin`
+    wiring or the nested-build test support. Whether the JVM library plugin and `java-gradle-plugin` work together on one
+    module is untested.
+  - The catalog, the markers and the markers' JavaScript check: nothing.
+  - The rest follows only as the framework gains support for each kind: a Gradle plugin module and a catalog in the
+    publishing plugin, and the multiplatform library plugin.
+- **The first release cannot be built by a release.** Nothing is on Central before `1.0.0`, and Central takes no
+  `-SNAPSHOT`. No project read built its first release with itself; detekt's 2.0 line was first analysed by its previous
+  line's plugin.
+- **Common practice is a static pin in separate build logic, moved by a bot after each release.**
+  - `com.vanniktech.maven.publish` applies its previous release, pinned in its catalog, to every module through its own
+    included build logic; Spotless formats every module with its previous release; detekt analyses its plugin module with
+    its previous release and every other module from source; Kotlin builds with a pinned development build of itself, and
+    Gradle with its released wrapper.
+  - Renovate moves these pins 0 to 3 days after a release. The binary-compatibility validator, with no bot, builds with a
+    release one minor line behind its latest.
+  - Dependabot and Renovate both move a catalog's `[plugins]` entry and look the plugin's marker up in Maven Central:
+    Renovate through the settings' `pluginManagement` repositories, Dependabot after the Gradle Plugin Portal, through
+    `dependencyResolutionManagement`. A release process that never commits cannot move a pin, so the move is a change of
+    its own after each release, once Central serves the release.
+- **Dynamic versions trade away reproducibility.** The plugins DSL accepts `latest.release`, `1.+` and ranges, cached for
+  24 hours. Without a lock, one commit can resolve another release on another day, so a release tag cannot be rebuilt as
+  it was; ktlint-gradle takes `latest.release` and states that cost. A lock makes it reproducible, but no bot moves the
+  build script lock files (`buildscript-gradle.lockfile`, `settings-gradle.lockfile`).
+- **A defective release.** Under a static pin, the change that moves the pin runs the repository's checks and fails, so
+  the release is never taken up; one taken up and found defective later is undone by moving the pin back. Every recovery
+  found is a revert of the pin or a local fallback: vanniktech's release-candidate reverts, Kotlin's bootstrap revert and
+  its local-bootstrap switch, Gradle's wrapper revert. Under a dynamic version a defective release reaches every build,
+  the build of its own fix included.
+- **What it costs.** The framework code that configures a module is the pinned release's, so a setting added in the next
+  version reaches this repository's own scripts only once that version is released and pinned. A module must not take the
+  same convention from both the release and the repository's own build logic, so that build logic's conventions are
+  split by concern. A module published through the framework's publishing plugin declares no `coordinates(...)`, which
+  is how the organization's release process recognises a published module today.
+- **What both findings recommend.** The repository's own build logic builds every module of the first release. After it,
+  the latest release can build the unpublished Kotlin/JVM modules at a static pin in the second catalog file, moved by a
+  bot after each release, with that build logic kept as the way back; the other modules follow as the framework supports
+  their kinds. No dynamic version, no `includeBuild(".")`, and no included build that carries the framework's
+  coordinates.
+
 ### Where the findings differ
 
 - **Which plugin joins detekt's type-resolving tasks to `check`.** The base plugin does, by reacting to the Kotlin plugin ids.
@@ -969,25 +1066,35 @@ All other claims hold as written.
   - [`publishing-plugin-shape.md`](publishing-plugin-shape.md) expects them to.
   - [`version-catalog-publication.md`](version-catalog-publication.md) and [`plugin-testing-harness.md`](plugin-testing-harness.md)
     say a module of the build that produces a plugin cannot apply it.
-  - Both hold, for different layouts. Within one build it is impossible. With the plugin modules in an included build, the
-    main build's catalog and markers modules could apply them from source, while the plugin modules themselves still could
-    not.
-  - The evidence favours this repository's own unpublished build logic over self-application:
+  - Both hold, for different layouts. Within one build a module cannot apply the plugin code being built. With the plugin
+    modules in an included build, the main build's catalog and markers modules could apply them from source, while the
+    plugin modules themselves still could not.
+  - An earlier release is another matter: any module can apply one from Central, as long as no included build carries
+    the framework's coordinates, whose projects would be substituted for the release
+    ([`self-hosting-gradle-mechanics.md`](self-hosting-gradle-mechanics.md)). The publishing plugin can publish only the
+    module kinds it accepts, though, and at `1.0.0` none of this repository's published modules is one.
+  - The evidence favours this repository's own unpublished build logic for the first release and for every module kind the
+    releases do not support:
     - R-1091 already requires an included `build-logic` build for the markers' multiplatform configuration.
-    - `com.vanniktech.maven.publish` and Dokka build their published plugins with build logic of their own, not by applying
-      themselves.
+    - Dokka builds its published plugin with build logic of its own and never applies itself.
+      `com.vanniktech.maven.publish` applies its previous release to every module, its own plugin module included, through
+      build logic of its own, which works because that plugin accepts a Gradle plugin module
+      ([`self-hosting-prior-art.md`](self-hosting-prior-art.md)).
     - Precompiled script plugins suit unpublished build logic.
-  - Whichever layout is used, the framework's own build takes its plugins from source, never from Central.
+  - The framework's own build cannot take its plugins from Central before the first release. After it, the latest release
+    can build the modules of the kinds it supports, at a pinned version ("Building this repository with its own released
+    plugins", above).
 - **The catalog's alias names.** [`plugin-distribution-and-consumer-setup.md`](plugin-distribution-and-consumer-setup.md)
   writes placeholder aliases. The aliases named in [`version-catalog-publication.md`](version-catalog-publication.md) match
   the artifact names: `build-base`, `build-jvm-library` and `build-publishing`.
 
 ### Gaps the design has to close
 
-- **The catalog's aliases and version entries.** A library's scripts name them. Whether they carry the same stability promise
-  as the plugin ids, settings and task names is not yet set.
+- **The catalog's aliases and version entries.** A library's scripts name them. The findings do not settle whether they
+  carry the same stability promise as the plugin ids, settings and task names; section 9 of
+  [`../architecture.md`](../architecture.md) does.
 - **Versioning an upgrade.** How a framework release that moves detekt or Kotlin is versioned under R-25. Such a release can
-  add findings to a library's `check`.
+  add findings to a library's `check`. Section 9 of [`../architecture.md`](../architecture.md) settles it.
 - **The move to the Kotlin plugin's ABI validation.** How its one-time dump change ships.
 - **The release-metadata check.** Its rule for a Gradle plugin module, the version catalog and a multiplatform root.
 - **Defaults with no single source in the libraries today:**
@@ -1002,6 +1109,12 @@ All other claims hold as written.
   - detekt alpha.7 on Kotlin 2.5 sources;
   - the publishing plugin's detection in both application orders;
   - the root POM rewrite under the configuration cache;
-  - nested settings accessors.
+  - nested settings accessors;
+  - the Kotlin Gradle plugin version that loads when the repository's own conventions and a released framework plugin
+    are requested together, and the class path when the released plugin is requested in a module alone;
+  - which artifact wins when a project and an external module of one `group:name` meet in one configuration;
+  - a build script lock with `--update-locks`;
+  - the JVM library plugin beside `java-gradle-plugin` on one module.
 
-  The framework's own TestKit tests are the first evidence for each.
+  The framework's own TestKit tests are the first evidence for each, or, for the last four, a build of this repository
+  that applies a released version of its plugins.
