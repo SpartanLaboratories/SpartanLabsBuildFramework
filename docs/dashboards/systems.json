@@ -1,0 +1,223 @@
+{
+  "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+  "updated": "2026-12-06",
+  "systems": [
+    {
+      "slug": "spartanlabsbuildframework",
+      "name": "SpartanLabsBuildFramework",
+      "kind": "repo",
+      "parent": null,
+      "status": "built",
+      "function": "The organization's build logic for JVM libraries, planned: three Gradle convention plugins, a version catalog and the organization's markers, published to Maven Central.",
+      "paths": [
+        "."
+      ],
+      "version": null,
+      "asIs": {"ref": "docs/issue-1-jvm-build-framework", "sha": "3cc91df", "date": "2026-12-06T22:36:10Z"},
+      "lastAmended": {"issue": 1, "sha": "3cc91df"},
+      "board": "index.html",
+      "dsl": "workspace.dsl"
+    },
+    {
+      "slug": "repository-build",
+      "name": "Repository build",
+      "kind": "system",
+      "parent": null,
+      "status": "planned",
+      "function": "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic and the root scripts.",
+      "paths": [
+        "build-logic/",
+        "settings.gradle.kts",
+        "build.gradle.kts"
+      ],
+      "plannedBy": {
+        "issue": 1,
+        "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
+      },
+      "c4": {
+        "workspace.dsl": "repo.rb"
+      }
+    },
+    {
+      "slug": "version-catalog",
+      "name": "Version catalog",
+      "kind": "system",
+      "parent": null,
+      "status": "planned",
+      "function": "The single source of every version the conventions use, published as a Gradle version catalog with the framework's three plugins at the release version.",
+      "paths": [
+        "build-catalog/",
+        "gradle/libs.versions.toml"
+      ],
+      "plannedBy": {
+        "issue": 1,
+        "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
+      },
+      "c4": {
+        "workspace.dsl": "repo.cat"
+      }
+    },
+    {
+      "slug": "base-plugin",
+      "name": "Base plugin",
+      "kind": "system",
+      "parent": null,
+      "status": "planned",
+      "function": "Holds the settings that describe a library (spartanBuild) and applies the conventions that do not depend on the Kotlin target.",
+      "paths": [
+        "build-base/"
+      ],
+      "plannedBy": {
+        "issue": 1,
+        "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
+      },
+      "c4": {
+        "workspace.dsl": "repo.base"
+      }
+    },
+    {
+      "slug": "jvm-library-plugin",
+      "name": "JVM library plugin",
+      "kind": "system",
+      "parent": null,
+      "status": "planned",
+      "function": "Makes a module a Kotlin/JVM library of the organization, on the base plugin.",
+      "paths": [
+        "build-jvm-library/"
+      ],
+      "plannedBy": {
+        "issue": 1,
+        "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
+      },
+      "c4": {
+        "workspace.dsl": "repo.jvm"
+      }
+    },
+    {
+      "slug": "publishing-plugin",
+      "name": "Publishing plugin",
+      "kind": "system",
+      "parent": null,
+      "status": "planned",
+      "function": "Publishes a library module to Maven Central with its API documentation, on the base plugin.",
+      "paths": [
+        "build-publishing/"
+      ],
+      "plannedBy": {
+        "issue": 1,
+        "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
+      },
+      "c4": {
+        "workspace.dsl": "repo.pub"
+      }
+    },
+    {
+      "slug": "published-output-checks",
+      "name": "Published-output checks",
+      "kind": "system",
+      "parent": null,
+      "status": "planned",
+      "function": "Fails a build whose published output breaks an organization rule; registered by the publishing plugin in its module.",
+      "paths": [],
+      "plannedBy": {
+        "issue": 1,
+        "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
+      },
+      "c4": {
+        "workspace.dsl": "repo.chk"
+      }
+    },
+    {
+      "slug": "markers",
+      "name": "Markers",
+      "kind": "system",
+      "parent": null,
+      "status": "planned",
+      "function": "Gives every library one @SupportedExtension, on a version line of its own.",
+      "paths": [
+        "markers-core/",
+        "markers-core-commoncheck/"
+      ],
+      "plannedBy": {
+        "issue": 1,
+        "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
+      },
+      "c4": {
+        "workspace.dsl": "repo.mk"
+      }
+    },
+    {
+      "slug": "test-harness",
+      "name": "Test harness",
+      "kind": "system",
+      "parent": null,
+      "status": "planned",
+      "function": "Lets a test describe a sample build, run it as a nested build and read what it produced; unpublished.",
+      "paths": [
+        "test-harness/"
+      ],
+      "plannedBy": {
+        "issue": 1,
+        "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
+      },
+      "c4": {
+        "workspace.dsl": "repo.th"
+      }
+    },
+    {
+      "slug": "acceptance-tests",
+      "name": "Acceptance tests",
+      "kind": "system",
+      "parent": null,
+      "status": "planned",
+      "function": "Proves the framework as a library consumes it, from published files alone; unpublished.",
+      "paths": [
+        "acceptance-tests/"
+      ],
+      "plannedBy": {
+        "issue": 1,
+        "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
+      },
+      "c4": {
+        "workspace.dsl": "repo.at"
+      }
+    },
+    {
+      "slug": "continuous-integration",
+      "name": "Continuous integration",
+      "kind": "system",
+      "parent": null,
+      "status": "planned",
+      "function": "Runs the build, the API documentation job and the nested-build tests on every push and pull request to main.",
+      "paths": [
+        ".github/workflows/ci.yml"
+      ],
+      "plannedBy": {
+        "issue": 1,
+        "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
+      },
+      "c4": {
+        "workspace.dsl": "repo.ci"
+      }
+    },
+    {
+      "slug": "project-site",
+      "name": "Project site",
+      "kind": "system",
+      "parent": null,
+      "status": "planned",
+      "function": "Publishes the landing page and the aggregated API reference at /api/.",
+      "paths": [
+        "website/",
+        ".github/workflows/pages.yml"
+      ],
+      "plannedBy": {
+        "issue": 1,
+        "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
+      },
+      "c4": {
+        "workspace.dsl": "repo.site"
+      }
+    }
+  ]
+}
