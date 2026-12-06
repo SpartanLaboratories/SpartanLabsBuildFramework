@@ -368,3 +368,81 @@ library's move onto the framework involve?
   - **The organization's rules** that name `build-logic` (R-1091).
   - **History.** `git log` on each `build-logic`.
 - **Findings:** [`codebase-blast-radius.md`](codebase-blast-radius.md)
+
+## Verification results
+
+The load-bearing claims at the end of each findings file were re-checked against their sources on 2026-12-06: about 218
+claims. Each source was re-opened at the tag or version the claim names, and each measured claim (the class-file version and
+Kotlin metadata of a published jar, the contents of a published POM or `.module` file) was measured again. The claims that
+rest on this organization's own repositories and rules were checked against those repositories.
+
+### Does not hold
+
+- **[`settings-dsl-shape.md`](settings-dsl-shape.md), claim 9 (F3).** On Gradle 9.7.1, `add` and `addAll` on a collection
+  property that holds only a convention do not append to it: they start from an empty value and the convention is lost.
+  Only `append` and `appendAll` extend a convention. `add` reaches `withAppendedValue`, which takes the explicit value or an
+  empty default, while `append` reaches `setToConventionIfUnset()`
+  ([`AbstractCollectionProperty.java`](https://github.com/gradle/gradle/blob/v9.7.1/platforms/core-configuration/model-core/src/main/java/org/gradle/api/internal/provider/AbstractCollectionProperty.java),
+  [`ValueState.java`](https://github.com/gradle/gradle/blob/v9.7.1/platforms/core-configuration/model-core/src/main/java/org/gradle/api/internal/provider/ValueState.java),
+  v9.7.1). Two passages of that file rest on the wrong reading:
+  - the `barredModules` sketch ("`add(...)` appends");
+  - F10's route for the opt-in marker, `add(markerProvider)` on the binary-compatibility validator's task. The validator
+    fills that task's `nonPublicMarkers` as a convention from its extension
+    ([`BuildTaskBase.kt`](https://github.com/Kotlin/binary-compatibility-validator/blob/0.18.2/src/main/kotlin/BuildTaskBase.kt),
+    0.18.2), so `add` there would drop every marker the library set on the extension.
+
+### Holds, with a correction that matters
+
+- **[`plugin-implementation-and-compatibility.md`](plugin-implementation-and-compatibility.md), claim 25.**
+  - The detekt row was measured on 2.0.0-alpha.6. The plugin class of 2.0.0-alpha.7 is class-file major 61 (Java 17) with
+    metadata 2.0.0.
+  - `com.vanniktech.maven.publish` 0.37.0 is major 61 as well.
+  - Every carried plugin still writes metadata at 2.2 or lower. Their runtime classpath needs Java 17, which Gradle 9 needs
+    anyway.
+- **[`plugin-implementation-and-compatibility.md`](plugin-implementation-and-compatibility.md), claim 22.** Dokka's
+  comment on embedded versions concerns dependency exclusions having no effect. It gives no reason for a low language
+  version.
+- **[`plugin-implementation-and-compatibility.md`](plugin-implementation-and-compatibility.md), claim 7.** The embedded
+  Kotlin was read from the local distributions' `lib/` folders:
+  - Gradle 9.7.1 ships `kotlin-stdlib-2.4.0.jar`;
+  - Gradle 9.8.0 ships `kotlin-stdlib-2.4.10.jar`;
+  - Gradle 9.9.2 ships `kotlin-stdlib-2.4.21.jar`.
+- **[`publishing-plugin-shape.md`](publishing-plugin-shape.md), claim 9.** The publishing plugin's default javadoc choice
+  checks `org.jetbrains.dokka-javadoc` first, and picks the HTML task only when that plugin is not applied. The
+  recommendation names `JavadocJar.Dokka("dokkaGeneratePublicationHtml")` explicitly, so it is unaffected.
+- **[`plugin-distribution-and-consumer-setup.md`](plugin-distribution-and-consumer-setup.md), claim 7.** For a plugin
+  request applied automatically, Gradle resolves a preferred version rather than a required one. The quoted `require` is the
+  default branch.
+- **[`markers-multiplatform-publication.md`](markers-multiplatform-publication.md), claim 14.** `org.gradle.jvm.version`
+  also appears in one functional test of the Kotlin Gradle plugin. No main source sets it, so setting it by hand stands.
+- **[`abi-validation-tool.md`](abi-validation-tool.md), claim 2.** The ABI validation page was last changed on
+  2026-06-03. It is still marked experimental, with the opt-in.
+- **[`plugin-testing-harness.md`](plugin-testing-harness.md), claim 18.** The newest `gradle/actions` is v6.4.1. It caches
+  the same Gradle user home folders.
+- **[`publishing-plugin-shape.md`](publishing-plugin-shape.md), claim 25, and
+  [`markers-multiplatform-publication.md`](markers-multiplatform-publication.md), claim 16.** The publishing plugin's
+  "tested up to" list is longer than quoted: it also names Gradle 9.7.0-milestone-1.
+
+### This organization's repositories
+
+These claims rest on the organization's own code and rules, and hold against them:
+
+- [`codebase-blast-radius.md`](codebase-blast-radius.md), claims 1 to 6:
+  - WebTools' build-logic comments at `3cbbd37`;
+  - GeneralTools' build-logic comments at `6139d73`.
+- [`version-catalog-publication.md`](version-catalog-publication.md), claim 17: R-133's version-catalog rule.
+- [`markers-multiplatform-publication.md`](markers-multiplatform-publication.md), claim 13: WebTools'
+  `kmp-build-topology.md`.
+
+The values the findings cite from the four repositories hold where they were checked:
+
+- **KotlinBottools.**
+  - Its Java floor and toolchain are both 21.
+  - Its Java-floor check skips modules with no sources (`sources` input, `e1c5bb5`).
+  - Its release workflow passes `bottools.releaseTag`.
+  - Its build logic compiles to class-file major 67.
+- **GeneralTools.** Java floor 17, Kotlin 2.4.21.
+- **MyGameTools.** Toolchain 23, Kotlin 2.2.0, group `io.github.spartanlabsgaming`.
+- **WebTools.** Kotlin 2.2.0.
+
+All other claims hold as written.
