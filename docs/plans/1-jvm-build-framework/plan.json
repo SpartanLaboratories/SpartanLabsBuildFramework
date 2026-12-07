@@ -8,7 +8,7 @@
   "title": "JVM build framework",
   "issueTitle": "JVM build framework: convention plugins, version catalog and the organization's markers",
   "function": "Every library in the organization builds its own Gradle build-logic: KotlinBottools, WebTools and MyGameTools each carry their own library and publishing convention plugins, and KotlinBottools and WebTools each carry their own Java-floor scan, so the organization's build policy is implemented again in each repository. This work makes this repository the organization's build framework for JVM libraries, published on Maven Central under `io.github.spartanlaboratories` and applied by a library at a pinned version: a base convention plugin (the Java floor, the toolchain, detekt and the named test sets), a JVM library plugin on it (Kotlin/JVM, explicit API mode, the binary-compatibility check), a publishing plugin (Dokka and its javadoc jar, the sources jar, signing, the POM and the Maven Central publication), a published version catalog, and a module of the organization's markers such as `@SupportedExtension`, made generic from KotlinBottools' `build-logic`. A tracking issue: its architecture decides its units; the multiplatform plugin and moving each library onto the framework follow in issues of their own.",
-  "status": "planned",
+  "status": "building",
   "sized": "2026-12-06T17:42:56Z",
   "parent": null,
   "fixOf": null,
@@ -25,7 +25,7 @@
       "name": "Repository build",
       "slot": 1,
       "top": "Repository build",
-      "status": "planned",
+      "status": "built",
       "board": null
     },
     {
@@ -97,7 +97,7 @@
       "name": "Version catalog",
       "slot": 2,
       "top": "Version catalog",
-      "status": "planned",
+      "status": "built",
       "board": null
     },
     {
@@ -110,10 +110,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-06T22:28:23Z",
-    "updated": "2026-12-06T23:01:54Z",
-    "detail": "Document: 3 of 3 tasks done; every task done.",
+    "step": "implementation",
+    "since": "2026-12-06T23:41:43Z",
+    "updated": "2026-12-06T23:41:43Z",
+    "detail": "0 of 12 units landed; #3 in progress; #4 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -127,7 +127,7 @@
       "landed"
     ],
     "current": [
-      "built"
+      "repository-build.built"
     ],
     "questions": [],
     "research": null,
@@ -295,9 +295,9 @@
       }
     ],
     "event": {
-      "name": "document",
-      "at": "2026-12-06T23:01:54Z",
-      "note": "3 of 3 tasks done"
+      "name": "sub-issues-filed",
+      "at": "2026-12-06T23:13:46Z",
+      "note": "final: filing done"
     },
     "history": {
       "sizing": [
@@ -1153,9 +1153,94 @@
             ]
           }
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-06T22:28:23Z",
+          "ended": "2026-12-06T23:04:08Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-06T23:01:54Z",
+            "note": "3 of 3 tasks done"
+          },
+          "detail": "Document: 3 of 3 tasks done; every task done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-06T22:34:49Z",
+                "finished": "2026-12-06T22:46:29Z",
+                "report": "The design and its consequences document are confirmed final, with three statements of fact corrected (which libraries build with Gradle 9.7.1, and what the baseline holds) and two neighbouring KotlinBottools issues added to the consequences."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-06T22:46:29Z",
+                "finished": "2026-12-06T22:59:24Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-06T22:59:24Z",
+                "finished": "2026-12-06T23:01:54Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-06T23:04:08Z",
+          "ended": "2026-12-06T23:04:27Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-06T23:04:08Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-06T23:04:27Z",
+          "ended": "2026-12-06T23:13:41Z",
+          "endedBy": "sub-issues-filed",
+          "to": "sub-issues",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-06T23:05:06Z"
+          },
+          "detail": "The plan landed in PR #2; its units are filed next."
+        }
+      ],
+      "sub-issues": [
+        {
+          "since": "2026-12-06T23:13:41Z",
+          "ended": "2026-12-06T23:41:43Z",
+          "endedBy": "sized",
+          "to": "implementation",
+          "event": {
+            "name": "sub-issues-filed",
+            "at": "2026-12-06T23:13:46Z",
+            "note": "final: filing done"
+          },
+          "detail": "12 of 12 units filed as sub-issues; each unit's board appears when its run starts.",
+          "units": {
+            "done": 12,
+            "total": 12
+          }
+        }
       ]
     },
-    "next": "repository-build",
+    "next": "test-harness",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -1164,7 +1249,10 @@
       "waitsOn": [],
       "blocks": []
     },
-    "landing": null,
+    "landing": {
+      "pr": 2,
+      "merge": "94b440201a78ed71b0b494a1e8b4c3f5ac1b8d73"
+    },
     "waits": [
       {
         "step": "interview",
@@ -1609,6 +1697,37 @@
       "date": "2026-12-06",
       "column": "built",
       "label": "Document: every task done"
+    },
+    {
+      "date": "2026-12-06",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-06",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-06",
+      "column": "built",
+      "label": "The plan landed in PR #2, merge 94b4402",
+      "ref": "PR #2"
+    },
+    {
+      "date": "2026-12-06",
+      "column": "considered",
+      "label": "12 of 12 units filed as sub-issues"
+    },
+    {
+      "date": "2026-12-06",
+      "column": "considered",
+      "label": "12 of 12 units filed as sub-issues; filing done"
+    },
+    {
+      "date": "2026-12-06",
+      "column": "built",
+      "label": "#3 started"
     }
   ],
   "rows": [
@@ -1621,7 +1740,2091 @@
       "unit": {
         "n": 1,
         "slug": "repository-build",
-        "blockedBy": []
+        "blockedBy": [],
+        "issue": 3,
+        "board": "3-repository-build/dashboard.html",
+        "folder": "3-repository-build/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-07T03:50:42Z",
+          "updated": "2026-12-07T18:25:47Z",
+          "detail": "Document: 7 of 7 tasks done; every task done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-07",
+              "at": "2026-12-07T03:00:16Z",
+              "findings": {
+                "test": 11,
+                "code": 2
+              },
+              "severity": {
+                "minor": 9,
+                "other": 4
+              },
+              "route": "re-plan-then-remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/3-repository-build/ca070e8d/tests/index.html",
+              "note": "Changes requested on 13 findings, 11 on the tests and 2 on the code, 9 of them minor. They touch eight Rows: the conventions for tests, the published-module and plugin-module conventions, the included build logic, the settings and root scripts, the Dokka aggregate, the two version lines, and the licence, CHANGELOG and README. The test check ran every test of the build logic and all 73 passed (21 gating, 42 component, 10 deterministic). The plan is re-passed first, then the fixes, then Quality Review 2."
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-07",
+              "at": "2026-12-07T03:46:38Z",
+              "findings": {
+                "test": 7,
+                "code": 1
+              },
+              "severity": {
+                "minor": 8,
+                "other": 0
+              },
+              "route": "on-the-spot",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/3-repository-build/949b5d33/tests/index.html",
+              "note": "Changes requested on 8 findings, 7 on the tests and 1 on the code, all of them minor. They touch seven Rows: the Gradle wrapper, the settings and root scripts, the included build logic, the convention for a published module, the conventions for tests, the Dokka aggregate, and the licence, CHANGELOG and README. The test check ran every test of the build logic and all 91 passed (30 gating, 51 component, 10 deterministic). The minor fixes are made on the spot, then the Document step, with no additional review."
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-3-repository-build",
+          "event": {
+            "name": "document",
+            "at": "2026-12-07T18:25:47Z",
+            "note": "7 of 7 tasks done"
+          },
+          "asked": [
+            {
+              "step": "plan",
+              "text": "How far should this unit test its own build-logic conventions, given that no module applies them yet?",
+              "options": [
+                "Plain helpers only: the set names and selector, and the version-line readers",
+                "The helpers plus one component test per convention on an in-memory project, with no nested build",
+                "The above plus one nested-build integration test per convention over a sample project"
+              ],
+              "answer": null,
+              "asked": "2026-12-07T00:15:01Z",
+              "answered": "2026-12-07T00:19:34Z"
+            },
+            {
+              "step": "plan",
+              "text": "Where is each version line's single declaration?",
+              "options": [
+                "Two entries in the root gradle.properties",
+                "Two constants in one Kotlin file in build-logic"
+              ],
+              "answer": null,
+              "asked": "2026-12-07T00:15:01Z",
+              "answered": "2026-12-07T00:19:34Z"
+            },
+            {
+              "step": "plan",
+              "text": "Should the parent design's layout section get a dated note that the root build also applies the base plugin and its check runs build-logic's check, written when the plan documents are brought in line with the build?",
+              "answer": null,
+              "asked": "2026-12-07T01:50:21Z",
+              "answered": "2026-12-07T02:05:13Z"
+            },
+            {
+              "step": "implementation",
+              "text": "The plan's log line for a declared test set names the project path, but the extension's pinned constructor cannot read it. How is the gap closed?",
+              "options": [
+                "Revise the plan: add the project path to the extension's constructor and log it",
+                "Accept the shorter log line that names the set only, recorded as a deviation"
+              ],
+              "answer": null,
+              "asked": "2026-12-07T02:38:27Z",
+              "answered": "2026-12-07T02:41:26Z"
+            }
+          ],
+          "plan": {
+            "state": "re-pass",
+            "from": "qa",
+            "pass": 1,
+            "since": "2026-12-07T03:00:16Z"
+          },
+          "stages": [
+            {
+              "id": "repository-files",
+              "name": "Repository files",
+              "state": "done",
+              "rows": [
+                "wrapper",
+                "settings-and-root",
+                "catalogs",
+                "version-lines"
+              ],
+              "brief": "The wrapper, the ignore and attribute rules, the root properties and the two catalogs are in place.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "wrapper",
+                  "name": "Copy the wrapper",
+                  "state": "done",
+                  "finished": "2026-12-07T02:09:29Z"
+                },
+                {
+                  "id": "ignore-rules",
+                  "name": "Write .gitignore and .gitattributes",
+                  "state": "done",
+                  "finished": "2026-12-07T02:09:53Z"
+                },
+                {
+                  "id": "properties",
+                  "name": "Write gradle.properties",
+                  "state": "done",
+                  "finished": "2026-12-07T02:10:07Z"
+                },
+                {
+                  "id": "catalogs",
+                  "name": "Write the two catalog files",
+                  "state": "done",
+                  "finished": "2026-12-07T02:10:20Z"
+                }
+              ],
+              "started": "2026-12-07T02:07:38Z",
+              "finished": "2026-12-07T02:10:33Z",
+              "report": "The Gradle 9.7.1 wrapper is copied byte for byte from KotlinBottools with its distribution checksum; .gitignore keeps the build-output and editor blocks; gradle.properties declares group, the framework and markers version lines at 1.0.0-SNAPSHOT and the build switches, each commented; libs.versions.toml and build.versions.toml hold the pinned entries."
+            },
+            {
+              "id": "build-skeleton",
+              "name": "Build skeleton",
+              "state": "done",
+              "rows": [
+                "settings-and-root",
+                "build-logic",
+                "dokka-aggregate"
+              ],
+              "brief": "The settings, the root script with the Dokka aggregate, and build-logic's build script with its generated constants exist.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "branding",
+                  "name": "Copy the branding files",
+                  "state": "done",
+                  "finished": "2026-12-07T02:10:56Z"
+                },
+                {
+                  "id": "settings",
+                  "name": "Write the two settings scripts",
+                  "state": "done",
+                  "finished": "2026-12-07T02:11:57Z"
+                },
+                {
+                  "id": "build-logic-build",
+                  "name": "Write build-logic's build script",
+                  "state": "done",
+                  "finished": "2026-12-07T02:13:05Z"
+                },
+                {
+                  "id": "root-build",
+                  "name": "Write the root build script",
+                  "state": "done",
+                  "finished": "2026-12-07T02:13:16Z"
+                }
+              ],
+              "started": "2026-12-07T02:10:33Z",
+              "finished": "2026-12-07T02:14:02Z",
+              "report": "The branding files are in place with the stylesheet header naming this API reference; the root settings resolve from Maven Central alone with FAIL_ON_PROJECT_REPOS and include build-logic; build-logic's script carries the five plugin markers from the catalog, generates BuildVersions from the catalog entries and registers its gating, component and deterministic test tasks; the root script holds the Dokka aggregate with no module version and makes check run build-logic's check. ./gradlew help runs."
+            },
+            {
+              "id": "spike",
+              "name": "Spike",
+              "state": "done",
+              "rows": [
+                "build-logic"
+              ],
+              "brief": "One in-memory project applies the carried plugins and evaluates, and the outcome fixes which assertions the convention tests keep.",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "first-run",
+                  "name": "Run the skeleton build",
+                  "state": "done",
+                  "finished": "2026-12-07T02:14:51Z"
+                },
+                {
+                  "id": "spike-test",
+                  "name": "Apply the six plugins to one project and evaluate it",
+                  "state": "done",
+                  "finished": "2026-12-07T02:15:56Z"
+                },
+                {
+                  "id": "record",
+                  "name": "Note the task names and the outcomes",
+                  "state": "done",
+                  "finished": "2026-12-07T02:16:10Z"
+                }
+              ],
+              "started": "2026-12-07T02:14:02Z",
+              "finished": "2026-12-07T02:16:16Z",
+              "report": "build-logic compiles with all five carried plugins resolved from Maven Central. One in-memory project applied a script plugin by id, java-gradle-plugin, the Kotlin JVM plugin, the publishing plugin's base plugin, Dokka with no plugin-mode property, detekt and the validator, took the Gradle-plugin platform, Maven Central and signing, and evaluated; the four internal reads all work. Assumptions U1, U2, U5, U6 and U9 hold, so no fallback is needed. The sources jar is sourcesJar, the javadoc jar dokkaJavadocJar and a signing task sign<Publication>Publication.",
+              "result": "passed"
+            },
+            {
+              "id": "helpers",
+              "name": "Helpers",
+              "state": "done",
+              "rows": [
+                "build-logic",
+                "test-conventions",
+                "catalogs",
+                "version-lines"
+              ],
+              "brief": "The test-set, lock and publication helpers exist with their gating and deterministic tests.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "repository-build-constants",
+                  "name": "Write RepositoryBuild",
+                  "state": "done",
+                  "finished": "2026-12-07T02:18:45Z"
+                },
+                {
+                  "id": "test-set",
+                  "name": "Write TestSet and its tests",
+                  "state": "done",
+                  "finished": "2026-12-07T02:20:02Z"
+                },
+                {
+                  "id": "extension",
+                  "name": "Write TestSetsExtension",
+                  "state": "done",
+                  "finished": "2026-12-07T02:20:27Z"
+                },
+                {
+                  "id": "lock",
+                  "name": "Write the lock and the nested-build configuration",
+                  "state": "done",
+                  "finished": "2026-12-07T02:20:48Z"
+                },
+                {
+                  "id": "publication-defaults",
+                  "name": "Write the POM, Dokka and repository helpers",
+                  "state": "done",
+                  "finished": "2026-12-07T02:21:38Z"
+                },
+                {
+                  "id": "gating-tests",
+                  "name": "Write the catalog, root-file, branding and test-environment gating tests",
+                  "state": "done",
+                  "finished": "2026-12-07T02:23:16Z"
+                }
+              ],
+              "ref": "plan.md#helpers-stage-helpers-package-comspartanlabsbuildlogic-under-build-logicsrcmainkotlincomspartanlabsbuildlogic",
+              "started": "2026-12-07T02:16:16Z",
+              "finished": "2026-12-07T02:23:22Z",
+              "report": "The helpers in com.spartanlabs.buildlogic are written: RepositoryBuild's constants, the TestSet enum with selectedByTest, the testSets extension that registers a task per declared set and narrows test to the gated sets, the single-permit TestKit lock with the nested-build task configuration, and the POM, Dokka-theme and test-repository helpers. The gating set checks the catalogs, the root files and the branding, and the deterministic set checks the test sets and their selection; both pass."
+            },
+            {
+              "id": "conventions",
+              "name": "Conventions",
+              "state": "done",
+              "rows": [
+                "build-logic",
+                "plugin-module-convention",
+                "published-module-convention",
+                "test-conventions"
+              ],
+              "brief": "The five conventions exist, each with a component test class, and a gating test applies them together.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "kotlin-jvm",
+                  "name": "Write the Kotlin/JVM convention and its test",
+                  "state": "done",
+                  "finished": "2026-12-07T02:25:23Z"
+                },
+                {
+                  "id": "test-sets",
+                  "name": "Write the test-set convention and its test",
+                  "state": "done",
+                  "finished": "2026-12-07T02:26:30Z"
+                },
+                {
+                  "id": "nested-build-tests",
+                  "name": "Write the nested-build convention and its test",
+                  "state": "done",
+                  "finished": "2026-12-07T02:27:27Z"
+                },
+                {
+                  "id": "plugin-module",
+                  "name": "Write the plugin-module convention and its test",
+                  "state": "done",
+                  "finished": "2026-12-07T02:28:57Z"
+                },
+                {
+                  "id": "publication",
+                  "name": "Write the publication convention and its test",
+                  "state": "done",
+                  "finished": "2026-12-07T02:30:51Z"
+                },
+                {
+                  "id": "ids-gating",
+                  "name": "Write the convention-id gating test",
+                  "state": "done",
+                  "finished": "2026-12-07T02:32:08Z"
+                },
+                {
+                  "id": "apply-gating",
+                  "name": "Write the gating test of the conventions applied together"
+                }
+              ],
+              "started": "2026-12-07T02:23:22Z",
+              "finished": "2026-12-07T02:32:14Z",
+              "report": "The five conventions are in build-logic: buildframework.kotlin-jvm, buildframework.test-sets, buildframework.nested-build-tests, buildframework.plugin-module and buildframework.publication, each applied by id in its own component test class on an in-memory project; the plugin-module project and the plugin-kind publication project are evaluated. The convention-id gating test pins the five ids, no group and no catalog read. build-logic's check passes with all gating, component and deterministic tests green; the throwaway spike test is deleted."
+            },
+            {
+              "id": "prose",
+              "name": "Prose",
+              "state": "done",
+              "rows": [
+                "licence-changelog-readme",
+                "version-lines"
+              ],
+              "brief": "The licence, the README, CONTRIBUTING and the changelog are written.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "licence",
+                  "name": "Add LICENSE",
+                  "state": "done",
+                  "finished": "2026-12-07T02:32:39Z"
+                },
+                {
+                  "id": "readme",
+                  "name": "Write the README's first form",
+                  "state": "done",
+                  "finished": "2026-12-07T02:33:20Z"
+                },
+                {
+                  "id": "contributing",
+                  "name": "Write CONTRIBUTING.md",
+                  "state": "done",
+                  "finished": "2026-12-07T02:33:47Z"
+                },
+                {
+                  "id": "changelog",
+                  "name": "Write CHANGELOG.md",
+                  "state": "done",
+                  "finished": "2026-12-07T02:33:57Z"
+                }
+              ],
+              "ref": "plan.md#prose-stage-prose",
+              "started": "2026-12-07T02:32:14Z",
+              "finished": "2026-12-07T02:34:08Z",
+              "report": "LICENSE is the organization's Apache 2.0 text with the 2026 Spartan Laboratories copyright. The README gains its purpose, status, building and licence sections around the unchanged Documentation section; CONTRIBUTING.md gives the coding rules, the commands, the five conventions, the two catalogs, the commit scopes and the two version lines; CHANGELOG.md opens with an Unreleased Added entry for the repository's build."
+            },
+            {
+              "id": "verification",
+              "name": "Verification",
+              "state": "done",
+              "rows": [
+                "settings-and-root",
+                "dokka-aggregate"
+              ],
+              "brief": "The build, its cache reuse, build-logic's check and the Dokka aggregate have been run and their outcomes recorded.",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "build",
+                  "name": "Run ./gradlew build",
+                  "state": "done",
+                  "finished": "2026-12-07T02:34:59Z"
+                },
+                {
+                  "id": "reuse",
+                  "name": "Run it again and see the configuration cache reused",
+                  "state": "done",
+                  "finished": "2026-12-07T02:35:14Z"
+                },
+                {
+                  "id": "build-logic-check",
+                  "name": "Run ./gradlew :build-logic:check",
+                  "state": "done",
+                  "finished": "2026-12-07T02:35:31Z"
+                },
+                {
+                  "id": "environment",
+                  "name": "Run it with an ORG_GRADLE_PROJECT_ variable changed and see the cache reused",
+                  "state": "done",
+                  "finished": "2026-12-07T02:36:11Z"
+                },
+                {
+                  "id": "dokka",
+                  "name": "Run ./gradlew dokkaGeneratePublicationHtml once",
+                  "state": "done",
+                  "finished": "2026-12-07T02:36:52Z"
+                }
+              ],
+              "started": "2026-12-07T02:34:08Z",
+              "finished": "2026-12-07T02:37:41Z",
+              "report": "./gradlew build passes from a clean build-logic, its root check running build-logic's gating, component and deterministic sets, all green; the second run reuses the configuration cache, as do two runs with different ORG_GRADLE_PROJECT_ values; ./gradlew :build-logic:check passes; ./gradlew dokkaGeneratePublicationHtml runs with no member module and no module version and writes an empty aggregate. Every assumption holds; the JDK 21 found here was auto-provisioned earlier, which Gradle 9.7.1 reports as deprecated.",
+              "result": "passed"
+            }
+          ],
+          "remediation": {
+            "pass": 2,
+            "route": "on-the-spot",
+            "steps": [
+              {
+                "name": "Minor fixes",
+                "state": "done",
+                "finished": "2026-12-07T03:49:12Z",
+                "report": "The test-set declaration snippet now carries its TestSet import, and build-logic's tests also cover the source link in a subproject, the declared sets' order, JUnit Platform on any Test task, a Kotlin module with no kind plugin, the environment filter in the component set's JVM, each test set's task and selection, and the .gitattributes rules and buildLibs import; ./gradlew build passes with 100 tests (gating 33, component 57, deterministic 10)."
+              }
+            ]
+          },
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-07T03:52:26Z",
+                "finished": "2026-12-07T04:13:12Z",
+                "report": "The documentation check found twelve gaps, all in the code's comments and KDoc and none in the Dokka configuration; they are being applied."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-07T04:13:12Z",
+                "finished": "2026-12-07T04:40:44Z",
+                "report": "The comments and KDoc now match the code: every gap found in them is closed, with no executable line changed, and the same 100 tests pass. The API reference build is being checked."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "started": "2026-12-07T04:40:44Z",
+                "finished": "2026-12-07T04:42:20Z",
+                "report": "The API reference task, dokkaGeneratePublicationHtml, completes with no warning; the aggregate has no module yet, so it writes no page. The plan documents are being brought in line with the build."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-07T04:42:20Z",
+                "finished": "2026-12-07T05:00:04Z",
+                "report": "The plan documents now match the build: the as-built record states the final build with its seven departures from the plan, the consequences name two known gaps more and what the later units must keep to, and the parent design carries its dated correction. The README and the CHANGELOG are being checked against the build."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-07T05:00:04Z",
+                "finished": "2026-12-07T05:05:06Z",
+                "report": "The README now says the API reference command writes no page until a module is in the build, and the CHANGELOG entry names the README's new parts; both changes are recorded in the as-built record as departures from the plan."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-07T05:05:40Z",
+                "finished": "2026-12-07T18:22:28Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-07T18:22:28Z",
+                "finished": "2026-12-07T18:25:47Z"
+              }
+            ]
+          },
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-06T23:41:43Z",
+                "endedBy": "sized",
+                "to": "plan"
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-06T23:41:43Z",
+                "ended": "2026-12-07T00:15:01Z",
+                "endedBy": "halted",
+                "to": "plan",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-06T23:41:43Z"
+                },
+                "detail": "Sized; the plan starts.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-06T23:41:43Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "current",
+                      "started": "2026-12-06T23:41:43Z"
+                    },
+                    {
+                      "id": "write",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "check",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "report",
+                      "state": "todo"
+                    }
+                  ]
+                },
+                "held": true,
+                "asked": [
+                  {
+                    "text": "How far should this unit test its own build-logic conventions, given that no module applies them yet?",
+                    "options": [
+                      "Plain helpers only: the set names and selector, and the version-line readers",
+                      "The helpers plus one component test per convention on an in-memory project, with no nested build",
+                      "The above plus one nested-build integration test per convention over a sample project"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-07T00:15:01Z",
+                    "answered": "2026-12-07T00:19:34Z"
+                  },
+                  {
+                    "text": "Where is each version line's single declaration?",
+                    "options": [
+                      "Two entries in the root gradle.properties",
+                      "Two constants in one Kotlin file in build-logic"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-07T00:15:01Z",
+                    "answered": "2026-12-07T00:19:34Z"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-07T00:19:34Z",
+                "ended": "2026-12-07T00:25:29Z",
+                "endedBy": "research-planning",
+                "to": "research",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-07T00:19:34Z"
+                },
+                "detail": "Resumed at the plan.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-06T23:41:43Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "current",
+                      "started": "2026-12-06T23:41:43Z"
+                    },
+                    {
+                      "id": "write",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "check",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "report",
+                      "state": "todo"
+                    }
+                  ]
+                }
+              },
+              {
+                "since": "2026-12-07T01:12:15Z",
+                "ended": "2026-12-07T01:50:21Z",
+                "endedBy": "halted",
+                "to": "plan",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-07T01:47:52Z"
+                },
+                "detail": "consequences.md records that nothing is published, the new build files and commands, the values this build fixes for each later unit, two neighbouring issues and seven follow-ups, and leaves the outcome of each assumption to be recorded when the build ends.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-06T23:41:43Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-06T23:41:43Z",
+                      "finished": "2026-12-07T01:16:18Z",
+                      "report": "The re-validation found the baseline unchanged and no sibling unit landed, so the plan is drafted against the parent architecture's contracts for every later unit."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-07T01:16:18Z",
+                      "finished": "2026-12-07T01:31:43Z",
+                      "report": "The draft lays out five conventions by concern in the included build logic, the wrapper, the two catalogs, the root scripts and documents, with a component test per convention and seven build stages ending in a check."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-07T01:31:43Z",
+                      "finished": "2026-12-07T01:43:53Z",
+                      "report": "The plan meets the parent design and every sibling unit at its seams; the check corrected a branch note, an error-handling reading and three seam descriptions in place, and turned the included-build assumption into a fact read from Gradle's own source.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-07T01:43:53Z",
+                      "finished": "2026-12-07T01:47:52Z",
+                      "report": "consequences.md records that nothing is published, the new build files and commands, the values this build fixes for each later unit, two neighbouring issues and seven follow-ups, and leaves the outcome of each assumption to be recorded when the build ends."
+                    },
+                    {
+                      "id": "report",
+                      "state": "current",
+                      "started": "2026-12-07T01:47:52Z"
+                    }
+                  ]
+                },
+                "held": true,
+                "asked": [
+                  {
+                    "text": "Should the parent design's layout section get a dated note that the root build also applies the base plugin and its check runs build-logic's check, written when the plan documents are brought in line with the build?",
+                    "answer": null,
+                    "asked": "2026-12-07T01:50:21Z",
+                    "answered": "2026-12-07T02:05:13Z"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-07T02:05:13Z",
+                "ended": "2026-12-07T02:05:13Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-07T02:05:13Z"
+                },
+                "detail": "Resumed at the plan.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-06T23:41:43Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-06T23:41:43Z",
+                      "finished": "2026-12-07T01:16:18Z",
+                      "report": "The re-validation found the baseline unchanged and no sibling unit landed, so the plan is drafted against the parent architecture's contracts for every later unit."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-07T01:16:18Z",
+                      "finished": "2026-12-07T01:31:43Z",
+                      "report": "The draft lays out five conventions by concern in the included build logic, the wrapper, the two catalogs, the root scripts and documents, with a component test per convention and seven build stages ending in a check."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-07T01:31:43Z",
+                      "finished": "2026-12-07T01:43:53Z",
+                      "report": "The plan meets the parent design and every sibling unit at its seams; the check corrected a branch note, an error-handling reading and three seam descriptions in place, and turned the included-build assumption into a fact read from Gradle's own source.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-07T01:43:53Z",
+                      "finished": "2026-12-07T01:47:52Z",
+                      "report": "consequences.md records that nothing is published, the new build files and commands, the values this build fixes for each later unit, two neighbouring issues and seven follow-ups, and leaves the outcome of each assumption to be recorded when the build ends."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-07T01:47:52Z",
+                      "finished": "2026-12-07T02:05:13Z",
+                      "report": "The plan for the repository build is accepted, with its five conventions, their component tests and both version lines in the root properties file."
+                    }
+                  ]
+                }
+              }
+            ],
+            "research": [
+              {
+                "since": "2026-12-07T00:25:29Z",
+                "ended": "2026-12-07T01:12:15Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "verification-started",
+                  "at": "2026-12-07T00:49:22Z"
+                },
+                "detail": "Research: verifying 1 finding.",
+                "research": {
+                  "phase": "complete",
+                  "drafted": 0,
+                  "since": {
+                    "planning": "2026-12-07T00:25:29Z",
+                    "research": "2026-12-07T00:26:10Z",
+                    "verification": "2026-12-07T00:49:22Z",
+                    "complete": "2026-12-07T01:12:15Z"
+                  }
+                },
+                "questions": [
+                  {
+                    "question": "projectbuilder-convention-tests",
+                    "rows": [
+                      "build-logic",
+                      "plugin-module-convention",
+                      "published-module-convention",
+                      "test-conventions"
+                    ],
+                    "findings": "research/projectbuilder-convention-tests.md",
+                    "state": "complete",
+                    "started": "2026-12-07T00:26:10Z",
+                    "returned": "2026-12-07T00:48:14Z"
+                  }
+                ]
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-07T02:05:13Z",
+                "ended": "2026-12-07T02:07:38Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-07T02:05:13Z"
+                },
+                "detail": "The plan for the repository build is accepted, with its five conventions, their component tests and both version lines in the root properties file.",
+                "branch": "feat/issue-3-repository-build"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-07T02:07:38Z",
+                "ended": "2026-12-07T02:38:27Z",
+                "endedBy": "halted",
+                "to": "implementation",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-07T02:37:41Z",
+                  "note": "verification reported done; Quality Review next"
+                },
+                "detail": "./gradlew build passes from a clean build-logic, its root check running build-logic's gating, component and deterministic sets, all green; the second run reuses the configuration cache, as do two runs with different ORG_GRADLE_PROJECT_ values; ./gradlew :build-logic:check passes; ./gradlew dokkaGeneratePublicationHtml runs with no member module and no module version and writes an empty aggregate. Every assumption holds; the JDK 21 found here was auto-provisioned earlier, which Gradle 9.7.1 reports as deprecated.",
+                "stages": [
+                  {
+                    "id": "repository-files",
+                    "name": "Repository files",
+                    "state": "done",
+                    "rows": [
+                      "wrapper",
+                      "settings-and-root",
+                      "catalogs",
+                      "version-lines"
+                    ],
+                    "brief": "The wrapper, the ignore and attribute rules, the root properties and the two catalogs are in place.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "wrapper",
+                        "name": "Copy the wrapper",
+                        "state": "done",
+                        "finished": "2026-12-07T02:09:29Z"
+                      },
+                      {
+                        "id": "ignore-rules",
+                        "name": "Write .gitignore and .gitattributes",
+                        "state": "done",
+                        "finished": "2026-12-07T02:09:53Z"
+                      },
+                      {
+                        "id": "properties",
+                        "name": "Write gradle.properties",
+                        "state": "done",
+                        "finished": "2026-12-07T02:10:07Z"
+                      },
+                      {
+                        "id": "catalogs",
+                        "name": "Write the two catalog files",
+                        "state": "done",
+                        "finished": "2026-12-07T02:10:20Z"
+                      }
+                    ],
+                    "started": "2026-12-07T02:07:38Z",
+                    "finished": "2026-12-07T02:10:33Z",
+                    "report": "The Gradle 9.7.1 wrapper is copied byte for byte from KotlinBottools with its distribution checksum; .gitignore keeps the build-output and editor blocks; gradle.properties declares group, the framework and markers version lines at 1.0.0-SNAPSHOT and the build switches, each commented; libs.versions.toml and build.versions.toml hold the pinned entries."
+                  },
+                  {
+                    "id": "build-skeleton",
+                    "name": "Build skeleton",
+                    "state": "done",
+                    "rows": [
+                      "settings-and-root",
+                      "build-logic",
+                      "dokka-aggregate"
+                    ],
+                    "brief": "The settings, the root script with the Dokka aggregate, and build-logic's build script with its generated constants exist.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "branding",
+                        "name": "Copy the branding files",
+                        "state": "done",
+                        "finished": "2026-12-07T02:10:56Z"
+                      },
+                      {
+                        "id": "settings",
+                        "name": "Write the two settings scripts",
+                        "state": "done",
+                        "finished": "2026-12-07T02:11:57Z"
+                      },
+                      {
+                        "id": "build-logic-build",
+                        "name": "Write build-logic's build script",
+                        "state": "done",
+                        "finished": "2026-12-07T02:13:05Z"
+                      },
+                      {
+                        "id": "root-build",
+                        "name": "Write the root build script",
+                        "state": "done",
+                        "finished": "2026-12-07T02:13:16Z"
+                      }
+                    ],
+                    "started": "2026-12-07T02:10:33Z",
+                    "finished": "2026-12-07T02:14:02Z",
+                    "report": "The branding files are in place with the stylesheet header naming this API reference; the root settings resolve from Maven Central alone with FAIL_ON_PROJECT_REPOS and include build-logic; build-logic's script carries the five plugin markers from the catalog, generates BuildVersions from the catalog entries and registers its gating, component and deterministic test tasks; the root script holds the Dokka aggregate with no module version and makes check run build-logic's check. ./gradlew help runs."
+                  },
+                  {
+                    "id": "spike",
+                    "name": "Spike",
+                    "state": "done",
+                    "rows": [
+                      "build-logic"
+                    ],
+                    "brief": "One in-memory project applies the carried plugins and evaluates, and the outcome fixes which assertions the convention tests keep.",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "first-run",
+                        "name": "Run the skeleton build",
+                        "state": "done",
+                        "finished": "2026-12-07T02:14:51Z"
+                      },
+                      {
+                        "id": "spike-test",
+                        "name": "Apply the six plugins to one project and evaluate it",
+                        "state": "done",
+                        "finished": "2026-12-07T02:15:56Z"
+                      },
+                      {
+                        "id": "record",
+                        "name": "Note the task names and the outcomes",
+                        "state": "done",
+                        "finished": "2026-12-07T02:16:10Z"
+                      }
+                    ],
+                    "started": "2026-12-07T02:14:02Z",
+                    "finished": "2026-12-07T02:16:16Z",
+                    "report": "build-logic compiles with all five carried plugins resolved from Maven Central. One in-memory project applied a script plugin by id, java-gradle-plugin, the Kotlin JVM plugin, the publishing plugin's base plugin, Dokka with no plugin-mode property, detekt and the validator, took the Gradle-plugin platform, Maven Central and signing, and evaluated; the four internal reads all work. Assumptions U1, U2, U5, U6 and U9 hold, so no fallback is needed. The sources jar is sourcesJar, the javadoc jar dokkaJavadocJar and a signing task sign<Publication>Publication.",
+                    "result": "passed"
+                  },
+                  {
+                    "id": "helpers",
+                    "name": "Helpers",
+                    "state": "done",
+                    "rows": [
+                      "build-logic",
+                      "test-conventions",
+                      "catalogs",
+                      "version-lines"
+                    ],
+                    "brief": "The test-set, lock and publication helpers exist with their gating and deterministic tests.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "repository-build-constants",
+                        "name": "Write RepositoryBuild",
+                        "state": "done",
+                        "finished": "2026-12-07T02:18:45Z"
+                      },
+                      {
+                        "id": "test-set",
+                        "name": "Write TestSet and its tests",
+                        "state": "done",
+                        "finished": "2026-12-07T02:20:02Z"
+                      },
+                      {
+                        "id": "extension",
+                        "name": "Write TestSetsExtension",
+                        "state": "done",
+                        "finished": "2026-12-07T02:20:27Z"
+                      },
+                      {
+                        "id": "lock",
+                        "name": "Write the lock and the nested-build configuration",
+                        "state": "done",
+                        "finished": "2026-12-07T02:20:48Z"
+                      },
+                      {
+                        "id": "publication-defaults",
+                        "name": "Write the POM, Dokka and repository helpers",
+                        "state": "done",
+                        "finished": "2026-12-07T02:21:38Z"
+                      },
+                      {
+                        "id": "gating-tests",
+                        "name": "Write the catalog, root-file and branding gating tests",
+                        "state": "done",
+                        "finished": "2026-12-07T02:23:16Z"
+                      }
+                    ],
+                    "ref": "plan.md#helpers-stage-helpers-package-comspartanlabsbuildlogic-under-build-logicsrcmainkotlincomspartanlabsbuildlogic",
+                    "started": "2026-12-07T02:16:16Z",
+                    "finished": "2026-12-07T02:23:22Z",
+                    "report": "The helpers in com.spartanlabs.buildlogic are written: RepositoryBuild's constants, the TestSet enum with selectedByTest, the testSets extension that registers a task per declared set and narrows test to the gated sets, the single-permit TestKit lock with the nested-build task configuration, and the POM, Dokka-theme and test-repository helpers. The gating set checks the catalogs, the root files and the branding, and the deterministic set checks the test sets and their selection; both pass."
+                  },
+                  {
+                    "id": "conventions",
+                    "name": "Conventions",
+                    "state": "done",
+                    "rows": [
+                      "build-logic",
+                      "plugin-module-convention",
+                      "published-module-convention",
+                      "test-conventions"
+                    ],
+                    "brief": "The five conventions exist, each with a component test class.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "kotlin-jvm",
+                        "name": "Write the Kotlin/JVM convention and its test",
+                        "state": "done",
+                        "finished": "2026-12-07T02:25:23Z"
+                      },
+                      {
+                        "id": "test-sets",
+                        "name": "Write the test-set convention and its test",
+                        "state": "done",
+                        "finished": "2026-12-07T02:26:30Z"
+                      },
+                      {
+                        "id": "nested-build-tests",
+                        "name": "Write the nested-build convention and its test",
+                        "state": "done",
+                        "finished": "2026-12-07T02:27:27Z"
+                      },
+                      {
+                        "id": "plugin-module",
+                        "name": "Write the plugin-module convention and its test",
+                        "state": "done",
+                        "finished": "2026-12-07T02:28:57Z"
+                      },
+                      {
+                        "id": "publication",
+                        "name": "Write the publication convention and its test",
+                        "state": "done",
+                        "finished": "2026-12-07T02:30:51Z"
+                      },
+                      {
+                        "id": "ids-gating",
+                        "name": "Write the convention-id gating test",
+                        "state": "done",
+                        "finished": "2026-12-07T02:32:08Z"
+                      }
+                    ],
+                    "started": "2026-12-07T02:23:22Z",
+                    "finished": "2026-12-07T02:32:14Z",
+                    "report": "The five conventions are in build-logic: buildframework.kotlin-jvm, buildframework.test-sets, buildframework.nested-build-tests, buildframework.plugin-module and buildframework.publication, each applied by id in its own component test class on an in-memory project; the plugin-module project and the plugin-kind publication project are evaluated. The convention-id gating test pins the five ids, no group and no catalog read. build-logic's check passes with all gating, component and deterministic tests green; the throwaway spike test is deleted."
+                  },
+                  {
+                    "id": "prose",
+                    "name": "Prose",
+                    "state": "done",
+                    "rows": [
+                      "licence-changelog-readme",
+                      "version-lines"
+                    ],
+                    "brief": "The licence, the README, CONTRIBUTING and the changelog are written.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "licence",
+                        "name": "Add LICENSE",
+                        "state": "done",
+                        "finished": "2026-12-07T02:32:39Z"
+                      },
+                      {
+                        "id": "readme",
+                        "name": "Write the README's first form",
+                        "state": "done",
+                        "finished": "2026-12-07T02:33:20Z"
+                      },
+                      {
+                        "id": "contributing",
+                        "name": "Write CONTRIBUTING.md",
+                        "state": "done",
+                        "finished": "2026-12-07T02:33:47Z"
+                      },
+                      {
+                        "id": "changelog",
+                        "name": "Write CHANGELOG.md",
+                        "state": "done",
+                        "finished": "2026-12-07T02:33:57Z"
+                      }
+                    ],
+                    "ref": "plan.md#prose-stage-prose",
+                    "started": "2026-12-07T02:32:14Z",
+                    "finished": "2026-12-07T02:34:08Z",
+                    "report": "LICENSE is the organization's Apache 2.0 text with the 2026 Spartan Laboratories copyright. The README gains its purpose, status, building and licence sections around the unchanged Documentation section; CONTRIBUTING.md gives the coding rules, the commands, the five conventions, the two catalogs, the commit scopes and the two version lines; CHANGELOG.md opens with an Unreleased Added entry for the repository's build."
+                  },
+                  {
+                    "id": "verification",
+                    "name": "Verification",
+                    "state": "done",
+                    "rows": [
+                      "settings-and-root",
+                      "dokka-aggregate"
+                    ],
+                    "brief": "The build, its cache reuse, build-logic's check and the Dokka aggregate have been run and their outcomes recorded.",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "build",
+                        "name": "Run ./gradlew build",
+                        "state": "done",
+                        "finished": "2026-12-07T02:34:59Z"
+                      },
+                      {
+                        "id": "reuse",
+                        "name": "Run it again and see the configuration cache reused",
+                        "state": "done",
+                        "finished": "2026-12-07T02:35:14Z"
+                      },
+                      {
+                        "id": "build-logic-check",
+                        "name": "Run ./gradlew :build-logic:check",
+                        "state": "done",
+                        "finished": "2026-12-07T02:35:31Z"
+                      },
+                      {
+                        "id": "environment",
+                        "name": "Run it with an ORG_GRADLE_PROJECT_ variable changed and see the cache reused",
+                        "state": "done",
+                        "finished": "2026-12-07T02:36:11Z"
+                      },
+                      {
+                        "id": "dokka",
+                        "name": "Run ./gradlew dokkaGeneratePublicationHtml once",
+                        "state": "done",
+                        "finished": "2026-12-07T02:36:52Z"
+                      }
+                    ],
+                    "started": "2026-12-07T02:34:08Z",
+                    "finished": "2026-12-07T02:37:41Z",
+                    "report": "./gradlew build passes from a clean build-logic, its root check running build-logic's gating, component and deterministic sets, all green; the second run reuses the configuration cache, as do two runs with different ORG_GRADLE_PROJECT_ values; ./gradlew :build-logic:check passes; ./gradlew dokkaGeneratePublicationHtml runs with no member module and no module version and writes an empty aggregate. Every assumption holds; the JDK 21 found here was auto-provisioned earlier, which Gradle 9.7.1 reports as deprecated.",
+                    "result": "passed"
+                  }
+                ],
+                "held": true,
+                "asked": [
+                  {
+                    "text": "The plan's log line for a declared test set names the project path, but the extension's pinned constructor cannot read it. How is the gap closed?",
+                    "options": [
+                      "Revise the plan: add the project path to the extension's constructor and log it",
+                      "Accept the shorter log line that names the set only, recorded as a deviation"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-07T02:38:27Z",
+                    "answered": "2026-12-07T02:41:26Z"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-07T02:41:26Z",
+                "ended": "2026-12-07T02:48:26Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-07T02:48:07Z",
+                  "note": "conventions reported done; Quality Review next"
+                },
+                "detail": "The testSets extension now takes the project's path, which buildframework.test-sets passes in, and each declared test set is logged with that path; ./gradlew build and ./gradlew :build-logic:check pass with all gating, component and deterministic tests green.",
+                "stages": [
+                  {
+                    "id": "repository-files",
+                    "name": "Repository files",
+                    "state": "done",
+                    "rows": [
+                      "wrapper",
+                      "settings-and-root",
+                      "catalogs",
+                      "version-lines"
+                    ],
+                    "brief": "The wrapper, the ignore and attribute rules, the root properties and the two catalogs are in place.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "wrapper",
+                        "name": "Copy the wrapper",
+                        "state": "done",
+                        "finished": "2026-12-07T02:09:29Z"
+                      },
+                      {
+                        "id": "ignore-rules",
+                        "name": "Write .gitignore and .gitattributes",
+                        "state": "done",
+                        "finished": "2026-12-07T02:09:53Z"
+                      },
+                      {
+                        "id": "properties",
+                        "name": "Write gradle.properties",
+                        "state": "done",
+                        "finished": "2026-12-07T02:10:07Z"
+                      },
+                      {
+                        "id": "catalogs",
+                        "name": "Write the two catalog files",
+                        "state": "done",
+                        "finished": "2026-12-07T02:10:20Z"
+                      }
+                    ],
+                    "started": "2026-12-07T02:07:38Z",
+                    "finished": "2026-12-07T02:10:33Z",
+                    "report": "The Gradle 9.7.1 wrapper is copied byte for byte from KotlinBottools with its distribution checksum; .gitignore keeps the build-output and editor blocks; gradle.properties declares group, the framework and markers version lines at 1.0.0-SNAPSHOT and the build switches, each commented; libs.versions.toml and build.versions.toml hold the pinned entries."
+                  },
+                  {
+                    "id": "build-skeleton",
+                    "name": "Build skeleton",
+                    "state": "done",
+                    "rows": [
+                      "settings-and-root",
+                      "build-logic",
+                      "dokka-aggregate"
+                    ],
+                    "brief": "The settings, the root script with the Dokka aggregate, and build-logic's build script with its generated constants exist.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "branding",
+                        "name": "Copy the branding files",
+                        "state": "done",
+                        "finished": "2026-12-07T02:10:56Z"
+                      },
+                      {
+                        "id": "settings",
+                        "name": "Write the two settings scripts",
+                        "state": "done",
+                        "finished": "2026-12-07T02:11:57Z"
+                      },
+                      {
+                        "id": "build-logic-build",
+                        "name": "Write build-logic's build script",
+                        "state": "done",
+                        "finished": "2026-12-07T02:13:05Z"
+                      },
+                      {
+                        "id": "root-build",
+                        "name": "Write the root build script",
+                        "state": "done",
+                        "finished": "2026-12-07T02:13:16Z"
+                      }
+                    ],
+                    "started": "2026-12-07T02:10:33Z",
+                    "finished": "2026-12-07T02:14:02Z",
+                    "report": "The branding files are in place with the stylesheet header naming this API reference; the root settings resolve from Maven Central alone with FAIL_ON_PROJECT_REPOS and include build-logic; build-logic's script carries the five plugin markers from the catalog, generates BuildVersions from the catalog entries and registers its gating, component and deterministic test tasks; the root script holds the Dokka aggregate with no module version and makes check run build-logic's check. ./gradlew help runs."
+                  },
+                  {
+                    "id": "spike",
+                    "name": "Spike",
+                    "state": "done",
+                    "rows": [
+                      "build-logic"
+                    ],
+                    "brief": "One in-memory project applies the carried plugins and evaluates, and the outcome fixes which assertions the convention tests keep.",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "first-run",
+                        "name": "Run the skeleton build",
+                        "state": "done",
+                        "finished": "2026-12-07T02:14:51Z"
+                      },
+                      {
+                        "id": "spike-test",
+                        "name": "Apply the six plugins to one project and evaluate it",
+                        "state": "done",
+                        "finished": "2026-12-07T02:15:56Z"
+                      },
+                      {
+                        "id": "record",
+                        "name": "Note the task names and the outcomes",
+                        "state": "done",
+                        "finished": "2026-12-07T02:16:10Z"
+                      }
+                    ],
+                    "started": "2026-12-07T02:14:02Z",
+                    "finished": "2026-12-07T02:16:16Z",
+                    "report": "build-logic compiles with all five carried plugins resolved from Maven Central. One in-memory project applied a script plugin by id, java-gradle-plugin, the Kotlin JVM plugin, the publishing plugin's base plugin, Dokka with no plugin-mode property, detekt and the validator, took the Gradle-plugin platform, Maven Central and signing, and evaluated; the four internal reads all work. Assumptions U1, U2, U5, U6 and U9 hold, so no fallback is needed. The sources jar is sourcesJar, the javadoc jar dokkaJavadocJar and a signing task sign<Publication>Publication.",
+                    "result": "passed"
+                  },
+                  {
+                    "id": "helpers",
+                    "name": "Helpers",
+                    "state": "done",
+                    "rows": [
+                      "build-logic",
+                      "test-conventions",
+                      "catalogs",
+                      "version-lines"
+                    ],
+                    "brief": "The test-set, lock and publication helpers exist with their gating and deterministic tests.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "repository-build-constants",
+                        "name": "Write RepositoryBuild",
+                        "state": "done",
+                        "finished": "2026-12-07T02:18:45Z"
+                      },
+                      {
+                        "id": "test-set",
+                        "name": "Write TestSet and its tests",
+                        "state": "done",
+                        "finished": "2026-12-07T02:20:02Z"
+                      },
+                      {
+                        "id": "extension",
+                        "name": "Write TestSetsExtension",
+                        "state": "done",
+                        "finished": "2026-12-07T02:20:27Z"
+                      },
+                      {
+                        "id": "lock",
+                        "name": "Write the lock and the nested-build configuration",
+                        "state": "done",
+                        "finished": "2026-12-07T02:20:48Z"
+                      },
+                      {
+                        "id": "publication-defaults",
+                        "name": "Write the POM, Dokka and repository helpers",
+                        "state": "done",
+                        "finished": "2026-12-07T02:21:38Z"
+                      },
+                      {
+                        "id": "gating-tests",
+                        "name": "Write the catalog, root-file and branding gating tests",
+                        "state": "done",
+                        "finished": "2026-12-07T02:23:16Z"
+                      }
+                    ],
+                    "ref": "plan.md#helpers-stage-helpers-package-comspartanlabsbuildlogic-under-build-logicsrcmainkotlincomspartanlabsbuildlogic",
+                    "started": "2026-12-07T02:16:16Z",
+                    "finished": "2026-12-07T02:23:22Z",
+                    "report": "The helpers in com.spartanlabs.buildlogic are written: RepositoryBuild's constants, the TestSet enum with selectedByTest, the testSets extension that registers a task per declared set and narrows test to the gated sets, the single-permit TestKit lock with the nested-build task configuration, and the POM, Dokka-theme and test-repository helpers. The gating set checks the catalogs, the root files and the branding, and the deterministic set checks the test sets and their selection; both pass."
+                  },
+                  {
+                    "id": "conventions",
+                    "name": "Conventions",
+                    "state": "done",
+                    "rows": [
+                      "build-logic",
+                      "plugin-module-convention",
+                      "published-module-convention",
+                      "test-conventions"
+                    ],
+                    "brief": "The five conventions exist, each with a component test class.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "kotlin-jvm",
+                        "name": "Write the Kotlin/JVM convention and its test",
+                        "state": "done",
+                        "finished": "2026-12-07T02:25:23Z"
+                      },
+                      {
+                        "id": "test-sets",
+                        "name": "Write the test-set convention and its test",
+                        "state": "done",
+                        "finished": "2026-12-07T02:26:30Z"
+                      },
+                      {
+                        "id": "nested-build-tests",
+                        "name": "Write the nested-build convention and its test",
+                        "state": "done",
+                        "finished": "2026-12-07T02:27:27Z"
+                      },
+                      {
+                        "id": "plugin-module",
+                        "name": "Write the plugin-module convention and its test",
+                        "state": "done",
+                        "finished": "2026-12-07T02:28:57Z"
+                      },
+                      {
+                        "id": "publication",
+                        "name": "Write the publication convention and its test",
+                        "state": "done",
+                        "finished": "2026-12-07T02:30:51Z"
+                      },
+                      {
+                        "id": "ids-gating",
+                        "name": "Write the convention-id gating test",
+                        "state": "done",
+                        "finished": "2026-12-07T02:32:08Z"
+                      }
+                    ],
+                    "started": "2026-12-07T02:23:22Z",
+                    "finished": "2026-12-07T02:32:14Z",
+                    "report": "The five conventions are in build-logic: buildframework.kotlin-jvm, buildframework.test-sets, buildframework.nested-build-tests, buildframework.plugin-module and buildframework.publication, each applied by id in its own component test class on an in-memory project; the plugin-module project and the plugin-kind publication project are evaluated. The convention-id gating test pins the five ids, no group and no catalog read. build-logic's check passes with all gating, component and deterministic tests green; the throwaway spike test is deleted."
+                  },
+                  {
+                    "id": "prose",
+                    "name": "Prose",
+                    "state": "done",
+                    "rows": [
+                      "licence-changelog-readme",
+                      "version-lines"
+                    ],
+                    "brief": "The licence, the README, CONTRIBUTING and the changelog are written.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "licence",
+                        "name": "Add LICENSE",
+                        "state": "done",
+                        "finished": "2026-12-07T02:32:39Z"
+                      },
+                      {
+                        "id": "readme",
+                        "name": "Write the README's first form",
+                        "state": "done",
+                        "finished": "2026-12-07T02:33:20Z"
+                      },
+                      {
+                        "id": "contributing",
+                        "name": "Write CONTRIBUTING.md",
+                        "state": "done",
+                        "finished": "2026-12-07T02:33:47Z"
+                      },
+                      {
+                        "id": "changelog",
+                        "name": "Write CHANGELOG.md",
+                        "state": "done",
+                        "finished": "2026-12-07T02:33:57Z"
+                      }
+                    ],
+                    "ref": "plan.md#prose-stage-prose",
+                    "started": "2026-12-07T02:32:14Z",
+                    "finished": "2026-12-07T02:34:08Z",
+                    "report": "LICENSE is the organization's Apache 2.0 text with the 2026 Spartan Laboratories copyright. The README gains its purpose, status, building and licence sections around the unchanged Documentation section; CONTRIBUTING.md gives the coding rules, the commands, the five conventions, the two catalogs, the commit scopes and the two version lines; CHANGELOG.md opens with an Unreleased Added entry for the repository's build."
+                  },
+                  {
+                    "id": "verification",
+                    "name": "Verification",
+                    "state": "done",
+                    "rows": [
+                      "settings-and-root",
+                      "dokka-aggregate"
+                    ],
+                    "brief": "The build, its cache reuse, build-logic's check and the Dokka aggregate have been run and their outcomes recorded.",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "build",
+                        "name": "Run ./gradlew build",
+                        "state": "done",
+                        "finished": "2026-12-07T02:34:59Z"
+                      },
+                      {
+                        "id": "reuse",
+                        "name": "Run it again and see the configuration cache reused",
+                        "state": "done",
+                        "finished": "2026-12-07T02:35:14Z"
+                      },
+                      {
+                        "id": "build-logic-check",
+                        "name": "Run ./gradlew :build-logic:check",
+                        "state": "done",
+                        "finished": "2026-12-07T02:35:31Z"
+                      },
+                      {
+                        "id": "environment",
+                        "name": "Run it with an ORG_GRADLE_PROJECT_ variable changed and see the cache reused",
+                        "state": "done",
+                        "finished": "2026-12-07T02:36:11Z"
+                      },
+                      {
+                        "id": "dokka",
+                        "name": "Run ./gradlew dokkaGeneratePublicationHtml once",
+                        "state": "done",
+                        "finished": "2026-12-07T02:36:52Z"
+                      }
+                    ],
+                    "started": "2026-12-07T02:34:08Z",
+                    "finished": "2026-12-07T02:37:41Z",
+                    "report": "./gradlew build passes from a clean build-logic, its root check running build-logic's gating, component and deterministic sets, all green; the second run reuses the configuration cache, as do two runs with different ORG_GRADLE_PROJECT_ values; ./gradlew :build-logic:check passes; ./gradlew dokkaGeneratePublicationHtml runs with no member module and no module version and writes an empty aggregate. Every assumption holds; the JDK 21 found here was auto-provisioned earlier, which Gradle 9.7.1 reports as deprecated.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-07T02:48:26Z",
+                "ended": "2026-12-07T03:00:16Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-07T02:48:26Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-07",
+                    "at": "2026-12-07T03:00:16Z",
+                    "findings": {
+                      "test": 11,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 9,
+                      "other": 4
+                    },
+                    "route": "re-plan-then-remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/3-repository-build/ca070e8d/tests/index.html",
+                    "note": "Changes requested on 13 findings, 11 on the tests and 2 on the code, 9 of them minor. They touch eight Rows: the conventions for tests, the published-module and plugin-module conventions, the included build logic, the settings and root scripts, the Dokka aggregate, the two version lines, and the licence, CHANGELOG and README. The test check ran every test of the build logic and all 73 passed (21 gating, 42 component, 10 deterministic). The plan is re-passed first, then the fixes, then Quality Review 2."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-07T03:34:18Z",
+                "ended": "2026-12-07T03:46:38Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-07T03:34:18Z",
+                  "note": "Quality Review 2: running"
+                },
+                "detail": "Quality Review 2 running.",
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-07",
+                    "at": "2026-12-07T03:46:38Z",
+                    "findings": {
+                      "test": 7,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 8,
+                      "other": 0
+                    },
+                    "route": "on-the-spot",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/3-repository-build/949b5d33/tests/index.html",
+                    "note": "Changes requested on 8 findings, 7 on the tests and 1 on the code, all of them minor. They touch seven Rows: the Gradle wrapper, the settings and root scripts, the included build logic, the convention for a published module, the conventions for tests, the Dokka aggregate, and the licence, CHANGELOG and README. The test check ran every test of the build logic and all 91 passed (30 gating, 51 component, 10 deterministic). The minor fixes are made on the spot, then the Document step, with no additional review."
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-07T03:00:16Z",
+                "ended": "2026-12-07T03:34:18Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-07T03:33:41Z",
+                  "note": "3 of 3 sub-steps done"
+                },
+                "detail": "Every Dokka source set now links the module's src directory to its folder on GitHub, build-logic's test tasks plant an ORG_GRADLE_PROJECT_ canary before their environment filter and a marker after it, and two new gating tests check the test JVMs' environment and apply the conventions together in the three module shapes; ./gradlew build passes with 91 tests (gating 30, component 51, deterministic 10).",
+                "remediation": {
+                  "pass": 1,
+                  "route": "re-plan-then-remediation",
+                  "steps": [
+                    {
+                      "name": "Test and documentation fixes",
+                      "state": "done",
+                      "finished": "2026-12-07T03:07:47Z",
+                      "report": "The review's test and documentation fixes are in: the declaration's documentation matches the plan, and the component, gating and deterministic tests cover the source links, the root-relative paths, the root build files and every task description."
+                    },
+                    {
+                      "name": "Plan re-pass",
+                      "state": "done",
+                      "started": "2026-12-07T03:07:47Z",
+                      "finished": "2026-12-07T03:33:41Z",
+                      "report": "Every Dokka source set now links the module's src directory to its folder on GitHub, build-logic's test tasks plant an ORG_GRADLE_PROJECT_ canary before their environment filter and a marker after it, and two new gating tests check the test JVMs' environment and apply the conventions together in the three module shapes; ./gradlew build passes with 91 tests (gating 30, component 51, deterministic 10)."
+                    },
+                    {
+                      "name": "Build the re-passed plan",
+                      "state": "done",
+                      "finished": "2026-12-07T03:33:41Z",
+                      "report": "Every Dokka source set now links the module's src directory to its folder on GitHub, build-logic's test tasks plant an ORG_GRADLE_PROJECT_ canary before their environment filter and a marker after it, and two new gating tests check the test JVMs' environment and apply the conventions together in the three module shapes; ./gradlew build passes with 91 tests (gating 30, component 51, deterministic 10)."
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-07",
+                    "at": "2026-12-07T03:00:16Z",
+                    "findings": {
+                      "test": 11,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 9,
+                      "other": 4
+                    },
+                    "route": "re-plan-then-remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/3-repository-build/ca070e8d/tests/index.html",
+                    "note": "Changes requested on 13 findings, 11 on the tests and 2 on the code, 9 of them minor. They touch eight Rows: the conventions for tests, the published-module and plugin-module conventions, the included build logic, the settings and root scripts, the Dokka aggregate, the two version lines, and the licence, CHANGELOG and README. The test check ran every test of the build logic and all 73 passed (21 gating, 42 component, 10 deterministic). The plan is re-passed first, then the fixes, then Quality Review 2."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-07T03:46:38Z",
+                "ended": "2026-12-07T03:50:42Z",
+                "endedBy": "document",
+                "to": "document",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-07T03:49:12Z",
+                  "note": "1 of 1 sub-step done"
+                },
+                "detail": "The test-set declaration snippet now carries its TestSet import, and build-logic's tests also cover the source link in a subproject, the declared sets' order, JUnit Platform on any Test task, a Kotlin module with no kind plugin, the environment filter in the component set's JVM, each test set's task and selection, and the .gitattributes rules and buildLibs import; ./gradlew build passes with 100 tests (gating 33, component 57, deterministic 10).",
+                "remediation": {
+                  "pass": 2,
+                  "route": "on-the-spot",
+                  "steps": [
+                    {
+                      "name": "Minor fixes",
+                      "state": "done",
+                      "finished": "2026-12-07T03:49:12Z",
+                      "report": "The test-set declaration snippet now carries its TestSet import, and build-logic's tests also cover the source link in a subproject, the declared sets' order, JUnit Platform on any Test task, a Kotlin module with no kind plugin, the environment filter in the component set's JVM, each test set's task and selection, and the .gitattributes rules and buildLibs import; ./gradlew build passes with 100 tests (gating 33, component 57, deterministic 10)."
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-07",
+                    "at": "2026-12-07T03:46:38Z",
+                    "findings": {
+                      "test": 7,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 8,
+                      "other": 0
+                    },
+                    "route": "on-the-spot",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/3-repository-build/949b5d33/tests/index.html",
+                    "note": "Changes requested on 8 findings, 7 on the tests and 1 on the code, all of them minor. They touch seven Rows: the Gradle wrapper, the settings and root scripts, the included build logic, the convention for a published module, the conventions for tests, the Dokka aggregate, and the licence, CHANGELOG and README. The test check ran every test of the build logic and all 91 passed (30 gating, 51 component, 10 deterministic). The minor fixes are made on the spot, then the Document step, with no additional review."
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "wrapper": "The Gradle wrapper",
+            "settings-and-root": "The settings and root scripts",
+            "catalogs": "The two catalog files",
+            "build-logic": "The included build logic, laid out by concern",
+            "plugin-module-convention": "The convention for a plugin module",
+            "published-module-convention": "The convention for a published module",
+            "test-conventions": "The conventions for tests",
+            "dokka-aggregate": "The root Dokka aggregate and the branding files",
+            "licence-changelog-readme": "The licence, the root CHANGELOG and the README",
+            "version-lines": "The two version lines"
+          },
+          "recon": {
+            "interview": {
+              "reconstructed": true,
+              "ended": null,
+              "trail": [],
+              "milestones": []
+            }
+          }
+        },
+        "dates": {
+          "created": "2026-12-06",
+          "landed": null
+        },
+        "tests": {
+          "updated": "2026-12-07T03:49:12Z",
+          "added": [
+            {
+              "class": "CatalogsGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/CatalogsGatingTest.kt",
+              "tests": 7,
+              "stage": "helpers",
+              "rows": [
+                "catalogs",
+                "build-logic"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-07T03:46:38Z"
+              }
+            },
+            {
+              "class": "ConventionIdsGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionIdsGatingTest.kt",
+              "tests": 5,
+              "stage": "conventions",
+              "rows": [
+                "build-logic",
+                "test-conventions"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-07T03:46:38Z"
+              }
+            },
+            {
+              "class": "RootBuildFilesGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+              "tests": 12,
+              "stage": "helpers",
+              "rows": [
+                "wrapper",
+                "settings-and-root",
+                "version-lines",
+                "dokka-aggregate",
+                "build-logic"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-07T03:46:38Z"
+              }
+            },
+            {
+              "class": "BrandingGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/BrandingGatingTest.kt",
+              "tests": 4,
+              "stage": "helpers",
+              "rows": [
+                "dokka-aggregate"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-07T03:46:38Z"
+              }
+            },
+            {
+              "class": "KotlinJvmConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/KotlinJvmConventionComponentTest.kt",
+              "tests": 4,
+              "stage": "conventions",
+              "rows": [
+                "build-logic"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-07T03:46:38Z"
+              }
+            },
+            {
+              "class": "PublicationConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PublicationConventionComponentTest.kt",
+              "tests": 22,
+              "stage": "conventions",
+              "rows": [
+                "published-module-convention"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 20,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-07T03:46:38Z"
+              }
+            },
+            {
+              "class": "PluginModuleConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PluginModuleConventionComponentTest.kt",
+              "tests": 10,
+              "stage": "conventions",
+              "rows": [
+                "plugin-module-convention"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-07T03:46:38Z"
+              }
+            },
+            {
+              "class": "TestSetsConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/TestSetsConventionComponentTest.kt",
+              "tests": 14,
+              "stage": "conventions",
+              "rows": [
+                "test-conventions"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-07T03:46:38Z"
+              }
+            },
+            {
+              "class": "NestedBuildTestsConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/NestedBuildTestsConventionComponentTest.kt",
+              "tests": 5,
+              "stage": "conventions",
+              "rows": [
+                "test-conventions"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-07T03:46:38Z"
+              }
+            },
+            {
+              "class": "TestSetDeterministicTest",
+              "module": "build-logic",
+              "testSet": "deterministic",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/TestSetDeterministicTest.kt",
+              "tests": 6,
+              "stage": "helpers",
+              "rows": [
+                "test-conventions"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-07T03:46:38Z"
+              }
+            },
+            {
+              "class": "TestSetSelectionDeterministicTest",
+              "module": "build-logic",
+              "testSet": "deterministic",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/TestSetSelectionDeterministicTest.kt",
+              "tests": 4,
+              "stage": "helpers",
+              "rows": [
+                "test-conventions"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-07T03:46:38Z"
+              }
+            },
+            {
+              "class": "ConventionsApplyGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionsApplyGatingTest.kt",
+              "tests": 3,
+              "rows": [
+                "build-logic",
+                "plugin-module-convention",
+                "published-module-convention",
+                "test-conventions"
+              ],
+              "stage": "conventions",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-07T03:46:38Z"
+              }
+            },
+            {
+              "class": "TestEnvironmentGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/TestEnvironmentGatingTest.kt",
+              "tests": 2,
+              "rows": [
+                "build-logic"
+              ],
+              "stage": "helpers",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-07T03:46:38Z"
+              }
+            },
+            {
+              "class": "TestEnvironmentComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/TestEnvironmentComponentTest.kt",
+              "tests": 2,
+              "rows": [
+                "build-logic"
+              ],
+              "stage": "helpers"
+            }
+          ],
+          "amended": [],
+          "relevant": [],
+          "rowNames": {
+            "wrapper": "The Gradle wrapper",
+            "settings-and-root": "The settings and root scripts",
+            "catalogs": "The two catalog files",
+            "build-logic": "The included build logic, laid out by concern",
+            "plugin-module-convention": "The convention for a plugin module",
+            "published-module-convention": "The convention for a published module",
+            "test-conventions": "The conventions for tests",
+            "dokka-aggregate": "The root Dokka aggregate and the branding files",
+            "version-lines": "The two version lines"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "plan",
+              "label": "Plan · visit 1",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-06T23:41:43Z",
+              "to": "2026-12-07T00:15:01Z",
+              "ms": 1998000
+            },
+            {
+              "step": "plan",
+              "label": "Plan · visit 2",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-07T00:19:34Z",
+              "to": "2026-12-07T00:25:29Z",
+              "ms": 355000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 50,
+              "from": "2026-12-07T00:25:29Z",
+              "to": "2026-12-07T01:12:15Z",
+              "ms": 2806000
+            },
+            {
+              "step": "plan",
+              "label": "Plan · visit 3",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-07T01:12:15Z",
+              "to": "2026-12-07T01:50:21Z",
+              "ms": 2286000
+            },
+            {
+              "step": "plan",
+              "label": "Plan · visit 4",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-07T02:05:13Z",
+              "to": "2026-12-07T02:05:13Z",
+              "ms": 0
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-07T02:05:13Z",
+              "to": "2026-12-07T02:07:38Z",
+              "ms": 145000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation · visit 1",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-07T02:07:38Z",
+              "to": "2026-12-07T02:38:27Z",
+              "ms": 1849000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation · visit 2",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-07T02:41:26Z",
+              "to": "2026-12-07T02:48:26Z",
+              "ms": 420000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-07T02:48:26Z",
+              "to": "2026-12-07T03:00:16Z",
+              "ms": 710000
+            },
+            {
+              "step": "remediation",
+              "label": "Resolution",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-07T03:00:16Z",
+              "to": "2026-12-07T03:34:18Z",
+              "ms": 2042000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-07T03:34:18Z",
+              "to": "2026-12-07T03:46:38Z",
+              "ms": 740000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-07T03:46:38Z",
+              "to": "2026-12-07T03:50:42Z",
+              "ms": 244000
+            }
+          ],
+          "activeMs": 13595000,
+          "untimed": 1,
+          "rows": 12,
+          "asBuilt": {
+            "as-planned": 6,
+            "amended": 4,
+            "pending": 2
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-07T03:00:16Z",
+              "findings": {
+                "test": 11,
+                "code": 2
+              },
+              "route": "re-plan-then-remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "at": "2026-12-07T03:46:38Z",
+              "findings": {
+                "test": 7,
+                "code": 1
+              },
+              "route": "on-the-spot"
+            }
+          ],
+          "sized": "2026-12-06T23:41:43Z",
+          "merged": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -1661,10 +3864,6 @@
           "link": "architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet: the units are filed as sub-issues once the plan lands, and each gets its own board when its run starts."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1752,6 +3951,10 @@
         ],
         "source": "architecture.md §5, §6.1, §11 unit 1",
         "link": "architecture.md#61-the-repository-build-build-logic-root-scripts-the-two-catalog-files"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "#3's run has started; it is not merged yet."
       }
     },
     {
@@ -1764,10 +3967,13 @@
         "n": 2,
         "slug": "test-harness",
         "blockedBy": [
-          {
-            "unit": 1
-          }
-        ]
+          3
+        ],
+        "issue": 4,
+        "dates": {
+          "created": "2026-12-06",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -1798,10 +4004,6 @@
           "link": "research/README.md#testing-the-plugins"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet: the units are filed as sub-issues once the plan lands, and each gets its own board when its run starts."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1858,6 +4060,10 @@
         ],
         "source": "architecture.md §6.8, §7.3, §11 unit 2",
         "link": "architecture.md#68-the-test-harness-test-harness"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #4; its run has not started. It starts once #3 has landed."
       }
     },
     {
@@ -1870,13 +4076,14 @@
         "n": 3,
         "slug": "ci",
         "blockedBy": [
-          {
-            "unit": 1
-          },
-          {
-            "unit": 2
-          }
-        ]
+          3,
+          4
+        ],
+        "issue": 5,
+        "dates": {
+          "created": "2026-12-06",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -1907,10 +4114,6 @@
           "link": "architecture.md#3-assumptions"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet: the units are filed as sub-issues once the plan lands, and each gets its own board when its run starts."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1978,6 +4181,10 @@
         ],
         "source": "architecture.md §6.10, §11 unit 3",
         "link": "architecture.md#610-continuous-integration-githubworkflowsciyml"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #5; its run has not started. It starts once #3 and #4 have landed."
       }
     },
     {
@@ -1990,13 +4197,14 @@
         "n": 4,
         "slug": "base-plugin",
         "blockedBy": [
-          {
-            "unit": 1
-          },
-          {
-            "unit": 2
-          }
-        ]
+          3,
+          4
+        ],
+        "issue": 6,
+        "dates": {
+          "created": "2026-12-06",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "debt",
@@ -2044,10 +4252,6 @@
           "link": "architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet: the units are filed as sub-issues once the plan lands, and each gets its own board when its run starts."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2149,6 +4353,10 @@
         ],
         "source": "architecture.md §6.3, §9, §11 unit 4",
         "link": "architecture.md#63-the-base-plugin-build-base"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #6; its run has not started. It starts once #3 and #4 have landed."
       }
     },
     {
@@ -2161,10 +4369,13 @@
         "n": 5,
         "slug": "jvm-library-plugin",
         "blockedBy": [
-          {
-            "unit": 4
-          }
-        ]
+          6
+        ],
+        "issue": 7,
+        "dates": {
+          "created": "2026-12-06",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "debt",
@@ -2196,10 +4407,6 @@
           "link": "architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet: the units are filed as sub-issues once the plan lands, and each gets its own board when its run starts."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2278,6 +4485,10 @@
         ],
         "source": "architecture.md §6.4, §7.1, §11 unit 5",
         "link": "architecture.md#64-the-jvm-library-plugin-build-jvm-library"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #7; its run has not started. It starts once #6 has landed."
       }
     },
     {
@@ -2290,10 +4501,13 @@
         "n": 6,
         "slug": "publishing-plugin",
         "blockedBy": [
-          {
-            "unit": 4
-          }
-        ]
+          6
+        ],
+        "issue": 8,
+        "dates": {
+          "created": "2026-12-06",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "debt",
@@ -2332,10 +4546,6 @@
           "link": "architecture.md#3-assumptions"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet: the units are filed as sub-issues once the plan lands, and each gets its own board when its run starts."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2427,6 +4637,10 @@
         ],
         "source": "architecture.md §6.5, §11 unit 6",
         "link": "architecture.md#65-the-publishing-plugin-publication-and-api-documentation-build-publishing"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #8; its run has not started. It starts once #6 has landed."
       }
     },
     {
@@ -2439,10 +4653,13 @@
         "n": 7,
         "slug": "publication-checks",
         "blockedBy": [
-          {
-            "unit": 6
-          }
-        ]
+          8
+        ],
+        "issue": 9,
+        "dates": {
+          "created": "2026-12-06",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "debt",
@@ -2489,10 +4706,6 @@
           "link": "architecture.md#66-the-published-output-checks-build-publishing"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet: the units are filed as sub-issues once the plan lands, and each gets its own board when its run starts."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2581,6 +4794,10 @@
         ],
         "source": "architecture.md §6.6, §11 unit 7",
         "link": "architecture.md#66-the-published-output-checks-build-publishing"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #9; its run has not started. It starts once #8 has landed."
       }
     },
     {
@@ -2593,10 +4810,13 @@
         "n": 8,
         "slug": "version-catalog",
         "blockedBy": [
-          {
-            "unit": 1
-          }
-        ]
+          3
+        ],
+        "issue": 10,
+        "dates": {
+          "created": "2026-12-06",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -2627,10 +4847,6 @@
           "link": "architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet: the units are filed as sub-issues once the plan lands, and each gets its own board when its run starts."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2689,6 +4905,10 @@
         ],
         "source": "architecture.md §6.2, §11 unit 8",
         "link": "architecture.md#62-the-version-catalog-gradlelibsversionstoml-build-catalog"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #10; its run has not started. It starts once #3 has landed."
       }
     },
     {
@@ -2701,13 +4921,14 @@
         "n": 9,
         "slug": "markers",
         "blockedBy": [
-          {
-            "unit": 1
-          },
-          {
-            "unit": 2
-          }
-        ]
+          3,
+          4
+        ],
+        "issue": 11,
+        "dates": {
+          "created": "2026-12-06",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "debt",
@@ -2738,10 +4959,6 @@
           "link": "architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet: the units are filed as sub-issues once the plan lands, and each gets its own board when its run starts."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2832,6 +5049,10 @@
         ],
         "source": "architecture.md §6.7, §11 unit 9",
         "link": "architecture.md#67-the-markers-markers-core-markers-core-commoncheck"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #11; its run has not started. It starts once #3 and #4 have landed."
       }
     },
     {
@@ -2844,19 +5065,16 @@
         "n": 10,
         "slug": "acceptance",
         "blockedBy": [
-          {
-            "unit": 5
-          },
-          {
-            "unit": 7
-          },
-          {
-            "unit": 8
-          },
-          {
-            "unit": 2
-          }
-        ]
+          7,
+          9,
+          10,
+          4
+        ],
+        "issue": 12,
+        "dates": {
+          "created": "2026-12-06",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "risk",
@@ -2887,10 +5105,6 @@
           "link": "architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet: the units are filed as sub-issues once the plan lands, and each gets its own board when its run starts."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2960,6 +5174,10 @@
         ],
         "source": "architecture.md §6.9, §11 unit 10",
         "link": "architecture.md#69-the-acceptance-tests-acceptance-tests"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #12; its run has not started. It starts once #7, #9, #10 and #4 have landed."
       }
     },
     {
@@ -2972,13 +5190,14 @@
         "n": 11,
         "slug": "project-site",
         "blockedBy": [
-          {
-            "unit": 3
-          },
-          {
-            "unit": 4
-          }
-        ]
+          5,
+          6
+        ],
+        "issue": 13,
+        "dates": {
+          "created": "2026-12-06",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -3000,10 +5219,6 @@
           "link": "architecture.md#611-the-project-site-website-docsbrand-docsdokkastyles-githubworkflowspagesyml"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet: the units are filed as sub-issues once the plan lands, and each gets its own board when its run starts."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3059,6 +5274,10 @@
         ],
         "source": "architecture.md §6.11, §11 unit 11",
         "link": "architecture.md#611-the-project-site-website-docsbrand-docsdokkastyles-githubworkflowspagesyml"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #13; its run has not started. It starts once #5 and #6 have landed."
       }
     },
     {
@@ -3071,40 +5290,23 @@
         "n": 12,
         "slug": "first-release",
         "blockedBy": [
-          {
-            "unit": 1
-          },
-          {
-            "unit": 2
-          },
-          {
-            "unit": 3
-          },
-          {
-            "unit": 4
-          },
-          {
-            "unit": 5
-          },
-          {
-            "unit": 6
-          },
-          {
-            "unit": 7
-          },
-          {
-            "unit": 8
-          },
-          {
-            "unit": 9
-          },
-          {
-            "unit": 10
-          },
-          {
-            "unit": 11
-          }
-        ]
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "issue": 14,
+        "dates": {
+          "created": "2026-12-06",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -3127,10 +5329,6 @@
           "link": "architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet: the units are filed as sub-issues once the plan lands, and each gets its own board when its run starts."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3207,6 +5405,10 @@
         ],
         "source": "architecture.md §1, §9, §11 unit 12",
         "link": "architecture.md#11-decomposition"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #14; its run has not started. It starts once #3, #4, #5, #6, #7, #8, #9, #10, #11, #12 and #13 have landed."
       }
     },
     {
@@ -3514,7 +5716,20 @@
       }
     ],
     "source": "consequences.md",
-    "link": "consequences.md"
+    "link": "consequences.md",
+    "units": [
+      {
+        "unit": "repository-build",
+        "basis": "plan",
+        "summary": "The repository's own build, with nothing published: the wrapper, the two catalog files, an unpublished `build-logic` with five conventions and its tests, both version lines at `1.0.0-SNAPSHOT` and the root Dokka aggregate. The later units take its seams: the conventions' ids, the TestKit properties and lock, the `test` repositories and the version entries.",
+        "release": {
+          "bump": "none",
+          "nothingPublished": true
+        },
+        "source": "3-repository-build/consequences.md",
+        "link": "3-repository-build/consequences.md"
+      }
+    ]
   },
   "tests": null,
   "roadmap": null,

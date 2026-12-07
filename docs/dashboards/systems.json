@@ -1,6 +1,6 @@
 {
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "systems": [
     {
       "slug": "spartanlabsbuildframework",
@@ -8,23 +8,28 @@
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "The organization's build logic for JVM libraries, planned: three Gradle convention plugins, a version catalog and the organization's markers, published to Maven Central.",
+      "function": "The organization's build logic for JVM libraries: its own build and the catalog file are built; three Gradle convention plugins, the published version catalog and the organization's markers, published to Maven Central, are planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "docs/issue-1-jvm-build-framework", "sha": "3cc91df", "date": "2026-12-06T22:36:10Z"},
-      "lastAmended": {"issue": 1, "sha": "3cc91df"},
+      "asIs": {"ref": "feat/issue-3-repository-build", "sha": "ba4c852", "date": "2026-12-07T03:51:38Z"},
+      "lastAmended": {"issue": 3, "sha": "ba4c852"},
       "board": "index.html",
-      "dsl": "workspace.dsl"
+      "dsl": "workspace.dsl",
+      "partPaths": {
+        "repo.cat.module": [
+          "build-catalog/"
+        ]
+      }
     },
     {
       "slug": "repository-build",
       "name": "Repository build",
       "kind": "system",
       "parent": null,
-      "status": "planned",
-      "function": "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic and the root scripts.",
+      "status": "built",
+      "function": "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with its five conventions, and the root scripts.",
       "paths": [
         "build-logic/",
         "settings.gradle.kts",
@@ -36,15 +41,15 @@
       },
       "c4": {
         "workspace.dsl": "repo.rb"
-      }
+      }, "asIs": {"ref": "feat/issue-3-repository-build", "sha": "ba4c852", "date": "2026-12-07T03:51:38Z"}, "lastAmended": {"issue": 3, "sha": "ba4c852"}
     },
     {
       "slug": "version-catalog",
       "name": "Version catalog",
       "kind": "system",
       "parent": null,
-      "status": "planned",
-      "function": "The single source of every version the conventions use, published as a Gradle version catalog with the framework's three plugins at the release version.",
+      "status": "built",
+      "function": "The single source of every version the conventions use: the catalog file gradle/libs.versions.toml, read as libs by this repository's build; its publication as a Gradle version catalog, with the framework's three plugins at the release version, is planned.",
       "paths": [
         "build-catalog/",
         "gradle/libs.versions.toml"
@@ -55,7 +60,7 @@
       },
       "c4": {
         "workspace.dsl": "repo.cat"
-      }
+      }, "asIs": {"ref": "feat/issue-3-repository-build", "sha": "ba4c852", "date": "2026-12-07T03:51:38Z"}, "lastAmended": {"issue": 3, "sha": "ba4c852"}
     },
     {
       "slug": "base-plugin",
