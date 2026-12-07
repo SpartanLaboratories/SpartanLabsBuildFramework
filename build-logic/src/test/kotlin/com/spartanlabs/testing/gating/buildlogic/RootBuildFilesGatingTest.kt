@@ -1,0 +1,164 @@
+package com.spartanlabs.testing.gating.buildlogic
+
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
+import com.spartanlabs.testing.support.buildlogic.readRepositoryFile
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.StringReader
+import java.util.Properties
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import org.junit.jupiter.api.Test as JUnitTest
+//endregion
+
+/**
+ * Gating tests - the root files: `gradle.properties` declares the group, the two version lines and the build's
+ * switches; the wrapper names Gradle 9.7.1 with a checksum; the root settings include build-logic alone, name the root
+ * project, never name the Gradle Plugin Portal and resolve from Maven Central alone, failing on a project repository;
+ * the root script's `check` runs build-logic's and its Dokka aggregate has the repository's name, no module version,
+ * `failOnWarning`, the organization's theme and footer; the root settings import `buildLibs`, and build-logic's both
+ * catalog files; `.gitignore` keeps the `build` directories under `src/main` and `src/test`; `.gitattributes` keeps
+ * `gradlew` at LF, batch files at CRLF and the jar binary.
+ */
+class RootBuildFilesGatingTest {
+
+    //language=RegExp
+    private val versionLine = Regex("""\d+\.\d+\.\d+(-SNAPSHOT)?""")
+
+    private fun properties(path: String): Properties =
+        Properties().apply { load(StringReader(readRepositoryFile(path))) }
+
+    @JUnitTest
+    fun `gradle properties declares the group and the two version lines`() {
+        val properties = properties("gradle.properties")
+
+        assertEquals("io.github.spartanlaboratories", properties.getProperty("group"))
+        listOf("version", "markersVersion").forEach { key ->
+            val value = properties.getProperty(key).orEmpty()
+            assertTrue(versionLine.matches(value), "$key=$value is not Major.Feature.MinorChange with an optional -SNAPSHOT")
+        }
+    }
+
+    @JUnitTest
+    fun `gradle properties sets the build's switches`() {
+        val properties = properties("gradle.properties")
+
+        assertEquals("false", properties.getProperty("kotlin.stdlib.default.dependency"))
+        assertEquals("true", properties.getProperty("org.gradle.configuration-cache"))
+        assertEquals("false", properties.getProperty("org.gradle.java.installations.auto-download"))
+        assertEquals("V2Enabled", properties.getProperty("org.jetbrains.dokka.experimental.gradle.pluginMode"))
+        assertEquals("true", properties.getProperty("org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn"))
+    }
+
+    @JUnitTest
+    fun `the wrapper names Gradle 9_7_1 and a distribution checksum`() {
+        val properties = properties("gradle/wrapper/gradle-wrapper.properties")
+
+        assertTrue(properties.getProperty("distributionUrl").orEmpty().endsWith("/gradle-9.7.1-bin.zip"))
+        assertTrue(properties.getProperty("distributionSha256Sum").orEmpty().isNotBlank())
+    }
+
+    @JUnitTest
+    fun `the root settings include build-logic alone and name the root project`() {
+        val settings = readRepositoryFile("settings.gradle.kts")
+
+        assertEquals(
+            listOf("build-logic"),
+            //language=RegExp
+            Regex("""includeBuild\("([^"]+)"\)""").findAll(settings).map { it.groupValues[1] }.toList(),
+        )
+        //language=RegExp
+        assertTrue(Regex("""rootProject\.name\s*=\s*"SpartanLabsBuildFramework"""").containsMatchIn(settings))
+    }
+
+    @JUnitTest
+    fun `the root settings name no Gradle Plugin Portal`() {
+        assertFalse("gradlePluginPortal()" in readRepositoryFile("settings.gradle.kts"))
+    }
+
+    @JUnitTest
+    fun `the root settings fail on a project repository and resolve from Maven Central alone`() {
+        val settings = readRepositoryFile("settings.gradle.kts")
+
+        //language=RegExp
+        assertTrue(Regex("""repositoriesMode\s*=\s*RepositoriesMode\.FAIL_ON_PROJECT_REPOS""").containsMatchIn(settings))
+        // The body of each repositories { } block: pluginManagement's, then dependencyResolutionManagement's. The
+        // pattern ends at the first closing brace; neither block nests one.
+        //language=RegExp
+        val repositoryBlocks = Regex("""repositories\s*\{([^}]*)}""").findAll(settings).map { it.groupValues[1].trim() }.toList()
+        assertEquals(listOf("mavenCentral()", "mavenCentral()"), repositoryBlocks)
+    }
+
+    @JUnitTest
+    fun `the root check depends on build-logic's check`() {
+        assertTrue(
+            //language=RegExp
+            Regex("""tasks\.named\("check"\)\s*\{\s*dependsOn\(gradle\.includedBuild\("build-logic"\)\.task\(":check"\)\)""")
+                .containsMatchIn(readRepositoryFile("build.gradle.kts")),
+        )
+    }
+
+    @JUnitTest
+    fun `the root Dokka aggregate has the repository's name, no module version, failOnWarning, the theme and the footer`() {
+        val build = readRepositoryFile("build.gradle.kts")
+
+        listOf(
+            """moduleName.set("SpartanLabsBuildFramework")""",
+            "moduleVersion.unsetConvention()",
+            "dokkaPublications.configureEach { failOnWarning.set(true) }",
+            """customStyleSheets.from(file("docs/dokka/styles/dokka-styles.css"))""",
+            """customAssets.from(file("docs/brand/spartan-laboratories-logo.png"))""",
+            """footerMessage.set("&copy; 2026 Spartan Laboratories")""",
+        ).forEach { assertTrue(it in build, it) }
+    }
+
+    @JUnitTest
+    fun `gitignore keeps the build directories under src main and src test`() {
+        val lines = readRepositoryFile(".gitignore").lines().map(String::trim)
+
+        val ignored = lines.indexOf("build/")
+        assertTrue(ignored >= 0, "build/ is not ignored")
+        listOf("!**/src/main/**/build/", "!**/src/test/**/build/").forEach { negation ->
+            assertTrue(lines.indexOf(negation) > ignored, "$negation does not follow build/")
+        }
+    }
+
+    @JUnitTest
+    fun `gitattributes keeps gradlew at LF, batch files at CRLF and the jar binary`() {
+        val lines = readRepositoryFile(".gitattributes").lines().map(String::trim)
+
+        listOf("gradlew text eol=lf", "*.bat text eol=crlf", "*.jar binary").forEach { assertTrue(it in lines, it) }
+    }
+
+    @JUnitTest
+    fun `the root settings import gradle build versions as buildLibs`() {
+        assertTrue(
+            //language=RegExp
+            Regex("""create\("buildLibs"\)\s*\{\s*from\(files\("gradle/build\.versions\.toml"\)\)""")
+                .containsMatchIn(readRepositoryFile("settings.gradle.kts")),
+        )
+    }
+
+    @JUnitTest
+    fun `build-logic's settings import libs and buildLibs from the two catalog files`() {
+        val settings = readRepositoryFile("build-logic/settings.gradle.kts")
+
+        assertTrue(
+            //language=RegExp
+            Regex("""create\("libs"\)\s*\{\s*from\(files\("\.\./gradle/libs\.versions\.toml"\)\)""").containsMatchIn(settings),
+        )
+        assertTrue(
+            //language=RegExp
+            Regex("""create\("buildLibs"\)\s*\{\s*from\(files\("\.\./gradle/build\.versions\.toml"\)\)""")
+                .containsMatchIn(settings),
+        )
+    }
+}

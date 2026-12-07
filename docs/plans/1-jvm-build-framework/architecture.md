@@ -234,6 +234,12 @@ which stay in KotlinBottools. There is no release workflow: a release goes throu
 
 ## 5. The repository's layout
 
+> **Corrected 2026-12-06 (#3 as built):** the root `build.gradle.kts` holds more than the aggregate and the plugin
+> classpath. It also applies `base`, and its `check` depends on `build-logic`'s `check`
+> (`tasks.named("check") { dependsOn(gradle.includedBuild("build-logic").task(":check")) }`), so the root `check` runs
+> `build-logic`'s tests. See
+> [`3-repository-build/final-implementation.md`](3-repository-build/final-implementation.md#build-skeleton).
+
 ```
 SpartanLabsBuildFramework/
   settings.gradle.kts        includes build-logic and the modules; Maven Central only

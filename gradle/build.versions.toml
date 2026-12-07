@@ -1,0 +1,7 @@
+# The versions only this repository's build needs. This file is never published; the framework's conventions take
+# their versions from libs.versions.toml.
+
+[libraries]
+# Versionless: the JUnit BOM of libs.versions.toml manages both.
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }

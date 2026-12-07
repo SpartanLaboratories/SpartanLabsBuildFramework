@@ -31,7 +31,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);p
 .page{max-width:1280px;margin:0 auto}
 a{color:inherit}
 code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere;background:var(--surface-2);border:1px solid var(--hair);padding:1px 4px;border-radius:3px}
-/* the code label (GUIDANCE.md §12, "Code"; dashboards-skill/42): every inline code drawn as a label of its own,
+/* the code label (GUIDANCE.md §12, "Code"): every inline code drawn as a label of its own,
    in both themes, at normal weight inside bold text; inside a chip, a pill, a tile, a badge or a tag (a label or a figure already: each
    class carries its type word, a tag's a whole part of the class, so .stage, .outage and .tags are not taken) it stays plain mono text */
 :is(b,strong,.name,.nm,dt,th) code{font-weight:400}
@@ -381,9 +381,9 @@ pre.dsl .c{color:var(--muted)} pre.dsl .k{color:var(--server);font-weight:600} p
 /* a bug is a label, not an outcome: neutral, told by its ▲ and its word (no status colour, GUIDANCE.md §1) */
 .badge.bug::before{content:"▲ ";color:var(--ink-2)}
 /* a tracking issue's chain on the roadmap (GUIDANCE.md §5): units landed of all units, and its units as a StepBar on a line of its own under
-   the roadmap item (dashboards-skill/54) */
+   the roadmap item */
 .chainprog{display:inline-flex;align-items:center;gap:6px;font:11px var(--mono);color:var(--ink-2);white-space:nowrap}
-/* The StepBar (nomenclature/ui.md, StepBar; dashboards-skill/54): the steps of a sequence in order, each a chevron with its name inside,
+/* The StepBar (docs/nomenclature/ui.md in SpartanUI, StepBar): the steps of a sequence in order, each a chevron with its name inside,
    done, current or to come. An ordered list, the current step aria-current="step", each step's state said in words to a screen reader
    (.sb-st). It stands on a line of its own and wraps inside itself at phone width, never widening the board; a long name wraps inside its
    chevron. Done: solid, the strong neutral with a faint wash; current: solid, in ink and bold; to come: dashed and muted. Each chevron is
@@ -726,7 +726,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 .syscard .meta span{font:11px var(--mono);padding:3px 6px;border:1px solid var(--line);border-radius:3px;color:var(--ink-2)}
 .syscard .meta .role,.legend .role{font:700 10px/1.2 var(--mono);letter-spacing:.04em;color:var(--ink);padding:2px 5px;border:1px solid var(--ink-2);border-radius:3px}
 .syscard .st{font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-/* the Systems tab's visibility groups and its panels (dashboards-skill/35): a group heading named by its visibility chip, a neutral ramp from
+/* the Systems tab's visibility groups and its panels (GUIDANCE.md §1, "Visibility"; system/RULES.md §3): a group heading named by its visibility chip, a neutral ramp from
    near (internal · repo, faint) to far (public, full ink), as a dependency's locality; a system with parts is a panel, its parts inside it */
 .sysgroup{margin:14px 0 6px;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #syscards>.sysgroup:first-child{margin-top:0}
@@ -778,7 +778,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
        label (<span class="ck">) then its value, which a wide screen shows in the right half beside the intro (GUIDANCE.md §6, "The header") -->
   <div class="crumbs">SpartanLabsBuildFramework</div>
   <h1>SpartanLabsBuildFramework</h1>
-  <p class="function">The organization's build logic for JVM libraries, as planned: three Gradle convention plugins, a version catalog and the organization's markers, published to Maven Central, with this repository's own build, test modules, continuous integration and project site. Nothing is built yet: every system is drawn dashed.</p>
+  <p class="function">The organization's build logic for JVM libraries. Built: this repository's own build (the included build-logic with five conventions, and the root scripts) and the version catalog's file. Planned, drawn dashed: three Gradle convention plugins, the published version catalog and the organization's markers, published to Maven Central, with the test modules, continuous integration and the project site.</p>
   <div class="chips">
     <span class="chip"><span class="ck">systems</span> <b id="sys-count">…</b></span>
     <!-- fill: the as-is stamp, the last amendment and the "written at" mark are drawn from state.json (the state block below;
@@ -842,6 +842,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <h2>Threads and processes across systems</h2>
     <p class="lede">One column per system that starts a thread or a child process. Click one for details. <!-- fill: one .tside per system that starts anything; one .thread per thread or process, data-t a key of MODEL.threads and data-sys the owning system's slug. A thread is drawn planned from the data: while its system (MODEL.threads sys) is planned in the registry, or the DSL element its part names is Planned; never a hand-written class. A system that starts nothing gets no column; say so in a note when it matters (e.g. "runs on the caller's threads"). --></p>
     <div class="threads">
+      <div class="tside"><h3><span class="sw" data-sys="repository-build"></span>Repository build <small>built</small></h3>
+        <div class="thread" data-sys="repository-build" data-t="test-jvms" tabindex="0" role="button"><span class="n">test JVMs <span class="k">process</span></span><span class="r">one per Test task of build-logic (gatingTest, componentTest, deterministicTest, test), with no ORG_GRADLE_PROJECT_ variable in its environment</span></div>
+      </div>
       <div class="tside"><h3><span class="sw" data-sys="test-harness"></span>Test harness <small>planned</small></h3>
         <div class="thread" data-sys="test-harness" data-t="nested-build" tabindex="0" role="button"><span class="n">nested build <span class="k">process</span></span><span class="pill planned">planned</span><span class="r">a sample build a test starts through TestKit, one at a time</span></div>
       </div>
@@ -885,9 +888,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <h2>Lifecycles across systems</h2>
     <p class="lede">Lifecycles that span systems, from source to a release, and each system's version line. <!-- fill: cards are examples of shape; keep what the repository has. Phase classes ph1 / ph2 / ph3 are first / middle / last phase; name them in the legend. A row about one system starts with its swatch (<span class="sw" data-sys="slug">). --></p>
     <div class="lgrid">
-      <div class="card" data-part="sys:repository-build"><h3>Source to the first release <small>as planned</small></h3>
-        <ol class="steps"><li class="ph1">source</li><li class="ph1">build-logic</li><li class="ph2">tests by set</li><li class="ph2">nested builds</li><li class="ph2">acceptance from a file repository</li><li class="ph3">sign</li><li class="ph3">Maven Central</li></ol>
-        <div class="callout ph3"><b>One release, both lines</b> — every build is 1.0.0-SNAPSHOT until every unit has landed; the last unit releases both lines at 1.0.0 together, in one invocation over the five published modules.</div></div>
+      <div class="card"><h3>Source to the first release <small>built to the tests by set</small></h3>
+        <ol class="steps"><li class="ph1">source</li><li class="ph1">build-logic</li><li class="ph2">tests by set</li><li class="ph2" data-part="sys:test-harness">nested builds</li><li class="ph2" data-part="sys:acceptance-tests">acceptance from a file repository</li><li class="ph3" data-part="sys:publishing-plugin">sign</li><li class="ph3" data-part="sys:publishing-plugin">Maven Central</li></ol>
+        <div class="callout ph3"><b>One release, both lines</b> — both lines stand at 1.0.0-SNAPSHOT in gradle.properties (version and markersVersion); the first release, planned, takes both to 1.0.0 together, in one invocation over the five published modules.</div></div>
       <div class="card ph3"><h3>Version lines <small>two, as planned</small></h3>
         <table class="tbl"><thead><tr><th>Line</th><th>Systems</th><th>Moves by</th></tr></thead><tbody>
           <tr data-part="sys:base-plugin"><td>framework</td><td><span class="sw" data-sys="base-plugin"></span>Base plugin, <span class="sw" data-sys="jvm-library-plugin"></span>JVM library plugin, <span class="sw" data-sys="publishing-plugin"></span>Publishing plugin, <span class="sw" data-sys="published-output-checks"></span>Published-output checks, <span class="sw" data-sys="version-catalog"></span>Version catalog</td><td>released together; from 1.0.0 versioned by what a release does to the Stable Core surface</td></tr>
@@ -914,8 +917,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   <div class="guarantee-cards">
     <div class="guarantee-card"><h3>Failure model</h3>
       <table class="gtbl"><tbody>
-        <tr data-part="sys:repository-build"><th><span class="sw" data-sys="repository-build"></span>Repository build</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:version-catalog"><th><span class="sw" data-sys="version-catalog"></span>Version catalog</th><td>planned — nothing built yet</td></tr>
+        <tr data-part="sys:repository-build"><th><span class="sw" data-sys="repository-build"></span>Repository build</th><td>A build fails rather than warns: a repository a project declares (FAIL_ON_PROJECT_REPOS), a test-set task that runs no test, a Dokka warning (failOnWarning), and a test set declared twice or a set task's name already taken (InvalidUserDataException). Nothing is retried.</td></tr>
+        <tr data-part="sys:version-catalog"><th><span class="sw" data-sys="version-catalog"></span>Version catalog</th><td>A data file: nothing of its own fails or retries. build-logic's gating CatalogsGatingTest fails the build when its aliases or their ids change, or when the constants generated from it differ from it.</td></tr>
         <tr data-part="sys:base-plugin"><th><span class="sw" data-sys="base-plugin"></span>Base plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:jvm-library-plugin"><th><span class="sw" data-sys="jvm-library-plugin"></span>JVM library plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:publishing-plugin"><th><span class="sw" data-sys="publishing-plugin"></span>Publishing plugin</th><td>planned — nothing built yet</td></tr>
@@ -928,8 +931,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       </tbody></table></div>
     <div class="guarantee-card"><h3>Extension points</h3>
       <table class="gtbl"><tbody>
-        <tr data-part="sys:repository-build"><th><span class="sw" data-sys="repository-build"></span>Repository build</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:version-catalog"><th><span class="sw" data-sys="version-catalog"></span>Version catalog</th><td>planned — nothing built yet</td></tr>
+        <tr data-part="sys:repository-build"><th><span class="sw" data-sys="repository-build"></span>Repository build</th><td>None for a consumer: build-logic is an included build, never published, so its five conventions and the testSets { declare(…) } extension serve this repository's modules alone. No tier is marked.</td></tr>
+        <tr data-part="sys:version-catalog"><th><span class="sw" data-sys="version-catalog"></span>Version catalog</th><td>None built: the file's header states that every alias name is part of the published catalog's API, and that module is planned. No tier is marked.</td></tr>
         <tr data-part="sys:base-plugin"><th><span class="sw" data-sys="base-plugin"></span>Base plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:jvm-library-plugin"><th><span class="sw" data-sys="jvm-library-plugin"></span>JVM library plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:publishing-plugin"><th><span class="sw" data-sys="publishing-plugin"></span>Publishing plugin</th><td>planned — nothing built yet</td></tr>
@@ -940,10 +943,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr data-part="sys:continuous-integration"><th><span class="sw" data-sys="continuous-integration"></span>Continuous integration</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:project-site"><th><span class="sw" data-sys="project-site"></span>Project site</th><td>planned — nothing built yet</td></tr>
       </tbody></table></div>
-    <div class="guarantee-card"><h3>Test sets <small>0 classes</small></h3>
+    <div class="guarantee-card"><h3>Test sets <small>14 classes · 100 tests</small></h3>
       <table class="gtbl"><tbody>
-        <tr data-part="sys:repository-build"><th><span class="sw" data-sys="repository-build"></span>Repository build</th><td>planned — no tests yet</td></tr>
-        <tr data-part="sys:version-catalog"><th><span class="sw" data-sys="version-catalog"></span>Version catalog</th><td>planned — no tests yet</td></tr>
+        <tr data-part="sys:repository-build"><th><span class="sw" data-sys="repository-build"></span>Repository build</th><td>build-logic: gating 6 classes, 33 tests · component 6, 57 · deterministic 2, 10. Report: build/reports/tests/index.html, from <code>./gradlew :build-logic:test</code>.</td></tr>
+        <tr data-part="sys:version-catalog"><th><span class="sw" data-sys="version-catalog"></span>Version catalog</th><td>no tests of its own: build-logic's gating CatalogsGatingTest (7 tests) checks the file.</td></tr>
         <tr data-part="sys:base-plugin"><th><span class="sw" data-sys="base-plugin"></span>Base plugin</th><td>planned — no tests yet</td></tr>
         <tr data-part="sys:jvm-library-plugin"><th><span class="sw" data-sys="jvm-library-plugin"></span>JVM library plugin</th><td>planned — no tests yet</td></tr>
         <tr data-part="sys:publishing-plugin"><th><span class="sw" data-sys="publishing-plugin"></span>Publishing plugin</th><td>planned — no tests yet</td></tr>
@@ -956,8 +959,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       </tbody></table></div>
     <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
       <table class="gtbl"><tbody>
-        <tr data-part="sys:repository-build"><th><span class="sw" data-sys="repository-build"></span>Repository build</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:version-catalog"><th><span class="sw" data-sys="version-catalog"></span>Version catalog</th><td>planned — nothing built yet</td></tr>
+        <tr data-part="sys:repository-build"><th><span class="sw" data-sys="repository-build"></span>Repository build</th><td>Unpublished and unversioned: build-logic sets no group. The repository's two lines stand at 1.0.0-SNAPSHOT (version, markersVersion). Gradle 9.7.1 wrapper; JDK 21 toolchain, never downloaded. <span class="gap">No ABI dump: nothing is published.</span></td></tr>
+        <tr data-part="sys:version-catalog"><th><span class="sw" data-sys="version-catalog"></span>Version catalog</th><td>Kotlin 2.5.0, Dokka 2.3.0, detekt 2.0.0-alpha.7, the validator 0.18.2, the publishing plugin 0.37.0, JUnit 5.14.5, logback 1.6.8. Unpublished: its release with the framework line's version is planned.</td></tr>
         <tr data-part="sys:base-plugin"><th><span class="sw" data-sys="base-plugin"></span>Base plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:jvm-library-plugin"><th><span class="sw" data-sys="jvm-library-plugin"></span>JVM library plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:publishing-plugin"><th><span class="sw" data-sys="publishing-plugin"></span>Publishing plugin</th><td>planned — nothing built yet</td></tr>
@@ -970,8 +973,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       </tbody></table></div>
     <div class="guarantee-card"><h3>Thread safety</h3>
       <table class="gtbl"><tbody>
-        <tr data-part="sys:repository-build"><th><span class="sw" data-sys="repository-build"></span>Repository build</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:version-catalog"><th><span class="sw" data-sys="version-catalog"></span>Version catalog</th><td>planned — nothing built yet</td></tr>
+        <tr data-part="sys:repository-build"><th><span class="sw" data-sys="repository-build"></span>Repository build</th><td>The tasks that start nested builds share one TestKit home behind the build service testKitHomeLock, one permit, so Gradle runs them one at a time. Configuration cache on.</td></tr>
+        <tr data-part="sys:version-catalog"><th><span class="sw" data-sys="version-catalog"></span>Version catalog</th><td>Nothing runs: a data file Gradle reads.</td></tr>
         <tr data-part="sys:base-plugin"><th><span class="sw" data-sys="base-plugin"></span>Base plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:jvm-library-plugin"><th><span class="sw" data-sys="jvm-library-plugin"></span>JVM library plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:publishing-plugin"><th><span class="sw" data-sys="publishing-plugin"></span>Publishing plugin</th><td>planned — nothing built yet</td></tr>
@@ -984,8 +987,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       </tbody></table></div>
     <div class="guarantee-card"><h3>Resources to close</h3>
       <table class="gtbl"><tbody>
-        <tr data-part="sys:repository-build"><th><span class="sw" data-sys="repository-build"></span>Repository build</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:version-catalog"><th><span class="sw" data-sys="version-catalog"></span>Version catalog</th><td>planned — nothing built yet</td></tr>
+        <tr data-part="sys:repository-build"><th><span class="sw" data-sys="repository-build"></span>Repository build</th><td>Nothing a consumer closes. Gradle releases the testKitHomeLock permit after each task; each publish…ToTestRepository task first deletes the module's test repository (deleteTestRepository).</td></tr>
+        <tr data-part="sys:version-catalog"><th><span class="sw" data-sys="version-catalog"></span>Version catalog</th><td>None: a data file.</td></tr>
         <tr data-part="sys:base-plugin"><th><span class="sw" data-sys="base-plugin"></span>Base plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:jvm-library-plugin"><th><span class="sw" data-sys="jvm-library-plugin"></span>JVM library plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:publishing-plugin"><th><span class="sw" data-sys="publishing-plugin"></span>Publishing plugin</th><td>planned — nothing built yet</td></tr>
@@ -998,8 +1001,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       </tbody></table></div>
     <div class="guarantee-card"><h3>On your classpath</h3>
       <table class="gtbl"><tbody>
-        <tr data-part="sys:repository-build"><th><span class="sw" data-sys="repository-build"></span>Repository build</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:version-catalog"><th><span class="sw" data-sys="version-catalog"></span>Version catalog</th><td>planned — nothing built yet</td></tr>
+        <tr data-part="sys:repository-build"><th><span class="sw" data-sys="repository-build"></span>Repository build</th><td>Nothing: unpublished. build-logic's own classpath holds the plugin markers of the Kotlin JVM plugin, Dokka, detekt, the validator and the publishing plugin, at the catalog's versions.</td></tr>
+        <tr data-part="sys:version-catalog"><th><span class="sw" data-sys="version-catalog"></span>Version catalog</th><td>Nothing yet: its publication is planned. To this repository's build it gives the plugin versions build-logic depends on.</td></tr>
         <tr data-part="sys:base-plugin"><th><span class="sw" data-sys="base-plugin"></span>Base plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:jvm-library-plugin"><th><span class="sw" data-sys="jvm-library-plugin"></span>JVM library plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:publishing-plugin"><th><span class="sw" data-sys="publishing-plugin"></span>Publishing plugin</th><td>planned — nothing built yet</td></tr>
@@ -1016,28 +1019,28 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <section class="context">
   <h2>Context</h2>
   <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-06</small></h3>
+    <div class="card"><h3>Roadmap <small>1 item · 12 issues · 2026-12-07</small></h3>
       <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue · its units are filed once its plan lands</small> <span class="chainprog" data-landed="0" data-total="12"><span data-unit="todo">The repository's own build</span><span data-unit="todo">The TestKit harness</span><span data-unit="todo">Continuous integration</span><span data-unit="todo">The base plugin</span><span data-unit="todo">The JVM library plugin</span><span data-unit="todo">The publishing plugin: publication and API documentation</span><span data-unit="todo">The published-output checks</span><span data-unit="todo">The published version catalog</span><span data-unit="todo">The markers module</span><span data-unit="todo">The acceptance tests</span><span data-unit="todo">The project site</span><span data-unit="todo">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
+        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue · 12 units, #3 to #14</small> <span class="chainprog" data-landed="0" data-total="12"><span data-unit="current">The repository's own build</span><span data-unit="todo">The TestKit harness</span><span data-unit="todo">Continuous integration</span><span data-unit="todo">The base plugin</span><span data-unit="todo">The JVM library plugin</span><span data-unit="todo">The publishing plugin: publication and API documentation</span><span data-unit="todo">The published-output checks</span><span data-unit="todo">The published version catalog</span><span data-unit="todo">The markers module</span><span data-unit="todo">The acceptance tests</span><span data-unit="todo">The project site</span><span data-unit="todo">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
           <ul class="issues">
-            <li><span>1. The repository's own build</span><span class="tags"><span class="badge pln">planned</span></span></li>
-            <li><span>2. The TestKit harness</span><span class="tags"><span class="badge pln">planned</span></span></li>
-            <li><span>3. Continuous integration</span><span class="tags"><span class="badge pln">planned</span></span></li>
-            <li><span>4. The base plugin</span><span class="tags"><span class="badge pln">planned</span></span></li>
-            <li><span>5. The JVM library plugin</span><span class="tags"><span class="badge pln">planned</span></span></li>
-            <li><span>6. The publishing plugin: publication and API documentation</span><span class="tags"><span class="badge pln">planned</span></span></li>
-            <li><span>7. The published-output checks</span><span class="tags"><span class="badge pln">planned</span></span></li>
-            <li><span>8. The published version catalog</span><span class="tags"><span class="badge pln">planned</span></span></li>
-            <li><span>9. The markers module</span><span class="tags"><span class="badge pln">planned</span></span></li>
-            <li><span>10. The acceptance tests</span><span class="tags"><span class="badge pln">planned</span></span></li>
-            <li><span>11. The project site</span><span class="tags"><span class="badge pln">planned</span></span></li>
-            <li><span>12. The first release</span><span class="tags"><span class="badge pln">planned</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/3" target="_blank" rel="noopener">#3</a><span><a data-board="3">The repository's own build</a></span><span class="tags"><span class="badge" data-sys="repository-build">Repository build</span><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/4" target="_blank" rel="noopener">#4</a><span><a data-board="4">The TestKit harness</a></span><span class="tags"><span class="badge" data-sys="test-harness">Test harness</span><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/5" target="_blank" rel="noopener">#5</a><span><a data-board="5">Continuous integration</a></span><span class="tags"><span class="badge" data-sys="continuous-integration">Continuous integration</span><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/6" target="_blank" rel="noopener">#6</a><span><a data-board="6">The base plugin</a></span><span class="tags"><span class="badge" data-sys="base-plugin">Base plugin</span><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/7" target="_blank" rel="noopener">#7</a><span><a data-board="7">The JVM library plugin</a></span><span class="tags"><span class="badge" data-sys="jvm-library-plugin">JVM library plugin</span><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8" target="_blank" rel="noopener">#8</a><span><a data-board="8">The publishing plugin: publication and API documentation</a></span><span class="tags"><span class="badge" data-sys="publishing-plugin">Publishing plugin</span><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/9" target="_blank" rel="noopener">#9</a><span><a data-board="9">The published-output checks</a></span><span class="tags"><span class="badge" data-sys="published-output-checks">Published-output checks</span><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/10" target="_blank" rel="noopener">#10</a><span><a data-board="10">The published version catalog</a></span><span class="tags"><span class="badge" data-sys="version-catalog">Version catalog</span><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/11" target="_blank" rel="noopener">#11</a><span><a data-board="11">The markers module</a></span><span class="tags"><span class="badge" data-sys="markers">Markers</span><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">The acceptance tests</a></span><span class="tags"><span class="badge" data-sys="acceptance-tests">Acceptance tests</span><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/13" target="_blank" rel="noopener">#13</a><span><a data-board="13">The project site</a></span><span class="tags"><span class="badge" data-sys="project-site">Project site</span><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14" target="_blank" rel="noopener">#14</a><span><a data-board="14">The first release</a></span><span class="tags"><span class="badge">open</span></span></li>
           </ul></li>
       </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>0 open · 2026-12-06</small></h3>
-      <p class="note">None: the one open issue, #1, is the roadmap's.</p></div>
+    <div class="card"><h3>Unscheduled issues <small>9 open · 2026-12-07</small></h3>
+      <ul class="issues"><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/15" target="_blank" rel="noopener">#15</a><span><a data-board="15">The multiplatform library plugin</a></span><span class="tags"><span class="badge">open</span></span></li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/16" target="_blank" rel="noopener">#16</a><span><a data-board="16">An umbrella module that bundles the plugins</a></span><span class="tags"><span class="badge">open</span></span></li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/17" target="_blank" rel="noopener">#17</a><span><a data-board="17">The root of a multi-module library</a></span><span class="tags"><span class="badge">open</span></span></li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/18" target="_blank" rel="noopener">#18</a><span><a data-board="18">A settings plugin</a></span><span class="tags"><span class="badge">open</span></span></li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/19" target="_blank" rel="noopener">#19</a><span><a data-board="19">The Kotlin Gradle plugin's own ABI validation</a></span><span class="tags"><span class="badge">open</span></span></li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/20" target="_blank" rel="noopener">#20</a><span><a data-board="20">JavaScript and Wasm targets for the markers</a></span><span class="tags"><span class="badge">open</span></span></li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/21" target="_blank" rel="noopener">#21</a><span><a data-board="21">Values shared by a library's modules</a></span><span class="tags"><span class="badge">open</span></span></li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/22" target="_blank" rel="noopener">#22</a><span><a data-board="22">The organization's Dokka theme shipped with the framework</a></span><span class="tags"><span class="badge">open</span></span></li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/23" target="_blank" rel="noopener">#23</a><span><a data-board="23">test-harness and acceptance-tests built by the latest release</a></span><span class="tags"><span class="badge">open</span></span></li></ul></div>
     <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs"><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md" target="_blank" rel="noopener">README</a></li><li><code>systems.json</code> — the registry this board is built from</li><li>Plans: <a data-issue="1">#1</a> — <a href="../plans/1-jvm-build-framework/architecture.md">its architecture</a>, which plans every system on this board</li><li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li></ul></div>
+      <ul class="docs"><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md" target="_blank" rel="noopener">README</a></li><li><code>systems.json</code> — the registry this board is built from</li><li>Plans: <a data-issue="1">#1</a> — <a href="../plans/1-jvm-build-framework/architecture.md">its architecture</a>, which plans every system on this board</li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/3" target="_blank" rel="noopener">#3</a> <a data-board="3">The repository's own build</a> — the issue board that built the repository build and the version catalog's file; <a href="../plans/1-jvm-build-framework/3-repository-build/final-implementation.md">as built</a>, <a href="../plans/1-jvm-build-framework/3-repository-build/consequences.md">its consequences and known gaps</a></li><li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li></ul></div>
   </div>
 </section>
 
@@ -1048,7 +1051,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <script type="application/json" id="systems">
 {
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "systems": [
     {
       "slug": "spartanlabsbuildframework",
@@ -1056,23 +1059,28 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "The organization's build logic for JVM libraries, planned: three Gradle convention plugins, a version catalog and the organization's markers, published to Maven Central.",
+      "function": "The organization's build logic for JVM libraries: its own build and the catalog file are built; three Gradle convention plugins, the published version catalog and the organization's markers, published to Maven Central, are planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "docs/issue-1-jvm-build-framework", "sha": "3cc91df", "date": "2026-12-06T22:36:10Z"},
-      "lastAmended": {"issue": 1, "sha": "3cc91df"},
+      "asIs": {"ref": "feat/issue-3-repository-build", "sha": "ba4c852", "date": "2026-12-07T03:51:38Z"},
+      "lastAmended": {"issue": 3, "sha": "ba4c852"},
       "board": "index.html",
-      "dsl": "workspace.dsl"
+      "dsl": "workspace.dsl",
+      "partPaths": {
+        "repo.cat.module": [
+          "build-catalog/"
+        ]
+      }
     },
     {
       "slug": "repository-build",
       "name": "Repository build",
       "kind": "system",
       "parent": null,
-      "status": "planned",
-      "function": "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic and the root scripts.",
+      "status": "built",
+      "function": "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with its five conventions, and the root scripts.",
       "paths": [
         "build-logic/",
         "settings.gradle.kts",
@@ -1084,15 +1092,15 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       },
       "c4": {
         "workspace.dsl": "repo.rb"
-      }
+      }, "asIs": {"ref": "feat/issue-3-repository-build", "sha": "ba4c852", "date": "2026-12-07T03:51:38Z"}, "lastAmended": {"issue": 3, "sha": "ba4c852"}
     },
     {
       "slug": "version-catalog",
       "name": "Version catalog",
       "kind": "system",
       "parent": null,
-      "status": "planned",
-      "function": "The single source of every version the conventions use, published as a Gradle version catalog with the framework's three plugins at the release version.",
+      "status": "built",
+      "function": "The single source of every version the conventions use: the catalog file gradle/libs.versions.toml, read as libs by this repository's build; its publication as a Gradle version catalog, with the framework's three plugins at the release version, is planned.",
       "paths": [
         "build-catalog/",
         "gradle/libs.versions.toml"
@@ -1103,7 +1111,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       },
       "c4": {
         "workspace.dsl": "repo.cat"
-      }
+      }, "asIs": {"ref": "feat/issue-3-repository-build", "sha": "ba4c852", "date": "2026-12-07T03:51:38Z"}, "lastAmended": {"issue": 3, "sha": "ba4c852"}
     },
     {
       "slug": "base-plugin",
@@ -1277,18 +1285,18 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "spartanlabsbuildframework",
   "version": null,
-  "asIs": {"ref": "docs/issue-1-jvm-build-framework", "sha": "3cc91df", "date": "2026-12-06T22:36:10Z"},
-  "lastAmended": {"issue": 1, "title": "JVM build framework: convention plugins, version catalog and the organization's markers", "sha": "3cc91df"},
-  "written": {"sha": "3cc91df6084a86622f7edd0001f31039bc9bb6bf"},
-  "consumers": {"computed": {"sha": "3cc91df", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-06T22:55:05Z", "scanned": {"read": 8, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": []}
+  "asIs": {"ref": "feat/issue-3-repository-build", "sha": "ba4c852", "date": "2026-12-07T03:51:38Z"},
+  "lastAmended": {"issue": 3, "title": "The repository's own build", "sha": "ba4c852"},
+  "written": {"sha": "ba4c85278147a27d8135a242c0f493d332d1d728"},
+  "consumers": {"computed": {"sha": "ba4c852", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-07T18:14:56Z", "scanned": {"read": 8, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": []}
 }
 </script>
 
 <!-- A verbatim copy of workspace.dsl (scripts/embed.js … dsl). -->
 <script type="text/plain" id="dsl">
 // SpartanLabsBuildFramework — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanLabsBuildFramework docs/issue-1-jvm-build-framework 3cc91df (2026-12-06). Every system is planned: nothing is built yet. Code is authoritative on any conflict.
-workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries, planned." {
+// As-is at SpartanLabsBuildFramework feat/issue-3-repository-build ba4c852 (2026-12-07). The repository build and the version catalog's file are built; every other system, and the catalog's module, is planned. Code is authoritative on any conflict.
+workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build is built, the published framework planned." {
 
     !identifiers hierarchical
 
@@ -1297,8 +1305,11 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         central = softwareSystem "Maven Central" "Where the framework's modules are published." "External"
         github = softwareSystem "GitHub" "Runs the workflows and serves the project site." "External"
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
-            rb = container "Repository build" "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic and the root scripts." "Included build · Gradle Kotlin DSL" "Planned"
-            cat = container "Version catalog" "The single source of every version the conventions use, published as a Gradle version catalog with the framework's three plugins at the release version." "Gradle version catalog · framework line" "Planned"
+            rb = container "Repository build" "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with its five conventions, and the root scripts." "Included build · Gradle Kotlin DSL"
+            cat = container "Version catalog" "The single source of every version the conventions use: the catalog file, read as libs; its publication as a Gradle version catalog is planned." "Gradle version catalog · framework line" {
+                file = component "Catalog file" "gradle/libs.versions.toml: the versions of the Kotlin JVM plugin, Dokka, detekt, the validator, the publishing plugin, the JUnit BOM, kotlin-test-junit5 and logback." "TOML" "Internal"
+                module = component "Catalog module" "build-catalog: publishes the file as a Gradle version catalog with the framework's three plugins at the release version." "Gradle version catalog · framework line" "Public,Planned"
+            }
             base = container "Base plugin" "Holds the settings that describe a library (spartanBuild) and applies the conventions that do not depend on the Kotlin target." "Gradle plugin · framework line" "Planned"
             jvm = container "JVM library plugin" "Makes a module a Kotlin/JVM library of the organization, on the base plugin." "Gradle plugin · framework line" "Planned"
             pub = container "Publishing plugin" "Publishes a library module to Maven Central with its API documentation, on the base plugin." "Gradle plugin · framework line" "Planned"
@@ -1309,15 +1320,16 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             ci = container "Continuous integration" "Runs the build, the API documentation job and the nested-build tests on every push and pull request to main." "GitHub Actions workflow" "Planned"
             site = container "Project site" "Publishes the landing page and the aggregated API reference at /api/." "Static site · GitHub Pages" "Planned"
         }
-        user -> repo.cat "Pins the framework's version through (planned)"
+        user -> repo.cat.module "Pins the framework's version through (planned)"
         user -> repo.jvm "Applies (planned)"
         user -> repo.pub "Applies (planned)"
         user -> repo.mk "Annotates its seams with (planned)"
         repo.jvm -> repo.base "Depends on and applies (planned)"
         repo.pub -> repo.base "Depends on and applies (planned)"
         repo.pub -> repo.chk "Registers (planned)"
-        repo.base -> repo.cat "Generates its constants from the catalog file (planned)"
-        repo.rb -> repo.cat "Reads the catalog file as libs (planned)"
+        repo.base -> repo.cat.file "Generates its constants from the catalog file (planned)"
+        repo.rb -> repo.cat.file "Reads the catalog file as libs"
+        repo.cat.module -> repo.cat.file "Publishes the catalog file (planned)"
         repo.rb -> repo.base "Configures (planned)"
         repo.rb -> repo.mk "Configures (planned)"
         repo.base -> repo.th "Tests use (planned)"
@@ -1336,7 +1348,11 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             include *
             autoLayout lr
         }
-        container repo "Containers" "The systems in the repository, all planned." {
+        container repo "Containers" "The systems in the repository: the repository build and the version catalog built, the rest planned." {
+            include *
+            autoLayout lr
+        }
+        component repo.cat "Catalog" "The version catalog: its file, built, and its module, planned." {
             include *
             autoLayout lr
         }
@@ -1393,7 +1409,7 @@ const REPO="https://github.com/"+REG.repo;
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"1":"../plans/1-jvm-build-framework/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
+const BOARDS={"1":"../plans/1-jvm-build-framework/dashboard.html","3":"../plans/1-jvm-build-framework/3-repository-build/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1434,7 +1450,7 @@ const pair=(n,title)=>{ const b=boardOf(n); return `<a href="${ghIssue(n)}" targ
 function linkIssues(root){ const r=root||document;
   /* a title written <a data-board="N"> is the issue's own, quoted verbatim, and keeps its mark, data-issue-title, once resolved (a link to
      its board, or plain text while it has none): a sizing named in it is a defect in the issue, flagged by check-board.js,
-     never shown as the board's (GUIDANCE.md §5; dashboards-skill/28) */
+     never shown as the board's (GUIDANCE.md §4, "An issue's title is quoted verbatim") */
   r.querySelectorAll("a[data-board]").forEach(a=>{ const n=a.dataset.board, b=boardOf(n); if(b){ a.href=b; a.title=`#${n}: its issue board`; a.dataset.issueTitle=n; } else { const t=document.createElement("span"); t.dataset.issueTitle=n; t.append(...a.childNodes); a.replaceWith(t); } });
   r.querySelectorAll("a[data-issue]").forEach(a=>{ const n=a.dataset.issue, b=boardOf(n); a.href=b||ghIssue(n); if(b) a.title=`#${n}: its issue board`; else { a.target="_blank"; a.rel="noopener"; } }); }
 window.addEventListener("DOMContentLoaded",()=>linkIssues());
@@ -1465,7 +1481,7 @@ const isArchivedSys=slug=>{ const s=bySlug(slug); return !!s&&s.status==="archiv
 const sysPlanned=slug=>{ const s=bySlug(slug); return !!s&&s.status==="planned"; };
 const partPlanned=ref=>typeof ref==="string"&&(ref.startsWith("sys:")?sysPlanned(ref.slice(4)):!!el(ref)&&el(ref).tags.includes("Planned"));
 const isPlanned=x=>!!x&&typeof x==="object"&&(x.planned===true||x.kind==="planned"||partPlanned(x.part)||(!!x.sys&&sysPlanned(x.sys)));
-/* an archived system's row (registry status "archived", dashboards-skill/35): solid and faded, with its ⊟ archived tag, never dashed */
+/* an archived system's row (registry status "archived"; GUIDANCE.md §1, "Archived"): solid and faded, with its ⊟ archived tag, never dashed */
 const sysArchived=ref=>typeof ref==="string"&&ref.startsWith("sys:")&&!!bySlug(ref.slice(4))&&bySlug(ref.slice(4)).status==="archived";
 function applyParts(root){ (root||document).querySelectorAll("[data-part]").forEach(e=>{ e.classList.toggle("planned",partPlanned(e.dataset.part)); e.classList.toggle("archived",sysArchived(e.dataset.part)); });
   document.querySelectorAll(".thread[data-t]").forEach(e=>{ const t=MODEL.threads[e.dataset.t]; if(t) e.classList.toggle("planned",isPlanned(t)); }); }
@@ -1474,7 +1490,7 @@ function paintSystems(root){ (root||document).querySelectorAll("[data-sys]").for
 function sysKey(slugs,cls){ const hs=[...new Set(slugs.map(sysTop).filter(Boolean))].filter(h=>sysSlot(h.slug)).sort((a,b)=>sysSlot(a.slug)-sysSlot(b.slug)), arch=slugs.some(isArchivedSys), more=slugs.some(s=>!sysSlot(s)&&!isArchivedSys(s)&&!sysPlain(s)), plain=[...new Set(slugs.map(sysPlainOf).filter(Boolean))];
   return hs.map(t=>`<span><i class="${cls||"sys"}" style="--c:${sysColour(t.slug)}"></i>${esc(t.name)}</span>`).join("")+plain.map(t=>`<span><i class="${cls||"sys"}" style="--c:var(--ink)"></i>${esc(t.name)}</span>`).join("")+(arch?`<span><i class="${cls||"sys"} archived" style="--c:var(--muted)"></i><span class="archtag">⊟ archived</span> neutral, no colour of its own</span>`:"")+(more?`<span><i class="${cls||"sys"}" style="--c:var(--muted)"></i>other systems</span>`:""); }
 
-/* The Systems tab (system/RULES.md §3, §7; dashboards-skill/35, promoted from the WebTools repository state board): the systems
+/* The Systems tab (system/RULES.md §3, §7): the systems
    grouped by their visibility (the registry's "visibility": public, consumed by another organization; internal-org, consumed only by other
    repositories of the same GitHub organization; internal-repo, consumed only inside the repository; a system with none yet in an "unset"
    group, which check-board.js warns on), the groups in that order, far to near, each named by its visibility chip (a neutral ramp, as a
@@ -1547,10 +1563,10 @@ const MODEL = {
   structure:{
     height:510,
     lanes:[["PUBLISHED · FRAMEWORK LINE",30,48,"start"],["PUBLISHED · MARKERS LINE",510,158,"start"],["UNPUBLISHED · THIS REPOSITORY'S OWN",30,298,"start"]],
-    notes:[{x:290,y:446,lines:["Every system is planned: nothing is built at this commit.","The arrows are the dependencies the architecture plans (its section 7.1)."]}],
+    notes:[{x:290,y:446,lines:["Built: the repository build and the version catalog's file; the rest is planned.","The arrows are the dependencies the architecture plans (its section 7.1)."]}],
     nodes:[
-      {id:"rb",sys:"repository-build",x:30,y:312,w:220,h:60,t:"Repository build",s:"planned · Gradle Kotlin DSL",d:{role:"Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic and the root scripts.",issues:"Planned by #1: architecture §6.1."}},
-      {id:"cat",sys:"version-catalog",x:30,y:172,w:220,h:60,t:"Version catalog",s:"planned · framework line",d:{role:"The single source of every version the conventions use, published as a Gradle version catalog with the framework's three plugins at the release version.",issues:"Planned by #1: architecture §6.2."}},
+      {id:"rb",sys:"repository-build",x:30,y:312,w:220,h:60,t:"Repository build",s:"built · included build",d:{role:"Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with five conventions (buildframework.kotlin-jvm, .plugin-module, .test-sets, .nested-build-tests, .publication) and the root scripts, on Gradle 9.7.1 and a JDK 21 toolchain. Its settings resolve from Maven Central alone and fail a build on a repository a project declares.",issues:"Built; the architecture, §6.1."}},
+      {id:"cat",sys:"version-catalog",x:30,y:172,w:220,h:60,t:"Version catalog",s:"built: its file · module planned",d:{role:"The single source of every version the conventions use: gradle/libs.versions.toml, which the root build and build-logic read as libs. Its module, build-catalog, which publishes it as a Gradle version catalog with the framework's three plugins at the release version, is planned (the C4 model's Catalog view).",issues:"File built; module planned; the architecture, §6.2."}},
       {id:"base",sys:"base-plugin",x:30,y:62,w:220,h:60,t:"Base plugin",s:"planned · framework line",d:{role:"Holds the settings that describe a library (spartanBuild) and applies the conventions that do not depend on the Kotlin target.",issues:"Planned by #1: architecture §6.3."}},
       {id:"jvm",sys:"jvm-library-plugin",x:270,y:62,w:220,h:60,t:"JVM library plugin",s:"planned · framework line",d:{role:"Makes a module a Kotlin/JVM library of the organization, on the base plugin.",issues:"Planned by #1: architecture §6.4."}},
       {id:"pub",sys:"publishing-plugin",x:510,y:62,w:220,h:60,t:"Publishing plugin",s:"planned · framework line",d:{role:"Publishes a library module to Maven Central with its API documentation, on the base plugin.",issues:"Planned by #1: architecture §6.5."}},
@@ -1565,6 +1581,7 @@ const MODEL = {
   },
   // Threads and processes, keyed by name: sys (owning system's slug), kind ("thread" | "process"), created, runs, note, issues.
   threads:{
+    "test-jvms":{sys:"repository-build",kind:"process",created:"by each Test task of build-logic when it runs: gatingTest, componentTest, deterministicTest and test",runs:"that task's test classes on the JUnit Platform; before it starts, the task replaces the environment with a copy without the ORG_GRADLE_PROJECT_ keys and adds the marker BUILDFRAMEWORK_TEST_ENVIRONMENT=filtered, which a gating and a component test check.",note:"build-logic/build.gradle.kts."},
     "nested-build":{sys:"test-harness",kind:"process",created:"planned — by a test of a set that starts nested builds (integration, end-to-end, nonfunctional)",runs:"a sample build on Gradle 9.7.1 through TestKit; every nested-build task shares one TestKit home behind one single-permit lock.",note:"Planned: architecture §6.8 and §7.3."},
     "ci-jobs":{sys:"continuous-integration",kind:"process",created:"planned — on every push and pull request to main",runs:"three jobs: the build, the API documentation and the plugin tests; their names become the required checks of main.",note:"Planned: architecture §6.10."},
     "pages":{sys:"project-site",kind:"process",created:"planned — by the Pages workflow",runs:"builds the landing page and the aggregated API reference; the deploy permissions sit on the deploy job alone.",note:"Planned: architecture §6.11."}
@@ -1587,7 +1604,7 @@ const MODEL = {
     lifelines:[{n:"build script",side:"consumer"},{n:"Version catalog",sys:"version-catalog"},{n:"JVM library plugin",sys:"jvm-library-plugin"},{n:"Base plugin",sys:"base-plugin"},{n:"Publishing plugin",sys:"publishing-plugin"},{n:"Published-output checks",sys:"published-output-checks"}],
     phases:[["APPLY",0,4],["PUBLISH",4,7]],
     steps:[
-      {f:0,t:1,l:"plugin ids at one version",n:"The library pins the framework through the catalog, its one pin (architecture §7.1)."},
+      {f:0,t:1,l:"plugin ids at one version",part:"repo.cat.module",n:"The library pins the framework through the published catalog, its one pin (architecture §7.1); the catalog's module is planned."},
       {f:0,t:2,l:"apply",n:"The module applies the JVM library plugin."},
       {f:2,t:3,l:"apply base",n:"It applies the base plugin: spartanBuild, the toolchain, detekt and the named test sets (§6.3, §6.4)."},
       {f:0,t:3,l:"spartanBuild { … }",n:"The script sets its own values; settings flow one way, as providers, to the third-party plugins and the checks (§7.2)."},
@@ -2027,7 +2044,7 @@ renderState();
    Generated from what each section draws, so a hand-written guarantee card or card needs no legend of its own: the system swatches present, a
    planned (dashed, faded) row, a gap, the one neutral series of the test-set bars, the badges and their meaning, a tracking issue's
    chain's StepBar. A section that draws no encoding shows no legend. */
-/* A tracking issue's chain on the roadmap (dashboards-skill/54; nomenclature/ui.md, StepBar), written <span class="chainprog"
+/* A tracking issue's chain on the roadmap (docs/nomenclature/ui.md in SpartanUI, StepBar), written <span class="chainprog"
    data-landed="n" data-total="m"> holding one <span data-unit="done|current|todo">its name</span> per unit in landing order: drawn
    "chain n of m landed" in its place and, on a line of its own under the roadmap item, a StepBar, one chevron per unit with the unit's name
    inside, done (landed), current (in progress) or to come. A state board draws no work in progress, so the current unit carries no mark.

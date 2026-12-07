@@ -1,8 +1,8 @@
 {
   "slug": "spartanlabsbuildframework",
   "version": null,
-  "asIs": {"ref": "docs/issue-1-jvm-build-framework", "sha": "3cc91df", "date": "2026-12-06T22:36:10Z"},
-  "lastAmended": {"issue": 1, "title": "JVM build framework: convention plugins, version catalog and the organization's markers", "sha": "3cc91df"},
-  "written": {"sha": "3cc91df6084a86622f7edd0001f31039bc9bb6bf"},
-  "consumers": {"computed": {"sha": "3cc91df", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-06T22:55:05Z", "scanned": {"read": 8, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": []}
+  "asIs": {"ref": "feat/issue-3-repository-build", "sha": "ba4c852", "date": "2026-12-07T03:51:38Z"},
+  "lastAmended": {"issue": 3, "title": "The repository's own build", "sha": "ba4c852"},
+  "written": {"sha": "ba4c85278147a27d8135a242c0f493d332d1d728"},
+  "consumers": {"computed": {"sha": "ba4c852", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-07T18:14:56Z", "scanned": {"read": 8, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": []}
 }

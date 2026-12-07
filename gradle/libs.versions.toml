@@ -1,0 +1,24 @@
+# The versions the framework's conventions use, and nothing else. This file is the source of the published catalog,
+# and every alias name in it is part of that catalog's API. An entry only this repository's build needs goes in
+# build.versions.toml, which is not published.
+
+[versions]
+kotlin = "2.5.0"
+dokka = "2.3.0"
+detekt = "2.0.0-alpha.7"
+binary-compatibility-validator = "0.18.2"
+vanniktech-maven-publish = "0.37.0"
+junit = "5.14.5"
+logback = "1.6.8"
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
+binary-compatibility-validator = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version.ref = "binary-compatibility-validator" }
+vanniktech-maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "vanniktech-maven-publish" }
+
+[libraries]
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+kotlin-test-junit5 = { module = "org.jetbrains.kotlin:kotlin-test-junit5", version.ref = "kotlin" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }

@@ -1,6 +1,6 @@
 // SpartanLabsBuildFramework — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanLabsBuildFramework docs/issue-1-jvm-build-framework 3cc91df (2026-12-06). Every system is planned: nothing is built yet. Code is authoritative on any conflict.
-workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries, planned." {
+// As-is at SpartanLabsBuildFramework feat/issue-3-repository-build ba4c852 (2026-12-07). The repository build and the version catalog's file are built; every other system, and the catalog's module, is planned. Code is authoritative on any conflict.
+workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build is built, the published framework planned." {
 
     !identifiers hierarchical
 
@@ -9,8 +9,11 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         central = softwareSystem "Maven Central" "Where the framework's modules are published." "External"
         github = softwareSystem "GitHub" "Runs the workflows and serves the project site." "External"
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
-            rb = container "Repository build" "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic and the root scripts." "Included build · Gradle Kotlin DSL" "Planned"
-            cat = container "Version catalog" "The single source of every version the conventions use, published as a Gradle version catalog with the framework's three plugins at the release version." "Gradle version catalog · framework line" "Planned"
+            rb = container "Repository build" "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with its five conventions, and the root scripts." "Included build · Gradle Kotlin DSL"
+            cat = container "Version catalog" "The single source of every version the conventions use: the catalog file, read as libs; its publication as a Gradle version catalog is planned." "Gradle version catalog · framework line" {
+                file = component "Catalog file" "gradle/libs.versions.toml: the versions of the Kotlin JVM plugin, Dokka, detekt, the validator, the publishing plugin, the JUnit BOM, kotlin-test-junit5 and logback." "TOML" "Internal"
+                module = component "Catalog module" "build-catalog: publishes the file as a Gradle version catalog with the framework's three plugins at the release version." "Gradle version catalog · framework line" "Public,Planned"
+            }
             base = container "Base plugin" "Holds the settings that describe a library (spartanBuild) and applies the conventions that do not depend on the Kotlin target." "Gradle plugin · framework line" "Planned"
             jvm = container "JVM library plugin" "Makes a module a Kotlin/JVM library of the organization, on the base plugin." "Gradle plugin · framework line" "Planned"
             pub = container "Publishing plugin" "Publishes a library module to Maven Central with its API documentation, on the base plugin." "Gradle plugin · framework line" "Planned"
@@ -21,15 +24,16 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             ci = container "Continuous integration" "Runs the build, the API documentation job and the nested-build tests on every push and pull request to main." "GitHub Actions workflow" "Planned"
             site = container "Project site" "Publishes the landing page and the aggregated API reference at /api/." "Static site · GitHub Pages" "Planned"
         }
-        user -> repo.cat "Pins the framework's version through (planned)"
+        user -> repo.cat.module "Pins the framework's version through (planned)"
         user -> repo.jvm "Applies (planned)"
         user -> repo.pub "Applies (planned)"
         user -> repo.mk "Annotates its seams with (planned)"
         repo.jvm -> repo.base "Depends on and applies (planned)"
         repo.pub -> repo.base "Depends on and applies (planned)"
         repo.pub -> repo.chk "Registers (planned)"
-        repo.base -> repo.cat "Generates its constants from the catalog file (planned)"
-        repo.rb -> repo.cat "Reads the catalog file as libs (planned)"
+        repo.base -> repo.cat.file "Generates its constants from the catalog file (planned)"
+        repo.rb -> repo.cat.file "Reads the catalog file as libs"
+        repo.cat.module -> repo.cat.file "Publishes the catalog file (planned)"
         repo.rb -> repo.base "Configures (planned)"
         repo.rb -> repo.mk "Configures (planned)"
         repo.base -> repo.th "Tests use (planned)"
@@ -48,7 +52,11 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             include *
             autoLayout lr
         }
-        container repo "Containers" "The systems in the repository, all planned." {
+        container repo "Containers" "The systems in the repository: the repository build and the version catalog built, the rest planned." {
+            include *
+            autoLayout lr
+        }
+        component repo.cat "Catalog" "The version catalog: its file, built, and its module, planned." {
             include *
             autoLayout lr
         }

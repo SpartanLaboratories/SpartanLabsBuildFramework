@@ -1,0 +1,43 @@
+# build output
+.gradle/
+.kotlin/
+build/
+# The wrapper's jar is not ignored, even where a wider rule ignores jars (a *.jar in a developer's global excludes
+# file, for example).
+!gradle/wrapper/gradle-wrapper.jar
+# Under src/main and src/test a directory named build, out or bin is a source package (for example
+# com.spartanlabs.build), not output: it is not ignored.
+!**/src/main/**/build/
+!**/src/test/**/build/
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+__pycache__/
+
+# IDE and editor files
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.factorypath
+.apt_generated
+.springBeans
+.sts4-cache
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+.nbproject/
+.vscode/
+.fleet/
+.DS_Store
+*.swp
+*.swo
+*~

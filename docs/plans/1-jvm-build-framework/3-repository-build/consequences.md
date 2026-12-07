@@ -1,0 +1,160 @@
+# Issue #3 — The repository's own build (consequences)
+
+- **Covers:** [SpartanLaboratories/SpartanLabsBuildFramework#3][i3], unit `repository-build` of
+  [`../architecture.md`](../architecture.md#11-decomposition).
+- **Scope:** what this unit's build does to the repository and what it leaves for the units after it. The whole design's
+  consequences are the parent's [`../consequences.md`](../consequences.md); this file adds what this unit fixes.
+- **Baseline:** `main` at `94b4402`.
+- **Related:** [`plan.md`](plan.md) (section 3 for the assumptions, section 12 for the seams with the other units, section
+  13 for the follow-ups); [`final-implementation.md`](final-implementation.md), the build as built;
+  [`research/README.md`](research/README.md).
+
+## 1. Published artifacts
+
+None. No module is included in the build, `build-logic` is an unpublished included build that sets no group, and every
+build stays at `1.0.0-SNAPSHOT`. The first published module, `build-base`, arrives with [#6][i6]; what the framework
+publishes is the parent's [section 1](../consequences.md#1-published-artifacts).
+
+## 2. Blast radius in this repository
+
+Everything is new except `README.md`, which gains its first form with its `## Documentation` section unchanged.
+
+- **New at the root:** the Gradle 9.7.1 wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`), `.gitignore`,
+  `.gitattributes`, `gradle.properties`, `gradle/libs.versions.toml`, `gradle/build.versions.toml`, `settings.gradle.kts`,
+  `build.gradle.kts`, `LICENSE`, `CONTRIBUTING.md` and `CHANGELOG.md`; the branding files
+  `docs/brand/spartan-laboratories-logo.png` and `docs/dokka/styles/dokka-styles.css`.
+- **New in `build-logic/`:** its settings and build scripts, the five convention scripts, the helpers in
+  `com.spartanlabs.buildlogic`, and its tests in `com.spartanlabs.testing.<set>.buildlogic`
+  ([`plan.md`](plan.md#6-file-by-file-changes) section 6).
+- **The commands the repository gains:** `./gradlew build`, whose `check` also runs `build-logic`'s tests;
+  `./gradlew :build-logic:check`; and `./gradlew dokkaGeneratePublicationHtml`, off `check`, whose aggregate has no
+  member, and so writes no page, until `build-base` joins it.
+- **What a build now needs:** a JDK 21 that Gradle's toolchain detection finds on the machine, since no toolchain is
+  downloaded; and no repository declared in a project, since the settings fail the build on one.
+- **Ignored paths:** `build/` directories are ignored except under `src/main/` and `src/test/`, so the framework's package
+  `com.spartanlabs.build` is never ignored.
+
+## 3. Adoption
+
+Nothing to adopt. The repository had no build, and no class in it uses a mechanism this unit replaces. KotlinBottools'
+files are copied from its `main` at
+[`84ed6ea`](https://github.com/SpartanLaboratories/KotlinBottools/tree/84ed6ea1e5c3ff4eb3df1c9ddaf31769cc0955ac), and
+KotlinBottools is not changed.
+
+## 4. Sibling units
+
+No sibling unit has landed. What each later unit takes from this one is the parent's
+[section 6](../consequences.md#6-sibling-units); the values this unit fixes at each seam are given in full in
+[`plan.md`](plan.md#12-interfaces-with-sibling-units) section 12.
+
+Every Kotlin module that applies `buildframework.publication` sits directly under the root directory, in a directory
+named as its project, where [the parent's layout](../architecture.md#5-the-repositorys-layout) places each, because
+`themeDokka()` builds the module's Dokka source link, `<repository>/blob/main/<module name>/src`, from the project's name
+([`final-implementation.md`](final-implementation.md#helpers)). This binds `build-base`, `build-jvm-library` and
+`build-publishing` ([#6][i6] to [#8][i8]), and `markers-core` ([#11][i11]) if its Dokka configuration goes through
+`themeDokka()`.
+
+- **[#4][i4] `test-harness`:** the system properties `buildframework.testkit.home` and `buildframework.testkit.projects`,
+  the single-permit lock `testKitHomeLock` and the 30-minute timeout on `integrationTest`, `e2eTest` and
+  `nonfunctionalTest`; the per-module `test` repository the published plugin source reads from; the throwaway key the
+  harness supplies for a test publication at a release version.
+- **[#5][i5] `ci`:** root `build` and `check`, whose `check` runs `build-logic`'s; `dokkaGeneratePublicationHtml`, off
+  `check`, which passes with no member module (section 7, U3), so `ci` can land before `base-plugin`. A set's task exists
+  only where a module declares the set, so a job that names one before any module declares it needs a lifecycle task at
+  the root.
+- **[#6][i6] `base-plugin`:** the detekt baseline at `build-base/src/main/resources/META-INF/spartanlabs/detekt-baseline.yml`
+  exists before any module applies `buildframework.plugin-module`, because detekt fails on a listed file that is missing;
+  the opt-in marker joins that convention's `apiValidation { nonPublicMarkers }`; `build-base` is included in the settings
+  and in the root aggregate.
+- **[#7][i7] `jvm-library-plugin` and [#8][i8] `publishing-plugin`:** the same four conventions as `base-plugin`; each
+  module is included in the settings and in the root aggregate.
+- **[#9][i9] `publication-checks`:** nothing; no convention here applies the checks to the framework's modules.
+- **[#10][i10] `version-catalog`:** the version-catalog platform of `buildframework.publication`; `gradle/libs.versions.toml`
+  as the published catalog's source, the second catalog file never published.
+- **[#11][i11] `markers`:** `markersVersion`, which the markers' script sets as `version` before it applies
+  `buildframework.publication`, since the convention reads the version once, when it is applied; `FAIL_ON_PROJECT_REPOS`,
+  which the JavaScript target's Node and Yarn repository runs into; `kotlin.stdlib.default.dependency=false`, so the
+  markers pin their standard library at 2.3.0 themselves; the markers' conventions and the multiplatform kind, which that
+  unit adds to `build-logic`.
+- **[#12][i12] `acceptance`:** the framework modules' `test` repositories, each emptied before a publication; a test
+  publication unsigned at a snapshot version and signed with the harness's throwaway key at a release version.
+- **[#13][i13] `project-site`:** the aggregate's output under the root's `build/dokka/html`, and the branding files.
+- **[#14][i14] `first-release`:** the two version entries it moves to `1.0.0`, which the gating test of the root files
+  accepts.
+
+## 5. Neighbouring issues
+
+- **[#22][i22]**, open: the organization's Dokka theme shipped with the framework (F9). Until it lands, the theme lives at
+  R-104's paths, which this unit lays down from KotlinBottools' copy.
+- **[#23][i23]**, open: `test-harness` and `acceptance-tests` built by the latest release (F10). It relies on the
+  conventions being separate plugins, so that a module can take one concern from a release and the nested-build
+  convention from `build-logic`, and it puts the pinned release in a `[plugins]` table of `gradle/build.versions.toml`.
+
+## 6. Follow-ups this unit leaves
+
+| Follow-up | Where it lands | What it brings |
+|---|---|---|
+| The markers' conventions and the multiplatform kind of `buildframework.publication` | [#11][i11] | The multiplatform library with its JVM target, and the JavaScript compile check, in `build-logic`; the repositories mode relaxed, or the Node and Yarn repository declared in the settings, if the JavaScript target needs it |
+| A lifecycle task at the root for a set's task name, and the API documentation job's command | [#5][i5] | A CI job that can name a set before every module declares it |
+| The signing of a test publication at a release version | The units that publish at a release version, with the key from [#4][i4] | Test publications that pass unchanged on the release commit |
+| What the in-memory tests cannot show: configuration-cache store and reuse, task execution, dependency resolution, the published plugin markers, and the deletion of the test repository before a publication | The nested-build tests, from [#4][i4] on | Those behaviours under test |
+| The pinned release in `gradle/build.versions.toml`, and the two test modules on the JVM library plugin | [#23][i23] | The test modules built by a release |
+| `build-base`'s opt-in marker in `buildframework.plugin-module` | [#6][i6] | Declarations behind the marker kept out of the API dumps |
+| R-30's sentence for Gradle's logger in build logic | The organization's rules, before [#6][i6] lands ([parent section 5](../consequences.md#5-the-organizations-rules-and-documents)) | Until then `build-logic` logs through Gradle's logger while R-30 names kotlin-logging for all Kotlin code |
+| R-25's sentence: build tooling that carries third-party tools is versioned by what a release does to its own surface | The organization's rules, before the first release, [#14][i14] ([parent section 5](../consequences.md#5-the-organizations-rules-and-documents)) | The rule behind `CONTRIBUTING.md`'s versioning of a framework that carries the Kotlin, Dokka, detekt, validator and publishing plugins |
+| R-135's sentence: a repository with a second version line keeps that line's CHANGELOG in the line's module, and the root file names each of its releases with a link | The organization's rules, before the first release, [#14][i14] ([parent section 5](../consequences.md#5-the-organizations-rules-and-documents)) | The rule behind the markers line's `markers-core/CHANGELOG.md`, which `CONTRIBUTING.md` already describes |
+| The first walkthrough of `CONTRIBUTING.md`'s test-set instructions: a module's `testSets { declare(...) }` and `./gradlew <set>Test` | [#6][i6], with `build-base`, the first module that declares a set ([`plan.md`](plan.md#9-test-plan) section 9) | The instructions followed as written on a real module |
+| The root aggregate's first member: its rendered index, which shows no module version (assumption U7, section 7), and the README's **Building** sentence "No module is in the build yet, so it writes no page for now.", which stops being true then ([`final-implementation.md`](final-implementation.md#deviations), deviation 8) | [#6][i6], when `build-base` joins the aggregate | U7 seen on the page, and a README that says what `dokkaGeneratePublicationHtml` writes once a module is in the build; if a version shows, [#13][i13] settles how the aggregate names the two version lines |
+
+## 7. The plan's assumptions
+
+Every assumption of [`plan.md`](plan.md#3-assumptions) section 3 holds. Two hold with a limit: U7's is a follow-up
+(section 6) and U4's a known gap (section 8). The outcomes rest on [the spike](final-implementation.md#spike) and
+[the verification](final-implementation.md#verification).
+
+| Assumption | Outcome |
+|---|---|
+| U1: the publishing plugin's base plugin, its calls and the validator apply under `ProjectBuilder`, and the project evaluates with the Kotlin plugin and Dokka | Holds |
+| U2: Dokka 2.3.0 applies with no plugin-mode property | Holds |
+| U3: the parent's A10, the root aggregate runs with no member module | Holds: the aggregate passes and writes no page, so [#5][i5] can land before [#6][i6] |
+| U4: Gradle's toolchain detection finds a JDK 21 | Holds, on the machine the build was verified on, only through a JDK 21 that an earlier build auto-provisioned into the Gradle user home (section 8) |
+| U5: a convention applies by its file-name id | Holds |
+| U6: the carried plugins and their dependencies resolve from Maven Central alone | Holds |
+| U7: the root aggregate shows no module version | Holds in the configuration: Dokka runs with no module version. No page is written before a module joins, so the page itself is first seen with `build-base` (section 6) |
+| U8: the environment filter leaves the configuration-cache entry independent of the environment | Holds: a changed `ORG_GRADLE_PROJECT_` variable leaves the entry reused |
+| U9: the four internal-API reads exist on Gradle 9.7.1 | Holds |
+| U10: `kotlin-test-junit5` 2.5.0 compiles and runs under the embedded Kotlin 2.4.0 | Holds |
+
+## 8. Known gaps
+
+- **A JDK 21 that only an earlier download provides.** The build downloads no toolchain, and on the machine it was verified
+  on, Gradle's toolchain detection finds a JDK 21 only in the Gradle user home, where an earlier build auto-provisioned it.
+  Gradle 9.7.1 reports that use as deprecated, to fail with an error in Gradle 10
+  ([`final-implementation.md`](final-implementation.md#verification)). A build there passes today and fails once the
+  wrapper moves to Gradle 10, unless a JDK 21 is installed where detection finds it, as `CONTRIBUTING.md` asks; a CI
+  runner installs one ([#5][i5]).
+- **`componentTest`'s description leaves out the environment check.** `build-logic/build.gradle.kts` describes the task
+  as "Component - each convention applied by id to an in-memory project.", but the task also runs
+  `TestEnvironmentComponentTest`, which checks that the JVM it runs in holds the filter's marker and no
+  `ORG_GRADLE_PROJECT_` variable ([`final-implementation.md`](final-implementation.md#helpers)). The description gains
+  the check with the next unit that changes `build-logic`, and no later than [#6][i6], whose opt-in marker edits
+  `buildframework.plugin-module` (section 6).
+- **A test name in `PublicationConventionComponentTest` misstates where the footer comes from.** The test "dokka - the
+  theme and the footer come from the root project directory" asserts that the stylesheet and the logo are read from the
+  root project directory and that the footer is the constant `RepositoryBuild.DOKKA_FOOTER`, read from no file, as
+  `themeDokka()`'s KDoc says. The name is corrected in the same change as `componentTest`'s description.
+
+[i3]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/3
+[i4]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/4
+[i5]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/5
+[i6]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/6
+[i7]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/7
+[i8]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8
+[i9]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/9
+[i10]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/10
+[i11]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/11
+[i12]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12
+[i13]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/13
+[i14]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14
+[i22]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/22
+[i23]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/23
