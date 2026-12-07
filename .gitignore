@@ -2,7 +2,11 @@
 .gradle/
 .kotlin/
 build/
+# The wrapper's jar is not ignored, even where a wider rule ignores jars (a *.jar in a developer's global excludes
+# file, for example).
 !gradle/wrapper/gradle-wrapper.jar
+# Under src/main and src/test a directory named build, out or bin is a source package (for example
+# com.spartanlabs.build), not output: it is not ignored.
 !**/src/main/**/build/
 !**/src/test/**/build/
 out/

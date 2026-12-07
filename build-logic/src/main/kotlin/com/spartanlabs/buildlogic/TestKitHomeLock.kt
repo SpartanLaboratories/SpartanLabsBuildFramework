@@ -30,11 +30,12 @@ fun Project.registerTestKitHomeLock(): Provider<TestKitHomeLock> {
 }
 
 /**
- * Configures this module's tasks that start nested builds, `integrationTest`, `e2eTest` and `nonfunctionalTest`,
- * whichever plugin registers them and whether they exist yet: each uses the [TestKitHomeLock], receives the system
- * properties [RepositoryBuild.TESTKIT_HOME_PROPERTY] (the root project's `build/testkit/home`, one directory for the
- * whole build) and [RepositoryBuild.TESTKIT_PROJECTS_PROPERTY] (this module's `build/testkit/projects`), and has the
- * timeout [RepositoryBuild.NESTED_BUILD_TIMEOUT]. A task with another name gets none of these.
+ * Configures this module's [Test] tasks named `integrationTest`, `e2eTest` and `nonfunctionalTest`, the tasks that
+ * start nested builds, whichever plugin registers them and whether they exist yet: each uses the [TestKitHomeLock],
+ * receives the system properties [RepositoryBuild.TESTKIT_HOME_PROPERTY] (the root project's `build/testkit/home`, one
+ * directory for the whole build) and [RepositoryBuild.TESTKIT_PROJECTS_PROPERTY] (this module's
+ * `build/testkit/projects`), and has the timeout [RepositoryBuild.NESTED_BUILD_TIMEOUT]. A task with another name, or
+ * of another type, gets none of these.
  */
 fun Project.configureNestedBuildTests() {
     val lock = registerTestKitHomeLock()

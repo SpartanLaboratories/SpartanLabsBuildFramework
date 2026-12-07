@@ -62,6 +62,7 @@ class TestSetsConventionComponentTest {
 
     private fun Project.setTasks(): Set<String> = tasks.names.filter { it in setTaskNames }.toSet()
 
+    //region declaring a set
     @JUnitTest
     fun `before a declaration no set task exists and test has an empty filter and does not run`() {
         val project = project()
@@ -126,7 +127,9 @@ class TestSetsConventionComponentTest {
 
         assertEquals(listOf(TestSet.DETERMINISTIC, TestSet.GATING, TestSet.COMPONENT), project.testSets().declared.toList())
     }
+    //endregion
 
+    //region the JUnit Platform
     @JUnitTest
     fun `a Test task another plugin registers runs on the JUnit Platform`() {
         val project = project()
@@ -143,7 +146,9 @@ class TestSetsConventionComponentTest {
 
         assertTrue(test.options is JUnitPlatformOptions, test.options.javaClass.name)
     }
+    //endregion
 
+    //region nested-build sets
     @JUnitTest
     fun `declaring integration registers integrationTest and leaves test's filter unchanged`() {
         val project = project()
@@ -165,7 +170,9 @@ class TestSetsConventionComponentTest {
         assertEquals(emptySet(), test.filter.includePatterns)
         assertFalse(test.satisfiesOnlyIf())
     }
+    //endregion
 
+    //region failed declarations
     @JUnitTest
     fun `a set declared in two calls fails, naming the set, and the second call registers nothing`() {
         val project = project()
@@ -196,7 +203,9 @@ class TestSetsConventionComponentTest {
 
         assertFailsWith<InvalidUserDataException> { project.testSets().declare(TestSet.COMPONENT) }
     }
+    //endregion
 
+    //region dependencies and check
     @JUnitTest
     fun `the JUnit dependencies are declared`() {
         val project = project()
@@ -228,4 +237,5 @@ class TestSetsConventionComponentTest {
         assertTrue("test" in dependencies, dependencies.toString())
         assertTrue(dependencies.none { it in setTaskNames }, dependencies.toString())
     }
+    //endregion
 }

@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Gating tests - the branding files at R-104's paths: the logo is a PNG, and the stylesheet's header comment names this
- * repository's API reference and `buildframework.publication`, and no longer BotTools.
+ * repository's API reference and `buildframework.publication`, and names no BotTools.
  */
 class BrandingGatingTest {
 

@@ -59,6 +59,7 @@ class ConventionIdsGatingTest {
         val script = readRepositoryFile("build-logic/build.gradle.kts")
 
         // A top-level assignment; a task's `group = "verification"` is indented.
+        //language=RegExp
         assertFalse(Regex("""^(project\.)?group\s*=""", RegexOption.MULTILINE).containsMatchIn(script))
     }
 
@@ -72,6 +73,7 @@ class ConventionIdsGatingTest {
 
         assertEquals(listOf("component", "deterministic", "gating"), sets)
         sets.forEach { set ->
+            //language=RegExp
             assertTrue(Regex("""registerBuildLogicTestSetTask\(\s*"$set",""").containsMatchIn(script), "no task for $set")
             assertTrue("""includeTestsMatching("com.spartanlabs.testing.$set.buildlogic.*")""" in testBlock, "test does not select $set")
         }

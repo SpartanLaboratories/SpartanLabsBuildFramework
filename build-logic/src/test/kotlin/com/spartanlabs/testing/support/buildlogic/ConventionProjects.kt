@@ -37,6 +37,7 @@ internal fun conventionProject(projectDir: File, gradleUserHome: File, name: Str
 /**
  * Applies the plugins [ids] to this project by id, in order, as a module's `plugins {}` block does.
  *
+ * @param ids the plugin ids, applied in the order given.
  * @return this project.
  */
 internal fun Project.applying(vararg ids: String): Project = also { project -> ids.forEach(project.pluginManager::apply) }
@@ -52,6 +53,9 @@ internal fun Project.evaluated(): Project = also { (it as ProjectInternal).evalu
 /**
  * Whether this task declared, with `usesService`, that it uses the build service [service]. The one place that reads a
  * task's required services, an internal API.
+ *
+ * @param service the build service's provider.
+ * @return whether the task declared the service.
  */
 internal fun Task.requiresService(service: Provider<out BuildService<*>>): Boolean =
     (this as TaskInternal).requiredServices.isServiceRequired(service)
@@ -59,6 +63,8 @@ internal fun Task.requiresService(service: Provider<out BuildService<*>>): Boole
 /**
  * Whether this task's `onlyIf` conditions hold now, so Gradle would run it. The one place that reads a task's `onlyIf`
  * conditions, an internal API.
+ *
+ * @return whether every `onlyIf` condition of the task holds.
  */
 internal fun Task.satisfiesOnlyIf(): Boolean = (this as TaskInternal).onlyIf.isSatisfiedBy(this)
 
@@ -66,6 +72,8 @@ internal fun Task.satisfiesOnlyIf(): Boolean = (this as TaskInternal).onlyIf.isS
  * The POM of this project's Maven publication [publication], readable in full. The one place that reads a POM's
  * licences, developers and SCM, an internal API.
  *
+ * @param publication the publication's name, for example `pluginMaven`.
+ * @return the publication's POM.
  * @throws org.gradle.api.UnknownDomainObjectException if there is no such publication.
  */
 internal fun Project.pomOf(publication: String): MavenPomInternal =
@@ -75,5 +83,8 @@ internal fun Project.pomOf(publication: String): MavenPomInternal =
 /**
  * The type a task or extension was declared with: Gradle instantiates a generated `_Decorated` subclass, whose superclass
  * is the declared type.
+ *
+ * @param type the runtime class of a task or extension.
+ * @return [type]'s superclass when [type] is a `_Decorated` class, else [type].
  */
 internal fun undecorated(type: Class<*>): Class<*> = if (type.name.endsWith("_Decorated")) type.superclass else type

@@ -6,8 +6,8 @@ import java.io.File
 //endregion
 
 /**
- * The repository root, from the system property `buildframework.repository.dir` that build-logic's gating task and
- * `test` set.
+ * The repository root, from the system property `buildframework.repository.dir`, which build-logic's `gatingTest` and
+ * `test` tasks set.
  *
  * @throws IllegalStateException if the property is not set (the test runs outside those tasks).
  */
@@ -23,6 +23,8 @@ internal val repositoryRoot: File
  *
  * @param path the file's path relative to the repository root, with forward slashes.
  * @return the file's text.
+ * @throws IllegalStateException if the system property `buildframework.repository.dir` is not set, as
+ *   [repositoryRoot] says.
  * @throws java.io.FileNotFoundException if the file does not exist.
  */
 internal fun readRepositoryFile(path: String): String = repositoryRoot.resolve(path).readText()

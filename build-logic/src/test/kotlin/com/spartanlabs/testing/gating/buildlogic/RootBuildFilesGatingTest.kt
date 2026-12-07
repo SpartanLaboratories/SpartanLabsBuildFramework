@@ -30,6 +30,7 @@ import org.junit.jupiter.api.Test as JUnitTest
  */
 class RootBuildFilesGatingTest {
 
+    //language=RegExp
     private val versionLine = Regex("""\d+\.\d+\.\d+(-SNAPSHOT)?""")
 
     private fun properties(path: String): Properties =
@@ -71,8 +72,10 @@ class RootBuildFilesGatingTest {
 
         assertEquals(
             listOf("build-logic"),
+            //language=RegExp
             Regex("""includeBuild\("([^"]+)"\)""").findAll(settings).map { it.groupValues[1] }.toList(),
         )
+        //language=RegExp
         assertTrue(Regex("""rootProject\.name\s*=\s*"SpartanLabsBuildFramework"""").containsMatchIn(settings))
     }
 
@@ -85,7 +88,11 @@ class RootBuildFilesGatingTest {
     fun `the root settings fail on a project repository and resolve from Maven Central alone`() {
         val settings = readRepositoryFile("settings.gradle.kts")
 
+        //language=RegExp
         assertTrue(Regex("""repositoriesMode\s*=\s*RepositoriesMode\.FAIL_ON_PROJECT_REPOS""").containsMatchIn(settings))
+        // The body of each repositories { } block: pluginManagement's, then dependencyResolutionManagement's. The
+        // pattern ends at the first closing brace; neither block nests one.
+        //language=RegExp
         val repositoryBlocks = Regex("""repositories\s*\{([^}]*)}""").findAll(settings).map { it.groupValues[1].trim() }.toList()
         assertEquals(listOf("mavenCentral()", "mavenCentral()"), repositoryBlocks)
     }
@@ -93,6 +100,7 @@ class RootBuildFilesGatingTest {
     @JUnitTest
     fun `the root check depends on build-logic's check`() {
         assertTrue(
+            //language=RegExp
             Regex("""tasks\.named\("check"\)\s*\{\s*dependsOn\(gradle\.includedBuild\("build-logic"\)\.task\(":check"\)\)""")
                 .containsMatchIn(readRepositoryFile("build.gradle.kts")),
         )
@@ -133,6 +141,7 @@ class RootBuildFilesGatingTest {
     @JUnitTest
     fun `the root settings import gradle build versions as buildLibs`() {
         assertTrue(
+            //language=RegExp
             Regex("""create\("buildLibs"\)\s*\{\s*from\(files\("gradle/build\.versions\.toml"\)\)""")
                 .containsMatchIn(readRepositoryFile("settings.gradle.kts")),
         )
@@ -143,9 +152,11 @@ class RootBuildFilesGatingTest {
         val settings = readRepositoryFile("build-logic/settings.gradle.kts")
 
         assertTrue(
+            //language=RegExp
             Regex("""create\("libs"\)\s*\{\s*from\(files\("\.\./gradle/libs\.versions\.toml"\)\)""").containsMatchIn(settings),
         )
         assertTrue(
+            //language=RegExp
             Regex("""create\("buildLibs"\)\s*\{\s*from\(files\("\.\./gradle/build\.versions\.toml"\)\)""")
                 .containsMatchIn(settings),
         )

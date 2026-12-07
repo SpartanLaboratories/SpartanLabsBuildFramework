@@ -44,13 +44,14 @@ fun MavenPom.organizationDefaults() {
 }
 
 /**
- * Configures this Kotlin module's Dokka extension: the organization's theme and footer, read from the root project
- * directory (each module renders its own pages, so the theme is applied here as well as at the root); a warning fails
- * every publication; an undocumented public declaration is reported in every source set; every source set links the
- * module's `src` directory to its folder on GitHub; and each source set's language and API version follow the Kotlin
- * compiler options.
+ * Configures this Kotlin module's Dokka extension: the organization's stylesheet and logo, read from the root project
+ * directory, and its footer, [RepositoryBuild.DOKKA_FOOTER] (each module renders its own pages, so the theme is applied
+ * here as well as at the root); a warning fails every publication; an undocumented public declaration is reported in
+ * every source set; every source set links the module's `src` directory to `<repository>/blob/main/<module name>/src`
+ * on GitHub; and each source set's language and API version follow the Kotlin compiler options.
  *
- * Requires the Kotlin JVM plugin and Dokka to be applied.
+ * Requires the Kotlin JVM plugin and Dokka to be applied, and the module's directory to sit directly under the root
+ * project directory under the module's name: the source link's address is built from that name.
  *
  * @throws org.gradle.api.UnknownDomainObjectException if either plugin's extension is missing.
  */
@@ -98,6 +99,9 @@ fun Project.addTestRepository() {
         description = "Deletes the test repository, so each publication to it starts from an empty directory."
         delete(repositoryDirectory)
     }
+    // Gradle names these tasks publish<Publication>PublicationToTestRepository and
+    // publishAllPublicationsToTestRepository, after TEST_REPOSITORY_NAME. Matched by name inside configureEach, which
+    // realises no task.
     tasks.configureEach {
         if (name.startsWith("publish") && name.endsWith("ToTestRepository")) dependsOn(deleteTestRepository)
     }

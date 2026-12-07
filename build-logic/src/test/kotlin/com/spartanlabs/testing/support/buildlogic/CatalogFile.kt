@@ -6,6 +6,8 @@ package com.spartanlabs.testing.support.buildlogic
  * repository's two catalog files use and nothing more.
  *
  * @param text the catalog file's text.
+ * @throws IllegalStateException if a `key = value` line stands before the first table header.
+ * @throws IndexOutOfBoundsException if a non-blank line that is neither a comment nor a table header holds no `=`.
  */
 internal class CatalogFile(text: String) {
 
@@ -28,6 +30,8 @@ internal class CatalogFile(text: String) {
      *
      * @param table the table's name, for example `plugins`.
      * @return the entries by alias; empty when the table is absent.
+     * @throws IndexOutOfBoundsException if a value of [table] is not an inline table of `key = value` fields, as the
+     *   plain strings of `versions` are not.
      */
     fun entries(table: String): Map<String, Map<String, String>> =
         tables[table].orEmpty().mapValues { (_, value) -> inlineTable(value) }
@@ -41,6 +45,7 @@ internal class CatalogFile(text: String) {
     fun strings(table: String): Map<String, String> = tables[table].orEmpty().mapValues { (_, value) -> unquoted(value) }
 
     private companion object {
+        //language=RegExp
         val TABLE_HEADER = Regex("""\[([A-Za-z0-9_.-]+)]""")
 
         fun unquoted(value: String): String = value.removeSurrounding("\"")

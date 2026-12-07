@@ -53,9 +53,11 @@ abstract class GenerateBuildVersions : DefaultTask() {
         val directory = outputDirectory.get().asFile.resolve("com/spartanlabs/buildlogic")
         directory.mkdirs()
         val members = values.entries.joinToString("\n\n") { (name, notation) ->
+            //language=kotlin
             "    /** The dependency notation `$notation`. */\n    public const val $name: String = \"$notation\""
         }
         directory.resolve("BuildVersions.kt").writeText(
+            //language=kotlin
             """
             |package com.spartanlabs.buildlogic
             |
@@ -97,7 +99,7 @@ kotlin {
 //endregion
 
 //region build-logic's own test sets
-// build-logic's tests follow the organisation's test sets: one package per set,
+// build-logic's tests follow the organization's test sets: one package per set,
 // com.spartanlabs.testing.<set>.buildlogic, and one task per set that has tests. build-logic starts no nested build, so
 // it has no integration, e2e or nonfunctional task, and a build cannot apply its own conventions, so the tasks are
 // registered here. Each fails on an empty run: every set has tests, so an empty run means a broken filter or a lost
@@ -163,8 +165,9 @@ tasks.named<Test>("test") {
 // so a release job's signing key or Central credentials would change what the publishing plugin does there. The copy is
 // made at execution, so the build script never reads the environment and the environment is no configuration-cache
 // input. The canary ORG_GRADLE_PROJECT_buildframeworkCanary, added before the copy, must not survive it, and the marker
-// BUILDFRAMEWORK_TEST_ENVIRONMENT, added after it, shows the filter ran; TestEnvironmentGatingTest reads both. Both are
-// added here, at execution: added at configuration, they would make the task copy the environment then.
+// BUILDFRAMEWORK_TEST_ENVIRONMENT, added after it, shows the filter ran; TestEnvironmentGatingTest and
+// TestEnvironmentComponentTest read both. Both are added here, at execution: added at configuration, they would make
+// the task copy the environment then.
 tasks.withType<Test>().configureEach {
     doFirst {
         val test = this as Test
