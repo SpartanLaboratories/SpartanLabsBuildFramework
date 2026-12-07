@@ -47,6 +47,13 @@ No sibling unit has landed. What each later unit takes from this one is the pare
 [section 6](../consequences.md#6-sibling-units); the values this unit fixes at each seam are given in full in
 [`plan.md`](plan.md#12-interfaces-with-sibling-units) section 12.
 
+Every Kotlin module that applies `buildframework.publication` sits directly under the root directory, in a directory
+named as its project, where [the parent's layout](../architecture.md#5-the-repositorys-layout) places each, because
+`themeDokka()` builds the module's Dokka source link, `<repository>/blob/main/<module name>/src`, from the project's name
+([`final-implementation.md`](final-implementation.md#helpers)). This binds `build-base`, `build-jvm-library` and
+`build-publishing` ([#6][i6] to [#8][i8]), and `markers-core` ([#11][i11]) if its Dokka configuration goes through
+`themeDokka()`.
+
 - **[#4][i4] `test-harness`:** the system properties `buildframework.testkit.home` and `buildframework.testkit.projects`,
   the single-permit lock `testKitHomeLock` and the 30-minute timeout on `integrationTest`, `e2eTest` and
   `nonfunctionalTest`; the per-module `test` repository the published plugin source reads from; the throwaway key the
@@ -97,13 +104,13 @@ No sibling unit has landed. What each later unit takes from this one is the pare
 | R-25's sentence: build tooling that carries third-party tools is versioned by what a release does to its own surface | The organization's rules, before the first release, [#14][i14] ([parent section 5](../consequences.md#5-the-organizations-rules-and-documents)) | The rule behind `CONTRIBUTING.md`'s versioning of a framework that carries the Kotlin, Dokka, detekt, validator and publishing plugins |
 | R-135's sentence: a repository with a second version line keeps that line's CHANGELOG in the line's module, and the root file names each of its releases with a link | The organization's rules, before the first release, [#14][i14] ([parent section 5](../consequences.md#5-the-organizations-rules-and-documents)) | The rule behind the markers line's `markers-core/CHANGELOG.md`, which `CONTRIBUTING.md` already describes |
 | The first walkthrough of `CONTRIBUTING.md`'s test-set instructions: a module's `testSets { declare(...) }` and `./gradlew <set>Test` | [#6][i6], with `build-base`, the first module that declares a set ([`plan.md`](plan.md#9-test-plan) section 9) | The instructions followed as written on a real module |
-| The rendered index of the root aggregate, which shows no module version (assumption U7, section 7) | [#6][i6], when `build-base` joins the aggregate | U7 seen on the page; if a version shows, [#13][i13] settles how the aggregate names the two version lines |
+| The root aggregate's first member: its rendered index, which shows no module version (assumption U7, section 7), and the README's **Building** sentence "No module is in the build yet, so it writes no page for now.", which stops being true then ([`final-implementation.md`](final-implementation.md#deviations), deviation 8) | [#6][i6], when `build-base` joins the aggregate | U7 seen on the page, and a README that says what `dokkaGeneratePublicationHtml` writes once a module is in the build; if a version shows, [#13][i13] settles how the aggregate names the two version lines |
 
 ## 7. The plan's assumptions
 
 Every assumption of [`plan.md`](plan.md#3-assumptions) section 3 holds. Two hold with a limit: U7's is a follow-up
-(section 6) and U4's a known gap (section 8). The runs behind the outcomes are [the spike](final-implementation.md#spike)
-and [the verification](final-implementation.md#verification).
+(section 6) and U4's a known gap (section 8). The outcomes rest on [the spike](final-implementation.md#spike) and
+[the verification](final-implementation.md#verification).
 
 | Assumption | Outcome |
 |---|---|
@@ -126,6 +133,16 @@ and [the verification](final-implementation.md#verification).
   ([`final-implementation.md`](final-implementation.md#verification)). A build there passes today and fails once the
   wrapper moves to Gradle 10, unless a JDK 21 is installed where detection finds it, as `CONTRIBUTING.md` asks; a CI
   runner installs one ([#5][i5]).
+- **`componentTest`'s description leaves out the environment check.** `build-logic/build.gradle.kts` describes the task
+  as "Component - each convention applied by id to an in-memory project.", but the task also runs
+  `TestEnvironmentComponentTest`, which checks that the JVM it runs in holds the filter's marker and no
+  `ORG_GRADLE_PROJECT_` variable ([`final-implementation.md`](final-implementation.md#helpers)). The description gains
+  the check with the next unit that changes `build-logic`, and no later than [#6][i6], whose opt-in marker edits
+  `buildframework.plugin-module` (section 6).
+- **A test name in `PublicationConventionComponentTest` misstates where the footer comes from.** The test "dokka - the
+  theme and the footer come from the root project directory" asserts that the stylesheet and the logo are read from the
+  root project directory and that the footer is the constant `RepositoryBuild.DOKKA_FOOTER`, read from no file, as
+  `themeDokka()`'s KDoc says. The name is corrected in the same change as `componentTest`'s description.
 
 [i3]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/3
 [i4]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/4

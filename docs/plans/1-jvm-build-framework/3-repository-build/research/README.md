@@ -78,6 +78,16 @@ was re-opened at its source on 2026-12-07, at the tag or version the claim names
   the project's `gradle.properties` before the plugin is applied. What holds is that Dokka takes `V2EnabledWithHelpers`,
   a V2 mode, when the property is unset. No test shows Dokka applied with no property at all. Claim 22 and finding F11
   state this; the fallback is to write the mode into the test project's `gradle.properties` before `build()`.
+  - **In the build** the derived part holds: Dokka 2.3.0 applies to an in-memory project with no plugin-mode property,
+    and the project evaluates, so no test project writes one (assumption U2,
+    [`../consequences.md`](../consequences.md#7-the-plans-assumptions)). The root `gradle.properties` sets the mode for the
+    repository's own build, as [`../plan.md`](../plan.md#53-the-settings-the-root-build-and-the-properties) section 5.3
+    has it.
+- **Did not hold in the build: F11's account of Dokka's source sets.** F11 gives Dokka one source set per Kotlin source
+  set. Dokka 2.3.0 also registers one named `java<Name>` for each Gradle source set (`javaMain`, `javaTest`), suppressed
+  in a Kotlin module and left out of the generation, so the build's Dokka configuration gives every source set its
+  source link, not only the Kotlin ones ([`../plan.md`](../plan.md#2-current-state) section 2,
+  [`../final-implementation.md`](../final-implementation.md#helpers)).
 
 Currency on the same date: Gradle's newest release is 9.9.3 (2026-11-27); Kotlin 2.5.0, `com.vanniktech.maven.publish`
 0.37.0, detekt 2.0.0-alpha.7, the binary-compatibility validator 0.18.2 and Dokka 2.3.0 are each the newest of their line.

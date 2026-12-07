@@ -123,7 +123,10 @@ Each library's `docs/dashboards/systems.json`, `CONTRIBUTING.md` and `README.md`
 
 ## 6. Sibling units
 
-No unit has landed yet. What each unit gives the units after it, beyond the scope and blockers
+Unit 1 `repository-build`, as built: [`3-repository-build/consequences.md`](3-repository-build/consequences.md#4-sibling-units),
+section 4.
+
+What each unit gives the units after it, beyond the scope and blockers
 [`architecture.md`](architecture.md#11-decomposition) section 11 lists:
 
 | Unit | What the later units take from it | Taken by |

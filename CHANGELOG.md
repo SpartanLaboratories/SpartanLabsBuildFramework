@@ -14,4 +14,5 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   `gradle/build.versions.toml`; the included `build-logic` with the conventions `buildframework.kotlin-jvm`,
   `buildframework.plugin-module`, `buildframework.test-sets`, `buildframework.nested-build-tests` and
   `buildframework.publication`, and its tests; the framework and markers version lines, both at `1.0.0-SNAPSHOT`; the
-  root Dokka aggregate and the branding files; the licence, `CONTRIBUTING.md` and the README.
+  root Dokka aggregate and the branding files; the licence and `CONTRIBUTING.md`; the README's purpose paragraph and
+  its Status, Building and Licence sections.

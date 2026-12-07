@@ -18,7 +18,8 @@ builds the repository and also runs `build-logic`'s tests.
 
     ./gradlew dokkaGeneratePublicationHtml
 
-renders the API reference. [`CONTRIBUTING.md`](CONTRIBUTING.md) lists the other commands and how the build is laid out.
+renders the API reference into `build/dokka/html`. No module is in the build yet, so it writes no page for now.
+[`CONTRIBUTING.md`](CONTRIBUTING.md) lists the other commands and how the build is laid out.
 
 ## Documentation
 
