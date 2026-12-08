@@ -139,3 +139,55 @@ marker and implementation from that repository, and everything else from Maven C
     - how a timestamped snapshot resolves from a file repository.
   - The settings that comparable plugin builds generate for their nested builds: Dokka, the publishing plugin, detekt.
 - **Findings:** [`published-plugin-settings.md`](published-plugin-settings.md)
+
+## Verification results
+
+The load-bearing claims at the end of the three findings files were re-checked against their sources on 2026-12-07: 62
+claims, 19 in [`nested-build-jdk.md`](nested-build-jdk.md), 20 in [`harness-classpath.md`](harness-classpath.md) and 23
+in [`published-plugin-settings.md`](published-plugin-settings.md). Each source was re-opened at the tag or version the
+claim names: Gradle at `v9.7.1`, the Kotlin Gradle plugin at `v2.5.0`, slf4j at `v_2.0.17`, Dokka at `v2.3.0`, the
+publishing plugin at 0.37.0 and WebTools at `3cbbd37`. Each measured claim was measured again, on this machine or against
+Maven Central:
+
+- the contents of the jars `gradleTestKit()` resolves to;
+- the `javap` listings of slf4j-api and BouncyCastle;
+- the JDK 21 XML parser's answer to a DOCTYPE;
+- the marker POMs Central serves.
+
+Every claim holds. None fails and none is unclear.
+
+### Holds, with a narrower reading
+
+None of these changes a recommendation.
+
+- **[`nested-build-jdk.md`](nested-build-jdk.md), claim 2.** The Tooling API connection is not the only place that sets
+  the daemon's requested JVM from a map of properties: the command-line launcher's
+  `BuildEnvironmentConfigurationConverter` does too. TestKit takes the Tooling API's path, the one cited.
+- **[`nested-build-jdk.md`](nested-build-jdk.md), claim 17.** The quoted `IllegalArgumentException` wording is that of
+  `Properties.load(Reader)`. The `load(InputStream)` that Gradle calls words it for an input stream, with the same
+  meaning.
+- **[`harness-classpath.md`](harness-classpath.md), claim 13.** The sorted `javap -protected` listing of slf4j-api has
+  about 792 lines, not 754, depending on which classes are included. The listings of 2.0.17, 2.0.19 and 2.0.20 are still
+  identical.
+- **[`harness-classpath.md`](harness-classpath.md), claim 15.** BouncyCastle's main branch carries a 1.88 entry with no
+  date. 1.87 is the newest release on Maven Central.
+- **[`published-plugin-settings.md`](published-plugin-settings.md), claim 9.** The source shows the exclusion for a group
+  that one filter includes and another excludes, which is the case F3 describes. The claim's heading reads wider than
+  that.
+- **[`published-plugin-settings.md`](published-plugin-settings.md), claim 16.** `FileTransport`'s check also passes when
+  no base name is given.
+
+### Claims about this repository
+
+The findings' statements about this repository were checked against its code:
+
+- the root build resolves plugins and dependencies from Maven Central alone and fails on a project repository
+  (`settings.gradle.kts`), and `build-logic` takes `kotlin-dsl` from the Gradle Plugin Portal
+  (`build-logic/settings.gradle.kts`);
+- the root `gradle.properties` turns off toolchain downloads and the Kotlin plugin's default standard library;
+- the nested-build test tasks receive the root's `build/testkit/home` and their module's `build/testkit/projects` as
+  system properties (`build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestKitHomeLock.kt`);
+- `gradle/build.versions.toml` holds only the two versionless JUnit libraries, and `CatalogsGatingTest` pins exactly
+  that;
+- the plugin-module convention compiles at Kotlin language and API version 2.4, because Gradle pins the standard library
+  on the script classpath to its embedded version (`build-logic/src/main/kotlin/buildframework.plugin-module.gradle.kts`).
