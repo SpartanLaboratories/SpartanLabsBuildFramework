@@ -197,6 +197,12 @@ Maven Central:
 
 Every claim holds. None fails and none is unclear.
 
+The 24 load-bearing claims of [`test-logging-backend.md`](test-logging-backend.md) were re-checked the same way on
+2026-12-07, against Gradle at `v9.7.1`, JUnit at `r5.14.5`, slf4j at `v_2.0.17` and `v_2.0.20`, kotlin-logging at
+`8.0.7`, the JDK 21 documentation and its source at `jdk-21-ga`, and the two comparable builds at the commits they name.
+The comparison of slf4j's `LoggerFactory.java` and `Reporter.java` between `v_2.0.17` and `v_2.0.20` was measured again
+and shows no difference. Every claim holds. None fails and none is unclear.
+
 ### Holds, with a narrower reading
 
 None of these changes a recommendation.
@@ -217,6 +223,17 @@ None of these changes a recommendation.
   that.
 - **[`published-plugin-settings.md`](published-plugin-settings.md), claim 16.** `FileTransport`'s check also passes when
   no base name is given.
+- **[`test-logging-backend.md`](test-logging-backend.md), claim 22.** The JDK 21 javadoc's sentence on the public
+  constructor with no parameters sits in its section on providers deployed as modules. For a provider on the class path,
+  its Errors section and the JDK source (`ServiceLoader.java` at `jdk-21-ga`) set the same requirement. In the forum
+  thread the plain class is its asker's own workaround, and no post says that a Kotlin `object`'s constructor is private:
+  that rests on the language.
+- **[`test-logging-backend.md`](test-logging-backend.md), claims 23 and 24.** Both builds' lines hold as quoted. Neither
+  says why it keeps the property off Gradle's test worker or names a provider that slf4j-api holds: the reason section 4
+  gives is the findings' own reading.
+- **[`test-logging-backend.md`](test-logging-backend.md), F4 and F5.** `slf4j.internal.verbosity` also accepts `DEBUG`.
+  The daemon also leaves `java.runtime.version` and every key containing `.awt.` as they are; no slf4j key is among the
+  keys it leaves.
 
 ### Claims about this repository
 
@@ -231,7 +248,23 @@ The findings' statements about this repository were checked against its code:
 - `gradle/build.versions.toml` holds only the two versionless JUnit libraries, and `CatalogsGatingTest` pins exactly
   that;
 - the plugin-module convention compiles at Kotlin language and API version 2.4, because Gradle pins the standard library
-  on the script classpath to its embedded version (`build-logic/src/main/kotlin/buildframework.plugin-module.gradle.kts`).
+  on the script classpath to its embedded version (`build-logic/src/main/kotlin/buildframework.plugin-module.gradle.kts`);
+- every set task runs the `test` source set's classes on its runtime classpath
+  (`build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestSetsExtension.kt`), so one registration of a launcher
+  session listener in the test resources covers `test` and every set task;
+- the test-set convention adds the JUnit BOM as a platform of `testImplementation` and the JUnit Platform launcher as
+  `testRuntimeOnly` only (`build-logic/src/main/kotlin/buildframework.test-sets.gradle.kts`), and
+  `gradle/build.versions.toml` holds the launcher as the versionless alias `junit-platform-launcher`;
+- `NestedBuild` scrubs the environment of a nested build and nothing else: it calls
+  `.withEnvironment(scrubbedEnvironment())` and sets no system property
+  (`test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/NestedBuild.kt:88`);
+- with `slf4j.provider` set on the module's `Test` tasks, the test reports of the first test class that starts a nested
+  build in each task (`NestedBuildSmokeIntegrationTest`, `ConfigurationCacheNonFunctionalTest`, under
+  `test-harness/build/test-results/`) hold an `SLF4J(E)` error and a `ClassNotFoundException` stack trace beside the one
+  Gradle's worker prints on the console. They come from `org.gradle.tooling.internal.provider.DefaultConnection`, which
+  the Tooling API loads into the test JVM in a class loader of its own, and that copy prints nothing after falling back,
+  so it finds one provider. The first test class that logs in every task holds slf4j's `SLF4J(I)` announcement of the
+  named provider.
 
 ## Summary
 
@@ -313,7 +346,8 @@ not reach the included copy of `build-logic`. The current-JVM source serves both
   - slf4j-api is declared because kotlin-logging leaves it to its user.
   - Its public API is identical in 2.0.17, the copy inside the Gradle API jar, and in 2.0.20.
 - logback, from `gradle/libs.versions.toml`, as `testRuntimeOnly`, so it reaches the module's own tests and no consumer.
-  - The module's test tasks name it with `slf4j.provider`.
+  - The module's tests name it from a JUnit Platform launcher session listener (see "The tests' logging provider"
+    below).
   - A `logback-test.xml` keeps the Tooling API's own logging at INFO and above.
   - A consuming module's tests get Gradle's provider alone.
 - `ModuleMetadata` reads a `.module` file with kotlinx-serialization's JSON tree instead of Groovy's `JsonSlurper`, and
@@ -407,3 +441,56 @@ never consulted.
   from nowhere.
 - `gradlePluginPortal()` in the generated settings. Everything such a sample needs is on Maven Central, the markers of
   the plugins it carries included (F9).
+
+### The tests' logging provider
+
+**Found** ([`test-logging-backend.md`](test-logging-backend.md), F1 to F8).
+
+- A Gradle test worker loads its own classes, with its own copy of slf4j, in a class loader that holds Gradle's
+  implementation and shares only `org.junit` with the system class loader, which holds the test runtime classpath. The
+  worker's copy binds as the JVM starts, before its logging is set up and before any test.
+- A system property of a `Test` task is a system property of the worker JVM, so every copy of slf4j in it reads it.
+- JUnit Platform opens the launcher session once per worker, after the worker's slf4j has bound and before any test class
+  is loaded, and calls then every `LauncherSessionListener` registered through `META-INF/services`. That registration is
+  on by default. `ServiceLoader` creates a listener through a public constructor with no parameters, so a listener is a
+  class.
+- slf4j binds once, on its first use. It reads `slf4j.provider` then, through the class loader of its `LoggerFactory`. A
+  named provider that loader cannot load costs an `SLF4J(E)` error with a stack trace, which no setting silences, and
+  slf4j falls back to the providers it finds itself. Its announcements are printed at the level
+  `slf4j.internal.verbosity` sets, read once; at the default, `INFO`, it announces a named provider.
+- By default the Tooling API passes every system property of the client JVM to the build, and the daemon sets them for
+  the build's duration. TestKit limits none, and `GradleRunner` has no way to.
+- kotlin-logging's own logback setting is a system property too, and still takes whichever provider slf4j bound.
+
+**Recommended approach** ([section 6](test-logging-backend.md#6-recommendation-for-this-repository)).
+
+- A JUnit Platform launcher session listener in the module's test sources, registered in
+  `META-INF/services/org.junit.platform.launcher.LauncherSessionListener`. When the session opens it sets `slf4j.provider`
+  to logback's provider and `slf4j.internal.verbosity` to `WARN`, binds slf4j through `LoggerFactory.getILoggerFactory()`,
+  checks that the factory is logback's `LoggerContext`, and restores both properties, whatever happens.
+- The binding goes through slf4j itself, not kotlin-logging, whose first use prints a line of its own.
+- The module's tests compile against the launcher with `testImplementation(buildLibs.junit.platform.launcher)`, which the
+  JUnit BOM versions.
+- No system property on any `Test` task. A module whose tests depend on the harness and want logback copies the listener,
+  its service file and that one dependency.
+
+**What follows.** With the property gone from the `Test` tasks, neither the worker's copy nor the Tooling API's reads
+the name, and each finds Gradle's own provider alone, as the Tooling API's copy already does after its fallback. The tests'
+copy binds to logback before any test class loads and before the first nested build, and no nested build receives the
+name.
+
+**Where sources disagreed.** [`harness-classpath.md`](harness-classpath.md) section 8 says that `slf4j.provider` on the
+module's `Test` tasks does not reach TestKit's daemons. The Tooling API's source and its documented default (F5) show
+that every system property of the test JVM reaches each nested build, and F5 holds. The listener does not depend on it
+either way: it leaves no property set once slf4j has bound, and slf4j reads the property once.
+
+**Not taken.**
+
+- The property on the `Test` tasks: Gradle's worker and the Tooling API's implementation read it and print an error, and
+  it reaches every nested build.
+- A JUnit Jupiter extension: automatic extension detection is off by default, and the extension runs after the test
+  classes are loaded and discovered.
+- A setup step in every test class: a class that leaves it out binds slf4j by classpath order.
+- No name at all: the provider is then the first slf4j finds, and slf4j warns that there are several.
+- kotlin-logging's logback setting: a system property with the same reach, which still takes slf4j's choice.
+- A separate `JavaExec` for the code that logs, as another build does: the module's tests run on `Test` tasks.
