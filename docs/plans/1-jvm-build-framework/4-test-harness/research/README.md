@@ -191,3 +191,178 @@ The findings' statements about this repository were checked against its code:
   that;
 - the plugin-module convention compiles at Kotlin language and API version 2.4, because Gradle pins the standard library
   on the script classpath to its embedded version (`build-logic/src/main/kotlin/buildframework.plugin-module.gradle.kts`).
+
+## Summary
+
+### The nested build's JDK 21
+
+**Found** ([`nested-build-jdk.md`](nested-build-jdk.md), F1 to F4).
+
+- TestKit sets no Java home for the build it starts, so the Tooling API starts the nested daemon on the JVM that runs the
+  test.
+- Gradle gives every `Test` task the launcher of the project's toolchain, so the nested-build test tasks run on the
+  JDK 21 that the Kotlin convention requests.
+- Inside the nested build, that JVM is the current JVM: a toolchain source every build has without any property, and the
+  one Gradle ranks above every other installation.
+- A `gradle.properties` in a sample's root directory is read for that build alone. It does not reach an included build
+  such as the copy of `build-logic`.
+
+**Recommended approach** ([section 6](nested-build-jdk.md#6-recommendation-for-this-repo)).
+
+- The harness writes nothing about the JDK into a sample's `gradle.properties`, and the outer build passes the nested
+  build nothing about it. The JDK 21 the conventions request is the JVM the nested daemon already runs on, for the sample
+  and for an included copy of `build-logic` alike.
+- The smoke test shows this from the nested build's own output. The sample registers a task that prints three facts of
+  the launcher for Java 21: its language version, `isCurrentJvm` and its installation path. The task reads them through
+  providers, so it is safe under the configuration cache. The test asserts 21, `true`, and the canonical `java.home` of
+  the test JVM. It does not assert on the toolchain report's "Detected by" line, which names any one of the sources that
+  find the same JDK.
+
+**What follows from it.**
+
+- A nested-build test started outside Gradle on a JDK other than 21, from an IDE for instance, fails with Gradle's message
+  that no toolchain matches the request.
+- A CI runner runs the build on a JDK 21. GitHub's hosted images set `JAVA_HOME` to a JDK 17, so the job installs 21 with
+  `actions/setup-java` before the Gradle step.
+- A later test that needs a nested daemon on another JVM writes `org.gradle.java.home` into its sample, and names the
+  JDK 21 where included builds read it ([section 5](nested-build-jdk.md#5-pitfalls-and-regrets), pitfall 4). Nothing in
+  this module needs that.
+
+**Where sources disagreed.** The earlier research recommended writing the JDK 21's location into each sample's
+`gradle.properties` as `org.gradle.java.installations.paths`, read from the outer build's launcher
+([`plugin-testing-harness.md`](../../research/plugin-testing-harness.md#6-recommendation-for-this-repo)). Gradle's source
+shows that the property is redundant for the sample's root build, which already finds the current JVM, and that it does
+not reach the included copy of `build-logic`. The current-JVM source serves both builds, so nothing is written.
+
+**Not taken.**
+
+- `org.gradle.java.home` in the sample's file. Gradle honours it, but it only restates the JVM the daemon runs on.
+- A toolchain resolver plugin. It is never consulted when a matching JDK is found, and it needs the Gradle Plugin Portal
+  and a download this build turns off.
+- A `gradle.properties` in the TestKit home that turns off toolchain detection and downloads for every nested build. It
+  would make a missing JDK 21 fail the same way on every machine, at the cost of a file every nested-build task shares.
+  While the current JVM ranks first and nothing can be downloaded, it adds nothing. It is the remedy if a nested build is
+  ever seen to pick another JDK 21.
+
+### The module's classpath
+
+**Found** ([`harness-classpath.md`](harness-classpath.md), F1 to F8).
+
+- On Gradle 9.7.1, `gradleTestKit()` resolves to:
+  - the TestKit jar;
+  - a relocated Gradle API jar;
+  - ten Groovy jars, `groovy-json` among them, and `javaparser-core`;
+  - Gradle's own Kotlin standard library and reflection jars at 2.4.0;
+  - the installation beacon.
+- The Gradle API jar holds slf4j 2.0.17's API and Gradle's own slf4j 2 provider, neither relocated. The BouncyCastle,
+  Jackson and kotlinx-serialization classes inside it are relocated.
+- slf4j 2 uses the first provider it finds, and warns when there are more, unless the `slf4j.provider` system property
+  names one.
+- kotlin-logging 8.0.7 brings no slf4j API of its own.
+- The ported key generator calls only classes and methods that exist unchanged in BouncyCastle 1.87. Its deprecated
+  key-pair constructor has a non-deprecated equivalent.
+- The JDK's XML parser, with DOCTYPE declarations disallowed, rejects one on JDK 21.
+
+**Recommended approach** ([section 6](harness-classpath.md#6-recommendation-for-this-repository)).
+
+- `gradleTestKit()` as `api`, because `GradleRunner` and `BuildResult` appear in the harness's signatures. It is the only
+  Gradle notation the module declares: the Gradle API and Groovy are inside it.
+- kotlin-logging 8.0.7, slf4j-api 2.0.20, kotlinx-serialization-json 1.13.0 and `bcpg-jdk18on` 1.87 as `implementation`,
+  with their versions in `gradle/build.versions.toml`.
+  - slf4j-api is declared because kotlin-logging leaves it to its user.
+  - Its public API is identical in 2.0.17, the copy inside the Gradle API jar, and in 2.0.20.
+- logback, from `gradle/libs.versions.toml`, as `testRuntimeOnly`, so it reaches the module's own tests and no consumer.
+  - The module's test tasks name it with `slf4j.provider`.
+  - A `logback-test.xml` keeps the Tooling API's own logging at INFO and above.
+  - A consuming module's tests get Gradle's provider alone.
+- `ModuleMetadata` reads a `.module` file with kotlinx-serialization's JSON tree instead of Groovy's `JsonSlurper`, and
+  keeps its public types.
+- The key generator uses `JcaPGPKeyPair(PublicKeyPacket.VERSION_4, PGPPublicKey.RSA_GENERAL, keyPair, date)`.
+- POMs and JUnit reports are read with the JDK's XML parser, DOCTYPE declarations disallowed. No library is added for XML.
+
+**Two Kotlin standard libraries.** `gradleTestKit()` adds Gradle's 2.4.0 standard library as a plain file, which
+dependency resolution does not reconcile with the module's 2.5.0. Both are on every classpath the harness reaches, and
+which one comes first is not guaranteed. The module therefore compiles at Kotlin API version 2.4, so every
+standard-library call it makes exists in both, whichever comes first. The plugin-module convention pins 2.4 for the same
+reason, and the harness needs nothing newer.
+
+**Where sources disagreed.** `JsonSlurper` still compiles and runs unchanged, because `groovy-json` is inside
+`gradleTestKit()`. The JSON tree holds as the reader because:
+
+- it is typed and null-safe;
+- it needs no compiler plugin and no reflection;
+- it does not depend on Gradle keeping Groovy in that notation.
+
+Its cost is one catalog entry and two small jars.
+
+**Not taken.**
+
+- `gradleApi()` or `localGroovy()`: both are already inside `gradleTestKit()`.
+- Jackson's tree model: a second JSON library for one reader.
+- A hand-written JSON reader: code to keep for a format a library already reads.
+- A second Groovy or JSON jar from Maven Central: it would duplicate classes that Gradle's loader picks by name.
+- A logging backend shipped with the harness. A library ships none (R-30), and a consumer that wants logback adds it to
+  its own tests.
+
+### The published plugin source's settings
+
+**Found** ([`published-plugin-settings.md`](published-plugin-settings.md), F2 to F6).
+
+- A request `id("x") version "v"` becomes a request for the marker `x:x.gradle.plugin:v`, resolved against
+  `pluginManagement.repositories` with their content filters.
+- The marker, the implementation and the implementation's own dependencies resolve through the plugin repositories. A
+  catalog imported by coordinates and the projects' dependencies resolve through
+  `dependencyResolutionManagement.repositories`.
+- Declaring any plugin repository removes the Gradle Plugin Portal default.
+- `exclusiveContent` includes its filter on the repositories it lists, and excludes the same filter on every other
+  repository, present and future. Two blocks over one group therefore exclude each other.
+- `includeGroupAndSubgroups(g)` matches `g` and every group under it. A regex filter must match the whole group.
+- A `-SNAPSHOT` resolves from a file repository through the version's `maven-metadata.xml`, with no setting.
+
+**Recommended approach** ([section 6](published-plugin-settings.md#6-recommendation-for-this-repo)).
+
+- The published plugin source renders the same repositories in `pluginManagement.repositories` and
+  `dependencyResolutionManagement.repositories`, and nothing else:
+  - one `exclusiveContent` block that lists every file repository it is given;
+  - its filter, `includeGroupAndSubgroups` for each group in the union of the groups its caller names;
+  - then `mavenCentral()`.
+- A file repository is its name, its directory and the groups it serves. The directory is rendered as a URI, so a
+  Windows path needs no escaping.
+- The injected plugin source renders no `exclusiveContent` block. Its samples resolve from Maven Central alone.
+- Generated settings fail on a project repository, as the root build's do. The framework's plugins declare no repository
+  ([architecture section 6.3](../../architecture.md#63-the-base-plugin-build-base)), so a convention that adds one fails
+  a test, instead of resolving from a source no library declared.
+
+**The smoke test** (F7, F8).
+
+1. A first nested build publishes a stand-in plugin to a file repository at `1.0.0-SNAPSHOT`. The stand-in is built
+   with `java-gradle-plugin` and `maven-publish` from one Java class that prints a value unique to the run. The test
+   checks the marker POM, the snapshot metadata, and the marker's dependency on the implementation.
+2. A second nested build applies the stand-in by id and version through the published plugin source, and prints that
+   value. Gradle has no public way to ask which repository served a component, so the value is the proof.
+3. A negative control over an empty repository fails with Gradle's "could not resolve plugin artifact" message. The
+   message names the file repository and not the Portal.
+4. A case whose plugin id lies outside the groups the filter lists fails the same way.
+
+**Where sources disagreed.** The earlier research proposed a regex over the organization's groups and the marker groups
+([`plugin-testing-harness.md`](../../research/plugin-testing-harness.md#6-recommendation-for-this-repo)). Two findings
+decide against it:
+
+- `includeGroupAndSubgroups` with the organization's group covers the implementation group and every marker group under
+  it, with no pattern to escape;
+- a regex naming the group alone misses the markers, because it must match the whole group
+  ([section 5](published-plugin-settings.md#5-pitfalls--regrets), pitfall 2).
+
+The subgroup filter holds. The earlier research's rule stands: the filter covers the marker groups, and the Portal is
+never consulted.
+
+**Not taken.**
+
+- Order alone, with the file repository before Maven Central. A missing marker falls through to Central, and a test can
+  pass for the wrong reason.
+- `content { }` filters on each repository with an exclusion on Central. They are the semantics of `exclusiveContent`
+  written by hand, and they have to be repeated on every repository added later.
+- One `exclusiveContent` block per file repository. Two blocks over one group exclude each other, and the group resolves
+  from nowhere.
+- `gradlePluginPortal()` in the generated settings. Everything such a sample needs is on Maven Central, the markers of
+  the plugins it carries included (F9).
