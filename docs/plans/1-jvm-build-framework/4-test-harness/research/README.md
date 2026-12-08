@@ -140,6 +140,47 @@ marker and implementation from that repository, and everything else from Maven C
   - The settings that comparable plugin builds generate for their nested builds: Dokka, the publishing plugin, detekt.
 - **Findings:** [`published-plugin-settings.md`](published-plugin-settings.md)
 
+### 4. How the module's tests name their logging backend
+
+How do `test-harness`'s own tests name logback as their slf4j provider on Gradle 9.7.1, when the name must not reach the
+copy of slf4j inside Gradle's own test worker?
+
+With `systemProperty("slf4j.provider", "ch.qos.logback.classic.spi.LogbackServiceProvider")` on the module's `Test`
+tasks, every test task prints, as its worker JVM starts, `SLF4J(E): Failed to instantiate the specified
+SLF4JServiceProvider (ch.qos.logback.classic.spi.LogbackServiceProvider)` and the stack trace of a
+`ClassNotFoundException` thrown in `org.slf4j.LoggerFactory` under
+`org.gradle.process.internal.worker.messaging.WorkerConfigSerializer.<clinit>`. The tasks pass, and the tests' own log
+lines are in `logback-test.xml`'s pattern.
+
+- **Options.**
+  - (a) The system property on the module's `Test` tasks, as above.
+  - (b) A JUnit Platform `LauncherSessionListener` in the module's test sources, registered in `META-INF/services`, that
+    sets the property when the launcher session opens.
+  - (c) A JUnit Jupiter extension registered by automatic detection, or a setup step in each test class, that sets the
+    property.
+  - (d) No property: slf4j takes the first provider it finds on the classpath.
+  - (e) kotlin-logging's own setting that logs to logback without slf4j.
+- **Requirements an answer must meet.**
+  - R-30 as given above. logback stays `testRuntimeOnly` of the module's tests, and the harness ships no backend.
+  - The tests' provider is named, not left to classpath order: the module's test classpath holds logback's provider and
+    the one inside the Gradle API jar ([`harness-classpath.md`](harness-classpath.md), F3 and F4).
+  - Gradle's own worker prints no error.
+  - It covers every test task of the module: `test`, `integrationTest` and `nonfunctionalTest` all run the `test` source
+    set's classes on its runtime classpath.
+  - Nothing of it reaches a nested build's daemon.
+  - A module whose tests use the harness can do the same in its own tests.
+- **Evidence that would settle it.**
+  - Gradle 9.7.1's source for a test worker's start: the class loaders of the worker's own classes and of the test
+    classes, the packages shared between them for JUnit Platform, when the worker's own slf4j chooses its provider, and
+    the context class loader that test processing runs under.
+  - JUnit Platform 1.14.5's source and user guide: how a `LauncherSessionListener` is registered, which class loader
+    finds it, and when it is notified relative to discovery and execution; and when Gradle opens the launcher session.
+  - slf4j 2.0.20's source and documentation: when the provider is chosen and with which class loader, and what its
+    internal reporter prints by default.
+  - Gradle's issue tracker on a provider property reaching the worker; kotlin-logging 8.0.7's documentation for its
+    logback setting.
+- **Findings:** [`test-logging-backend.md`](test-logging-backend.md)
+
 ## Verification results
 
 The load-bearing claims at the end of the three findings files were re-checked against their sources on 2026-12-07: 62
