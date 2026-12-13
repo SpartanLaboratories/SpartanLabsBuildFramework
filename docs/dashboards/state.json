@@ -1,9 +1,9 @@
 {
   "slug": "spartanlabsbuildframework",
   "version": null,
-  "asIs": {"ref": "feat/issue-4-test-harness", "sha": "cda54cc", "date": "2026-12-13T04:55:43Z"},
-  "lastAmended": {"issue": 4, "title": "The TestKit harness", "sha": "cda54cc"},
-  "written": {"sha": "cda54ccb2e9f29753557504e6fd71990bb7c6bc9"},
-  "consumers": {"computed": {"sha": "cda54cc", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-13T06:29:58Z", "scanned": {"read": 8, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": []},
-  "figures": {"computed": {"sha": "cda54cc", "from": "git"}, "systems": [{"slug": "test-harness", "source": {"files": 12, "lines": 1493}, "types": {"public": 11, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 39, "tests": 292}}]}
+  "asIs": {"ref": "feat/issue-5-ci", "sha": "c3257a1", "date": "2026-12-13T11:40:10Z"},
+  "lastAmended": {"issue": 5, "title": "Continuous integration", "sha": "c3257a1"},
+  "written": {"sha": "c3257a1b01f3105c3861d8f14c31b7b3a6060b9c"},
+  "consumers": {"computed": {"sha": "c3257a1", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-13T12:17:19Z", "scanned": {"read": 8, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": []},
+  "figures": {"computed": {"sha": "c3257a1", "from": "git"}, "systems": [{"slug": "test-harness", "source": {"files": 12, "lines": 1532}, "types": {"public": 11, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 39, "tests": 292}}]}
 }

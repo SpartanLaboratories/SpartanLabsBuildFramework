@@ -1,6 +1,6 @@
 // SpartanLabsBuildFramework — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-4-test-harness cda54cc (2026-12-13). The repository build, the version catalog's file and the test harness are built; every other system, and the catalog's module, is planned. Code is authoritative on any conflict.
-workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build and its test harness are built, the published framework planned." {
+// As-is at SpartanLabsBuildFramework feat/issue-5-ci c3257a1 (2026-12-13). The repository build, the version catalog's file, the test harness and continuous integration are built; every other system, and the catalog's module, is planned. Code is authoritative on any conflict.
+workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build, its test harness and continuous integration are built, the published framework planned." {
 
     !identifiers hierarchical
 
@@ -21,7 +21,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             mk = container "Markers" "Gives every library one @SupportedExtension, on a version line of its own." "Kotlin Multiplatform library · markers line" "Planned"
             th = container "Test harness" "Lets a test describe a sample build, run it as a nested build through Gradle TestKit and read what it produced; unpublished. Its tests also put build-logic's conventions under nested builds." "Kotlin/JVM test module · unpublished"
             at = container "Acceptance tests" "Proves the framework as a library consumes it, from published files alone; unpublished." "Kotlin/JVM test module · unpublished" "Planned"
-            ci = container "Continuous integration" "Runs the build, the API documentation job and the nested-build tests on every push and pull request to main." "GitHub Actions workflow" "Planned"
+            ci = container "Continuous integration" "Runs the build, the API documentation job and the nested-build tests on every push and pull request to main." "GitHub Actions workflow"
             site = container "Project site" "Publishes the landing page and the aggregated API reference at /api/." "Static site · GitHub Pages" "Planned"
         }
         user -> repo.cat.module "Pins the framework's version through (planned)"
@@ -41,10 +41,11 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.mk -> repo.th "Tests use (planned)"
         repo.at -> repo.pub "Resolves the framework line from a file repository (planned)"
         repo.at -> repo.th "Uses (planned)"
-        repo.ci -> repo.rb "Runs the build and the tests (planned)"
+        repo.ci -> repo.rb "Runs the build, the API reference and the root set tasks of"
+        repo.ci -> repo.th "Runs the nested-build test sets of"
         repo.site -> repo.rb "Publishes the Dokka aggregate of (planned)"
         repo.pub -> central "Publishes a library's modules to (planned)"
-        repo.ci -> github "Runs on (planned)"
+        repo.ci -> github "Is set to run on (no run there yet)"
         repo.site -> github "Is served by (planned)"
     }
 
@@ -53,7 +54,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             include *
             autoLayout lr
         }
-        container repo "Containers" "The systems in the repository: the repository build, the version catalog and the test harness built, the rest planned." {
+        container repo "Containers" "The systems in the repository: the repository build, the version catalog, the test harness and continuous integration built, the rest planned." {
             include *
             autoLayout lr
         }

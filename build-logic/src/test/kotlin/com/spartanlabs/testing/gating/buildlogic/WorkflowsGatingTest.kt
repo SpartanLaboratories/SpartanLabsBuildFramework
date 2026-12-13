@@ -1,0 +1,162 @@
+package com.spartanlabs.testing.gating.buildlogic
+
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
+import com.spartanlabs.buildlogic.RepositoryBuild
+import com.spartanlabs.buildlogic.TestSet
+import com.spartanlabs.testing.support.buildlogic.readRepositoryFile
+import com.spartanlabs.testing.support.buildlogic.repositoryRoot
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.time.Duration
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import org.junit.jupiter.api.Test as JUnitTest
+//endregion
+
+/**
+ * Gating tests - the workflows. The three jobs of `ci.yml` have the names that the ruleset on `main` requires, and no
+ * filter or condition can skip one. Their commands are the root `build`, the API reference and every test set that
+ * starts nested builds, by the tasks' names and never by a module's path. Each job installs the toolchain's JDK, the
+ * plugin-test job may last twice as long as one nested-build task, and `contents: read` is the only permission. In
+ * every workflow file each action is pinned to a commit, with its release beside it, and `setup-gradle` is at a v5
+ * release.
+ *
+ * The Gradle commands of `ci.yml` are three, and `--stacktrace` and `--continue` are their only options. Only a newer
+ * push to a pull request cancels a run, never a push to `main`.
+ */
+class WorkflowsGatingTest {
+
+    // No YAML parser is on the test classpath, so the files are read by their indentation, two spaces a level. A
+    // Windows checkout may end lines with CRLF, which the patterns do not match, so every \r is removed.
+    private val ci: String = readRepositoryFile(".github/workflows/ci.yml").replace("\r", "")
+
+    // The values of a pattern's one group in ci.yml, one for each match, in the file's order. That is one value for
+    // each job only when the pattern matches once in each. The plugin-test job is the file's last, so the
+    // test of its limit takes the last match. The patterns tell the levels apart by their indentation: a job's own keys
+    // have four spaces, its steps six, an action's inputs ten.
+    private fun inEachJob(pattern: Regex): List<String> = pattern.findAll(ci).map { it.groupValues[1] }.toList()
+
+    // The `uses:` entries of every workflow file, each with the comment that follows it.
+    private val uses: List<String> = repositoryRoot.resolve(".github/workflows").listFiles().orEmpty()
+        .flatMap { it.readLines() }.map { it.trim().removePrefix("- ") }.filter { it.startsWith("uses:") }
+
+    @JUnitTest
+    fun `the CI jobs have the names the ruleset on main requires`() {
+        assertEquals(
+            listOf("Build (gradlew build)", "API docs (Dokka)", "Plugin tests (TestKit)"),
+            //language=RegExp
+            inEachJob(Regex("""(?m)^ {4}name: (.+)$""")),
+        )
+    }
+
+    @JUnitTest
+    fun `the CI workflow runs on every push and pull request to main`() {
+        // The block runs from the `on:` key to the next blank line, and each entry is read without a trailing " #"
+        // comment. A filter on paths, branches or event types would be one more line here.
+        assertEquals(
+            listOf("push:", "branches: [main]", "pull_request:", "branches: [main]", "workflow_dispatch:"),
+            ci.substringAfter("\non:\n").substringBefore("\n\n").lines().map { it.substringBefore(" #").trim() },
+        )
+    }
+
+    @JUnitTest
+    fun `no CI job or command has a condition or continues on an error`() {
+        // Either would let a required check report success for a command that did not run or did not pass. The one
+        // condition in the file is that of the steps that upload reports.
+        assertEquals(
+            setOf("      - if: failure()"),
+            ci.lines().filter { it.trimStart(' ', '-').startsWith("if:") }.toSet(),
+        )
+        assertFalse("continue-on-error:" in ci)
+    }
+
+    @JUnitTest
+    fun `the CI commands name the build, the API reference and every set that starts nested builds`() {
+        //language=RegExp
+        val commands = inEachJob(Regex("""(?m)^ {6}- run: \./gradlew (.+)$"""))
+
+        assertEquals(
+            listOf(setOf("build"), setOf(RepositoryBuild.DOKKA_PUBLICATION_TASK), TestSet.nestedBuildTaskNames),
+            // The task names of each command: its words without the options.
+            commands.map { command -> command.split(" ").filterNot { it.startsWith("--") }.toSet() },
+        )
+    }
+
+    @JUnitTest
+    fun `every CI job installs the toolchain's JDK`() {
+        assertEquals(
+            List(3) { RepositoryBuild.JDK_TOOLCHAIN.toString() },
+            //language=RegExp
+            inEachJob(Regex("""(?m)^ {10}java-version: "(.+)"$""")),
+        )
+    }
+
+    @JUnitTest
+    fun `the plugin-test job may last twice as long as one nested-build task`() {
+        //language=RegExp
+        val limit = Duration.ofMinutes(inEachJob(Regex("""(?m)^ {4}timeout-minutes: (\d+)$""")).last().toLong())
+
+        assertTrue(limit >= RepositoryBuild.NESTED_BUILD_TIMEOUT.multipliedBy(2), "the job's limit is $limit")
+    }
+
+    @JUnitTest
+    fun `contents read is the only permission of the CI workflow`() {
+        //language=yaml
+        assertTrue("\npermissions:\n  contents: read\n\n" in ci)
+        // No job has a permissions block of its own.
+        //language=RegExp
+        assertEquals(1, Regex("""(?m)^\s*permissions:""").findAll(ci).count())
+    }
+
+    @JUnitTest
+    fun `every action of every workflow is pinned to a commit with its release beside it`() {
+        // The owner, the repository and a path inside it, then the commit's 40 hexadecimal digits and the release.
+        //language=RegExp
+        val pinned = Regex("""uses: [\w.-]+/[\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+""")
+
+        assertTrue(uses.isNotEmpty())
+        assertEquals(emptyList(), uses.filterNot { pinned.matches(it) })
+    }
+
+    @JUnitTest
+    fun `setup-gradle is at a v5 release`() {
+        // From v6 on, the action's default caching is a separately licensed component. The release is read from the
+        // comment beside the pin.
+        val releases = uses.filter { "/setup-gradle@" in it }.map { it.substringAfter("# ") }
+
+        assertTrue(releases.isNotEmpty() && releases.all { it.startsWith("v5.") }, "$releases")
+    }
+
+    @JUnitTest
+    fun `the CI workflow has three Gradle commands, with no option that leaves work out`() {
+        // A fourth command, in a named step or a block, is one the test of the commands does not read. An option such
+        // as --dry-run or --exclude-task would let a job pass without doing its work.
+        //language=RegExp
+        assertEquals(3, Regex("""\./gradlew""").findAll(ci).count())
+        //language=RegExp
+        val options = inEachJob(Regex("""\./gradlew (.+)""")).flatMap { it.split(" ") }.filter { it.startsWith("-") }
+
+        assertEquals(setOf("--stacktrace", "--continue"), options.toSet())
+    }
+
+    @JUnitTest
+    fun `only a newer push to a pull request cancels a CI run`() {
+        // The run's id gives every run outside a pull request a group of its own, so a push to main is never cancelled.
+        // `\$` is Kotlin's escape of the dollar sign: the text is GitHub's expression.
+        val group = "ci-\${{ github.event.pull_request.number || github.run_id }}"
+
+        //language=yaml
+        assertTrue("\nconcurrency:\n  group: $group\n  cancel-in-progress: true\n\n" in ci)
+        // No job has a concurrency block of its own.
+        //language=RegExp
+        assertEquals(1, Regex("""(?m)^\s*concurrency:""").findAll(ci).count())
+    }
+}

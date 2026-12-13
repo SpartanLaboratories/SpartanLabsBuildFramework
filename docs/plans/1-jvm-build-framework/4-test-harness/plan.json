@@ -8,7 +8,7 @@
   "title": "The TestKit harness",
   "issueTitle": "The TestKit harness",
   "function": "Adds the unpublished `test-harness` module, the harness every later unit of #1 whose tests start a nested build takes: KotlinBottools' and WebTools' TestKit helpers for the workspace, nested builds, sample projects and the report readers, made generic, a plugin source that gives a sample build the framework's plugins from a module's injected classpath or from a file repository at a version, and a throwaway signing key, each with its component tests. A smoke test proves a nested build starts on Gradle 9.7.1 with the JDK 21 toolchain and resolves from a file repository. Nothing is published, and both version lines stay at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-08T00:13:43Z",
   "parent": {
     "issue": 1,
@@ -21,7 +21,718 @@
     "sha": "bebeca74777aab6154a98a8f3538cf07c7affce2",
     "date": "2026-12-07"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "753b9370250732a3316f1153dbadc8e8d2b3b354",
+    "merge": "753b9370250732a3316f1153dbadc8e8d2b3b354",
+    "pr": 25,
+    "date": "2026-12-13",
+    "at": "2026-12-13T06:46:31Z",
+    "commits": [
+      {
+        "sha": "cc52bfd",
+        "at": "2026-12-08T00:49:54Z",
+        "step": "research"
+      },
+      {
+        "sha": "5ee82a3",
+        "at": "2026-12-08T01:06:25Z",
+        "step": "research"
+      },
+      {
+        "sha": "0829f2f",
+        "at": "2026-12-08T01:21:51Z",
+        "step": "research"
+      },
+      {
+        "sha": "1f4f518",
+        "at": "2026-12-08T01:23:33Z",
+        "step": "research"
+      },
+      {
+        "sha": "7c8a30b",
+        "at": "2026-12-08T03:10:14Z",
+        "step": "research"
+      },
+      {
+        "sha": "e38879a",
+        "at": "2026-12-08T03:23:52Z",
+        "step": "research"
+      },
+      {
+        "sha": "8d386cb",
+        "at": "2026-12-08T03:54:56Z",
+        "step": "research"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "bebeca7",
+        "merge": "753b937",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 99,
+        "add": 87910,
+        "del": 7949,
+        "byKind": {
+          "code": {
+            "files": 12,
+            "add": 1532,
+            "del": 0
+          },
+          "tests": {
+            "files": 49,
+            "add": 5842,
+            "del": 9
+          },
+          "build": {
+            "files": 5,
+            "add": 166,
+            "del": 4
+          },
+          "documents": {
+            "files": 17,
+            "add": 35795,
+            "del": 4
+          },
+          "boards": {
+            "files": 16,
+            "add": 44575,
+            "del": 7932
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 30,
+          "add": 80320,
+          "del": 7932,
+          "kinds": {
+            "documents": 35745,
+            "boards": 52507
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 26,
+              "add": 80229,
+              "del": 7860,
+              "kinds": {
+                "documents": 35745,
+                "boards": 52344
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 23,
+                  "add": 79143,
+                  "del": 7649,
+                  "kinds": {
+                    "documents": 35745,
+                    "boards": 51047
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/4-test-harness/",
+                      "files": 16,
+                      "add": 62402,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 35742,
+                        "boards": 26660
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/3-repository-build/",
+                      "files": 3,
+                      "add": 5016,
+                      "del": 2502,
+                      "kinds": {
+                        "boards": 7518
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 91,
+              "del": 72,
+              "kinds": {
+                "boards": 163
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "test-harness/",
+          "files": 60,
+          "add": 7474,
+          "del": 0,
+          "kinds": {
+            "code": 1532,
+            "tests": 5797,
+            "build": 145
+          },
+          "system": "test-harness",
+          "children": [
+            {
+              "path": "test-harness/src/",
+              "files": 59,
+              "add": 7367,
+              "del": 0,
+              "kinds": {
+                "code": 1532,
+                "tests": 5797,
+                "build": 38
+              },
+              "system": "test-harness",
+              "children": [
+                {
+                  "path": "test-harness/src/test/",
+                  "files": 46,
+                  "add": 5797,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 5797
+                  },
+                  "system": "test-harness",
+                  "children": [
+                    {
+                      "path": "test-harness/src/test/kotlin/",
+                      "files": 44,
+                      "add": 5786,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 5786
+                      },
+                      "system": "test-harness"
+                    },
+                    {
+                      "path": "test-harness/src/test/resources/",
+                      "files": 2,
+                      "add": 11,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 11
+                      },
+                      "system": "test-harness"
+                    }
+                  ]
+                },
+                {
+                  "path": "test-harness/src/main/",
+                  "files": 13,
+                  "add": 1570,
+                  "del": 0,
+                  "kinds": {
+                    "code": 1532,
+                    "build": 38
+                  },
+                  "system": "test-harness",
+                  "children": [
+                    {
+                      "path": "test-harness/src/main/kotlin/",
+                      "files": 12,
+                      "add": 1532,
+                      "del": 0,
+                      "kinds": {
+                        "code": 1532
+                      },
+                      "system": "test-harness"
+                    },
+                    {
+                      "path": "test-harness/src/main/resources/",
+                      "files": 1,
+                      "add": 38,
+                      "del": 0,
+                      "kinds": {
+                        "build": 38
+                      },
+                      "system": "test-harness"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 4,
+          "add": 50,
+          "del": 12,
+          "kinds": {
+            "tests": 54,
+            "build": 8
+          },
+          "system": "repository-build",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 3,
+              "add": 45,
+              "del": 9,
+              "kinds": {
+                "tests": 54
+              },
+              "system": "repository-build",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 3,
+                  "add": 45,
+                  "del": 9,
+                  "kinds": {
+                    "tests": 54
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 3,
+                      "add": 45,
+                      "del": 9,
+                      "kinds": {
+                        "tests": 54
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "gradle/",
+          "files": 1,
+          "add": 11,
+          "del": 0,
+          "kinds": {
+            "build": 11
+          },
+          "system": "repository-build"
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/dashboard.html",
+          "add": 12569,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/plan.md",
+          "add": 10057,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/superseded/plan-2026-12-12.md",
+          "add": 9742,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/plan.js",
+          "add": 7047,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/plan.json",
+          "add": 7044,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/superseded/plan-2026-12-08-3.md",
+          "add": 6347,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/dashboard.html",
+          "add": 4066,
+          "del": 1735,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.js",
+          "add": 3828,
+          "del": 1706,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.json",
+          "add": 3828,
+          "del": 1706,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/superseded/plan-2026-12-08-2.md",
+          "add": 3857,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/dashboard.html",
+          "add": 1672,
+          "del": 834,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/plan.js",
+          "add": 1672,
+          "del": 834,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/plan.json",
+          "add": 1672,
+          "del": 834,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/superseded/plan-2026-12-08.md",
+          "add": 2024,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/superseded/plan-2026-12-07.md",
+          "add": 1608,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt",
+          "add": 539,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/research/README.md",
+          "add": 522,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/SampleProjectDeterministicTest.kt",
+          "add": 513,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 374,
+          "del": 77,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 356,
+          "del": 67,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 356,
+          "del": 67,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/research/nested-build-jdk.md",
+          "add": 404,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/final-implementation.md",
+          "add": 356,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ModuleMetadataComponentTest.kt",
+          "add": 326,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ProjectWorkspaceComponentTest.kt",
+          "add": 324,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/SampleProject.kt",
+          "add": 295,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/PomFileComponentTest.kt",
+          "add": 242,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/research/published-plugin-settings.md",
+          "add": 226,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/ConventionSamples.kt",
+          "add": 207,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/research/harness-classpath.md",
+          "add": 205,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/consequences.md",
+          "add": 197,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/research/test-logging-backend.md",
+          "add": 197,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/build/BuildSupportGatingTest.kt",
+          "add": 189,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/ProjectWorkspace.kt",
+          "add": 181,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/ModuleMetadata.kt",
+          "add": 176,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/NestedBuildComponentTest.kt",
+          "add": 175,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/NestedBuild.kt",
+          "add": 174,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/TestReportsComponentTest.kt",
+          "add": 173,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/PluginSourceDeterministicTest.kt",
+          "add": 173,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/PluginModuleConventionsIntegrationTest.kt",
+          "add": 165,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ResolutionReportComponentTest.kt",
+          "add": 164,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/BuildLogicSourceComponentTest.kt",
+          "add": 162,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ThrowawayPgpKeyComponentTest.kt",
+          "add": 157,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/NestedBuildNonFunctionalTest.kt",
+          "add": 157,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/JarClassesComponentTest.kt",
+          "add": 154,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/ResolutionReport.kt",
+          "add": 143,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/harness/HarnessLogsComponentTest.kt",
+          "add": 142,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 72,
+          "del": 55,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/SampleProjectNonFunctionalTest.kt",
+          "add": 124,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/harness/LogbackProviderSessionListenerComponentTest.kt",
+          "add": 120,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        }
+      ],
+      "rest": {
+        "files": 49,
+        "add": 2437,
+        "del": 34
+      }
+    }
+  },
   "systems": [
     {
       "slug": "test-harness",
@@ -41,10 +752,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-13T04:54:25Z",
-    "updated": "2026-12-13T06:43:20Z",
-    "detail": "Document: 7 of 7 tasks done; every task done.",
+    "step": "landed",
+    "since": "2026-12-13T06:53:38Z",
+    "updated": "2026-12-13T06:53:38Z",
+    "detail": "Landed in PR #25.",
     "steps": [
       "sizing",
       "interview",
@@ -59,9 +770,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -762,9 +1471,8 @@
       }
     ],
     "event": {
-      "name": "document",
-      "at": "2026-12-13T06:43:20Z",
-      "note": "7 of 7 tasks done"
+      "name": "landed",
+      "at": "2026-12-13T06:53:38Z"
     },
     "history": {
       "sizing": [
@@ -2331,6 +3039,103 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-13T04:54:25Z",
+          "ended": "2026-12-13T06:45:32Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-13T06:43:20Z",
+            "note": "7 of 7 tasks done"
+          },
+          "detail": "Document: 7 of 7 tasks done; every task done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-13T04:54:25Z",
+                "finished": "2026-12-13T05:14:33Z",
+                "report": "The code is committed at cda54cc. The documentation check found 31 points, all in KDoc, comments and editor hints: mostly failures a function's KDoc leaves out, and comments that state something the code does not do. They are being applied, with no change to behaviour, API or tests."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-13T05:14:33Z",
+                "finished": "2026-12-13T05:53:17Z",
+                "report": "KDoc, comments and editor hints are settled, with no change to behaviour, and the API reference generates with no warning. The plan's documents are being brought in line with what was built."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-13T05:53:17Z",
+                "report": "KDoc, comments and editor hints are settled, with no change to behaviour, and the API reference generates with no warning. The plan's documents are being brought in line with what was built."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-13T05:53:17Z",
+                "finished": "2026-12-13T06:28:22Z",
+                "report": "The plan's documents state the module as it was built, with three deviations and two known gaps. The early arrival of a part of SampleProject.kt is the first deviation. The nineteen smoke cases and the gating test of the included projects are in the plan, so they are no deviations. README, CHANGELOG and CONTRIBUTING came with the code and match it."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-13T06:28:22Z",
+                "report": "The plan's documents state the module as it was built, with three deviations and two known gaps. The early arrival of a part of SampleProject.kt is the first deviation. The nineteen smoke cases and the gating test of the included projects are in the plan, so they are no deviations. README, CHANGELOG and CONTRIBUTING came with the code and match it."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-13T06:28:22Z",
+                "finished": "2026-12-13T06:35:45Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-13T06:35:45Z",
+                "finished": "2026-12-13T06:43:20Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-13T06:45:32Z",
+          "ended": "2026-12-13T06:46:14Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-13T06:45:32Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-13T06:46:14Z",
+          "ended": "2026-12-13T06:53:38Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-13T06:47:09Z"
+          },
+          "detail": "Landed in PR #25."
+        }
       ]
     },
     "next": null,
@@ -2576,6 +3381,13 @@
       "date": "2026-12-08",
       "ref": "plan.md",
       "note": "The plan and this unit's research add options to five Rows and three Rows of their own: the convention samples, the wording fixes and `CONTRIBUTING.md`. On the nested build's JDK they decline the parent's route of writing the JDK's location into each sample, since the nested build already runs on the JDK 21 as its current JVM."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-13",
+      "ref": "PR #25",
+      "note": "merged as 753b937"
     }
   ],
   "trail": [
@@ -2911,6 +3723,22 @@
       "date": "2026-12-13",
       "column": "built",
       "label": "Document: every task done"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "Landed in PR #25, merge 753b937",
+      "ref": "PR #25"
     }
   ],
   "rows": [
@@ -2955,6 +3783,152 @@
           "link": "../architecture.md#4-non-goals"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`test-harness` is an unpublished project of the root build, in package `com.spartanlabs.testing.support.build`.",
+            "ref": "plan.md#61-the-module-and-its-build-script",
+            "excerpt": {
+              "ref": "plan.md#61-the-module-and-its-build-script",
+              "heading": "6.1 The module and its build script",
+              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
+              "hash": "f558ea27d5e3"
+            }
+          },
+          {
+            "text": "It applies `buildframework.kotlin-jvm`, `buildframework.test-sets` and `buildframework.nested-build-tests`, and no publication convention.",
+            "ref": "plan.md#61-the-module-and-its-build-script",
+            "excerpt": {
+              "ref": "plan.md#61-the-module-and-its-build-script",
+              "heading": "6.1 The module and its build script",
+              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
+              "hash": "f558ea27d5e3"
+            }
+          },
+          {
+            "text": "It declares the component, integration and nonfunctional test sets.",
+            "ref": "plan.md#61-the-module-and-its-build-script",
+            "excerpt": {
+              "ref": "plan.md#61-the-module-and-its-build-script",
+              "heading": "6.1 The module and its build script",
+              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
+              "hash": "f558ea27d5e3"
+            }
+          },
+          {
+            "text": "It stays out of the root Dokka aggregate.",
+            "ref": "plan.md#61-the-module-and-its-build-script",
+            "excerpt": {
+              "ref": "plan.md#61-the-module-and-its-build-script",
+              "heading": "6.1 The module and its build script",
+              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
+              "hash": "f558ea27d5e3"
+            }
+          },
+          {
+            "text": "`gradleTestKit()` is an API dependency, since `GradleRunner` and `BuildResult` appear in the harness's signatures.",
+            "ref": "plan.md#61-the-module-and-its-build-script",
+            "excerpt": {
+              "ref": "plan.md#61-the-module-and-its-build-script",
+              "heading": "6.1 The module and its build script",
+              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
+              "hash": "f558ea27d5e3"
+            }
+          },
+          {
+            "text": "kotlin-logging, slf4j-api, kotlinx-serialization-json and BouncyCastle's `bcpg-jdk18on` are internal dependencies, at the versions pinned in `gradle/build.versions.toml`.",
+            "ref": "plan.md#61-the-module-and-its-build-script",
+            "excerpt": {
+              "ref": "plan.md#61-the-module-and-its-build-script",
+              "heading": "6.1 The module and its build script",
+              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
+              "hash": "f558ea27d5e3"
+            }
+          },
+          {
+            "text": "The module compiles at Kotlin API version 2.4, because `gradleTestKit()` puts Gradle's Kotlin standard library 2.4.0 beside the module's 2.5.0.",
+            "ref": "plan.md#61-the-module-and-its-build-script",
+            "excerpt": {
+              "ref": "plan.md#61-the-module-and-its-build-script",
+              "heading": "6.1 The module and its build script",
+              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
+              "hash": "f558ea27d5e3"
+            }
+          },
+          {
+            "text": "The harness ships no logging backend.",
+            "ref": "plan.md#61-the-module-and-its-build-script",
+            "excerpt": {
+              "ref": "plan.md#61-the-module-and-its-build-script",
+              "heading": "6.1 The module and its build script",
+              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
+              "hash": "f558ea27d5e3"
+            }
+          },
+          {
+            "text": "The module's own tests log through logback, named with the `slf4j.provider` system property.",
+            "ref": "plan.md#61-the-module-and-its-build-script",
+            "excerpt": {
+              "ref": "plan.md#61-the-module-and-its-build-script",
+              "heading": "6.1 The module and its build script",
+              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
+              "hash": "f558ea27d5e3"
+            }
+          }
+        ],
+        "defense": "Build files and one new module. The harness is an unpublished project of the root build, built by this repository's own conventions, so it needs nothing released. Its libraries' versions live in the catalog file that is never published, and it compiles at Kotlin API version 2.4 because Gradle's own standard library sits beside the module's on every classpath it reaches.",
+        "steps": [
+          {
+            "id": "settings",
+            "what": "Include `test-harness` in the root settings, with its comment.",
+            "files": [
+              "settings.gradle.kts"
+            ],
+            "check": "`./gradlew :build-logic:gatingTest` passes with the gating tests that read the settings",
+            "link": "plan.md#61-the-module-and-its-build-script"
+          },
+          {
+            "id": "catalogs",
+            "what": "Add a `[versions]` table and the harness's four libraries to `gradle/build.versions.toml`, and pin the file's new contents in `CatalogsGatingTest`.",
+            "files": [
+              "gradle/build.versions.toml",
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/CatalogsGatingTest.kt"
+            ],
+            "check": "`./gradlew :build-logic:gatingTest`",
+            "link": "plan.md#61-the-module-and-its-build-script"
+          },
+          {
+            "id": "build-script",
+            "what": "Write the module's build script: the three conventions, Kotlin API version 2.4, the dependencies, the three test sets and the `slf4j.provider` property on its test tasks.",
+            "files": [
+              "test-harness/build.gradle.kts"
+            ],
+            "check": "`./gradlew :test-harness:build`, with any compiler warning about the two standard libraries recorded",
+            "link": "plan.md#61-the-module-and-its-build-script"
+          },
+          {
+            "id": "logging",
+            "what": "Write the test logging configuration, a console appender at INFO.",
+            "files": [
+              "test-harness/src/test/resources/logback-test.xml"
+            ],
+            "check": "`./gradlew :test-harness:componentTest`",
+            "link": "plan.md#61-the-module-and-its-build-script"
+          }
+        ],
+        "tests": [
+          "gating — `CatalogsGatingTest`: the second catalog file holds the two versionless JUnit libraries and the harness's four libraries at their pinned versions",
+          "gating — `RootBuildFilesGatingTest`: the root settings still pass with the `include` line"
+        ],
+        "risks": [
+          "`api(gradleTestKit())` in a module that does not apply `java-library` is assumed to reach a consumer's test classpath; the first consumer shows it, and the fix is one line of the build script.",
+          "Gradle's Kotlin standard library 2.4.0 and the module's 2.5.0 sit on every classpath the harness reaches, in no guaranteed order; a consumer's tests compiled above API version 2.4 could fail with `NoSuchMethodError`.",
+          "Gradle's API jar carries its own slf4j provider, so a consumer's tests see that provider alone and drop the harness's `info` lines."
+        ],
+        "source": "plan.md §6.1, §7, §10",
+        "link": "plan.md#61-the-module-and-its-build-script"
+      },
       "asBuilt": {
         "state": "amended",
         "statements": [
@@ -3076,152 +4050,6 @@
           }
         ],
         "summary": null
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "`test-harness` is an unpublished project of the root build, in package `com.spartanlabs.testing.support.build`.",
-            "ref": "plan.md#61-the-module-and-its-build-script",
-            "excerpt": {
-              "ref": "plan.md#61-the-module-and-its-build-script",
-              "heading": "6.1 The module and its build script",
-              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
-              "hash": "2d2ecc513168"
-            }
-          },
-          {
-            "text": "It applies `buildframework.kotlin-jvm`, `buildframework.test-sets` and `buildframework.nested-build-tests`, and no publication convention.",
-            "ref": "plan.md#61-the-module-and-its-build-script",
-            "excerpt": {
-              "ref": "plan.md#61-the-module-and-its-build-script",
-              "heading": "6.1 The module and its build script",
-              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
-              "hash": "2d2ecc513168"
-            }
-          },
-          {
-            "text": "It declares the component, integration and nonfunctional test sets.",
-            "ref": "plan.md#61-the-module-and-its-build-script",
-            "excerpt": {
-              "ref": "plan.md#61-the-module-and-its-build-script",
-              "heading": "6.1 The module and its build script",
-              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
-              "hash": "2d2ecc513168"
-            }
-          },
-          {
-            "text": "It stays out of the root Dokka aggregate.",
-            "ref": "plan.md#61-the-module-and-its-build-script",
-            "excerpt": {
-              "ref": "plan.md#61-the-module-and-its-build-script",
-              "heading": "6.1 The module and its build script",
-              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
-              "hash": "2d2ecc513168"
-            }
-          },
-          {
-            "text": "`gradleTestKit()` is an API dependency, since `GradleRunner` and `BuildResult` appear in the harness's signatures.",
-            "ref": "plan.md#61-the-module-and-its-build-script",
-            "excerpt": {
-              "ref": "plan.md#61-the-module-and-its-build-script",
-              "heading": "6.1 The module and its build script",
-              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
-              "hash": "2d2ecc513168"
-            }
-          },
-          {
-            "text": "kotlin-logging, slf4j-api, kotlinx-serialization-json and BouncyCastle's `bcpg-jdk18on` are internal dependencies, at the versions pinned in `gradle/build.versions.toml`.",
-            "ref": "plan.md#61-the-module-and-its-build-script",
-            "excerpt": {
-              "ref": "plan.md#61-the-module-and-its-build-script",
-              "heading": "6.1 The module and its build script",
-              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
-              "hash": "2d2ecc513168"
-            }
-          },
-          {
-            "text": "The module compiles at Kotlin API version 2.4, because `gradleTestKit()` puts Gradle's Kotlin standard library 2.4.0 beside the module's 2.5.0.",
-            "ref": "plan.md#61-the-module-and-its-build-script",
-            "excerpt": {
-              "ref": "plan.md#61-the-module-and-its-build-script",
-              "heading": "6.1 The module and its build script",
-              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
-              "hash": "2d2ecc513168"
-            }
-          },
-          {
-            "text": "The harness ships no logging backend.",
-            "ref": "plan.md#61-the-module-and-its-build-script",
-            "excerpt": {
-              "ref": "plan.md#61-the-module-and-its-build-script",
-              "heading": "6.1 The module and its build script",
-              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
-              "hash": "2d2ecc513168"
-            }
-          },
-          {
-            "text": "The module's own tests log through logback, named with the `slf4j.provider` system property.",
-            "ref": "plan.md#61-the-module-and-its-build-script",
-            "excerpt": {
-              "ref": "plan.md#61-the-module-and-its-build-script",
-              "heading": "6.1 The module and its build script",
-              "paragraph": "`settings.gradle.kts` gains one line after `rootProject.name`, with a comment:",
-              "hash": "2d2ecc513168"
-            }
-          }
-        ],
-        "defense": "Build files and one new module. The harness is an unpublished project of the root build, built by this repository's own conventions, so it needs nothing released. Its libraries' versions live in the catalog file that is never published, and it compiles at Kotlin API version 2.4 because Gradle's own standard library sits beside the module's on every classpath it reaches.",
-        "steps": [
-          {
-            "id": "settings",
-            "what": "Include `test-harness` in the root settings, with its comment.",
-            "files": [
-              "settings.gradle.kts"
-            ],
-            "check": "`./gradlew :build-logic:gatingTest` passes with the gating tests that read the settings",
-            "link": "plan.md#61-the-module-and-its-build-script"
-          },
-          {
-            "id": "catalogs",
-            "what": "Add a `[versions]` table and the harness's four libraries to `gradle/build.versions.toml`, and pin the file's new contents in `CatalogsGatingTest`.",
-            "files": [
-              "gradle/build.versions.toml",
-              "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/CatalogsGatingTest.kt"
-            ],
-            "check": "`./gradlew :build-logic:gatingTest`",
-            "link": "plan.md#61-the-module-and-its-build-script"
-          },
-          {
-            "id": "build-script",
-            "what": "Write the module's build script: the three conventions, Kotlin API version 2.4, the dependencies, the three test sets and the `slf4j.provider` property on its test tasks.",
-            "files": [
-              "test-harness/build.gradle.kts"
-            ],
-            "check": "`./gradlew :test-harness:build`, with any compiler warning about the two standard libraries recorded",
-            "link": "plan.md#61-the-module-and-its-build-script"
-          },
-          {
-            "id": "logging",
-            "what": "Write the test logging configuration, a console appender at INFO.",
-            "files": [
-              "test-harness/src/test/resources/logback-test.xml"
-            ],
-            "check": "`./gradlew :test-harness:componentTest`",
-            "link": "plan.md#61-the-module-and-its-build-script"
-          }
-        ],
-        "tests": [
-          "gating — `CatalogsGatingTest`: the second catalog file holds the two versionless JUnit libraries and the harness's four libraries at their pinned versions",
-          "gating — `RootBuildFilesGatingTest`: the root settings still pass with the `include` line"
-        ],
-        "risks": [
-          "`api(gradleTestKit())` in a module that does not apply `java-library` is assumed to reach a consumer's test classpath; the first consumer shows it, and the fix is one line of the build script.",
-          "Gradle's Kotlin standard library 2.4.0 and the module's 2.5.0 sit on every classpath the harness reaches, in no guaranteed order; a consumer's tests compiled above API version 2.4 could fail with `NoSuchMethodError`.",
-          "Gradle's API jar carries its own slf4j provider, so a consumer's tests see that provider alone and drop the harness's `info` lines."
-        ],
-        "source": "plan.md §6.1, §7, §10",
-        "link": "plan.md#61-the-module-and-its-build-script"
       }
     },
     {
@@ -3279,98 +4107,6 @@
           "link": "plan.md#5-design-overview"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`ProjectWorkspace` was written as a directory the harness owns under the projects directory that `buildframework.testkit.projects` names (the module's `build/testkit/projects`), rather than a JUnit temporary directory; it is named `p-<label>-` and eight characters drawn from `0-9` and `a-z` by the random source `create` takes last, Kotlin's default one unless the test gives its own, and a name already in use is a failure, a `FileAlreadyExistsException`.",
-            "state": "amended",
-            "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
-            "excerpt": {
-              "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
-              "heading": "The harness, `com.spartanlabs.testing.support.build`",
-              "paragraph": "The types have the signatures of `plan.md` sections 6.2 to 6.6. An expected failure comes back as a failed `Result` and a wrong argument throws, as the plan's section 5 has it, with one exception, which is a known gap.",
-              "hash": "330fa9039a47"
-            }
-          },
-          {
-            "text": "`create` and `write` returned a `Result`: a missing projects property failed with an `IllegalStateException` naming it, an I/O error with its `IOException`, and a path the file system refuses with its `InvalidPathException`; a label outside `A-Z`, `a-z`, `0-9` and `-` threw before anything was created.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`close` deleted the directory on a best-effort basis, read-only files included, and never threw, logging an incomplete deletion as a warning and leaving it for `clean`; it reads each entry without following a link, so a link inside a workspace is removed and the directory it points at is left with its file, as `ProjectWorkspaceNonFunctionalTest` shows, and an entry Windows refuses to delete for its read-only mark has the mark taken off that entry alone, never off what a link points at, and is deleted at a second try.",
-            "state": "amended",
-            "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
-            "excerpt": {
-              "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
-              "heading": "The harness, `com.spartanlabs.testing.support.build`",
-              "paragraph": "The types have the signatures of `plan.md` sections 6.2 to 6.6. An expected failure comes back as a failed `Result` and a wrong argument throws, as the plan's section 5 has it, with one exception, which is a known gap.",
-              "hash": "330fa9039a47"
-            }
-          },
-          {
-            "text": "`NestedBuild`'s runner used the running Gradle and the TestKit directory `buildframework.testkit.home` names and never called `withGradleVersion`; it calls `withDebug(false)` once it is created, so no runner is in TestKit's debug mode, which forbids an environment, whatever the test JVM's `org.gradle.testkit.debug` says. Its component test checked the runner without starting a build, so the smoke test is the first nested build run.",
-            "state": "amended",
-            "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
-            "excerpt": {
-              "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
-              "heading": "The harness, `com.spartanlabs.testing.support.build`",
-              "paragraph": "The types have the signatures of `plan.md` sections 6.2 to 6.6. An expected failure comes back as a failed `Result` and a wrong argument throws, as the plan's section 5 has it, with one exception, which is a known gap.",
-              "hash": "330fa9039a47"
-            }
-          },
-          {
-            "text": "`NestedBuild` takes the environment a nested build starts from as the last parameter of both constructors, the process environment by default, and `scrubbedEnvironment` removes from it every variable starting with `ORG_GRADLE_PROJECT_`, compared without regard to ASCII case, logging only how many it removed. Seven nested builds show it: a project property planted in the test JVM's environment reaches no build started through `build`, `run` or the constructor that takes a published source, a variable without the prefix does, and the planted property is read again when its variable is passed back, over the workspace's own `gradle.properties`.",
-            "state": "amended",
-            "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
-            "excerpt": {
-              "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
-              "heading": "The harness, `com.spartanlabs.testing.support.build`",
-              "paragraph": "The types have the signatures of `plan.md` sections 6.2 to 6.6. An expected failure comes back as a failed `Result` and a wrong argument throws, as the plan's section 5 has it, with one exception, which is a known gap.",
-              "hash": "330fa9039a47"
-            }
-          },
-          {
-            "text": "`build` and `buildAndFail` logged and rethrew TestKit's `UnexpectedBuildFailure` and `UnexpectedBuildSuccess`, whose messages carry the nested build's full output; `run` returned the result whatever the outcome.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The plugin-under-test classpath was injected only with `injectPluginClasspath = true`, or through the constructor that takes a `PluginSource`, which injects it for `Injected` alone.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/ProjectWorkspace.kt",
-          "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ProjectWorkspaceComponentTest.kt",
-          "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/NestedBuild.kt",
-          "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/NestedBuildComponentTest.kt",
-          "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/NestedBuildDeterministicTest.kt",
-          "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/NestedBuildNonFunctionalTest.kt",
-          "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/ProjectWorkspaceNonFunctionalTest.kt",
-          "test-harness/src/test/kotlin/com/spartanlabs/testing/support/harness/HarnessLogs.kt"
-        ],
-        "summary": null,
-        "changes": [
-          {
-            "what": "`ProjectWorkspace.create` names a workspace with eight characters drawn at random and creates its directory so that a name in use fails, where it was first named with a base-36 suffix; `NestedBuild` takes the environment a nested build starts from as a parameter and scrubs that map, where it read the process environment itself. `NestedBuildComponentTest` gives each `NestedBuild` an environment of its own and gains three runner cases, `ProjectWorkspaceComponentTest` a case of the projects directory running through a regular file, and the scrub a nonfunctional test.",
-            "why": "Quality Review 1 asked for each of the module's tests to be in the set whose definition it meets and for tests of the harness's security controls, and the plan was re-passed with a last stage that builds them: two workspaces must never share a directory, and the scrub must be testable on a given environment and shown, from a nested build, to keep a planted project property out.",
-            "when": "The Test sets and security controls stage, in Remediation 1 after Quality Review 1",
-            "link": "plan.md#62-the-workspace-and-nested-builds"
-          },
-          {
-            "what": "`ProjectWorkspace.create` takes the random source of a workspace's name, last; closing a workspace deletes it without following a link inside it; and every runner `NestedBuild` makes calls `withDebug(false)`. `ProjectWorkspaceComponentTest` makes every workspace from a seeded source with eight new cases, `ProjectWorkspaceNonFunctionalTest` is new, `NestedBuildComponentTest` gains a case on what the scrub logs, `NestedBuildDeterministicTest`'s KDoc names what the scrub removes and keeps, and `NestedBuildNonFunctionalTest` is rewritten over seven nested builds.",
-            "why": "Quality Review 2 found that no test could reach the failure on a workspace name already in use, and documented behaviours with no assertion; the plan's second re-pass gave the workspace its random source as a parameter, made the deletion follow no link and kept every runner out of debug mode, whatever the test JVM's properties say, with a last stage that builds them.",
-            "when": "The Seams and coverage stage, in the Resolution of Quality Review 2",
-            "link": "plan.md#62-the-workspace-and-nested-builds"
-          },
-          {
-            "what": "Closing a workspace deletes an entry Windows refuses for its read-only mark: when `Files.delete` fails with an `AccessDeniedException`, `deleteEntry` takes the mark off that entry, without following a link, and tries once more. `ProjectWorkspaceComponentTest` gains a case closing a workspace that holds a read-only file in a sub-directory, which leaves nothing and logs nothing.",
-            "why": "Quality Review 3 found that closing a workspace left a read-only file on Windows, with the directories above it. The plan was corrected for the review's six findings and the fixes were made as it now says, with no deviation from it.",
-            "when": "The Correction of Quality Review 3, on the spot",
-            "link": "plan.md#62-the-workspace-and-nested-builds"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3479,6 +4215,98 @@
         ],
         "source": "plan.md §5, §6.2",
         "link": "plan.md#62-the-workspace-and-nested-builds"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`ProjectWorkspace` was written as a directory the harness owns under the projects directory that `buildframework.testkit.projects` names (the module's `build/testkit/projects`), rather than a JUnit temporary directory; it is named `p-<label>-` and eight characters drawn from `0-9` and `a-z` by the random source `create` takes last, Kotlin's default one unless the test gives its own, and a name already in use is a failure, a `FileAlreadyExistsException`.",
+            "state": "amended",
+            "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
+            "excerpt": {
+              "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
+              "heading": "The harness, `com.spartanlabs.testing.support.build`",
+              "paragraph": "The types have the signatures of `plan.md` sections 6.2 to 6.6. An expected failure comes back as a failed `Result` and a wrong argument throws, as the plan's section 5 has it, with one exception, which is a known gap.",
+              "hash": "330fa9039a47"
+            }
+          },
+          {
+            "text": "`create` and `write` returned a `Result`: a missing projects property failed with an `IllegalStateException` naming it, an I/O error with its `IOException`, and a path the file system refuses with its `InvalidPathException`; a label outside `A-Z`, `a-z`, `0-9` and `-` threw before anything was created.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`close` deleted the directory on a best-effort basis, read-only files included, and never threw, logging an incomplete deletion as a warning and leaving it for `clean`; it reads each entry without following a link, so a link inside a workspace is removed and the directory it points at is left with its file, as `ProjectWorkspaceNonFunctionalTest` shows, and an entry Windows refuses to delete for its read-only mark has the mark taken off that entry alone, never off what a link points at, and is deleted at a second try.",
+            "state": "amended",
+            "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
+            "excerpt": {
+              "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
+              "heading": "The harness, `com.spartanlabs.testing.support.build`",
+              "paragraph": "The types have the signatures of `plan.md` sections 6.2 to 6.6. An expected failure comes back as a failed `Result` and a wrong argument throws, as the plan's section 5 has it, with one exception, which is a known gap.",
+              "hash": "330fa9039a47"
+            }
+          },
+          {
+            "text": "`NestedBuild`'s runner used the running Gradle and the TestKit directory `buildframework.testkit.home` names and never called `withGradleVersion`; it calls `withDebug(false)` once it is created, so no runner is in TestKit's debug mode, which forbids an environment, whatever the test JVM's `org.gradle.testkit.debug` says. Its component test checked the runner without starting a build, so the smoke test is the first nested build run.",
+            "state": "amended",
+            "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
+            "excerpt": {
+              "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
+              "heading": "The harness, `com.spartanlabs.testing.support.build`",
+              "paragraph": "The types have the signatures of `plan.md` sections 6.2 to 6.6. An expected failure comes back as a failed `Result` and a wrong argument throws, as the plan's section 5 has it, with one exception, which is a known gap.",
+              "hash": "330fa9039a47"
+            }
+          },
+          {
+            "text": "`NestedBuild` takes the environment a nested build starts from as the last parameter of both constructors, the process environment by default, and `scrubbedEnvironment` removes from it every variable starting with `ORG_GRADLE_PROJECT_`, compared without regard to ASCII case, logging only how many it removed. Seven nested builds show it: a project property planted in the test JVM's environment reaches no build started through `build`, `run` or the constructor that takes a published source, a variable without the prefix does, and the planted property is read again when its variable is passed back, over the workspace's own `gradle.properties`.",
+            "state": "amended",
+            "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
+            "excerpt": {
+              "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
+              "heading": "The harness, `com.spartanlabs.testing.support.build`",
+              "paragraph": "The types have the signatures of `plan.md` sections 6.2 to 6.6. An expected failure comes back as a failed `Result` and a wrong argument throws, as the plan's section 5 has it, with one exception, which is a known gap.",
+              "hash": "330fa9039a47"
+            }
+          },
+          {
+            "text": "`build` and `buildAndFail` logged and rethrew TestKit's `UnexpectedBuildFailure` and `UnexpectedBuildSuccess`, whose messages carry the nested build's full output; `run` returned the result whatever the outcome.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The plugin-under-test classpath was injected only with `injectPluginClasspath = true`, or through the constructor that takes a `PluginSource`, which injects it for `Injected` alone.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/ProjectWorkspace.kt",
+          "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ProjectWorkspaceComponentTest.kt",
+          "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/NestedBuild.kt",
+          "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/NestedBuildComponentTest.kt",
+          "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/NestedBuildDeterministicTest.kt",
+          "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/NestedBuildNonFunctionalTest.kt",
+          "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/ProjectWorkspaceNonFunctionalTest.kt",
+          "test-harness/src/test/kotlin/com/spartanlabs/testing/support/harness/HarnessLogs.kt"
+        ],
+        "summary": null,
+        "changes": [
+          {
+            "what": "`ProjectWorkspace.create` names a workspace with eight characters drawn at random and creates its directory so that a name in use fails, where it was first named with a base-36 suffix; `NestedBuild` takes the environment a nested build starts from as a parameter and scrubs that map, where it read the process environment itself. `NestedBuildComponentTest` gives each `NestedBuild` an environment of its own and gains three runner cases, `ProjectWorkspaceComponentTest` a case of the projects directory running through a regular file, and the scrub a nonfunctional test.",
+            "why": "Quality Review 1 asked for each of the module's tests to be in the set whose definition it meets and for tests of the harness's security controls, and the plan was re-passed with a last stage that builds them: two workspaces must never share a directory, and the scrub must be testable on a given environment and shown, from a nested build, to keep a planted project property out.",
+            "when": "The Test sets and security controls stage, in Remediation 1 after Quality Review 1",
+            "link": "plan.md#62-the-workspace-and-nested-builds"
+          },
+          {
+            "what": "`ProjectWorkspace.create` takes the random source of a workspace's name, last; closing a workspace deletes it without following a link inside it; and every runner `NestedBuild` makes calls `withDebug(false)`. `ProjectWorkspaceComponentTest` makes every workspace from a seeded source with eight new cases, `ProjectWorkspaceNonFunctionalTest` is new, `NestedBuildComponentTest` gains a case on what the scrub logs, `NestedBuildDeterministicTest`'s KDoc names what the scrub removes and keeps, and `NestedBuildNonFunctionalTest` is rewritten over seven nested builds.",
+            "why": "Quality Review 2 found that no test could reach the failure on a workspace name already in use, and documented behaviours with no assertion; the plan's second re-pass gave the workspace its random source as a parameter, made the deletion follow no link and kept every runner out of debug mode, whatever the test JVM's properties say, with a last stage that builds them.",
+            "when": "The Seams and coverage stage, in the Resolution of Quality Review 2",
+            "link": "plan.md#62-the-workspace-and-nested-builds"
+          },
+          {
+            "what": "Closing a workspace deletes an entry Windows refuses for its read-only mark: when `Files.delete` fails with an `AccessDeniedException`, `deleteEntry` takes the mark off that entry, without following a link, and tries once more. `ProjectWorkspaceComponentTest` gains a case closing a workspace that holds a read-only file in a sub-directory, which leaves nothing and logs nothing.",
+            "why": "Quality Review 3 found that closing a workspace left a read-only file on Windows, with the directories above it. The plan was corrected for the review's six findings and the fixes were made as it now says, with no deviation from it.",
+            "when": "The Correction of Quality Review 3, on the spot",
+            "link": "plan.md#62-the-workspace-and-nested-builds"
+          }
+        ]
       }
     },
     {
@@ -3574,97 +4402,6 @@
           "link": "research/README.md#the-published-plugin-sources-settings"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "changes": [
-          {
-            "what": "`SampleProject.kt` arrived in part with the module stage: the class with `files`, `withFile` and `EMPTY`; the samples stage added the rest of §6.3.",
-            "why": "`ProjectWorkspace.write` takes a `SampleProject`, so the module stage's workspace and its component test could not compile without the type. The finished file is the plan's; only the stage a part of it arrives in differs.",
-            "when": "The module stage"
-          },
-          {
-            "what": "One containment check, which `withFile` and `under` call first, refuses a sample's path or directory that is blank, absolute, holds a backslash or a `..` segment, and `under` a directory ending with a slash; `multiProject` checks each module's name. The tests of `PluginSource` and `SampleProject`, which are pure, are in the deterministic set, with new cases of the Kotlin quoting, a repository's statement and the settings' indentation, and the containment has a nonfunctional test.",
-            "why": "Quality Review 1 asked for each of the module's tests to be in the set whose definition it meets and for tests of the harness's security controls, and the plan was re-passed with a last stage that builds them: two functions of the sample project lacked the path check, and the pure cases belong in the deterministic set.",
-            "when": "The Test sets and security controls stage, in Remediation 1 after Quality Review 1",
-            "link": "plan.md#63-sample-projects-and-the-plugin-source"
-          },
-          {
-            "what": "A `FileRepository` holds its URL: its primary constructor takes the URL, a secondary one takes a directory and renders its file URI once, when it is made, and its statement writes the URL as given. `SampleProject` refuses a path segment Windows keeps for a device and a module name that ends with a dot, and checks each module's name as a path too. The deterministic tests of the file repository, the plugin source and the sample take literal URIs with their expected texts written out, `FileRepositoryComponentTest` is new, and `PluginSourceNonFunctionalTest` and two cases of `SampleProjectNonFunctionalTest` show the repository controls in nested builds.",
-            "why": "Quality Review 2 found three deterministic classes rendering a file repository through a look at the file system, and parts of the generated settings text that no nested build read; the plan's second re-pass made the repository hold its URL and refused the two names Windows and Gradle cannot take, with a last stage that builds them.",
-            "when": "The Seams and coverage stage, in the Resolution of Quality Review 2",
-            "link": "plan.md#63-sample-projects-and-the-plugin-source"
-          },
-          {
-            "what": "`multiProject` refuses the module name `buildSrc` in any case (`BUILD_LOGIC_DIRECTORY`). `SampleProjectDeterministicTest` (42) refuses six more module names, `buildSrc` and `BuildSrc` among them, accepts four more, `buildSrc2` among them, and has a case of the Gradle properties a multi-project sample is given.",
-            "why": "Quality Review 3 found that a multi-project sample took `buildSrc` as a module's name, which Gradle refuses as a project's name or, on a file system that ignores case, builds as the build logic, and that no test gave a multi-project sample Gradle properties of its own. The plan was corrected for the review's six findings and the fixes were made as it now says, with no deviation from it.",
-            "when": "The Correction of Quality Review 3, on the spot",
-            "link": "plan.md#63-sample-projects-and-the-plugin-source"
-          }
-        ],
-        "files": [
-          "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/KotlinText.kt",
-          "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/FileRepository.kt",
-          "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/PluginSource.kt",
-          "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/SampleProject.kt",
-          "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/KotlinTextDeterministicTest.kt",
-          "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/FileRepositoryDeterministicTest.kt",
-          "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/PluginSourceDeterministicTest.kt",
-          "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/SampleProjectDeterministicTest.kt",
-          "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/SampleProjectNonFunctionalTest.kt",
-          "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/FileRepositoryComponentTest.kt",
-          "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/PluginSourceNonFunctionalTest.kt"
-        ],
-        "link": "final-implementation.md#deviations",
-        "statements": [
-          {
-            "text": "`SampleProject` was written as an immutable map of relative paths to text: every function returned a new sample, and only `ProjectWorkspace.write` touched the disk. It holds no path that leaves the build: `withFile` and `under` refuse a blank path, a backslash, an absolute path, a `..` segment and a segment Windows keeps for a device, `under` also a directory ending with a slash, and `multiProject` a module name that is not a letter or digit followed by letters, digits, `.`, `_` or `-`, or that ends with a dot, or that is `buildSrc` in any case, the directory Gradle keeps for a build's own build logic, each name also checked as a path.",
-            "state": "amended",
-            "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
-            "excerpt": {
-              "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
-              "heading": "The harness, `com.spartanlabs.testing.support.build`",
-              "paragraph": "The types have the signatures of `plan.md` sections 6.2 to 6.6. An expected failure comes back as a failed `Result` and a wrong argument throws, as the plan's section 5 has it, with one exception, which is a known gap.",
-              "hash": "330fa9039a47"
-            }
-          },
-          {
-            "text": "`PluginSource` was written as a sealed interface with `Injected` and `Published`, the latter taking its file repositories and one version and refusing none, two of one name or a blank version.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The source rendered the settings' repositories and each plugin request: `Injected` by id alone with the classpath injected, `Published` by id at its version with nothing injected.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`Published` rendered one `exclusiveContent` block over all its file repositories, filtered with `includeGroupAndSubgroups` on the union of their groups, then `mavenCentral()`. Each `FileRepository` holds its URL, given or taken once from a directory when it is made, and its statement writes that URL as given; in nested builds neither a plugin nor a library of a group the file repository lists resolves from Maven Central.",
-            "state": "amended",
-            "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
-            "excerpt": {
-              "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
-              "heading": "The harness, `com.spartanlabs.testing.support.build`",
-              "paragraph": "The types have the signatures of `plan.md` sections 6.2 to 6.6. An expected failure comes back as a failed `Result` and a wrong argument throws, as the plan's section 5 has it, with one exception, which is a known gap.",
-              "hash": "330fa9039a47"
-            }
-          },
-          {
-            "text": "`settings` wrote the source's repositories into both `pluginManagement` and `dependencyResolutionManagement`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "No generated settings declared the Gradle Plugin Portal: `Injected` rendered Maven Central alone, and `Published` its file repositories and Maven Central.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Every settings text set `RepositoriesMode.FAIL_ON_PROJECT_REPOS`, and in nested builds a repository a build script declares, or a plugin adds when a project applies it, failed the build under the settings of either source.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The factories, `settings` and both sources held no plugin id, version or task name: each came from the calling test.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3793,6 +4530,97 @@
         ],
         "source": "plan.md §5, §6.3",
         "link": "plan.md#63-sample-projects-and-the-plugin-source"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "changes": [
+          {
+            "what": "`SampleProject.kt` arrived in part with the module stage: the class with `files`, `withFile` and `EMPTY`; the samples stage added the rest of §6.3.",
+            "why": "`ProjectWorkspace.write` takes a `SampleProject`, so the module stage's workspace and its component test could not compile without the type. The finished file is the plan's; only the stage a part of it arrives in differs.",
+            "when": "The module stage"
+          },
+          {
+            "what": "One containment check, which `withFile` and `under` call first, refuses a sample's path or directory that is blank, absolute, holds a backslash or a `..` segment, and `under` a directory ending with a slash; `multiProject` checks each module's name. The tests of `PluginSource` and `SampleProject`, which are pure, are in the deterministic set, with new cases of the Kotlin quoting, a repository's statement and the settings' indentation, and the containment has a nonfunctional test.",
+            "why": "Quality Review 1 asked for each of the module's tests to be in the set whose definition it meets and for tests of the harness's security controls, and the plan was re-passed with a last stage that builds them: two functions of the sample project lacked the path check, and the pure cases belong in the deterministic set.",
+            "when": "The Test sets and security controls stage, in Remediation 1 after Quality Review 1",
+            "link": "plan.md#63-sample-projects-and-the-plugin-source"
+          },
+          {
+            "what": "A `FileRepository` holds its URL: its primary constructor takes the URL, a secondary one takes a directory and renders its file URI once, when it is made, and its statement writes the URL as given. `SampleProject` refuses a path segment Windows keeps for a device and a module name that ends with a dot, and checks each module's name as a path too. The deterministic tests of the file repository, the plugin source and the sample take literal URIs with their expected texts written out, `FileRepositoryComponentTest` is new, and `PluginSourceNonFunctionalTest` and two cases of `SampleProjectNonFunctionalTest` show the repository controls in nested builds.",
+            "why": "Quality Review 2 found three deterministic classes rendering a file repository through a look at the file system, and parts of the generated settings text that no nested build read; the plan's second re-pass made the repository hold its URL and refused the two names Windows and Gradle cannot take, with a last stage that builds them.",
+            "when": "The Seams and coverage stage, in the Resolution of Quality Review 2",
+            "link": "plan.md#63-sample-projects-and-the-plugin-source"
+          },
+          {
+            "what": "`multiProject` refuses the module name `buildSrc` in any case (`BUILD_LOGIC_DIRECTORY`). `SampleProjectDeterministicTest` (42) refuses six more module names, `buildSrc` and `BuildSrc` among them, accepts four more, `buildSrc2` among them, and has a case of the Gradle properties a multi-project sample is given.",
+            "why": "Quality Review 3 found that a multi-project sample took `buildSrc` as a module's name, which Gradle refuses as a project's name or, on a file system that ignores case, builds as the build logic, and that no test gave a multi-project sample Gradle properties of its own. The plan was corrected for the review's six findings and the fixes were made as it now says, with no deviation from it.",
+            "when": "The Correction of Quality Review 3, on the spot",
+            "link": "plan.md#63-sample-projects-and-the-plugin-source"
+          }
+        ],
+        "files": [
+          "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/KotlinText.kt",
+          "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/FileRepository.kt",
+          "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/PluginSource.kt",
+          "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/SampleProject.kt",
+          "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/KotlinTextDeterministicTest.kt",
+          "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/FileRepositoryDeterministicTest.kt",
+          "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/PluginSourceDeterministicTest.kt",
+          "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/SampleProjectDeterministicTest.kt",
+          "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/SampleProjectNonFunctionalTest.kt",
+          "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/FileRepositoryComponentTest.kt",
+          "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/PluginSourceNonFunctionalTest.kt"
+        ],
+        "link": "final-implementation.md#deviations",
+        "statements": [
+          {
+            "text": "`SampleProject` was written as an immutable map of relative paths to text: every function returned a new sample, and only `ProjectWorkspace.write` touched the disk. It holds no path that leaves the build: `withFile` and `under` refuse a blank path, a backslash, an absolute path, a `..` segment and a segment Windows keeps for a device, `under` also a directory ending with a slash, and `multiProject` a module name that is not a letter or digit followed by letters, digits, `.`, `_` or `-`, or that ends with a dot, or that is `buildSrc` in any case, the directory Gradle keeps for a build's own build logic, each name also checked as a path.",
+            "state": "amended",
+            "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
+            "excerpt": {
+              "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
+              "heading": "The harness, `com.spartanlabs.testing.support.build`",
+              "paragraph": "The types have the signatures of `plan.md` sections 6.2 to 6.6. An expected failure comes back as a failed `Result` and a wrong argument throws, as the plan's section 5 has it, with one exception, which is a known gap.",
+              "hash": "330fa9039a47"
+            }
+          },
+          {
+            "text": "`PluginSource` was written as a sealed interface with `Injected` and `Published`, the latter taking its file repositories and one version and refusing none, two of one name or a blank version.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The source rendered the settings' repositories and each plugin request: `Injected` by id alone with the classpath injected, `Published` by id at its version with nothing injected.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`Published` rendered one `exclusiveContent` block over all its file repositories, filtered with `includeGroupAndSubgroups` on the union of their groups, then `mavenCentral()`. Each `FileRepository` holds its URL, given or taken once from a directory when it is made, and its statement writes that URL as given; in nested builds neither a plugin nor a library of a group the file repository lists resolves from Maven Central.",
+            "state": "amended",
+            "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
+            "excerpt": {
+              "ref": "final-implementation.md#the-harness-comspartanlabstestingsupportbuild",
+              "heading": "The harness, `com.spartanlabs.testing.support.build`",
+              "paragraph": "The types have the signatures of `plan.md` sections 6.2 to 6.6. An expected failure comes back as a failed `Result` and a wrong argument throws, as the plan's section 5 has it, with one exception, which is a known gap.",
+              "hash": "330fa9039a47"
+            }
+          },
+          {
+            "text": "`settings` wrote the source's repositories into both `pluginManagement` and `dependencyResolutionManagement`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "No generated settings declared the Gradle Plugin Portal: `Injected` rendered Maven Central alone, and `Published` its file repositories and Maven Central.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Every settings text set `RepositoriesMode.FAIL_ON_PROJECT_REPOS`, and in nested builds a repository a build script declares, or a plugin adds when a project applies it, failed the build under the settings of either source.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The factories, `settings` and both sources held no plugin id, version or task name: each came from the calling test.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -3861,34 +4689,6 @@
           "link": "../research/plugin-testing-harness.md#5-pitfalls--regrets"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "The nested build ran on the test JVM: the JDK 21 launcher's path the producer printed is the test JVM's `java.home`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Inside the nested build `isCurrentJvm` printed `true` for the JDK 21 launcher; the included copy of `build-logic` is first exercised by the convention samples.",
-            "state": "as-planned"
-          },
-          {
-            "text": "No JDK location was written into a sample: the default `gradle.properties` holds nothing about the JDK.",
-            "state": "as-planned"
-          },
-          {
-            "text": "No toolchain resolver plugin was applied, neither in the samples' generated settings nor in the build.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The sample's `printToolchain` task, with its nested `JavaLauncher` input, printed the language version, `isCurrentJvm` and the path from the nested build's own output, under the configuration cache the samples turn on.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3939,7 +4739,7 @@
               "ref": "plan.md#68-the-smoke-test",
               "heading": "6.8 The smoke test",
               "paragraph": "Set: integration; class `NestedBuildSmokeIntegrationTest`, package `com.spartanlabs.testing.integration.build`, path `test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt`. It is `@TestInstance(PER_CLASS)`; `@BeforeAll` creates one workspace (label `smoke`) holding six builds side by side, under `producer`, `consumer`, `consumer-empty`, `consumer-outside`, `property` and `modules`, and the empty directory `empty-repo`, and runs the producer once and the positive consumer once. The methods assert on those two runs and run the other four …",
-              "hash": "f5ece7f8075b"
+              "hash": "e1c379ea15fb"
             }
           }
         ],
@@ -3965,6 +4765,34 @@
         ],
         "source": "plan.md §6.4, §6.8",
         "link": "plan.md#64-the-nested-builds-jdk"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The nested build ran on the test JVM: the JDK 21 launcher's path the producer printed is the test JVM's `java.home`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Inside the nested build `isCurrentJvm` printed `true` for the JDK 21 launcher; the included copy of `build-logic` is first exercised by the convention samples.",
+            "state": "as-planned"
+          },
+          {
+            "text": "No JDK location was written into a sample: the default `gradle.properties` holds nothing about the JDK.",
+            "state": "as-planned"
+          },
+          {
+            "text": "No toolchain resolver plugin was applied, neither in the samples' generated settings nor in the build.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The sample's `printToolchain` task, with its nested `JavaLauncher` input, printed the language version, `isCurrentJvm` and the path from the nested build's own output, under the configuration cache the samples turn on.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt"
+        ]
       }
     },
     {
@@ -4031,6 +4859,127 @@
           "link": "research/README.md#the-modules-classpath"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`TestReports`, `ModuleMetadata` and `JarClasses` are ported from KotlinBottools, and `PomFile` and `ResolutionReport` from WebTools.",
+            "ref": "plan.md#65-the-report-readers",
+            "excerpt": {
+              "ref": "plan.md#65-the-report-readers",
+              "heading": "6.5 The report readers",
+              "paragraph": "Same package and directory as 6.2. Each public declaration has KDoc with `@param`, `@return` and `@throws`.",
+              "hash": "b7485cee6d12"
+            }
+          },
+          {
+            "text": "Each reader returns a `Result`, with a missing, unreadable or malformed file as its failure.",
+            "ref": "plan.md#65-the-report-readers",
+            "excerpt": {
+              "ref": "plan.md#65-the-report-readers",
+              "heading": "6.5 The report readers",
+              "paragraph": "Same package and directory as 6.2. Each public declaration has KDoc with `@param`, `@return` and `@throws`.",
+              "hash": "b7485cee6d12"
+            }
+          },
+          {
+            "text": "`ModuleMetadata` parses `.module` files with kotlinx-serialization-json's tree API, not Groovy's `JsonSlurper`.",
+            "ref": "plan.md#65-the-report-readers",
+            "excerpt": {
+              "ref": "plan.md#65-the-report-readers",
+              "heading": "6.5 The report readers",
+              "paragraph": "Same package and directory as 6.2. Each public declaration has KDoc with `@param`, `@return` and `@throws`.",
+              "hash": "b7485cee6d12"
+            }
+          },
+          {
+            "text": "The XML readers reject a document that declares a DOCTYPE.",
+            "ref": "plan.md#65-the-report-readers",
+            "excerpt": {
+              "ref": "plan.md#65-the-report-readers",
+              "heading": "6.5 The report readers",
+              "paragraph": "Same package and directory as 6.2. Each public declaration has KDoc with `@param`, `@return` and `@throws`.",
+              "hash": "b7485cee6d12"
+            }
+          },
+          {
+            "text": "A `PomFile` dependency carries its version.",
+            "ref": "plan.md#65-the-report-readers",
+            "excerpt": {
+              "ref": "plan.md#65-the-report-readers",
+              "heading": "6.5 The report readers",
+              "paragraph": "Same package and directory as 6.2. Each public declaration has KDoc with `@param`, `@return` and `@throws`.",
+              "hash": "b7485cee6d12"
+            }
+          },
+          {
+            "text": "The resolution-report script is a resource of the harness, added to a sample by `SampleProject.withResolutionReport`.",
+            "ref": "plan.md#65-the-report-readers",
+            "excerpt": {
+              "ref": "plan.md#65-the-report-readers",
+              "heading": "6.5 The report readers",
+              "paragraph": "Same package and directory as 6.2. Each public declaration has KDoc with `@param`, `@return` and `@throws`.",
+              "hash": "b7485cee6d12"
+            }
+          }
+        ],
+        "defense": "Five readers, ported and made generic. Each returns a `Result`, since a missing or malformed report is an operational failure the test unwraps. `ModuleMetadata` reads JSON with kotlinx-serialization's tree, so the harness does not depend on Gradle keeping Groovy inside `gradleTestKit()`, and the XML readers refuse a DOCTYPE.",
+        "steps": [
+          {
+            "id": "xml-readers",
+            "what": "Write `TestReports` and `PomFile` on the JDK's XML parser with DOCTYPE declarations refused, each with its component test.",
+            "files": [
+              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/TestReports.kt",
+              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/PomFile.kt",
+              "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/TestReportsComponentTest.kt",
+              "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/PomFileComponentTest.kt"
+            ],
+            "check": "`./gradlew :test-harness:componentTest`",
+            "link": "plan.md#65-the-report-readers"
+          },
+          {
+            "id": "module-metadata",
+            "what": "Write `ModuleMetadata` on kotlinx-serialization's JSON tree, keeping its public types, and its component test.",
+            "files": [
+              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/ModuleMetadata.kt",
+              "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ModuleMetadataComponentTest.kt"
+            ],
+            "check": "`./gradlew :test-harness:componentTest`",
+            "link": "plan.md#65-the-report-readers"
+          },
+          {
+            "id": "jar-classes",
+            "what": "Write `JarClasses`, which reads each class entry's major version from its header, and its component test.",
+            "files": [
+              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/JarClasses.kt",
+              "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/JarClassesComponentTest.kt"
+            ],
+            "check": "`./gradlew :test-harness:componentTest`",
+            "link": "plan.md#65-the-report-readers"
+          },
+          {
+            "id": "resolution-report",
+            "what": "Write `ResolutionReport`, its report script as a resource, and `SampleProject.withResolutionReport`, with their component tests.",
+            "files": [
+              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/ResolutionReport.kt",
+              "test-harness/src/main/resources/com/spartanlabs/testing/support/build/resolution-report.gradle.kts",
+              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/SampleProject.kt",
+              "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ResolutionReportComponentTest.kt"
+            ],
+            "check": "`./gradlew :test-harness:componentTest`",
+            "link": "plan.md#65-the-report-readers"
+          }
+        ],
+        "tests": [
+          "component — `TestReportsComponentTest`, `ModuleMetadataComponentTest`, `JarClassesComponentTest`, `PomFileComponentTest` and `ResolutionReportComponentTest`: each reader on files written in the test, and every missing, malformed or refused file a `Result.failure`",
+          "component — `SampleProjectComponentTest`: `withResolutionReport` adds the script and appends its statements to the named build script"
+        ],
+        "risks": [
+          "kotlinx-serialization-json 1.13.0 is assumed to compile and run at Kotlin API version 2.4; if it does not, the reader falls back to `JsonSlurper`."
+        ],
+        "source": "plan.md §6.5",
+        "link": "plan.md#65-the-report-readers"
+      },
       "asBuilt": {
         "state": "amended",
         "statements": [
@@ -4120,127 +5069,6 @@
           }
         ],
         "summary": null
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "`TestReports`, `ModuleMetadata` and `JarClasses` are ported from KotlinBottools, and `PomFile` and `ResolutionReport` from WebTools.",
-            "ref": "plan.md#65-the-report-readers",
-            "excerpt": {
-              "ref": "plan.md#65-the-report-readers",
-              "heading": "6.5 The report readers",
-              "paragraph": "Same package and directory as 6.2. Each public declaration has KDoc with `@param`, `@return` and `@throws`.",
-              "hash": "342c8e9f48fb"
-            }
-          },
-          {
-            "text": "Each reader returns a `Result`, with a missing, unreadable or malformed file as its failure.",
-            "ref": "plan.md#65-the-report-readers",
-            "excerpt": {
-              "ref": "plan.md#65-the-report-readers",
-              "heading": "6.5 The report readers",
-              "paragraph": "Same package and directory as 6.2. Each public declaration has KDoc with `@param`, `@return` and `@throws`.",
-              "hash": "342c8e9f48fb"
-            }
-          },
-          {
-            "text": "`ModuleMetadata` parses `.module` files with kotlinx-serialization-json's tree API, not Groovy's `JsonSlurper`.",
-            "ref": "plan.md#65-the-report-readers",
-            "excerpt": {
-              "ref": "plan.md#65-the-report-readers",
-              "heading": "6.5 The report readers",
-              "paragraph": "Same package and directory as 6.2. Each public declaration has KDoc with `@param`, `@return` and `@throws`.",
-              "hash": "342c8e9f48fb"
-            }
-          },
-          {
-            "text": "The XML readers reject a document that declares a DOCTYPE.",
-            "ref": "plan.md#65-the-report-readers",
-            "excerpt": {
-              "ref": "plan.md#65-the-report-readers",
-              "heading": "6.5 The report readers",
-              "paragraph": "Same package and directory as 6.2. Each public declaration has KDoc with `@param`, `@return` and `@throws`.",
-              "hash": "342c8e9f48fb"
-            }
-          },
-          {
-            "text": "A `PomFile` dependency carries its version.",
-            "ref": "plan.md#65-the-report-readers",
-            "excerpt": {
-              "ref": "plan.md#65-the-report-readers",
-              "heading": "6.5 The report readers",
-              "paragraph": "Same package and directory as 6.2. Each public declaration has KDoc with `@param`, `@return` and `@throws`.",
-              "hash": "342c8e9f48fb"
-            }
-          },
-          {
-            "text": "The resolution-report script is a resource of the harness, added to a sample by `SampleProject.withResolutionReport`.",
-            "ref": "plan.md#65-the-report-readers",
-            "excerpt": {
-              "ref": "plan.md#65-the-report-readers",
-              "heading": "6.5 The report readers",
-              "paragraph": "Same package and directory as 6.2. Each public declaration has KDoc with `@param`, `@return` and `@throws`.",
-              "hash": "342c8e9f48fb"
-            }
-          }
-        ],
-        "defense": "Five readers, ported and made generic. Each returns a `Result`, since a missing or malformed report is an operational failure the test unwraps. `ModuleMetadata` reads JSON with kotlinx-serialization's tree, so the harness does not depend on Gradle keeping Groovy inside `gradleTestKit()`, and the XML readers refuse a DOCTYPE.",
-        "steps": [
-          {
-            "id": "xml-readers",
-            "what": "Write `TestReports` and `PomFile` on the JDK's XML parser with DOCTYPE declarations refused, each with its component test.",
-            "files": [
-              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/TestReports.kt",
-              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/PomFile.kt",
-              "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/TestReportsComponentTest.kt",
-              "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/PomFileComponentTest.kt"
-            ],
-            "check": "`./gradlew :test-harness:componentTest`",
-            "link": "plan.md#65-the-report-readers"
-          },
-          {
-            "id": "module-metadata",
-            "what": "Write `ModuleMetadata` on kotlinx-serialization's JSON tree, keeping its public types, and its component test.",
-            "files": [
-              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/ModuleMetadata.kt",
-              "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ModuleMetadataComponentTest.kt"
-            ],
-            "check": "`./gradlew :test-harness:componentTest`",
-            "link": "plan.md#65-the-report-readers"
-          },
-          {
-            "id": "jar-classes",
-            "what": "Write `JarClasses`, which reads each class entry's major version from its header, and its component test.",
-            "files": [
-              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/JarClasses.kt",
-              "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/JarClassesComponentTest.kt"
-            ],
-            "check": "`./gradlew :test-harness:componentTest`",
-            "link": "plan.md#65-the-report-readers"
-          },
-          {
-            "id": "resolution-report",
-            "what": "Write `ResolutionReport`, its report script as a resource, and `SampleProject.withResolutionReport`, with their component tests.",
-            "files": [
-              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/ResolutionReport.kt",
-              "test-harness/src/main/resources/com/spartanlabs/testing/support/build/resolution-report.gradle.kts",
-              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/SampleProject.kt",
-              "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ResolutionReportComponentTest.kt"
-            ],
-            "check": "`./gradlew :test-harness:componentTest`",
-            "link": "plan.md#65-the-report-readers"
-          }
-        ],
-        "tests": [
-          "component — `TestReportsComponentTest`, `ModuleMetadataComponentTest`, `JarClassesComponentTest`, `PomFileComponentTest` and `ResolutionReportComponentTest`: each reader on files written in the test, and every missing, malformed or refused file a `Result.failure`",
-          "component — `SampleProjectComponentTest`: `withResolutionReport` adds the script and appends its statements to the named build script"
-        ],
-        "risks": [
-          "kotlinx-serialization-json 1.13.0 is assumed to compile and run at Kotlin API version 2.4; if it does not, the reader falls back to `JsonSlurper`."
-        ],
-        "source": "plan.md §6.5",
-        "link": "plan.md#65-the-report-readers"
       }
     },
     {
@@ -4291,6 +5119,73 @@
           "link": "../architecture.md#73-where-each-plugin-gets-tested"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`ThrowawayPgpKey.generate` returns an ASCII-armoured RSA-2048 OpenPGP secret key ring under the given passphrase.",
+            "ref": "plan.md#66-the-throwaway-key",
+            "excerpt": {
+              "ref": "plan.md#66-the-throwaway-key",
+              "heading": "6.6 The throwaway key",
+              "paragraph": "`ThrowawayPgpKey.kt` (WebTools'):",
+              "hash": "d3f421c5d7a2"
+            }
+          },
+          {
+            "text": "`asPropertyValue` turns the key into one `.properties` line, which a sample takes through `withGradleProperty`.",
+            "ref": "plan.md#66-the-throwaway-key",
+            "excerpt": {
+              "ref": "plan.md#66-the-throwaway-key",
+              "heading": "6.6 The throwaway key",
+              "paragraph": "`ThrowawayPgpKey.kt` (WebTools'):",
+              "hash": "d3f421c5d7a2"
+            }
+          },
+          {
+            "text": "The key is never logged, never a command-line argument and never committed.",
+            "ref": "plan.md#66-the-throwaway-key",
+            "excerpt": {
+              "ref": "plan.md#66-the-throwaway-key",
+              "heading": "6.6 The throwaway key",
+              "paragraph": "`ThrowawayPgpKey.kt` (WebTools'):",
+              "hash": "d3f421c5d7a2"
+            }
+          },
+          {
+            "text": "Its first use, a test publication signed at a release version, is in the acceptance tests.",
+            "ref": "plan.md#4-non-goals",
+            "excerpt": {
+              "ref": "plan.md#4-non-goals",
+              "heading": "4. Non-goals",
+              "paragraph": "No published module and no `Published` run over a framework module's `build/test-repo`: the consumer tests, the publication's wiring into a `PluginSource.Published` and the acceptance assertions stay with the acceptance unit (#12) and the units that own the plugins (#6 to #10). · No first run of `PluginSource.Injected` in a nested build: it needs a module with `java-gradle-plugin`'s plugin-under-test metadata, and the first is `build-base` (#6). This unit tests its rendering, its `injectsClasspath` flag, and that a runner built for it asks TestKit for the plugin classpath. · No `ModuleSource` …",
+              "hash": "63c698d0e37e"
+            }
+          }
+        ],
+        "defense": "One part of the harness, ported from WebTools. The key is made for one run under a user id at a reserved domain, so it can never name a real address, and it reaches a nested build only through the generated `gradle.properties` inside the workspace. BouncyCastle 1.87's non-deprecated key-pair constructor replaces the port's deprecated one.",
+        "steps": [
+          {
+            "id": "throwaway-key",
+            "what": "Write `ThrowawayPgpKey` and its component test.",
+            "files": [
+              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/ThrowawayPgpKey.kt",
+              "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ThrowawayPgpKeyComponentTest.kt"
+            ],
+            "check": "`./gradlew :test-harness:componentTest`",
+            "link": "plan.md#66-the-throwaway-key"
+          }
+        ],
+        "tests": [
+          "component — `ThrowawayPgpKeyComponentTest`: the armoured key ring opens with its passphrase and no other, is RSA-2048 with the throwaway user id, two keys differ, and the property value keeps the armour"
+        ],
+        "risks": [
+          "`bcpg-jdk18on` 1.87 is assumed to work under the module's compiler settings; if it does not, the generator falls back to 1.86.",
+          "A key's `gradle.properties` that a Windows daemon still holds stays under `build/testkit/projects/` until `clean`."
+        ],
+        "source": "plan.md §6.6",
+        "link": "plan.md#66-the-throwaway-key"
+      },
       "asBuilt": {
         "state": "amended",
         "statements": [
@@ -4339,73 +5234,6 @@
             "link": "plan.md#66-the-throwaway-key"
           }
         ]
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "`ThrowawayPgpKey.generate` returns an ASCII-armoured RSA-2048 OpenPGP secret key ring under the given passphrase.",
-            "ref": "plan.md#66-the-throwaway-key",
-            "excerpt": {
-              "ref": "plan.md#66-the-throwaway-key",
-              "heading": "6.6 The throwaway key",
-              "paragraph": "`ThrowawayPgpKey.kt` (WebTools'):",
-              "hash": "4c4519fd78f0"
-            }
-          },
-          {
-            "text": "`asPropertyValue` turns the key into one `.properties` line, which a sample takes through `withGradleProperty`.",
-            "ref": "plan.md#66-the-throwaway-key",
-            "excerpt": {
-              "ref": "plan.md#66-the-throwaway-key",
-              "heading": "6.6 The throwaway key",
-              "paragraph": "`ThrowawayPgpKey.kt` (WebTools'):",
-              "hash": "4c4519fd78f0"
-            }
-          },
-          {
-            "text": "The key is never logged, never a command-line argument and never committed.",
-            "ref": "plan.md#66-the-throwaway-key",
-            "excerpt": {
-              "ref": "plan.md#66-the-throwaway-key",
-              "heading": "6.6 The throwaway key",
-              "paragraph": "`ThrowawayPgpKey.kt` (WebTools'):",
-              "hash": "4c4519fd78f0"
-            }
-          },
-          {
-            "text": "Its first use, a test publication signed at a release version, is in the acceptance tests.",
-            "ref": "plan.md#4-non-goals",
-            "excerpt": {
-              "ref": "plan.md#4-non-goals",
-              "heading": "4. Non-goals",
-              "paragraph": "No published module and no `Published` run over a framework module's `build/test-repo`: the consumer tests, the publication's wiring into a `PluginSource.Published` and the acceptance assertions stay with the acceptance unit (#12) and the units that own the plugins (#6 to #10). · No first run of `PluginSource.Injected` in a nested build: it needs a module with `java-gradle-plugin`'s plugin-under-test metadata, and the first is `build-base` (#6). This unit tests its rendering, its `injectsClasspath` flag, and that a runner built for it asks TestKit for the plugin classpath. · No `ModuleSource` …",
-              "hash": "9888f0691832"
-            }
-          }
-        ],
-        "defense": "One part of the harness, ported from WebTools. The key is made for one run under a user id at a reserved domain, so it can never name a real address, and it reaches a nested build only through the generated `gradle.properties` inside the workspace. BouncyCastle 1.87's non-deprecated key-pair constructor replaces the port's deprecated one.",
-        "steps": [
-          {
-            "id": "throwaway-key",
-            "what": "Write `ThrowawayPgpKey` and its component test.",
-            "files": [
-              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/ThrowawayPgpKey.kt",
-              "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ThrowawayPgpKeyComponentTest.kt"
-            ],
-            "check": "`./gradlew :test-harness:componentTest`",
-            "link": "plan.md#66-the-throwaway-key"
-          }
-        ],
-        "tests": [
-          "component — `ThrowawayPgpKeyComponentTest`: the armoured key ring opens with its passphrase and no other, is RSA-2048 with the throwaway user id, two keys differ, and the property value keeps the armour"
-        ],
-        "risks": [
-          "`bcpg-jdk18on` 1.87 is assumed to work under the module's compiler settings; if it does not, the generator falls back to 1.86.",
-          "A key's `gradle.properties` that a Windows daemon still holds stays under `build/testkit/projects/` until `clean`."
-        ],
-        "source": "plan.md §6.6",
-        "link": "plan.md#66-the-throwaway-key"
       }
     },
     {
@@ -4477,7 +5305,7 @@
               "ref": "plan.md#4-non-goals",
               "heading": "4. Non-goals",
               "paragraph": "No published module and no `Published` run over a framework module's `build/test-repo`: the consumer tests, the publication's wiring into a `PluginSource.Published` and the acceptance assertions stay with the acceptance unit (#12) and the units that own the plugins (#6 to #10). · No first run of `PluginSource.Injected` in a nested build: it needs a module with `java-gradle-plugin`'s plugin-under-test metadata, and the first is `build-base` (#6). This unit tests its rendering, its `injectsClasspath` flag, and that a runner built for it asks TestKit for the plugin classpath. · No `ModuleSource` …",
-              "hash": "9888f0691832"
+              "hash": "63c698d0e37e"
             }
           }
         ],
@@ -4562,6 +5390,81 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "Each part of the harness has its own component test class in `com.spartanlabs.testing.component.build`.",
+            "ref": "plan.md#67-the-modules-test-sets",
+            "excerpt": {
+              "ref": "plan.md#67-the-modules-test-sets",
+              "heading": "6.7 The module's test sets",
+              "paragraph": "Each test is in the set whose definition in R-12 it meets, and its package mirrors what it tests (R-12): the tests of the harness, `com.spartanlabs.testing.support.build`, sit in `com.spartanlabs.testing.<set>.build`; those of the module's test support `com.spartanlabs.testing.support.harness` (the launcher session listener, the recorder of the harness's log and the helpers that read a published repository) and of its own declared sets in `com.spartanlabs.testing.<set>.harness`; those of `build-logic`'s conventions, of `BuildLogicSource` and of the convention samples in …",
+              "hash": "5c8e1d15ae40"
+            }
+          },
+          {
+            "text": "The component tests use real temporary directories and start no build.",
+            "ref": "plan.md#67-the-modules-test-sets",
+            "excerpt": {
+              "ref": "plan.md#67-the-modules-test-sets",
+              "heading": "6.7 The module's test sets",
+              "paragraph": "Each test is in the set whose definition in R-12 it meets, and its package mirrors what it tests (R-12): the tests of the harness, `com.spartanlabs.testing.support.build`, sit in `com.spartanlabs.testing.<set>.build`; those of the module's test support `com.spartanlabs.testing.support.harness` (the launcher session listener, the recorder of the harness's log and the helpers that read a published repository) and of its own declared sets in `com.spartanlabs.testing.<set>.harness`; those of `build-logic`'s conventions, of `BuildLogicSource` and of the convention samples in …",
+              "hash": "5c8e1d15ae40"
+            }
+          },
+          {
+            "text": "Each test writes its expected values out and imports none from the harness.",
+            "ref": "plan.md#67-the-modules-test-sets",
+            "excerpt": {
+              "ref": "plan.md#67-the-modules-test-sets",
+              "heading": "6.7 The module's test sets",
+              "paragraph": "Each test is in the set whose definition in R-12 it meets, and its package mirrors what it tests (R-12): the tests of the harness, `com.spartanlabs.testing.support.build`, sit in `com.spartanlabs.testing.<set>.build`; those of the module's test support `com.spartanlabs.testing.support.harness` (the launcher session listener, the recorder of the harness's log and the helpers that read a published repository) and of its own declared sets in `com.spartanlabs.testing.<set>.harness`; those of `build-logic`'s conventions, of `BuildLogicSource` and of the convention samples in …",
+              "hash": "5c8e1d15ae40"
+            }
+          },
+          {
+            "text": "The two system-property names are pinned by their literals in the component tests, and again from inside a nested build.",
+            "ref": "plan.md#9-test-plan",
+            "excerpt": {
+              "ref": "plan.md#9-test-plan",
+              "heading": "9. Test plan",
+              "paragraph": "Tests follow R-12 and run on JUnit 5 (R-1162). Each test is in the set whose definition it meets, and the component tests work on the test's own temporary directories and mock nothing (section 6.7). The two property-name constants are pinned twice: by the component tests, with the literals written out, and by the sample's own tests, which read the same literals from inside a nested build. Packages mirror what is tested (R-12); support code is in `support` packages; assertions are `kotlin.test`, the JUnit annotation is imported as `JUnitTest`, and each file's imports are grouped in R-137's …",
+              "hash": "d6d444dfa0ea"
+            }
+          },
+          {
+            "text": "`./gradlew build` runs them through `test`.",
+            "ref": "plan.md#610-running-the-tests-and-what-they-cost",
+            "excerpt": {
+              "ref": "plan.md#610-running-the-tests-and-what-they-cost",
+              "heading": "6.10 Running the tests, and what they cost",
+              "paragraph": "`./gradlew build` runs `test-harness`'s gating, component and deterministic sets through `test` (the declared sets that start no nested build) and `build-logic`'s tests through the root `check`. `integrationTest` and `nonfunctionalTest` are not on `check`: run as `./gradlew integrationTest nonfunctionalTest` (or `:test-harness:`-qualified), serialized by the build's single-permit lock, each with the 30-minute timeout. What it costs, measured on one machine with a fast connection (`final-implementation.md`): from an empty TestKit home the smoke test alone took 25 seconds and left 220 MB in the …",
+              "hash": "a00fc11dec70"
+            }
+          }
+        ],
+        "defense": "Tests only. One component class per part of the harness, in the package that mirrors it, on real temporary directories and with no build started, so the set stays light enough to run on every `./gradlew build`.",
+        "steps": [
+          {
+            "id": "component-classes",
+            "what": "Write each part's component test class in the stage that adds the part.",
+            "files": [
+              "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/"
+            ],
+            "check": "`./gradlew :test-harness:componentTest`",
+            "link": "plan.md#9-test-plan"
+          }
+        ],
+        "tests": [
+          "component — ten classes in `com.spartanlabs.testing.component.build`, one per part: the workspace, the plugin source, the sample project, the nested build, the five readers and the throwaway key"
+        ],
+        "risks": [
+          "Two behaviours are not automated here: `ProjectWorkspace.close()` on a directory a daemon still holds needs a lingering daemon, and `NestedBuild`'s injected classpath needs a module with plugin-under-test metadata."
+        ],
+        "source": "plan.md §6.7, §9",
+        "link": "plan.md#67-the-modules-test-sets"
+      },
       "asBuilt": {
         "state": "amended",
         "summary": null,
@@ -4655,81 +5558,6 @@
             "link": "plan.md#not-automated-and-why"
           }
         ]
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "Each part of the harness has its own component test class in `com.spartanlabs.testing.component.build`.",
-            "ref": "plan.md#67-the-modules-test-sets",
-            "excerpt": {
-              "ref": "plan.md#67-the-modules-test-sets",
-              "heading": "6.7 The module's test sets",
-              "paragraph": "Each test is in the set whose definition in R-12 it meets, and its package mirrors what it tests (R-12): the tests of the harness, `com.spartanlabs.testing.support.build`, sit in `com.spartanlabs.testing.<set>.build`; those of the module's test support `com.spartanlabs.testing.support.harness` (the launcher session listener, the recorder of the harness's log and the helpers that read a published repository) and of its own declared sets in `com.spartanlabs.testing.<set>.harness`; those of `build-logic`'s conventions, of `BuildLogicSource` and of the convention samples in …",
-              "hash": "5c8e1d15ae40"
-            }
-          },
-          {
-            "text": "The component tests use real temporary directories and start no build.",
-            "ref": "plan.md#67-the-modules-test-sets",
-            "excerpt": {
-              "ref": "plan.md#67-the-modules-test-sets",
-              "heading": "6.7 The module's test sets",
-              "paragraph": "Each test is in the set whose definition in R-12 it meets, and its package mirrors what it tests (R-12): the tests of the harness, `com.spartanlabs.testing.support.build`, sit in `com.spartanlabs.testing.<set>.build`; those of the module's test support `com.spartanlabs.testing.support.harness` (the launcher session listener, the recorder of the harness's log and the helpers that read a published repository) and of its own declared sets in `com.spartanlabs.testing.<set>.harness`; those of `build-logic`'s conventions, of `BuildLogicSource` and of the convention samples in …",
-              "hash": "5c8e1d15ae40"
-            }
-          },
-          {
-            "text": "Each test writes its expected values out and imports none from the harness.",
-            "ref": "plan.md#67-the-modules-test-sets",
-            "excerpt": {
-              "ref": "plan.md#67-the-modules-test-sets",
-              "heading": "6.7 The module's test sets",
-              "paragraph": "Each test is in the set whose definition in R-12 it meets, and its package mirrors what it tests (R-12): the tests of the harness, `com.spartanlabs.testing.support.build`, sit in `com.spartanlabs.testing.<set>.build`; those of the module's test support `com.spartanlabs.testing.support.harness` (the launcher session listener, the recorder of the harness's log and the helpers that read a published repository) and of its own declared sets in `com.spartanlabs.testing.<set>.harness`; those of `build-logic`'s conventions, of `BuildLogicSource` and of the convention samples in …",
-              "hash": "5c8e1d15ae40"
-            }
-          },
-          {
-            "text": "The two system-property names are pinned by their literals in the component tests, and again from inside a nested build.",
-            "ref": "plan.md#9-test-plan",
-            "excerpt": {
-              "ref": "plan.md#9-test-plan",
-              "heading": "9. Test plan",
-              "paragraph": "Tests follow R-12 and run on JUnit 5 (R-1162). Each test is in the set whose definition it meets, and the component tests work on the test's own temporary directories and mock nothing (section 6.7). The two property-name constants are pinned twice: by the component tests, with the literals written out, and by the sample's own tests, which read the same literals from inside a nested build. Packages mirror what is tested (R-12); support code is in `support` packages; assertions are `kotlin.test`, the JUnit annotation is imported as `JUnitTest`, and each file's imports are grouped in R-137's …",
-              "hash": "d6d444dfa0ea"
-            }
-          },
-          {
-            "text": "`./gradlew build` runs them through `test`.",
-            "ref": "plan.md#610-running-the-tests-and-what-they-cost",
-            "excerpt": {
-              "ref": "plan.md#610-running-the-tests-and-what-they-cost",
-              "heading": "6.10 Running the tests, and what they cost",
-              "paragraph": "`./gradlew build` runs `test-harness`'s gating, component and deterministic sets through `test` (the declared sets that start no nested build) and `build-logic`'s tests through the root `check`. `integrationTest` and `nonfunctionalTest` are not on `check`: run as `./gradlew integrationTest nonfunctionalTest` (or `:test-harness:`-qualified), serialized by the build's single-permit lock, each with the 30-minute timeout. What it costs, measured on one machine with a fast connection (`final-implementation.md`): from an empty TestKit home the smoke test alone took 25 seconds and left 220 MB in the …",
-              "hash": "a00fc11dec70"
-            }
-          }
-        ],
-        "defense": "Tests only. One component class per part of the harness, in the package that mirrors it, on real temporary directories and with no build started, so the set stays light enough to run on every `./gradlew build`.",
-        "steps": [
-          {
-            "id": "component-classes",
-            "what": "Write each part's component test class in the stage that adds the part.",
-            "files": [
-              "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/"
-            ],
-            "check": "`./gradlew :test-harness:componentTest`",
-            "link": "plan.md#9-test-plan"
-          }
-        ],
-        "tests": [
-          "component — ten classes in `com.spartanlabs.testing.component.build`, one per part: the workspace, the plugin source, the sample project, the nested build, the five readers and the throwaway key"
-        ],
-        "risks": [
-          "Two behaviours are not automated here: `ProjectWorkspace.close()` on a directory a daemon still holds needs a lingering daemon, and `NestedBuild`'s injected classpath needs a module with plugin-under-test metadata."
-        ],
-        "source": "plan.md §6.7, §9",
-        "link": "plan.md#67-the-modules-test-sets"
       }
     },
     {
@@ -4779,6 +5607,101 @@
           "link": "research/nested-build-jdk.md#5-pitfalls-and-regrets"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`NestedBuildSmokeIntegrationTest`, in the integration set, starts its nested builds on Gradle 9.7.1 with the JDK 21 toolchain and downloads no Gradle distribution.",
+            "ref": "plan.md#68-the-smoke-test",
+            "excerpt": {
+              "ref": "plan.md#68-the-smoke-test",
+              "heading": "6.8 The smoke test",
+              "paragraph": "Set: integration; class `NestedBuildSmokeIntegrationTest`, package `com.spartanlabs.testing.integration.build`, path `test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt`. It is `@TestInstance(PER_CLASS)`; `@BeforeAll` creates one workspace (label `smoke`) holding six builds side by side, under `producer`, `consumer`, `consumer-empty`, `consumer-outside`, `property` and `modules`, and the empty directory `empty-repo`, and runs the producer once and the positive consumer once. The methods assert on those two runs and run the other four …",
+              "hash": "e1c379ea15fb"
+            }
+          },
+          {
+            "text": "A producer build publishes a stand-in plugin and its marker to a file repository.",
+            "ref": "plan.md#68-the-smoke-test",
+            "excerpt": {
+              "ref": "plan.md#68-the-smoke-test",
+              "heading": "6.8 The smoke test",
+              "paragraph": "Set: integration; class `NestedBuildSmokeIntegrationTest`, package `com.spartanlabs.testing.integration.build`, path `test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt`. It is `@TestInstance(PER_CLASS)`; `@BeforeAll` creates one workspace (label `smoke`) holding six builds side by side, under `producer`, `consumer`, `consumer-empty`, `consumer-outside`, `property` and `modules`, and the empty directory `empty-repo`, and runs the producer once and the positive consumer once. The methods assert on those two runs and run the other four …",
+              "hash": "e1c379ea15fb"
+            }
+          },
+          {
+            "text": "A consumer resolves the plugin by its marker through `PluginSource.Published` and applies it, shown by a nonce only the published jar holds.",
+            "ref": "plan.md#68-the-smoke-test",
+            "excerpt": {
+              "ref": "plan.md#68-the-smoke-test",
+              "heading": "6.8 The smoke test",
+              "paragraph": "Set: integration; class `NestedBuildSmokeIntegrationTest`, package `com.spartanlabs.testing.integration.build`, path `test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt`. It is `@TestInstance(PER_CLASS)`; `@BeforeAll` creates one workspace (label `smoke`) holding six builds side by side, under `producer`, `consumer`, `consumer-empty`, `consumer-outside`, `property` and `modules`, and the empty directory `empty-repo`, and runs the producer once and the positive consumer once. The methods assert on those two runs and run the other four …",
+              "hash": "e1c379ea15fb"
+            }
+          },
+          {
+            "text": "The same consumer resolves a library dependency from the file repository through `dependencyResolutionManagement`.",
+            "ref": "plan.md#68-the-smoke-test",
+            "excerpt": {
+              "ref": "plan.md#68-the-smoke-test",
+              "heading": "6.8 The smoke test",
+              "paragraph": "Set: integration; class `NestedBuildSmokeIntegrationTest`, package `com.spartanlabs.testing.integration.build`, path `test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt`. It is `@TestInstance(PER_CLASS)`; `@BeforeAll` creates one workspace (label `smoke`) holding six builds side by side, under `producer`, `consumer`, `consumer-empty`, `consumer-outside`, `property` and `modules`, and the empty directory `empty-repo`, and runs the producer once and the positive consumer once. The methods assert on those two runs and run the other four …",
+              "hash": "e1c379ea15fb"
+            }
+          },
+          {
+            "text": "A consumer over an empty repository fails without searching the Gradle Plugin Portal.",
+            "ref": "plan.md#68-the-smoke-test",
+            "excerpt": {
+              "ref": "plan.md#68-the-smoke-test",
+              "heading": "6.8 The smoke test",
+              "paragraph": "Set: integration; class `NestedBuildSmokeIntegrationTest`, package `com.spartanlabs.testing.integration.build`, path `test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt`. It is `@TestInstance(PER_CLASS)`; `@BeforeAll` creates one workspace (label `smoke`) holding six builds side by side, under `producer`, `consumer`, `consumer-empty`, `consumer-outside`, `property` and `modules`, and the empty directory `empty-repo`, and runs the producer once and the positive consumer once. The methods assert on those two runs and run the other four …",
+              "hash": "e1c379ea15fb"
+            }
+          },
+          {
+            "text": "A consumer whose repository lists another group fails to resolve the plugin.",
+            "ref": "plan.md#68-the-smoke-test",
+            "excerpt": {
+              "ref": "plan.md#68-the-smoke-test",
+              "heading": "6.8 The smoke test",
+              "paragraph": "Set: integration; class `NestedBuildSmokeIntegrationTest`, package `com.spartanlabs.testing.integration.build`, path `test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt`. It is `@TestInstance(PER_CLASS)`; `@BeforeAll` creates one workspace (label `smoke`) holding six builds side by side, under `producer`, `consumer`, `consumer-empty`, `consumer-outside`, `property` and `modules`, and the empty directory `empty-repo`, and runs the producer once and the positive consumer once. The methods assert on those two runs and run the other four …",
+              "hash": "e1c379ea15fb"
+            }
+          }
+        ],
+        "defense": "Tests only, and the first nested build in this repository. A producer publishes a stand-in plugin to a file repository, and a consumer resolves it by its marker through the published plugin source. A per-run value that only the published jar holds proves where the plugin came from, since Gradle offers no public way to ask.",
+        "steps": [
+          {
+            "id": "published-files",
+            "what": "Write the test helpers that read a published repository's directories and file names.",
+            "files": [
+              "test-harness/src/test/kotlin/com/spartanlabs/testing/support/harness/PublishedFiles.kt"
+            ],
+            "check": "`./gradlew :test-harness:integrationTest`",
+            "link": "plan.md#68-the-smoke-test"
+          },
+          {
+            "id": "smoke-test",
+            "what": "Write `NestedBuildSmokeIntegrationTest`: the producer, the positive consumer and the two failing consumers in one workspace, with eight methods asserting on their runs.",
+            "files": [
+              "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt"
+            ],
+            "check": "`./gradlew :test-harness:integrationTest` (a cold TestKit home takes minutes and the network)",
+            "link": "plan.md#68-the-smoke-test"
+          }
+        ],
+        "tests": [
+          "integration — `NestedBuildSmokeIntegrationTest`: Gradle 9.7.1, the JDK 21 toolchain, the published implementation and marker, the plugin resolved by its marker and applied, a library resolved through `dependencyResolutionManagement`, and the two failing consumers, which never reach the Plugin Portal"
+        ],
+        "risks": [
+          "A cold TestKit home downloads what the nested builds need, and needs the network, Maven Central and the Gradle Plugin Portal.",
+          "That the sample's `printToolchain` task is configuration-cache safe is read from source, not observed."
+        ],
+        "source": "plan.md §6.8",
+        "link": "plan.md#68-the-smoke-test"
+      },
       "asBuilt": {
         "state": "amended",
         "statements": [
@@ -4838,101 +5761,6 @@
           }
         ],
         "summary": null
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "`NestedBuildSmokeIntegrationTest`, in the integration set, starts its nested builds on Gradle 9.7.1 with the JDK 21 toolchain and downloads no Gradle distribution.",
-            "ref": "plan.md#68-the-smoke-test",
-            "excerpt": {
-              "ref": "plan.md#68-the-smoke-test",
-              "heading": "6.8 The smoke test",
-              "paragraph": "Set: integration; class `NestedBuildSmokeIntegrationTest`, package `com.spartanlabs.testing.integration.build`, path `test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt`. It is `@TestInstance(PER_CLASS)`; `@BeforeAll` creates one workspace (label `smoke`) holding six builds side by side, under `producer`, `consumer`, `consumer-empty`, `consumer-outside`, `property` and `modules`, and the empty directory `empty-repo`, and runs the producer once and the positive consumer once. The methods assert on those two runs and run the other four …",
-              "hash": "f5ece7f8075b"
-            }
-          },
-          {
-            "text": "A producer build publishes a stand-in plugin and its marker to a file repository.",
-            "ref": "plan.md#68-the-smoke-test",
-            "excerpt": {
-              "ref": "plan.md#68-the-smoke-test",
-              "heading": "6.8 The smoke test",
-              "paragraph": "Set: integration; class `NestedBuildSmokeIntegrationTest`, package `com.spartanlabs.testing.integration.build`, path `test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt`. It is `@TestInstance(PER_CLASS)`; `@BeforeAll` creates one workspace (label `smoke`) holding six builds side by side, under `producer`, `consumer`, `consumer-empty`, `consumer-outside`, `property` and `modules`, and the empty directory `empty-repo`, and runs the producer once and the positive consumer once. The methods assert on those two runs and run the other four …",
-              "hash": "f5ece7f8075b"
-            }
-          },
-          {
-            "text": "A consumer resolves the plugin by its marker through `PluginSource.Published` and applies it, shown by a nonce only the published jar holds.",
-            "ref": "plan.md#68-the-smoke-test",
-            "excerpt": {
-              "ref": "plan.md#68-the-smoke-test",
-              "heading": "6.8 The smoke test",
-              "paragraph": "Set: integration; class `NestedBuildSmokeIntegrationTest`, package `com.spartanlabs.testing.integration.build`, path `test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt`. It is `@TestInstance(PER_CLASS)`; `@BeforeAll` creates one workspace (label `smoke`) holding six builds side by side, under `producer`, `consumer`, `consumer-empty`, `consumer-outside`, `property` and `modules`, and the empty directory `empty-repo`, and runs the producer once and the positive consumer once. The methods assert on those two runs and run the other four …",
-              "hash": "f5ece7f8075b"
-            }
-          },
-          {
-            "text": "The same consumer resolves a library dependency from the file repository through `dependencyResolutionManagement`.",
-            "ref": "plan.md#68-the-smoke-test",
-            "excerpt": {
-              "ref": "plan.md#68-the-smoke-test",
-              "heading": "6.8 The smoke test",
-              "paragraph": "Set: integration; class `NestedBuildSmokeIntegrationTest`, package `com.spartanlabs.testing.integration.build`, path `test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt`. It is `@TestInstance(PER_CLASS)`; `@BeforeAll` creates one workspace (label `smoke`) holding six builds side by side, under `producer`, `consumer`, `consumer-empty`, `consumer-outside`, `property` and `modules`, and the empty directory `empty-repo`, and runs the producer once and the positive consumer once. The methods assert on those two runs and run the other four …",
-              "hash": "f5ece7f8075b"
-            }
-          },
-          {
-            "text": "A consumer over an empty repository fails without searching the Gradle Plugin Portal.",
-            "ref": "plan.md#68-the-smoke-test",
-            "excerpt": {
-              "ref": "plan.md#68-the-smoke-test",
-              "heading": "6.8 The smoke test",
-              "paragraph": "Set: integration; class `NestedBuildSmokeIntegrationTest`, package `com.spartanlabs.testing.integration.build`, path `test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt`. It is `@TestInstance(PER_CLASS)`; `@BeforeAll` creates one workspace (label `smoke`) holding six builds side by side, under `producer`, `consumer`, `consumer-empty`, `consumer-outside`, `property` and `modules`, and the empty directory `empty-repo`, and runs the producer once and the positive consumer once. The methods assert on those two runs and run the other four …",
-              "hash": "f5ece7f8075b"
-            }
-          },
-          {
-            "text": "A consumer whose repository lists another group fails to resolve the plugin.",
-            "ref": "plan.md#68-the-smoke-test",
-            "excerpt": {
-              "ref": "plan.md#68-the-smoke-test",
-              "heading": "6.8 The smoke test",
-              "paragraph": "Set: integration; class `NestedBuildSmokeIntegrationTest`, package `com.spartanlabs.testing.integration.build`, path `test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt`. It is `@TestInstance(PER_CLASS)`; `@BeforeAll` creates one workspace (label `smoke`) holding six builds side by side, under `producer`, `consumer`, `consumer-empty`, `consumer-outside`, `property` and `modules`, and the empty directory `empty-repo`, and runs the producer once and the positive consumer once. The methods assert on those two runs and run the other four …",
-              "hash": "f5ece7f8075b"
-            }
-          }
-        ],
-        "defense": "Tests only, and the first nested build in this repository. A producer publishes a stand-in plugin to a file repository, and a consumer resolves it by its marker through the published plugin source. A per-run value that only the published jar holds proves where the plugin came from, since Gradle offers no public way to ask.",
-        "steps": [
-          {
-            "id": "published-files",
-            "what": "Write the test helpers that read a published repository's directories and file names.",
-            "files": [
-              "test-harness/src/test/kotlin/com/spartanlabs/testing/support/harness/PublishedFiles.kt"
-            ],
-            "check": "`./gradlew :test-harness:integrationTest`",
-            "link": "plan.md#68-the-smoke-test"
-          },
-          {
-            "id": "smoke-test",
-            "what": "Write `NestedBuildSmokeIntegrationTest`: the producer, the positive consumer and the two failing consumers in one workspace, with eight methods asserting on their runs.",
-            "files": [
-              "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt"
-            ],
-            "check": "`./gradlew :test-harness:integrationTest` (a cold TestKit home takes minutes and the network)",
-            "link": "plan.md#68-the-smoke-test"
-          }
-        ],
-        "tests": [
-          "integration — `NestedBuildSmokeIntegrationTest`: Gradle 9.7.1, the JDK 21 toolchain, the published implementation and marker, the plugin resolved by its marker and applied, a library resolved through `dependencyResolutionManagement`, and the two failing consumers, which never reach the Plugin Portal"
-        ],
-        "risks": [
-          "A cold TestKit home downloads what the nested builds need, and needs the network, Maven Central and the Gradle Plugin Portal.",
-          "That the sample's `printToolchain` task is configuration-cache safe is read from source, not observed."
-        ],
-        "source": "plan.md §6.8",
-        "link": "plan.md#68-the-smoke-test"
       }
     },
     {
@@ -5000,7 +5828,7 @@
               "ref": "plan.md#69-the-convention-samples",
               "heading": "6.9 The convention samples",
               "paragraph": "Why two samples and what each covers. Each behaviour is shown once, on the smallest sample that has it.",
-              "hash": "66b5f1c0df88"
+              "hash": "aa98c4c23f74"
             }
           },
           {
@@ -5010,7 +5838,7 @@
               "ref": "plan.md#69-the-convention-samples",
               "heading": "6.9 The convention samples",
               "paragraph": "Why two samples and what each covers. Each behaviour is shown once, on the smallest sample that has it.",
-              "hash": "66b5f1c0df88"
+              "hash": "aa98c4c23f74"
             }
           },
           {
@@ -5020,7 +5848,7 @@
               "ref": "plan.md#69-the-convention-samples",
               "heading": "6.9 The convention samples",
               "paragraph": "Why two samples and what each covers. Each behaviour is shown once, on the smallest sample that has it.",
-              "hash": "66b5f1c0df88"
+              "hash": "aa98c4c23f74"
             }
           },
           {
@@ -5030,7 +5858,7 @@
               "ref": "plan.md#69-the-convention-samples",
               "heading": "6.9 The convention samples",
               "paragraph": "Why two samples and what each covers. Each behaviour is shown once, on the smallest sample that has it.",
-              "hash": "66b5f1c0df88"
+              "hash": "aa98c4c23f74"
             }
           },
           {
@@ -5040,7 +5868,7 @@
               "ref": "plan.md#69-the-convention-samples",
               "heading": "6.9 The convention samples",
               "paragraph": "Why two samples and what each covers. Each behaviour is shown once, on the smallest sample that has it.",
-              "hash": "66b5f1c0df88"
+              "hash": "aa98c4c23f74"
             }
           },
           {
@@ -5050,7 +5878,7 @@
               "ref": "plan.md#69-the-convention-samples",
               "heading": "6.9 The convention samples",
               "paragraph": "Why two samples and what each covers. Each behaviour is shown once, on the smallest sample that has it.",
-              "hash": "66b5f1c0df88"
+              "hash": "aa98c4c23f74"
             }
           },
           {
@@ -5060,7 +5888,7 @@
               "ref": "plan.md#69-the-convention-samples",
               "heading": "6.9 The convention samples",
               "paragraph": "Why two samples and what each covers. Each behaviour is shown once, on the smallest sample that has it.",
-              "hash": "66b5f1c0df88"
+              "hash": "aa98c4c23f74"
             }
           },
           {
@@ -5070,7 +5898,7 @@
               "ref": "plan.md#4-non-goals",
               "heading": "4. Non-goals",
               "paragraph": "No published module and no `Published` run over a framework module's `build/test-repo`: the consumer tests, the publication's wiring into a `PluginSource.Published` and the acceptance assertions stay with the acceptance unit (#12) and the units that own the plugins (#6 to #10). · No first run of `PluginSource.Injected` in a nested build: it needs a module with `java-gradle-plugin`'s plugin-under-test metadata, and the first is `build-base` (#6). This unit tests its rendering, its `injectsClasspath` flag, and that a runner built for it asks TestKit for the plugin classpath. · No `ModuleSource` …",
-              "hash": "9888f0691832"
+              "hash": "63c698d0e37e"
             }
           }
         ],
@@ -5242,6 +6070,78 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The README's Building section says `./gradlew build` also runs `test-harness`'s component tests.",
+            "ref": "plan.md#612-the-readme-and-changelog",
+            "excerpt": {
+              "ref": "plan.md#612-the-readme-and-changelog",
+              "heading": "6.12 The README and CHANGELOG",
+              "paragraph": "README.md. In Building, the sentence `./gradlew build` ... becomes \"builds the repository, runs the gating, component and deterministic tests of `test-harness` and also runs `build-logic`'s tests.\" (stage `prose` wrote \"runs the component tests of `test-harness`\"; stage `sets` names the three sets) and the API-reference sentence becomes \"renders the API reference into `build/dokka/html`. No published module is in the build yet, so it writes no page for now.\" (the aggregate's first member is `build-base`, #6). A new section Testing follows Building, with this unit's part:",
+              "hash": "db9bed72e75c"
+            }
+          },
+          {
+            "text": "The README's API-reference sentence says no published module is in the build yet, so no page is written.",
+            "ref": "plan.md#612-the-readme-and-changelog",
+            "excerpt": {
+              "ref": "plan.md#612-the-readme-and-changelog",
+              "heading": "6.12 The README and CHANGELOG",
+              "paragraph": "README.md. In Building, the sentence `./gradlew build` ... becomes \"builds the repository, runs the gating, component and deterministic tests of `test-harness` and also runs `build-logic`'s tests.\" (stage `prose` wrote \"runs the component tests of `test-harness`\"; stage `sets` names the three sets) and the API-reference sentence becomes \"renders the API reference into `build/dokka/html`. No published module is in the build yet, so it writes no page for now.\" (the aggregate's first member is `build-base`, #6). A new section Testing follows Building, with this unit's part:",
+              "hash": "db9bed72e75c"
+            }
+          },
+          {
+            "text": "A Testing section of the README describes the harness and gives `./gradlew integrationTest nonfunctionalTest` for the nested-build sets.",
+            "ref": "plan.md#612-the-readme-and-changelog",
+            "excerpt": {
+              "ref": "plan.md#612-the-readme-and-changelog",
+              "heading": "6.12 The README and CHANGELOG",
+              "paragraph": "README.md. In Building, the sentence `./gradlew build` ... becomes \"builds the repository, runs the gating, component and deterministic tests of `test-harness` and also runs `build-logic`'s tests.\" (stage `prose` wrote \"runs the component tests of `test-harness`\"; stage `sets` names the three sets) and the API-reference sentence becomes \"renders the API reference into `build/dokka/html`. No published module is in the build yet, so it writes no page for now.\" (the aggregate's first member is `build-base`, #6). A new section Testing follows Building, with this unit's part:",
+              "hash": "db9bed72e75c"
+            }
+          },
+          {
+            "text": "The root `CHANGELOG.md` gains a `test-harness` entry under `## [Unreleased]` / `### Added`.",
+            "ref": "plan.md#612-the-readme-and-changelog",
+            "excerpt": {
+              "ref": "plan.md#612-the-readme-and-changelog",
+              "heading": "6.12 The README and CHANGELOG",
+              "paragraph": "README.md. In Building, the sentence `./gradlew build` ... becomes \"builds the repository, runs the gating, component and deterministic tests of `test-harness` and also runs `build-logic`'s tests.\" (stage `prose` wrote \"runs the component tests of `test-harness`\"; stage `sets` names the three sets) and the API-reference sentence becomes \"renders the API reference into `build/dokka/html`. No published module is in the build yet, so it writes no page for now.\" (the aggregate's first member is `build-base`, #6). A new section Testing follows Building, with this unit's part:",
+              "hash": "db9bed72e75c"
+            }
+          }
+        ],
+        "defense": "Documents only. The README tells a reader that `./gradlew build` now runs the harness's component tests and how to run the nested-build sets, and keeps its API-reference sentence true with an unpublished module in the build. The CHANGELOG entry records the module among the framework line's unreleased changes.",
+        "steps": [
+          {
+            "id": "readme",
+            "what": "Reword the README's Building sentences and add its Testing section.",
+            "files": [
+              "README.md"
+            ],
+            "check": "the sentences hold for the build as the verification stage ran it",
+            "link": "plan.md#612-the-readme-and-changelog"
+          },
+          {
+            "id": "changelog",
+            "what": "Add the `test-harness` entry under `## [Unreleased]` / `### Added`.",
+            "files": [
+              "CHANGELOG.md"
+            ],
+            "check": "a final `./gradlew build` after the commit",
+            "link": "plan.md#612-the-readme-and-changelog"
+          }
+        ],
+        "tests": [],
+        "risks": [
+          "The API-reference sentence holds only until `build-base` joins the Dokka aggregate, in #6."
+        ],
+        "source": "plan.md §6.12, §8",
+        "link": "plan.md#612-the-readme-and-changelog"
+      },
       "asBuilt": {
         "state": "amended",
         "summary": null,
@@ -5281,78 +6181,6 @@
             "link": "plan.md#612-the-readme-and-changelog"
           }
         ]
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "The README's Building section says `./gradlew build` also runs `test-harness`'s component tests.",
-            "ref": "plan.md#612-the-readme-and-changelog",
-            "excerpt": {
-              "ref": "plan.md#612-the-readme-and-changelog",
-              "heading": "6.12 The README and CHANGELOG",
-              "paragraph": "README.md. In Building, the sentence `./gradlew build` ... becomes \"builds the repository, runs the gating, component and deterministic tests of `test-harness` and also runs `build-logic`'s tests.\" (stage `prose` wrote \"runs the component tests of `test-harness`\"; stage `sets` names the three sets) and the API-reference sentence becomes \"renders the API reference into `build/dokka/html`. No published module is in the build yet, so it writes no page for now.\" (the aggregate's first member is `build-base`, #6). A new section Testing follows Building, with this unit's part:",
-              "hash": "4af0bd92c864"
-            }
-          },
-          {
-            "text": "The README's API-reference sentence says no published module is in the build yet, so no page is written.",
-            "ref": "plan.md#612-the-readme-and-changelog",
-            "excerpt": {
-              "ref": "plan.md#612-the-readme-and-changelog",
-              "heading": "6.12 The README and CHANGELOG",
-              "paragraph": "README.md. In Building, the sentence `./gradlew build` ... becomes \"builds the repository, runs the gating, component and deterministic tests of `test-harness` and also runs `build-logic`'s tests.\" (stage `prose` wrote \"runs the component tests of `test-harness`\"; stage `sets` names the three sets) and the API-reference sentence becomes \"renders the API reference into `build/dokka/html`. No published module is in the build yet, so it writes no page for now.\" (the aggregate's first member is `build-base`, #6). A new section Testing follows Building, with this unit's part:",
-              "hash": "4af0bd92c864"
-            }
-          },
-          {
-            "text": "A Testing section of the README describes the harness and gives `./gradlew integrationTest nonfunctionalTest` for the nested-build sets.",
-            "ref": "plan.md#612-the-readme-and-changelog",
-            "excerpt": {
-              "ref": "plan.md#612-the-readme-and-changelog",
-              "heading": "6.12 The README and CHANGELOG",
-              "paragraph": "README.md. In Building, the sentence `./gradlew build` ... becomes \"builds the repository, runs the gating, component and deterministic tests of `test-harness` and also runs `build-logic`'s tests.\" (stage `prose` wrote \"runs the component tests of `test-harness`\"; stage `sets` names the three sets) and the API-reference sentence becomes \"renders the API reference into `build/dokka/html`. No published module is in the build yet, so it writes no page for now.\" (the aggregate's first member is `build-base`, #6). A new section Testing follows Building, with this unit's part:",
-              "hash": "4af0bd92c864"
-            }
-          },
-          {
-            "text": "The root `CHANGELOG.md` gains a `test-harness` entry under `## [Unreleased]` / `### Added`.",
-            "ref": "plan.md#612-the-readme-and-changelog",
-            "excerpt": {
-              "ref": "plan.md#612-the-readme-and-changelog",
-              "heading": "6.12 The README and CHANGELOG",
-              "paragraph": "README.md. In Building, the sentence `./gradlew build` ... becomes \"builds the repository, runs the gating, component and deterministic tests of `test-harness` and also runs `build-logic`'s tests.\" (stage `prose` wrote \"runs the component tests of `test-harness`\"; stage `sets` names the three sets) and the API-reference sentence becomes \"renders the API reference into `build/dokka/html`. No published module is in the build yet, so it writes no page for now.\" (the aggregate's first member is `build-base`, #6). A new section Testing follows Building, with this unit's part:",
-              "hash": "4af0bd92c864"
-            }
-          }
-        ],
-        "defense": "Documents only. The README tells a reader that `./gradlew build` now runs the harness's component tests and how to run the nested-build sets, and keeps its API-reference sentence true with an unpublished module in the build. The CHANGELOG entry records the module among the framework line's unreleased changes.",
-        "steps": [
-          {
-            "id": "readme",
-            "what": "Reword the README's Building sentences and add its Testing section.",
-            "files": [
-              "README.md"
-            ],
-            "check": "the sentences hold for the build as the verification stage ran it",
-            "link": "plan.md#612-the-readme-and-changelog"
-          },
-          {
-            "id": "changelog",
-            "what": "Add the `test-harness` entry under `## [Unreleased]` / `### Added`.",
-            "files": [
-              "CHANGELOG.md"
-            ],
-            "check": "a final `./gradlew build` after the commit",
-            "link": "plan.md#612-the-readme-and-changelog"
-          }
-        ],
-        "tests": [],
-        "risks": [
-          "The API-reference sentence holds only until `build-base` joins the Dokka aggregate, in #6."
-        ],
-        "source": "plan.md §6.12, §8",
-        "link": "plan.md#612-the-readme-and-changelog"
       }
     },
     {
@@ -5401,8 +6229,8 @@
             "excerpt": {
               "ref": "plan.md#1-requirements",
               "heading": "1. Requirements",
-              "paragraph": "The module. `test-harness` is a project of the root build, unpublished, outside the Dokka aggregate, in package `com.spartanlabs.testing.support.build`. It applies `buildframework.kotlin-jvm`, `buildframework.test-sets` and `buildframework.nested-build-tests`, and no publication convention. It declares the sets gating, component, deterministic, integration and nonfunctional, and each of its tests is in the set whose definition it meets (section 6.7). · What the harness lets a test do: describe a sample build as an immutable value; choose how that sample gets the plugins (the plugin source); …",
-              "hash": "5c9ecdcd6504"
+              "paragraph": "The module. `test-harness` is a project of the root build, unpublished, outside the Dokka aggregate, in package `com.spartanlabs.testing.support.build`. It applies `buildframework.kotlin-jvm`, `buildframework.test-sets` and `buildframework.nested-build-tests`, and no publication convention. It declares the sets gating, component, deterministic, integration and nonfunctional, and each of its tests is in the set whose definition it meets (section 6.7). Every behaviour the harness documents, every text it generates for Gradle to read and every security control it keeps is shown by a test of its …",
+              "hash": "96c9cda786da"
             }
           },
           {
@@ -5411,8 +6239,8 @@
             "excerpt": {
               "ref": "plan.md#1-requirements",
               "heading": "1. Requirements",
-              "paragraph": "The module. `test-harness` is a project of the root build, unpublished, outside the Dokka aggregate, in package `com.spartanlabs.testing.support.build`. It applies `buildframework.kotlin-jvm`, `buildframework.test-sets` and `buildframework.nested-build-tests`, and no publication convention. It declares the sets gating, component, deterministic, integration and nonfunctional, and each of its tests is in the set whose definition it meets (section 6.7). · What the harness lets a test do: describe a sample build as an immutable value; choose how that sample gets the plugins (the plugin source); …",
-              "hash": "5c9ecdcd6504"
+              "paragraph": "The module. `test-harness` is a project of the root build, unpublished, outside the Dokka aggregate, in package `com.spartanlabs.testing.support.build`. It applies `buildframework.kotlin-jvm`, `buildframework.test-sets` and `buildframework.nested-build-tests`, and no publication convention. It declares the sets gating, component, deterministic, integration and nonfunctional, and each of its tests is in the set whose definition it meets (section 6.7). Every behaviour the harness documents, every text it generates for Gradle to read and every security control it keeps is shown by a test of its …",
+              "hash": "96c9cda786da"
             }
           },
           {
@@ -5567,9 +6395,6 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -5600,7 +6425,7 @@
               "ref": "plan.md#11-version-control",
               "heading": "11. Version control",
               "paragraph": "Branch: `feat/issue-4-test-harness`, cut from `main` (it exists; this plan never switches or creates a branch). · Commits (Conventional Commits; types `build`, `test` and `docs` move no version; scopes `test-harness` and `build-logic` from `CONTRIBUTING.md`; each commit is a coherent unit and builds and passes the tests it carries; none names a commit hash or a pull request):",
-              "hash": "8b4c7bdc1cf2"
+              "hash": "5260b067957e"
             }
           }
         ],
@@ -5622,6 +6447,44 @@
         "risks": [],
         "source": "plan.md §6.13, §11",
         "link": "plan.md#613-the-version-lines"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`version` and `markersVersion` stayed at `1.0.0-SNAPSHOT`: the change leaves the root `gradle.properties` as it was, `test-harness` takes its group and version from it like every project of the build, and `RootBuildFilesGatingTest` passes on `./gradlew build` with its check of the two version lines unchanged.",
+            "state": "as-planned",
+            "ref": "consequences.md#1-published-artifacts",
+            "excerpt": {
+              "ref": "consequences.md#1-published-artifacts",
+              "heading": "1. Published artifacts",
+              "paragraph": "None. `test-harness` is an unpublished project of the root build: it applies no publication convention and is not a member of the root Dokka aggregate, so no consumer outside this repository sees it. It declares no group or version of its own: like every project of the build it takes the group `io.github.spartanlaboratories` and the version `1.0.0-SNAPSHOT` from the root `gradle.properties`, and its `apiElements` variant carries the capability `io.github.spartanlaboratories:test-harness:1.0.0-SNAPSHOT`, which only projects of this build resolve (`final-implementation.md`, A1). Both version …",
+              "hash": "5c3228dc460a"
+            }
+          },
+          {
+            "text": "No module is published: `test-harness` applies no publication convention and is not a member of the root Dokka aggregate.",
+            "state": "as-planned",
+            "ref": "consequences.md#1-published-artifacts",
+            "excerpt": {
+              "ref": "consequences.md#1-published-artifacts",
+              "heading": "1. Published artifacts",
+              "paragraph": "None. `test-harness` is an unpublished project of the root build: it applies no publication convention and is not a member of the root Dokka aggregate, so no consumer outside this repository sees it. It declares no group or version of its own: like every project of the build it takes the group `io.github.spartanlaboratories` and the version `1.0.0-SNAPSHOT` from the root `gradle.properties`, and its `apiElements` variant carries the capability `io.github.spartanlaboratories:test-harness:1.0.0-SNAPSHOT`, which only projects of this build resolve (`final-implementation.md`, A1). Both version …",
+              "hash": "5c3228dc460a"
+            }
+          },
+          {
+            "text": "Every commit of the change is a `build`, `test` or `docs` commit, none of which moves a version: the code in four commits, then the comments and the records.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "A part of `SampleProject.kt` arrives with the workspace (`plan.md` section 7, whose stage `samples` creates the file). The stage before it, `module`, holds `ProjectWorkspace.write(sample: SampleProject)` and its component test, which do not compile without the type. So the class with `files`, `withFile` and `EMPTY` comes with the workspace, and the rest of section 6.3 after it. The finished file is the plan's (`../architecture.md`, section 6.8). · The change is four commits, not twenty-six (`plan.md` section 11). The plan's commits follow its stages, and its later stages change files that …",
+              "hash": "cebd3c8f3ace"
+            }
+          }
+        ]
       }
     },
     {
@@ -5651,9 +6514,6 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -5664,7 +6524,7 @@
               "ref": "plan.md#4-non-goals",
               "heading": "4. Non-goals",
               "paragraph": "No published module and no `Published` run over a framework module's `build/test-repo`: the consumer tests, the publication's wiring into a `PluginSource.Published` and the acceptance assertions stay with the acceptance unit (#12) and the units that own the plugins (#6 to #10). · No first run of `PluginSource.Injected` in a nested build: it needs a module with `java-gradle-plugin`'s plugin-under-test metadata, and the first is `build-base` (#6). This unit tests its rendering, its `injectsClasspath` flag, and that a runner built for it asks TestKit for the plugin classpath. · No `ModuleSource` …",
-              "hash": "9888f0691832"
+              "hash": "63c698d0e37e"
             }
           },
           {
@@ -5674,7 +6534,7 @@
               "ref": "plan.md#4-non-goals",
               "heading": "4. Non-goals",
               "paragraph": "No published module and no `Published` run over a framework module's `build/test-repo`: the consumer tests, the publication's wiring into a `PluginSource.Published` and the acceptance assertions stay with the acceptance unit (#12) and the units that own the plugins (#6 to #10). · No first run of `PluginSource.Injected` in a nested build: it needs a module with `java-gradle-plugin`'s plugin-under-test metadata, and the first is `build-base` (#6). This unit tests its rendering, its `injectsClasspath` flag, and that a runner built for it asks TestKit for the plugin classpath. · No `ModuleSource` …",
-              "hash": "9888f0691832"
+              "hash": "63c698d0e37e"
             }
           }
         ],
@@ -5684,11 +6544,38 @@
         ],
         "source": "plan.md §4",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The consumer tests, the publication's wiring into `PluginSource.Published` and a test publication signed at a release version were left to #12, the acceptance tests: a follow-up this unit leaves.",
+            "state": "as-planned",
+            "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+              "heading": "7. Follow-ups this unit leaves",
+              "paragraph": "",
+              "hash": "ecead91700fe"
+            }
+          },
+          {
+            "text": "No nested build of the change resolves a framework module from its `build/test-repo`: no framework module is in the build yet, and #12 takes `PluginSource.Published` over each one's `build/test-repo` with the throwaway key.",
+            "state": "as-planned",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "[#3][i3] `repository-build` has landed, and this unit's seams with it are pinned to its code as built. What each later unit takes from this one is the parent's section 6; the values this unit fixes at each seam are given in full in `plan.md` section 12.",
+              "hash": "580c15b365ad"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "Nothing is published. The repository gains its first project, the unpublished `test-harness`, whose gating, component and deterministic sets run on `./gradlew build` and whose nested-build sets run on `./gradlew integrationTest nonfunctionalTest`. Every later unit whose tests start a nested build takes the harness, compiling those tests at Kotlin API version 2.4 or lower, and `build-logic`'s conventions come under nested-build test.",
     "none": null,
     "release": {
@@ -5889,7 +6776,15 @@
         "when": "The Correction of Quality Review 3",
         "entry": "downstream.3"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "bebeca7",
+        "merge": "753b937",
+        "from": "git"
+      },
+      "dumps": []
+    }
   },
   "tests": {
     "base": "main",

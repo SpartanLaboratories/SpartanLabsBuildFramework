@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-13T06:35:30Z",
+  "generated": "2026-12-13T12:20:49Z",
   "asOf": "2026-12-13",
   "tree": {
-    "ref": "feat/issue-4-test-harness",
-    "sha": "cda54cc"
+    "ref": "feat/issue-5-ci",
+    "sha": "c3257a1"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -34,7 +34,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "name": "Continuous integration",
       "slot": 10,
       "top": "Continuous integration",
-      "status": "planned",
+      "status": "built",
       "board": null
     },
     {
@@ -124,9 +124,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "1 of 12 units landed; #4 in progress; #5 up next.",
+      "detail": "2 of 12 units landed; #5 in progress; #6 up next.",
       "since": "2026-12-06T23:41:43Z",
-      "updated": "2026-12-08T00:13:43Z",
+      "updated": "2026-12-13T09:34:22Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -134,13 +134,13 @@ window.dashboardLive&&window.dashboardLive("board",
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 1,
+        "landed": 2,
         "total": 12
       },
       "active": false,
       "chain": {
         "total": 12,
-        "landed": 1,
+        "landed": 2,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -148,19 +148,15 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 4,
-            "slug": "test-harness",
+            "issue": 5,
+            "slug": "ci",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 5,
-          "slug": "ci",
-          "blockedBy": [
-            {
-              "issue": 4
-            }
-          ]
+          "issue": 6,
+          "slug": "base-plugin",
+          "blockedBy": []
         },
         "units": [
           {
@@ -173,13 +169,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 2,
             "issue": 4,
             "name": "The TestKit harness",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 3,
             "issue": 5,
             "name": "Continuous integration",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 4,
@@ -278,7 +274,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 4,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T06:46:32Z",
           "hold": "enables"
         }
       ],
@@ -521,7 +519,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 4,
       "title": "The TestKit harness",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 1,
       "waitsOn": [
@@ -538,37 +537,37 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 14,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 12,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 11,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 6,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 5,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-jvm-build-framework/4-test-harness/dashboard.html",
       "folder": "1-jvm-build-framework/4-test-harness/",
-      "branch": "feat/issue-4-test-harness",
+      "branch": null,
       "system": "test-harness",
-      "step": "document",
-      "detail": "Document: 5 of 7 tasks done; State boards current.",
-      "since": "2026-12-13T04:54:25Z",
-      "updated": "2026-12-13T06:29:13Z",
+      "step": "landed",
+      "detail": "Landed in PR #25.",
+      "since": "2026-12-13T06:53:38Z",
+      "updated": "2026-12-13T06:53:38Z",
       "qa": [
         {
           "pass": 1,
@@ -627,15 +626,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 25,
+        "merge": "753b9370250732a3316f1153dbadc8e8d2b3b354",
+        "version": null,
+        "date": "2026-12-13"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Test harness",
       "run": {
         "visits": [
@@ -773,16 +777,41 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-13T04:01:33Z",
             "to": "2026-12-13T04:54:25Z",
             "ms": 3172000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-13T04:54:25Z",
+            "to": "2026-12-13T06:45:32Z",
+            "ms": 6667000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-13T06:45:32Z",
+            "to": "2026-12-13T06:46:14Z",
+            "ms": 42000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-13T06:46:14Z",
+            "to": "2026-12-13T06:46:31Z",
+            "ms": 17000
           }
         ],
-        "activeMs": 91219000,
+        "activeMs": 97945000,
         "untimed": 1,
         "rows": 14,
         "asBuilt": {
-          "amended": 9,
-          "as-planned": 2,
-          "deviated": 1,
-          "pending": 2
+          "amended": 10,
+          "as-planned": 4
         },
         "qa": [
           {
@@ -817,7 +846,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-08T00:13:43Z",
-        "merged": null
+        "merged": "2026-12-13T06:46:31Z"
       },
       "group": "1",
       "order": 2
@@ -831,8 +860,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 4,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T06:46:32Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -856,26 +887,135 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-jvm-build-framework/5-ci/dashboard.html",
+      "folder": "1-jvm-build-framework/5-ci/",
+      "branch": "feat/issue-5-ci",
       "system": "continuous-integration",
-      "step": null,
-      "detail": "Filed as #5; its run has not started. It starts once #3 and #4 have landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
-      "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
+      "step": "document",
+      "detail": "Document: 5 of 7 tasks done; State boards current.",
+      "since": "2026-12-13T11:38:53Z",
+      "updated": "2026-12-13T12:16:06Z",
+      "qa": [
         {
-          "issue": 4
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-13",
+          "at": "2026-12-13T11:36:35Z",
+          "findings": {
+            "test": 2,
+            "code": 0
+          },
+          "severity": {
+            "minor": 2,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/5-ci/ca070e8d/tests/index.html",
+          "note": "Two minor findings, both in the workflow's gating test, `WorkflowsGatingTest`: a Gradle command added to the workflow would go unnoticed, which bears on the agreement of the job names, and the concurrency group is not checked, which bears on the workflow's hardening. The workflow itself has no finding. Both are to be fixed on the spot, with no further Quality Review.",
+          "inPlace": "fixed"
         }
       ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Continuous integration",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-13T09:34:22Z",
+            "to": "2026-12-13T09:51:20Z",
+            "ms": 1018000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-13T09:51:20Z",
+            "to": "2026-12-13T10:28:20Z",
+            "ms": 2220000
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-13T10:28:20Z",
+            "to": "2026-12-13T11:21:58Z",
+            "ms": 3218000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-13T11:21:58Z",
+            "to": "2026-12-13T11:23:09Z",
+            "ms": 71000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-13T11:23:09Z",
+            "to": "2026-12-13T11:29:14Z",
+            "ms": 365000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-13T11:29:14Z",
+            "to": "2026-12-13T11:36:35Z",
+            "ms": 441000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-13T11:36:35Z",
+            "to": "2026-12-13T11:38:53Z",
+            "ms": 138000
+          }
+        ],
+        "activeMs": 7471000,
+        "untimed": 1,
+        "rows": 11,
+        "asBuilt": {
+          "as-planned": 6,
+          "amended": 2,
+          "pending": 3
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-13T11:36:35Z",
+            "findings": {
+              "test": 2,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-13T09:34:22Z",
+        "merged": null
+      },
       "group": "1",
       "order": 3
     },
@@ -888,8 +1028,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 4,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T06:46:32Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -931,10 +1073,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "detail": "Filed as #6; its run has not started. It starts once #3 and #4 have landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [],
       "systemName": "Base plugin",
       "run": null,
       "group": "1",
@@ -1123,8 +1267,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 4,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T06:46:32Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -1169,8 +1315,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 4,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T06:46:32Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -1323,8 +1471,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 4,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T06:46:32Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -1417,7 +1567,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 4,
           "title": "The TestKit harness",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 5,
@@ -1473,6 +1624,20 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "unscheduled": [
+    {
+      "issue": 27,
+      "title": "test-harness: ProjectWorkspace.close() hides an Error raised while it deletes",
+      "labels": [],
+      "created": "2026-12-13",
+      "system": "test-harness"
+    },
+    {
+      "issue": 26,
+      "title": "test-harness: a directory value that is not a path throws instead of giving a failed Result",
+      "labels": [],
+      "created": "2026-12-13",
+      "system": "test-harness"
+    },
     {
       "issue": 23,
       "title": "test-harness and acceptance-tests built by the latest release",

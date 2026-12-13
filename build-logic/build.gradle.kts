@@ -105,7 +105,8 @@ kotlin {
 // registered here. Each fails on an empty run: every set has tests, so an empty run means a broken filter or a lost
 // test class.
 
-// Read by the gating tests: the repository root, whose catalogs, properties, scripts and branding files they read.
+// Read by the gating tests: the repository root, whose catalogs, properties, scripts, workflows, .gitattributes
+// and .gitignore, branding files and Dokka styles they read.
 val repositoryDir: String = layout.projectDirectory.asFile.parentFile.absolutePath
 
 // The gating tests read the repository's files, so the files named here are inputs of the tasks that run them. A
@@ -121,6 +122,7 @@ fun Test.readsRepositoryFiles() {
         fileTree("src/main/kotlin") { include("*.gradle.kts") },
         fileTree("../docs/brand"),
         fileTree("../docs/dokka/styles"),
+        fileTree("../.github/workflows"),
     ).withPropertyName("repositoryFiles").withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
@@ -139,8 +141,8 @@ fun registerBuildLogicTestSetTask(set: String, summary: String): TaskProvider<Te
 
 registerBuildLogicTestSetTask(
     "gating",
-    "Gating - build-logic's pre-commit checks of the catalogs, the root files, the convention ids, the branding, " +
-        "the test JVMs' environment and the conventions applied together.",
+    "Gating - build-logic's pre-commit checks of the catalogs, the root files, the workflows, the convention ids, " +
+        "the branding, the test JVMs' environment and the conventions applied together.",
 ).configure { readsRepositoryFiles() }
 registerBuildLogicTestSetTask(
     "component",
