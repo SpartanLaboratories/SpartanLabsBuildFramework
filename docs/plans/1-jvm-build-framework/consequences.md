@@ -131,6 +131,9 @@ section 4.
 
 Unit 3 `ci`, as built: [`5-ci/consequences.md`](5-ci/consequences.md#4-sibling-units), section 4.
 
+Unit 4 `base-plugin`, as built: [`6-base-plugin/consequences.md`](6-base-plugin/consequences.md#4-sibling-units),
+section 4.
+
 What each unit gives the units after it, beyond the scope and blockers
 [`architecture.md`](architecture.md#11-decomposition) section 11 lists:
 
@@ -206,6 +209,9 @@ Named in [`architecture.md`](architecture.md#4-non-goals) section 4; none is par
 
 ## 9. Known gaps
 
-Nothing is built, so the build leaves no known gap yet. What the design could not establish is in its assumptions
+The known gaps of what is built are in section 8 of each landed unit's own file:
+[`3-repository-build`](3-repository-build/consequences.md#8-known-gaps),
+[`4-test-harness`](4-test-harness/consequences.md#8-known-gaps), [`5-ci`](5-ci/consequences.md#8-known-gaps) and
+[`6-base-plugin`](6-base-plugin/consequences.md#8-known-gaps). What the design could not establish is in its assumptions
 ([`architecture.md`](architecture.md#3-assumptions) section 3), each proved or disproved by the tests of the unit the
 table names, with what changes if it is false.
