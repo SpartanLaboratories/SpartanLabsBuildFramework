@@ -38,6 +38,8 @@ An answer has to meet these requirements:
   putting `build-logic`'s whole runtime classpath on the root's plugin classpath. Reading Gradle's source says that
   classpath resolves once and the Kotlin plugin is not loaded twice (F10), but that is unrun, and three names do not pay
   for it.
+- **An option that only test tasks have, `--tests` among them, fails on the bare name once the root has a task of that
+  name** (F12). A filtered run names the module's task.
 - The `:e2eTest` form (with a leading colon) selects only the root task, and a command run from a module's directory is
   unchanged: it still fails for a set that module lacks. A workflow must run at the root and name sets without colons.
 
@@ -47,8 +49,9 @@ An answer has to meet these requirements:
 
 Gradle's command-line chapter says: "You can also run a task for _all_ subprojects using a task _selector_ that consists
 of only the task name. The following command runs the `test` task for all subprojects when invoked from the _root
-project directory_" and, in its recap, "`// Run a task that may exist in the root or any subproject (ambiguous if
-defined in more than one)`" ([`command_line_interface.adoc` at
+project directory_" and, in its recap,
+"`// Run a task that may exist in the root or any subproject (ambiguous if defined in more than one)`"
+([`command_line_interface.adoc` at
 v9.7.1](https://github.com/gradle/gradle/blob/v9.7.1/platforms/documentation/docs/src/docs/userguide/reference/runtime-configuration/command_line_interface.adoc)).
 The "ambiguous" remark does not match behaviour: the probe (F4) selects the root task and the module task of the same
 name together, without an ambiguity error.
@@ -231,12 +234,39 @@ five conventions") and the convention tests must list.
 
 ### F11. Idiomatic Kotlin DSL for the registration (Gradle docs)
 
-Register lazily with `tasks.register(name) { ... }`, never `tasks.create`. The delegate form `val x by
-tasks.registering` is deprecated: "All Kotlin DSL property delegate extensions have been deprecated and will be removed
-in Gradle 10. This includes container delegates (`by registering`, `by creating`, `by existing`, `by getting`)"
+Register lazily with `tasks.register(name) { ... }`, never `tasks.create`. The delegate form
+`val x by tasks.registering` is deprecated: "All Kotlin DSL property delegate extensions have been deprecated and will
+be removed in Gradle 10. This includes container delegates (`by registering`, `by creating`, `by existing`,
+`by getting`)"
 ([`upgrading_version_9.adoc`](https://github.com/gradle/gradle/blob/v9.7.1/platforms/documentation/docs/src/docs/userguide/releases/upgrading/upgrading_version_9.adoc)).
 Gradle 10 also stops passing the `Task` to `dependsOn` closures and deprecates reading task relationships in an action;
 none of this touches a task with no dependencies and a one-line action.
+
+### F12. With a root task of the set's name, an option that only test tasks have fails on that name (Gradle's source and probe)
+
+Gradle applies the options written after a task name to every task the name selects, and fails when one of those tasks
+does not know an option. The source says so in a comment, "we expect that all options must be applicable for each task"
+([`CommandLineTaskConfigurer`](https://github.com/gradle/gradle/blob/v9.7.1/subprojects/core/src/main/java/org/gradle/execution/commandline/CommandLineTaskConfigurer.java),
+v9.7.1). The root's task is not a `Test` task, so it knows neither `--tests` nor `--fail-fast`.
+
+The probe is a second sample on 9.7.1: the root has `base` and the tasks of option (a), and module `a` has `java` and a
+`Test` task `integrationTest`.
+
+| Command | Result |
+|---|---|
+| `integrationTest --tests "*PlainTest"`, the root without a task of that name | `:a:integrationTest` takes the filter |
+| the same, the root with the task | `Problem configuring task :integrationTest from command line.`, `Unknown command-line option '--tests'.` |
+| `integrationTest --fail-fast`, the root with the task | the same failure, for `--fail-fast` |
+| `:a:integrationTest --tests "*PlainTest"`; `integrationTest --tests "*PlainTest"` run in `a/` | `:a:integrationTest` takes the filter |
+| `integrationTest --rerun`, the root with the task | both tasks run: every task has `--rerun` |
+
+The bare name with a filter has a second limit, whatever the root holds: a `Test` task that has tests and none that
+match fails with "No tests found for given includes", so once two modules declare a set, a filter for a class of one
+fails the other. A module's path has neither limit.
+
+A variant keeps the option: root tasks of type `Test` with no classes (`testClassesDirs = files()`). They take
+`--tests`, and store and reuse the configuration cache. The plain console shows them as `NO-SOURCE`; the rich one, the
+default in a terminal, prints nothing of them, so a run of a set that no module declares looks like a check that passed.
 
 ## 4. How comparable projects do it
 
@@ -294,6 +324,8 @@ names with no action rather than reading the modules.
 
 - **`:name` is not `name`.** With the colon, Gradle selects only the root task and the modules never run (F4). A
   workflow must not use it, and the root tasks make that mistake pass silently.
+- **A filter needs the module's task** (F12): `./gradlew :<module>:integrationTest --tests "..."`, since the root's task
+  does not know the option.
 - **Running from a module directory is unchanged** (F4): `./gradlew e2eTest` in `test-harness/` fails exactly as before.
 - **`UP-TO-DATE` for an action-less task reads as success of a check** (F9). A task that only says it did nothing needs
   a visible line; a `SKIPPED` outcome beside a module task that ran is confusing, and its reason is hidden at the
@@ -368,12 +400,13 @@ Why not the other options:
 1. A bare task name runs in all subprojects when invoked from the root. Quote: "You can also run a task for _all_
    subprojects using a task _selector_ that consists of only the task name." Source: [`command_line_interface.adoc` at
    v9.7.1](https://github.com/gradle/gradle/blob/v9.7.1/platforms/documentation/docs/src/docs/userguide/reference/runtime-configuration/command_line_interface.adoc),
-   Gradle 9.7.1. Probe: `gradle integrationTest` with variant `a` printed `> Task :integrationTest UP-TO-DATE` and `>
-   Task :a:integrationTest UP-TO-DATE` and `BUILD SUCCESSFUL`.
+   Gradle 9.7.1. Probe: `gradle integrationTest` with variant `a` printed `> Task :integrationTest UP-TO-DATE` and
+   `> Task :a:integrationTest UP-TO-DATE` and `BUILD SUCCESSFUL`.
 2. Selection fails only when no project has the name, and configures the hierarchy first. Quote (code):
-   `getConfigurer().configureHierarchy(targetProject);` followed by `TaskSelectionResult tasks =
-   taskNameResolver.selectWithName(taskName, targetProject, includeSubprojects);`, and in `selectWithName`: `new
-   MultiProjectTaskSelectionResult(taskName, project, false).collectTasks(tasks); if (!tasks.isEmpty()) {`. Source:
+   `getConfigurer().configureHierarchy(targetProject);` followed by
+   `TaskSelectionResult tasks = taskNameResolver.selectWithName(taskName, targetProject, includeSubprojects);`, and in
+   `selectWithName`:
+   `new MultiProjectTaskSelectionResult(taskName, project, false).collectTasks(tasks); if (!tasks.isEmpty()) {`. Source:
    [`DefaultTaskSelector`](https://github.com/gradle/gradle/blob/v9.7.1/subprojects/core/src/main/java/org/gradle/execution/DefaultTaskSelector.java)
    and
    [`TaskNameResolver`](https://github.com/gradle/gradle/blob/v9.7.1/subprojects/core/src/main/java/org/gradle/execution/TaskNameResolver.java),
@@ -392,10 +425,10 @@ Why not the other options:
    plugins, applied to a project cannot directly access the mutable state of other projects." Source:
    [`isolated_projects.adoc` at
    v9.7.1](https://github.com/gradle/gradle/blob/v9.7.1/platforms/documentation/docs/src/docs/userguide/optimizing-builds/isolated_projects.adoc).
-   Probe: both reaching forms of option (c) with `-Dorg.gradle.unsafe.isolated-projects=true` printed `Project ':'
-   cannot access 'Project.tasks' functionality on subprojects` and `BUILD FAILED`; option (a) with the same flag, and
-   with `--isolated-projects`, printed `Configuration cache entry stored.` then `Configuration cache entry reused.`;
-   9.7.1.
+   Probe: both reaching forms of option (c) with `-Dorg.gradle.unsafe.isolated-projects=true` printed
+   `Project ':' cannot access 'Project.tasks' functionality on subprojects` and `BUILD FAILED`; option (a) with the same
+   flag, and with `--isolated-projects`, printed `Configuration cache entry stored.` then
+   `Configuration cache entry reused.`; 9.7.1.
 7. Isolated projects stay and are not announced for Gradle 10's default. Quote: "Isolated Projects stays, because it's
    central to where Gradle's performance is headed and we're committed to making it stable." and "The plan is now to
    make Configuration Cache the default in Gradle 11 rather than Gradle 10, not to drop it." Source: [Gradle blog,
@@ -417,13 +450,13 @@ Why not the other options:
     `visitor.visitDependency(projectDependencyFactory.create(producingProjectIdentityPath));`. Source:
     [`CompositeBuildPluginResolverContributor`](https://github.com/gradle/gradle/blob/v9.7.1/subprojects/composite-builds/src/main/java/org/gradle/composite/internal/plugins/CompositeBuildPluginResolverContributor.java),
     v9.7.1.
-12. A plugin already on a parent's classpath is reused, and a different version is rejected. Quote (code): `"the plugin
-    is already on the classpath with a different version ("`. Source:
+12. A plugin already on a parent's classpath is reused, and a different version is rejected. Quote (code):
+    `"the plugin is already on the classpath with a different version ("`. Source:
     [`AlreadyOnClasspathPluginResolver`](https://github.com/gradle/gradle/blob/v9.7.1/platforms/extensibility/plugin-use/src/main/java/org/gradle/plugin/use/resolve/internal/AlreadyOnClasspathPluginResolver.java),
     v9.7.1.
 13. Kotlin DSL container delegates are deprecated. Quote: "All Kotlin DSL property delegate extensions have been
-    deprecated and will be removed in Gradle 10. This includes container delegates (`by registering`, `by creating`, `by
-    existing`, `by getting`)". Source: [`upgrading_version_9.adoc` at
+    deprecated and will be removed in Gradle 10. This includes container delegates (`by registering`, `by creating`,
+    `by existing`, `by getting`)". Source: [`upgrading_version_9.adoc` at
     v9.7.1](https://github.com/gradle/gradle/blob/v9.7.1/platforms/documentation/docs/src/docs/userguide/releases/upgrading/upgrading_version_9.adoc).
 14. Prior art: Dokka's root parent tasks. Quote: `description = "A parent task that calls tasks with the same name in
     all subprojects and included builds"`. Source: [`build.gradle.kts` at
@@ -434,6 +467,12 @@ Why not the other options:
     (code): `register("quickTest") {` with `group = ciGroup` and no `dependsOn`, in
     `registerCITestDistributionLifecycleTasks` of
     [`gradlebuild.unittest-and-compile.gradle.kts`](https://github.com/gradle/gradle/blob/c8e6970d129b5b0a99b409cb542bb20bf63ffbed/build-logic/jvm/src/main/kotlin/gradlebuild.unittest-and-compile.gradle.kts).
+16. A task option has to be known to every task its name selects. Quote (code):
+    `//we expect that all options must be applicable for each task`, above the throw of
+    `"Problem configuring task " + task.getPath() + " from command line."`. Source:
+    [`CommandLineTaskConfigurer`](https://github.com/gradle/gradle/blob/v9.7.1/subprojects/core/src/main/java/org/gradle/execution/commandline/CommandLineTaskConfigurer.java),
+    v9.7.1. Probe: `gradle integrationTest --tests "*PlainTest"` with the root task printed
+    `Unknown command-line option '--tests'.` and `BUILD FAILED`; 9.7.1.
 
 ## 8. Gaps
 

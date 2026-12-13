@@ -134,7 +134,7 @@ three on a convention at the root.
 
 ### The probe
 
-The behaviour of the root tasks (claims 3, 4, 8 and 9 of [`set-level-task-names.md`](set-level-task-names.md)) is
+The behaviour of the root tasks (claims 3, 4, 8, 9 and 16 of [`set-level-task-names.md`](set-level-task-names.md)) is
 measured, not quoted. The sample was run again on Gradle 9.7.1 with the task block the summary recommends:
 
 - the command with all three names passes, runs the two tasks of the module that has them, stores the configuration
@@ -143,6 +143,9 @@ measured, not quoted. The sample was run again on Gradle 9.7.1 with the task blo
 - `gradle e2eTest` passes with no module declaring it and prints the task's line, and `gradle help --task e2eTest` then
   lists the root's task alone;
 - `gradle check --dry-run` lists none of the three;
+- a command with an option that only test tasks have (`gradle integrationTest --tests …`) reaches the module's test task
+  while the root has no task of that name, and fails with "Unknown command-line option '--tests'" once it has (claim 16,
+  with Gradle's source);
 - a callback on the task graph prints nothing on the second run, which reuses the configuration cache, and fails with
   `--isolated-projects`, as a root task that reads the modules' tasks does.
 
@@ -205,10 +208,13 @@ minutes covers one hung set beside the whole suite, which is the case to cover.
 
 ### A set's task name at the root
 
-**Found** ([`set-level-task-names.md`](set-level-task-names.md), F1 to F11).
+**Found** ([`set-level-task-names.md`](set-level-task-names.md), F1 to F12).
 
 - Gradle runs a task name given without a path in every project that has it, and fails only when none does. A root task
-  of that name makes the name valid and changes nothing else: the modules' tasks run as before, behind their lock.
+  of that name makes the name valid, and the modules' tasks run as before, behind their lock.
+- One thing changes with it: at the root, an option that only test tasks have, `--tests` among them, fails on the bare
+  name, since the root's task does not know it. A module's task takes it by its path, and the bare name with a filter
+  fails without the root's task too, as soon as a second module declares the set.
 - A root task that reaches into the modules fails under isolated projects. So does any way for it to learn that no
   module has the set.
 - A root task without an action shows as `UP-TO-DATE`, which reads as a check that passed.
@@ -226,6 +232,8 @@ minutes covers one hung set beside the whole suite, which is the case to cover.
 - A convention of `build-logic` at the root: a sixth convention, and every plugin `build-logic` carries on the root's
   plugin classpath, to spare a list of three names that a test guards.
 - One aggregating root task: it fails under isolated projects, or when a module lacks a set it names.
+- A root task of type `Test` with no classes, which would take `--tests`: a terminal's default console prints nothing of
+  it, so a set no module declares looks tested.
 - Naming only the sets a module declares: the workflow would change with each set a module adds.
 
 ### The workflow, its required checks and the ruleset
