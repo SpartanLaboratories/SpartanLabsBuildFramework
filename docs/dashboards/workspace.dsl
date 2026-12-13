@@ -1,6 +1,6 @@
 // SpartanLabsBuildFramework — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-3-repository-build ba4c852 (2026-12-07). The repository build and the version catalog's file are built; every other system, and the catalog's module, is planned. Code is authoritative on any conflict.
-workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build is built, the published framework planned." {
+// As-is at SpartanLabsBuildFramework feat/issue-4-test-harness cda54cc (2026-12-13). The repository build, the version catalog's file and the test harness are built; every other system, and the catalog's module, is planned. Code is authoritative on any conflict.
+workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build and its test harness are built, the published framework planned." {
 
     !identifiers hierarchical
 
@@ -19,7 +19,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             pub = container "Publishing plugin" "Publishes a library module to Maven Central with its API documentation, on the base plugin." "Gradle plugin · framework line" "Planned"
             chk = container "Published-output checks" "Fails a build whose published output breaks an organization rule; registered by the publishing plugin in its module." "Checks in build-publishing · framework line" "Planned"
             mk = container "Markers" "Gives every library one @SupportedExtension, on a version line of its own." "Kotlin Multiplatform library · markers line" "Planned"
-            th = container "Test harness" "Lets a test describe a sample build, run it as a nested build and read what it produced; unpublished." "Kotlin/JVM test module · unpublished" "Planned"
+            th = container "Test harness" "Lets a test describe a sample build, run it as a nested build through Gradle TestKit and read what it produced; unpublished. Its tests also put build-logic's conventions under nested builds." "Kotlin/JVM test module · unpublished"
             at = container "Acceptance tests" "Proves the framework as a library consumes it, from published files alone; unpublished." "Kotlin/JVM test module · unpublished" "Planned"
             ci = container "Continuous integration" "Runs the build, the API documentation job and the nested-build tests on every push and pull request to main." "GitHub Actions workflow" "Planned"
             site = container "Project site" "Publishes the landing page and the aggregated API reference at /api/." "Static site · GitHub Pages" "Planned"
@@ -33,6 +33,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.pub -> repo.chk "Registers (planned)"
         repo.base -> repo.cat.file "Generates its constants from the catalog file (planned)"
         repo.rb -> repo.cat.file "Reads the catalog file as libs"
+        repo.rb -> repo.th "Configures"
         repo.cat.module -> repo.cat.file "Publishes the catalog file (planned)"
         repo.rb -> repo.base "Configures (planned)"
         repo.rb -> repo.mk "Configures (planned)"
@@ -52,7 +53,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             include *
             autoLayout lr
         }
-        container repo "Containers" "The systems in the repository: the repository build and the version catalog built, the rest planned." {
+        container repo "Containers" "The systems in the repository: the repository build, the version catalog and the test harness built, the rest planned." {
             include *
             autoLayout lr
         }

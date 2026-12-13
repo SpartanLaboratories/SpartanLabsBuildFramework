@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-07T18:22:13Z",
-  "asOf": "2026-12-07",
+  "generated": "2026-12-13T06:35:30Z",
+  "asOf": "2026-12-13",
   "tree": {
-    "ref": "feat/issue-3-repository-build",
-    "sha": "ba4c852"
+    "ref": "feat/issue-4-test-harness",
+    "sha": "cda54cc"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -26,7 +26,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "name": "Test harness",
       "slot": 8,
       "top": "Test harness",
-      "status": "planned",
+      "status": "built",
       "board": null
     },
     {
@@ -124,23 +124,23 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "0 of 12 units landed; #3 in progress; #4 up next.",
+      "detail": "1 of 12 units landed; #4 in progress; #5 up next.",
       "since": "2026-12-06T23:41:43Z",
-      "updated": "2026-12-06T23:41:43Z",
+      "updated": "2026-12-08T00:13:43Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
       "fixOf": null,
       "landed": null,
       "reconciliation": {
-        "state": "planned",
-        "landed": 0,
+        "state": "partial",
+        "landed": 1,
         "total": 12
       },
       "active": false,
       "chain": {
         "total": 12,
-        "landed": 0,
+        "landed": 1,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -148,17 +148,17 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 3,
-            "slug": "repository-build",
+            "issue": 4,
+            "slug": "test-harness",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 4,
-          "slug": "test-harness",
+          "issue": 5,
+          "slug": "ci",
           "blockedBy": [
             {
-              "issue": 3
+              "issue": 4
             }
           ]
         },
@@ -167,13 +167,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 1,
             "issue": 3,
             "name": "The repository's own build",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 2,
             "issue": 4,
             "name": "The TestKit harness",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 3,
@@ -245,7 +245,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 3,
       "title": "The repository's own build",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 1,
       "waitsOn": [],
@@ -253,42 +254,42 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 14,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 11,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 10,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 6,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 5,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 4,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-jvm-build-framework/3-repository-build/dashboard.html",
       "folder": "1-jvm-build-framework/3-repository-build/",
-      "branch": "feat/issue-3-repository-build",
+      "branch": null,
       "system": "repository-build",
-      "step": "document",
-      "detail": "Document: 5 of 7 tasks done; State boards current.",
-      "since": "2026-12-07T03:50:42Z",
-      "updated": "2026-12-07T05:05:40Z",
+      "step": "landed",
+      "detail": "Landed in PR #24.",
+      "since": "2026-12-07T18:32:30Z",
+      "updated": "2026-12-07T18:32:30Z",
       "qa": [
         {
           "pass": 1,
@@ -329,15 +330,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 24,
+        "merge": "bebeca74777aab6154a98a8f3538cf07c7affce2",
+        "version": null,
+        "date": "2026-12-07"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Repository build",
       "run": {
         "visits": [
@@ -448,15 +454,41 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-07T03:46:38Z",
             "to": "2026-12-07T03:50:42Z",
             "ms": 244000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-07T03:50:42Z",
+            "to": "2026-12-07T18:30:58Z",
+            "ms": 52816000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-07T18:30:58Z",
+            "to": "2026-12-07T18:31:28Z",
+            "ms": 30000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-07T18:31:28Z",
+            "to": "2026-12-07T18:31:43Z",
+            "ms": 15000
           }
         ],
-        "activeMs": 13595000,
+        "activeMs": 66456000,
         "untimed": 1,
         "rows": 12,
         "asBuilt": {
-          "as-planned": 6,
-          "amended": 4,
-          "pending": 2
+          "as-planned": 8,
+          "amended": 4
         },
         "qa": [
           {
@@ -481,7 +513,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-06T23:41:43Z",
-        "merged": null
+        "merged": "2026-12-07T18:31:43Z"
       },
       "group": "1",
       "order": 1
@@ -495,8 +527,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 3,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-07T18:31:44Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -527,26 +561,264 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-jvm-build-framework/4-test-harness/dashboard.html",
+      "folder": "1-jvm-build-framework/4-test-harness/",
+      "branch": "feat/issue-4-test-harness",
       "system": "test-harness",
-      "step": null,
-      "detail": "Filed as #4; its run has not started. It starts once #3 has landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
-      "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
+      "step": "document",
+      "detail": "Document: 5 of 7 tasks done; State boards current.",
+      "since": "2026-12-13T04:54:25Z",
+      "updated": "2026-12-13T06:29:13Z",
+      "qa": [
         {
-          "issue": 3
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-08",
+          "at": "2026-12-08T05:18:13Z",
+          "findings": {
+            "test": 14,
+            "code": 1
+          },
+          "severity": {
+            "minor": 10,
+            "other": 5
+          },
+          "route": "re-plan-then-remediation",
+          "note": "Changes requested on 15 findings, 14 on the tests and 1 on the code, 10 of them minor. They touch seven Rows: the `test-harness` module, the harness's component tests, the nested-build smoke test, the sample projects and the plugin source, the workspace and nested builds, the report readers, and the throwaway signing key. Nine findings are untested branches and boundary paths, and one is a path check missing from two functions of the sample project. Five ask for a gating set and a deterministic set in the module, security tests in its nonfunctional set, and another shape for the component tests on real files and for the listener's test. The test check ran every test and all 252 passed: 152 in `test-harness` (129 component, 19 integration, 4 nonfunctional) and 100 in `build-logic` (33 gating, 57 component, 10 deterministic). The plan is re-passed on those five, the four fixes the re-pass cannot change are made beside it, then come the fixes that follow the re-pass, then Quality Review 2.",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/4-test-harness/ca070e8d/tests/index.html"
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-08",
+          "at": "2026-12-08T16:49:43Z",
+          "findings": {
+            "test": 8,
+            "code": 0
+          },
+          "severity": {
+            "minor": 5,
+            "other": 3
+          },
+          "route": "re-plan-then-remediation",
+          "note": "Changes requested on 8 findings, all on the tests, 5 of them minor; the code check found nothing, and the fifteen findings of Quality Review 1 are closed. They touch six Rows: the workspace and nested builds, the harness's component tests, the throwaway signing key, the nested-build smoke test, the report readers, and the sample projects and the plugin source. Five findings are documented behaviours with no assertion and parts of the generated settings text that no nested build reads. Three need a decision in the plan: no test can reach the failure on a workspace name already in use, the component tests of the throwaway key read the wall clock, and three deterministic classes render a file repository through a look at the file system. The test check ran every test and all 302 passed: 201 in `test-harness` (16 gating, 79 component, 25 integration, 70 deterministic, 11 nonfunctional) and 101 in `build-logic` (34 gating, 57 component, 10 deterministic). The plan is re-passed on all eight, then the fixes are made, then Quality Review 3.",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/4-test-harness/949b5d33/tests/index.html"
+        },
+        {
+          "note": "Changes requested on 6 findings, 4 on the tests and 2 on the code, all of them minor; every finding of Quality Review 2 is closed. They touch three Rows: the workspace and nested builds, the sample projects and the plugin source, and the harness's component tests. In the code, closing a workspace leaves a read-only file on Windows, and a multi-project sample accepts a module named `buildSrc`. In the tests, the shared log recorder of the tests has no test of its own, and three documented behaviours have neither a case nor an entry among the checks that are not automated. The test check ran every test and all 385 passed: 284 in `test-harness` (16 gating, 120 component, 31 integration, 90 deterministic, 27 nonfunctional) and 101 in `build-logic` (34 gating, 57 component, 10 deterministic).",
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-09",
+          "at": "2026-12-09T00:35:44Z",
+          "findings": {
+            "test": 4,
+            "code": 2
+          },
+          "severity": {
+            "minor": 6,
+            "other": 0
+          },
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/4-test-harness/dda89436/tests/index.html",
+          "route": "on-the-spot",
+          "inPlace": "fixed"
         }
       ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Test harness",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-08T00:13:43Z",
+            "to": "2026-12-08T00:39:25Z",
+            "ms": 1542000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-08T00:42:08Z",
+            "to": "2026-12-08T00:44:17Z",
+            "ms": 129000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-12-08T00:44:17Z",
+            "to": "2026-12-08T01:23:15Z",
+            "ms": 2338000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 3",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-08T01:23:15Z",
+            "to": "2026-12-08T02:06:29Z",
+            "ms": 2594000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-08T02:06:29Z",
+            "to": "2026-12-08T02:08:00Z",
+            "ms": 91000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 1",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-08T02:08:00Z",
+            "to": "2026-12-08T02:49:32Z",
+            "ms": 2492000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 2",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-08T02:50:47Z",
+            "to": "2026-12-08T04:11:14Z",
+            "ms": 4827000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-08T04:11:14Z",
+            "to": "2026-12-08T05:18:13Z",
+            "ms": 4019000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution · visit 1",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-08T05:18:13Z",
+            "to": "2026-12-08T14:10:30Z",
+            "ms": 31937000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution · visit 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-08T14:10:30Z",
+            "to": "2026-12-08T14:55:32Z",
+            "ms": 2702000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-08T14:55:32Z",
+            "to": "2026-12-08T16:49:43Z",
+            "ms": 6851000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-08T16:49:43Z",
+            "to": "2026-12-08T22:43:54Z",
+            "ms": 21251000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-08T22:43:54Z",
+            "to": "2026-12-09T00:35:44Z",
+            "ms": 6710000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3 · visit 1",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-09T00:35:44Z",
+            "to": "2026-12-09T00:45:08Z",
+            "ms": 564000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3 · visit 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-13T04:01:33Z",
+            "to": "2026-12-13T04:54:25Z",
+            "ms": 3172000
+          }
+        ],
+        "activeMs": 91219000,
+        "untimed": 1,
+        "rows": 14,
+        "asBuilt": {
+          "amended": 9,
+          "as-planned": 2,
+          "deviated": 1,
+          "pending": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-08T05:18:13Z",
+            "findings": {
+              "test": 14,
+              "code": 1
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-08T16:49:43Z",
+            "findings": {
+              "test": 8,
+              "code": 0
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-09T00:35:44Z",
+            "findings": {
+              "test": 4,
+              "code": 2
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-08T00:13:43Z",
+        "merged": null
+      },
       "group": "1",
       "order": 2
     },
@@ -565,8 +837,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 3,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-07T18:31:44Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -590,10 +864,16 @@ window.dashboardLive&&window.dashboardLive("board",
       "detail": "Filed as #5; its run has not started. It starts once #3 and #4 have landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 4
+        }
+      ],
       "systemName": "Continuous integration",
       "run": null,
       "group": "1",
@@ -614,8 +894,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 3,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-07T18:31:44Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -796,8 +1078,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 3,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-07T18:31:44Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -845,8 +1129,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 3,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-07T18:31:44Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -1043,8 +1329,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 3,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-07T18:31:44Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -1123,7 +1411,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 3,
           "title": "The repository's own build",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 4,

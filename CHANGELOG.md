@@ -16,3 +16,11 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   `buildframework.publication`, and its tests; the framework and markers version lines, both at `1.0.0-SNAPSHOT`; the
   root Dokka aggregate and the branding files; the licence and `CONTRIBUTING.md`; the README's purpose paragraph and
   its Status, Building and Licence sections.
+- `test-harness`, the unpublished TestKit harness (package `com.spartanlabs.testing.support.build`): project
+  workspaces, nested builds, sample projects with a plugin source that injects the framework's plugins or resolves
+  them from a file repository, readers for test reports, module metadata, POMs, resolution reports and class files,
+  and a throwaway signing key; its gating, component and deterministic tests, nonfunctional tests of its security
+  controls (the environment scrub, the key kept out of the log, the refusal of external entities, the containment of a
+  sample in its workspace and of a workspace's deletion, the file repositories as the only source of the groups they
+  list, and the refusal of a repository declared in a project), a smoke test of a nested build on Gradle 9.7.1 with the
+  JDK 21 toolchain, and nested-build tests of `build-logic`'s conventions.

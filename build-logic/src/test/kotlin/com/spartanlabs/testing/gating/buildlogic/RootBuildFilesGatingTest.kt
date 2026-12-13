@@ -21,8 +21,9 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Gating tests - the root files: `gradle.properties` declares the group, the two version lines and the build's
- * switches; the wrapper names Gradle 9.7.1 with a checksum; the root settings include build-logic alone, name the root
- * project, never name the Gradle Plugin Portal and resolve from Maven Central alone, failing on a project repository;
+ * switches; the wrapper names Gradle 9.7.1 with a checksum; the root settings include build-logic alone as a build and
+ * test-harness alone as a project, name the root project, never name the Gradle Plugin Portal and resolve from Maven
+ * Central alone, failing on a project repository;
  * the root script's `check` runs build-logic's and its Dokka aggregate has the repository's name, no module version,
  * `failOnWarning`, the organization's theme and footer; the root settings import `buildLibs`, and build-logic's both
  * catalog files; `.gitignore` keeps the `build` directories under `src/main` and `src/test`; `.gitattributes` keeps
@@ -77,6 +78,18 @@ class RootBuildFilesGatingTest {
         )
         //language=RegExp
         assertTrue(Regex("""rootProject\.name\s*=\s*"SpartanLabsBuildFramework"""").containsMatchIn(settings))
+    }
+
+    @JUnitTest
+    fun `the root settings include the project test-harness alone`() {
+        val settings = readRepositoryFile("settings.gradle.kts")
+
+        assertEquals(
+            listOf("test-harness"),
+            // The parenthesis follows `include` at once, so an includeBuild(...) is not a match.
+            //language=RegExp
+            Regex("""include\("([^"]+)"\)""").findAll(settings).map { it.groupValues[1] }.toList(),
+        )
     }
 
     @JUnitTest

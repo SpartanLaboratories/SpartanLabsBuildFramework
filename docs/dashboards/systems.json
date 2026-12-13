@@ -1,6 +1,6 @@
 {
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "updated": "2026-12-07",
+  "updated": "2026-12-13",
   "systems": [
     {
       "slug": "spartanlabsbuildframework",
@@ -8,13 +8,13 @@
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "The organization's build logic for JVM libraries: its own build and the catalog file are built; three Gradle convention plugins, the published version catalog and the organization's markers, published to Maven Central, are planned.",
+      "function": "The organization's build logic for JVM libraries: its own build, the catalog file and the test harness are built; three Gradle convention plugins, the published version catalog and the organization's markers, published to Maven Central, are planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-3-repository-build", "sha": "ba4c852", "date": "2026-12-07T03:51:38Z"},
-      "lastAmended": {"issue": 3, "sha": "ba4c852"},
+      "asIs": {"ref": "feat/issue-4-test-harness", "sha": "cda54cc", "date": "2026-12-13T04:55:43Z"},
+      "lastAmended": {"issue": 4, "sha": "cda54cc"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -33,7 +33,8 @@
       "paths": [
         "build-logic/",
         "settings.gradle.kts",
-        "build.gradle.kts"
+        "build.gradle.kts",
+        "gradle/build.versions.toml"
       ],
       "plannedBy": {
         "issue": 1,
@@ -41,7 +42,7 @@
       },
       "c4": {
         "workspace.dsl": "repo.rb"
-      }, "asIs": {"ref": "feat/issue-3-repository-build", "sha": "ba4c852", "date": "2026-12-07T03:51:38Z"}, "lastAmended": {"issue": 3, "sha": "ba4c852"}
+      }, "asIs": {"ref": "feat/issue-4-test-harness", "sha": "cda54cc", "date": "2026-12-13T04:55:43Z"}, "lastAmended": {"issue": 4, "sha": "cda54cc"}
     },
     {
       "slug": "version-catalog",
@@ -51,7 +52,6 @@
       "status": "built",
       "function": "The single source of every version the conventions use: the catalog file gradle/libs.versions.toml, read as libs by this repository's build; its publication as a Gradle version catalog, with the framework's three plugins at the release version, is planned.",
       "paths": [
-        "build-catalog/",
         "gradle/libs.versions.toml"
       ],
       "plannedBy": {
@@ -156,7 +156,7 @@
       "name": "Test harness",
       "kind": "system",
       "parent": null,
-      "status": "planned",
+      "status": "built",
       "function": "Lets a test describe a sample build, run it as a nested build and read what it produced; unpublished.",
       "paths": [
         "test-harness/"
@@ -167,7 +167,7 @@
       },
       "c4": {
         "workspace.dsl": "repo.th"
-      }
+      }, "asIs": {"ref": "feat/issue-4-test-harness", "sha": "cda54cc", "date": "2026-12-13T04:55:43Z"}, "lastAmended": {"issue": 4, "sha": "cda54cc"}
     },
     {
       "slug": "acceptance-tests",

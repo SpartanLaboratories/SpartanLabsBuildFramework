@@ -44,7 +44,7 @@ h1,h2,h3{text-wrap:balance}
 .crumbs a{text-decoration:none}
 /* The header's tools right of the breadcrumb: the inspector switch and the theme switch (GUIDANCE.md §6, §12), which the renderer adds to the header. */
 .systools{float:right;display:flex;gap:6px;align-items:center;margin:14px 0 4px 12px}
-/* The header's switches (GUIDANCE.md §12, "Switch"): a track with a knob that slides to the side of the state shown, a real toggle
+/* The header's switches (R-10040 (Subtyped), "Switch"; R-1116 (2. Specific elements), "Switch"): a track with a knob that slides to the side of the state shown, a real toggle
    (role="switch", aria-checked) in the boards' neutrals, never the accent or a status colour. The theme switch's ends are ☀ light and
    ☾ night, its knob at the palette shown; the inspector switch's knob stands right, its track filled, while the inspector is shown. The
    knob slides in a short transition, and jumps under reduced motion. */
@@ -136,7 +136,7 @@ h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em;font-family:var(--mono)
 .linkbtn{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:12px var(--mono);padding:5px 8px;border-radius:4px;cursor:pointer;text-align:left}
 .linkbtn:hover{border-color:var(--ink)}
 .tchip{display:inline-block;font:11px var(--mono);padding:3px 6px;border:1px solid var(--line);border-radius:3px;margin:2px 4px 0 0;color:var(--ink-2)}
-.tchip.server{border-left:3px solid var(--server)}.tchip.client{border-left:3px solid var(--client)}
+.tchip.server{border-left:3px solid var(--server)}.tchip.client{border-left:3px solid var(--client)}.tchip.wire{border-left:3px solid var(--wire)}
 /* Legends. Every tab carries one .legend (the C4 tab's is .c4-legend): its colour grouping, then its line and shape encodings,
    ending with planned. check-board.js fails a tab without a visible one. */
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 0;font-size:12px;color:var(--ink-2)}
@@ -176,7 +176,7 @@ h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em;font-family:var(--mono)
 .node.chip .s{font-family:var(--mono);font-size:8.5px}
 .node.sel rect{stroke:var(--on);stroke-width:3}
 
-/* datagram flow svg */
+/* decision path svg */
 .fnode{cursor:default}
 .fnode rect,.fnode polygon{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
 .fnode.t rect{fill:var(--surface-2)}
@@ -357,6 +357,12 @@ pre.dsl .c{color:var(--muted)} pre.dsl .k{color:var(--server);font-weight:600} p
 .guarantee-card code{color:var(--ink)}
 .guarantee-card .gap{color:var(--muted);font-style:italic}
 .guarantee-card .badge{margin-left:2px}
+/* a planned element in a guarantee card (a card, a row, an item, a badge) is drawn as the Guarantees' legend says, dashed and faded
+   (GUIDANCE.md §1, "Line and fill encodings"; system/RULES.md §5), its dash in --muted, which shows in either theme where the hairline does not */
+.guarantee-card.planned{border-style:dashed;border-color:var(--muted);opacity:.6}
+.guarantee-card tr.planned{opacity:.6}.guarantee-card tr.planned>*{border-top:1px dashed var(--muted)}
+.guarantee-card :is(li,p,span).planned:not(.badge){opacity:.6;outline:1px dashed var(--muted);outline-offset:2px}
+.guarantees .badge.planned{border-style:dashed;border-color:var(--muted);opacity:.6}
 
 /* Wide desktop (16:9 screens, GUIDANCE.md §6): the board uses most of the window, so the C4 canvas, the thread columns, the
    lifecycle cards, the Guarantees and the Context get room; a diagram drawn to a fixed aspect grows to at most 1280 px wide, so it
@@ -567,7 +573,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 #slot-s65 .part-row.sel>td,#slot-s65 .module-row.sel>td{background:var(--surface-2)}
 #slot-s65 .part-row.sel>td:first-child,#slot-s65 .module-row.sel>td:first-child{box-shadow:inset 3px 0 0 var(--on)}
 #slot-s65 .part-row:focus-visible,#slot-s65 .module-row:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
-#slot-s65 .part-row.planned>td,#slot-s65 .module-row.planned>td{border-top-style:dashed;opacity:.6}
+/* a planned Row is dashed and faded (GUIDANCE.md §1, "Line and fill encodings"), its cells' top dash in --muted, which shows in either theme where
+   the hairline does not; the width stays the cell's own, so the narrow layout's borderless cells draw none */
+#slot-s65 .part-row.planned>td,#slot-s65 .module-row.planned>td{border-top-style:dashed;border-top-color:var(--muted);opacity:.6}
 #slot-s65 .part-row.planned>td:first-child,#slot-s65 .module-row.planned>td:first-child{border-left-style:dashed}
 #slot-s65 .part-row.archived>td,#slot-s65 .module-row.archived>td{opacity:.6}
 #slot-s65 .none-cell{font-style:italic;color:var(--muted)}
@@ -767,7 +775,6 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 .gtbl tbody th{font:600 11.5px var(--mono);color:var(--ink);white-space:nowrap}
 .gtbl thead th{font:600 10px var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-top:0}
 .gtbl td.n,.gtbl thead th.n{text-align:right;font-variant-numeric:tabular-nums}
-.gtbl tr.planned{opacity:.6}.gtbl tr.planned>*{border-top-style:dashed}
 .tbl td:first-child{white-space:nowrap}
 </style>
 </head>
@@ -778,7 +785,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
        label (<span class="ck">) then its value, which a wide screen shows in the right half beside the intro (GUIDANCE.md §6, "The header") -->
   <div class="crumbs">SpartanLabsBuildFramework</div>
   <h1>SpartanLabsBuildFramework</h1>
-  <p class="function">The organization's build logic for JVM libraries. Built: this repository's own build (the included build-logic with five conventions, and the root scripts) and the version catalog's file. Planned, drawn dashed: three Gradle convention plugins, the published version catalog and the organization's markers, published to Maven Central, with the test modules, continuous integration and the project site.</p>
+  <p class="function">The organization's build logic for JVM libraries. Built: this repository's own build (the included build-logic with five conventions, and the root scripts), the version catalog's file and the test harness, which runs sample builds as nested builds. Planned, drawn dashed: three Gradle convention plugins, the published version catalog and the organization's markers, published to Maven Central, with the acceptance tests, continuous integration and the project site.</p>
   <div class="chips">
     <span class="chip"><span class="ck">systems</span> <b id="sys-count">…</b></span>
     <!-- fill: the as-is stamp, the last amendment and the "written at" mark are drawn from state.json (the state block below;
@@ -845,8 +852,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       <div class="tside"><h3><span class="sw" data-sys="repository-build"></span>Repository build <small>built</small></h3>
         <div class="thread" data-sys="repository-build" data-t="test-jvms" tabindex="0" role="button"><span class="n">test JVMs <span class="k">process</span></span><span class="r">one per Test task of build-logic (gatingTest, componentTest, deterministicTest, test), with no ORG_GRADLE_PROJECT_ variable in its environment</span></div>
       </div>
-      <div class="tside"><h3><span class="sw" data-sys="test-harness"></span>Test harness <small>planned</small></h3>
-        <div class="thread" data-sys="test-harness" data-t="nested-build" tabindex="0" role="button"><span class="n">nested build <span class="k">process</span></span><span class="pill planned">planned</span><span class="r">a sample build a test starts through TestKit, one at a time</span></div>
+      <div class="tside"><h3><span class="sw" data-sys="test-harness"></span>Test harness <small>built</small></h3>
+        <div class="thread" data-sys="test-harness" data-t="nested-build" tabindex="0" role="button"><span class="n">nested build <span class="k">process</span></span><span class="r">a sample build a test of the integration or nonfunctional set starts through TestKit, one at a time, with no ORG_GRADLE_PROJECT_ variable in its environment</span></div>
       </div>
       <div class="tside"><h3><span class="sw" data-sys="continuous-integration"></span>Continuous integration <small>planned</small></h3>
         <div class="thread" data-sys="continuous-integration" data-t="ci-jobs" tabindex="0" role="button"><span class="n">three jobs <span class="k">process</span></span><span class="pill planned">planned</span><span class="r">the build, the API documentation and the plugin tests, on every push and pull request to main</span></div>
@@ -888,7 +895,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <h2>Lifecycles across systems</h2>
     <p class="lede">Lifecycles that span systems, from source to a release, and each system's version line. <!-- fill: cards are examples of shape; keep what the repository has. Phase classes ph1 / ph2 / ph3 are first / middle / last phase; name them in the legend. A row about one system starts with its swatch (<span class="sw" data-sys="slug">). --></p>
     <div class="lgrid">
-      <div class="card"><h3>Source to the first release <small>built to the tests by set</small></h3>
+      <div class="card"><h3>Source to the first release <small>built to the nested builds</small></h3>
         <ol class="steps"><li class="ph1">source</li><li class="ph1">build-logic</li><li class="ph2">tests by set</li><li class="ph2" data-part="sys:test-harness">nested builds</li><li class="ph2" data-part="sys:acceptance-tests">acceptance from a file repository</li><li class="ph3" data-part="sys:publishing-plugin">sign</li><li class="ph3" data-part="sys:publishing-plugin">Maven Central</li></ol>
         <div class="callout ph3"><b>One release, both lines</b> — both lines stand at 1.0.0-SNAPSHOT in gradle.properties (version and markersVersion); the first release, planned, takes both to 1.0.0 together, in one invocation over the five published modules.</div></div>
       <div class="card ph3"><h3>Version lines <small>two, as planned</small></h3>
@@ -924,7 +931,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr data-part="sys:publishing-plugin"><th><span class="sw" data-sys="publishing-plugin"></span>Publishing plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:published-output-checks"><th><span class="sw" data-sys="published-output-checks"></span>Published-output checks</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:markers"><th><span class="sw" data-sys="markers"></span>Markers</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:test-harness"><th><span class="sw" data-sys="test-harness"></span>Test harness</th><td>planned — nothing built yet</td></tr>
+        <tr data-part="sys:test-harness"><th><span class="sw" data-sys="test-harness"></span>Test harness</th><td>An expected failure comes back as a failed Result carrying its exception (an IOException; a FileAlreadyExistsException for a workspace name in use); a wrong argument throws IllegalArgumentException. NestedBuild's build and buildAndFail let TestKit's exceptions through; run returns the result either way. Nothing is retried, but close tries an entry Windows refuses to delete once more. <span class="gap">Known gap: a directory value the file system refuses as a path throws InvalidPathException instead of a failed Result.</span></td></tr>
         <tr data-part="sys:acceptance-tests"><th><span class="sw" data-sys="acceptance-tests"></span>Acceptance tests</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:continuous-integration"><th><span class="sw" data-sys="continuous-integration"></span>Continuous integration</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:project-site"><th><span class="sw" data-sys="project-site"></span>Project site</th><td>planned — nothing built yet</td></tr>
@@ -938,21 +945,21 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr data-part="sys:publishing-plugin"><th><span class="sw" data-sys="publishing-plugin"></span>Publishing plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:published-output-checks"><th><span class="sw" data-sys="published-output-checks"></span>Published-output checks</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:markers"><th><span class="sw" data-sys="markers"></span>Markers</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:test-harness"><th><span class="sw" data-sys="test-harness"></span>Test harness</th><td>planned — nothing built yet</td></tr>
+        <tr data-part="sys:test-harness"><th><span class="sw" data-sys="test-harness"></span>Test harness</th><td>None for a consumer: unpublished, and used only by the tests of this repository's modules. Its public types are closed (final classes, objects and the sealed interface PluginSource); no tier is marked.</td></tr>
         <tr data-part="sys:acceptance-tests"><th><span class="sw" data-sys="acceptance-tests"></span>Acceptance tests</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:continuous-integration"><th><span class="sw" data-sys="continuous-integration"></span>Continuous integration</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:project-site"><th><span class="sw" data-sys="project-site"></span>Project site</th><td>planned — nothing built yet</td></tr>
       </tbody></table></div>
-    <div class="guarantee-card"><h3>Test sets <small>14 classes · 100 tests</small></h3>
+    <div class="guarantee-card"><h3>Test sets <small>53 classes · 393 tests</small></h3>
       <table class="gtbl"><tbody>
-        <tr data-part="sys:repository-build"><th><span class="sw" data-sys="repository-build"></span>Repository build</th><td>build-logic: gating 6 classes, 33 tests · component 6, 57 · deterministic 2, 10. Report: build/reports/tests/index.html, from <code>./gradlew :build-logic:test</code>.</td></tr>
+        <tr data-part="sys:repository-build"><th><span class="sw" data-sys="repository-build"></span>Repository build</th><td>build-logic: gating 6 classes, 34 tests · component 6, 57 · deterministic 2, 10. Report: build-logic/build/reports/tests/test/index.html, from <code>./gradlew :build-logic:test</code>. Its conventions' nested-build tests are the test harness's.</td></tr>
         <tr data-part="sys:version-catalog"><th><span class="sw" data-sys="version-catalog"></span>Version catalog</th><td>no tests of its own: build-logic's gating CatalogsGatingTest (7 tests) checks the file.</td></tr>
         <tr data-part="sys:base-plugin"><th><span class="sw" data-sys="base-plugin"></span>Base plugin</th><td>planned — no tests yet</td></tr>
         <tr data-part="sys:jvm-library-plugin"><th><span class="sw" data-sys="jvm-library-plugin"></span>JVM library plugin</th><td>planned — no tests yet</td></tr>
         <tr data-part="sys:publishing-plugin"><th><span class="sw" data-sys="publishing-plugin"></span>Publishing plugin</th><td>planned — no tests yet</td></tr>
         <tr data-part="sys:published-output-checks"><th><span class="sw" data-sys="published-output-checks"></span>Published-output checks</th><td>planned — no tests yet</td></tr>
         <tr data-part="sys:markers"><th><span class="sw" data-sys="markers"></span>Markers</th><td>planned — no tests yet</td></tr>
-        <tr data-part="sys:test-harness"><th><span class="sw" data-sys="test-harness"></span>Test harness</th><td>planned — no tests yet</td></tr>
+        <tr data-part="sys:test-harness"><th><span class="sw" data-sys="test-harness"></span>Test harness</th><td>test-harness: gating 3 classes, 16 tests · component 13, 127 · deterministic 11, 91 under test; integration 3, 31 · nonfunctional 9, 27 on their own tasks, which start nested builds and are not on check. They hold the nested-build tests of build-logic's conventions. Reports: test-harness/build/reports/tests/&lt;task&gt;/index.html.</td></tr>
         <tr data-part="sys:acceptance-tests"><th><span class="sw" data-sys="acceptance-tests"></span>Acceptance tests</th><td>planned — no tests yet</td></tr>
         <tr data-part="sys:continuous-integration"><th><span class="sw" data-sys="continuous-integration"></span>Continuous integration</th><td>planned — no tests yet</td></tr>
         <tr data-part="sys:project-site"><th><span class="sw" data-sys="project-site"></span>Project site</th><td>planned — no tests yet</td></tr>
@@ -966,7 +973,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr data-part="sys:publishing-plugin"><th><span class="sw" data-sys="publishing-plugin"></span>Publishing plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:published-output-checks"><th><span class="sw" data-sys="published-output-checks"></span>Published-output checks</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:markers"><th><span class="sw" data-sys="markers"></span>Markers</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:test-harness"><th><span class="sw" data-sys="test-harness"></span>Test harness</th><td>planned — nothing built yet</td></tr>
+        <tr data-part="sys:test-harness"><th><span class="sw" data-sys="test-harness"></span>Test harness</th><td>Unpublished: no group or version of its own, so the build's io.github.spartanlaboratories and 1.0.0-SNAPSHOT. Compiled at Kotlin API version 2.4, beside Gradle's own standard library. Its libraries, in gradle/build.versions.toml: kotlin-logging 8.0.7, slf4j-api 2.0.20, kotlinx-serialization-json 1.13.0, bcpg-jdk18on 1.87. <span class="gap">No ABI dump: nothing is published.</span></td></tr>
         <tr data-part="sys:acceptance-tests"><th><span class="sw" data-sys="acceptance-tests"></span>Acceptance tests</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:continuous-integration"><th><span class="sw" data-sys="continuous-integration"></span>Continuous integration</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:project-site"><th><span class="sw" data-sys="project-site"></span>Project site</th><td>planned — nothing built yet</td></tr>
@@ -980,7 +987,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr data-part="sys:publishing-plugin"><th><span class="sw" data-sys="publishing-plugin"></span>Publishing plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:published-output-checks"><th><span class="sw" data-sys="published-output-checks"></span>Published-output checks</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:markers"><th><span class="sw" data-sys="markers"></span>Markers</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:test-harness"><th><span class="sw" data-sys="test-harness"></span>Test harness</th><td>planned — nothing built yet</td></tr>
+        <tr data-part="sys:test-harness"><th><span class="sw" data-sys="test-harness"></span>Test harness</th><td>A NestedBuild is not thread-safe and is not shared; the tasks that start nested builds run one at a time under the build's single-permit lock. A ProjectWorkspace is immutable and belongs to one test class. The readers and the key work on the calling thread.</td></tr>
         <tr data-part="sys:acceptance-tests"><th><span class="sw" data-sys="acceptance-tests"></span>Acceptance tests</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:continuous-integration"><th><span class="sw" data-sys="continuous-integration"></span>Continuous integration</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:project-site"><th><span class="sw" data-sys="project-site"></span>Project site</th><td>planned — nothing built yet</td></tr>
@@ -994,7 +1001,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr data-part="sys:publishing-plugin"><th><span class="sw" data-sys="publishing-plugin"></span>Publishing plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:published-output-checks"><th><span class="sw" data-sys="published-output-checks"></span>Published-output checks</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:markers"><th><span class="sw" data-sys="markers"></span>Markers</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:test-harness"><th><span class="sw" data-sys="test-harness"></span>Test harness</th><td>planned — nothing built yet</td></tr>
+        <tr data-part="sys:test-harness"><th><span class="sw" data-sys="test-harness"></span>Test harness</th><td>A ProjectWorkspace is AutoCloseable: close deletes the workspace without following a link and never throws; what a TestKit daemon still holds on Windows is logged as a warning and left for clean.</td></tr>
         <tr data-part="sys:acceptance-tests"><th><span class="sw" data-sys="acceptance-tests"></span>Acceptance tests</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:continuous-integration"><th><span class="sw" data-sys="continuous-integration"></span>Continuous integration</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:project-site"><th><span class="sw" data-sys="project-site"></span>Project site</th><td>planned — nothing built yet</td></tr>
@@ -1008,7 +1015,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr data-part="sys:publishing-plugin"><th><span class="sw" data-sys="publishing-plugin"></span>Publishing plugin</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:published-output-checks"><th><span class="sw" data-sys="published-output-checks"></span>Published-output checks</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:markers"><th><span class="sw" data-sys="markers"></span>Markers</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:test-harness"><th><span class="sw" data-sys="test-harness"></span>Test harness</th><td>planned — nothing built yet</td></tr>
+        <tr data-part="sys:test-harness"><th><span class="sw" data-sys="test-harness"></span>Test harness</th><td>For the tests that use it: api(gradleTestKit()), which brings TestKit, the Gradle API, Groovy and Gradle's slf4j. kotlin-logging, slf4j-api, kotlinx-serialization-json and bcpg-jdk18on are implementation. <span class="gap">Not shown yet: that gradleTestKit() reaches a consuming module's test classpath, which the first module whose tests use the harness shows.</span></td></tr>
         <tr data-part="sys:acceptance-tests"><th><span class="sw" data-sys="acceptance-tests"></span>Acceptance tests</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:continuous-integration"><th><span class="sw" data-sys="continuous-integration"></span>Continuous integration</th><td>planned — nothing built yet</td></tr>
         <tr data-part="sys:project-site"><th><span class="sw" data-sys="project-site"></span>Project site</th><td>planned — nothing built yet</td></tr>
@@ -1019,11 +1026,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <section class="context">
   <h2>Context</h2>
   <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 12 issues · 2026-12-07</small></h3>
+    <div class="card"><h3>Roadmap <small>1 item · 12 issues · 2026-12-13</small></h3>
       <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue · 12 units, #3 to #14</small> <span class="chainprog" data-landed="0" data-total="12"><span data-unit="current">The repository's own build</span><span data-unit="todo">The TestKit harness</span><span data-unit="todo">Continuous integration</span><span data-unit="todo">The base plugin</span><span data-unit="todo">The JVM library plugin</span><span data-unit="todo">The publishing plugin: publication and API documentation</span><span data-unit="todo">The published-output checks</span><span data-unit="todo">The published version catalog</span><span data-unit="todo">The markers module</span><span data-unit="todo">The acceptance tests</span><span data-unit="todo">The project site</span><span data-unit="todo">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
+        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue · 12 units, #3 to #14</small> <span class="chainprog" data-landed="1" data-total="12"><span data-unit="done">The repository's own build</span><span data-unit="current">The TestKit harness</span><span data-unit="todo">Continuous integration</span><span data-unit="todo">The base plugin</span><span data-unit="todo">The JVM library plugin</span><span data-unit="todo">The publishing plugin: publication and API documentation</span><span data-unit="todo">The published-output checks</span><span data-unit="todo">The published version catalog</span><span data-unit="todo">The markers module</span><span data-unit="todo">The acceptance tests</span><span data-unit="todo">The project site</span><span data-unit="todo">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
           <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/3" target="_blank" rel="noopener">#3</a><span><a data-board="3">The repository's own build</a></span><span class="tags"><span class="badge" data-sys="repository-build">Repository build</span><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/3" target="_blank" rel="noopener">#3</a><span><a data-board="3">The repository's own build</a></span><span class="tags"><span class="badge" data-sys="repository-build">Repository build</span><span class="badge">closed</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/4" target="_blank" rel="noopener">#4</a><span><a data-board="4">The TestKit harness</a></span><span class="tags"><span class="badge" data-sys="test-harness">Test harness</span><span class="badge">open</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/5" target="_blank" rel="noopener">#5</a><span><a data-board="5">Continuous integration</a></span><span class="tags"><span class="badge" data-sys="continuous-integration">Continuous integration</span><span class="badge">open</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/6" target="_blank" rel="noopener">#6</a><span><a data-board="6">The base plugin</a></span><span class="tags"><span class="badge" data-sys="base-plugin">Base plugin</span><span class="badge">open</span></span></li>
@@ -1037,10 +1044,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14" target="_blank" rel="noopener">#14</a><span><a data-board="14">The first release</a></span><span class="tags"><span class="badge">open</span></span></li>
           </ul></li>
       </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>9 open · 2026-12-07</small></h3>
+    <div class="card"><h3>Unscheduled issues <small>9 open · 2026-12-13</small></h3>
       <ul class="issues"><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/15" target="_blank" rel="noopener">#15</a><span><a data-board="15">The multiplatform library plugin</a></span><span class="tags"><span class="badge">open</span></span></li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/16" target="_blank" rel="noopener">#16</a><span><a data-board="16">An umbrella module that bundles the plugins</a></span><span class="tags"><span class="badge">open</span></span></li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/17" target="_blank" rel="noopener">#17</a><span><a data-board="17">The root of a multi-module library</a></span><span class="tags"><span class="badge">open</span></span></li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/18" target="_blank" rel="noopener">#18</a><span><a data-board="18">A settings plugin</a></span><span class="tags"><span class="badge">open</span></span></li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/19" target="_blank" rel="noopener">#19</a><span><a data-board="19">The Kotlin Gradle plugin's own ABI validation</a></span><span class="tags"><span class="badge">open</span></span></li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/20" target="_blank" rel="noopener">#20</a><span><a data-board="20">JavaScript and Wasm targets for the markers</a></span><span class="tags"><span class="badge">open</span></span></li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/21" target="_blank" rel="noopener">#21</a><span><a data-board="21">Values shared by a library's modules</a></span><span class="tags"><span class="badge">open</span></span></li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/22" target="_blank" rel="noopener">#22</a><span><a data-board="22">The organization's Dokka theme shipped with the framework</a></span><span class="tags"><span class="badge">open</span></span></li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/23" target="_blank" rel="noopener">#23</a><span><a data-board="23">test-harness and acceptance-tests built by the latest release</a></span><span class="tags"><span class="badge">open</span></span></li></ul></div>
     <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs"><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md" target="_blank" rel="noopener">README</a></li><li><code>systems.json</code> — the registry this board is built from</li><li>Plans: <a data-issue="1">#1</a> — <a href="../plans/1-jvm-build-framework/architecture.md">its architecture</a>, which plans every system on this board</li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/3" target="_blank" rel="noopener">#3</a> <a data-board="3">The repository's own build</a> — the issue board that built the repository build and the version catalog's file; <a href="../plans/1-jvm-build-framework/3-repository-build/final-implementation.md">as built</a>, <a href="../plans/1-jvm-build-framework/3-repository-build/consequences.md">its consequences and known gaps</a></li><li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li></ul></div>
+      <ul class="docs"><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md" target="_blank" rel="noopener">README</a></li><li><code>systems.json</code> — the registry this board is built from</li><li>Plans: <a data-issue="1">#1</a> — <a href="../plans/1-jvm-build-framework/architecture.md">its architecture</a>, which plans every system on this board</li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/3" target="_blank" rel="noopener">#3</a> <a data-board="3">The repository's own build</a> — the issue board that built the repository build and the version catalog's file; <a href="../plans/1-jvm-build-framework/3-repository-build/final-implementation.md">as built</a>, <a href="../plans/1-jvm-build-framework/3-repository-build/consequences.md">its consequences and known gaps</a></li><li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/4" target="_blank" rel="noopener">#4</a> <a data-board="4">The TestKit harness</a> — the issue board that built the test harness; <a href="../plans/1-jvm-build-framework/4-test-harness/final-implementation.md">as built</a>, <a href="../plans/1-jvm-build-framework/4-test-harness/consequences.md">its consequences and known gaps</a></li><li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li></ul></div>
   </div>
 </section>
 
@@ -1051,7 +1058,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <script type="application/json" id="systems">
 {
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "updated": "2026-12-07",
+  "updated": "2026-12-13",
   "systems": [
     {
       "slug": "spartanlabsbuildframework",
@@ -1059,13 +1066,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "The organization's build logic for JVM libraries: its own build and the catalog file are built; three Gradle convention plugins, the published version catalog and the organization's markers, published to Maven Central, are planned.",
+      "function": "The organization's build logic for JVM libraries: its own build, the catalog file and the test harness are built; three Gradle convention plugins, the published version catalog and the organization's markers, published to Maven Central, are planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-3-repository-build", "sha": "ba4c852", "date": "2026-12-07T03:51:38Z"},
-      "lastAmended": {"issue": 3, "sha": "ba4c852"},
+      "asIs": {"ref": "feat/issue-4-test-harness", "sha": "cda54cc", "date": "2026-12-13T04:55:43Z"},
+      "lastAmended": {"issue": 4, "sha": "cda54cc"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -1084,7 +1091,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "paths": [
         "build-logic/",
         "settings.gradle.kts",
-        "build.gradle.kts"
+        "build.gradle.kts",
+        "gradle/build.versions.toml"
       ],
       "plannedBy": {
         "issue": 1,
@@ -1092,7 +1100,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       },
       "c4": {
         "workspace.dsl": "repo.rb"
-      }, "asIs": {"ref": "feat/issue-3-repository-build", "sha": "ba4c852", "date": "2026-12-07T03:51:38Z"}, "lastAmended": {"issue": 3, "sha": "ba4c852"}
+      }, "asIs": {"ref": "feat/issue-4-test-harness", "sha": "cda54cc", "date": "2026-12-13T04:55:43Z"}, "lastAmended": {"issue": 4, "sha": "cda54cc"}
     },
     {
       "slug": "version-catalog",
@@ -1102,7 +1110,6 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "status": "built",
       "function": "The single source of every version the conventions use: the catalog file gradle/libs.versions.toml, read as libs by this repository's build; its publication as a Gradle version catalog, with the framework's three plugins at the release version, is planned.",
       "paths": [
-        "build-catalog/",
         "gradle/libs.versions.toml"
       ],
       "plannedBy": {
@@ -1207,7 +1214,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "name": "Test harness",
       "kind": "system",
       "parent": null,
-      "status": "planned",
+      "status": "built",
       "function": "Lets a test describe a sample build, run it as a nested build and read what it produced; unpublished.",
       "paths": [
         "test-harness/"
@@ -1218,7 +1225,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       },
       "c4": {
         "workspace.dsl": "repo.th"
-      }
+      }, "asIs": {"ref": "feat/issue-4-test-harness", "sha": "cda54cc", "date": "2026-12-13T04:55:43Z"}, "lastAmended": {"issue": 4, "sha": "cda54cc"}
     },
     {
       "slug": "acceptance-tests",
@@ -1285,18 +1292,19 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "spartanlabsbuildframework",
   "version": null,
-  "asIs": {"ref": "feat/issue-3-repository-build", "sha": "ba4c852", "date": "2026-12-07T03:51:38Z"},
-  "lastAmended": {"issue": 3, "title": "The repository's own build", "sha": "ba4c852"},
-  "written": {"sha": "ba4c85278147a27d8135a242c0f493d332d1d728"},
-  "consumers": {"computed": {"sha": "ba4c852", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-07T18:14:56Z", "scanned": {"read": 8, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": []}
+  "asIs": {"ref": "feat/issue-4-test-harness", "sha": "cda54cc", "date": "2026-12-13T04:55:43Z"},
+  "lastAmended": {"issue": 4, "title": "The TestKit harness", "sha": "cda54cc"},
+  "written": {"sha": "cda54ccb2e9f29753557504e6fd71990bb7c6bc9"},
+  "consumers": {"computed": {"sha": "cda54cc", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-13T06:29:58Z", "scanned": {"read": 8, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": []},
+  "figures": {"computed": {"sha": "cda54cc", "from": "git"}, "systems": [{"slug": "test-harness", "source": {"files": 12, "lines": 1493}, "types": {"public": 11, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 39, "tests": 292}}]}
 }
 </script>
 
 <!-- A verbatim copy of workspace.dsl (scripts/embed.js … dsl). -->
 <script type="text/plain" id="dsl">
 // SpartanLabsBuildFramework — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-3-repository-build ba4c852 (2026-12-07). The repository build and the version catalog's file are built; every other system, and the catalog's module, is planned. Code is authoritative on any conflict.
-workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build is built, the published framework planned." {
+// As-is at SpartanLabsBuildFramework feat/issue-4-test-harness cda54cc (2026-12-13). The repository build, the version catalog's file and the test harness are built; every other system, and the catalog's module, is planned. Code is authoritative on any conflict.
+workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build and its test harness are built, the published framework planned." {
 
     !identifiers hierarchical
 
@@ -1315,7 +1323,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             pub = container "Publishing plugin" "Publishes a library module to Maven Central with its API documentation, on the base plugin." "Gradle plugin · framework line" "Planned"
             chk = container "Published-output checks" "Fails a build whose published output breaks an organization rule; registered by the publishing plugin in its module." "Checks in build-publishing · framework line" "Planned"
             mk = container "Markers" "Gives every library one @SupportedExtension, on a version line of its own." "Kotlin Multiplatform library · markers line" "Planned"
-            th = container "Test harness" "Lets a test describe a sample build, run it as a nested build and read what it produced; unpublished." "Kotlin/JVM test module · unpublished" "Planned"
+            th = container "Test harness" "Lets a test describe a sample build, run it as a nested build through Gradle TestKit and read what it produced; unpublished. Its tests also put build-logic's conventions under nested builds." "Kotlin/JVM test module · unpublished"
             at = container "Acceptance tests" "Proves the framework as a library consumes it, from published files alone; unpublished." "Kotlin/JVM test module · unpublished" "Planned"
             ci = container "Continuous integration" "Runs the build, the API documentation job and the nested-build tests on every push and pull request to main." "GitHub Actions workflow" "Planned"
             site = container "Project site" "Publishes the landing page and the aggregated API reference at /api/." "Static site · GitHub Pages" "Planned"
@@ -1329,6 +1337,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.pub -> repo.chk "Registers (planned)"
         repo.base -> repo.cat.file "Generates its constants from the catalog file (planned)"
         repo.rb -> repo.cat.file "Reads the catalog file as libs"
+        repo.rb -> repo.th "Configures"
         repo.cat.module -> repo.cat.file "Publishes the catalog file (planned)"
         repo.rb -> repo.base "Configures (planned)"
         repo.rb -> repo.mk "Configures (planned)"
@@ -1348,7 +1357,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             include *
             autoLayout lr
         }
-        container repo "Containers" "The systems in the repository: the repository build and the version catalog built, the rest planned." {
+        container repo "Containers" "The systems in the repository: the repository build, the version catalog and the test harness built, the rest planned." {
             include *
             autoLayout lr
         }
@@ -1409,7 +1418,7 @@ const REPO="https://github.com/"+REG.repo;
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"1":"../plans/1-jvm-build-framework/dashboard.html","3":"../plans/1-jvm-build-framework/3-repository-build/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
+const BOARDS={"1":"../plans/1-jvm-build-framework/dashboard.html","3":"../plans/1-jvm-build-framework/3-repository-build/dashboard.html","4":"../plans/1-jvm-build-framework/4-test-harness/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1563,7 +1572,7 @@ const MODEL = {
   structure:{
     height:510,
     lanes:[["PUBLISHED · FRAMEWORK LINE",30,48,"start"],["PUBLISHED · MARKERS LINE",510,158,"start"],["UNPUBLISHED · THIS REPOSITORY'S OWN",30,298,"start"]],
-    notes:[{x:290,y:446,lines:["Built: the repository build and the version catalog's file; the rest is planned.","The arrows are the dependencies the architecture plans (its section 7.1)."]}],
+    notes:[{x:290,y:446,lines:["Built: the repository build, the version catalog's file and the test harness; the rest is planned.","The arrows are the dependencies the architecture plans (its section 7.1)."]}],
     nodes:[
       {id:"rb",sys:"repository-build",x:30,y:312,w:220,h:60,t:"Repository build",s:"built · included build",d:{role:"Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with five conventions (buildframework.kotlin-jvm, .plugin-module, .test-sets, .nested-build-tests, .publication) and the root scripts, on Gradle 9.7.1 and a JDK 21 toolchain. Its settings resolve from Maven Central alone and fail a build on a repository a project declares.",issues:"Built; the architecture, §6.1."}},
       {id:"cat",sys:"version-catalog",x:30,y:172,w:220,h:60,t:"Version catalog",s:"built: its file · module planned",d:{role:"The single source of every version the conventions use: gradle/libs.versions.toml, which the root build and build-logic read as libs. Its module, build-catalog, which publishes it as a Gradle version catalog with the framework's three plugins at the release version, is planned (the C4 model's Catalog view).",issues:"File built; module planned; the architecture, §6.2."}},
@@ -1572,17 +1581,17 @@ const MODEL = {
       {id:"pub",sys:"publishing-plugin",x:510,y:62,w:220,h:60,t:"Publishing plugin",s:"planned · framework line",d:{role:"Publishes a library module to Maven Central with its API documentation, on the base plugin.",issues:"Planned by #1: architecture §6.5."}},
       {id:"chk",sys:"published-output-checks",x:750,y:62,w:220,h:60,t:"Published-output checks",s:"planned · framework line",d:{role:"Fails a build whose published output breaks an organization rule; registered by the publishing plugin in its module.",issues:"Planned by #1: architecture §6.6."}},
       {id:"mk",sys:"markers",x:510,y:172,w:220,h:60,t:"Markers",s:"planned · markers line",d:{role:"Gives every library one @SupportedExtension, on a version line of its own.",issues:"Planned by #1: architecture §6.7."}},
-      {id:"th",sys:"test-harness",x:270,y:312,w:220,h:60,t:"Test harness",s:"planned · unpublished",d:{role:"Lets a test describe a sample build, run it as a nested build and read what it produced; unpublished.",issues:"Planned by #1: architecture §6.8."}},
+      {id:"th",sys:"test-harness",x:270,y:312,w:220,h:60,t:"Test harness",s:"built · unpublished",d:{role:"Lets a test describe a sample build, run it as a nested build through Gradle TestKit and read what it produced: the workspace, nested builds, sample projects with their plugin source, five report readers and a throwaway signing key, in com.spartanlabs.testing.support.build. Unpublished; its tests, in five sets, also put build-logic's conventions under nested builds. Configured by build-logic's kotlin-jvm, test-sets and nested-build-tests conventions.",issues:"Built; the architecture, §6.8."}},
       {id:"at",sys:"acceptance-tests",x:510,y:312,w:220,h:60,t:"Acceptance tests",s:"planned · unpublished",d:{role:"Proves the framework as a library consumes it, from published files alone; unpublished.",issues:"Planned by #1: architecture §6.9."}},
       {id:"ci",sys:"continuous-integration",x:750,y:312,w:220,h:60,t:"Continuous integration",s:"planned · GitHub Actions workflow",d:{role:"Runs the build, the API documentation job and the nested-build tests on every push and pull request to main.",issues:"Planned by #1: architecture §6.10."}},
       {id:"site",sys:"project-site",x:30,y:422,w:220,h:60,t:"Project site",s:"planned · GitHub Pages",d:{role:"Publishes the landing page and the aggregated API reference at /api/.",issues:"Planned by #1: architecture §6.11."}}
     ],
-    deps:[["jvm","base","applies"],["pub","base","applies"],["pub","chk","registers"],["base","cat","constants from"],["rb","cat","reads"],["at","pub","file repository"],["at","th","uses"],["base","th","tests use"],["mk","th","tests use"],["ci","rb","runs"],["site","rb","Dokka aggregate"]]
+    deps:[["rb","th","configures"],["jvm","base","applies"],["pub","base","applies"],["pub","chk","registers"],["base","cat","constants from"],["rb","cat","reads"],["at","pub","file repository"],["at","th","uses"],["base","th","tests use"],["mk","th","tests use"],["ci","rb","runs"],["site","rb","Dokka aggregate"]]
   },
   // Threads and processes, keyed by name: sys (owning system's slug), kind ("thread" | "process"), created, runs, note, issues.
   threads:{
     "test-jvms":{sys:"repository-build",kind:"process",created:"by each Test task of build-logic when it runs: gatingTest, componentTest, deterministicTest and test",runs:"that task's test classes on the JUnit Platform; before it starts, the task replaces the environment with a copy without the ORG_GRADLE_PROJECT_ keys and adds the marker BUILDFRAMEWORK_TEST_ENVIRONMENT=filtered, which a gating and a component test check.",note:"build-logic/build.gradle.kts."},
-    "nested-build":{sys:"test-harness",kind:"process",created:"planned — by a test of a set that starts nested builds (integration, end-to-end, nonfunctional)",runs:"a sample build on Gradle 9.7.1 through TestKit; every nested-build task shares one TestKit home behind one single-permit lock.",note:"Planned: architecture §6.8 and §7.3."},
+    "nested-build":{sys:"test-harness",kind:"process",created:"by NestedBuild, in a test of the integration or nonfunctional set, which run on their own tasks and not on check",runs:"a sample build on the Gradle of the outer build, its daemon on the test JVM's JDK, through TestKit; its environment has no ORG_GRADLE_PROJECT_ variable. Every nested-build task shares one TestKit home behind the build's single-permit lock, testKitHomeLock, so they run one at a time, each within a 30-minute timeout.",note:"test-harness NestedBuild; build-logic's nested-build-tests convention."},
     "ci-jobs":{sys:"continuous-integration",kind:"process",created:"planned — on every push and pull request to main",runs:"three jobs: the build, the API documentation and the plugin tests; their names become the required checks of main.",note:"Planned: architecture §6.10."},
     "pages":{sys:"project-site",kind:"process",created:"planned — by the Pages workflow",runs:"builds the landing page and the aggregated API reference; the deploy permissions sit on the deploy job alone.",note:"Planned: architecture §6.11."}
   },
@@ -1659,9 +1668,11 @@ function selectThread(id){
   inspect(html+"</dl>");
 }
 document.querySelectorAll(".thread").forEach(x=>{ x.addEventListener("click",()=>selectThread(x.dataset.t)); x.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); selectThread(x.dataset.t); } }); });
-/* the Threads legend: exactly the marks its threads draw (GUIDANCE.md §2) */
+/* The board's own word at a key of MODEL.words ("threads.eager" …), else the template's neutral one (system/RULES.md §2) */
+function boardWord(key,fallback){ const v=String(key).split(".").reduce((o,k)=>o&&typeof o==="object"?o[k]:undefined,MODEL.words); return typeof v==="string"&&v.trim()?v.trim():fallback; }
+/* the Threads legend: exactly the marks its threads draw (GUIDANCE.md §2), in the system board's words unless MODEL.words.threads gives the board's own */
 { const TH=[...document.querySelectorAll("#p-threads .thread")], has=sel=>TH.some(x=>x.querySelector(sel)), planned=TH.some(x=>x.classList.contains("planned")||!!x.querySelector(".pill.planned")||isPlanned(MODEL.threads[x.dataset.t]));
-  $("#threads-key").innerHTML=sysKey(TH.filter(x=>x.dataset.sys).map(x=>x.dataset.sys),"sbar")+(has(".pill.eager")?`<span><span class="pill eager">eager</span>started at construction</span>`:"")+(has(".pill.lazy")?`<span><span class="pill lazy">lazy</span>started on first use</span>`:"")+(has(".pill.cond")?`<span><span class="pill cond">if …</span>only under a condition</span>`:"")+(has(".k")?`<span><span class="k">process</span>a child process, not a thread</span>`:"")+(planned?`<span><span class="pill planned">planned</span>planned, not built</span>`:""); }
+  $("#threads-key").innerHTML=sysKey(TH.filter(x=>x.dataset.sys).map(x=>x.dataset.sys),"sbar")+(has(".pill.eager")?`<span><span class="pill eager">eager</span>${esc(boardWord("threads.eager","created at start-up"))}</span>`:"")+(has(".pill.lazy")?`<span><span class="pill lazy">lazy</span>${esc(boardWord("threads.lazy","created on first use"))}</span>`:"")+(has(".pill.cond")?`<span><span class="pill cond">if …</span>${esc(boardWord("threads.cond","only under a condition"))}</span>`:"")+(has(".k")?`<span><span class="k">process</span>${esc(boardWord("threads.process","a process of its own, not a thread"))}</span>`:"")+(planned?`<span><span class="pill planned">planned</span>planned, not built</span>`:""); }
 
 /* =========================================================================
    C4 — a Structurizr DSL reader for the subset this workspace uses (hierarchical
@@ -1931,8 +1942,14 @@ function openC4(elementId){ show("t-c4"); const vi=["component","container"].map
    The system board's renderer, with one addition: an end with sys:"slug" is coloured and labelled by that system. */
 const CW=138,CH=70,NW=118,NH=50,X0=12,Y0=12;
 const fx=n=>X0+n.c*CW, fy=n=>Y0+n.r*CH;
-const lvlCol=l=>l==="DELIVER"?"var(--good)":l==="WARN"?"var(--serious)":"var(--muted)";
-const endCol=n=>n.sys?sysColour(n.sys):lvlCol(n.lvl), endTag=n=>n.sys?"":(n.lvl||"");
+/* An end's stripe: a system's colour first, then its status colour (system/RULES.md §2, flows; §4): its status when it is one of the five,
+   else its level's, DELIVER good, WARN serious, any other neutral; a status colour drawn with its glyph and a word beside it, the level's,
+   else the status's (GUIDANCE.md §1, "Status"), neutral with no glyph. */
+const END_STATUS={good:["var(--good)","✓"],warning:["var(--warning)","!"],serious:["var(--serious)","!!"],critical:["var(--critical)","✕"],neutral:["var(--muted)",""]};
+const endStatus=n=>Object.prototype.hasOwnProperty.call(END_STATUS,n.status)?n.status:n.lvl==="DELIVER"?"good":n.lvl==="WARN"?"serious":"neutral";
+const endCol=n=>n.sys?sysColour(n.sys):END_STATUS[endStatus(n)][0], endGlyph=n=>n.sys?"":END_STATUS[endStatus(n)][1];
+const endWord=n=>n.sys?"":n.lvl||(endStatus(n)!=="neutral"&&n.status===endStatus(n)?n.status:"");
+const endTag=n=>[endGlyph(n),endWord(n)].filter(Boolean).join(" ");
 const flowState={}; let flowVariant=MODEL.flows[0].id;
 const flowOf=()=>MODEL.flows.find(v=>v.id===flowVariant);
 function flowStateFor(v){ if(!flowState[v.id]){ flowState[v.id]={}; v.controls.forEach(c=>flowState[v.id][c.key]=c.def); } return flowState[v.id]; }
@@ -1968,11 +1985,11 @@ function renderFlow(){
   flowKey(F);
   highlightFlow();
 }
-/* The legend for the flow on screen: shapes, then each end colour with the systems or levels that use it, lit and faded, and planned
-   only where a node is (an edge is drawn planned only beside a planned node). */
+/* The legend for the flow on screen: shapes, then each end colour with the systems or words that use it (a status colour with its glyph),
+   lit and faded, and planned only where a node is (an edge is drawn planned only beside a planned node). */
 function flowKey(F){
-  const ends=new Map(); Object.values(F.nodes).filter(n=>n.k==="t").forEach(n=>{ const c=endCol(n), l=ends.get(c)||[], name=n.sys?((sysPlainOf(n.sys)||sysTop(n.sys)||{}).name||n.sys):n.lvl; if(name&&!l.includes(name)) l.push(name); ends.set(c,l); });
-  $("#flow-key").innerHTML=`<span><i class="hex"></i>decision</span><span><i></i>step</span>`+[...ends].map(([c,l])=>`<span><i class="end" style="border-left-color:${c}"></i>ends · ${esc(l.join(" · ")||"outcome")}</span>`).join("")+`<span><i class="ln on"></i>the path these inputs take</span><span><i class="ln off"></i>not taken</span>`+(Object.values(F.nodes).some(isPlanned)?`<span><i class="pln"></i>planned, not built</span>`:"");
+  const ends=new Map(); Object.values(F.nodes).filter(n=>n.k==="t").forEach(n=>{ const c=endCol(n), e=ends.get(c)||{g:endGlyph(n),l:[]}, name=n.sys?((sysPlainOf(n.sys)||sysTop(n.sys)||{}).name||n.sys):endWord(n); if(name&&!e.l.includes(name)) e.l.push(name); ends.set(c,e); });
+  $("#flow-key").innerHTML=`<span><i class="hex"></i>decision</span><span><i></i>step</span>`+[...ends].map(([c,e])=>`<span><i class="end" style="border-left-color:${c}"></i>ends · ${e.g?esc(e.g)+" ":""}${esc(e.l.join(" · ")||"outcome")}</span>`).join("")+`<span><i class="ln on"></i>the path these inputs take</span><span><i class="ln off"></i>not taken</span>`+(Object.values(F.nodes).some(isPlanned)?`<span><i class="pln"></i>planned, not built</span>`:"");
 }
 function highlightFlow(){
   const F=flowOf(), s=flowStateFor(F), res=F.rules(s), set=new Set(res.path), svg=$("#svg-flow"), irr=new Set(res.irrelevant||[]);
@@ -3067,7 +3084,7 @@ let start="t-systems"; try{ const s=localStorage.getItem("dash-tab-"+location.pa
 const hash=location.hash.replace("#",""); if(hash&&document.getElementById("t-"+hash)) start="t-"+hash;
 show(start);
 
-/* ---------- The theme switch (GUIDANCE.md §1, Themes; §12, "Switch") ----------
+/* ---------- The theme switch (GUIDANCE.md §1, Themes; R-10040 (Subtyped), "Switch") ----------
    A switch in the header (the renderer adds it when the board's header has none): ☀ light at its left end, ☾ night at its right, the
    knob at the palette shown (aria-checked while night). Until it is clicked the board follows the system setting; a click picks the
    other palette and remembers it (localStorage "dashboards-theme", shared by every dashboard of the same origin) across boards and
@@ -3086,7 +3103,7 @@ show(start);
   if(mq&&mq.addEventListener) mq.addEventListener("change",label);
   if(window.MutationObserver) new MutationObserver(label).observe(root,{attributes:true,attributeFilter:["data-theme"]});
   label(); })();
-/* ---------- The inspector switch and the inspector's Hide button (GUIDANCE.md §6, "The inspector switch"; §12, "Switch") ----------
+/* ---------- The inspector switch and the inspector's Hide button (GUIDANCE.md §6, "The inspector switch"; R-10040 (Subtyped), "Switch") ----------
    A switch in the header, left of the theme switch, that shows or hides the inspector (aria-checked while shown), and in the inspector's
    head, right of its heading, the Hide button (an eye struck through and the word "Hide"), which hides it and moves the focus to the switch.
    Both drive one state, so the switch is always in step. Shown when a board opens until hidden; the choice is remembered across boards

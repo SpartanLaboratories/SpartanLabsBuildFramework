@@ -1,5 +1,6 @@
 // The root build: every published and test module of the framework is a project of this build, and its conventions
-// come from the included build-logic. Plugins and dependencies resolve from Maven Central alone.
+// come from the included build-logic. This build's own plugins and dependencies resolve from Maven Central alone;
+// build-logic's settings declare the repositories of its own build.
 
 pluginManagement {
     includeBuild("build-logic")
@@ -18,3 +19,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "SpartanLabsBuildFramework"
+
+// Each module is a project of this build; the unit that adds a module adds its include here.
+include("test-harness")

@@ -14,12 +14,26 @@ Gradle needs a JDK 21 on the machine: the build finds it with Gradle's toolchain
 
     ./gradlew build
 
-builds the repository and also runs `build-logic`'s tests.
+builds the repository, runs the gating, component and deterministic tests of `test-harness` and also runs
+`build-logic`'s tests.
 
     ./gradlew dokkaGeneratePublicationHtml
 
-renders the API reference into `build/dokka/html`. No module is in the build yet, so it writes no page for now.
+renders the API reference into `build/dokka/html`. No published module is in the build yet, so it writes no page for now.
 [`CONTRIBUTING.md`](CONTRIBUTING.md) lists the other commands and how the build is laid out.
+
+## Testing
+
+`test-harness` is the repository's TestKit harness: it lets a test describe a sample build, run it as a nested Gradle
+build and read what it produced. It is never published. The tests that start nested builds are not part of
+`./gradlew build`:
+
+    ./gradlew integrationTest nonfunctionalTest
+
+runs them. The first run downloads what the nested builds need, about 1 GB, into `build/testkit/home`, so it needs the
+network; on a fast connection it takes two to three minutes. A nested build runs on the JVM that runs the test, which
+Gradle starts on the JDK 21 toolchain; started from an IDE on another JDK, the test fails with Gradle's "no matching
+toolchains" message.
 
 ## Documentation
 

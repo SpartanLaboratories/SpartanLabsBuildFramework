@@ -126,6 +126,9 @@ Each library's `docs/dashboards/systems.json`, `CONTRIBUTING.md` and `README.md`
 Unit 1 `repository-build`, as built: [`3-repository-build/consequences.md`](3-repository-build/consequences.md#4-sibling-units),
 section 4.
 
+Unit 2 `test-harness`, as built: [`4-test-harness/consequences.md`](4-test-harness/consequences.md#4-sibling-units),
+section 4.
+
 What each unit gives the units after it, beyond the scope and blockers
 [`architecture.md`](architecture.md#11-decomposition) section 11 lists:
 
