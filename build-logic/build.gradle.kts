@@ -121,6 +121,7 @@ fun Test.readsRepositoryFiles() {
         fileTree("src/main/kotlin") { include("*.gradle.kts") },
         fileTree("../docs/brand"),
         fileTree("../docs/dokka/styles"),
+        fileTree("../.github/workflows"),
     ).withPropertyName("repositoryFiles").withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
@@ -139,8 +140,8 @@ fun registerBuildLogicTestSetTask(set: String, summary: String): TaskProvider<Te
 
 registerBuildLogicTestSetTask(
     "gating",
-    "Gating - build-logic's pre-commit checks of the catalogs, the root files, the convention ids, the branding, " +
-        "the test JVMs' environment and the conventions applied together.",
+    "Gating - build-logic's pre-commit checks of the catalogs, the root files, the workflows, the convention ids, " +
+        "the branding, the test JVMs' environment and the conventions applied together.",
 ).configure { readsRepositoryFiles() }
 registerBuildLogicTestSetTask(
     "component",

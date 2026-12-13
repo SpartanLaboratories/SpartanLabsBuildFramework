@@ -1,0 +1,88 @@
+name: CI
+
+# The names of the three jobs are the checks that the ruleset on main requires. The ruleset is a repository setting
+# outside the tree, so rename a job only together with it. The triggers have no path filter and no job has an `if:`,
+# because a workflow that a filter skips leaves its required checks pending, and a job that an `if:` skips reports
+# success.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # a run of any branch that has no pull request yet; it satisfies no required check
+
+# A newer push to a pull request cancels the run before it. Any other run is alone in its group, so every push to main
+# runs to its end.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# Every action is pinned to the commit of the release named beside it. setup-gradle stays on its v5 line: from v6 on,
+# its default caching is a separately licensed component.
+jobs:
+  build:
+    name: Build (gradlew build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The build downloads no toolchain, and the image's default JDK is not a 21.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+      - run: ./gradlew build --stacktrace
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build-reports
+          path: |
+            build/reports/
+            */build/reports/
+
+  docs:
+    name: API docs (Dokka)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+      - run: ./gradlew dokkaGeneratePublicationHtml --stacktrace
+
+  plugin-tests:
+    name: Plugin tests (TestKit)
+    runs-on: ubuntu-latest
+    # A task that starts nested builds ends itself after 30 minutes. Twice that holds one such task and the rest of the
+    # job, so a nested build that hangs fails its own task, and the reports below are still uploaded.
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+      # Every test set that starts nested builds, by its task's name and never by a module's path, so a module joins by
+      # declaring the set. With --continue each set reports, whatever the outcome of another.
+      - run: ./gradlew integrationTest e2eTest nonfunctionalTest --continue --stacktrace
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plugin-test-reports
+          path: |
+            */build/reports/tests/
+            */build/test-results/
