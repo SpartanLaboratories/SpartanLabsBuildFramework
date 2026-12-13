@@ -25,17 +25,19 @@ import org.gradle.api.tasks.TaskAction
  * }
  * kotlin { sourceSets.named("main") { kotlin.srcDir(generateBuildVersions.flatMap { it.outputDirectory }) } }
  * ```
- *
- * build-logic's own `BuildVersions` comes from a task of the same name in `build-logic/build.gradle.kts`: a build cannot
- * use its own main classes in its build script.
  */
+// build-logic's own `BuildVersions` comes from a task of the same name in `build-logic/build.gradle.kts`: a build cannot
+// use its own main classes in its build script.
 @CacheableTask
 abstract class GenerateBuildVersions : DefaultTask() {
     /** The package of the generated object: the module's own, so two modules' objects never share a name. */
     @get:Input
     abstract val packageName: Property<String>
 
-    /** Each constant's name and value. */
+    /**
+     * Each constant's name and value. A name is a Kotlin identifier. A value is written as it is into a string literal and
+     * a KDoc comment, so it has no quote, backslash, dollar sign, line break or end of a comment.
+     */
     @get:Input
     abstract val constants: MapProperty<String, String>
 
@@ -43,7 +45,10 @@ abstract class GenerateBuildVersions : DefaultTask() {
     @get:OutputDirectory
     abstract val outputDirectory: DirectoryProperty
 
-    /** Writes the file, the constants in the order of their names. */
+    /**
+     * Writes the file, the constants in the order of their names. It creates the package's directories and replaces an
+     * earlier file.
+     */
     @TaskAction
     fun generate() {
         val values = constants.get().toSortedMap()

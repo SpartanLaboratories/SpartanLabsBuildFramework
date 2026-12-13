@@ -7,7 +7,6 @@ import com.spartanlabs.build.SpartanBuildExtension
 
 //region 2. Intended Function
 import org.gradle.api.Project
-import org.gradle.testfixtures.ProjectBuilder
 //endregion
 
 //region 3. Utility / Catch-all
@@ -15,10 +14,16 @@ import org.gradle.testfixtures.ProjectBuilder
 import java.io.File
 //endregion
 
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import org.gradle.testfixtures.ProjectBuilder
+//endregion
+
 /**
  * An in-memory project with plugins applied by id, in the order given.
  *
- * @param directory an empty directory of the test, which gets the project's own directory and its Gradle user home.
+ * @param directory a directory of the test's own. The project's directory is `project` in it, with any files the test
+ *   put there first, and the Gradle user home is `home`.
  * @param plugins the plugins' ids.
  * @return the project, not evaluated.
  */

@@ -59,6 +59,7 @@ internal object BaseSamples {
      * @return the script's text.
      */
     fun script(plugins: List<String>, body: String = ""): String {
+        //language=kotlin
         val applied = plugins.joinToString("\n") { """|    id("$it")""" }
         //language=kotlin
         return """
@@ -87,23 +88,39 @@ internal object BaseSamples {
         |
         |""".trimMargin() + script(plugins, body)
 
-    /** The file of the function the violation calls, for a source directory such as `a/src/main/kotlin`. */
+    /**
+     * Adds the file of the function the violation calls.
+     *
+     * @param sourceDirectory the main sources' directory, such as `a/src/main/kotlin`.
+     * @return the sample with the file.
+     */
     fun SampleProject.withEcho(sourceDirectory: String): SampleProject =
         withFile("$sourceDirectory/sample/a/Echo.kt", ECHO)
 
-    /** The file with the violation, for a source directory such as `b/src/main/kotlin`. */
+    /**
+     * Adds the file with the violation.
+     *
+     * @param sourceDirectory the main sources' directory, such as `b/src/main/kotlin`.
+     * @return the sample with the file.
+     */
     fun SampleProject.withViolation(sourceDirectory: String): SampleProject =
         withFile("$sourceDirectory/sample/b/Caller.kt", SWALLOW)
 
-    /** The same file with the violation gone. */
+    /**
+     * Adds the same file with the violation gone.
+     *
+     * @param sourceDirectory the main sources' directory, such as `b/src/main/kotlin`.
+     * @return the sample with the file.
+     */
     fun SampleProject.withoutViolation(sourceDirectory: String): SampleProject =
         withFile("$sourceDirectory/sample/b/Caller.kt", PASS)
 
     /**
-     * A test class with one passing test.
+     * Adds a test class with one passing test.
      *
      * @param sourceDirectory the test sources' directory, such as `src/test/kotlin`.
      * @param name the class's fully qualified name.
+     * @return the sample with the file.
      */
     fun SampleProject.withTest(sourceDirectory: String, name: String): SampleProject =
         withFile(

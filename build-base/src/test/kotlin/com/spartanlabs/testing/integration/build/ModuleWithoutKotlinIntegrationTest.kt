@@ -50,6 +50,7 @@ class ModuleWithoutKotlinIntegrationTest {
     @ParameterizedTest
     @ValueSource(strings = ["base", "java-library", "version-catalog"])
     fun `the plugin applies beside a plugin that brings no Kotlin, and adds no detekt task`(plugin: String) {
+        //language=kotlin
         val script = BaseSamples.script(listOf(plugin, PluginIds.BASE), "spartanBuild { javaFloor = 17 }")
 
         val output = ProjectWorkspace.create("nk").getOrThrow().use { workspace ->

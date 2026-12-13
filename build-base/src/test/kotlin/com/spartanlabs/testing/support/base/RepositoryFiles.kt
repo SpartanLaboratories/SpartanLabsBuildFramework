@@ -15,7 +15,8 @@ internal val repositoryDirectory: File
     )
 
 /**
- * A version of the published catalog.
+ * A version of the published catalog, read from its line `<key> = "<version>"`. It fails when the file has no such line
+ * or more than one.
  *
  * @param key the version's key in `gradle/libs.versions.toml`.
  * @return the version the file holds under the key.

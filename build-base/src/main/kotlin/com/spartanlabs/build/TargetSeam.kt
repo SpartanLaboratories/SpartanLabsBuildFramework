@@ -17,12 +17,17 @@ import org.gradle.language.base.plugins.LifecycleBasePlugin
  * Each runs on the JUnit Platform, sits in the `verification` group and selects its set by package, from the settings
  * `spartanBuild.testSets`. A set with no tests passes. No set task is added to `check`.
  *
+ * Call it while the project is being configured, on the thread that configures it.
+ *
+ * A package setting that is not a package name fails later, when Gradle creates a set's task: with a
+ * [GradleException][org.gradle.api.GradleException] whose cause, an
+ * [InvalidUserDataException][org.gradle.api.InvalidUserDataException], names the setting.
+ *
  * @receiver a project with the base plugin applied.
  * @param testClassesDirs the target's compiled test classes.
  * @param runtimeClasspath what the tests run on, the test classes included.
  * @throws org.gradle.api.UnknownDomainObjectException if the base plugin is not applied.
- * @throws org.gradle.api.InvalidUserDataException if a task of one of the names exists, as it does on a second call;
- *   or, when a set's task is created, if a package setting is not a package name.
+ * @throws org.gradle.api.InvalidUserDataException if a task of one of the names exists, as it does on a second call.
  */
 @ExperimentalSpartanBuildApi
 public fun Project.registerTestSetTasks(testClassesDirs: FileCollection, runtimeClasspath: FileCollection) {
@@ -50,6 +55,8 @@ public fun Project.registerTestSetTasks(testClassesDirs: FileCollection, runtime
  *
  * [implementation] gets the JUnit BOM as a platform, JUnit Jupiter and `kotlin-test-junit5`; [runtimeOnly] gets the
  * JUnit Platform launcher and logback, the logging backend of the tests alone.
+ *
+ * Call it while the project is being configured, on the thread that configures it.
  *
  * @receiver the project whose configurations the two names are.
  * @param implementation the name of the target's test implementation configuration, for example `testImplementation`.

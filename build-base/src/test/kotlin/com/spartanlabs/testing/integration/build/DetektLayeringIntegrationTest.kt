@@ -66,6 +66,7 @@ class DetektLayeringIntegrationTest {
 
         val naming = BaseSamples.script(
             BaseSamples.KOTLIN_JVM,
+            //language=kotlin
             """spartanBuild { staticAnalysis { configFile = file("missing.yml") } }""",
         )
         workspace.write(SampleProject.EMPTY.withFile("module/build.gradle.kts", naming)).getOrThrow()
@@ -106,6 +107,7 @@ class DetektLayeringIntegrationTest {
 
     @JUnitTest
     fun `a file that a setting names and that does not exist fails the build by its path`() {
+        // detekt's own wording, which a new detekt version can change.
         //language=RegExp
         val message = Regex("""path ".*missing\.yml" does not exist\.""")
 

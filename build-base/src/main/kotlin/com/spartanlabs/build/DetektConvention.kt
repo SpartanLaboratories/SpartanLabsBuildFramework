@@ -15,7 +15,10 @@ import java.io.BufferedReader
 private const val BASELINE_RESOURCE = "/META-INF/spartanlabs/detekt-baseline.yml"
 
 /**
- * Applies detekt with its default rule set, the framework's overrides of it, and over both the library's own file.
+ * Applies detekt and layers its configuration: the framework's overrides win over detekt's default rule set, and the
+ * library's own file, if it has one, wins over both. detekt reads the overrides from
+ * `spartan-build/detekt-baseline.yml` in the build directory, which the task `writeDetektBaselineConfig` writes.
+ *
  * detekt's task `detektGenerateConfig` writes the default rule set's configuration to the build directory, for the
  * author of that file to copy rules from.
  *

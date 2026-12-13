@@ -24,6 +24,7 @@ class TestSetsGatingTest {
             .filter { it.isDirectory && it.name != "support" }
             .map { it.name }
             .sorted()
+        // The text up to the first closing brace, so the block must not nest another.
         val declarations = module.resolve("build.gradle.kts").readText()
             .substringAfter("testSets {")
             .substringBefore("}")

@@ -5,11 +5,14 @@ package com.spartanlabs.testing.deterministic.build
 import com.spartanlabs.build.TestSet
 //endregion
 
+//region 2. Intended Function
+import org.gradle.api.InvalidUserDataException
+//endregion
+
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
-import org.gradle.api.InvalidUserDataException
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
 import org.junit.jupiter.api.Test as JUnitTest

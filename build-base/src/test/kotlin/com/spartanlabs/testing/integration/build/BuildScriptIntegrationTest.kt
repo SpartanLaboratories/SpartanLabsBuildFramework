@@ -77,6 +77,7 @@ class BuildScriptIntegrationTest {
 
         // Gradle prints each error under the line of the script it is on.
         blocks.forEach { block ->
+            //language=RegExp
             val error = Regex(
                 Regex.escape(block) + """\s+\^ """ +
                     Regex.escape("'val javaFloor: Property<Int>' cannot be called in this context"),
@@ -87,6 +88,7 @@ class BuildScriptIntegrationTest {
 
     @JUnitTest
     fun `a call of the target seam does not compile without the opt-in`() {
+        //language=kotlin
         val call = """addTestDependencies("testImplementation", "testRuntimeOnly")"""
         val script = "import com.spartanlabs.build.addTestDependencies\n\n" +
             BaseSamples.script(BaseSamples.KOTLIN_JVM, call)
@@ -100,6 +102,7 @@ class BuildScriptIntegrationTest {
     fun `a package root that is no package name fails a set's task and no other`() {
         val script = BaseSamples.seamScript(
             BaseSamples.KOTLIN_JVM,
+            //language=kotlin
             """spartanBuild { testSets { packageRoot = "com.example." } }""" + "\n\n" + BaseSamples.JVM_SEAM,
         )
 

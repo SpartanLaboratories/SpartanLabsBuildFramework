@@ -42,6 +42,7 @@ class TestSetSelectionIntegrationTest {
         workspace = ProjectWorkspace.create("ts").getOrThrow()
         val script = BaseSamples.seamScript(
             BaseSamples.KOTLIN_JVM,
+            //language=kotlin
             """spartanBuild { testSets { packageSuffix = "library" } }""" + "\n\n" + BaseSamples.JVM_SEAM,
         )
         val sample = listOf(gating, otherLibrary, component).fold(

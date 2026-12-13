@@ -8,16 +8,15 @@ import org.jetbrains.kotlin.gradle.plugin.KotlinTargetsContainer
 //endregion
 
 /**
- * Joins the detekt task that resolves types for a Kotlin compilation to `check`, for each compilation a module has.
- *
- * detekt joins only its plain `detekt` task to `check`, and that task has no classpath, so a rule that needs types
- * never runs there. The task of a compilation is `detekt<Compilation>` with the Kotlin JVM plugin and
- * `detekt<Compilation><Target>` with Kotlin Multiplatform. detekt registers one only where it can resolve types, so a
- * JavaScript or native compilation adds nothing to `check`.
- *
- * This is the only code that names types of the Kotlin Gradle plugin. `build-base` compiles against that plugin without
- * bringing it, and Gradle loads this class only in a module that applies one of the Kotlin plugins.
+ * Joins the detekt task that resolves types for a Kotlin compilation to `check`, for each compilation a module has. A
+ * JavaScript or native compilation, for which detekt has no such task, adds nothing to `check`.
  */
+// detekt joins only its plain `detekt` task to `check`, and that task has no classpath, so a rule that needs types
+// never runs there. The task of a compilation is `detekt<Compilation>` with the Kotlin JVM plugin and
+// `detekt<Compilation><Target>` with Kotlin Multiplatform.
+//
+// This is the only code that names types of the Kotlin Gradle plugin. `build-base` compiles against that plugin without
+// bringing it, and Gradle loads this class only in a module that applies one of the Kotlin plugins.
 internal object CompilationAnalysis {
     /**
      * Joins the compilations of a project that applies the Kotlin JVM plugin, the ones added later included.

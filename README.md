@@ -33,7 +33,9 @@ spartanBuild {
 | `testSets.packageSuffix` | none | the package between a test set's and the library's own |
 | `staticAnalysis.configFile` | `config/detekt/detekt.yml` at the root, if it exists | the library's own detekt configuration |
 
-The settings are read after the script has run, so their order does not matter.
+The settings are read when a task needs them, so their order does not matter, with one exception: `javaToolchain`,
+`testSets.packageRoot` and `testSets.packageSuffix` are final once read. A script that sets one of them after it was
+read, for example by creating a test set's task, fails.
 
 - **The toolchain** setting is the default of Gradle's own: a script that sets `java { toolchain { … } }` or
   `kotlin { jvmToolchain(…) }` overrides it.

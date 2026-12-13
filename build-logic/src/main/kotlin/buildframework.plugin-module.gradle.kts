@@ -58,7 +58,8 @@ apiValidation { nonPublicMarkers.add(RepositoryBuild.EXPERIMENTAL_MARKER) }
 //region static analysis
 detekt {
     // The baseline holds only the overrides; detekt's default rule set stays under it. The file is a resource of
-    // build-base, and detekt fails a run on a listed file that does not exist.
+    // build-base, and detekt fails a run on a listed file that does not exist. `isolated` gives the root directory without
+    // reading the root project's state, which Gradle's isolated projects forbid.
     buildUponDefaultConfig = true
     config.setFrom(isolated.rootProject.projectDirectory.file(RepositoryBuild.DETEKT_BASELINE_PATH))
 }

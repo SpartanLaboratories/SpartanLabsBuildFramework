@@ -145,6 +145,7 @@ class PluginModuleConventionComponentTest {
     fun `the standard library is compileOnly at the embedded Kotlin version and nowhere else`() {
         val project = project()
 
+        // The Kotlin version that the Gradle of this build embeds; a Gradle upgrade can change it.
         assertEquals(listOf("org.jetbrains.kotlin:kotlin-stdlib:2.4.0"), project.declared("compileOnly"))
         listOf("api", "implementation").forEach { configuration ->
             assertTrue(project.declared(configuration).none { "kotlin-stdlib" in it }, configuration)

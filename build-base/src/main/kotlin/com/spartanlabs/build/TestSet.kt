@@ -64,6 +64,8 @@ internal enum class TestSet(val id: String, val description: String) {
         // passes, so each segment has to be a Java identifier.
         //language=RegExp
         const val SEGMENT = """\p{javaJavaIdentifierStart}\p{javaJavaIdentifierPart}*"""
+
+        //language=RegExp
         val PACKAGE_NAME = Regex("""$SEGMENT(\.$SEGMENT)*""")
     }
 }

@@ -10,11 +10,10 @@ import org.gradle.plugin.use.PluginDependency
  * A plugin's marker coordinates, `<id>:<id>.gradle.plugin:<version>`, from its catalog entry. With the marker on its
  * class path, a plugin module applies the plugin by id, at the catalog's version.
  *
- * `build-logic/build.gradle.kts` holds a copy of this function and of [notation]: a build cannot use its own main
- * classes in its build script.
- *
  * @return the coordinates, as lazy as the catalog entry.
  */
+// `build-logic/build.gradle.kts` holds a copy of this function and of `notation`: a build cannot use its own main
+// classes in its build script.
 fun Provider<PluginDependency>.marker(): Provider<String> =
     map { plugin -> "${plugin.pluginId}:${plugin.pluginId}.gradle.plugin:${plugin.version.requiredVersion}" }
 

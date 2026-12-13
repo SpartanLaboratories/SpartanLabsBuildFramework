@@ -120,7 +120,8 @@ internal object ConventionSamples {
 
     // A test class of a set whose task starts nested builds: the method `greets`, and the method
     // `theNestedBuildPropertiesAreSet`, which fails the set's task when buildframework.nested-build-tests did not give
-    // the task the two TestKit system properties.
+    // the task the two TestKit system properties. It replaces the backslashes that the two paths have on Windows, so that
+    // one comparison serves every system.
     private fun nestedBuildTest(set: String, className: String): String =
         //language=kotlin
         """

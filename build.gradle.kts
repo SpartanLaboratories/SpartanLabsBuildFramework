@@ -16,7 +16,8 @@ dependencies { dokka(project(":build-base")) }
 
 dokka {
     moduleName.set("SpartanLabsBuildFramework")
-    // No module version: the aggregate spans the framework line and the markers line.
+    // No module version: the aggregate is for the modules of both version lines in gradle.properties, the framework's and
+    // the markers'.
     moduleVersion.unsetConvention()
     dokkaPublications.configureEach { failOnWarning.set(true) }
     pluginsConfiguration.html {

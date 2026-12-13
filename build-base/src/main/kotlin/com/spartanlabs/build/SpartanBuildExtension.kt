@@ -18,14 +18,21 @@ import org.gradle.api.tasks.Nested
  * }
  * ```
  *
- * Every setting has a default or is optional. The settings are read when a task needs them, after the script has run,
- * so their order in a script and the order of the plugins do not matter. Not for subclassing: Gradle creates the
- * instance, one for each project.
+ * Every setting has a default or is optional. The plugins read a setting when a task needs it, so neither the order of
+ * the settings in a script nor the order of the plugins matters, with one exception: [javaToolchain],
+ * [TestSetsSettings.packageRoot] and [TestSetsSettings.packageSuffix] are final once read. A script that sets one of
+ * them after it was read, for example by creating a test set's task, fails.
+ *
+ * Not for subclassing: Gradle creates the instance, one for each project.
  */
 // The constructor is internal, not protected: Gradle creates no type whose only constructor is protected.
 @SpartanBuildDsl
 public abstract class SpartanBuildExtension internal constructor() {
-    /** The oldest Java release the library runs on. Default: 11. */
+    /**
+     * The oldest Java release the library runs on. Default: 11.
+     *
+     * The base plugin sets no compiler option from it: it is for the plugin that compiles the library.
+     */
     public abstract val javaFloor: Property<Int>
 
     /**
@@ -36,15 +43,25 @@ public abstract class SpartanBuildExtension internal constructor() {
      */
     public abstract val javaToolchain: Property<Int>
 
-    /** The Kotlin language version the library compiles at, as `"major.minor"`. Default: `"2.5"`. */
+    /**
+     * The Kotlin language version the library compiles at, as `"major.minor"`. Default: `"2.5"`.
+     *
+     * The base plugin sets no compiler option from it: it is for the plugin that compiles the library.
+     */
     public abstract val kotlinLanguageVersion: Property<String>
 
-    /** The Kotlin API version the library compiles against, as `"major.minor"`. Default: [kotlinLanguageVersion]. */
+    /**
+     * The Kotlin API version the library compiles against, as `"major.minor"`. Default: [kotlinLanguageVersion].
+     *
+     * The base plugin sets no compiler option from it: it is for the plugin that compiles the library.
+     */
     public abstract val kotlinApiVersion: Property<String>
 
     /**
      * The fully qualified name of the library's own opt-in marker, the annotation on its experimental API. No default:
      * a library without one sets nothing.
+     *
+     * The base plugin does nothing with it: it is for the plugin that compiles the library.
      */
     public abstract val experimentalMarker: Property<String>
 

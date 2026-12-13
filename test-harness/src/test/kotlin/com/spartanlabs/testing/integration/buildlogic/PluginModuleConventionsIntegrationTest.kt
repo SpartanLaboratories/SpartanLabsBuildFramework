@@ -117,6 +117,7 @@ class PluginModuleConventionsIntegrationTest {
         val metadata = ModuleMetadata.parse(implementationDirectory().published(".module")).getOrThrow()
 
         assertTrue(majors.isNotEmpty(), jar.toString())
+        // 61 is the class-file major version of Java 17.
         majors.forEach { (entry, major) -> assertEquals(61, major, entry) }
         assertEquals(17, metadata.jvmVersion("apiElements").getOrThrow())
         assertEquals(17, metadata.jvmVersion("runtimeElements").getOrThrow())

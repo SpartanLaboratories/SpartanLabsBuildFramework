@@ -41,6 +41,7 @@ class StaticAnalysisIntegrationTest {
         workspace = ProjectWorkspace.create("sa").getOrThrow()
         val modules = mapOf(
             "a" to BaseSamples.script(BaseSamples.KOTLIN_JVM),
+            //language=kotlin
             "b" to BaseSamples.script(BaseSamples.KOTLIN_JVM, """dependencies { implementation(project(":a")) }"""),
         )
         workspace.write(
