@@ -142,7 +142,7 @@ registerBuildLogicTestSetTask(
 ).configure { readsRepositoryFiles() }
 registerBuildLogicTestSetTask(
     "component",
-    "Component - each convention applied by id to an in-memory project.",
+    "Component - each convention applied by id to an in-memory project, and the test JVM's environment.",
 )
 registerBuildLogicTestSetTask(
     "deterministic",

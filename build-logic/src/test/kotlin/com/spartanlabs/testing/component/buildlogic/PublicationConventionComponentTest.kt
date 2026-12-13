@@ -222,7 +222,7 @@ class PublicationConventionComponentTest {
     }
 
     @JUnitTest
-    fun `dokka - the theme and the footer come from the root project directory`() {
+    fun `dokka - the theme comes from the root project directory and the footer is the build's constant`() {
         val html = kotlinModule().dokka().pluginsConfiguration.withType(DokkaHtmlPluginParameters::class.java).single()
 
         assertEquals(setOf(projectDir.resolve("docs/dokka/styles/dokka-styles.css")), html.customStyleSheets.files)
