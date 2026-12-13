@@ -73,8 +73,8 @@ internal object ConventionSamples {
      * Sample two, a Gradle plugin module named `sample-plugin` in the group `sample.conventions` at `1.0.0-SNAPSHOT`: it
      * applies `buildframework.plugin-module` and `buildframework.publication` and registers one plugin,
      * `sample.conventions.greeter`. It holds the plugin's documented class and the two files the publication's Dokka
-     * theme copies from the root project directory, as placeholders. It holds no detekt baseline: the file does not
-     * exist in the repository yet either.
+     * theme copies from the root project directory, as placeholders. It holds no detekt baseline: no build of the sample
+     * runs detekt.
      *
      * @return the sample.
      */

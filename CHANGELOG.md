@@ -28,3 +28,8 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   builds on every push and pull request to `main`; the root project has a task for each test set that starts nested
   builds, so a command can name a set that no module declares; a gating test checks the jobs' names, their commands and
   that every action is pinned.
+- `build-base`, the base plugin `io.github.spartanlaboratories.build.base` (package `com.spartanlabs.build`): the
+  settings `spartanBuild` with their defaults; the JDK toolchain; detekt, which comes with the module's Kotlin plugin,
+  reads the framework's configuration under the library's own and has the type-resolving analysis of each JVM
+  compilation on `check`; and, for the plugins that bring a Kotlin target, a task per named test set, the test
+  dependencies and the framework's version, behind the opt-in marker `ExperimentalSpartanBuildApi`.
