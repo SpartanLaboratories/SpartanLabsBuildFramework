@@ -8,13 +8,13 @@
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "The organization's build logic for JVM libraries: its own build, the catalog file and the test harness are built; three Gradle convention plugins, the published version catalog and the organization's markers, published to Maven Central, are planned.",
+      "function": "The organization's build logic for JVM libraries: its own build, the catalog file, the test harness and continuous integration are built; three Gradle convention plugins, the published version catalog and the organization's markers, published to Maven Central, are planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-4-test-harness", "sha": "cda54cc", "date": "2026-12-13T04:55:43Z"},
-      "lastAmended": {"issue": 4, "sha": "cda54cc"},
+      "asIs": {"ref": "feat/issue-5-ci", "sha": "c3257a1", "date": "2026-12-13T11:40:10Z"},
+      "lastAmended": {"issue": 5, "sha": "c3257a1"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -42,7 +42,7 @@
       },
       "c4": {
         "workspace.dsl": "repo.rb"
-      }, "asIs": {"ref": "feat/issue-4-test-harness", "sha": "cda54cc", "date": "2026-12-13T04:55:43Z"}, "lastAmended": {"issue": 4, "sha": "cda54cc"}
+      }, "asIs": {"ref": "feat/issue-5-ci", "sha": "c3257a1", "date": "2026-12-13T11:40:10Z"}, "lastAmended": {"issue": 5, "sha": "c3257a1"}
     },
     {
       "slug": "version-catalog",
@@ -192,7 +192,7 @@
       "name": "Continuous integration",
       "kind": "system",
       "parent": null,
-      "status": "planned",
+      "status": "built",
       "function": "Runs the build, the API documentation job and the nested-build tests on every push and pull request to main.",
       "paths": [
         ".github/workflows/ci.yml"
@@ -203,7 +203,7 @@
       },
       "c4": {
         "workspace.dsl": "repo.ci"
-      }
+      }, "asIs": {"ref": "feat/issue-5-ci", "sha": "c3257a1", "date": "2026-12-13T11:40:10Z"}, "lastAmended": {"issue": 5, "sha": "c3257a1"}
     },
     {
       "slug": "project-site",
