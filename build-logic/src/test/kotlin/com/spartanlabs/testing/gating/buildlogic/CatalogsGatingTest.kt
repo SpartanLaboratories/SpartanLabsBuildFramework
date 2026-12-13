@@ -18,7 +18,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Gating tests - the two catalog files: `libs.versions.toml` holds exactly the framework's five plugin aliases and three
  * library aliases at their pinned ids and modules, and no MockK; `build.versions.toml` holds exactly the two versionless
- * JUnit libraries; and the generated [BuildVersions] constants equal the catalog entries.
+ * JUnit libraries and the test harness's four libraries at their pinned versions; and the generated [BuildVersions]
+ * constants equal the catalog entries.
  */
 class CatalogsGatingTest {
 
@@ -74,20 +75,42 @@ class CatalogsGatingTest {
     }
 
     @JUnitTest
-    fun `build versions holds exactly the two versionless JUnit libraries`() {
-        assertEquals(setOf("libraries"), buildLibs.tables.keys)
+    fun `build versions holds the two versionless JUnit libraries and the harness's four libraries at their pinned versions`() {
+        assertEquals(setOf("versions", "libraries"), buildLibs.tables.keys)
+        assertEquals(
+            mapOf(
+                "kotlin-logging" to "8.0.7",
+                "slf4j" to "2.0.20",
+                "kotlinx-serialization" to "1.13.0",
+                "bouncycastle" to "1.87",
+            ),
+            buildLibs.strings("versions"),
+        )
         val libraries = buildLibs.entries("libraries")
         assertEquals(
             mapOf(
                 "junit-jupiter" to "org.junit.jupiter:junit-jupiter",
                 "junit-platform-launcher" to "org.junit.platform:junit-platform-launcher",
+                "kotlin-logging" to "io.github.oshai:kotlin-logging-jvm",
+                "slf4j-api" to "org.slf4j:slf4j-api",
+                "kotlinx-serialization-json" to "org.jetbrains.kotlinx:kotlinx-serialization-json",
+                "bouncycastle-bcpg" to "org.bouncycastle:bcpg-jdk18on",
             ),
             libraries.mapValues { (_, entry) -> entry.getValue("module") },
         )
-        libraries.forEach { (alias, entry) ->
-            assertNull(entry["version"], alias)
-            assertNull(entry["version.ref"], alias)
+        listOf("junit-jupiter", "junit-platform-launcher").forEach { alias ->
+            assertNull(libraries.getValue(alias)["version"], alias)
+            assertNull(libraries.getValue(alias)["version.ref"], alias)
         }
+        assertEquals(
+            mapOf(
+                "kotlin-logging" to "kotlin-logging",
+                "slf4j-api" to "slf4j",
+                "kotlinx-serialization-json" to "kotlinx-serialization",
+                "bouncycastle-bcpg" to "bouncycastle",
+            ),
+            (libraries - setOf("junit-jupiter", "junit-platform-launcher")).mapValues { (_, entry) -> entry["version.ref"] },
+        )
     }
 
     @JUnitTest
