@@ -237,7 +237,7 @@ None of these changes a recommendation.
 
 ### Claims about this repository
 
-The findings' statements about this repository were checked against its code:
+The findings' statements about this repository were checked against its code as it stood on 2026-12-07:
 
 - the root build resolves plugins and dependencies from Maven Central alone and fails on a project repository
   (`settings.gradle.kts`), and `build-logic` takes `kotlin-dsl` from the Gradle Plugin Portal
@@ -265,6 +265,32 @@ The findings' statements about this repository were checked against its code:
   the Tooling API loads into the test JVM in a class loader of its own, and that copy prints nothing after falling back,
   so it finds one provider. The first test class that logs in every task holds slf4j's `SLF4J(I)` announcement of the
   named provider.
+
+### In the build
+
+No claim of the findings failed in the build. These points, which they derive from sources without a run (section 8 of
+each), were seen when the module's tests ran ([`../final-implementation.md`](../final-implementation.md#assumptions), by
+the plan's assumptions):
+
+- [`nested-build-jdk.md`](nested-build-jdk.md): the nested daemon runs on the test JVM's JDK 21, for which
+  `isCurrentJvm` is `true` (A9), and the task that prints the launcher's facts is safe under the configuration cache
+  (A4).
+- [`harness-classpath.md`](harness-classpath.md): the module compiles against kotlinx-serialization-json 1.13.0 and
+  `bcpg-jdk18on` 1.87 under Kotlin 2.5.0 at API version 2.4, and the compiler prints no warning about the two standard
+  libraries (A2, A3).
+- [`published-plugin-settings.md`](published-plugin-settings.md): a `-SNAPSHOT` plugin resolves from a file repository
+  through `pluginManagement` (A5); one `exclusiveContent` block serves two file repositories (the smoke test's
+  `consumer-two`); and the failure for an unresolved plugin names the marker and the repository with its URL (A5, A17).
+- [`test-logging-backend.md`](test-logging-backend.md): with the listener in place no copy of slf4j in the test JVMs
+  prints a line, and no property is left set (A12).
+
+The module takes one recommendation differently: logback is `testImplementation`, not `testRuntimeOnly`, because the
+tests record the harness's log events with logback's own appender
+([`../plan.md`](../plan.md#61-the-module-and-its-build-script) section 6.1). It reaches no consumer either way.
+
+Three of the statements about this repository are of its code before the module was finished. As built,
+`gradle/build.versions.toml` also holds the harness's four libraries; `NestedBuild` scrubs the environment its caller
+gives, the process environment by default; and no `Test` task sets `slf4j.provider`.
 
 ## Summary
 

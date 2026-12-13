@@ -9849,8 +9849,7 @@ changed settings, catalogs and wording, and `test-harness`'s gating, component a
   | 25 | `test(test-harness): give the smoke test two repositories, a managed plugin request and every accepted module shape` | stage `coverage`: `NestedBuildSmokeIntegrationTest.kt` |
   | 26 | `docs: name the workspace deletion and the repository controls among the harness's security tests` | stage `coverage`: `CHANGELOG.md` |
 
-- The commits are made through the repository's version-control process; each message ends with the attribution trailers that
-  process supplies. No version moves and nothing is published.
+- The commits are made through the repository's version-control process. No version moves and nothing is published.
 - **Kept out of every commit above:** the generated board files of this issue folder (`dashboard.html`, `plan.js`, `plan.json`)
   and the uncommitted board files already in the working tree (`docs/plans/board.js`, `docs/plans/board.json`,
   `docs/plans/index.html`, and the `dashboard.html`, `plan.js` and `plan.json` of `docs/plans/1-jvm-build-framework/` and of

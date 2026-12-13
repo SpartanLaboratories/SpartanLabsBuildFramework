@@ -6,7 +6,8 @@
   consequences are the parent's [`../consequences.md`](../consequences.md); this file adds what this unit fixes.
 - **Baseline:** `main` at `bebeca7`.
 - **Related:** [`plan.md`](plan.md) (section 3 for the assumptions, section 12 for the seams with the other units, section
-  13 for the follow-ups); [`research/README.md`](research/README.md).
+  13 for the follow-ups); [`final-implementation.md`](final-implementation.md), the build as built;
+  [`research/README.md`](research/README.md).
 
 ## 1. Published artifacts
 
@@ -35,15 +36,13 @@ from the root `gradle.properties`, and its `apiElements` variant carries the cap
   description and one test name of `PublicationConventionComponentTest` are reworded
   ([`plan.md`](plan.md#611-build-logics-wording-fixes) section 6.11). No convention, helper or generated constant changes.
 - **What `./gradlew build` does now:** it also compiles `test-harness` and runs its gating, component and deterministic
-  sets through `test`. The gating tests read the module's build script and the set folders of its test sources, so the
-  repository directory reaches `gatingTest` and `test` as a system property, and the build script and the set folders
-  are inputs of both: adding or removing a set folder, an empty one included, runs them again. The sets that start
-  nested builds are not on `check`: `./gradlew integrationTest nonfunctionalTest` runs them, one nested build at a
-  time behind the build's single-permit lock, each task within its 30-minute timeout
-  ([`plan.md`](plan.md#610-running-the-tests-and-what-they-cost) section 6.10). `nonfunctionalTest` holds the tests of
-  the harness's security controls, and its test JVM's environment holds two variables, set as the task runs, for the
-  test of the environment scrub: `ORG_GRADLE_PROJECT_harnessCanary`, which the scrub keeps from every nested build, and
-  `HARNESS_KEPT`, which it passes on ([`plan.md`](plan.md#nonfunctional-set) section 9).
+  sets through `test`. Adding or removing a set folder of the module's test sources, an empty one included, runs the
+  gating tests again. The sets that start nested builds are not on `check`:
+  `./gradlew integrationTest nonfunctionalTest` runs them, one nested build at a time behind the build's single-permit
+  lock, each task within its 30-minute timeout ([`plan.md`](plan.md#610-running-the-tests-and-what-they-cost) section
+  6.10). `nonfunctionalTest` holds the tests of the harness's security controls ([`plan.md`](plan.md#nonfunctional-set)
+  section 9). What the module's script gives each task, its inputs and its environment included, is in
+  [`final-implementation.md`](final-implementation.md#the-module).
 - **What those sets need:** on a cold TestKit home (`build/testkit/home`, empty on a fresh clone or runner), the network,
   Maven Central and the Gradle Plugin Portal, for the Kotlin compiler, the carried plugins, Dokka's generator, `kotlin-dsl`
   and the generated Gradle API jar; and a JDK 21 test JVM, which Gradle gives every test task from the toolchain. Started
@@ -134,10 +133,10 @@ What this unit does with the rows of [#3's file](../3-repository-build/consequen
 | Row of #3's file | Here |
 |---|---|
 | Follow-up ([section 6](../3-repository-build/consequences.md#6-follow-ups-this-unit-leaves)): what the in-memory tests cannot show, namely configuration-cache store and reuse, task execution, dependency resolution, the published plugin markers, and the deletion of the test repository before a publication | Closed in full: the convention samples put each behaviour under nested-build test once ([`plan.md`](plan.md#69-the-convention-samples) section 6.9) |
-| Follow-up (section 6): the first walkthrough of `CONTRIBUTING.md`'s test-set instructions | Closed: `test-harness` is the first module that declares sets, the instructions are followed as written on it, and `CONTRIBUTING.md` is corrected where it diverges (assumption A10) |
+| Follow-up (section 6): the first walkthrough of `CONTRIBUTING.md`'s test-set instructions | Closed: `test-harness` is the first module that declares sets, and the instructions hold on it as written ([`final-implementation.md`](final-implementation.md#the-walkthrough-of-contributingmds-test-set-instructions)) |
 | Known gap ([section 8](../3-repository-build/consequences.md#8-known-gaps)): `componentTest`'s description leaves out the environment check | Closed ([`plan.md`](plan.md#611-build-logics-wording-fixes) section 6.11) |
 | Known gap (section 8): a test name in `PublicationConventionComponentTest` misstates where the footer comes from | Closed, in the same change |
-| Follow-up (section 6): the root aggregate's first member and the README's **Building** sentence | Still [#6][i6]'s. The sentence becomes "No published module is in the build yet, so it writes no page for now.", which stays true with `test-harness` in the build until `build-base` joins the aggregate |
+| Follow-up (section 6): the root aggregate's first member and the README's **Building** sentence | Still [#6][i6]'s. The sentence reads "No published module is in the build yet, so it writes no page for now.", which stays true with `test-harness` in the build until `build-base` joins the aggregate |
 | Follow-up (section 6): the signing of a test publication at a release version | Still with the units that publish at a release version; the key they sign with is the harness's `ThrowawayPgpKey` |
 | Follow-up (section 6): a lifecycle task at the root for a set's task name | Still [#5][i5]'s, for the sets no module declares (section 4) |
 
@@ -148,15 +147,13 @@ What this unit does with the rows of [#3's file](../3-repository-build/consequen
 | The first nested build with `PluginSource.Injected`, and the plugin modules' `integration` sets | [#6][i6] to [#8][i8] | The injected classpath run in a real nested build, and assumption A1 shown by [#6][i6]'s test compilation, with its one-line remedy if it fails (section 4) |
 | The consumer tests, the publication's wiring into `PluginSource.Published`, and a test publication signed at a release version | [#12][i12] | `Published` over the framework's own modules, and the throwaway key's first use |
 | The plugin-test job | [#5][i5] | The nested-build sets on every push and pull request, on a JDK 21 runner |
-| Whether the plugin-test job splits the two sets across jobs or caches the TestKit home's downloads | [#5][i5], once the nested-build run times are measured | A job that fits the runner's time and bandwidth |
+| Whether the plugin-test job splits the two sets across jobs or caches the TestKit home's downloads | [#5][i5], with the run times of [`final-implementation.md`](final-implementation.md#nested-build-run-times) | A job that fits the runner's time and bandwidth |
 | `test-harness` on the framework's JVM library plugin | [#23][i23] | The module built by a release, with the overrides of [`plan.md`](plan.md#12-interfaces-with-sibling-units) section 12 |
 | What the definitions of the component and integration sets say of a test's own temporary directory | The organization's definitions of the two sets, R-10068 and R-10069, and the checks that apply them | The definitions list files among what a component test leaves out and what an integration test exercises, and say nothing of a temporary directory the test creates and deletes itself. This module's component tests take that directory as part of the unit under test, as `build-logic`'s do, and so stay in the component set ([`plan.md`](plan.md#67-the-modules-test-sets) section 6.7). Definitions that say so settle where such a test sits; read literally, the present ones put the ten component classes that work on a temporary directory of their own in the integration set |
 
 ## 8. Known gaps
 
-What the build leaves open is recorded here when it ends. What the plan could not establish is in its assumptions
-([`plan.md`](plan.md#3-assumptions) section 3), each shown by the first run of the stage it names, and A1 by the first
-module that depends on the harness (section 4).
+What the build leaves open. What the plan could not establish is in section 9.
 
 - **A path segment that Windows writes under another name or refuses.** `SampleProject` refuses the names Windows keeps
   for devices, in every segment of every path, and a module name that ends with a dot
@@ -166,6 +163,24 @@ module that depends on the harness (section 4).
   or more, and with an `InvalidPathException` on a segment that ends with a space or holds `<`, `>`, `:`, `"`, `|`,
   `?`, `*` or a control character. Each stays inside the workspace, and no sample of this unit holds such a segment
   ([`plan.md`](plan.md#4-non-goals) section 4).
+- **A directory value that is no path throws instead of giving a failed `Result`.** `ProjectWorkspace.create` takes the
+  projects directory as a string, by default the value of the system property `buildframework.testkit.projects`, and the
+  test support `BuildLogicSource.copyInto` the repository's directory, by default the value of
+  `buildframework.repository.dir`. Each returns every other failure of its directory, an unset property among them, as a
+  failed `Result`, but a value the file system refuses as a path (on Windows one that holds `<`, say) throws an
+  `InvalidPathException` from the call, because `Path.of` reads it before the `Result` chain starts; the KDoc of both
+  states it. The build sets both properties to its own directories, so only a run or a call that gives another value
+  meets it. It is closed when both read the path inside the chain, with a component test of each, and the two `@throws`
+  lines go.
+
+## 9. The plan's assumptions
+
+None of the eighteen assumptions of [`plan.md`](plan.md#3-assumptions) section 3 failed. A2 to A18 hold; what the runs
+showed of each is in [`final-implementation.md`](final-implementation.md#assumptions). A1, that `api(gradleTestKit())`
+reaches a consumer's test classpath, is a follow-up (section 7, first row): this module alone cannot show it, and
+[#6][i6]'s tests settle it when they compile against the harness, with a one-line remedy if it fails (section 4). Each
+follow-up of [`plan.md`](plan.md#13-sequencing-and-follow-ups) section 13 is a row of section 7, but the first: what
+this unit closes of [#3][i3]'s is in section 6.
 
 [i3]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/3
 [i4]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/4
