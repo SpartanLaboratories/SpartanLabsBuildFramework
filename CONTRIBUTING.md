@@ -22,8 +22,9 @@ download.
 | `./gradlew build` | builds every module and runs its checks; the root `check` also runs `build-logic`'s tests |
 | `./gradlew :build-logic:check` | `build-logic`'s own tests: its gating, component and deterministic sets |
 | `./gradlew dokkaGeneratePublicationHtml` | the API reference, aggregated at the root; not part of `check` |
+| `./gradlew apiDump` | writes each plugin module's public API into its `api/` directory; a change to the API comes with its new dump |
 | `./gradlew <set>Test` | one test set, for example `componentTest`, in each module that declares it |
-| `./gradlew integrationTest e2eTest nonfunctionalTest` | the sets that start nested builds, in each module that declares one; not on `check`; the first run downloads about 1 GB into `build/testkit/home`, needs the network, Maven Central and the Gradle Plugin Portal, and takes two to three minutes on a fast connection |
+| `./gradlew integrationTest e2eTest nonfunctionalTest` | the sets that start nested builds, in each module that declares one; not on `check`; the first run downloads about 1.2 GB into `build/testkit/home`, needs the network, Maven Central and the Gradle Plugin Portal, and takes about four minutes on a fast connection |
 | `./gradlew :test-harness:test` | the harness's own gating, component and deterministic tests, which `build` also runs |
 
 The root project has a task for each of the three sets that start nested builds. It runs nothing itself: it keeps the
@@ -65,7 +66,7 @@ separate concern, applied by id:
 | Id | Applied by | Adds |
 |---|---|---|
 | `buildframework.kotlin-jvm` | an unpublished Kotlin/JVM module | the Kotlin JVM plugin, the JDK 21 toolchain, the standard library on `implementation` |
-| `buildframework.plugin-module` | a Gradle plugin module | `java-gradle-plugin` and the Kotlin JVM plugin, language and API version 2.4, Java 17 bytecode, explicit API mode, the binary-compatibility validator, detekt, the standard library as `compileOnly` |
+| `buildframework.plugin-module` | a Gradle plugin module | `java-gradle-plugin` and the Kotlin JVM plugin, language and API version 2.4, Java 17 bytecode, explicit API mode, the binary-compatibility validator, which leaves out what the framework's opt-in marker marks, detekt, the standard library as `compileOnly` |
 | `buildframework.test-sets` | any module with tests | the `testSets` extension, one `Test` task per declared set, `test`'s selection, the JUnit dependencies |
 | `buildframework.nested-build-tests` | a module with a set that starts nested builds | the single-permit lock, the two TestKit system properties and the timeout on `integrationTest`, `e2eTest` and `nonfunctionalTest` |
 | `buildframework.publication` | a published module | the publishing plugin with every choice explicit, signing, the POM, the Dokka theme, the `test` repository |
@@ -79,6 +80,26 @@ import com.spartanlabs.buildlogic.TestSet
 
 testSets { declare(TestSet.COMPONENT, TestSet.INTEGRATION) }
 ```
+
+## A plugin module
+
+A module that holds a plugin of the framework applies `buildframework.plugin-module`, `buildframework.test-sets`,
+`buildframework.nested-build-tests` and `buildframework.publication`, declares its plugin in `gradlePlugin`, and sets
+the name and the description of its POM. `build-base/build.gradle.kts` is the example.
+
+- **The plugins it carries** come from their catalog entries: `implementation(libs.plugins.detekt.marker())`. A plugin
+  it only reacts to is `compileOnly`, and one class of the module alone names that plugin's types: Gradle then loads the
+  class only where the plugin is applied.
+- **The versions it needs at run time** are constants of a generated object, because a library's build has neither this
+  repository's catalogs nor its `gradle.properties`. The module registers `GenerateBuildVersions` with its own package:
+  two modules' objects in one package would hide each other.
+- **Its tests** reach a plugin it does not carry through the configuration `samplePlugins`, which joins the test class
+  path and the plugins injected into a nested build.
+- **What only the framework's other plugins call** carries `@ExperimentalSpartanBuildApi`.
+- **It logs** through Gradle's logger, at info level, and carries no logging library.
+- **A change to its public API** comes with a new dump, which `./gradlew apiDump` writes to the module's `api/`
+  directory.
+- **detekt analyses its tests too**, at the default rule set's 120 characters a line.
 
 ## The test harness
 
@@ -97,6 +118,8 @@ testSets { declare(TestSet.COMPONENT, TestSet.INTEGRATION) }
   `testImplementation` of `junit-platform-launcher`: the listener sets the system property `slf4j.provider` only while
   slf4j binds, before any test runs. Set on a `Test` task, the property also reaches the copies of slf4j in Gradle's
   test worker and in the Tooling API, which cannot load logback and print an error, and every nested build.
+- The harness is compiled for Java 17, the level of a plugin module, so that a plugin module's tests can depend on it: a
+  test class path asks for the module's own Java level, and a variant of a newer level does not resolve there.
 
 ## The catalogs
 
@@ -106,7 +129,8 @@ needs and is never published: the test harness's libraries and the versionless J
 
 ## Commit scopes
 
-`build`, `ci` and `docs`, `test-harness` and `build-logic`, and the scopes the other modules add as they arrive.
+`build`, `ci` and `docs`, `build-base`, `test-harness` and `build-logic`, and the scopes the other modules add as they
+arrive.
 
 ## Versioning
 

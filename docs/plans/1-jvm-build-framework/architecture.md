@@ -202,6 +202,13 @@ and the settings surface freezes at the release unit, not when a unit lands, so 
 | A10 | The root Dokka aggregate runs with no member module. | The `ci` unit lands after `base-plugin` instead of before it. | `ci` |
 | A11 | Central accepts the three plugin marker artifacts (`pom` packaging, signed, with POM metadata) and the catalog under the namespace. | The release unit corrects the own-build publication convention before the release is retried. | `acceptance` (file repository), `first-release` |
 
+> **Corrected 2026-12-13 (#6 as built):** A4 held in two of its three parts. A block attached to `spartanBuild` gets a
+> type-safe accessor in a library's script, and `@DslMarker` works with Gradle's `Action` receivers. The third part
+> failed: Gradle cannot create an abstract settings type whose only constructor is protected, with `@Inject` or without
+> it. The settings types of `build-base` have an `internal` constructor, which is absent from the API dump and out of
+> reach of Kotlin code outside the module. The assumption stays with the publishing plugin for its own blocks. See
+> [`6-base-plugin/final-implementation.md`](6-base-plugin/final-implementation.md#as-built).
+
 ## 4. Non-goals
 
 Left out of this work, each a named follow-up:
@@ -392,6 +399,11 @@ target.
     and only when it exists. It joins the type-resolving task of each compilation to `check` by reacting to the Kotlin
     plugin ids, naming no target. This sits in the base plugin because the base plugin carries detekt, detekt itself
     reacts to those ids, and a later target plugin then needs no detekt code.
+    > **Corrected 2026-12-13 (#6 as built):** the base plugin applies detekt when a module applies the Kotlin JVM plugin
+    > or Kotlin Multiplatform, and not to every module. detekt's plugin names types of the Kotlin Gradle plugin in its
+    > own signatures, and its POM does not declare that plugin, so it cannot be applied where the class path has none,
+    > and `build-base` carries none. See
+    > [`6-base-plugin/final-implementation.md`](6-base-plugin/final-implementation.md#as-built).
   - **The named test sets.** The seven sets, their task names (`gatingTest` to `uatTest`), the rule that selects a set by
     package, and the test dependencies (the JUnit BOM, JUnit Jupiter, `kotlin-test-junit5`, the launcher, logback for the
     tests only). The base plugin does not know where a target's test classes are; a target plugin hands them over through
@@ -405,6 +417,9 @@ target.
   - A settings type is an abstract class with Gradle-managed members and a protected constructor; a nested block is a
     nested member with an `Action` method. Signatures name only Gradle's own types. A version is an integer for Java and a
     `"major.minor"` string for Kotlin, so no third party's enum enters a Stable Core signature.
+    > **Corrected 2026-12-13 (#6 as built):** the constructor of a settings type is `internal`, not protected, for the
+    > reason in section 3's note on A4. See
+    > [`6-base-plugin/final-implementation.md`](6-base-plugin/final-implementation.md#as-built).
   - Every default is a convention, and every setting is wired lazily: nothing is read while a plugin is applied.
   - No collection setting holds a default that a library is meant to extend. Where the framework has a list of its own
     (the barred logging modules), the list stays inside the framework, the setting holds only the library's additions, and

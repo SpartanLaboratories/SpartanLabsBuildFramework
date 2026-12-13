@@ -73,8 +73,8 @@ internal object ConventionSamples {
      * Sample two, a Gradle plugin module named `sample-plugin` in the group `sample.conventions` at `1.0.0-SNAPSHOT`: it
      * applies `buildframework.plugin-module` and `buildframework.publication` and registers one plugin,
      * `sample.conventions.greeter`. It holds the plugin's documented class and the two files the publication's Dokka
-     * theme copies from the root project directory, as placeholders. It holds no detekt baseline: the file does not
-     * exist in the repository yet either.
+     * theme copies from the root project directory, as placeholders. It holds no detekt baseline: no build of the sample
+     * runs detekt.
      *
      * @return the sample.
      */
@@ -120,7 +120,8 @@ internal object ConventionSamples {
 
     // A test class of a set whose task starts nested builds: the method `greets`, and the method
     // `theNestedBuildPropertiesAreSet`, which fails the set's task when buildframework.nested-build-tests did not give
-    // the task the two TestKit system properties.
+    // the task the two TestKit system properties. It replaces the backslashes that the two paths have on Windows, so that
+    // one comparison serves every system.
     private fun nestedBuildTest(set: String, className: String): String =
         //language=kotlin
         """

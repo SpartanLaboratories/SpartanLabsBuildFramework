@@ -38,8 +38,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  * plugin module, published twice to its `test` repository: the implementation with its jars, POM and module metadata
  * and no signature at a snapshot version, the plugin marker with its dependency on the implementation, Java 17 classes
  * and variants, the POM's name and description and the variants' usage and files as the sample declares them, the
- * repository emptied before the second publication, detekt configured with a baseline file that does not exist yet,
- * and no configuration-cache problem.
+ * repository emptied before the second publication, detekt configured with a baseline file that the sample does not
+ * have, and no configuration-cache problem.
  *
  * The sample reaches the conventions through an included copy of `build-logic`. Both publications run before the
  * methods, with a stray file planted in the repository between them, so every method reads the files of the second
@@ -117,6 +117,7 @@ class PluginModuleConventionsIntegrationTest {
         val metadata = ModuleMetadata.parse(implementationDirectory().published(".module")).getOrThrow()
 
         assertTrue(majors.isNotEmpty(), jar.toString())
+        // 61 is the class-file major version of Java 17.
         majors.forEach { (entry, major) -> assertEquals(61, major, entry) }
         assertEquals(17, metadata.jvmVersion("apiElements").getOrThrow())
         assertEquals(17, metadata.jvmVersion("runtimeElements").getOrThrow())

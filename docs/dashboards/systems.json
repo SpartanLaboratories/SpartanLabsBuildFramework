@@ -8,13 +8,13 @@
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "The organization's build logic for JVM libraries: its own build, the catalog file, the test harness and continuous integration are built; three Gradle convention plugins, the published version catalog and the organization's markers, published to Maven Central, are planned.",
+      "function": "The organization's build logic for JVM libraries: its own build, the catalog file, the test harness, continuous integration and the base plugin are built; the JVM library and publishing plugins, the published version catalog and the organization's markers, published to Maven Central, are planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-5-ci", "sha": "c3257a1", "date": "2026-12-13T11:40:10Z"},
-      "lastAmended": {"issue": 5, "sha": "c3257a1"},
+      "asIs": {"ref": "feat/issue-6-base-plugin", "sha": "3eb8652", "date": "2026-12-13T21:10:57Z"},
+      "lastAmended": {"issue": 6, "sha": "3eb8652"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -29,7 +29,7 @@
       "kind": "system",
       "parent": null,
       "status": "built",
-      "function": "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with its five conventions, and the root scripts.",
+      "function": "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with its five conventions, the task that generates a plugin module's version constants and the catalog helpers, and the root scripts.",
       "paths": [
         "build-logic/",
         "settings.gradle.kts",
@@ -42,7 +42,7 @@
       },
       "c4": {
         "workspace.dsl": "repo.rb"
-      }, "asIs": {"ref": "feat/issue-5-ci", "sha": "c3257a1", "date": "2026-12-13T11:40:10Z"}, "lastAmended": {"issue": 5, "sha": "c3257a1"}
+      }, "asIs": {"ref": "feat/issue-6-base-plugin", "sha": "3eb8652", "date": "2026-12-13T21:10:57Z"}, "lastAmended": {"issue": 6, "sha": "3eb8652"}
     },
     {
       "slug": "version-catalog",
@@ -67,18 +67,20 @@
       "name": "Base plugin",
       "kind": "system",
       "parent": null,
-      "status": "planned",
-      "function": "Holds the settings that describe a library (spartanBuild) and applies the conventions that do not depend on the Kotlin target.",
+      "status": "built",
+      "function": "Holds the settings that describe a library (spartanBuild), makes its Java toolchain the default of Gradle's and brings detekt to a Kotlin module; the plugins that bring a Kotlin target reach the named test sets and the test dependencies through its target seam.",
       "paths": [
         "build-base/"
       ],
+      "published": null,
+      "unreleased": true,
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
       },
       "c4": {
         "workspace.dsl": "repo.base"
-      }
+      }, "asIs": {"ref": "feat/issue-6-base-plugin", "sha": "3eb8652", "date": "2026-12-13T21:10:57Z"}, "lastAmended": {"issue": 6, "sha": "3eb8652"}
     },
     {
       "slug": "jvm-library-plugin",
@@ -167,7 +169,7 @@
       },
       "c4": {
         "workspace.dsl": "repo.th"
-      }, "asIs": {"ref": "feat/issue-4-test-harness", "sha": "cda54cc", "date": "2026-12-13T04:55:43Z"}, "lastAmended": {"issue": 4, "sha": "cda54cc"}
+      }, "asIs": {"ref": "feat/issue-6-base-plugin", "sha": "3eb8652", "date": "2026-12-13T21:10:57Z"}, "lastAmended": {"issue": 6, "sha": "3eb8652"}
     },
     {
       "slug": "acceptance-tests",

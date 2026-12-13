@@ -1,0 +1,4 @@
+# The framework's overrides of detekt's default rule set, and nothing else.
+coroutines:
+  SuspendFunSwallowedCancellation:
+    active: true

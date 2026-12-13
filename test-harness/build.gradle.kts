@@ -1,10 +1,12 @@
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.buildlogic.RepositoryBuild
 import com.spartanlabs.buildlogic.TestSet
 //endregion
 
 //region 3. Utility / Catch-all
 // 3.3 Third party
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 //endregion
 
@@ -26,7 +28,16 @@ kotlin {
         // harness reaches, in no guaranteed order. At API version 2.4 every standard-library call compiled here exists in
         // both, whichever comes first, as in buildframework.plugin-module for its own reason.
         apiVersion.set(KotlinVersion.KOTLIN_2_4)
+        // A plugin module is Java 17, and so are the variants its test class paths ask for: a harness of a newer Java would
+        // not resolve there.
+        jvmTarget.set(JvmTarget.fromTarget(RepositoryBuild.PLUGIN_MODULE_JAVA_FLOOR.toString()))
+        freeCompilerArgs.add("-Xjdk-release=${RepositoryBuild.PLUGIN_MODULE_JAVA_FLOOR}")
     }
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion(RepositoryBuild.PLUGIN_MODULE_JAVA_FLOOR)
+    targetCompatibility = JavaVersion.toVersion(RepositoryBuild.PLUGIN_MODULE_JAVA_FLOOR)
 }
 //endregion
 

@@ -38,8 +38,9 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Component tests - `buildframework.plugin-module` applied by id to an in-memory project: the four plugins, Kotlin 2.4
  * for Java 17 on the JDK 21 toolchain in explicit API mode, the API check and detekt's per-compilation tasks on `check`,
- * detekt's baseline under the root project directory, in a subproject too, the standard library as compileOnly at
- * Gradle's embedded version, and one evaluation of the whole project.
+ * the framework's opt-in marker kept out of the API dump, detekt's baseline under the root project directory, in a
+ * subproject too, the standard library as compileOnly at Gradle's embedded version, and one evaluation of the whole
+ * project.
  */
 class PluginModuleConventionComponentTest {
 
@@ -102,6 +103,14 @@ class PluginModuleConventionComponentTest {
     }
 
     @JUnitTest
+    fun `what carries the framework's opt-in marker is left out of the API dump`() {
+        assertEquals(
+            setOf("com.spartanlabs.build.ExperimentalSpartanBuildApi"),
+            project().extensions.getByType(ApiValidationExtension::class.java).nonPublicMarkers,
+        )
+    }
+
+    @JUnitTest
     fun `detekt builds upon its defaults with the one baseline file`() {
         val detekt = project().extensions.getByType(DetektExtension::class.java)
 
@@ -136,6 +145,7 @@ class PluginModuleConventionComponentTest {
     fun `the standard library is compileOnly at the embedded Kotlin version and nowhere else`() {
         val project = project()
 
+        // The Kotlin version that the Gradle of this build embeds; a Gradle upgrade can change it.
         assertEquals(listOf("org.jetbrains.kotlin:kotlin-stdlib:2.4.0"), project.declared("compileOnly"))
         listOf("api", "implementation").forEach { configuration ->
             assertTrue(project.declared(configuration).none { "kotlin-stdlib" in it }, configuration)

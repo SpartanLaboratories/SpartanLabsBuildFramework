@@ -158,6 +158,10 @@ What the runs show of each assumption of [`plan.md`](plan.md#3-assumptions) sect
   no dependency of a variant, and `./gradlew :test-harness:dependencies --configuration apiElements` prints "No
   dependencies": `gradleTestKit()` is a file dependency, which neither report names. The configuration `api` exists: the
   script's `api(gradleTestKit())` compiles and the module builds.
+  > **Corrected 2026-12-13 (#6 as built):** the harness is compiled for Java 17, the level of a plugin module, so its
+  > variants carry `org.gradle.jvm.version=17` and a plugin module's test class path resolves them. At 21,
+  > `testImplementation(project(":test-harness"))` of a Java 17 module fails to resolve. See
+  > [`../6-base-plugin/final-implementation.md`](../6-base-plugin/final-implementation.md#as-built).
 - **A2** (Kotlin 2.5.0 compiles the module at API version 2.4 beside both standard libraries):
   `:test-harness:compileKotlin` and `:test-harness:compileTestKotlin` succeed and print no warning.
 - **A3** (`kotlinx-serialization-json` 1.13.0 and `bcpg-jdk18on` 1.87 compile and run under Kotlin 2.5.0 at API version
