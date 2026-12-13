@@ -19,8 +19,8 @@ import org.slf4j.helpers.NOPLoggerFactory
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
-import org.junit.jupiter.api.Test as JUnitTest
 import org.junit.platform.launcher.LauncherSession
+import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**

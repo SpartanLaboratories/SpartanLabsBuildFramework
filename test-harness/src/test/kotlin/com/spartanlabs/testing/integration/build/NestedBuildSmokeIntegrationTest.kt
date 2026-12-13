@@ -67,6 +67,7 @@ import org.junit.jupiter.api.Test as JUnitTest
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class NestedBuildSmokeIntegrationTest {
 
+    //region the workspace and its builds
     private lateinit var workspace: ProjectWorkspace
     private lateinit var producer: BuildResult
     private lateinit var consumer: BuildResult
@@ -108,7 +109,9 @@ class NestedBuildSmokeIntegrationTest {
     fun closeTheWorkspace() {
         if (::workspace.isInitialized) workspace.close()
     }
+    //endregion
 
+    //region samples and readers
     // The module under test has no plugin-under-test metadata, and the stand-in needs none.
     private fun nestedBuild(directory: String): NestedBuild =
         NestedBuild(workspace, injectPluginClasspath = false, projectDir = workspace.resolve(directory))
@@ -149,6 +152,7 @@ class NestedBuildSmokeIntegrationTest {
                 SampleProject.SETTINGS_FILE,
                 SampleProject.settings(source, CONSUMER_ROOT_NAME, pluginManagementStatements = listOf(MANAGED_PLUGINS)),
             )
+            //language=kotlin
             .withFile(SampleProject.BUILD_SCRIPT_FILE, "plugins {\n    ${PluginSource.Injected.pluginRequest(PLUGIN_ID)}\n}\n")
             .withFile(SampleProject.GRADLE_PROPERTIES_FILE, SampleProject.GRADLE_PROPERTIES)
     }
@@ -184,7 +188,9 @@ class NestedBuildSmokeIntegrationTest {
 
     private fun markerPom(): Path =
         markerDirectory().let { directory -> directory.resolve(directory.fileNames().withoutChecksums().single { it.endsWith(".pom") }) }
+    //endregion
 
+    //region tests
     @JUnitTest
     fun `the nested build runs on Gradle 9_7_1`() {
         assertEquals("9.7.1", producer.printed("gradle.version"))
@@ -353,8 +359,10 @@ class NestedBuildSmokeIntegrationTest {
         )
         assertTrue("api.jar" in report.files, report.files.toString())
     }
+    //endregion
 
     private companion object {
+        //region names and values
         // A reserved top-level domain, reversed: the group can never exist on Maven Central.
         const val GROUP = "invalid.harness.standin"
         const val UNRELATED_GROUP = "invalid.harness.unrelated"
@@ -365,6 +373,7 @@ class NestedBuildSmokeIntegrationTest {
         const val CONSUMER_ROOT_NAME = "consumer"
         const val REPOSITORY_NAME = "standin-repo"
         const val EMPTY_REPOSITORY_DIRECTORY = "empty repo\$x"
+        //language=kotlin
         const val MANAGED_PLUGINS = "plugins {\n    id(\"$PLUGIN_ID\") version \"$VERSION\"\n}"
         const val PROPERTY_ROOT_NAME = "property"
         const val MODULES_ROOT_NAME = "modules"
@@ -393,7 +402,9 @@ class NestedBuildSmokeIntegrationTest {
         // Only the jar this run published holds this value, so the applied plugin can only have come from the file
         // repository, and not from a copy an earlier run left in the shared TestKit home.
         val nonce: String = UUID.randomUUID().toString()
+        //endregion
 
+        //region scripts and sources
         //language=kotlin
         val PRODUCER_SCRIPT: String = """
             import org.gradle.jvm.toolchain.JavaLauncher
@@ -523,5 +534,6 @@ class NestedBuildSmokeIntegrationTest {
                 }
             }
             """.trimIndent() + "\n"
+        //endregion
     }
 }

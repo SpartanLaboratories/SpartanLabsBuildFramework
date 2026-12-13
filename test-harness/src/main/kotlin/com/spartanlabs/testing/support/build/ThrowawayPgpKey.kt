@@ -52,7 +52,9 @@ public object ThrowawayPgpKey {
      * give the same text.
      *
      * @param passphrase the passphrase that protects the secret key.
-     * @param creationTime the time the key and its self-certification are dated; now by default.
+     * @param creationTime the time the key and its self-certification are dated, from 1970 to 2106 and in whole
+     *   seconds: OpenPGP holds it as an unsigned 32-bit count of seconds, so the key carries no part of a second and no
+     *   time outside that range. Now by default.
      * @param random the source of the key's primes and of the encryption's salt and initialisation vector; a new
      *   [SecureRandom] by default.
      * @return the armoured secret key ring, or a failure holding the generation error, such as the one of a [passphrase]
@@ -67,15 +69,17 @@ public object ThrowawayPgpKey {
             val created = Date.from(creationTime)
             val generator = KeyPairGenerator.getInstance("RSA").apply { initialize(KEY_BITS, random) }
             val keyPair = JcaPGPKeyPair(PublicKeyPacket.VERSION_4, PGPPublicKey.RSA_GENERAL, generator.generateKeyPair(), created)
-            // SHA-1 is the secret-key checksum digest the OpenPGP format fixes, not the signature hash: the
-            // self-certification signs with SHA-256 and the ring is encrypted with AES-256 under the passphrase. The
-            // hashed subpackets carry the self-certification's creation time, which would otherwise be the clock's; there
-            // are no unhashed ones. The user id's TLD is reserved (RFC 2606), so the key can never name a real address.
+            // The hashed subpackets carry the self-certification's creation time, which would otherwise be the clock's.
+            // No unhashed subpacket is given; the generator adds one itself, the issuer's key id. The user id's TLD is
+            // reserved (RFC 2606), so the key can never name a real address.
             val hashed = PGPSignatureSubpacketGenerator().apply { setSignatureCreationTime(true, created) }.generate()
             val ring = PGPKeyRingGenerator(
                 PGPSignature.POSITIVE_CERTIFICATION, keyPair, USER_ID,
+                // SHA-1 is the secret-key checksum digest the OpenPGP format fixes, not the signature hash: the
+                // self-certification signs with SHA-256.
                 JcaPGPDigestCalculatorProviderBuilder().build().get(HashAlgorithmTags.SHA1), hashed, null,
                 JcaPGPContentSignerBuilder(keyPair.publicKey.algorithm, HashAlgorithmTags.SHA256).setProvider(BouncyCastleProvider()),
+                // The ring is encrypted with AES-256 under the passphrase.
                 JcePBESecretKeyEncryptorBuilder(SymmetricKeyAlgorithmTags.AES_256).setProvider(BouncyCastleProvider())
                     .setSecureRandom(random)
                     .build(passphrase.toCharArray()),

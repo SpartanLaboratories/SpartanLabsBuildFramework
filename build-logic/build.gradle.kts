@@ -108,8 +108,10 @@ kotlin {
 // Read by the gating tests: the repository root, whose catalogs, properties, scripts and branding files they read.
 val repositoryDir: String = layout.projectDirectory.asFile.parentFile.absolutePath
 
-// The gating tests read the repository's files, so those files are inputs of the tasks that run them. A directory is
-// declared as a fileTree (inputs.dir fails the task when the directory is missing).
+// The gating tests read the repository's files, so the files named here are inputs of the tasks that run them. A
+// directory is declared as a fileTree (inputs.dir fails the task when the directory is missing). The set folders under
+// src/test/kotlin, which one test lists, are not declared: a test class added to one changes the test classpath, which
+// is an input already.
 fun Test.readsRepositoryFiles() {
     systemProperty("buildframework.repository.dir", repositoryDir)
     inputs.files(

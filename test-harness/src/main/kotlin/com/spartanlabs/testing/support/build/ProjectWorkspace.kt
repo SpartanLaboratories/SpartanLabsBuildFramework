@@ -22,11 +22,9 @@ private val log = KotlinLogging.logger {}
 /**
  * A harness-owned directory that holds the generated project, or projects, of one test class that starts nested builds.
  *
- * It lives under a projects directory that the module's nested-build test tasks name with the system property
- * [PROJECTS_PROPERTY], not in a JUnit `@TempDir`: on Windows `@TempDir` fails a test when a lingering TestKit daemon
- * still holds a file, and this directory is instead deleted on a best-effort basis by [close] and reset by `clean`.
- * Directory names stay short (`p-<label>-<base36>`) because the intermediate paths of the Kotlin and Dokka plugins are
- * deep.
+ * It lives under the projects directory that the module's nested-build test tasks name with the system property
+ * [PROJECTS_PROPERTY], and is named `p-<label>-<base36>`. [close] deletes it on a best-effort basis, and `clean`
+ * removes what a close left.
  *
  * A workspace is immutable ([dir] never changes) and may be shared by the methods of one test class; it belongs to that
  * class, which creates it in `@BeforeAll` and closes it in `@AfterAll`.
@@ -60,6 +58,7 @@ public class ProjectWorkspace private constructor(public val dir: Path) : AutoCl
      *
      * @param relativePath a path relative to the workspace directory, with forward slashes.
      * @return the resolved path, under [dir].
+     * @throws java.nio.file.InvalidPathException if [relativePath] is a path the file system refuses.
      */
     public fun resolve(relativePath: String): Path = dir.resolve(relativePath)
 
@@ -122,6 +121,7 @@ public class ProjectWorkspace private constructor(public val dir: Path) : AutoCl
         public const val PROJECTS_PROPERTY: String = "buildframework.testkit.projects"
 
         // A label is one path segment of the workspace's name: a separator in it would leave the projects directory.
+        //language=RegExp
         private val LABEL = Regex("[A-Za-z0-9-]+")
 
         /**
@@ -142,6 +142,8 @@ public class ProjectWorkspace private constructor(public val dir: Path) : AutoCl
          *   workspace's name is in use.
          * @throws IllegalArgumentException if [label] is blank or holds a character outside `A-Z`, `a-z`, `0-9` and `-`;
          *   nothing is created.
+         * @throws java.nio.file.InvalidPathException if [projectsDirectory] is a path the file system refuses; nothing
+         *   is created.
          */
         public fun create(
             label: String,

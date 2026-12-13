@@ -4,6 +4,8 @@ tasks.register("resolutionReport") {
     val outputDirectory = layout.buildDirectory.dir("reports/resolution")
     val reports: Map<String, Provider<List<String>>> = reportedConfigurations.associateWith { name ->
         val incoming = configurations.getByName(name).incoming
+        // A breadth-first walk from the root along the selected dependencies. Each selected component is visited once,
+        // so each of its variants is listed once.
         val variants = incoming.resolutionResult.rootComponent.map { root ->
             val seen = LinkedHashSet<ResolvedComponentResult>()
             val queue = ArrayDeque(listOf(root))
@@ -23,8 +25,10 @@ tasks.register("resolutionReport") {
             }
         }
         val files = incoming.artifacts.resolvedArtifacts.map { artifacts -> artifacts.map { "file\t${it.file.name}" }.sorted() }
+        // One report per configuration: its variant lines, then its file lines.
         variants.zip(files) { v, f -> v + f }
     }
+    // Each configuration's lines are a task input, so the report runs after the tasks that produce what it resolves.
     reports.forEach { (name, lines) -> inputs.property("lines-$name", lines) }
     outputs.dir(outputDirectory)
     doLast {

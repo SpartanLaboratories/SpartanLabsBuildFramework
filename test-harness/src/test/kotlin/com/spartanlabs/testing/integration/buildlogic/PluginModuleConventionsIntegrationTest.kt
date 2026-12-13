@@ -86,6 +86,9 @@ class PluginModuleConventionsIntegrationTest {
     @JUnitTest
     fun `the implementation is published with its jars, POM and module metadata and no signature`() {
         val names = implementationDirectory().fileNames().withoutChecksums()
+        // Maven's name for a file of a timestamped snapshot: sample-plugin-1.0.0-<yyyyMMdd>.<HHmmss>-<build number>,
+        // the build number here 1. Group 1 is what follows it: the classifier, if any, and the extension.
+        //language=RegExp
         val timestamped = Regex("""sample-plugin-1\.0\.0-\d{8}\.\d{6}-1(.+)""")
 
         assertEquals(

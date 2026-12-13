@@ -19,11 +19,9 @@ import org.junit.platform.launcher.LauncherSessionListener
  * system property set.
  *
  * The test runtime classpath holds two slf4j providers, logback's and the one inside the Gradle API jar, so the tests
- * name theirs with the system property `slf4j.provider`. It is set only while slf4j binds, which slf4j does once. As a
- * system property of a `Test` task it would also reach the copies of slf4j in Gradle's test worker and in the Tooling
- * API's implementation, which cannot load logback and print an error, and the Tooling API passes every system property
- * of the test JVM to each nested build. The session opens after the worker's slf4j has bound and before any test class
- * is loaded. `slf4j.internal.verbosity` is `WARN` for the bind, so slf4j does not announce the provider it was given.
+ * name theirs with the system property `slf4j.provider`. It and `slf4j.internal.verbosity`, which is `WARN` so that
+ * slf4j does not announce the provider it was given, are set only while slf4j binds, which slf4j does once, and are
+ * then put back as they were, or removed.
  *
  * Registered in `META-INF/services/org.junit.platform.launcher.LauncherSessionListener`, which `ServiceLoader` reads; a
  * class, since `ServiceLoader` needs a public constructor with no parameters. The internal constructor takes the

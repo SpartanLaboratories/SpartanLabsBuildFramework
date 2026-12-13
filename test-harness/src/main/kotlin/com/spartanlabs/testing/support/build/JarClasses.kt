@@ -35,6 +35,10 @@ public object JarClasses {
                 zip.entries().asSequence()
                     .filter { entry -> !entry.isDirectory && entry.name.endsWith(".class") }
                     .associate { entry ->
+                        // A class file's header is its first eight bytes: the magic number, the minor version and, in
+                        // bytes 6 and 7, the major version as an unsigned 16-bit big-endian number. An entry too short
+                        // to hold them is refused, and `and 0xFF` reads each byte as unsigned, where toInt alone would
+                        // extend the sign of one above 0x7F.
                         val header = zip.getInputStream(entry).use { it.readNBytes(8) }
                         check(header.size == 8) { "${entry.name} is shorter than a class-file header" }
                         entry.name to ((header[6].toInt() and 0xFF) shl 8 or (header[7].toInt() and 0xFF))

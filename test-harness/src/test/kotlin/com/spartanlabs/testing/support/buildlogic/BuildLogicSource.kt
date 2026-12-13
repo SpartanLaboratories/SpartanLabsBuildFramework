@@ -61,6 +61,8 @@ internal object BuildLogicSource {
      * @return success, or a failure: an [IllegalStateException] naming [REPOSITORY_PROPERTY] when [repositoryDirectory]
      *   is `null` (the test was not run through a task that sets it), or the [java.io.IOException] of the copy, as for
      *   a repository without `build-logic/src/main`.
+     * @throws java.nio.file.InvalidPathException if [repositoryDirectory] is a path the file system refuses; nothing is
+     *   copied.
      */
     fun copyInto(
         workspace: ProjectWorkspace,

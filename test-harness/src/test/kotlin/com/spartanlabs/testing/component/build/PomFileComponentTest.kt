@@ -126,6 +126,7 @@ class PomFileComponentTest {
         val pom = PomFile.parse(
             file(
                 "partial.pom",
+                //language=XML
                 "<project><dependencies><dependency><artifactId>a</artifactId></dependency>" +
                     "<dependency><groupId>g</groupId></dependency></dependencies></project>",
             ),
@@ -142,6 +143,7 @@ class PomFileComponentTest {
         val pom = PomFile.parse(
             file(
                 "nested.pom",
+                //language=XML
                 "<project>" +
                     "<dependencyManagement><dependencies><dependency><groupId>g</groupId><artifactId>managed</artifactId>" +
                     "</dependency></dependencies></dependencyManagement>" +
@@ -160,6 +162,7 @@ class PomFileComponentTest {
         val pom = PomFile.parse(
             file(
                 "spaced.pom",
+                //language=XML
                 "<project><dependencies>" +
                     "<dependency><groupId> g </groupId><artifactId> a </artifactId><version> 1.0 </version>" +
                     "<scope> test </scope><optional> true </optional></dependency>" +

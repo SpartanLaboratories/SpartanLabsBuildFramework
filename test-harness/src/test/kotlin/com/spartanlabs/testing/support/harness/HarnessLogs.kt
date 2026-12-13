@@ -41,10 +41,18 @@ internal fun <T> recordingHarnessLogs(block: () -> T): Pair<T, List<ILoggingEven
     }
 }
 
-/** The event's formatted message followed by its stack trace, if it carries one: all the text the event can print. */
+/**
+ * The event's formatted message followed by its stack trace, if it carries one: all the text the event can print.
+ *
+ * @return the message followed by the stack trace, or the message alone when the event carries no throwable.
+ */
 internal fun ILoggingEvent.text(): String = formattedMessage + throwableProxy?.let(ThrowableProxyUtil::asString).orEmpty()
 
-/** Each event's level and formatted message, in order: what a log case asserts of the events it names. */
+/**
+ * Each event's level and formatted message, in order: what a log case asserts of the events it names.
+ *
+ * @return each event's level and formatted message, in the order the events were logged.
+ */
 internal fun List<ILoggingEvent>.levelsAndMessages(): List<Pair<Level, String>> = map { it.level to it.formattedMessage }
 
 private const val HARNESS_LOGGER = "com.spartanlabs.testing.support"

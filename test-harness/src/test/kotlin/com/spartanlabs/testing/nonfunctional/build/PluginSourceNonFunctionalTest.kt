@@ -50,7 +50,7 @@ class PluginSourceNonFunctionalTest {
         if (::workspace.isInitialized) workspace.close()
     }
 
-    // The output of task in the nested build, expected to fail, of sample under the directory name.
+    // Writes sample under the directory name, runs task in its nested build, which must fail, and returns the output.
     private fun failedOutput(name: String, sample: SampleProject, task: String): String {
         workspace.write(sample.under(name)).getOrThrow()
         return NestedBuild(workspace, source, projectDir = workspace.resolve(name)).buildAndFail(task).output

@@ -43,8 +43,9 @@ internal object ConventionSamples {
     /**
      * Sample one, an unpublished Kotlin module named `kotlin-module`: it applies `buildframework.kotlin-jvm`,
      * `buildframework.test-sets` and `buildframework.nested-build-tests` and declares the integration and nonfunctional
-     * sets. It holds one class, a test class in each declared set's package and one in the package of the component
-     * set, which it does not declare, and it reports what `runtimeClasspath` and `testRuntimeClasspath` resolve to.
+     * sets. It holds one main class, `sample.Greeter`, a test class in each declared set's package and one in the
+     * package of the component set, which it does not declare, and it reports what `runtimeClasspath` and
+     * `testRuntimeClasspath` resolve to.
      *
      * @return the sample.
      */
@@ -72,8 +73,8 @@ internal object ConventionSamples {
      * Sample two, a Gradle plugin module named `sample-plugin` in the group `sample.conventions` at `1.0.0-SNAPSHOT`: it
      * applies `buildframework.plugin-module` and `buildframework.publication` and registers one plugin,
      * `sample.conventions.greeter`. It holds the plugin's documented class and the two files the publication's Dokka
-     * theme reads from the root project directory, as placeholders. It holds no detekt baseline: the file does not exist
-     * in the repository yet either.
+     * theme copies from the root project directory, as placeholders. It holds no detekt baseline: the file does not
+     * exist in the repository yet either.
      *
      * @return the sample.
      */
@@ -90,8 +91,8 @@ internal object ConventionSamples {
 
     // The default properties of a sample and the entries of the repository's root gradle.properties that the
     // conventions read.
-    //language=Properties
     private const val GRADLE_PROPERTIES: String =
+        //language=Properties
         SampleProject.GRADLE_PROPERTIES +
             "kotlin.stdlib.default.dependency=false\n" +
             "org.jetbrains.dokka.experimental.gradle.pluginMode=V2Enabled\n" +

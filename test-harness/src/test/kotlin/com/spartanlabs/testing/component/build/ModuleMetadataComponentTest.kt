@@ -91,7 +91,9 @@ class ModuleMetadataComponentTest {
         ).getOrThrow()
 
     // A metadata file whose one variant, v, holds these JSON members besides its name.
-    private fun variantWith(members: String): Path = file("{ \"variants\": [{ \"name\": \"v\", $members }] }")
+    private fun variantWith(members: String): Path =
+        //language=JSON
+        file("{ \"variants\": [{ \"name\": \"v\", $members }] }")
 
     // parse fails for metadataFile with an IllegalArgumentException that names the entry, the file and the missing key.
     private fun assertMissing(metadataFile: Path, entry: String, key: String) {
@@ -99,6 +101,7 @@ class ModuleMetadataComponentTest {
         assertEquals("$entry in $metadataFile has no '$key'", failure.message)
     }
 
+    //region a well-formed file
     @JUnitTest
     fun `the variants are read in file order`() {
         assertEquals(listOf("apiElements", "runtimeElements", "bare"), metadata().variants.map { it.name })
@@ -192,7 +195,9 @@ class ModuleMetadataComponentTest {
     fun `the attribute constant is Gradle's name`() {
         assertEquals("org.gradle.jvm.version", ModuleMetadata.JVM_VERSION_ATTRIBUTE)
     }
+    //endregion
 
+    //region failures
     @JUnitTest
     fun `a missing file is a failure`() {
         assertTrue(ModuleMetadata.parse(directory.resolve("missing.module")).isFailure)
@@ -233,7 +238,9 @@ class ModuleMetadataComponentTest {
         assertMissing(variantWith("\"dependencyConstraints\": [{ \"group\": \"g\" }]"), "A dependency constraint of variant 'v'", "module")
         assertMissing(variantWith("\"files\": [{ \"url\": \"a.jar\" }]"), "A file of variant 'v'", "name")
     }
+    //endregion
 
+    //region values of an unexpected JSON type
     @JUnitTest
     fun `a field that is not an array and an element that is not an object give no entry`() {
         val variant = ModuleMetadata.parse(variantWith("\"capabilities\": \"c\", \"files\": [\"a.jar\"]")).getOrThrow()
@@ -263,6 +270,7 @@ class ModuleMetadataComponentTest {
     fun `jvmVersion converts a number with toInt and fails for a quoted one`() {
         val metadata = ModuleMetadata.parse(
             file(
+                //language=JSON
                 "{ \"variants\": [" +
                     "{ \"name\": \"decimal\", \"attributes\": { \"org.gradle.jvm.version\": 17.0 } }, " +
                     "{ \"name\": \"wide\", \"attributes\": { \"org.gradle.jvm.version\": 4294967313 } }, " +
@@ -298,7 +306,9 @@ class ModuleMetadataComponentTest {
             "name",
         )
     }
+    //endregion
 
+    //region logging
     @JUnitTest
     fun `parsing logs the variant count and a failure with its exception`() {
         val (_, parsed) = recordingHarnessLogs { metadata() }
@@ -312,4 +322,5 @@ class ModuleMetadataComponentTest {
         assertEquals(listOf(Level.WARN to "could not parse $missing"), failed.levelsAndMessages())
         assertNotNull(failed.single().throwableProxy)
     }
+    //endregion
 }

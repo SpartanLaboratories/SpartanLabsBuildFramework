@@ -38,6 +38,7 @@ class TestSetsGatingTest {
         val declarations = repository.resolve("test-harness/build.gradle.kts").readText()
             .substringAfter("testSets {")
             .substringBefore("}")
+        //language=RegExp
         val declared = Regex("""TestSet\.([A-Z0-9]+)""").findAll(declarations)
             .map { it.groupValues[1].lowercase() }
             .sorted()

@@ -133,6 +133,7 @@ class NestedBuildNonFunctionalTest {
         const val KEPT_VALUE = "harness-kept-value-3T"
 
         // The second line a nested build logs; its duration varies.
+        //language=RegExp
         val FINISHED = Regex("nested build in .+ finished in \\d+ ms: printProperties")
 
         //language=kotlin

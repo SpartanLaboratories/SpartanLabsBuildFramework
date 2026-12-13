@@ -21,9 +21,9 @@ private val log = KotlinLogging.logger {}
 /**
  * Runs nested Gradle builds of a [ProjectWorkspace] through Gradle TestKit.
  *
- * A nested build runs on the Gradle of the build that runs the test (no version is ever set, so nothing is downloaded)
- * and its daemon starts on the JVM that runs the test. It runs in the project directory given: the workspace directory
- * by default, or a build below it when one workspace holds several.
+ * A nested build runs on the Gradle of the build that runs the test (no version is ever set, so no Gradle distribution
+ * is downloaded for it) and its daemon starts on the JVM that runs the test. It runs in the project directory given:
+ * the workspace directory by default, or a build below it when one workspace holds several.
  *
  * The TestKit directory, which is also the nested builds' Gradle user home, is the one the system property
  * [TESTKIT_HOME_PROPERTY] names: one directory for the whole outer build, set by `buildframework.nested-build-tests` on
@@ -38,7 +38,7 @@ private val log = KotlinLogging.logger {}
  * `GRADLE_OPTS`) reach the nested build unchanged.
  *
  * An instance is not thread-safe and is not meant to be shared between threads; the tasks that start nested builds run
- * one at a time, under the build's single-permit lock.
+ * one at a time.
  *
  * @param workspace the workspace that holds the build or builds; its directory is the default project directory.
  * @param injectPluginClasspath whether the runner gets `GradleRunner.withPluginClasspath()`, which reads the
@@ -107,6 +107,8 @@ public class NestedBuild(
      * @return the build's result.
      * @throws org.gradle.testkit.runner.UnexpectedBuildFailure if the build fails; its message holds the full output,
      *   and it is the failure of the calling test.
+     * @throws org.gradle.testkit.runner.InvalidPluginMetadataException if the plugin classpath is injected and the test
+     *   classpath holds no plugin-under-test metadata.
      */
     public fun build(vararg args: String): BuildResult = timed(args) { runner(*args).build() }
 
@@ -118,6 +120,8 @@ public class NestedBuild(
      * @return the build's result.
      * @throws org.gradle.testkit.runner.UnexpectedBuildSuccess if the build succeeds; its message holds the full output,
      *   and it is the failure of the calling test.
+     * @throws org.gradle.testkit.runner.InvalidPluginMetadataException if the plugin classpath is injected and the test
+     *   classpath holds no plugin-under-test metadata.
      */
     public fun buildAndFail(vararg args: String): BuildResult = timed(args) { runner(*args).buildAndFail() }
 
@@ -127,6 +131,8 @@ public class NestedBuild(
      *
      * @param args the Gradle command-line arguments.
      * @return the build's result, whatever its outcome.
+     * @throws org.gradle.testkit.runner.InvalidPluginMetadataException if the plugin classpath is injected and the test
+     *   classpath holds no plugin-under-test metadata.
      */
     public fun run(vararg args: String): BuildResult = timed(args) { runner(*args).run() }
 
@@ -136,6 +142,7 @@ public class NestedBuild(
         log.info { "nested build in $projectDir: $command" }
         val startedAt = System.nanoTime()
         return runCatching(start)
+            // System.nanoTime counts nanoseconds, 1_000_000 to the millisecond.
             .onSuccess { log.info { "nested build in $projectDir finished in ${(System.nanoTime() - startedAt) / 1_000_000} ms: $command" } }
             .onFailure { log.warn(it) { "nested build in $projectDir threw: $command" } }
             .getOrThrow()
@@ -155,7 +162,7 @@ public class NestedBuild(
 
         /**
          * The environment a nested build receives: [source] without every variable whose name starts with
-         * [SCRUBBED_ENVIRONMENT_PREFIX], compared without regard to ASCII case. [source] is not changed.
+         * [SCRUBBED_ENVIRONMENT_PREFIX], compared without regard to letter case. [source] is not changed.
          *
          * @param source the environment to scrub; the process environment by default.
          * @return the scrubbed copy, as a new read-only map.

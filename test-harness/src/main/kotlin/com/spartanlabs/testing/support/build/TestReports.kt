@@ -42,7 +42,9 @@ public object TestReports {
      *   the workspace's root.
      * @return the class names, as a read-only set, empty when the report directory is absent or holds no report (a task
      *   that ran nothing may leave no directory); or a failure carrying the [java.io.IOException] of a report that
-     *   could not be read or the [org.xml.sax.SAXException] of one that is malformed or declares a DOCTYPE.
+     *   could not be read, the [org.xml.sax.SAXException] of one that is malformed or declares a DOCTYPE, or the
+     *   [javax.xml.parsers.ParserConfigurationException] of an XML parser that could not be configured.
+     * @throws java.nio.file.InvalidPathException if [taskName] or [projectDir] makes a path the file system refuses.
      */
     public fun resultClasses(workspace: ProjectWorkspace, taskName: String, projectDir: String = ""): Result<Set<String>> =
         resultClasses(
@@ -58,8 +60,9 @@ public object TestReports {
      *
      * @param reportDir a test task's report directory, `build/test-results/<taskName>` of its project.
      * @return the class names, as a read-only set, empty when [reportDir] is not a directory or holds no report; or a
-     *   failure carrying the [java.io.IOException] of a report that could not be read or the
-     *   [org.xml.sax.SAXException] of one that is malformed or declares a DOCTYPE.
+     *   failure carrying the [java.io.IOException] of a report that could not be read, the
+     *   [org.xml.sax.SAXException] of one that is malformed or declares a DOCTYPE, or the
+     *   [javax.xml.parsers.ParserConfigurationException] of an XML parser that could not be configured.
      */
     public fun resultClasses(reportDir: Path): Result<Set<String>> =
         runCatching {

@@ -194,6 +194,7 @@ class SampleProjectDeterministicTest {
     @JUnitTest
     fun `the settings of the injected source are exactly the two sections and the root name`() {
         assertEquals(
+            //language=kotlin
             """
             pluginManagement {
                 repositories {
@@ -217,6 +218,7 @@ class SampleProjectDeterministicTest {
     @JUnitTest
     fun `plugin management statements come first and includes follow the root name`() {
         assertEquals(
+            //language=kotlin
             """
             pluginManagement {
                 includeBuild("build-logic")
@@ -259,6 +261,7 @@ class SampleProjectDeterministicTest {
     @JUnitTest
     fun `the settings of the published source hold its repositories in both sections`() {
         assertEquals(
+            //language=kotlin
             """
             pluginManagement {
                 repositories {

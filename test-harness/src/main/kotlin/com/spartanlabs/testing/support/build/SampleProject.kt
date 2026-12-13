@@ -12,6 +12,7 @@ package com.spartanlabs.testing.support.build
  */
 public class SampleProject private constructor(public val files: Map<String, String>) {
 
+    //region changed copies
     /**
      * Returns a copy of this sample with [relativePath] set to [content], replacing a file already at that path. This
      * sample is unchanged.
@@ -100,9 +101,11 @@ public class SampleProject private constructor(public val files: Map<String, Str
         return withFile(ResolutionReport.SCRIPT_FILE, ResolutionReport.script)
             .withFile(buildScript, script + "\n" + ResolutionReport.applyStatement(configurations))
     }
+    //endregion
 
     /** The starting point of every sample, the factories and the names of the files they write. */
     public companion object {
+        //region constants
         /** A sample that holds no file yet. */
         public val EMPTY: SampleProject = SampleProject(emptyMap())
 
@@ -121,22 +124,25 @@ public class SampleProject private constructor(public val files: Map<String, Str
          * Kotlin daemon of its own; the daemon's heap capped at 2 GB and its Metaspace at 1 GB. It holds nothing about
          * the JDK: a nested build runs on the JVM that runs the test.
          */
-        //language=Properties
         public const val GRADLE_PROPERTIES: String =
+            //language=Properties
             "org.gradle.configuration-cache=true\n" +
                 "org.gradle.vfs.watch=false\n" +
                 "kotlin.compiler.execution.strategy=in-process\n" +
                 "org.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=1g\n"
 
         // A Windows drive prefix, as in C:/dir, makes a path absolute there.
+        //language=RegExp
         private val DRIVE_PREFIX = Regex("^[A-Za-z]:")
 
         // The names Windows keeps for devices, in any case, alone or before an extension: CON, PRN, AUX, NUL, COM0 to
         // COM9 and LPT0 to LPT9, and COM and LPT followed by a superscript 1, 2 or 3.
+        //language=RegExp
         private val DEVICE_NAME = Regex("(?i)(CON|PRN|AUX|NUL|COM[0-9¹²³]|LPT[0-9¹²³])")
 
         // One path segment that is also a Gradle project name: no separator, no ':', no leading or trailing dot (so
         // neither '.', '..' nor '.gradle', and no name Windows would write without its last dot).
+        //language=RegExp
         private val MODULE_NAME = Regex("[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9_-])?")
 
         // The directory of a build's own build logic. Gradle refuses a project of this name; of a name that differs in
@@ -145,7 +151,9 @@ public class SampleProject private constructor(public val files: Map<String, Str
         private const val BUILD_LOGIC_DIRECTORY = "buildSrc"
 
         private const val INDENT = "    "
+        //endregion
 
+        //region factories
         /**
          * The text of a sample's `settings.gradle.kts`: a `pluginManagement` and a `dependencyResolutionManagement`
          * section that both hold the repositories of [source], the root project's name and one `include` per entry of
@@ -259,7 +267,9 @@ public class SampleProject private constructor(public val files: Map<String, Str
                 ) + modules.mapKeys { (module, _) -> "$module/$BUILD_SCRIPT_FILE" },
             )
         }
+        //endregion
 
+        //region rendering and validation
         // Each statement's lines at the given depth; an empty line stays empty.
         private fun StringBuilder.appendIndented(statements: List<String>, depth: Int) {
             statements.flatMap { it.lines() }.forEach { line ->
@@ -280,5 +290,6 @@ public class SampleProject private constructor(public val files: Map<String, Str
                 "$subject holds a name Windows keeps for a device: '$path'"
             }
         }
+        //endregion
     }
 }

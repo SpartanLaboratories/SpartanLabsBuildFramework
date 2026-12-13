@@ -55,6 +55,7 @@ public data class FileRepository(val name: String, val url: URI, val groups: Set
         "maven { name = ${kotlinString(name)}; url = uri(${kotlinString(url.toString())}) }"
 
     private companion object {
+        //language=RegExp
         val NAME = Regex("[A-Za-z][A-Za-z0-9_.-]*")
     }
 }

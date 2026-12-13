@@ -54,12 +54,14 @@ class ProjectWorkspaceComponentTest {
     private fun workspace(label: String = "sample"): ProjectWorkspace =
         ProjectWorkspace.create(label, projects.toString(), random).getOrThrow()
 
+    //region create
     @JUnitTest
     fun `create makes a directory named for the label under the projects directory`() {
         val workspace = workspace("sample")
 
         assertTrue(Files.isDirectory(workspace.dir))
         assertEquals(projects, workspace.dir.parent)
+        //language=RegExp
         assertTrue(Regex("p-sample-[0-9a-z]{8}").matches(workspace.dir.fileName.toString()), workspace.dir.toString())
     }
 
@@ -68,6 +70,7 @@ class ProjectWorkspaceComponentTest {
         val first = ProjectWorkspace.create("Ab-9-x", projects.resolve("one").toString(), Random(SEED)).getOrThrow()
         val second = ProjectWorkspace.create("Ab-9-x", projects.resolve("two").toString(), Random(SEED)).getOrThrow()
 
+        //language=RegExp
         assertTrue(Regex("p-Ab-9-x-[0-9a-z]{8}").matches(first.dir.fileName.toString()), first.dir.toString())
         assertEquals(first.dir.fileName, second.dir.fileName)
     }
@@ -140,7 +143,9 @@ class ProjectWorkspaceComponentTest {
     fun `the projects property is buildframework_testkit_projects`() {
         assertEquals("buildframework.testkit.projects", ProjectWorkspace.PROJECTS_PROPERTY)
     }
+    //endregion
 
+    //region write and resolve
     @JUnitTest
     fun `write writes every file with its parent directories`() {
         val workspace = workspace()
@@ -230,7 +235,9 @@ class ProjectWorkspaceComponentTest {
         assertFalse(Files.exists(resolved))
         assertEquals(emptyList(), Files.list(workspace.dir).use { entries -> entries.toList() })
     }
+    //endregion
 
+    //region close
     @JUnitTest
     fun `close deletes the directory with its contents and a second close does not throw`() {
         val workspace = workspace()
@@ -289,7 +296,9 @@ class ProjectWorkspaceComponentTest {
             events.levelsAndMessages(),
         )
     }
+    //endregion
 
+    //region the log of create and write
     @JUnitTest
     fun `create and write log what they did and their failures with the exception`() {
         val (workspace, created) = recordingHarnessLogs { workspace() }
@@ -307,6 +316,7 @@ class ProjectWorkspaceComponentTest {
         assertEquals(listOf(Level.WARN to "could not create a TestKit project labelled sample"), createFailed.levelsAndMessages())
         assertNotNull(createFailed.single().throwableProxy)
     }
+    //endregion
 
     private companion object {
         const val SEED = 7

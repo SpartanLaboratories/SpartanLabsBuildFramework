@@ -21,6 +21,10 @@ private val log = KotlinLogging.logger {}
  * `variant<TAB>project|module<TAB>group:name:version<TAB>variant name<TAB>capabilities (;-separated)<TAB>attributes
  * (k=v;...)` line per selected variant and one `file<TAB>name` line per resolved file. Immutable once read.
  *
+ * The file is read as UTF-8, and one that is not UTF-8 is a failure of [read]. No field is escaped: a `;` in a
+ * capability or in an attribute's value splits it in two, an attribute is split at its first `=`, so its value keeps a
+ * later one, and a tab in the attributes, the last field, stays in their text.
+ *
  * @property variants the selected variants, in file order; a read-only list.
  * @property files the resolved file names, in file order; a read-only list.
  */
@@ -73,6 +77,7 @@ public class ResolutionReport private constructor(public val variants: List<Reso
          */
         public fun applyStatement(configurations: List<String>): String {
             require(configurations.isNotEmpty()) { "A resolution report needs at least one configuration" }
+            //language=kotlin
             return "extra[\"resolutionReport.configurations\"] =\n" +
                 "    listOf(${configurations.joinToString(", ") { kotlinString(it) }})\n" +
                 "apply(from = rootProject.file(${kotlinString(SCRIPT_FILE)}))\n"
@@ -88,6 +93,8 @@ public class ResolutionReport private constructor(public val variants: List<Reso
          * @param configuration the configuration name, for example `testRuntimeClasspath`.
          * @return the report, or a failure: an [IllegalStateException] when the file is missing, a line has an unknown
          *   kind or a `variant` or `file` line is short, or the [java.io.IOException] of reading the file.
+         * @throws java.nio.file.InvalidPathException if [projectDir] or [configuration] makes a path the file system
+         *   refuses.
          */
         public fun read(workspace: ProjectWorkspace, projectDir: String, configuration: String): Result<ResolutionReport> {
             val relativePath = "build/reports/resolution/$configuration.tsv"
@@ -107,7 +114,7 @@ public class ResolutionReport private constructor(public val variants: List<Reso
             val variants = ArrayList<ResolvedVariant>()
             val files = ArrayList<String>()
             lines.filter { it.isNotBlank() }.forEach { line ->
-                // limit = 6, so an empty capabilities field survives and the attributes keep their own text.
+                // limit = 6, so a tab in the attributes, the last field, stays in their text.
                 val fields = line.split("\t", limit = 6)
                 when (fields[0]) {
                     "variant" -> {
