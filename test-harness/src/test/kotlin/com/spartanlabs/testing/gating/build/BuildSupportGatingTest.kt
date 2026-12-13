@@ -1,0 +1,189 @@
+package com.spartanlabs.testing.gating.build
+
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
+import com.spartanlabs.testing.support.build.FileRepository
+import com.spartanlabs.testing.support.build.JarClasses
+import com.spartanlabs.testing.support.build.ModuleMetadata
+import com.spartanlabs.testing.support.build.NestedBuild
+import com.spartanlabs.testing.support.build.PluginSource
+import com.spartanlabs.testing.support.build.PomFile
+import com.spartanlabs.testing.support.build.ProjectWorkspace
+import com.spartanlabs.testing.support.build.ResolutionReport
+import com.spartanlabs.testing.support.build.SampleProject
+import com.spartanlabs.testing.support.build.TestReports
+import com.spartanlabs.testing.support.build.ThrowawayPgpKey
+import com.spartanlabs.testing.support.build.kotlinString
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.net.URI
+import java.nio.file.Files
+import java.nio.file.Path
+import java.security.SecureRandom
+import java.time.Instant
+import java.time.LocalDateTime
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+// 3.2 Kotlin
+// 3.2.1 Standard library
+import kotlin.random.Random
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import org.junit.jupiter.api.io.TempDir
+import org.junit.jupiter.api.Test as JUnitTest
+//endregion
+
+/**
+ * Gating tests - one check of each part of the harness, over a temporary directory, starting no build and with every
+ * input from outside the test given by the test: the Kotlin quoting, a file repository's statement, the plugin requests
+ * of both plugin sources, a single-project sample's files, a workspace that writes a sample and closes, a nested
+ * build's runner, a throwaway key and its property form, and the five readers, each on the smallest file it parses.
+ */
+class BuildSupportGatingTest {
+
+    @TempDir lateinit var projects: Path
+
+    private val random = Random(0)
+
+    private fun workspace(): ProjectWorkspace = ProjectWorkspace.create("gate", projects.toString(), random).getOrThrow()
+
+    @JUnitTest
+    fun `kotlinString quotes and escapes a text`() {
+        assertEquals("\"a\\\"b\\\$c\"", kotlinString("a\"b\$c"))
+    }
+
+    @JUnitTest
+    fun `a file repository renders its maven statement`() {
+        assertEquals(
+            "maven { name = \"local\"; url = uri(\"file:///gate/repository/\") }",
+            FileRepository("local", URI("file:///gate/repository/"), setOf("g")).mavenStatement(),
+        )
+    }
+
+    @JUnitTest
+    fun `the injected source requests a plugin by its id and the published one at its version`() {
+        val published = PluginSource.Published(listOf(FileRepository("local", URI("file:///gate/repository/"), setOf("g"))), "1.0")
+
+        assertEquals("id(\"a.b\")", PluginSource.Injected.pluginRequest("a.b"))
+        assertEquals("id(\"a.b\") version \"1.0\"", published.pluginRequest("a.b"))
+    }
+
+    @JUnitTest
+    fun `a single-project sample holds its settings, build script and Gradle properties`() {
+        assertEquals(
+            setOf("settings.gradle.kts", "build.gradle.kts", "gradle.properties"),
+            SampleProject.singleProject(PluginSource.Injected, "sample", "").files.keys,
+        )
+    }
+
+    @JUnitTest
+    fun `a workspace writes a sample and closes`() {
+        val workspace = workspace()
+
+        workspace.write(SampleProject.EMPTY.withFile("a.txt", "text")).getOrThrow()
+        assertEquals("text", Files.readString(workspace.resolve("a.txt")))
+
+        workspace.close()
+        assertFalse(Files.exists(workspace.dir))
+    }
+
+    @JUnitTest
+    fun `a nested build's runner has the workspace directory and the arguments`() {
+        workspace().use { workspace ->
+            val runner = NestedBuild(
+                workspace,
+                injectPluginClasspath = false,
+                testKitDirectory = null,
+                environment = mapOf("PATH" to "path"),
+            ).runner("help")
+
+            assertEquals(workspace.dir.toFile(), runner.projectDir)
+            assertEquals(listOf("help"), runner.arguments)
+        }
+    }
+
+    @JUnitTest
+    fun `a throwaway key is an armoured block that becomes a one-line property value`() {
+        val key = ThrowawayPgpKey.generate("gate", CREATED, SecureRandom.getInstance("SHA1PRNG").apply { setSeed(byteArrayOf(1)) })
+            .getOrThrow()
+
+        assertTrue(key.startsWith("-----BEGIN PGP PRIVATE KEY BLOCK-----"), key.lineSequence().first())
+        assertFalse('\n' in ThrowawayPgpKey.asPropertyValue(key))
+    }
+
+    @JUnitTest
+    fun `module metadata parses a variant's JVM version`() {
+        val file = Files.writeString(
+            projects.resolve("sample.module"),
+            //language=JSON
+            """{ "variants": [{ "name": "apiElements", "attributes": { "org.gradle.jvm.version": 17 } }] }""",
+        )
+
+        assertEquals(17, ModuleMetadata.parse(file).getOrThrow().jvmVersion("apiElements").getOrThrow())
+    }
+
+    @JUnitTest
+    fun `a POM's text and dependencies are read`() {
+        val file = Files.writeString(
+            projects.resolve("sample.pom"),
+            //language=XML
+            "<project><name>sample</name><dependencies><dependency><groupId>g</groupId><artifactId>a</artifactId>" +
+                "<version>1.0</version></dependency></dependencies></project>",
+        )
+        val pom = PomFile.parse(file).getOrThrow()
+
+        assertEquals("sample", pom.text("name"))
+        assertEquals(listOf("g:a:1.0"), pom.dependencies().map { "${it.groupId}:${it.artifactId}:${it.version}" })
+    }
+
+    @JUnitTest
+    fun `test reports give their class names`() {
+        Files.writeString(
+            projects.resolve("TEST-x.xml"),
+            //language=XML
+            """<testsuite><testcase classname="a.B" name="t"/></testsuite>""",
+        )
+
+        assertEquals(setOf("a.B"), TestReports.resultClasses(projects).getOrThrow())
+    }
+
+    @JUnitTest
+    fun `a jar's class entry gives its major version`() {
+        val jar = projects.resolve("sample.jar")
+        ZipOutputStream(Files.newOutputStream(jar)).use { zip ->
+            zip.putNextEntry(ZipEntry("a/B.class").apply { timeLocal = LocalDateTime.of(2000, 1, 1, 0, 0) })
+            zip.write(byteArrayOf(0xCA.toByte(), 0xFE.toByte(), 0xBA.toByte(), 0xBE.toByte(), 0, 0, 0, 65))
+            zip.closeEntry()
+        }
+
+        assertEquals(mapOf("a/B.class" to 65), JarClasses.majors(jar).getOrThrow())
+    }
+
+    @JUnitTest
+    fun `a resolution report is read from the workspace`() {
+        workspace().use { workspace ->
+            workspace.write(
+                SampleProject.EMPTY.withFile(
+                    "build/reports/resolution/compileClasspath.tsv",
+                    "variant\tmodule\tg:m:1.0\tapiElements\t\tk=v\nfile\tm-1.0.jar\n",
+                ),
+            ).getOrThrow()
+
+            val report = ResolutionReport.read(workspace, "", "compileClasspath").getOrThrow()
+
+            assertEquals(listOf("g:m:1.0"), report.variants.map { it.module })
+            assertEquals(listOf("m-1.0.jar"), report.files)
+        }
+    }
+
+    private companion object {
+        val CREATED: Instant = Instant.parse("2026-01-01T00:00:00Z")
+    }
+}

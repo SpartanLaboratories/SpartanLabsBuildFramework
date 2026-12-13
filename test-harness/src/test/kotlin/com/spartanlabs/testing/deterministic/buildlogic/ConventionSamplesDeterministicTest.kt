@@ -1,0 +1,86 @@
+package com.spartanlabs.testing.deterministic.buildlogic
+
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
+import com.spartanlabs.testing.support.buildlogic.ConventionSamples
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import org.junit.jupiter.api.Test as JUnitTest
+//endregion
+
+/**
+ * Deterministic tests - the convention samples' files: each sample holds exactly its files, the settings name the root
+ * project given, the classes of sample one's two declared sets check the TestKit properties and its component class
+ * does not, and no sample's `gradle.properties` names a JDK.
+ */
+class ConventionSamplesDeterministicTest {
+
+    @JUnitTest
+    fun `the Kotlin module sample holds exactly its files`() {
+        assertEquals(
+            setOf(
+                "settings.gradle.kts",
+                "gradle.properties",
+                "build.gradle.kts",
+                "resolution-report.gradle.kts",
+                "src/main/kotlin/sample/Greeter.kt",
+                "$TEST_SOURCES/integration/sample/GreeterIntegrationTest.kt",
+                "$TEST_SOURCES/nonfunctional/sample/GreeterNonFunctionalTest.kt",
+                "$TEST_SOURCES/component/sample/GreeterComponentTest.kt",
+            ),
+            ConventionSamples.kotlinModule().files.keys,
+        )
+    }
+
+    @JUnitTest
+    fun `the plugin module sample holds exactly its files`() {
+        assertEquals(
+            setOf(
+                "settings.gradle.kts",
+                "gradle.properties",
+                "build.gradle.kts",
+                "src/main/kotlin/sample/conventions/GreeterPlugin.kt",
+                "docs/dokka/styles/dokka-styles.css",
+                "docs/brand/spartan-laboratories-logo.png",
+            ),
+            ConventionSamples.pluginModule().files.keys,
+        )
+    }
+
+    @JUnitTest
+    fun `the settings name the root project given`() {
+        val settings = ConventionSamples.settings("x")
+
+        assertTrue("rootProject.name = \"x\"\n" in settings, settings)
+    }
+
+    @JUnitTest
+    fun `the classes of the two declared sets check the TestKit properties and the component class does not`() {
+        val files = ConventionSamples.kotlinModule().files
+
+        listOf("integration/sample/GreeterIntegrationTest.kt", "nonfunctional/sample/GreeterNonFunctionalTest.kt").forEach { path ->
+            val text = files.getValue("$TEST_SOURCES/$path")
+            assertTrue("fun theNestedBuildPropertiesAreSet()" in text, text)
+            assertTrue("\"buildframework.testkit.home\"" in text, text)
+            assertTrue("\"buildframework.testkit.projects\"" in text, text)
+        }
+        assertFalse("theNestedBuildPropertiesAreSet" in files.getValue("$TEST_SOURCES/component/sample/GreeterComponentTest.kt"))
+    }
+
+    @JUnitTest
+    fun `no sample's Gradle properties name a JDK`() {
+        listOf(ConventionSamples.kotlinModule(), ConventionSamples.pluginModule()).forEach { sample ->
+            val properties = sample.files.getValue("gradle.properties")
+            listOf("java.home", "toolchain", "installations").forEach { word -> assertFalse(word in properties, properties) }
+        }
+    }
+
+    private companion object {
+        const val TEST_SOURCES = "src/test/kotlin/com/spartanlabs/testing"
+    }
+}
