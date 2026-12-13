@@ -257,7 +257,8 @@ reference](https://docs.github.com/en/actions/reference/runners/github-hosted-ru
   24.04 image, which `ubuntu-latest` no longer is.
 - The log of a job with `actions/setup-java` at 21 reads `Resolved Java 21.0.13+2 from tool-cache`, then `Setting Java
   21.0.13+2 as the default`, and sets `JAVA_HOME` to the tool-cache path; the step took under one second. A job that
-  omitted the step would run Gradle, the test tasks and the nested builds on 25.
+  omitted the step would start Gradle on 25. The JDK 21 toolchain, on which the conventions compile and run the tests
+  and their nested builds, would then depend on Gradle detecting the image's own 21, which is not established.
 - Hardware for a public repository: 4 vCPU, 16 GB memory, 14 GB SSD; "Use of the standard GitHub-hosted runners is free
   and unlimited on public repositories." (Private repositories get 2 vCPU and 8 GB.) The 1.1 GB TestKit home fits the
   disk.
