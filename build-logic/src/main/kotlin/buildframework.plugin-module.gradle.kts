@@ -50,10 +50,15 @@ java {
 dependencies { compileOnly("org.jetbrains.kotlin:kotlin-stdlib:$embeddedKotlinVersion") }
 //endregion
 
+//region the public API
+// What carries the framework's opt-in marker is no promise, so the dump leaves it out and a change to it fails no check.
+apiValidation { nonPublicMarkers.add(RepositoryBuild.EXPERIMENTAL_MARKER) }
+//endregion
+
 //region static analysis
 detekt {
-    // The baseline holds only the overrides; detekt's default rule set stays under it. The file arrives with build-base,
-    // and detekt fails a run on a listed file that does not exist.
+    // The baseline holds only the overrides; detekt's default rule set stays under it. The file is a resource of
+    // build-base, and detekt fails a run on a listed file that does not exist.
     buildUponDefaultConfig = true
     config.setFrom(isolated.rootProject.projectDirectory.file(RepositoryBuild.DETEKT_BASELINE_PATH))
 }

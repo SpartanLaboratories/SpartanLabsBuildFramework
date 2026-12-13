@@ -26,6 +26,12 @@ object RepositoryBuild {
      * exist.
      */
     const val DETEKT_BASELINE_PATH: String = "build-base/src/main/resources/META-INF/spartanlabs/detekt-baseline.yml"
+
+    /**
+     * The framework's own opt-in marker, declared in `build-base`: what it marks may change in a minor release, so the
+     * binary-compatibility validator leaves it out of every plugin module's API dump.
+     */
+    const val EXPERIMENTAL_MARKER: String = "com.spartanlabs.build.ExperimentalSpartanBuildApi"
     //endregion
 
     //region publication and API reference

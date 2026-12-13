@@ -38,8 +38,9 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Component tests - `buildframework.plugin-module` applied by id to an in-memory project: the four plugins, Kotlin 2.4
  * for Java 17 on the JDK 21 toolchain in explicit API mode, the API check and detekt's per-compilation tasks on `check`,
- * detekt's baseline under the root project directory, in a subproject too, the standard library as compileOnly at
- * Gradle's embedded version, and one evaluation of the whole project.
+ * the framework's opt-in marker kept out of the API dump, detekt's baseline under the root project directory, in a
+ * subproject too, the standard library as compileOnly at Gradle's embedded version, and one evaluation of the whole
+ * project.
  */
 class PluginModuleConventionComponentTest {
 
@@ -99,6 +100,14 @@ class PluginModuleConventionComponentTest {
         assertNotNull(project.extensions.findByType(ApiValidationExtension::class.java))
         assertTrue(project.tasks.names.containsAll(listOf("apiBuild", "apiCheck", "apiDump")))
         assertTrue("apiCheck" in project.checkDependencies())
+    }
+
+    @JUnitTest
+    fun `what carries the framework's opt-in marker is left out of the API dump`() {
+        assertEquals(
+            setOf("com.spartanlabs.build.ExperimentalSpartanBuildApi"),
+            project().extensions.getByType(ApiValidationExtension::class.java).nonPublicMarkers,
+        )
     }
 
     @JUnitTest

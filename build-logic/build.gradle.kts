@@ -146,11 +146,12 @@ registerBuildLogicTestSetTask(
 ).configure { readsRepositoryFiles() }
 registerBuildLogicTestSetTask(
     "component",
-    "Component - each convention applied by id to an in-memory project, and the test JVM's environment.",
+    "Component - each convention applied by id to an in-memory project, the task that generates a plugin module's " +
+        "versions, and the test JVM's environment.",
 )
 registerBuildLogicTestSetTask(
     "deterministic",
-    "Deterministic - pure checks of the test sets and their selection.",
+    "Deterministic - pure checks of the test sets, their selection and the catalog helpers.",
 )
 
 // `test` runs the three sets and is on `check`. It fails on an empty run too.
