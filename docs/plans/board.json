@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-13T12:20:49Z",
+  "generated": "2026-12-13T22:29:14Z",
   "asOf": "2026-12-13",
   "tree": {
-    "ref": "feat/issue-5-ci",
-    "sha": "c3257a1"
+    "ref": "feat/issue-6-base-plugin",
+    "sha": "3eb8652"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -40,7 +40,7 @@
       "name": "Base plugin",
       "slot": 3,
       "top": "Base plugin",
-      "status": "planned",
+      "status": "built",
       "board": null
     },
     {
@@ -122,9 +122,9 @@
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "2 of 12 units landed; #5 in progress; #6 up next.",
+      "detail": "3 of 12 units landed; #6 in progress; #7 up next.",
       "since": "2026-12-06T23:41:43Z",
-      "updated": "2026-12-13T09:34:22Z",
+      "updated": "2026-12-13T16:31:08Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -132,13 +132,13 @@
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 2,
+        "landed": 3,
         "total": 12
       },
       "active": false,
       "chain": {
         "total": 12,
-        "landed": 2,
+        "landed": 3,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -146,15 +146,19 @@
         "done": false,
         "current": [
           {
-            "issue": 5,
-            "slug": "ci",
+            "issue": 6,
+            "slug": "base-plugin",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 6,
-          "slug": "base-plugin",
-          "blockedBy": []
+          "issue": 7,
+          "slug": "jvm-library-plugin",
+          "blockedBy": [
+            {
+              "issue": 6
+            }
+          ]
         },
         "units": [
           {
@@ -173,13 +177,13 @@
             "n": 3,
             "issue": 5,
             "name": "Continuous integration",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 4,
             "issue": 6,
             "name": "The base plugin",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 5,
@@ -267,7 +271,9 @@
         },
         {
           "issue": 5,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T12:34:50Z",
           "hold": "enables"
         },
         {
@@ -554,7 +560,9 @@
         },
         {
           "issue": 5,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T12:34:50Z",
           "hold": "enables"
         }
       ],
@@ -852,7 +860,8 @@
     {
       "issue": 5,
       "title": "Continuous integration",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 1,
       "waitsOn": [
@@ -877,22 +886,22 @@
         {
           "issue": 14,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 13,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-jvm-build-framework/5-ci/dashboard.html",
       "folder": "1-jvm-build-framework/5-ci/",
-      "branch": "feat/issue-5-ci",
+      "branch": null,
       "system": "continuous-integration",
-      "step": "document",
-      "detail": "Document: 5 of 7 tasks done; State boards current.",
-      "since": "2026-12-13T11:38:53Z",
-      "updated": "2026-12-13T12:16:06Z",
+      "step": "landed",
+      "detail": "Landed in PR #28.",
+      "since": "2026-12-13T12:43:32Z",
+      "updated": "2026-12-13T12:43:32Z",
       "qa": [
         {
           "pass": 1,
@@ -915,15 +924,20 @@
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 28,
+        "merge": "0bc78d2ca01f9e273f40d3cafd58a18ebfd3a7ce",
+        "version": null,
+        "date": "2026-12-13"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Continuous integration",
       "run": {
         "visits": [
@@ -989,15 +1003,41 @@
             "from": "2026-12-13T11:36:35Z",
             "to": "2026-12-13T11:38:53Z",
             "ms": 138000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-13T11:38:53Z",
+            "to": "2026-12-13T12:27:58Z",
+            "ms": 2945000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-13T12:27:58Z",
+            "to": "2026-12-13T12:28:40Z",
+            "ms": 42000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-13T12:28:40Z",
+            "to": "2026-12-13T12:34:49Z",
+            "ms": 369000
           }
         ],
-        "activeMs": 7471000,
+        "activeMs": 10827000,
         "untimed": 1,
         "rows": 11,
         "asBuilt": {
-          "as-planned": 6,
-          "amended": 2,
-          "pending": 3
+          "as-planned": 9,
+          "amended": 2
         },
         "qa": [
           {
@@ -1012,7 +1052,7 @@
           }
         ],
         "sized": "2026-12-13T09:34:22Z",
-        "merged": null
+        "merged": "2026-12-13T12:34:49Z"
       },
       "group": "1",
       "order": 3
@@ -1063,22 +1103,236 @@
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-jvm-build-framework/6-base-plugin/dashboard.html",
+      "folder": "1-jvm-build-framework/6-base-plugin/",
+      "branch": "feat/issue-6-base-plugin",
       "system": "base-plugin",
-      "step": null,
-      "detail": "Filed as #6; its run has not started. It starts once #3 and #4 have landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-13T21:09:14Z",
+      "updated": "2026-12-13T22:22:15Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-13",
+          "at": "2026-12-13T20:01:39Z",
+          "findings": {
+            "test": 8,
+            "code": 1
+          },
+          "severity": {
+            "minor": 6,
+            "other": 3
+          },
+          "route": "re-plan-then-remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/6-base-plugin/ca070e8d/tests/index.html",
+          "note": "Changes requested on 9 findings, 8 on the tests and 1 on the code, 6 of them minor. They touch eight Rows: detekt with the framework's baseline, detekt's type-resolving tasks on `check`, the settings root `spartanBuild`, the toolchain convention, the generated constants, `build-base` and its plugin in the build, the named test sets and their dependencies, and the module's tests by set. On the tests, eight promises are tested in only one of their shapes. In the code, detekt's own task that generates a library's configuration, `detektGenerateConfig`, writes to the framework's generated file instead of the library's; where it writes in a library with no configuration file of its own is left open for the plan. The test check ran every test of the three modules, and all 472 passed. The plan is re-passed on the configuration task, the submodule test and the catalog helpers' test, six small test gaps are closed beside it, then comes what the revised plan settles, then Quality Review 2."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-13",
+          "at": "2026-12-13T20:49:21Z",
+          "findings": {
+            "test": 2,
+            "code": 0
+          },
+          "severity": {
+            "minor": 1,
+            "other": 1
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/6-base-plugin/949b5d33/tests/index.html",
+          "note": "Changes requested on 2 findings, both on the tests, 1 of them minor. They touch four Rows: detekt's type-resolving tasks on `check`, the named test sets and their dependencies, the target seam and its opt-in marker, and the module's tests by set. The nine findings of Quality Review 1 are closed. Two assertions are still missing: that the analysis runs on `check` for a multiplatform module's JVM target with a name of its own, and that each set's task carries its own set's description. The test check ran every test of the three modules, freshly, and all 481 passed. Two component tests are sharpened, with no change to the production code, then comes Quality Review 3."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-13",
+          "at": "2026-12-13T21:03:23Z",
+          "findings": {
+            "test": 4,
+            "code": 0
+          },
+          "severity": {
+            "minor": 4,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/6-base-plugin/dda89436/tests/index.html",
+          "note": "Changes requested on 4 findings, all on the tests, all 4 minor. They touch five Rows: detekt with the framework's baseline, detekt's type-resolving tasks on `check`, the named test sets and their dependencies, the target seam and its opt-in marker, and the module's tests by set. The code has no finding. Four assertions are missing: that a compilation added late to a multiplatform target has its analysis on `check`, that JUnit's version list is added as a platform, that two detekt tasks carry their descriptions, and that a package name with a digit or an underscore is accepted. The test check ran every test of the three modules, freshly, and all 482 passed. The four assertions are added to existing tests on the spot, with no change to the production code, and no further Quality Review follows.",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Base plugin",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-13T16:31:08Z",
+            "to": "2026-12-13T17:17:21Z",
+            "ms": 2773000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-13T17:17:21Z",
+            "to": "2026-12-13T17:17:21Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-13T17:17:21Z",
+            "to": "2026-12-13T18:50:28Z",
+            "ms": 5587000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-13T19:30:48Z",
+            "to": "2026-12-13T19:30:48Z",
+            "ms": 0
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-13T19:30:48Z",
+            "to": "2026-12-13T19:32:21Z",
+            "ms": 93000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-13T19:32:21Z",
+            "to": "2026-12-13T19:48:23Z",
+            "ms": 962000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-13T19:48:23Z",
+            "to": "2026-12-13T20:01:39Z",
+            "ms": 796000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-13T20:01:39Z",
+            "to": "2026-12-13T20:39:10Z",
+            "ms": 2251000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-13T20:39:10Z",
+            "to": "2026-12-13T20:49:21Z",
+            "ms": 611000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-13T20:49:21Z",
+            "to": "2026-12-13T20:51:51Z",
+            "ms": 150000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-13T20:51:51Z",
+            "to": "2026-12-13T21:03:23Z",
+            "ms": 692000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-13T21:03:23Z",
+            "to": "2026-12-13T21:09:14Z",
+            "ms": 351000
+          }
+        ],
+        "activeMs": 14266000,
+        "untimed": 1,
+        "rows": 13,
+        "asBuilt": {
+          "pending": 5,
+          "amended": 6,
+          "as-planned": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-13T20:01:39Z",
+            "findings": {
+              "test": 8,
+              "code": 1
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-13T20:49:21Z",
+            "findings": {
+              "test": 2,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-13T21:03:23Z",
+            "findings": {
+              "test": 4,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-13T16:31:08Z",
+        "merged": null
+      },
       "group": "1",
       "order": 4
     },
@@ -1116,10 +1370,16 @@
       "detail": "Filed as #7; its run has not started. It starts once #6 has landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 6
+        }
+      ],
       "systemName": "JVM library plugin",
       "run": null,
       "group": "1",
@@ -1377,8 +1637,10 @@
         },
         {
           "issue": 5,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T12:34:50Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -1463,8 +1725,10 @@
         },
         {
           "issue": 5,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T12:34:50Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -1571,7 +1835,8 @@
         {
           "issue": 5,
           "title": "Continuous integration",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 6,
@@ -1622,6 +1887,13 @@
     }
   ],
   "unscheduled": [
+    {
+      "issue": 29,
+      "title": "Record the system type and adoption state of each system",
+      "labels": [],
+      "created": "2026-12-13",
+      "system": null
+    },
     {
       "issue": 27,
       "title": "test-harness: ProjectWorkspace.close() hides an Error raised while it deletes",

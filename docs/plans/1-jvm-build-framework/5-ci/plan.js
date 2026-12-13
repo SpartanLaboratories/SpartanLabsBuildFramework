@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Continuous integration",
   "issueTitle": "Continuous integration",
   "function": "Adds `.github/workflows/ci.yml`, the repository's continuous integration: three jobs on every push and pull request to `main`, the build (`./gradlew build`), the API documentation (`./gradlew dokkaGeneratePublicationHtml`) and the plugin tests (the test sets that start nested builds), whose commands name set-level tasks, never modules, so a later unit's module joins them with no edit to the workflow. Its actions are pinned by commit and it holds `contents: read` only. A gating test keeps the job names in agreement, and the ruleset on `main` that requires the three jobs is named as a repository setting to apply by hand. It settles the design's assumptions on one job for every nested-build set and on the API documentation job with no member module. Nothing is published, and both version lines stay at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-13T09:34:22Z",
   "parent": {
     "issue": 1,
@@ -23,7 +23,478 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "753b9370250732a3316f1153dbadc8e8d2b3b354",
     "date": "2026-12-13"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "0bc78d2ca01f9e273f40d3cafd58a18ebfd3a7ce",
+    "merge": "0bc78d2ca01f9e273f40d3cafd58a18ebfd3a7ce",
+    "pr": 28,
+    "date": "2026-12-13",
+    "at": "2026-12-13T12:34:49Z",
+    "commits": [
+      {
+        "sha": "39fa5b2",
+        "at": "2026-12-13T09:54:29Z",
+        "step": "research"
+      },
+      {
+        "sha": "2c3b6f9",
+        "at": "2026-12-13T10:15:35Z",
+        "step": "research"
+      },
+      {
+        "sha": "1b97c5d",
+        "at": "2026-12-13T10:29:07Z",
+        "step": "research"
+      },
+      {
+        "sha": "f4cb719",
+        "at": "2026-12-13T10:43:09Z",
+        "step": "research"
+      },
+      {
+        "sha": "abd84c3",
+        "at": "2026-12-13T11:15:25Z",
+        "step": "research"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "753b937",
+        "merge": "0bc78d2",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 32,
+        "add": 29648,
+        "del": 12345,
+        "byKind": {
+          "tests": {
+            "files": 2,
+            "add": 179,
+            "del": 5
+          },
+          "build": {
+            "files": 3,
+            "add": 117,
+            "del": 5
+          },
+          "documents": {
+            "files": 11,
+            "add": 2905,
+            "del": 4
+          },
+          "boards": {
+            "files": 16,
+            "add": 26447,
+            "del": 12331
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 24,
+          "add": 29311,
+          "del": 12331,
+          "kinds": {
+            "documents": 2864,
+            "boards": 38778
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 20,
+              "add": 29250,
+              "del": 12274,
+              "kinds": {
+                "documents": 2864,
+                "boards": 38660
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 17,
+                  "add": 28444,
+                  "del": 12068,
+                  "kinds": {
+                    "documents": 2864,
+                    "boards": 37648
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/5-ci/",
+                      "files": 9,
+                      "add": 17538,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 2858,
+                        "boards": 14680
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/4-test-harness/",
+                      "files": 3,
+                      "add": 5086,
+                      "del": 2401,
+                      "kinds": {
+                        "boards": 7487
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 61,
+              "del": 57,
+              "kinds": {
+                "boards": 118
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 3,
+          "add": 184,
+          "del": 8,
+          "kinds": {
+            "tests": 184,
+            "build": 8
+          },
+          "system": "repository-build",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 2,
+              "add": 179,
+              "del": 5,
+              "kinds": {
+                "tests": 184
+              },
+              "system": "repository-build",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 2,
+                  "add": 179,
+                  "del": 5,
+                  "kinds": {
+                    "tests": 184
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 2,
+                      "add": 179,
+                      "del": 5,
+                      "kinds": {
+                        "tests": 184
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/",
+          "files": 1,
+          "add": 91,
+          "del": 0,
+          "kinds": {
+            "build": 91
+          },
+          "system": "continuous-integration",
+          "children": [
+            {
+              "path": ".github/workflows/",
+              "files": 1,
+              "add": 91,
+              "del": 0,
+              "kinds": {
+                "build": 91
+              },
+              "system": "continuous-integration"
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/dashboard.html",
+          "add": 8645,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/dashboard.html",
+          "add": 2016,
+          "del": 3231,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.js",
+          "add": 1899,
+          "del": 3218,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.json",
+          "add": 1899,
+          "del": 3218,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/plan.js",
+          "add": 3019,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/plan.json",
+          "add": 3016,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/dashboard.html",
+          "add": 1696,
+          "del": 801,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/plan.js",
+          "add": 1695,
+          "del": 800,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/4-test-harness/plan.json",
+          "add": 1695,
+          "del": 800,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/plan.md",
+          "add": 1323,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/research/nested-build-job.md",
+          "add": 500,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/research/set-level-task-names.md",
+          "add": 496,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 340,
+          "del": 70,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 233,
+          "del": 68,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 233,
+          "del": 68,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/research/README.md",
+          "add": 268,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/consequences.md",
+          "add": 168,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/WorkflowsGatingTest.kt",
+          "add": 162,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/final-implementation.md",
+          "add": 103,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "add": 91,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "continuous-integration"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 43,
+          "del": 40,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 30,
+          "del": 3,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build.gradle.kts",
+          "add": 21,
+          "del": 2,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+          "add": 17,
+          "del": 5,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 7,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 5,
+          "del": 5,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "README.md",
+          "add": 7,
+          "del": 1,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/build.gradle.kts",
+          "add": 5,
+          "del": 3,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 4,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/architecture.md",
+          "add": 4,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/consequences.md",
+          "add": 2,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "continuous-integration",
@@ -43,10 +514,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-13T11:38:53Z",
-    "updated": "2026-12-13T12:24:31Z",
-    "detail": "Document: 7 of 7 tasks done; every task done.",
+    "step": "landed",
+    "since": "2026-12-13T12:43:32Z",
+    "updated": "2026-12-13T12:43:32Z",
+    "detail": "Landed in PR #28.",
     "steps": [
       "sizing",
       "interview",
@@ -61,9 +532,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -245,9 +714,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-13T12:24:31Z",
-      "note": "7 of 7 tasks done"
+      "name": "landed",
+      "at": "2026-12-13T12:43:32Z"
     },
     "history": {
       "sizing": [
@@ -643,6 +1111,103 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-13T11:38:53Z",
+          "ended": "2026-12-13T12:27:58Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-13T12:24:31Z",
+            "note": "7 of 7 tasks done"
+          },
+          "detail": "Document: 7 of 7 tasks done; every task done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-13T11:38:53Z",
+                "finished": "2026-12-13T11:51:35Z",
+                "report": "The documentation check found gaps in comments alone; the API reference has none."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-13T11:51:35Z",
+                "finished": "2026-12-13T12:02:15Z",
+                "report": "The comments are reconciled and the API reference builds with no warning; the plan is reconciled next."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-13T12:02:15Z",
+                "report": "The comments are reconciled and the API reference builds with no warning; the plan is reconciled next."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-13T12:02:15Z",
+                "finished": "2026-12-13T12:15:33Z",
+                "report": "The plan documents match the build; the README and the CHANGELOG already say what was built."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-13T12:15:33Z",
+                "report": "The plan documents match the build; the README and the CHANGELOG already say what was built."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-13T12:15:33Z",
+                "finished": "2026-12-13T12:21:06Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-13T12:21:06Z",
+                "finished": "2026-12-13T12:24:31Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-13T12:27:58Z",
+          "ended": "2026-12-13T12:28:40Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-13T12:27:58Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-13T12:28:40Z",
+          "ended": "2026-12-13T12:43:32Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-13T12:35:35Z"
+          },
+          "detail": "Landed in PR #28."
+        }
       ]
     },
     "next": null,
@@ -766,6 +1331,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-13",
       "ref": "research/README.md#summary",
       "note": "The plan adds to the parent's options what its research ruled out: a path filter, a concurrency group per branch, a read-only dependency cache, a limit summed from the task limits, four other ways to name a set at the root, the image's own JDK 21, `setup-gradle` v6, a tool that moves the pins, and a matrix over three operating systems."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-13",
+      "ref": "PR #28",
+      "note": "merged as 0bc78d2"
     }
   ],
   "trail": [
@@ -902,6 +1474,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-13",
       "column": "built",
       "label": "Document: every task done"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "Landed in PR #28, merge 0bc78d2",
+      "ref": "PR #28"
     }
   ],
   "rows": [
@@ -952,74 +1540,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "research/README.md#the-workflow-its-required-checks-and-the-ruleset"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`ci.yml`'s job `Build (gradlew build)` was written to run `./gradlew build --stacktrace` on a push and a pull request to `main` and on `workflow_dispatch`; the command passed on the machine the work was done on.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          },
-          {
-            "text": "The triggers were written with no path filter, and the file's only `if:` lines are `failure()` on the two upload steps.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          },
-          {
-            "text": "The concurrency group was set to `ci-${{ github.event.pull_request.number || github.run_id }}` with `cancel-in-progress: true`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          },
-          {
-            "text": "A run outside a pull request takes its run's id as its group, so each push to `main` has a group of its own and runs to its end.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          },
-          {
-            "text": "On failure the job uploads `build-reports` from `build/reports/` and `*/build/reports/`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "`./gradlew build --warning-mode all` printed one warning, where the plan's command table expects none.",
-            "why": "Gradle's deprecation of a toolchain installed by auto-provisioning without toolchain repositories, raised while `:test-harness` is configured: it comes from the machine's JDK 21, a known gap of the repository's build, not from this change. Nothing was changed for it.",
-            "when": "stage verification",
-            "link": "../3-repository-build/consequences.md#8-known-gaps"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1102,6 +1622,74 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.1, §6.1, §9, §10",
         "link": "plan.md#51-the-workflow"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`ci.yml`'s job `Build (gradlew build)` was written to run `./gradlew build --stacktrace` on a push and a pull request to `main` and on `workflow_dispatch`; the command passed on the machine the work was done on.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          },
+          {
+            "text": "The triggers were written with no path filter, and the file's only `if:` lines are `failure()` on the two upload steps.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          },
+          {
+            "text": "The concurrency group was set to `ci-${{ github.event.pull_request.number || github.run_id }}` with `cancel-in-progress: true`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          },
+          {
+            "text": "A run outside a pull request takes its run's id as its group, so each push to `main` has a group of its own and runs to its end.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          },
+          {
+            "text": "On failure the job uploads `build-reports` from `build/reports/` and `*/build/reports/`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "`./gradlew build --warning-mode all` printed one warning, where the plan's command table expects none.",
+            "why": "Gradle's deprecation of a toolchain installed by auto-provisioning without toolchain repositories, raised while `:test-harness` is configured: it comes from the machine's JDK 21, a known gap of the repository's build, not from this change. Nothing was changed for it.",
+            "when": "stage verification",
+            "link": "../3-repository-build/consequences.md#8-known-gaps"
+          }
+        ]
       }
     },
     {
@@ -1142,44 +1730,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../3-repository-build/consequences.md#7-the-plans-assumptions"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`ci.yml`'s job `API docs (Dokka)` was written to run `./gradlew dokkaGeneratePublicationHtml --stacktrace`; with no member module the command passed on the machine the work was done on, up to date and forced.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches and the TestKit home (1.1 GB) filled.",
-              "hash": "3b0ee71b147b"
-            }
-          },
-          {
-            "text": "Still open: the job has not run on a hosted runner, so A10 holds only on the machine the work was done on; the pull request's first run settles it.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#assumptions",
-            "excerpt": {
-              "ref": "final-implementation.md#assumptions",
-              "heading": "Assumptions",
-              "paragraph": "Those of `plan.md` section 3. Each needs a hosted run, and none has taken place.",
-              "hash": "c5f8a338713d"
-            }
-          },
-          {
-            "text": "Nothing has shown A10 false, so the unit stays third in the landing order, its workflow as written.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#assumptions",
-            "excerpt": {
-              "ref": "final-implementation.md#assumptions",
-              "heading": "Assumptions",
-              "paragraph": "Those of `plan.md` section 3. Each needs a hosted run, and none has taken place.",
-              "hash": "c5f8a338713d"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1241,6 +1791,44 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §3, §5.1, §5.4",
         "link": "plan.md#54-the-first-hosted-run-and-the-split"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`ci.yml`'s job `API docs (Dokka)` was written to run `./gradlew dokkaGeneratePublicationHtml --stacktrace`; with no member module the command passed on the machine the work was done on, up to date and forced.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches and the TestKit home (1.1 GB) filled. Each run is of the code as it stands, some under other comments; the first is of the files as they are.",
+              "hash": "9bb2418a9280"
+            }
+          },
+          {
+            "text": "The pull request's first hosted run settled A10: the job passed in 1 minute 39 seconds with no member module.",
+            "state": "as-planned",
+            "ref": "consequences.md#9-the-plans-assumptions",
+            "excerpt": {
+              "ref": "consequences.md#9-the-plans-assumptions",
+              "heading": "9. The plan's assumptions",
+              "paragraph": "The three assumptions of `plan.md` section 3 are a follow-up (section 7, first row): the pull request's first run, the first on a hosted runner, settles them before the merge. It is later than this file, so this file does not say how they came out: the run's link, the three jobs' times and the outcome of each assumption are in the resolution comment of [#5][i5]. `plan.md` section 5.4 says what is done where one fails; a split or a fix is made on the same branch and recorded in `final-implementation.md`.",
+              "hash": "92f0b4105d21"
+            }
+          },
+          {
+            "text": "A10 held, so the unit stays third in the landing order, its workflow as written.",
+            "state": "as-planned",
+            "ref": "consequences.md#9-the-plans-assumptions",
+            "excerpt": {
+              "ref": "consequences.md#9-the-plans-assumptions",
+              "heading": "9. The plan's assumptions",
+              "paragraph": "The three assumptions of `plan.md` section 3 are a follow-up (section 7, first row): the pull request's first run, the first on a hosted runner, settles them before the merge. It is later than this file, so this file does not say how they came out: the run's link, the three jobs' times and the outcome of each assumption are in the resolution comment of [#5][i5]. `plan.md` section 5.4 says what is done where one fails; a split or a fix is made on the same branch and recorded in `final-implementation.md`.",
+              "hash": "92f0b4105d21"
+            }
+          }
+        ]
       }
     },
     {
@@ -1313,100 +1901,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "research/README.md#the-plugin-test-job"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`ci.yml` has one job, `Plugin tests (TestKit)`, running `./gradlew integrationTest e2eTest nonfunctionalTest --continue --stacktrace`; the command passed on the machine the work was done on in 1 minute 57 seconds, its TestKit home filled.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches and the TestKit home (1.1 GB) filled.",
-              "hash": "3b0ee71b147b"
-            }
-          },
-          {
-            "text": "The command carries `--continue`, and the local run reported both nested-build sets of `test-harness`, 31 integration and 27 nonfunctional tests.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches and the TestKit home (1.1 GB) filled.",
-              "hash": "3b0ee71b147b"
-            }
-          },
-          {
-            "text": "The job's `timeout-minutes` was set to 60, with a comment saying why.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          },
-          {
-            "text": "No step caches the TestKit home; the job's only upload is `plugin-test-reports` on failure.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          },
-          {
-            "text": "Still open: the job has not run on a hosted runner, so its time there is unmeasured; the pull request's first run settles A9.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#assumptions",
-            "excerpt": {
-              "ref": "final-implementation.md#assumptions",
-              "heading": "Assumptions",
-              "paragraph": "Those of `plan.md` section 3. Each needs a hosted run, and none has taken place.",
-              "hash": "c5f8a338713d"
-            }
-          },
-          {
-            "text": "The split by test set was not applied: no hosted run has measured the job yet.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          },
-          {
-            "text": "The split stays a patch that keeps the three required names; the workflow carries none of it.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The TestKit home's downloads are not cached between runs: the job starts each run from an empty home.",
-            "why": "A cache would save about what it costs, and a restored home lets a run pass that an empty one fails.",
-            "when": "stage workflow",
-            "settles": {
-              "option": "cache-testkit-home",
-              "verdict": "declined"
-            },
-            "link": "research/README.md#the-plugin-test-job"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1466,8 +1960,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan.md#64-the-split-applied-only-if-c1-is-false",
               "heading": "6.4 The split, applied only if C1 is false",
-              "paragraph": "If the plugin-test job takes 15 minutes or more, or its limit cancels it, this patch is applied on top of 6.1 to 6.3. It changes the workflow, its gating test and `CONTRIBUTING.md`; `README.md` and `CHANGELOG.md` read true either way, since they name the tests and not the shape of the job:",
-              "hash": "143c54ecceca"
+              "paragraph": "If the plugin-test job takes 15 minutes or more, or its limit cancels it, this patch is applied. It is written against the files as they are built, whose comments are not word for word those of 6.1 and 6.2 (`final-implementation.md`, deviation 3). It changes the workflow, its gating test with that test's comments, and `CONTRIBUTING.md`; `README.md` and `CHANGELOG.md` read true either way, since they name the tests and not the shape of the job:",
+              "hash": "5647ccd9be0f"
             }
           },
           {
@@ -1520,6 +2014,100 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §3, §5.1, §5.4, §6.4",
         "link": "plan.md#51-the-workflow"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`ci.yml` has one job, `Plugin tests (TestKit)`, running `./gradlew integrationTest e2eTest nonfunctionalTest --continue --stacktrace`; the command passed on the machine the work was done on in 1 minute 57 seconds, its TestKit home filled.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches and the TestKit home (1.1 GB) filled. Each run is of the code as it stands, some under other comments; the first is of the files as they are.",
+              "hash": "9bb2418a9280"
+            }
+          },
+          {
+            "text": "The command carries `--continue`, and the local run reported both nested-build sets of `test-harness`, 31 integration and 27 nonfunctional tests.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches and the TestKit home (1.1 GB) filled. Each run is of the code as it stands, some under other comments; the first is of the files as they are.",
+              "hash": "9bb2418a9280"
+            }
+          },
+          {
+            "text": "The job's `timeout-minutes` was set to 60, with a comment saying why.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          },
+          {
+            "text": "No step caches the TestKit home; the job's only upload is `plugin-test-reports` on failure.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          },
+          {
+            "text": "The pull request's first hosted run settled A9: the job passed in 5 minutes 44 seconds, under the 15 minutes that would split it.",
+            "state": "as-planned",
+            "ref": "consequences.md#9-the-plans-assumptions",
+            "excerpt": {
+              "ref": "consequences.md#9-the-plans-assumptions",
+              "heading": "9. The plan's assumptions",
+              "paragraph": "The three assumptions of `plan.md` section 3 are a follow-up (section 7, first row): the pull request's first run, the first on a hosted runner, settles them before the merge. It is later than this file, so this file does not say how they came out: the run's link, the three jobs' times and the outcome of each assumption are in the resolution comment of [#5][i5]. `plan.md` section 5.4 says what is done where one fails; a split or a fix is made on the same branch and recorded in `final-implementation.md`.",
+              "hash": "92f0b4105d21"
+            }
+          },
+          {
+            "text": "The split by test set was not applied: A9 held.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          },
+          {
+            "text": "The split stays a patch that keeps the three required names; the workflow carries none of it.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The TestKit home's downloads are not cached between runs: the job starts each run from an empty home.",
+            "why": "A cache would save about what it costs, and a restored home lets a run pass that an empty one fails.",
+            "when": "stage workflow",
+            "settles": {
+              "option": "cache-testkit-home",
+              "verdict": "declined"
+            },
+            "link": "research/README.md#the-plugin-test-job"
+          }
+        ]
       }
     },
     {
@@ -1608,67 +2196,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "research/README.md#a-sets-task-name-at-the-root"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest` lazily in the group `verification`; `./gradlew e2eTest` passed with no module declaring the set.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          },
-          {
-            "text": "Each task's one action logs a lifecycle line saying the set runs in each module that declares it, and how to list them; none is a `Test` task, and none is on `check`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          },
-          {
-            "text": "`RootBuildFilesGatingTest` gained the test that compares the root script's names with `TestSet.nestedBuildTaskNames`, 13 tests to 14.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches and the TestKit home (1.1 GB) filled.",
-              "hash": "3b0ee71b147b"
-            }
-          },
-          {
-            "text": "`CONTRIBUTING.md` says a filtered run names the module's task, as `./gradlew :test-harness:integrationTest --tests` does.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The root project registers a task for each set that starts nested builds.",
-            "why": "The third job's command names `e2eTest`, which no module declares yet, and a root task of the name makes it valid.",
-            "when": "stage set-tasks",
-            "settles": {
-              "option": "root-lifecycle-tasks",
-              "verdict": "accepted"
-            },
-            "link": "research/README.md#a-sets-task-name-at-the-root"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1743,6 +2270,67 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.2, §6.3, §9",
         "link": "plan.md#52-the-root-tasks"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest` lazily in the group `verification`; `./gradlew e2eTest` passed with no module declaring the set.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          },
+          {
+            "text": "Each task's one action logs a lifecycle line saying the set runs in each module that declares it, and how to list them; none is a `Test` task, and none is on `check`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          },
+          {
+            "text": "`RootBuildFilesGatingTest` gained the test that compares the root script's names with `TestSet.nestedBuildTaskNames`, 13 tests to 14.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches and the TestKit home (1.1 GB) filled. Each run is of the code as it stands, some under other comments; the first is of the files as they are.",
+              "hash": "9bb2418a9280"
+            }
+          },
+          {
+            "text": "`CONTRIBUTING.md` says a filtered run names the module's task, as `./gradlew :test-harness:integrationTest --tests` does.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The root project registers a task for each set that starts nested builds.",
+            "why": "The third job's command names `e2eTest`, which no module declares yet, and a root task of the name makes it valid.",
+            "when": "stage set-tasks",
+            "settles": {
+              "option": "root-lifecycle-tasks",
+              "verdict": "accepted"
+            },
+            "link": "research/README.md#a-sets-task-name-at-the-root"
+          }
+        ]
       }
     },
     {
@@ -1785,33 +2373,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#51-the-workflow"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "Each of the three jobs installs a Temurin 21 with `actions/setup-java` v6.3.0 before `setup-gradle`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          },
-          {
-            "text": "`WorkflowsGatingTest`'s JDK test checks that each job installs `RepositoryBuild.JDK_TOOLCHAIN`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1857,6 +2418,33 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.1, §12",
         "link": "plan.md#51-the-workflow"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "Each of the three jobs installs a Temurin 21 with `actions/setup-java` v6.3.0 before `setup-gradle`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          },
+          {
+            "text": "`WorkflowsGatingTest`'s JDK test checks that each job installs `RepositoryBuild.JDK_TOOLCHAIN`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          }
+        ]
       }
     },
     {
@@ -1906,73 +2494,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "The four actions are pinned to their commits, each with its release in a comment on the pin's line.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          },
-          {
-            "text": "`setup-gradle` is at v5.0.2.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          },
-          {
-            "text": "The workflow holds `contents: read` at its top and no job has a block; the checkout keeps no token.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          },
-          {
-            "text": "The pin test reads every file of `.github/workflows/`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          },
-          {
-            "text": "The permission test allows `contents: read` alone, and one `permissions:` block in `ci.yml`; a further test holds the concurrency block to the plan's, with no job's block of its own.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`./gradlew build --warning-mode all` prints one warning (`plan.md` section 9, whose command table expects none). It is Gradle's deprecation of a toolchain \"installed via auto-provisioning without toolchain repositories\", raised while `:test-harness` is configured. It comes from the machine's JDK 21, is a known gap of the repository's build (`../3-repository-build/consequences.md`, section 8), and is not from this change. Nothing was changed for it.",
-              "hash": "c104e8784a7c"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "`WorkflowsGatingTest` has a test beyond the plan's nine: the concurrency block is the one of the plan's workflow, so only a newer push to a pull request cancels a run, and no job has a block of its own. It fails on a group named after the branch, on `cancel-in-progress: false` and on a job with a concurrency block of its own.",
-            "why": "The plan has no test of the concurrency group, and a group named after the branch can drop a push to `main`.",
-            "when": "Correction after Quality Review 1"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2048,6 +2569,73 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.1, §5.3, §6.1",
         "link": "plan.md#51-the-workflow"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "The four actions are pinned to their commits, each with its release in a comment on the pin's line.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          },
+          {
+            "text": "`setup-gradle` is at v5.0.2.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          },
+          {
+            "text": "The workflow holds `contents: read` at its top and no job has a block; the checkout keeps no token.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          },
+          {
+            "text": "The pin test reads every file of `.github/workflows/`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          },
+          {
+            "text": "The permission test allows `contents: read` alone, and one `permissions:` block in `ci.yml`; a further test holds the concurrency block to the plan's, with no job's block of its own.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`./gradlew build --warning-mode all` prints one warning (`plan.md` section 9, whose command table expects none). It is Gradle's deprecation of a toolchain \"installed via auto-provisioning without toolchain repositories\", raised while `:test-harness` is configured. It comes from the machine's JDK 21, is a known gap of the repository's build (`../3-repository-build/consequences.md`, section 8), and is not from this change: the root tasks add no warning here, as they added none in the sample of `research/README.md`. Nothing was changed for it.",
+              "hash": "31b86af70873"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "`WorkflowsGatingTest` has a test beyond the plan's nine: the concurrency block is the one of the plan's workflow, so only a newer push to a pull request cancels a run, and no job has a block of its own. It fails on a group named after the branch, on `cancel-in-progress: false` and on a job with a concurrency block of its own.",
+            "why": "The plan has no test of the concurrency group, and a group named after the branch can drop a push to `main`.",
+            "when": "Correction after Quality Review 1"
+          }
+        ]
       }
     },
     {
@@ -2077,51 +2665,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`WorkflowsGatingTest`, in `build-logic`'s gating set, checks the three job names in order; its eleven tests are among the 46 gating tests that passed.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches and the TestKit home (1.1 GB) filled.",
-              "hash": "3b0ee71b147b"
-            }
-          },
-          {
-            "text": "The same class compares the commands with `build`, `RepositoryBuild.DOKKA_PUBLICATION_TASK` and `TestSet.nestedBuildTaskNames`, each job's JDK with `RepositoryBuild.JDK_TOOLCHAIN` and the plugin-test job's limit with twice `RepositoryBuild.NESTED_BUILD_TIMEOUT`; a further test holds `ci.yml` to three Gradle commands whose only options are `--stacktrace` and `--continue`.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`./gradlew build --warning-mode all` prints one warning (`plan.md` section 9, whose command table expects none). It is Gradle's deprecation of a toolchain \"installed via auto-provisioning without toolchain repositories\", raised while `:test-harness` is configured. It comes from the machine's JDK 21, is a known gap of the repository's build (`../3-repository-build/consequences.md`, section 8), and is not from this change. Nothing was changed for it.",
-              "hash": "c104e8784a7c"
-            }
-          },
-          {
-            "text": "`readsRepositoryFiles()` takes `../.github/workflows` as an input of `gatingTest` and `test`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "`WorkflowsGatingTest` has a test beyond the plan's nine: `./gradlew` occurs three times in `ci.yml`, and `--stacktrace` and `--continue` are the commands' only options. It fails on a command added in a named step or a `run: |` block, on `--dry-run` and on `--exclude-task=check`.",
-            "why": "The plan's commands test read only a command on its step's first line and left its options out, so a command in a named step or a block, or an option that leaves work out, passed it.",
-            "when": "Correction after Quality Review 1"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2187,6 +2730,51 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.3, §6.2, §9",
         "link": "plan.md#53-the-gating-tests"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`WorkflowsGatingTest`, in `build-logic`'s gating set, checks the three job names in order; its eleven tests are among the 46 gating tests that passed.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches and the TestKit home (1.1 GB) filled. Each run is of the code as it stands, some under other comments; the first is of the files as they are.",
+              "hash": "9bb2418a9280"
+            }
+          },
+          {
+            "text": "The same class compares the commands with `build`, `RepositoryBuild.DOKKA_PUBLICATION_TASK` and `TestSet.nestedBuildTaskNames`, each job's JDK with `RepositoryBuild.JDK_TOOLCHAIN` and the plugin-test job's limit with twice `RepositoryBuild.NESTED_BUILD_TIMEOUT`; a further test holds `ci.yml` to three Gradle commands whose only options are `--stacktrace` and `--continue`.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`./gradlew build --warning-mode all` prints one warning (`plan.md` section 9, whose command table expects none). It is Gradle's deprecation of a toolchain \"installed via auto-provisioning without toolchain repositories\", raised while `:test-harness` is configured. It comes from the machine's JDK 21, is a known gap of the repository's build (`../3-repository-build/consequences.md`, section 8), and is not from this change: the root tasks add no warning here, as they added none in the sample of `research/README.md`. Nothing was changed for it.",
+              "hash": "31b86af70873"
+            }
+          },
+          {
+            "text": "`readsRepositoryFiles()` takes `../.github/workflows` as an input of `gatingTest` and `test`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "`WorkflowsGatingTest` has a test beyond the plan's nine: `./gradlew` occurs three times in `ci.yml`, and `--stacktrace` and `--continue` are the commands' only options. It fails on a command added in a named step or a `run: |` block, on `--dry-run` and on `--exclude-task=check`.",
+            "why": "The plan's commands test read only a command on its step's first line and left its options out, so a command in a named step or a block, or an option that leaves work out, passed it.",
+            "when": "Correction after Quality Review 1"
+          }
+        ]
       }
     },
     {
@@ -2217,55 +2805,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "The README's Testing command names `integrationTest e2eTest nonfunctionalTest`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          },
-          {
-            "text": "The README gained the section Continuous integration, pointing at `CONTRIBUTING.md`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          },
-          {
-            "text": "`CONTRIBUTING.md` gained the section Continuous integration, with the names as a contract, how a module joins, how a pin is moved and the uploaded reports, and the commit scope `ci`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          },
-          {
-            "text": "The root `CHANGELOG.md` has one entry under `## [Unreleased]`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` is the file of `plan.md` section 6.1, with one plugin-test job. `WorkflowsGatingTest` is the class of section 6.2 with two more tests (deviation 2), eleven in all, and the workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The prose. `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold …",
-              "hash": "a2aae1b2fc87"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2344,6 +2883,55 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §5.6, §6.3, §8",
         "link": "plan.md#56-the-prose"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The README's Testing command names `integrationTest e2eTest nonfunctionalTest`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          },
+          {
+            "text": "The README gained the section Continuous integration, pointing at `CONTRIBUTING.md`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          },
+          {
+            "text": "`CONTRIBUTING.md` gained the section Continuous integration, with the names as a contract, how a module joins, how a pin is moved and the uploaded reports, and the commit scope `ci`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          },
+          {
+            "text": "The root `CHANGELOG.md` has one entry under `## [Unreleased]`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The root tasks. `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, each printing one line, as `plan.md` section 5.2 has them. `RootBuildFilesGatingTest` compares their names with `TestSet.nestedBuildTaskNames`. · The workflow. `.github/workflows/ci.yml` has the keys and values of `plan.md` section 6.1, with one plugin-test job. The workflow folder is an input of `build-logic`'s `gatingTest` and `test`. · The agreement test. `WorkflowsGatingTest` has eleven tests: the nine of `plan.md` section 6.2 and two more (deviation 2). · The prose. `README.md`, …",
+              "hash": "956dba00d593"
+            }
+          }
+        ]
       }
     },
     {
@@ -2374,9 +2962,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#610-continuous-integration-githubworkflowsciyml"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2397,7 +2982,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#55-the-ruleset-on-main",
               "heading": "5.5 The ruleset on `main`",
               "paragraph": "A repository setting, applied by hand after the merge, once the three jobs have each succeeded in the run of the push to `main`. GitHub asks that a required check has succeeded in the past seven days, and does not say whether that binds a ruleset made through its API. Made after that run, the ruleset meets it in either case.",
-              "hash": "33546fa075bc"
+              "hash": "0eb539c5ec23"
             }
           },
           {
@@ -2407,7 +2992,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#55-the-ruleset-on-main",
               "heading": "5.5 The ruleset on `main`",
               "paragraph": "A repository setting, applied by hand after the merge, once the three jobs have each succeeded in the run of the push to `main`. GitHub asks that a required check has succeeded in the past seven days, and does not say whether that binds a ruleset made through its API. Made after that run, the ruleset meets it in either case.",
-              "hash": "33546fa075bc"
+              "hash": "0eb539c5ec23"
             }
           },
           {
@@ -2417,7 +3002,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#55-the-ruleset-on-main",
               "heading": "5.5 The ruleset on `main`",
               "paragraph": "A repository setting, applied by hand after the merge, once the three jobs have each succeeded in the run of the push to `main`. GitHub asks that a required check has succeeded in the past seven days, and does not say whether that binds a ruleset made through its API. Made after that run, the ruleset meets it in either case.",
-              "hash": "33546fa075bc"
+              "hash": "0eb539c5ec23"
             }
           }
         ],
@@ -2437,6 +3022,55 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.5, §6.5",
         "link": "plan.md#55-the-ruleset-on-main"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`plan.md` section 6.5 holds the ruleset's request body, and section 5.5 how to apply it and read it back; no file of the tree holds it.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "The acceptance criteria of [#5][i5], in their order.",
+              "hash": "fd1193c303e1"
+            }
+          },
+          {
+            "text": "It was not applied at the merge: applying it once the three jobs have succeeded in the run of the push to `main`, then reading it back, is a follow-up this unit leaves.",
+            "state": "as-planned",
+            "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+              "heading": "7. Follow-ups this unit leaves",
+              "paragraph": "The other two follow-ups of `plan.md` section 13 are `pages.yml`, which is [#13][i13]'s own work (section 4), and the action pins, which stay a known gap (section 8).",
+              "hash": "7c6dfe33cc8c"
+            }
+          },
+          {
+            "text": "The body requires the three jobs, `Build (gradlew build)`, `API docs (Dokka)` and `Plugin tests (TestKit)`, on a branch up to date with `main`; the workflow's jobs carry those names.",
+            "state": "as-planned",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "[#3][i3] `repository-build` and [#4][i4] `test-harness` have landed, and this unit's seams with them are pinned to their code as built. What each later unit takes from this one is the parent's section 6; the values this unit fixes at each seam are in `plan.md` section 12.",
+              "hash": "09eeba23f7bb"
+            }
+          },
+          {
+            "text": "The body allows merge commits alone; until it is applied, `main` takes a direct push, a squash merge and a rebase merge.",
+            "state": "as-planned",
+            "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+              "heading": "7. Follow-ups this unit leaves",
+              "paragraph": "The other two follow-ups of `plan.md` section 13 are `pages.yml`, which is [#13][i13]'s own work (section 4), and the action pins, which stay a known gap (section 8).",
+              "hash": "7c6dfe33cc8c"
+            }
+          }
+        ]
       }
     },
     {
@@ -2465,9 +3099,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2485,6 +3116,22 @@ window.dashboardLive&&window.dashboardLive("plan",
         "defense": "Nothing to build: a release goes through the organization's release process, and the design gives the repository no release workflow.",
         "source": "plan.md §4",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No release workflow was added: `ci.yml` is the repository's one workflow, and it builds and tests only.",
+            "state": "as-planned",
+            "ref": "consequences.md#2-blast-radius-in-this-repository",
+            "excerpt": {
+              "ref": "consequences.md#2-blast-radius-in-this-repository",
+              "heading": "2. Blast radius in this repository",
+              "paragraph": "New: `.github/workflows/ci.yml`, the repository's first workflow, and `WorkflowsGatingTest` in `build-logic`. · Changed at the root: `build.gradle.kts` registers `integrationTest`, `e2eTest` and `nonfunctionalTest`, which run nothing and print one line each (`plan.md` section 5.2). · Changed in `build-logic/`: the workflow folder is an input of `gatingTest` and `test`, so a changed workflow runs both again. `RootBuildFilesGatingTest` compares the root's three tasks with `TestSet`. No convention, helper or constant changes. `test-harness`'s `integrationTest` and `nonfunctionalTest` take …",
+              "hash": "b51b6768ebee"
+            }
+          }
+        ]
       }
     },
     {
@@ -2542,12 +3189,25 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "plan.md#4-non-goals"
       },
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The three jobs run on `ubuntu-latest` and none on Windows or macOS; the junction the harness makes on Windows stays tested on a contributor's machine alone, a known gap.",
+            "state": "as-planned",
+            "ref": "consequences.md#8-known-gaps",
+            "excerpt": {
+              "ref": "consequences.md#8-known-gaps",
+              "heading": "8. Known gaps",
+              "paragraph": "No test compares the ruleset with the tree. `WorkflowsGatingTest` holds the three names as text, because it cannot read GitHub's settings. A name changed in the ruleset alone shows as a check that never reports. · A workflow file that only GitHub finds invalid. The gating tests read `ci.yml` as text, and no YAML parser or schema is on their classpath. A mistake they do not look for shows as a workflow-file error on the pull request. · A command's second line is not read. `WorkflowsGatingTest` reads each Gradle command of `ci.yml` to the end of its line. YAML lets a `run:` value go on to a …",
+              "hash": "8977e2c96e4e"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "Nothing is published. The repository gains its first workflow: every push and pull request to `main` runs the build, the API documentation and the sets that start nested builds, on a fresh Linux runner with a JDK 21. The root gains a task for each of those three sets, so a command can name a set before any module declares it, and a later module joins the jobs by declaring its sets. The ruleset that makes the three jobs required on `main` is applied by hand after the merge.",
     "none": null,
     "release": {
@@ -2633,13 +3293,37 @@ window.dashboardLive&&window.dashboardLive("plan",
         "need": "required",
         "summary": "A filter goes on the module's task path, `./gradlew :test-harness:integrationTest --tests \"*NestedBuildSmokeIntegrationTest\"`, not on the bare set name.",
         "link": "consequences.md#2-blast-radius-in-this-repository"
+      },
+      {
+        "who": "A change that adds a Gradle command to `ci.yml`, or an option to one",
+        "system": "continuous-integration",
+        "need": "required",
+        "summary": "It changes `WorkflowsGatingTest` with it: the test holds `ci.yml` to three Gradle commands, each on its step's `run:` line, with `--stacktrace` and `--continue` as their only options.",
+        "link": "consequences.md#4-sibling-units"
       }
     ],
     "api": [],
     "conversion": [],
-    "changes": [],
+    "changes": [
+      {
+        "what": "A change that adds a Gradle command to `ci.yml`, or an option to one, changes `WorkflowsGatingTest` with it: `ci.yml` holds three Gradle commands, each on its step's `run:` line, with `--stacktrace` and `--continue` as their only options.",
+        "why": "A test beyond the plan's nine holds the commands to that form, so a command in a named step or a block, or an option that leaves work out, fails the gating set.",
+        "when": "Correction after Quality Review 1",
+        "ref": "final-implementation.md#deviations",
+        "entry": "adaptation.5",
+        "system": "continuous-integration"
+      }
+    ],
     "source": "consequences.md",
-    "link": "consequences.md"
+    "link": "consequences.md",
+    "dump": {
+      "computed": {
+        "base": "753b937",
+        "merge": "0bc78d2",
+        "from": "git"
+      },
+      "dumps": []
+    }
   },
   "tests": {
     "updated": "2026-12-13T11:38:28Z",

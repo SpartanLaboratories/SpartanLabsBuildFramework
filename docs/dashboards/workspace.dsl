@@ -1,6 +1,6 @@
 // SpartanLabsBuildFramework — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-5-ci c3257a1 (2026-12-13). The repository build, the version catalog's file, the test harness and continuous integration are built; every other system, and the catalog's module, is planned. Code is authoritative on any conflict.
-workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build, its test harness and continuous integration are built, the published framework planned." {
+// As-is at SpartanLabsBuildFramework feat/issue-6-base-plugin 3eb8652 (2026-12-13). The repository build, the version catalog's file, the test harness, continuous integration and the base plugin are built; every other system, and the catalog's module, is planned. Code is authoritative on any conflict.
+workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build, its test harness, continuous integration and the base plugin are built, the rest of the published framework planned." {
 
     !identifiers hierarchical
 
@@ -9,12 +9,12 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         central = softwareSystem "Maven Central" "Where the framework's modules are published." "External"
         github = softwareSystem "GitHub" "Runs the workflows and serves the project site." "External"
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
-            rb = container "Repository build" "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with its five conventions, and the root scripts." "Included build · Gradle Kotlin DSL"
+            rb = container "Repository build" "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with its five conventions, the task that generates a plugin module's version constants and the catalog helpers, and the root scripts." "Included build · Gradle Kotlin DSL"
             cat = container "Version catalog" "The single source of every version the conventions use: the catalog file, read as libs; its publication as a Gradle version catalog is planned." "Gradle version catalog · framework line" {
                 file = component "Catalog file" "gradle/libs.versions.toml: the versions of the Kotlin JVM plugin, Dokka, detekt, the validator, the publishing plugin, the JUnit BOM, kotlin-test-junit5 and logback." "TOML" "Internal"
                 module = component "Catalog module" "build-catalog: publishes the file as a Gradle version catalog with the framework's three plugins at the release version." "Gradle version catalog · framework line" "Public,Planned"
             }
-            base = container "Base plugin" "Holds the settings that describe a library (spartanBuild) and applies the conventions that do not depend on the Kotlin target." "Gradle plugin · framework line" "Planned"
+            base = container "Base plugin" "build-base, the plugin io.github.spartanlaboratories.build.base: the settings spartanBuild, the Java toolchain's default and detekt for a Kotlin module; the target seam, behind its opt-in marker, gives the plugins that bring a Kotlin target the named test sets and the test dependencies. Built, not yet published." "Gradle plugin · framework line"
             jvm = container "JVM library plugin" "Makes a module a Kotlin/JVM library of the organization, on the base plugin." "Gradle plugin · framework line" "Planned"
             pub = container "Publishing plugin" "Publishes a library module to Maven Central with its API documentation, on the base plugin." "Gradle plugin · framework line" "Planned"
             chk = container "Published-output checks" "Fails a build whose published output breaks an organization rule; registered by the publishing plugin in its module." "Checks in build-publishing · framework line" "Planned"
@@ -31,18 +31,19 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.jvm -> repo.base "Depends on and applies (planned)"
         repo.pub -> repo.base "Depends on and applies (planned)"
         repo.pub -> repo.chk "Registers (planned)"
-        repo.base -> repo.cat.file "Generates its constants from the catalog file (planned)"
+        repo.base -> repo.cat.file "Takes its generated version constants from the catalog file"
         repo.rb -> repo.cat.file "Reads the catalog file as libs"
         repo.rb -> repo.th "Configures"
         repo.cat.module -> repo.cat.file "Publishes the catalog file (planned)"
-        repo.rb -> repo.base "Configures (planned)"
+        repo.rb -> repo.base "Configures"
         repo.rb -> repo.mk "Configures (planned)"
-        repo.base -> repo.th "Tests use (planned)"
+        repo.base -> repo.th "Tests use"
         repo.mk -> repo.th "Tests use (planned)"
         repo.at -> repo.pub "Resolves the framework line from a file repository (planned)"
         repo.at -> repo.th "Uses (planned)"
         repo.ci -> repo.rb "Runs the build, the API reference and the root set tasks of"
         repo.ci -> repo.th "Runs the nested-build test sets of"
+        repo.ci -> repo.base "Runs the build, the API reference and the nested-build test sets of"
         repo.site -> repo.rb "Publishes the Dokka aggregate of (planned)"
         repo.pub -> central "Publishes a library's modules to (planned)"
         repo.ci -> github "Is set to run on (no run there yet)"
@@ -54,7 +55,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             include *
             autoLayout lr
         }
-        container repo "Containers" "The systems in the repository: the repository build, the version catalog, the test harness and continuous integration built, the rest planned." {
+        container repo "Containers" "The systems in the repository: the repository build, the version catalog, the test harness, continuous integration and the base plugin built, the rest planned." {
             include *
             autoLayout lr
         }

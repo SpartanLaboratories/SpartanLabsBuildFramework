@@ -317,7 +317,7 @@ summary.stg-s:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
 .stg-rl>li{min-width:0}
 .stg-rl .rn{color:var(--ink);overflow-wrap:anywhere}
 .sp .stg-rl small{display:block;font:11.5px/1.35 var(--sans);color:var(--ink-2);margin-top:1px;overflow-wrap:anywhere}
-/* a stage's steps, nested to any depth (plan/RULES.md §3, "The stage list", "Disclosures"): each its number, its name and its mark; a step with steps of its own a Disclosure */
+/* a stage's substages, nested to any depth (plan/RULES.md §3, "The stage list", "Disclosures"): each its number, its name and its mark; a substage with substages of its own a Disclosure */
 .stg-steps{list-style:none;margin:2px 0 6px;padding:0;display:grid;gap:3px}
 .stg-steps .stg-steps{margin:1px 0 4px 4px;padding-left:13px;border-left:1px solid var(--hair)}
 .stg-steps li{display:block;min-width:0;font-size:13.5px;color:var(--ink-2)}
@@ -1823,7 +1823,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "name": "Base plugin",
       "slot": 3,
       "top": "Base plugin",
-      "status": "planned",
+      "status": "built",
       "board": null
     },
     {
@@ -1870,8 +1870,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "wip": {
     "step": "implementation",
     "since": "2026-12-06T23:41:43Z",
-    "updated": "2026-12-13T09:34:22Z",
-    "detail": "2 of 12 units landed; #5 in progress; #6 up next.",
+    "updated": "2026-12-13T16:31:08Z",
+    "detail": "3 of 12 units landed; #6 in progress; #7 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -1885,7 +1885,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "landed"
     ],
     "current": [
-      "ci.built"
+      "base-plugin.built"
     ],
     "questions": [],
     "research": null,
@@ -2998,7 +2998,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ]
     },
-    "next": "base-plugin",
+    "next": "jvm-library-plugin",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -3506,6 +3506,16 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-13",
       "column": "built",
       "label": "#5 started"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "#5 landed"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "#6 started"
     }
   ],
   "rows": [
@@ -5512,697 +5522,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "issue": 5,
         "dates": {
           "created": "2026-12-06",
-          "landed": null
+          "landed": "2026-12-13"
         },
         "board": "5-ci/dashboard.html",
         "folder": "5-ci/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-13T11:38:53Z",
-          "updated": "2026-12-13T12:24:31Z",
-          "detail": "Document: 7 of 7 tasks done; every task done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-13",
-              "at": "2026-12-13T11:36:35Z",
-              "findings": {
-                "test": 2,
-                "code": 0
-              },
-              "severity": {
-                "minor": 2,
-                "other": 0
-              },
-              "route": "on-the-spot",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/5-ci/ca070e8d/tests/index.html",
-              "note": "Two minor findings, both in the workflow's gating test, `WorkflowsGatingTest`: a Gradle command added to the workflow would go unnoticed, which bears on the agreement of the job names, and the concurrency group is not checked, which bears on the workflow's hardening. The workflow itself has no finding. Both are to be fixed on the spot, with no further Quality Review."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-5-ci",
-          "event": {
-            "name": "document",
-            "at": "2026-12-13T12:24:31Z",
-            "note": "7 of 7 tasks done"
-          },
-          "stages": [
-            {
-              "id": "set-tasks",
-              "name": "Root set tasks",
-              "state": "done",
-              "rows": [
-                "set-task-names"
-              ],
-              "brief": "The root project has a task for each test set that starts nested builds, and a test ties the names to the enum.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "root-tasks",
-                  "name": "Register the three root tasks",
-                  "state": "done",
-                  "finished": "2026-12-13T11:23:44Z"
-                },
-                {
-                  "id": "root-test",
-                  "name": "Add the root-script test",
-                  "state": "done",
-                  "finished": "2026-12-13T11:24:16Z"
-                }
-              ],
-              "ref": "plan.md#stage-set-tasks",
-              "started": "2026-12-13T11:23:09Z",
-              "finished": "2026-12-13T11:24:17Z",
-              "report": "The root project has the tasks integrationTest, e2eTest and nonfunctionalTest, and a gating test compares their names with TestSet.nestedBuildTaskNames. The 35 gating tests of build-logic pass, ./gradlew e2eTest passes and prints its line, and a dry run of the three names selects the five expected tasks."
-            },
-            {
-              "id": "workflow",
-              "name": "Workflow",
-              "state": "done",
-              "rows": [
-                "build-job",
-                "docs-job",
-                "plugin-tests-job",
-                "runner-jdk",
-                "workflow-hardening",
-                "job-names-agreement"
-              ],
-              "brief": "The three jobs and their agreement test exist, and a changed workflow runs the gating tasks again.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "ci-yml",
-                  "name": "Write ci.yml",
-                  "state": "done",
-                  "finished": "2026-12-13T11:24:28Z"
-                },
-                {
-                  "id": "workflows-test",
-                  "name": "Write WorkflowsGatingTest",
-                  "state": "done",
-                  "finished": "2026-12-13T11:24:34Z"
-                },
-                {
-                  "id": "workflows-input",
-                  "name": "Declare the workflow folder as an input",
-                  "state": "done",
-                  "finished": "2026-12-13T11:24:47Z"
-                }
-              ],
-              "ref": "plan.md#stage-workflow",
-              "started": "2026-12-13T11:24:17Z",
-              "finished": "2026-12-13T11:24:48Z",
-              "report": "The workflow ci.yml has its three jobs, WorkflowsGatingTest checks it with nine tests, and the workflow folder is an input of build-logic's gatingTest and test. The 44 gating tests of build-logic pass. The workflow has not run on GitHub yet."
-            },
-            {
-              "id": "prose",
-              "name": "Prose",
-              "state": "done",
-              "rows": [
-                "prose"
-              ],
-              "brief": "The README, CONTRIBUTING and the CHANGELOG say what the unit adds.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "readme",
-                  "name": "Write the README's part",
-                  "state": "done",
-                  "finished": "2026-12-13T11:24:59Z"
-                },
-                {
-                  "id": "contributing",
-                  "name": "Write CONTRIBUTING's part",
-                  "state": "done",
-                  "finished": "2026-12-13T11:25:04Z"
-                },
-                {
-                  "id": "changelog",
-                  "name": "Write the CHANGELOG entry",
-                  "state": "done",
-                  "finished": "2026-12-13T11:25:10Z"
-                }
-              ],
-              "ref": "plan.md#stage-prose",
-              "started": "2026-12-13T11:24:48Z",
-              "finished": "2026-12-13T11:25:11Z",
-              "report": "The README and CONTRIBUTING each have a Continuous integration section, CONTRIBUTING says how to filter a test that starts nested builds, and the CHANGELOG has its entry under Unreleased. The link from the README to CONTRIBUTING resolves."
-            },
-            {
-              "id": "verification",
-              "name": "Verification",
-              "state": "done",
-              "rows": [
-                "build-job",
-                "docs-job",
-                "plugin-tests-job"
-              ],
-              "brief": "The three jobs' commands have been run on the machine and their outcomes recorded.",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "build",
-                  "name": "Run ./gradlew build",
-                  "state": "done",
-                  "finished": "2026-12-13T11:25:31Z"
-                },
-                {
-                  "id": "dokka",
-                  "name": "Run ./gradlew dokkaGeneratePublicationHtml",
-                  "state": "done",
-                  "finished": "2026-12-13T11:25:44Z"
-                },
-                {
-                  "id": "plugin-tests",
-                  "name": "Run ./gradlew integrationTest e2eTest nonfunctionalTest --continue",
-                  "state": "done",
-                  "finished": "2026-12-13T11:28:28Z"
-                },
-                {
-                  "id": "record",
-                  "name": "Record the outcomes",
-                  "state": "done",
-                  "finished": "2026-12-13T11:28:45Z"
-                }
-              ],
-              "started": "2026-12-13T11:25:11Z",
-              "finished": "2026-12-13T11:28:46Z",
-              "report": "The three jobs' commands pass on Windows with the caches filled: the build in 10 seconds (111 tests of build-logic, 234 of test-harness), the API reference in 6 seconds when forced to run, and the nested-build sets in 1 minute 57 seconds (31 integration and 27 nonfunctional tests). The build prints one warning the repository already had, on how the JDK 21 toolchain was installed. Nothing has run on Linux or on a hosted runner.",
-              "result": "passed"
-            }
-          ],
-          "remediation": {
-            "pass": 1,
-            "route": "on-the-spot",
-            "steps": [
-              {
-                "name": "Test the number of Gradle commands and their options",
-                "state": "done",
-                "finished": "2026-12-13T11:38:28Z",
-                "report": "WorkflowsGatingTest has two more tests: one holds ci.yml to three Gradle commands whose only options are --stacktrace and --continue, the other to the concurrency group that lets only a newer push to a pull request cancel a run. Each fails when its rule is broken. The workflow is unchanged, and the 46 gating tests of build-logic pass."
-              },
-              {
-                "name": "Test the concurrency group",
-                "state": "done",
-                "finished": "2026-12-13T11:38:28Z",
-                "report": "WorkflowsGatingTest has two more tests: one holds ci.yml to three Gradle commands whose only options are --stacktrace and --continue, the other to the concurrency group that lets only a newer push to a pull request cancel a run. Each fails when its rule is broken. The workflow is unchanged, and the 46 gating tests of build-logic pass."
-              },
-              {
-                "name": "Show that each new test fails when its rule is broken",
-                "state": "done",
-                "finished": "2026-12-13T11:38:28Z",
-                "report": "WorkflowsGatingTest has two more tests: one holds ci.yml to three Gradle commands whose only options are --stacktrace and --continue, the other to the concurrency group that lets only a newer push to a pull request cancel a run. Each fails when its rule is broken. The workflow is unchanged, and the 46 gating tests of build-logic pass."
-              },
-              {
-                "name": "Update the as-built record",
-                "state": "done",
-                "finished": "2026-12-13T11:38:28Z",
-                "report": "WorkflowsGatingTest has two more tests: one holds ci.yml to three Gradle commands whose only options are --stacktrace and --continue, the other to the concurrency group that lets only a newer push to a pull request cancel a run. Each fails when its rule is broken. The workflow is unchanged, and the 46 gating tests of build-logic pass."
-              }
-            ]
-          },
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-13T11:38:53Z",
-                "finished": "2026-12-13T11:51:35Z",
-                "report": "The documentation check found gaps in comments alone; the API reference has none."
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-13T11:51:35Z",
-                "finished": "2026-12-13T12:02:15Z",
-                "report": "The comments are reconciled and the API reference builds with no warning; the plan is reconciled next."
-              },
-              {
-                "id": "dokka-check",
-                "name": "Dokka check",
-                "state": "done",
-                "finished": "2026-12-13T12:02:15Z",
-                "report": "The comments are reconciled and the API reference builds with no warning; the plan is reconciled next."
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-13T12:02:15Z",
-                "finished": "2026-12-13T12:15:33Z",
-                "report": "The plan documents match the build; the README and the CHANGELOG already say what was built."
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "finished": "2026-12-13T12:15:33Z",
-                "report": "The plan documents match the build; the README and the CHANGELOG already say what was built."
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-13T12:15:33Z",
-                "finished": "2026-12-13T12:21:06Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-13T12:21:06Z",
-                "finished": "2026-12-13T12:24:31Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-13T09:34:22Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-13T09:34:22Z",
-                "ended": "2026-12-13T09:51:20Z",
-                "endedBy": "research-planning",
-                "to": "research",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-13T09:34:22Z"
-                },
-                "detail": "The unit is checked against the code as it is now, with the repository's build and the test harness landed."
-              }
-            ],
-            "research": [
-              {
-                "since": "2026-12-13T09:51:20Z",
-                "ended": "2026-12-13T10:28:20Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "verification-started",
-                  "at": "2026-12-13T10:15:41Z"
-                },
-                "detail": "Research: verifying 2 findings.",
-                "research": {
-                  "phase": "complete",
-                  "drafted": 0,
-                  "since": {
-                    "planning": "2026-12-13T09:51:20Z",
-                    "research": "2026-12-13T09:52:56Z",
-                    "verification": "2026-12-13T10:15:41Z",
-                    "complete": "2026-12-13T10:28:20Z"
-                  }
-                },
-                "questions": [
-                  {
-                    "question": "nested-build-job",
-                    "rows": [
-                      "plugin-tests-job",
-                      "runner-jdk"
-                    ],
-                    "findings": "research/nested-build-job.md",
-                    "state": "complete",
-                    "started": "2026-12-13T09:52:56Z",
-                    "returned": "2026-12-13T10:14:44Z"
-                  },
-                  {
-                    "question": "set-level-task-names",
-                    "rows": [
-                      "set-task-names"
-                    ],
-                    "findings": "research/set-level-task-names.md",
-                    "state": "complete",
-                    "started": "2026-12-13T09:52:56Z",
-                    "returned": "2026-12-13T10:14:45Z"
-                  }
-                ]
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-13T10:28:20Z",
-                "ended": "2026-12-13T11:21:58Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-13T11:19:18Z"
-                },
-                "detail": "The consequences are recorded: nothing published changes, every push and pull request to `main` starts the three jobs, the landed units' follow-ups on the workflow close, and the ruleset on `main` and a second measurement of the plugin-test job are left.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-13T10:28:20Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-13T10:28:20Z",
-                      "finished": "2026-12-13T10:53:03Z",
-                      "report": "The unit's scope holds against the code and the two landed units, and the research settles one plugin-test job with no cache of its downloads and a root task for each test set that starts nested builds."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-13T10:53:03Z",
-                      "finished": "2026-12-13T11:03:31Z",
-                      "report": "The plan is drafted with the whole change written out: the workflow of three jobs, the root tasks, the gating tests, the prose, the ruleset to apply and the split that replaces the plugin-test job if it is too slow."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-13T11:03:31Z",
-                      "finished": "2026-12-13T11:14:37Z",
-                      "report": "The plan holds: the check corrected the patch that splits the plugin-test job, why each job installs a JDK 21 and which later unit joins which job, and both patches apply to the branch as they are written.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-13T11:14:37Z",
-                      "finished": "2026-12-13T11:19:18Z",
-                      "report": "The consequences are recorded: nothing published changes, every push and pull request to `main` starts the three jobs, the landed units' follow-ups on the workflow close, and the ruleset on `main` and a second measurement of the plugin-test job are left."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-13T11:19:18Z",
-                      "finished": "2026-12-13T11:21:58Z",
-                      "report": "The plan is complete with no open question: three jobs, a root task for each set that starts nested builds, and a gating test that keeps the workflow and the build in agreement."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-13T11:21:58Z",
-                "ended": "2026-12-13T11:23:09Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-13T11:21:58Z"
-                },
-                "detail": "The plan is complete with no open question: three jobs, a root task for each set that starts nested builds, and a gating test that keeps the workflow and the build in agreement.",
-                "branch": "feat/issue-5-ci"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-13T11:23:09Z",
-                "ended": "2026-12-13T11:29:14Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-13T11:28:46Z",
-                  "note": "verification reported done; Quality Review next"
-                },
-                "detail": "The three jobs' commands pass on Windows with the caches filled: the build in 10 seconds (111 tests of build-logic, 234 of test-harness), the API reference in 6 seconds when forced to run, and the nested-build sets in 1 minute 57 seconds (31 integration and 27 nonfunctional tests). The build prints one warning the repository already had, on how the JDK 21 toolchain was installed. Nothing has run on Linux or on a hosted runner.",
-                "stages": [
-                  {
-                    "id": "set-tasks",
-                    "name": "Root set tasks",
-                    "state": "done",
-                    "rows": [
-                      "set-task-names"
-                    ],
-                    "brief": "The root project has a task for each test set that starts nested builds, and a test ties the names to the enum.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "root-tasks",
-                        "name": "Register the three root tasks",
-                        "state": "done",
-                        "finished": "2026-12-13T11:23:44Z"
-                      },
-                      {
-                        "id": "root-test",
-                        "name": "Add the root-script test",
-                        "state": "done",
-                        "finished": "2026-12-13T11:24:16Z"
-                      }
-                    ],
-                    "ref": "plan.md#stage-set-tasks",
-                    "started": "2026-12-13T11:23:09Z",
-                    "finished": "2026-12-13T11:24:17Z",
-                    "report": "The root project has the tasks integrationTest, e2eTest and nonfunctionalTest, and a gating test compares their names with TestSet.nestedBuildTaskNames. The 35 gating tests of build-logic pass, ./gradlew e2eTest passes and prints its line, and a dry run of the three names selects the five expected tasks."
-                  },
-                  {
-                    "id": "workflow",
-                    "name": "Workflow",
-                    "state": "done",
-                    "rows": [
-                      "build-job",
-                      "docs-job",
-                      "plugin-tests-job",
-                      "runner-jdk",
-                      "workflow-hardening",
-                      "job-names-agreement"
-                    ],
-                    "brief": "The three jobs and their agreement test exist, and a changed workflow runs the gating tasks again.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "ci-yml",
-                        "name": "Write ci.yml",
-                        "state": "done",
-                        "finished": "2026-12-13T11:24:28Z"
-                      },
-                      {
-                        "id": "workflows-test",
-                        "name": "Write WorkflowsGatingTest",
-                        "state": "done",
-                        "finished": "2026-12-13T11:24:34Z"
-                      },
-                      {
-                        "id": "workflows-input",
-                        "name": "Declare the workflow folder as an input",
-                        "state": "done",
-                        "finished": "2026-12-13T11:24:47Z"
-                      }
-                    ],
-                    "ref": "plan.md#stage-workflow",
-                    "started": "2026-12-13T11:24:17Z",
-                    "finished": "2026-12-13T11:24:48Z",
-                    "report": "The workflow ci.yml has its three jobs, WorkflowsGatingTest checks it with nine tests, and the workflow folder is an input of build-logic's gatingTest and test. The 44 gating tests of build-logic pass. The workflow has not run on GitHub yet."
-                  },
-                  {
-                    "id": "prose",
-                    "name": "Prose",
-                    "state": "done",
-                    "rows": [
-                      "prose"
-                    ],
-                    "brief": "The README, CONTRIBUTING and the CHANGELOG say what the unit adds.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "readme",
-                        "name": "Write the README's part",
-                        "state": "done",
-                        "finished": "2026-12-13T11:24:59Z"
-                      },
-                      {
-                        "id": "contributing",
-                        "name": "Write CONTRIBUTING's part",
-                        "state": "done",
-                        "finished": "2026-12-13T11:25:04Z"
-                      },
-                      {
-                        "id": "changelog",
-                        "name": "Write the CHANGELOG entry",
-                        "state": "done",
-                        "finished": "2026-12-13T11:25:10Z"
-                      }
-                    ],
-                    "ref": "plan.md#stage-prose",
-                    "started": "2026-12-13T11:24:48Z",
-                    "finished": "2026-12-13T11:25:11Z",
-                    "report": "The README and CONTRIBUTING each have a Continuous integration section, CONTRIBUTING says how to filter a test that starts nested builds, and the CHANGELOG has its entry under Unreleased. The link from the README to CONTRIBUTING resolves."
-                  },
-                  {
-                    "id": "verification",
-                    "name": "Verification",
-                    "state": "done",
-                    "rows": [
-                      "build-job",
-                      "docs-job",
-                      "plugin-tests-job"
-                    ],
-                    "brief": "The three jobs' commands have been run on the machine and their outcomes recorded.",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "build",
-                        "name": "Run ./gradlew build",
-                        "state": "done",
-                        "finished": "2026-12-13T11:25:31Z"
-                      },
-                      {
-                        "id": "dokka",
-                        "name": "Run ./gradlew dokkaGeneratePublicationHtml",
-                        "state": "done",
-                        "finished": "2026-12-13T11:25:44Z"
-                      },
-                      {
-                        "id": "plugin-tests",
-                        "name": "Run ./gradlew integrationTest e2eTest nonfunctionalTest --continue",
-                        "state": "done",
-                        "finished": "2026-12-13T11:28:28Z"
-                      },
-                      {
-                        "id": "record",
-                        "name": "Record the outcomes",
-                        "state": "done",
-                        "finished": "2026-12-13T11:28:45Z"
-                      }
-                    ],
-                    "started": "2026-12-13T11:25:11Z",
-                    "finished": "2026-12-13T11:28:46Z",
-                    "report": "The three jobs' commands pass on Windows with the caches filled: the build in 10 seconds (111 tests of build-logic, 234 of test-harness), the API reference in 6 seconds when forced to run, and the nested-build sets in 1 minute 57 seconds (31 integration and 27 nonfunctional tests). The build prints one warning the repository already had, on how the JDK 21 toolchain was installed. Nothing has run on Linux or on a hosted runner.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-13T11:29:14Z",
-                "ended": "2026-12-13T11:36:35Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-13T11:29:14Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-13",
-                    "at": "2026-12-13T11:36:35Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/5-ci/ca070e8d/tests/index.html",
-                    "note": "Two minor findings, both in the workflow's gating test, `WorkflowsGatingTest`: a Gradle command added to the workflow would go unnoticed, which bears on the agreement of the job names, and the concurrency group is not checked, which bears on the workflow's hardening. The workflow itself has no finding. Both are to be fixed on the spot, with no further Quality Review."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-13T11:36:35Z",
-                "ended": "2026-12-13T11:38:53Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-13T11:38:28Z",
-                  "note": "workflow"
-                },
-                "detail": "WorkflowsGatingTest has two more tests: one holds ci.yml to three Gradle commands whose only options are --stacktrace and --continue, the other to the concurrency group that lets only a newer push to a pull request cancel a run. Each fails when its rule is broken. The workflow is unchanged, and the 46 gating tests of build-logic pass.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "on-the-spot",
-                  "steps": [
-                    {
-                      "name": "Test the number of Gradle commands and their options",
-                      "state": "done",
-                      "finished": "2026-12-13T11:38:28Z",
-                      "report": "WorkflowsGatingTest has two more tests: one holds ci.yml to three Gradle commands whose only options are --stacktrace and --continue, the other to the concurrency group that lets only a newer push to a pull request cancel a run. Each fails when its rule is broken. The workflow is unchanged, and the 46 gating tests of build-logic pass."
-                    },
-                    {
-                      "name": "Test the concurrency group",
-                      "state": "done",
-                      "finished": "2026-12-13T11:38:28Z",
-                      "report": "WorkflowsGatingTest has two more tests: one holds ci.yml to three Gradle commands whose only options are --stacktrace and --continue, the other to the concurrency group that lets only a newer push to a pull request cancel a run. Each fails when its rule is broken. The workflow is unchanged, and the 46 gating tests of build-logic pass."
-                    },
-                    {
-                      "name": "Show that each new test fails when its rule is broken",
-                      "state": "done",
-                      "finished": "2026-12-13T11:38:28Z",
-                      "report": "WorkflowsGatingTest has two more tests: one holds ci.yml to three Gradle commands whose only options are --stacktrace and --continue, the other to the concurrency group that lets only a newer push to a pull request cancel a run. Each fails when its rule is broken. The workflow is unchanged, and the 46 gating tests of build-logic pass."
-                    },
-                    {
-                      "name": "Update the as-built record",
-                      "state": "done",
-                      "finished": "2026-12-13T11:38:28Z",
-                      "report": "WorkflowsGatingTest has two more tests: one holds ci.yml to three Gradle commands whose only options are --stacktrace and --continue, the other to the concurrency group that lets only a newer push to a pull request cancel a run. Each fails when its rule is broken. The workflow is unchanged, and the 46 gating tests of build-logic pass."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-13",
-                    "at": "2026-12-13T11:36:35Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/5-ci/ca070e8d/tests/index.html",
-                    "note": "Two minor findings, both in the workflow's gating test, `WorkflowsGatingTest`: a Gradle command added to the workflow would go unnoticed, which bears on the agreement of the job names, and the concurrency group is not checked, which bears on the workflow's hardening. The workflow itself has no finding. Both are to be fixed on the spot, with no further Quality Review."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "build-job": "The build job",
-            "docs-job": "The API documentation job",
-            "plugin-tests-job": "The plugin-test job",
-            "set-task-names": "The set-level task names",
-            "runner-jdk": "The runner's JDK 21",
-            "workflow-hardening": "Pinned actions and the workflow's permissions",
-            "job-names-agreement": "The agreement test of the job names",
-            "prose": "The README, CONTRIBUTING and CHANGELOG"
-          }
-        },
         "tests": {
           "updated": "2026-12-13T11:38:28Z",
           "added": [
@@ -6490,6 +5813,35 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "job-names-agreement": "The agreement test of the job names"
           }
         },
+        "dump": {
+          "merge": "0bc78d2",
+          "dumps": 0,
+          "changed": false,
+          "lines": [
+            0,
+            0
+          ],
+          "classes": [
+            0,
+            0
+          ],
+          "members": [
+            0,
+            0
+          ],
+          "added": {
+            "classes": 0,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 28,
+          "merge": "0bc78d2ca01f9e273f40d3cafd58a18ebfd3a7ce"
+        },
         "run": {
           "visits": [
             {
@@ -6554,15 +5906,41 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "from": "2026-12-13T11:36:35Z",
               "to": "2026-12-13T11:38:53Z",
               "ms": 138000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-13T11:38:53Z",
+              "to": "2026-12-13T12:27:58Z",
+              "ms": 2945000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-13T12:27:58Z",
+              "to": "2026-12-13T12:28:40Z",
+              "ms": 42000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-13T12:28:40Z",
+              "to": "2026-12-13T12:34:49Z",
+              "ms": 369000
             }
           ],
-          "activeMs": 7471000,
+          "activeMs": 10827000,
           "untimed": 1,
           "rows": 11,
           "asBuilt": {
-            "as-planned": 6,
-            "amended": 2,
-            "pending": 3
+            "as-planned": 9,
+            "amended": 2
           },
           "qa": [
             {
@@ -6577,7 +5955,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             }
           ],
           "sized": "2026-12-13T09:34:22Z",
-          "merged": null
+          "merged": "2026-12-13T12:34:49Z"
         }
       },
       "gap": {
@@ -6678,8 +6056,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "link": "architecture.md#610-continuous-integration-githubworkflowsciyml"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#5's run has started; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #28 as `0bc78d2`: the repository's first workflow, `.github/workflows/ci.yml`, whose three jobs (the build, the API documentation and the nested-build sets) run on every push and pull request to `main` on a Linux runner with a JDK 21, its actions pinned by commit and its token read-only; a root task for each nested-build set; and `WorkflowsGatingTest`, eleven gating tests that keep the workflow in agreement with the build. Nothing is published. The pull request's first hosted run passed every job, the plugin tests in 5 minutes 44 seconds, so that job is not split. The ruleset on `main` that requires the three jobs is left to apply by hand."
       }
     },
     {
@@ -6699,6 +6077,1845 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "dates": {
           "created": "2026-12-06",
           "landed": null
+        },
+        "board": "6-base-plugin/dashboard.html",
+        "folder": "6-base-plugin/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-13T21:09:14Z",
+          "updated": "2026-12-13T22:32:10Z",
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-13",
+              "at": "2026-12-13T20:01:39Z",
+              "findings": {
+                "test": 8,
+                "code": 1
+              },
+              "severity": {
+                "minor": 6,
+                "other": 3
+              },
+              "route": "re-plan-then-remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/6-base-plugin/ca070e8d/tests/index.html",
+              "note": "Changes requested on 9 findings, 8 on the tests and 1 on the code, 6 of them minor. They touch eight Rows: detekt with the framework's baseline, detekt's type-resolving tasks on `check`, the settings root `spartanBuild`, the toolchain convention, the generated constants, `build-base` and its plugin in the build, the named test sets and their dependencies, and the module's tests by set. On the tests, eight promises are tested in only one of their shapes. In the code, detekt's own task that generates a library's configuration, `detektGenerateConfig`, writes to the framework's generated file instead of the library's; where it writes in a library with no configuration file of its own is left open for the plan. The test check ran every test of the three modules, and all 472 passed. The plan is re-passed on the configuration task, the submodule test and the catalog helpers' test, six small test gaps are closed beside it, then comes what the revised plan settles, then Quality Review 2."
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-13",
+              "at": "2026-12-13T20:49:21Z",
+              "findings": {
+                "test": 2,
+                "code": 0
+              },
+              "severity": {
+                "minor": 1,
+                "other": 1
+              },
+              "route": "remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/6-base-plugin/949b5d33/tests/index.html",
+              "note": "Changes requested on 2 findings, both on the tests, 1 of them minor. They touch four Rows: detekt's type-resolving tasks on `check`, the named test sets and their dependencies, the target seam and its opt-in marker, and the module's tests by set. The nine findings of Quality Review 1 are closed. Two assertions are still missing: that the analysis runs on `check` for a multiplatform module's JVM target with a name of its own, and that each set's task carries its own set's description. The test check ran every test of the three modules, freshly, and all 481 passed. Two component tests are sharpened, with no change to the production code, then comes Quality Review 3."
+            },
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "date": "2026-12-13",
+              "at": "2026-12-13T21:03:23Z",
+              "findings": {
+                "test": 4,
+                "code": 0
+              },
+              "severity": {
+                "minor": 4,
+                "other": 0
+              },
+              "route": "on-the-spot",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/6-base-plugin/dda89436/tests/index.html",
+              "note": "Changes requested on 4 findings, all on the tests, all 4 minor. They touch five Rows: detekt with the framework's baseline, detekt's type-resolving tasks on `check`, the named test sets and their dependencies, the target seam and its opt-in marker, and the module's tests by set. The code has no finding. Four assertions are missing: that a compilation added late to a multiplatform target has its analysis on `check`, that JUnit's version list is added as a platform, that two detekt tasks carry their descriptions, and that a package name with a digit or an underscore is accepted. The test check ran every test of the three modules, freshly, and all 482 passed. The four assertions are added to existing tests on the spot, with no change to the production code, and no further Quality Review follows."
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-6-base-plugin",
+          "event": {
+            "name": "document",
+            "at": "2026-12-13T22:32:10Z",
+            "note": "7 of 7 stages done"
+          },
+          "asked": [
+            {
+              "step": "plan",
+              "text": "detekt cannot be applied in a module with no Kotlin plugin. How does the base plugin apply it?",
+              "options": [
+                "With the module's Kotlin plugin, with a dated note in the design's section 6.3",
+                "Always, the base plugin carrying the Kotlin plugin as a dependency",
+                "With the module's Kotlin plugin, the design's text left as it is"
+              ],
+              "answer": null,
+              "asked": "2026-12-13T18:50:28Z",
+              "answered": "2026-12-13T19:30:48Z"
+            },
+            {
+              "step": "plan",
+              "text": "The test harness is now compiled for Java 17, and its as-built record lists Java 21. What is done with the record?",
+              "options": [
+                "A dated note says the harness is now compiled for Java 17",
+                "The record is left as it is"
+              ],
+              "answer": null,
+              "asked": "2026-12-13T18:50:28Z",
+              "answered": "2026-12-13T19:30:48Z"
+            }
+          ],
+          "plan": {
+            "state": "re-pass",
+            "from": "qa",
+            "pass": 1,
+            "since": "2026-12-13T20:01:39Z"
+          },
+          "stages": [
+            {
+              "id": "build-logic",
+              "name": "Shared build logic",
+              "state": "done",
+              "rows": [
+                "generated-constants",
+                "target-seam",
+                "module-wiring"
+              ],
+              "brief": "A plugin module gets its run-time constants and its carried plugins' coordinates from build-logic, its API dump leaves out experimental members, and its tests can depend on the harness.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "generator",
+                  "name": "Write GenerateBuildVersions",
+                  "state": "done",
+                  "finished": "2026-12-13T19:33:13Z"
+                },
+                {
+                  "id": "notations",
+                  "name": "Write the catalog helpers",
+                  "state": "done",
+                  "finished": "2026-12-13T19:33:23Z"
+                },
+                {
+                  "id": "marker",
+                  "name": "Leave the opt-in marker's members out of the dump",
+                  "state": "done",
+                  "finished": "2026-12-13T19:33:28Z"
+                },
+                {
+                  "id": "harness",
+                  "name": "Compile the harness for Java 17",
+                  "state": "done",
+                  "finished": "2026-12-13T19:33:34Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "Write and extend the component tests",
+                  "state": "done",
+                  "finished": "2026-12-13T19:34:52Z"
+                }
+              ],
+              "ref": "plan.md#stage-build-logic",
+              "started": "2026-12-13T19:32:21Z",
+              "finished": "2026-12-13T19:34:52Z",
+              "report": "build-logic has the task type that generates a plugin module's run-time constants, the two catalog helpers and the opt-in marker's name, and the plugin-module convention leaves what the marker marks out of the API dump. The harness is compiled for Java 17. ./gradlew :build-logic:check :test-harness:check passed: 115 tests in build-logic and 234 in test-harness, none failed or skipped."
+            },
+            {
+              "id": "module",
+              "name": "Module and settings",
+              "state": "done",
+              "rows": [
+                "module-wiring",
+                "settings-root",
+                "toolchain",
+                "generated-constants",
+                "detekt-baseline",
+                "target-seam",
+                "logging",
+                "base-plugin-tests"
+              ],
+              "brief": "build-base is in the build, registers spartanBuild with its defaults, sets the toolchain convention and holds its generated constants.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "include",
+                  "name": "Add the module, its script and the detekt configuration",
+                  "state": "done",
+                  "finished": "2026-12-13T19:35:09Z"
+                },
+                {
+                  "id": "aggregate",
+                  "name": "Add the module to the API reference",
+                  "state": "done",
+                  "finished": "2026-12-13T19:35:15Z"
+                },
+                {
+                  "id": "settings",
+                  "name": "Write the settings types, the annotations and the version accessor",
+                  "state": "done",
+                  "finished": "2026-12-13T19:35:20Z"
+                },
+                {
+                  "id": "plugin",
+                  "name": "Write the plugin",
+                  "state": "done",
+                  "finished": "2026-12-13T19:35:27Z"
+                },
+                {
+                  "id": "dump",
+                  "name": "Write the API dump",
+                  "state": "done",
+                  "finished": "2026-12-13T19:35:45Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "Write the gating and component tests",
+                  "state": "done",
+                  "finished": "2026-12-13T19:36:13Z"
+                }
+              ],
+              "ref": "plan.md#stage-module",
+              "started": "2026-12-13T19:34:52Z",
+              "finished": "2026-12-13T19:36:13Z",
+              "report": "build-base is a project of the build and a member of the API reference. It registers spartanBuild with its defaults, makes the toolchain setting the default of Gradle's own and holds its generated constants. ./gradlew :build-base:apiDump wrote the API dump, and ./gradlew :build-base:check :build-logic:check passed: 15 tests in build-base and 116 in build-logic, none failed or skipped."
+            },
+            {
+              "id": "detekt",
+              "name": "detekt",
+              "state": "done",
+              "rows": [
+                "detekt-baseline",
+                "detekt-check",
+                "logging",
+                "base-plugin-tests"
+              ],
+              "brief": "detekt comes with the Kotlin plugin, reads the framework's configuration under the library's, and check runs each compilation's analysis.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "task",
+                  "name": "Write the configuration's task",
+                  "state": "done",
+                  "finished": "2026-12-13T19:36:27Z"
+                },
+                {
+                  "id": "convention",
+                  "name": "Apply and configure detekt",
+                  "state": "done",
+                  "finished": "2026-12-13T19:36:32Z"
+                },
+                {
+                  "id": "check",
+                  "name": "Join each compilation's analysis to check",
+                  "state": "done",
+                  "finished": "2026-12-13T19:36:43Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "Write the component and integration tests",
+                  "state": "done",
+                  "finished": "2026-12-13T19:38:00Z"
+                }
+              ],
+              "ref": "plan.md#stage-detekt",
+              "started": "2026-12-13T19:36:13Z",
+              "finished": "2026-12-13T19:38:00Z",
+              "report": "detekt comes with the module's Kotlin plugin, reads the framework's configuration under the library's own, and check depends on the type-resolving analysis of each JVM compilation. ./gradlew :build-base:check passed with 25 tests, and ./gradlew :build-base:integrationTest passed with 10 in 51 seconds, the seeded violation among them; none failed or skipped."
+            },
+            {
+              "id": "test-sets",
+              "name": "Test sets and seam",
+              "state": "done",
+              "rows": [
+                "test-sets",
+                "target-seam",
+                "logging",
+                "base-plugin-tests"
+              ],
+              "brief": "A plugin that brings a Kotlin target registers the seven set tasks and the test dependencies through one opt-in seam.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "sets",
+                  "name": "Write the named test sets",
+                  "state": "done",
+                  "finished": "2026-12-13T19:38:13Z"
+                },
+                {
+                  "id": "seam",
+                  "name": "Write the target seam",
+                  "state": "done",
+                  "finished": "2026-12-13T19:38:22Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "Write the deterministic, component, gating and integration tests",
+                  "state": "done",
+                  "finished": "2026-12-13T19:39:49Z"
+                }
+              ],
+              "ref": "plan.md#stage-test-sets",
+              "started": "2026-12-13T19:38:00Z",
+              "finished": "2026-12-13T19:39:49Z",
+              "report": "The seven named test sets and the opt-in target seam are in place: one call registers the set tasks over a Kotlin target's tests and another adds the test dependencies. ./gradlew :build-base:check passed with 44 tests, and ./gradlew :build-base:integrationTest passed with 20 in 61 seconds; none failed or skipped."
+            },
+            {
+              "id": "prose",
+              "name": "Prose",
+              "state": "done",
+              "rows": [
+                "prose"
+              ],
+              "brief": "The README, CONTRIBUTING, the CHANGELOG and two comments of the harness's tests say what the unit adds.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "readme",
+                  "name": "Write the README's part",
+                  "state": "done",
+                  "finished": "2026-12-13T19:40:10Z"
+                },
+                {
+                  "id": "contributing",
+                  "name": "Write CONTRIBUTING's part",
+                  "state": "done",
+                  "finished": "2026-12-13T19:40:21Z"
+                },
+                {
+                  "id": "changelog",
+                  "name": "Write the CHANGELOG entry",
+                  "state": "done",
+                  "finished": "2026-12-13T19:40:32Z"
+                },
+                {
+                  "id": "comments",
+                  "name": "Correct the two stale comments",
+                  "state": "done",
+                  "finished": "2026-12-13T19:40:40Z"
+                }
+              ],
+              "ref": "plan.md#stage-prose",
+              "started": "2026-12-13T19:39:49Z",
+              "finished": "2026-12-13T19:40:41Z",
+              "report": "The README has the base plugin's section and its corrected sentences, CONTRIBUTING says what a plugin module is and applies, the CHANGELOG has its entry under Unreleased, and the two comments of the harness's tests say that the sample has no detekt configuration. Nothing was run for this stage."
+            },
+            {
+              "id": "verification",
+              "name": "Verification",
+              "state": "done",
+              "rows": [
+                "base-plugin-tests"
+              ],
+              "brief": "The whole build, the nested-build sets and the API reference have run and their outcomes are recorded.",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "build",
+                  "name": "Run ./gradlew build",
+                  "state": "done",
+                  "finished": "2026-12-13T19:41:03Z"
+                },
+                {
+                  "id": "nested-builds",
+                  "name": "Run ./gradlew integrationTest e2eTest nonfunctionalTest --continue",
+                  "state": "done",
+                  "finished": "2026-12-13T19:46:36Z"
+                },
+                {
+                  "id": "api-reference",
+                  "name": "Run ./gradlew dokkaGeneratePublicationHtml and search its pages for a version",
+                  "state": "done",
+                  "finished": "2026-12-13T19:47:13Z"
+                },
+                {
+                  "id": "record",
+                  "name": "Record the outcomes",
+                  "state": "done",
+                  "finished": "2026-12-13T19:47:46Z"
+                }
+              ],
+              "ref": "plan.md#stage-verification",
+              "started": "2026-12-13T19:40:41Z",
+              "finished": "2026-12-13T19:47:46Z",
+              "report": "The whole build, the nested-build sets and the API reference passed. ./gradlew build passed with 116 tests in build-logic, 234 in test-harness and 44 in build-base. ./gradlew integrationTest e2eTest nonfunctionalTest --continue passed from an empty TestKit home in 4 minutes 2 seconds with 78 tests, and filled the home with 1.24 GB. ./gradlew dokkaGeneratePublicationHtml rendered build-base's pages, and none of them shows a version. The two numbers of the README and CONTRIBUTING follow the measured run.",
+              "result": "passed"
+            },
+            {
+              "id": "detekt-defaults",
+              "name": "detekt's defaults",
+              "state": "done",
+              "rows": [
+                "detekt-baseline",
+                "base-plugin-tests",
+                "generated-constants",
+                "prose"
+              ],
+              "brief": "detekt's own task writes detekt's default configuration to a file that no analysis reads, a module below the root is shown to read the root's detekt file, and the catalog helpers have their tests.",
+              "steps": [
+                {
+                  "id": "task",
+                  "name": "Give detekt's own configuration task its file, with its tests"
+                },
+                {
+                  "id": "root-file",
+                  "name": "Show a module below the root reading the root's file"
+                },
+                {
+                  "id": "helpers",
+                  "name": "Test the catalog helpers and bring the sets' descriptions up to date"
+                },
+                {
+                  "id": "readme",
+                  "name": "Say in the README what the library's file needs and where detekt's defaults are written"
+                },
+                {
+                  "id": "record",
+                  "name": "Run the stage's commands and record the outcomes"
+                }
+              ],
+              "ref": "plan.md#stage-detekt-defaults",
+              "started": "2026-12-13T20:34:42Z",
+              "finished": "2026-12-13T20:39:10Z",
+              "report": "detekt's configuration task writes to a file of its own that no analysis reads, a module below the root is shown to read the root's detekt file, and the catalog helpers have their tests. `check` runs 119 tests in build-logic, 234 in test-harness and 49 in build-base; the nested sets run 21 in build-base and 58 in test-harness. All pass."
+            }
+          ],
+          "remediation": {
+            "pass": 3,
+            "route": "on-the-spot",
+            "steps": [
+              {
+                "name": "Add four minor test assertions",
+                "state": "done",
+                "started": "2026-12-13T21:03:23Z",
+                "finished": "2026-12-13T21:09:14Z",
+                "report": "The four assertions are in, and each fails when the code it guards is broken. build-base has 52 tests on `check`; all 484 tests of the three modules pass, freshly run."
+              }
+            ]
+          },
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-13T21:11:23Z",
+                "finished": "2026-12-13T21:25:36Z",
+                "report": "The review has 28 findings, mostly wording and missing tags. One is a contract: the test-set seam's documentation places the failure of a bad package setting at the call, while it happens when the set's task is created."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-13T21:25:36Z",
+                "finished": "2026-12-13T21:57:17Z",
+                "report": "The inline documentation is corrected, the tests still pass and the API reference builds with no documentation warning. The plan documents are being brought in line with the build."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-13T21:57:17Z",
+                "report": "The inline documentation is corrected, the tests still pass and the API reference builds with no documentation warning. The plan documents are being brought in line with the build."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-13T21:57:17Z",
+                "finished": "2026-12-13T22:16:18Z",
+                "report": "The plan documents record the build with four deviations, and the README and CHANGELOG already describe it."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-13T22:16:18Z",
+                "report": "The plan documents record the build with four deviations, and the README and CHANGELOG already describe it."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-13T22:17:04Z",
+                "finished": "2026-12-13T22:22:15Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-13T22:22:15Z",
+                "finished": "2026-12-13T22:32:10Z"
+              }
+            ]
+          },
+          "open": [
+            {
+              "text": "Where detekt's detektGenerateConfig task writes in a library that has no configuration file of its own, and what the generated file does to the framework's rule.",
+              "raised": "Quality Review 1",
+              "ref": "build-base/src/main/kotlin/com/spartanlabs/build/DetektConvention.kt:33",
+              "shownOpen": "2026-12-13T20:01:39Z",
+              "resolved": "2026-12-13T20:34:42Z"
+            }
+          ],
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-13T16:31:08Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-13T16:31:08Z",
+                "ended": "2026-12-13T17:17:21Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-13T16:31:08Z"
+                },
+                "detail": "Sized; the interview starts."
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-13T17:17:21Z",
+                "ended": "2026-12-13T18:50:28Z",
+                "endedBy": "halted",
+                "to": "plan",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-13T18:48:35Z"
+                },
+                "detail": "The consequences document records what the first published module changes in this repository, seven things every later plugin module is bound to, what each later unit meets, which follow-ups of the landed units close here, five follow-ups and four known gaps.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-13T17:17:21Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-13T17:17:21Z",
+                      "finished": "2026-12-13T17:38:16Z",
+                      "report": "The design's slice holds against the code on main, and trial builds settled assumptions A2, A7, U7 and A1; three details differ from the design: the settings types take an internal constructor because Gradle refuses a protected one, detekt is applied together with the module's Kotlin plugin because it cannot load without it, and the test harness moves to Java 17 so a plugin module can depend on it."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-13T17:38:16Z",
+                      "finished": "2026-12-13T18:23:23Z",
+                      "report": "The plan is drafted in full: the module's design, every file it adds or changes, its 64 tests by set, the prose and six stages, with the whole build, the nested-build sets and the API reference passing in a trial of its sources."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-13T18:23:23Z",
+                      "finished": "2026-12-13T18:39:29Z",
+                      "report": "The plan holds against the design, the landed units and the nine acceptance criteria: its stages were built in order on a clean copy of the branch and each ended green, with 44 tests on check and 20 in the nested-build set, and the rule for a library's root script was corrected to say that a root that names the base plugin names the Kotlin plugin too.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-13T18:39:29Z",
+                      "finished": "2026-12-13T18:48:35Z",
+                      "report": "The consequences document records what the first published module changes in this repository, seven things every later plugin module is bound to, what each later unit meets, which follow-ups of the landed units close here, five follow-ups and four known gaps."
+                    },
+                    {
+                      "id": "report",
+                      "state": "current",
+                      "started": "2026-12-13T18:48:35Z"
+                    }
+                  ]
+                },
+                "held": true,
+                "asked": [
+                  {
+                    "text": "detekt cannot be applied in a module with no Kotlin plugin. How does the base plugin apply it?",
+                    "options": [
+                      "With the module's Kotlin plugin, with a dated note in the design's section 6.3",
+                      "Always, the base plugin carrying the Kotlin plugin as a dependency",
+                      "With the module's Kotlin plugin, the design's text left as it is"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-13T18:50:28Z",
+                    "answered": "2026-12-13T19:30:48Z"
+                  },
+                  {
+                    "text": "The test harness is now compiled for Java 17, and its as-built record lists Java 21. What is done with the record?",
+                    "options": [
+                      "A dated note says the harness is now compiled for Java 17",
+                      "The record is left as it is"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-13T18:50:28Z",
+                    "answered": "2026-12-13T19:30:48Z"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-13T19:30:48Z",
+                "ended": "2026-12-13T19:30:48Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-13T19:30:48Z"
+                },
+                "detail": "detekt is applied with the module's Kotlin plugin, with a dated note in the design's section 6.3, and the test harness's record gets a dated note on Java 17.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-13T17:17:21Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-13T17:17:21Z",
+                      "finished": "2026-12-13T17:38:16Z",
+                      "report": "The design's slice holds against the code on main, and trial builds settled assumptions A2, A7, U7 and A1; three details differ from the design: the settings types take an internal constructor because Gradle refuses a protected one, detekt is applied together with the module's Kotlin plugin because it cannot load without it, and the test harness moves to Java 17 so a plugin module can depend on it."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-13T17:38:16Z",
+                      "finished": "2026-12-13T18:23:23Z",
+                      "report": "The plan is drafted in full: the module's design, every file it adds or changes, its 64 tests by set, the prose and six stages, with the whole build, the nested-build sets and the API reference passing in a trial of its sources."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-13T18:23:23Z",
+                      "finished": "2026-12-13T18:39:29Z",
+                      "report": "The plan holds against the design, the landed units and the nine acceptance criteria: its stages were built in order on a clean copy of the branch and each ended green, with 44 tests on check and 20 in the nested-build set, and the rule for a library's root script was corrected to say that a root that names the base plugin names the Kotlin plugin too.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-13T18:39:29Z",
+                      "finished": "2026-12-13T18:48:35Z",
+                      "report": "The consequences document records what the first published module changes in this repository, seven things every later plugin module is bound to, what each later unit meets, which follow-ups of the landed units close here, five follow-ups and four known gaps."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-13T18:48:35Z",
+                      "finished": "2026-12-13T19:30:48Z",
+                      "report": "The plan and its consequences are complete, with no open point: six stages, each tried in a scratch copy of the branch."
+                    }
+                  ]
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-13T19:30:48Z",
+                "ended": "2026-12-13T19:32:21Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-13T19:30:48Z"
+                },
+                "detail": "The plan and its consequences are complete, with no open point: six stages, each tried in a scratch copy of the branch.",
+                "branch": "feat/issue-6-base-plugin"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-13T19:32:21Z",
+                "ended": "2026-12-13T19:48:23Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-13T19:47:46Z",
+                  "note": "verification reported done; Quality Review next"
+                },
+                "detail": "The whole build, the nested-build sets and the API reference passed. ./gradlew build passed with 116 tests in build-logic, 234 in test-harness and 44 in build-base. ./gradlew integrationTest e2eTest nonfunctionalTest --continue passed from an empty TestKit home in 4 minutes 2 seconds with 78 tests, and filled the home with 1.24 GB. ./gradlew dokkaGeneratePublicationHtml rendered build-base's pages, and none of them shows a version. The two numbers of the README and CONTRIBUTING follow the measured run.",
+                "stages": [
+                  {
+                    "id": "build-logic",
+                    "name": "Shared build logic",
+                    "state": "done",
+                    "rows": [
+                      "generated-constants",
+                      "target-seam",
+                      "module-wiring"
+                    ],
+                    "brief": "A plugin module gets its run-time constants and its carried plugins' coordinates from build-logic, its API dump leaves out experimental members, and its tests can depend on the harness.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "generator",
+                        "name": "Write GenerateBuildVersions",
+                        "state": "done",
+                        "finished": "2026-12-13T19:33:13Z"
+                      },
+                      {
+                        "id": "notations",
+                        "name": "Write the catalog helpers",
+                        "state": "done",
+                        "finished": "2026-12-13T19:33:23Z"
+                      },
+                      {
+                        "id": "marker",
+                        "name": "Leave the opt-in marker's members out of the dump",
+                        "state": "done",
+                        "finished": "2026-12-13T19:33:28Z"
+                      },
+                      {
+                        "id": "harness",
+                        "name": "Compile the harness for Java 17",
+                        "state": "done",
+                        "finished": "2026-12-13T19:33:34Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "Write and extend the component tests",
+                        "state": "done",
+                        "finished": "2026-12-13T19:34:52Z"
+                      }
+                    ],
+                    "ref": "plan.md#stage-build-logic",
+                    "started": "2026-12-13T19:32:21Z",
+                    "finished": "2026-12-13T19:34:52Z",
+                    "report": "build-logic has the task type that generates a plugin module's run-time constants, the two catalog helpers and the opt-in marker's name, and the plugin-module convention leaves what the marker marks out of the API dump. The harness is compiled for Java 17. ./gradlew :build-logic:check :test-harness:check passed: 115 tests in build-logic and 234 in test-harness, none failed or skipped."
+                  },
+                  {
+                    "id": "module",
+                    "name": "Module and settings",
+                    "state": "done",
+                    "rows": [
+                      "module-wiring",
+                      "settings-root",
+                      "toolchain",
+                      "generated-constants",
+                      "detekt-baseline",
+                      "target-seam",
+                      "logging",
+                      "base-plugin-tests"
+                    ],
+                    "brief": "build-base is in the build, registers spartanBuild with its defaults, sets the toolchain convention and holds its generated constants.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "include",
+                        "name": "Add the module, its script and the detekt configuration",
+                        "state": "done",
+                        "finished": "2026-12-13T19:35:09Z"
+                      },
+                      {
+                        "id": "aggregate",
+                        "name": "Add the module to the API reference",
+                        "state": "done",
+                        "finished": "2026-12-13T19:35:15Z"
+                      },
+                      {
+                        "id": "settings",
+                        "name": "Write the settings types, the annotations and the version accessor",
+                        "state": "done",
+                        "finished": "2026-12-13T19:35:20Z"
+                      },
+                      {
+                        "id": "plugin",
+                        "name": "Write the plugin",
+                        "state": "done",
+                        "finished": "2026-12-13T19:35:27Z"
+                      },
+                      {
+                        "id": "dump",
+                        "name": "Write the API dump",
+                        "state": "done",
+                        "finished": "2026-12-13T19:35:45Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "Write the gating and component tests",
+                        "state": "done",
+                        "finished": "2026-12-13T19:36:13Z"
+                      }
+                    ],
+                    "ref": "plan.md#stage-module",
+                    "started": "2026-12-13T19:34:52Z",
+                    "finished": "2026-12-13T19:36:13Z",
+                    "report": "build-base is a project of the build and a member of the API reference. It registers spartanBuild with its defaults, makes the toolchain setting the default of Gradle's own and holds its generated constants. ./gradlew :build-base:apiDump wrote the API dump, and ./gradlew :build-base:check :build-logic:check passed: 15 tests in build-base and 116 in build-logic, none failed or skipped."
+                  },
+                  {
+                    "id": "detekt",
+                    "name": "detekt",
+                    "state": "done",
+                    "rows": [
+                      "detekt-baseline",
+                      "detekt-check",
+                      "logging",
+                      "base-plugin-tests"
+                    ],
+                    "brief": "detekt comes with the Kotlin plugin, reads the framework's configuration under the library's, and check runs each compilation's analysis.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "task",
+                        "name": "Write the configuration's task",
+                        "state": "done",
+                        "finished": "2026-12-13T19:36:27Z"
+                      },
+                      {
+                        "id": "convention",
+                        "name": "Apply and configure detekt",
+                        "state": "done",
+                        "finished": "2026-12-13T19:36:32Z"
+                      },
+                      {
+                        "id": "check",
+                        "name": "Join each compilation's analysis to check",
+                        "state": "done",
+                        "finished": "2026-12-13T19:36:43Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "Write the component and integration tests",
+                        "state": "done",
+                        "finished": "2026-12-13T19:38:00Z"
+                      }
+                    ],
+                    "ref": "plan.md#stage-detekt",
+                    "started": "2026-12-13T19:36:13Z",
+                    "finished": "2026-12-13T19:38:00Z",
+                    "report": "detekt comes with the module's Kotlin plugin, reads the framework's configuration under the library's own, and check depends on the type-resolving analysis of each JVM compilation. ./gradlew :build-base:check passed with 25 tests, and ./gradlew :build-base:integrationTest passed with 10 in 51 seconds, the seeded violation among them; none failed or skipped."
+                  },
+                  {
+                    "id": "test-sets",
+                    "name": "Test sets and seam",
+                    "state": "done",
+                    "rows": [
+                      "test-sets",
+                      "target-seam",
+                      "logging",
+                      "base-plugin-tests"
+                    ],
+                    "brief": "A plugin that brings a Kotlin target registers the seven set tasks and the test dependencies through one opt-in seam.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "sets",
+                        "name": "Write the named test sets",
+                        "state": "done",
+                        "finished": "2026-12-13T19:38:13Z"
+                      },
+                      {
+                        "id": "seam",
+                        "name": "Write the target seam",
+                        "state": "done",
+                        "finished": "2026-12-13T19:38:22Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "Write the deterministic, component, gating and integration tests",
+                        "state": "done",
+                        "finished": "2026-12-13T19:39:49Z"
+                      }
+                    ],
+                    "ref": "plan.md#stage-test-sets",
+                    "started": "2026-12-13T19:38:00Z",
+                    "finished": "2026-12-13T19:39:49Z",
+                    "report": "The seven named test sets and the opt-in target seam are in place: one call registers the set tasks over a Kotlin target's tests and another adds the test dependencies. ./gradlew :build-base:check passed with 44 tests, and ./gradlew :build-base:integrationTest passed with 20 in 61 seconds; none failed or skipped."
+                  },
+                  {
+                    "id": "prose",
+                    "name": "Prose",
+                    "state": "done",
+                    "rows": [
+                      "prose"
+                    ],
+                    "brief": "The README, CONTRIBUTING, the CHANGELOG and two comments of the harness's tests say what the unit adds.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "readme",
+                        "name": "Write the README's part",
+                        "state": "done",
+                        "finished": "2026-12-13T19:40:10Z"
+                      },
+                      {
+                        "id": "contributing",
+                        "name": "Write CONTRIBUTING's part",
+                        "state": "done",
+                        "finished": "2026-12-13T19:40:21Z"
+                      },
+                      {
+                        "id": "changelog",
+                        "name": "Write the CHANGELOG entry",
+                        "state": "done",
+                        "finished": "2026-12-13T19:40:32Z"
+                      },
+                      {
+                        "id": "comments",
+                        "name": "Correct the two stale comments",
+                        "state": "done",
+                        "finished": "2026-12-13T19:40:40Z"
+                      }
+                    ],
+                    "ref": "plan.md#stage-prose",
+                    "started": "2026-12-13T19:39:49Z",
+                    "finished": "2026-12-13T19:40:41Z",
+                    "report": "The README has the base plugin's section and its corrected sentences, CONTRIBUTING says what a plugin module is and applies, the CHANGELOG has its entry under Unreleased, and the two comments of the harness's tests say that the sample has no detekt configuration. Nothing was run for this stage."
+                  },
+                  {
+                    "id": "verification",
+                    "name": "Verification",
+                    "state": "done",
+                    "rows": [
+                      "base-plugin-tests"
+                    ],
+                    "brief": "The whole build, the nested-build sets and the API reference have run and their outcomes are recorded.",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "build",
+                        "name": "Run ./gradlew build",
+                        "state": "done",
+                        "finished": "2026-12-13T19:41:03Z"
+                      },
+                      {
+                        "id": "nested-builds",
+                        "name": "Run ./gradlew integrationTest e2eTest nonfunctionalTest --continue",
+                        "state": "done",
+                        "finished": "2026-12-13T19:46:36Z"
+                      },
+                      {
+                        "id": "api-reference",
+                        "name": "Run ./gradlew dokkaGeneratePublicationHtml and search its pages for a version",
+                        "state": "done",
+                        "finished": "2026-12-13T19:47:13Z"
+                      },
+                      {
+                        "id": "record",
+                        "name": "Record the outcomes",
+                        "state": "done",
+                        "finished": "2026-12-13T19:47:46Z"
+                      }
+                    ],
+                    "ref": "plan.md#stage-verification",
+                    "started": "2026-12-13T19:40:41Z",
+                    "finished": "2026-12-13T19:47:46Z",
+                    "report": "The whole build, the nested-build sets and the API reference passed. ./gradlew build passed with 116 tests in build-logic, 234 in test-harness and 44 in build-base. ./gradlew integrationTest e2eTest nonfunctionalTest --continue passed from an empty TestKit home in 4 minutes 2 seconds with 78 tests, and filled the home with 1.24 GB. ./gradlew dokkaGeneratePublicationHtml rendered build-base's pages, and none of them shows a version. The two numbers of the README and CONTRIBUTING follow the measured run.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-13T19:48:23Z",
+                "ended": "2026-12-13T20:01:39Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-13T19:48:23Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-13",
+                    "at": "2026-12-13T20:01:39Z",
+                    "findings": {
+                      "test": 8,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 6,
+                      "other": 3
+                    },
+                    "route": "re-plan-then-remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/6-base-plugin/ca070e8d/tests/index.html",
+                    "note": "Changes requested on 9 findings, 8 on the tests and 1 on the code, 6 of them minor. They touch eight Rows: detekt with the framework's baseline, detekt's type-resolving tasks on `check`, the settings root `spartanBuild`, the toolchain convention, the generated constants, `build-base` and its plugin in the build, the named test sets and their dependencies, and the module's tests by set. On the tests, eight promises are tested in only one of their shapes. In the code, detekt's own task that generates a library's configuration, `detektGenerateConfig`, writes to the framework's generated file instead of the library's; where it writes in a library with no configuration file of its own is left open for the plan. The test check ran every test of the three modules, and all 472 passed. The plan is re-passed on the configuration task, the submodule test and the catalog helpers' test, six small test gaps are closed beside it, then comes what the revised plan settles, then Quality Review 2."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-13T20:39:10Z",
+                "ended": "2026-12-13T20:49:21Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-13T20:39:10Z",
+                  "note": "Quality Review 2: running"
+                },
+                "detail": "Quality Review 2 running.",
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-13",
+                    "at": "2026-12-13T20:49:21Z",
+                    "findings": {
+                      "test": 2,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 1
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/6-base-plugin/949b5d33/tests/index.html",
+                    "note": "Changes requested on 2 findings, both on the tests, 1 of them minor. They touch four Rows: detekt's type-resolving tasks on `check`, the named test sets and their dependencies, the target seam and its opt-in marker, and the module's tests by set. The nine findings of Quality Review 1 are closed. Two assertions are still missing: that the analysis runs on `check` for a multiplatform module's JVM target with a name of its own, and that each set's task carries its own set's description. The test check ran every test of the three modules, freshly, and all 481 passed. Two component tests are sharpened, with no change to the production code, then comes Quality Review 3."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-13T20:51:51Z",
+                "ended": "2026-12-13T21:03:23Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-13T20:51:51Z",
+                  "note": "Quality Review 3: running"
+                },
+                "detail": "Quality Review 3 running.",
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-13",
+                    "at": "2026-12-13T21:03:23Z",
+                    "findings": {
+                      "test": 4,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 4,
+                      "other": 0
+                    },
+                    "route": "on-the-spot",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/6-base-plugin/dda89436/tests/index.html",
+                    "note": "Changes requested on 4 findings, all on the tests, all 4 minor. They touch five Rows: detekt with the framework's baseline, detekt's type-resolving tasks on `check`, the named test sets and their dependencies, the target seam and its opt-in marker, and the module's tests by set. The code has no finding. Four assertions are missing: that a compilation added late to a multiplatform target has its analysis on `check`, that JUnit's version list is added as a platform, that two detekt tasks carry their descriptions, and that a package name with a digit or an underscore is accepted. The test check ran every test of the three modules, freshly, and all 482 passed. The four assertions are added to existing tests on the spot, with no change to the production code, and no further Quality Review follows."
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-13T20:01:39Z",
+                "ended": "2026-12-13T20:39:10Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-13T20:39:10Z",
+                  "note": "3 of 3 stages done"
+                },
+                "detail": "detekt's configuration task writes to a file of its own that no analysis reads, a module below the root is shown to read the root's detekt file, and the catalog helpers have their tests. `check` runs 119 tests in build-logic, 234 in test-harness and 49 in build-base; the nested sets run 21 in build-base and 58 in test-harness. All pass.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "re-plan-then-remediation",
+                  "steps": [
+                    {
+                      "name": "Plan the configuration task, the submodule test and the catalog helpers' test",
+                      "state": "done",
+                      "started": "2026-12-13T20:01:39Z",
+                      "finished": "2026-12-13T20:34:42Z",
+                      "report": "The six small test gaps are closed. The plan now gives detekt's configuration task a file of its own in the build directory, which no analysis reads, and that change is being built with the last tests."
+                    },
+                    {
+                      "name": "Close six small test gaps",
+                      "state": "done",
+                      "started": "2026-12-13T20:01:39Z",
+                      "finished": "2026-12-13T20:34:42Z",
+                      "report": "The six small test gaps are closed. The plan now gives detekt's configuration task a file of its own in the build directory, which no analysis reads, and that change is being built with the last tests."
+                    },
+                    {
+                      "name": "Build what the revised plan settles",
+                      "state": "done",
+                      "started": "2026-12-13T20:34:42Z",
+                      "finished": "2026-12-13T20:39:10Z",
+                      "report": "detekt's configuration task writes to a file of its own that no analysis reads, a module below the root is shown to read the root's detekt file, and the catalog helpers have their tests. `check` runs 119 tests in build-logic, 234 in test-harness and 49 in build-base; the nested sets run 21 in build-base and 58 in test-harness. All pass."
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-13",
+                    "at": "2026-12-13T20:01:39Z",
+                    "findings": {
+                      "test": 8,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 6,
+                      "other": 3
+                    },
+                    "route": "re-plan-then-remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/6-base-plugin/ca070e8d/tests/index.html",
+                    "note": "Changes requested on 9 findings, 8 on the tests and 1 on the code, 6 of them minor. They touch eight Rows: detekt with the framework's baseline, detekt's type-resolving tasks on `check`, the settings root `spartanBuild`, the toolchain convention, the generated constants, `build-base` and its plugin in the build, the named test sets and their dependencies, and the module's tests by set. On the tests, eight promises are tested in only one of their shapes. In the code, detekt's own task that generates a library's configuration, `detektGenerateConfig`, writes to the framework's generated file instead of the library's; where it writes in a library with no configuration file of its own is left open for the plan. The test check ran every test of the three modules, and all 472 passed. The plan is re-passed on the configuration task, the submodule test and the catalog helpers' test, six small test gaps are closed beside it, then comes what the revised plan settles, then Quality Review 2."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-13T20:49:21Z",
+                "ended": "2026-12-13T20:51:51Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-13T20:51:51Z",
+                  "note": "1 of 1 stage done"
+                },
+                "detail": "A multiplatform target named `desktop` is shown to have its analyses on `check`, and each set's task is compared with its own set's description. Both tests fail when the code they guard is broken. build-base now has 50 tests on `check`; all pass.",
+                "remediation": {
+                  "pass": 2,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "name": "Test a named multiplatform target and each task's description",
+                      "state": "done",
+                      "started": "2026-12-13T20:49:21Z",
+                      "finished": "2026-12-13T20:51:51Z",
+                      "report": "A multiplatform target named `desktop` is shown to have its analyses on `check`, and each set's task is compared with its own set's description. Both tests fail when the code they guard is broken. build-base now has 50 tests on `check`; all pass."
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-13",
+                    "at": "2026-12-13T20:49:21Z",
+                    "findings": {
+                      "test": 2,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 1
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/6-base-plugin/949b5d33/tests/index.html",
+                    "note": "Changes requested on 2 findings, both on the tests, 1 of them minor. They touch four Rows: detekt's type-resolving tasks on `check`, the named test sets and their dependencies, the target seam and its opt-in marker, and the module's tests by set. The nine findings of Quality Review 1 are closed. Two assertions are still missing: that the analysis runs on `check` for a multiplatform module's JVM target with a name of its own, and that each set's task carries its own set's description. The test check ran every test of the three modules, freshly, and all 481 passed. Two component tests are sharpened, with no change to the production code, then comes Quality Review 3."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-13T21:03:23Z",
+                "ended": "2026-12-13T21:09:14Z",
+                "endedBy": "document",
+                "to": "document",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-13T21:09:14Z",
+                  "note": "1 of 1 stage done"
+                },
+                "detail": "The four assertions are in, and each fails when the code it guards is broken. build-base has 52 tests on `check`; all 484 tests of the three modules pass, freshly run.",
+                "remediation": {
+                  "pass": 3,
+                  "route": "on-the-spot",
+                  "steps": [
+                    {
+                      "name": "Add four minor test assertions",
+                      "state": "done",
+                      "started": "2026-12-13T21:03:23Z",
+                      "finished": "2026-12-13T21:09:14Z",
+                      "report": "The four assertions are in, and each fails when the code it guards is broken. build-base has 52 tests on `check`; all 484 tests of the three modules pass, freshly run."
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-13",
+                    "at": "2026-12-13T21:03:23Z",
+                    "findings": {
+                      "test": 4,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 4,
+                      "other": 0
+                    },
+                    "route": "on-the-spot",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/6-base-plugin/dda89436/tests/index.html",
+                    "note": "Changes requested on 4 findings, all on the tests, all 4 minor. They touch five Rows: detekt with the framework's baseline, detekt's type-resolving tasks on `check`, the named test sets and their dependencies, the target seam and its opt-in marker, and the module's tests by set. The code has no finding. Four assertions are missing: that a compilation added late to a multiplatform target has its analysis on `check`, that JUnit's version list is added as a platform, that two detekt tasks carry their descriptions, and that a package name with a digit or an underscore is accepted. The test check ran every test of the three modules, freshly, and all 482 passed. The four assertions are added to existing tests on the spot, with no change to the production code, and no further Quality Review follows."
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "settings-root": "The settings root `spartanBuild`",
+            "toolchain": "The toolchain convention",
+            "detekt-baseline": "detekt with the framework's baseline",
+            "detekt-check": "detekt's type-resolving tasks on `check`",
+            "test-sets": "The named test sets and their dependencies",
+            "target-seam": "The target seam and its opt-in marker",
+            "generated-constants": "The generated constants",
+            "logging": "The logging rule",
+            "module-wiring": "`build-base` and its plugin in the build",
+            "base-plugin-tests": "The module's tests by set",
+            "prose": "README and CHANGELOG"
+          },
+          "recon": {
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-13",
+              "trail": [
+                {
+                  "date": "2026-12-13",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-13",
+                  "label": "Gap from the parent's research",
+                  "ref": "../architecture.md#63-the-base-plugin-build-base",
+                  "note": "The parent's design of the base plugin and its verified research on the settings surface, detekt and testing the plugins, checked against the code at the baseline: the build includes `test-harness` alone, the baseline file the plugin-module convention lists is missing, and the test sets, their dependencies and the generated versions exist only in `build-logic`. The three landed units hand this one the baseline's path, the opt-in marker's place, the module's wiring and the first injected nested build."
+                }
+              ]
+            }
+          }
+        },
+        "tests": {
+          "base": "main",
+          "updated": "2026-12-13T21:09:14Z",
+          "added": [
+            {
+              "class": "GenerateBuildVersionsComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/GenerateBuildVersionsComponentTest.kt",
+              "tests": 1,
+              "stage": "build-logic",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "generated-constants"
+              ]
+            },
+            {
+              "class": "BuildVersionsGatingTest",
+              "module": "build-base",
+              "testSet": "gating",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/gating/build/BuildVersionsGatingTest.kt",
+              "tests": 2,
+              "stage": "module",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "generated-constants"
+              ]
+            },
+            {
+              "class": "PublishedPluginGatingTest",
+              "module": "build-base",
+              "testSet": "gating",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/gating/build/PublishedPluginGatingTest.kt",
+              "tests": 4,
+              "stage": "module",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "logging"
+              ]
+            },
+            {
+              "class": "DetektBaselineGatingTest",
+              "module": "build-base",
+              "testSet": "gating",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/gating/build/DetektBaselineGatingTest.kt",
+              "tests": 1,
+              "stage": "module",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "detekt-baseline"
+              ]
+            },
+            {
+              "class": "SpartanBuildExtensionComponentTest",
+              "module": "build-base",
+              "testSet": "component",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/SpartanBuildExtensionComponentTest.kt",
+              "tests": 9,
+              "stage": "module",
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "settings-root",
+                "toolchain"
+              ]
+            },
+            {
+              "class": "SpartanBuildFrameworkComponentTest",
+              "module": "build-base",
+              "testSet": "component",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/SpartanBuildFrameworkComponentTest.kt",
+              "tests": 1,
+              "stage": "module",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "generated-constants"
+              ]
+            },
+            {
+              "class": "DetektConventionComponentTest",
+              "module": "build-base",
+              "testSet": "component",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/DetektConventionComponentTest.kt",
+              "tests": 13,
+              "stage": "detekt",
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-13T21:09:14Z"
+              },
+              "rows": [
+                "detekt-baseline",
+                "detekt-check"
+              ]
+            },
+            {
+              "class": "WriteDetektBaselineConfigComponentTest",
+              "module": "build-base",
+              "testSet": "component",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/WriteDetektBaselineConfigComponentTest.kt",
+              "tests": 1,
+              "stage": "detekt",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-13T21:09:14Z"
+              },
+              "rows": [
+                "detekt-baseline"
+              ]
+            },
+            {
+              "class": "StaticAnalysisIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/StaticAnalysisIntegrationTest.kt",
+              "tests": 3,
+              "stage": "detekt",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "detekt-check"
+              ]
+            },
+            {
+              "class": "DetektLayeringIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/DetektLayeringIntegrationTest.kt",
+              "tests": 5,
+              "stage": "detekt",
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "detekt-baseline"
+              ]
+            },
+            {
+              "class": "ModuleWithoutKotlinIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/ModuleWithoutKotlinIntegrationTest.kt",
+              "tests": 3,
+              "stage": "detekt",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "detekt-baseline"
+              ]
+            },
+            {
+              "class": "TestSetDeterministicTest",
+              "module": "build-base",
+              "testSet": "deterministic",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/deterministic/build/TestSetDeterministicTest.kt",
+              "tests": 11,
+              "stage": "test-sets",
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-13T21:09:14Z"
+              },
+              "rows": [
+                "test-sets"
+              ]
+            },
+            {
+              "class": "TargetSeamComponentTest",
+              "module": "build-base",
+              "testSet": "component",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/TargetSeamComponentTest.kt",
+              "tests": 9,
+              "stage": "test-sets",
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-13T21:09:14Z"
+              },
+              "rows": [
+                "target-seam"
+              ]
+            },
+            {
+              "class": "TestSetsGatingTest",
+              "module": "build-base",
+              "testSet": "gating",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/gating/build/TestSetsGatingTest.kt",
+              "tests": 1,
+              "stage": "test-sets",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "test-sets"
+              ]
+            },
+            {
+              "class": "MultiplatformIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/MultiplatformIntegrationTest.kt",
+              "tests": 2,
+              "stage": "test-sets",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "detekt-check",
+                "multiplatform-target"
+              ]
+            },
+            {
+              "class": "TestSetSelectionIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/TestSetSelectionIntegrationTest.kt",
+              "tests": 3,
+              "stage": "test-sets",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "test-sets"
+              ]
+            },
+            {
+              "class": "BuildScriptIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/BuildScriptIntegrationTest.kt",
+              "tests": 4,
+              "stage": "test-sets",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "settings-root",
+                "target-seam",
+                "logging"
+              ]
+            },
+            {
+              "class": "BuildFeaturesIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/BuildFeaturesIntegrationTest.kt",
+              "tests": 1,
+              "stage": "test-sets",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "module-wiring"
+              ]
+            },
+            {
+              "class": "CatalogNotationsDeterministicTest",
+              "module": "build-logic",
+              "testSet": "deterministic",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/CatalogNotationsDeterministicTest.kt",
+              "tests": 3,
+              "stage": "detekt-defaults",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "generated-constants"
+              ]
+            }
+          ],
+          "amended": [
+            {
+              "class": "PluginModuleConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PluginModuleConventionComponentTest.kt",
+              "tests": 11,
+              "stage": "build-logic",
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "target-seam"
+              ]
+            },
+            {
+              "class": "RootBuildFilesGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+              "tests": 15,
+              "stage": "module",
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "module-wiring"
+              ]
+            },
+            {
+              "class": "PluginModuleConventionsIntegrationTest",
+              "module": "test-harness",
+              "testSet": "integration",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/PluginModuleConventionsIntegrationTest.kt",
+              "tests": 7,
+              "stage": "prose",
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-13T21:03:23Z"
+              },
+              "rows": [
+                "prose"
+              ]
+            }
+          ],
+          "relevant": [],
+          "rowNames": {
+            "settings-root": "The settings root `spartanBuild`",
+            "toolchain": "The toolchain convention",
+            "detekt-baseline": "detekt with the framework's baseline",
+            "detekt-check": "detekt's type-resolving tasks on `check`",
+            "test-sets": "The named test sets and their dependencies",
+            "target-seam": "The target seam and its opt-in marker",
+            "generated-constants": "The generated constants",
+            "logging": "The logging rule",
+            "module-wiring": "`build-base` and its plugin in the build",
+            "prose": "README and CHANGELOG",
+            "multiplatform-target": "A second target plugin on the seam"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "interview",
+              "label": "Interview",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-13T16:31:08Z",
+              "to": "2026-12-13T17:17:21Z",
+              "ms": 2773000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 67,
+              "from": "2026-12-13T17:17:21Z",
+              "to": "2026-12-13T17:17:21Z",
+              "ms": 0
+            },
+            {
+              "step": "plan",
+              "label": "Plan · visit 1",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-13T17:17:21Z",
+              "to": "2026-12-13T18:50:28Z",
+              "ms": 5587000
+            },
+            {
+              "step": "plan",
+              "label": "Plan · visit 2",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-13T19:30:48Z",
+              "to": "2026-12-13T19:30:48Z",
+              "ms": 0
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-13T19:30:48Z",
+              "to": "2026-12-13T19:32:21Z",
+              "ms": 93000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-13T19:32:21Z",
+              "to": "2026-12-13T19:48:23Z",
+              "ms": 962000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-13T19:48:23Z",
+              "to": "2026-12-13T20:01:39Z",
+              "ms": 796000
+            },
+            {
+              "step": "remediation",
+              "label": "Resolution",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-13T20:01:39Z",
+              "to": "2026-12-13T20:39:10Z",
+              "ms": 2251000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-13T20:39:10Z",
+              "to": "2026-12-13T20:49:21Z",
+              "ms": 611000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-13T20:49:21Z",
+              "to": "2026-12-13T20:51:51Z",
+              "ms": 150000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 3",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-13T20:51:51Z",
+              "to": "2026-12-13T21:03:23Z",
+              "ms": 692000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 3",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-13T21:03:23Z",
+              "to": "2026-12-13T21:09:14Z",
+              "ms": 351000
+            }
+          ],
+          "activeMs": 14266000,
+          "untimed": 1,
+          "rows": 13,
+          "asBuilt": {
+            "pending": 5,
+            "amended": 6,
+            "as-planned": 2
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-13T20:01:39Z",
+              "findings": {
+                "test": 8,
+                "code": 1
+              },
+              "route": "re-plan-then-remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "at": "2026-12-13T20:49:21Z",
+              "findings": {
+                "test": 2,
+                "code": 0
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "at": "2026-12-13T21:03:23Z",
+              "findings": {
+                "test": 4,
+                "code": 0
+              },
+              "route": "on-the-spot"
+            }
+          ],
+          "sized": "2026-12-13T16:31:08Z",
+          "merged": null
         }
       },
       "gap": {
@@ -6757,7 +7974,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#63-the-base-plugin-build-base",
               "heading": "6.3 The base plugin (`build-base`)",
               "paragraph": "Responsibility: hold the settings that describe a library, and apply the conventions that do not depend on the Kotlin target.",
-              "hash": "0a78670569a4"
+              "hash": "283faeb388b8"
             }
           },
           {
@@ -6767,7 +7984,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#63-the-base-plugin-build-base",
               "heading": "6.3 The base plugin (`build-base`)",
               "paragraph": "Responsibility: hold the settings that describe a library, and apply the conventions that do not depend on the Kotlin target.",
-              "hash": "0a78670569a4"
+              "hash": "283faeb388b8"
             }
           },
           {
@@ -6777,7 +7994,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#63-the-base-plugin-build-base",
               "heading": "6.3 The base plugin (`build-base`)",
               "paragraph": "Responsibility: hold the settings that describe a library, and apply the conventions that do not depend on the Kotlin target.",
-              "hash": "0a78670569a4"
+              "hash": "283faeb388b8"
             }
           },
           {
@@ -6787,7 +8004,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#63-the-base-plugin-build-base",
               "heading": "6.3 The base plugin (`build-base`)",
               "paragraph": "Responsibility: hold the settings that describe a library, and apply the conventions that do not depend on the Kotlin target.",
-              "hash": "0a78670569a4"
+              "hash": "283faeb388b8"
             }
           },
           {
@@ -6797,7 +8014,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#63-the-base-plugin-build-base",
               "heading": "6.3 The base plugin (`build-base`)",
               "paragraph": "Responsibility: hold the settings that describe a library, and apply the conventions that do not depend on the Kotlin target.",
-              "hash": "0a78670569a4"
+              "hash": "283faeb388b8"
             }
           },
           {
@@ -6817,7 +8034,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#63-the-base-plugin-build-base",
               "heading": "6.3 The base plugin (`build-base`)",
               "paragraph": "Responsibility: hold the settings that describe a library, and apply the conventions that do not depend on the Kotlin target.",
-              "hash": "0a78670569a4"
+              "hash": "283faeb388b8"
             }
           },
           {
@@ -6827,7 +8044,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#63-the-base-plugin-build-base",
               "heading": "6.3 The base plugin (`build-base`)",
               "paragraph": "Responsibility: hold the settings that describe a library, and apply the conventions that do not depend on the Kotlin target.",
-              "hash": "0a78670569a4"
+              "hash": "283faeb388b8"
             }
           }
         ],
@@ -6851,7 +8068,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #6; its run has not started. It starts once #3 and #4 have landed."
+        "summary": "#6's run has started; it is not merged yet."
       }
     },
     {
@@ -7271,7 +8488,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#63-the-base-plugin-build-base",
               "heading": "6.3 The base plugin (`build-base`)",
               "paragraph": "Responsibility: hold the settings that describe a library, and apply the conventions that do not depend on the Kotlin target.",
-              "hash": "0a78670569a4"
+              "hash": "283faeb388b8"
             }
           }
         ],
@@ -8265,14 +9482,33 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       {
         "unit": "ci",
-        "basis": "plan",
-        "summary": "The repository's first workflow, with nothing published: every push and pull request to `main` runs the build, the API documentation and the sets that start nested builds on a Linux runner with a JDK 21, its actions pinned by commit and its token read-only. The root gains a task for each nested-build set, so a later module joins the jobs by declaring its sets, with no edit to the workflow; a renamed job takes the ruleset on `main` with it, and that ruleset is applied by hand after the merge.",
+        "basis": "as-built",
+        "summary": "The repository's first workflow, with nothing published: every push and pull request to `main` runs the build, the API documentation and the sets that start nested builds on a Linux runner with a JDK 21, its actions pinned by commit and its token read-only, and `WorkflowsGatingTest` holds the workflow to the build. The root has a task for each nested-build set, so a later module joins the jobs by declaring its sets, with no edit to the workflow; a renamed job, or a further Gradle command or option in `ci.yml`, changes `WorkflowsGatingTest` with it. The ruleset on `main` that makes the three jobs required is applied by hand after the merge.",
         "release": {
           "bump": "none",
           "nothingPublished": true
         },
         "source": "5-ci/consequences.md",
-        "link": "5-ci/consequences.md"
+        "link": "5-ci/consequences.md",
+        "changes": [
+          {
+            "what": "A further Gradle command in `ci.yml`, or an option to one, changes `WorkflowsGatingTest` with it: the workflow holds three Gradle commands, each on its step's `run:` line, with `--stacktrace` and `--continue` as their only options.",
+            "why": "A test beyond the plan's nine holds the commands to that form, added in the Correction after Quality Review 1, so a command in a named step or a block, or an option that leaves work out, fails the gating set.",
+            "when": "#5 landing",
+            "ref": "5-ci/consequences.md#4-sibling-units"
+          }
+        ]
+      },
+      {
+        "unit": "base-plugin",
+        "basis": "plan",
+        "summary": "The framework's first published module, `build-base`, built and tested with nothing published: the settings `spartanBuild`, the toolchain convention, detekt with the framework's configuration and each JVM compilation's analysis on `check`, the named test sets and their dependencies behind an opt-in seam, and the framework's version as a getter. `build-logic` gains the shared generator and helpers, and the harness moves to Java 17. Every later plugin module applies the base plugin by its id, compares the framework's version first and generates its constants in a package of its own.",
+        "release": {
+          "bump": "none",
+          "unreleased": true
+        },
+        "source": "6-base-plugin/consequences.md",
+        "link": "6-base-plugin/consequences.md"
       }
     ],
     "changes": [
@@ -8289,6 +9525,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "none": true,
         "why": "It publishes nothing and changes no entry of the initiative's impact: the harness is an unpublished project of the repository's own build, and what it fixes for the later units is their seams.",
         "ref": "4-test-harness/consequences.md#1-published-artifacts"
+      },
+      {
+        "unit": "ci",
+        "when": "#5 landing",
+        "none": true,
+        "why": "It publishes nothing and changes no entry of the initiative's impact: the workflow and the root tasks are the repository's own, and what it fixes for the later units is their seams.",
+        "ref": "5-ci/consequences.md#1-published-artifacts"
       }
     ]
   },
@@ -8739,7 +9982,7 @@ const remediationName=(r,p)=>{ const n=parseInt(p,10); return Number.isInteger(n
 const stepLabel=(s,c)=>!s?"":s==="remediation"?(c&&c.pass!=null?remediationName(c.route,c.pass):routeName(c&&c.route)):STEP_NAME[s]||String(s);
 /* the step a halt names (GUIDANCE.md §11, "A halt during a fix step names it by its route alone"):a fix step by its route alone, "Correction" or "Resolution", never its pass; every other step by its name (passnames.js haltName()) */
 const haltLabel=(s,c)=>s==="remediation"?routeName(c&&c.route):stepLabel(s,c);
-const REMEDIATION_NOTE="Correction or Resolution after a Quality Review; each step is recorded as it runs";
+const REMEDIATION_NOTE="Correction or Resolution after a Quality Review; each stage is recorded as it runs";
 const PROGRESS_NOTE="a progress note: a report of the work as it happens";
 /* a progress note by the work it reports, [the stem its file name begins with, the label]: stems, so the board carries no file's name (noteLabel()). A Quality Review's checks by the check, "documentation check", "code check", "test check" (GUIDANCE.md §11, "A Quality Review's checks by the check"; passnames.js NOTE_WORK, verify/cases-check-labels.js holds noteLabel() to it) */
 const NOTE_WORK=[["plann","planning"],["interview","interview"],["research","research"],["verif","verification"],["archit","architecture"],["plan-wr","plan writing"],["implementer","implementation"],["rookie-d","implementation"],["test-insp","test check"],["qa",PASS_NAME],["code-rev","code check"],["documentation-rev","documentation check"]];
@@ -8780,9 +10023,9 @@ function routesOf(R){ R=R||{}; const by={}, M=R.remediation&&typeof R.remediatio
   H.forEach(v=>{ const X=v&&v.remediation; if(X&&X.route&&Number.isInteger(X.pass)&&!by[X.pass]) by[X.pass]=X.route; }); if(M&&M.route&&Number.isInteger(M.pass)) by[M.pass]=M.route;
   const last=Object.keys(by).map(Number).sort((a,b)=>b-a)[0]; return {routeOf:n=>by[n]||null,route:(M&&M.route)||(last!=null?by[last]:null)}; }
 /* The qa passes a run shows (GUIDANCE.md §11, "Every qa pass is shown, the pass running included"; plan/scripts/lib.js qaShown(), the same rule): every pass wip.qa records and the one
-   running, which wip.qa records only once its verdict arrives: at qa, the pass the remediation's current sub-step names ("Quality Review 2",
+   running, which wip.qa records only once its verdict arrives: at qa, the pass the remediation's current stage names ("Quality Review 2",
    or "qa pass 2" on a board written before), else
-   the one after the last recorded; at remediation, the pass its current sub-step names. None after an approving pass or past qaMax. W is
+   the one after the last recorded; at remediation, the pass its current stage names. None after an approving pass or past qaMax. W is
    the board's wip or a unit's run mirror (unit.live). A pass reads by its name and number: "Quality Review 2". */
 function qaShown(W){ W=W||{}; const qa=(Array.isArray(W.qa)?W.qa:[]).filter(p=>p&&typeof p==="object").slice().sort((a,b)=>(a.pass||0)-(b.pass||0));
   if(qa.some(p=>p.verdict==="running")) return qa; const last=qa[qa.length-1]; if(last&&last.verdict==="approved") return qa;
@@ -8965,10 +10208,10 @@ const oneBranchOf=R=>!!R&&!!R.line&&typeof R.line==="object"&&R.line.name==="one
 const lineIntoOf=R=>{ if(!oneBranchOf(R)) return ""; const v=typeof R.line.into==="string"&&R.line.into.trim()?R.line.into:PLAN.branch; return typeof v==="string"?v.trim():""; };
 /* the branch a landed issue board merged into when it is not the default branch (asBuilt.into): "Landed into <name>" in its strip's head */
 const asBuiltInto=P=>{ const v=P&&P.asBuilt&&P.asBuilt.into; return typeof v==="string"&&v.trim()?v.trim():""; };
-/* the Document step of a board on the route line that records no task yet: the tracking issue's own landing, a run of its own after its last
-   unit, does that step's work and reports its tasks on this board */
+/* the Document step of a board on the route line that records no stage yet: the tracking issue's own landing, a run of its own after its last
+   unit, does that step's work and reports its stages on this board */
 const lineDocNote=R=>{ const b=lineIntoOf(R), at=b?`the branch <code>${esc(b)}</code>`:"its branch";
-  return `<p>No task recorded yet: the tracking issue's own landing, after its last unit, brings the documents up to the build on ${at}, and then merges the branch into the default branch.</p>`; };
+  return `<p>No stage recorded yet: the tracking issue's own landing, after its last unit, brings the documents up to the build on ${at}, and then merges the branch into the default branch.</p>`; };
 /* [/route-line] */
 const TAG_NEXT=`<span class="tag-next">UP NEXT</span>`;
 /* The blocked-by mark is a Pill (policy/nomenclature/boards.md in .github, Pill: the blocked Pill), as docs/nomenclature/ui.md in
@@ -9043,7 +10286,7 @@ function researchFact(w){ const qs=questionsOf(w), R=w&&w.research;
    Beside the WIP strip, the current step broken down from the facts the board records (the events, the documents, the trail): the
    interview's questions, answered or waiting; the research StepBar (planning, research, verification) with each question's state and
    the count returned; the plan's writing or re-pass and its verdicts written; the implementation stages, done, current and to come;
-   each Quality Review apart, with its verdict and its findings; the Correction's or Resolution's sub-steps; and while the run waits on you, what
+   each Quality Review apart, with its verdict and its findings; the Correction's or Resolution's stages; and while the run waits on you, what
    it waits on, the panel held still. R is a run: an issue board's own wip (with its verdicts and deviations counted from its rows), or
    a tracking board's unit mirror (unit.live), which carries the same facts (plan/scripts/lib.js panelFacts()). keys collects the legend
    entries the panel drew. */
@@ -9155,7 +10398,7 @@ const PANEL={
     if(!running){ h+=qaBlock({pass:qa.length+1,verdict:"running"},keys); }
     return h; },
   remediation:(R,o,keys)=>{ const qa=Array.isArray(R.qa)?R.qa:[], M=R.remediation||{}, last=qa.length?qa[qa.length-1]:null, n=M.pass||(last&&last.pass)||null, route=routeKey(M.route||(last&&last.route)||null), nx=`${passName(n?n+1:"n+1")}${R.qaMax?`, of at most ${R.qaMax}`:""}`;
-    /* while no sub-step is recorded, the steps the route takes (the default, when no route is recorded either) */
+    /* while no stage is recorded, the stages the route takes (the default, when no route is recorded either) */
     const dflt=route==="on-the-spot"?[{what:`Minor fixes for ${passName(n||"n")}, made on the spot`,state:"current"},{what:`The Document step, with no additional ${REVIEW}`,state:"todo"}]
       :route==="re-plan-then-remediation"?[{what:`Plan re-pass for ${passName(n||"n")}'s findings`,state:"current"},{what:"Fixes",state:"todo"},{what:nx,state:"todo"}]
       :route==="remediation"?[{what:`Fixes for ${passName(n||"n")}'s findings`,state:"current"},{what:nx,state:"todo"}]
@@ -9164,7 +10407,7 @@ const PANEL={
     let h=`<p class="sp-sum">Answering ${esc(passName(n||"?"))}${last?` · ${(QA[last.verdict]||QA.running).label}`:""}</p>`;
     if(ROUTE[route]) h+=`<p>Route: ${esc(ROUTE[route].label)}.</p>`;
     if(last) h+=qaBlock(last,keys);
-    h+=subItems(steps,o,keys,"remediation","sub-step");
+    h+=subItems(steps,o,keys,"remediation","stage");
     if(!(Array.isArray(M.steps)&&M.steps.length)) h+=`<p>${esc(REMEDIATION_NOTE)}.</p>`;
     /* the Corrections and Resolutions before this one, each frozen when it ended (wip.history.remediation, plan/RULES.md §3, "Finished steps") */
     const prev=visitsOf(R,"remediation").filter(V=>V.remediation&&V.remediation.pass!==n);
@@ -9174,35 +10417,35 @@ const PANEL={
      bump and the reconciled documents committed on the branch; "state-boards", the pre-merge refresh of the state boards on the branch and
      its board commit; "merge", the pull request merged; "landed" follows the merge. A board whose steps line has "landing" alone (written
      before them) reads its landing as all three. */
-  /* the Document step (plan/RULES.md §3, §4), between qa and the land: its tasks (wip.document.tasks), done, current
+  /* the Document step (plan/RULES.md §3, §4), between qa and the land: its stages (wip.document.tasks), done, current
      (several may run in parallel) and to come, the state boards among them */
   document:(R,o,keys)=>{ const ts=R.document&&Array.isArray(R.document.tasks)?R.document.tasks.filter(x=>x&&typeof x==="object"):[];
     let h=`<p>The documents are brought up to the build on the branch: the documentation reviewed and reconciled, the Dokka check, the plan and its consequences reconciled, the README and the CHANGELOG, and the state boards as built, then the Document commit that carries them.</p>`;
     /* the last qa pass's test report, a build output: plain text, its copy linked on this machine (GUIDANCE.md §11, "The test report's neutral path") */
     const lq=(Array.isArray(R.qa)?R.qa:[]).filter(p=>p&&p.report).slice(-1)[0];
     if(lq) h+=`<p class="sp-when">The test report of ${esc(passName(lq.pass))}: <code>${esc(lq.report)}</code> (a build output, not committed)${liveCopyLink(lq.reportCopy,"its copy")}</p>`;
-    if(!ts.length) return h+(oneBranchOf(R)?lineDocNote(R):`<p>No task recorded yet.</p>`);
+    if(!ts.length) return h+(oneBranchOf(R)?lineDocNote(R):`<p>No stage recorded yet.</p>`);
     const done=ts.filter(x=>x.state==="done").length, cur=ts.filter(x=>x.state==="current").length;
-    h+=`<p class="sp-sum">${done} of ${ts.length} task${ts.length===1?"":"s"} done${cur>1?` · ${cur} in parallel`:""}</p>`;
-    return h+subItems(ts,o,keys,"document","task"); },
+    h+=`<p class="sp-sum">${done} of ${ts.length} stage${ts.length===1?"":"s"} done${cur>1?` · ${cur} in parallel`:""}</p>`;
+    return h+subItems(ts,o,keys,"document","stage"); },
   landing:R=>{ const qa=Array.isArray(R.qa)?R.qa:[], last=qa.length?qa[qa.length-1]:null, acc=!!(R.event&&R.event.name==="landing"), pr=acc&&/PR #(\d+)/.exec(String(R.event.note||"")), split=(R.steps||[]).includes("merge"), doc=(R.steps||[]).includes("document");
     if(doc) return `<p>The documents and the state boards are on the branch; ${acc?`the land is accepted${pr?` (${prlink(pr[1])})`:""}: the branch carries the code, the version bump, the reconciled documents and the state boards`:"the land follows"}; the merge is next.</p>`;
     return `<p>${last?`${esc(passName(last.pass))} approved`:`The ${REVIEW} approved`}; ${split?(acc?`the land is accepted${pr?` (${prlink(pr[1])})`:""}: the branch brought up to date, the code, the version bump and the reconciled documents committed on it`:"the land follows: the branch brought up to date, the code, the version bump and the reconciled documents committed on it"):(acc?`the land is accepted and being merged${pr?` in ${prlink(pr[1])}`:""}, its state boards refreshed on the branch before the merge`:"the land follows: its state boards refreshed on the branch, then the merge")}.</p>`; },
   "state-boards":R=>`<p>The pre-merge refresh: the state boards brought up on the branch as built, stamped at its head, and committed there in one board commit; the merge follows.</p>`,
   merge:R=>{ const pr=R.event&&R.event.name==="merge"&&/PR #(\d+)/.exec(String(R.event.note||"")); return `<p>The pull request${pr?` ${prlink(pr[1])}`:""} is being merged; landed follows the merge.</p>`; },
   /* on the route line (oneBranchOf(); plan/RULES.md §3, "The units' own runs"): no plan lands first; the plan's documents are on the branch,
-     each unit lands into it, and the tracking issue's own landing, after the last of them, merges it into the default branch. The plan's Document tasks, recorded
+     each unit lands into it, and the tracking issue's own landing, after the last of them, merges it into the default branch. The plan's Document stages, recorded
      at this step on that line (wip.document), are listed, their Legend entries in the Panel's set (o.keys) */
   "sub-issues":(R,o)=>{ if(!oneBranchOf(R)) return `<p>The plan has landed: each unit of its architecture is filed as a sub-issue of this one. A unit's board appears when its run starts.</p>`+unitProgress(R,o,"filed");
     const b=lineIntoOf(R), at=b?`the branch <code>${esc(b)}</code>`:"its branch", ts=R.document&&Array.isArray(R.document.tasks)?R.document.tasks.filter(x=>x&&typeof x==="object"):[];
     return `<p>The plan's documents are on ${at}: each unit of its architecture is filed as a sub-issue of this one; each unit lands into that branch, and the tracking issue's own landing, after the last of them, merges the branch into the default branch. A unit's board appears when its run starts.</p>`
-      +(ts.length?`<p class="sp-sum">The plan's Document tasks: ${ts.filter(x=>x.state==="done").length} of ${ts.length} done</p>`+subItems(ts,o,o.keys||new Set(),"document","task"):"")+unitProgress(R,o,"filed"); },
+      +(ts.length?`<p class="sp-sum">The plan's Document stages: ${ts.filter(x=>x.state==="done").length} of ${ts.length} done</p>`+subItems(ts,o,o.keys||new Set(),"document","stage"):"")+unitProgress(R,o,"filed"); },
   boards:(R,o)=>`<p>Each unit's board was created ahead of its run, from this issue's documents: its Gap and Considered columns, not started.</p>`+unitProgress(R,o,"boards"),
   _:R=>R.detail?"":`<p>Nothing recorded for this step.</p>`};
 /* ---------- The stage list and the Disclosures (plan/RULES.md §3, "The stage list", "Disclosures") ----------
    The WIP Panel lists each stage of the run at the implementation step: its number, name and status, and its brief, the plan's stage table's
    wording copied verbatim at branch-cut (a plan with no table gives no brief); a tracking board's unit Card lists the number, the name and the
-   status alone. A click on a stage opens it in the step Panel. The step Panel's stages, a remediation's sub-steps, the Document step's tasks and
+   status alone. A click on a stage opens it in the step Panel. The step Panel's stages, a remediation's stages, the Document step's stages and
    a finished Implementation view are Disclosures: number, name, status; the active ones open, the others closed, a reader's choice kept
    across the live redraw (DISC_OPEN, by key). A finished stage's status Pill: kind "work" neutral, "done"; kind "check" the result its closing
    event reported, green or red; no result recorded reads as a work stage does. */
@@ -9220,7 +10463,7 @@ const KEY_DISC=`<span><span class="mono" aria-hidden="true">▸</span> click a r
 const KEY_STG_OPEN=`<span><span class="mono" aria-hidden="true">▸</span> click a stage to open it in the step Panel</span>`;
 const KEY_STG_RUN=`<span><i class="gl"></i>a stage in a FullPulse: at work now</span>`;
 const KEY_STG_HELD=`<span><i class="hold"></i>a stage, the Ring alone: paused while the run waits on you</span>`;
-const KEY_STEP={done:`<span><i class="sdot"></i>a step done</span>`,cur:`<span><i class="sdot cur"></i>a step at work now: the one a progress note names, else the first not done, and every step it lies under</span>`,held:`<span><i class="sdot held"></i>a step at work, the Ring alone: paused while the run waits on you</span>`,behind:`<span><i class="sdot behind"></i>a step before the one at work, not recorded done yet</span>`,todo:`<span><i class="sdot todo"></i>dashed: a step to come</span>`,unk:`<span><i class="sdot unk"></i>a step of a stage not started, unmarked</span>`};
+const KEY_STEP={done:`<span><i class="sdot"></i>a substage done</span>`,cur:`<span><i class="sdot cur"></i>a substage at work now: the one a progress note names, else the first not done, and every substage it lies under</span>`,held:`<span><i class="sdot held"></i>a substage at work, the Ring alone: paused while the run waits on you</span>`,behind:`<span><i class="sdot behind"></i>a substage before the one at work, not recorded done yet</span>`,todo:`<span><i class="sdot todo"></i>dashed: a substage to come</span>`,unk:`<span><i class="sdot unk"></i>a substage of a stage not started, unmarked</span>`};
 /* the stages at a glance, in the WIP Panel. o: run, the key of the run ("own" or a unit's issue); compact, on a tracking board's unit Card */
 function stageStrip(R,step,keys,held,o){ const sg=stgList(R); if(step!=="implementation"||!sg.length) return "";
   const cur=sg.find(x=>x.state==="current"), done=sg.filter(x=>x.state==="done").length;
@@ -9236,20 +10479,20 @@ const discList=items=>items.length?`<ol class="sp-list stg-list">${items.join(""
 const stgChip=(l,v)=>`<span><span class="l">${l}</span>${v}</span>`;
 const stampChips=x=>[okStamp(x.started)?stgChip("started",`<span class="nw">${when(x.started)}</span>`):"",x.state==="done"&&x.late===true?stgChip("finished",`<span class="nw">not recorded</span>`):okStamp(x.finished)&&x.state==="done"?stgChip("finished",`<span class="nw">${when(x.finished)}</span>`):""].filter(Boolean);
 const reportHtml=x=>x.state==="done"&&typeof x.report==="string"&&x.report.trim()?`<div class="stg-h">At its end</div><p>${rich(x.report)}</p>`:"";
-/* ---------- A stage's steps, nested (plan/RULES.md §3, "The record of a step", "The stage list", "Disclosures") [steps-block] ----------
-   Each step by its number (the stage's place in wip.stages, then the step's place among the steps beside it at each depth, joined by "-": 2-3-19) and its
-   name, never its id. Done: a stored record (a step-complete), or any step of a done stage. In the current stage the steps the live progress notes name
-   ("step") and every step they lie under are at work; with no note naming one, the first step not done, at its innermost depth, and every step it lies
-   under; the rest to come. A stage still to come lists its steps unmarked (plan/RULES.md §3, dated 61), but for a step already recorded done (a step-complete may come before
-   the run reports the stage before it closed), drawn done. A step with steps of its own is a
-   Disclosure: its number, name, mark and a count Label of the steps directly under it ("19 steps"; "11 of 19 done" once one is done or at work; "· at
-   2-3-12", the innermost step at work, while the step at work is under it), open only while the step at work is under it, the reader's choice kept
+/* ---------- A stage's substages, nested (plan/RULES.md §3, "The record of a substage", "The stage list", "Disclosures") [steps-block] ----------
+   Each substage by its number (the stage's place in wip.stages, then the substage's place among the substages beside it at each depth, joined by "-": 2-3-19) and its
+   name, never its id. Done: a stored record (a step-complete), or any substage of a done stage. In the current stage the substages the live progress notes name
+   ("step") and every substage they lie under are at work; with no note naming one, the first substage not done, at its innermost depth, and every substage it lies
+   under; the rest to come. A stage still to come lists its substages unmarked (plan/RULES.md §3, dated 61), but for a substage already recorded done (a step-complete may come before
+   the run reports the stage before it closed), drawn done. A substage with substages of its own is a
+   Disclosure: its number, name, mark and a count Label of the substages directly under it ("19 substages"; "11 of 19 done" once one is done or at work; "· at
+   2-3-12", the innermost substage at work, while the substage at work is under it), open only while the substage at work is under it, the reader's choice kept
    (DISC_OPEN, by its key); a leaf a plain row. */
 const stepKids=s=>Array.isArray(s&&s.steps)?s.steps.filter(y=>y&&typeof y==="object"&&!Array.isArray(y)&&typeof y.id==="string"):[];
 const stepKey=id=>String(id==null?"":id).replace(/`/g,"").trim().toLowerCase();
-const STEP_SR={done:"done",cur:"at work",behind:"before the step at work, not recorded done yet",todo:"to come",unk:"not started"};
-/* the marks of a stage's steps, a Map of each step to done, cur, behind, todo or unk: mode "cur" (the current stage, said the ids the live notes name), "done", "todo" (not started: unmarked, a recorded step done).
-   In the current stage a step not done that lies before a step at work, in the stage's order, is behind it, never to come: a note may name a later step before the step-complete of an earlier one is applied */
+const STEP_SR={done:"done",cur:"at work",behind:"before the substage at work, not recorded done yet",todo:"to come",unk:"not started"};
+/* the marks of a stage's substages, a Map of each substage to done, cur, behind, todo or unk: mode "cur" (the current stage, said the ids the live notes name), "done", "todo" (not started: unmarked, a recorded substage done).
+   In the current stage a substage not done that lies before a substage at work, in the stage's order, is behind it, never to come: a note may name a later substage before the step-complete of an earlier one is applied */
 function stepMarks(x,said,mode){ const M=new Map(), walk=(L,f,up)=>L.forEach(s=>{ f(s,up); walk(stepKids(s),f,[...up,s]); }), top=stepKids(x), dn=s=>s.state==="done";
   if(mode!=="cur"){ walk(top,s=>M.set(s,mode==="done"||dn(s)?"done":"unk"),[]); return M; }
   walk(top,s=>M.set(s,dn(s)?"done":"todo"),[]);
@@ -9259,27 +10502,27 @@ function stepMarks(x,said,mode){ const M=new Map(), walk=(L,f,up)=>L.forEach(s=>
   const order=[]; walk(top,s=>order.push(s),[]); const last=Math.max(-1,...hits.map(p=>order.indexOf(p[p.length-1])));
   order.forEach((s,i)=>{ if(i<last&&M.get(s)==="todo") M.set(s,"behind"); });
   return M; }
-/* the number of the innermost step at work under s, or null */
+/* the number of the innermost substage at work under s, or null */
 function stepInner(s,M,num){ let c=s,n=num; for(;;){ const K=stepKids(c), i=K.findIndex(k=>M.get(k)==="cur"); if(i<0) return c===s?null:n; c=K[i]; n=`${n}-${i+1}`; } }
 function stepsList(L,ctx,pre){ return `<ol class="stg-steps">${L.map((s,i)=>stepLi(s,ctx,`${pre}-${i+1}`)).join("")}</ol>`; }
 function stepLi(s,ctx,num){ const m=ctx.M.get(s)||"unk", K=stepKids(s), aria=m==="cur"?' aria-current="step"':"", sr=`<span class="stp-st">, ${STEP_SR[m]}</span>`;
   ctx.used.add(m); const head=`<i class="sdot" aria-hidden="true"></i><b class="id">${esc(num)}</b><span class="q">${codeOnly(s.name||s.id)}</span>`;
   if(!K.length) return `<li class="${m}"${aria}><div class="stp">${head}${sr}</div></li>`;
   ctx.disc=true; const d=K.filter(k=>ctx.M.get(k)==="done").length, wk=K.some(k=>ctx.M.get(k)==="cur"), at=m==="cur"?stepInner(s,ctx.M,num):null;
-  const ct=`<span class="count-label${!d&&wk?" zero":""}">${!d&&!wk?`<b>${K.length}</b> step${K.length===1?"":"s"}`:`<b>${d}</b> of ${K.length} done`}${at?` · at ${esc(at)}`:""}</span>`;
+  const ct=`<span class="count-label${!d&&wk?" zero":""}">${!d&&!wk?`<b>${K.length}</b> substage${K.length===1?"":"s"}`:`<b>${d}</b> of ${K.length} done`}${at?` · at ${esc(at)}`:""}</span>`;
   const key=`${ctx.key}:step:${ctx.stage}/${s.id}`, open=DISC_OPEN.has(key)?DISC_OPEN.get(key):m==="cur";
   return `<li class="${m}"${aria}><details class="stg-d stp-d" data-key="${esc(key)}"${open?" open":""}><summary class="stg-s stp">${head}${ct}${sr}<span class="chev" aria-hidden="true">▸</span></summary>${stepsList(K,ctx,num)}</details></li>`; }
-/* a stage's steps in the step Panel: the current stage's under "Inside the stage", a done one's and one not started under "Its steps"; no, the stage's number */
+/* a stage's substages in the step Panel: the current stage's under "Inside the stage", a done one's and one not started under "Its substages"; no, the stage's number */
 function stageStepsHtml(x,o,keys,no,mode){ const st=stepKids(x); if(!st.length) return "";
   const said=mode==="cur"?Object.values(PROG[o.issue]||{}).map(p=>p&&p.step).filter(v=>typeof v==="string"):[], M=stepMarks(x,said,mode), ctx={M,key:discKey(o,"stage",x.id||x.name),stage:x.id||x.name,used:new Set(),disc:false};
-  const h=`<div class="stg-h">${mode==="cur"?"Inside the stage":"Its steps"}</div>${stepsList(st,ctx,String(no))}`;
+  const h=`<div class="stg-h">${mode==="cur"?"Inside the stage":"Its substages"}</div>${stepsList(st,ctx,String(no))}`;
   ["done","cur","behind","todo","unk"].forEach(m=>{ if(ctx.used.has(m)) keys.add(m==="cur"&&o.held?KEY_STEP.held:KEY_STEP[m]); });
   if(ctx.disc) keys.add(KEY_DISC);
   return h; }
 /* [/steps-block] */
 /* a stage's detail, opened in the step Panel: at its end its report; while it runs where it stands; the Rows it touches, as they stand on this board; when it started and finished; its section of the plan */
 function stageBody(R,x,o,keys){ const local=o.own||o.issue===PLAN.issue, rows=Array.isArray(x.rows)?x.rows:[]; let h=reportHtml(x);
-  /* its steps: the current stage's at work, a done one's all done, one still to come unmarked; a finished view lists only a done stage's */
+  /* its substages: the current stage's at work, a done one's all done, one still to come unmarked; a finished view lists only a done stage's */
   { const mode=x.state==="done"?"done":o.past?null:x.state==="current"?"cur":"todo"; if(mode) h+=stageStepsHtml(x,o,keys,o.no||1,mode); }
   if(rows.length){ const rs=rows.map(id=>{ const r=local?ROWS.find(y=>y.id===id):null; return {id,r,s:r?stateOf(r):null,sum:r&&r.asBuilt&&r.asBuilt.summary}; }), states=[...new Set(rs.map(y=>y.s).filter(Boolean))], one=states.length===1?states[0]:null;
     states.forEach(s=>keys.add(`<span>${badge(s)} ${esc(STATES[s].desc)}</span>`));
@@ -9287,14 +10530,14 @@ function stageBody(R,x,o,keys){ const local=o.own||o.issue===PLAN.issue, rows=Ar
   const fx=stampChips(x); if(typeof x.ref==="string"&&x.ref.trim()) fx.push(stgChip("in the plan",refAt(x.ref,"plan.md · "+x.id,o.base)));
   if(fx.length) h+=`<div class="wip-facts">${fx.join("")}</div>`;
   return h; }
-/* a sub-step's or a task's detail: its report and its times, where they were recorded */
+/* a remediation's or a Document step's stage's detail: its report and its times, where they were recorded */
 function itemBody(x){ const fx=stampChips(x); return reportHtml(x)+(fx.length?`<div class="wip-facts">${fx.join("")}</div>`:""); }
 const discKey=(o,what,id)=>`${o.past?`past:${o.key||"own"}:${o.visit==null?"r":o.visit}`:`live:${o.issue}`}:${what}:${id}`;
 /* the stages of a run, as Disclosures: the live step Panel (o.past unset: the current stage open) and a finished Implementation view (o.past: every one closed) */
 function stageItems(R,sg,o,keys){ if(sg.length) keys.add(KEY_DISC);
   return discList(sg.map((x,i)=>{ const n=Array.isArray(x.rows)?x.rows.length:0, kx=o.past&&x.state!=="done"; if(kx) keys.add(KEY_PAST_TODO);
     return discItem({key:discKey(o,"stage",x.id||x.name),cls:o.past?(x.state==="done"?"done":"todo"):stgCls(x),id:x.id,stage:x.id,name:rich(x.name||""),meta:n?`${n} Row${n===1?"":"s"}`:"",pill:kx?pill(STG_PILL.todo,"",pastPill(x.state)):stgPill(x,keys,"stage"),cur:!o.past&&x.state==="current",body:stageBody(R,x,{...o,no:i+1},keys)}); })); }
-/* a remediation's sub-steps or the Document step's tasks, as Disclosures */
+/* a remediation's stages or the Document step's stages, as Disclosures */
 function subItems(list,o,keys,what,noun){ if(list.length) keys.add(KEY_DISC);
   return discList(list.map((x,i)=>{ const kx=o.past&&x.state!=="done"; if(kx) keys.add(KEY_PAST_TODO);
     return discItem({key:discKey(o,what,x.id||stepName(x)||i),cls:o.past?(x.state==="done"?"done":"todo"):stgCls(x),name:rich(stepName(x)||x.id||""),pill:kx?pill(STG_PILL.todo,"",pastPill(x.state)):stgPill(x,keys,noun),cur:!o.past&&x.state==="current",body:itemBody(x)}); })); }
@@ -9517,17 +10760,17 @@ const PAST={
   qa:(V,o,keys)=>{ const qa=Array.isArray(V.qa)?V.qa.filter(p=>p&&typeof p==="object"):[]; return qa.length?qa.map(p=>qaBlock(p,keys)).join(""):`<p>No ${REVIEW} verdict was recorded in this visit.</p>`; },
   remediation:(V,o,keys)=>{ const M=V.remediation||{}, p=(Array.isArray(V.qa)?V.qa:[])[0], steps=Array.isArray(M.steps)?M.steps.filter(x=>x&&typeof x==="object"):[];
     let h=`<p class="sp-sum">Answering ${esc(passName(M.pass||"?"))}</p>`; if(ROUTE[M.route]) h+=`<p>Route: ${esc(ROUTE[M.route].label)}.</p>`; if(p) h+=qaBlock(p,keys);
-    return h+(steps.length?subItems(steps,{...o,past:true},keys,"remediation","sub-step"):`<p>No sub-step was recorded.</p>`); },
-  document:(V,o,keys)=>{ const ts=V.document&&Array.isArray(V.document.tasks)?V.document.tasks.filter(x=>x&&typeof x==="object"):[]; if(!ts.length) return `<p>No task was recorded.</p>`;
-    return `<p class="sp-sum">${ts.filter(x=>x.state==="done").length} of ${ts.length} task${ts.length===1?"":"s"} done</p>`+subItems(ts,{...o,past:true},keys,"document","task"); },
+    return h+(steps.length?subItems(steps,{...o,past:true},keys,"remediation","stage"):`<p>No stage was recorded.</p>`); },
+  document:(V,o,keys)=>{ const ts=V.document&&Array.isArray(V.document.tasks)?V.document.tasks.filter(x=>x&&typeof x==="object"):[]; if(!ts.length) return `<p>No stage was recorded.</p>`;
+    return `<p class="sp-sum">${ts.filter(x=>x.state==="done").length} of ${ts.length} stage${ts.length===1?"":"s"} done</p>`+subItems(ts,{...o,past:true},keys,"document","stage"); },
   landing:V=>{ const pr=V.event&&V.event.name==="landing"&&/PR #(\d+)/.exec(String(V.event.note||"")), steps=PLAN.wip&&Array.isArray(PLAN.wip.steps)?PLAN.wip.steps:[], split=steps.includes("merge");
     if(steps.includes("document")) return `<p>The land was accepted${pr?` (${prlink(pr[1])})`:""}: the branch carried the code, the version bump, the reconciled documents and the state boards.</p>`;
     return split?`<p>The ${REVIEW} had approved; the land was accepted${pr?` (${prlink(pr[1])})`:""}: the branch brought up to date, the code, the version bump and the reconciled documents committed on it.</p>`:`<p>The ${REVIEW} had approved; ${V.event&&V.event.name==="landing"?`the land was accepted${pr?` and merged in ${prlink(pr[1])}`:" and merged"}`:"the merge followed"}.</p>`; },
   "state-boards":V=>`<p>The state boards were brought up on the branch as built, stamped at its head, and committed there before the merge.</p>`,
   merge:V=>{ const pr=V.event&&V.event.name==="merge"&&/PR #(\d+)/.exec(String(V.event.note||"")); return `<p>The pull request${pr?` ${prlink(pr[1])}`:""} was merged.</p>`; },
-  /* on the route line the visit also froze the plan's Document tasks (V.document; plan/RULES.md §3, "Finished steps"), listed as they stood */
+  /* on the route line the visit also froze the plan's Document stages (V.document; plan/RULES.md §3, "Finished steps"), listed as they stood */
   "sub-issues":(V,o,keys)=>(V.units?`<p class="sp-sum">${V.units.done} of ${V.units.total} unit${V.units.total===1?"":"s"} filed as sub-issues</p>`:"")
-    +(V.document&&Array.isArray(V.document.tasks)&&V.document.tasks.some(x=>x&&typeof x==="object")?(ts=>`<p class="sp-sum">The plan's Document tasks: ${ts.filter(x=>x.state==="done").length} of ${ts.length} done</p>`+subItems(ts,{...(o||{}),past:true},keys||new Set(),"document","task"))(V.document.tasks.filter(x=>x&&typeof x==="object")):""),
+    +(V.document&&Array.isArray(V.document.tasks)&&V.document.tasks.some(x=>x&&typeof x==="object")?(ts=>`<p class="sp-sum">The plan's Document stages: ${ts.filter(x=>x.state==="done").length} of ${ts.length} done</p>`+subItems(ts,{...(o||{}),past:true},keys||new Set(),"document","stage"))(V.document.tasks.filter(x=>x&&typeof x==="object")):""),
   boards:V=>V.units?`<p class="sp-sum">${V.units.done} of ${V.units.total} unit${V.units.total===1?"":"s"} with a board</p>`:"",
   _:V=>V.detail?`<p>${rich(V.detail)}</p>`:""};
 const VISIT_WORD={qa:`${REVIEW}s`,remediation:"visits"};
@@ -9560,8 +10803,8 @@ const visitName=(S,V,i,n,vs)=>{ const name=S==="remediation"&&V.remediation?reme
   const k=visitPassKey(S,V), same=k&&Array.isArray(vs)?vs.filter(x=>visitPassKey(S,x)===k):[]; return same.length>1?`${name} · visit ${same.indexOf(V)+1}`:name; };
 function visitGist(S,V){ const of=a=>Array.isArray(a)?a.filter(x=>x&&typeof x==="object"):[], done=x=>x.state==="done", cnt=(a,word,verb,f)=>a.length?`${a.filter(f||done).length} of ${plural(a.length,word)} ${verb}`:"";
   if(S==="implementation") return cnt(of(V.stages),"stage","done");
-  if(S==="remediation") return cnt(of((V.remediation||{}).steps),"sub-step","done");
-  if(S==="document") return cnt(of((V.document||{}).tasks),"task","done");
+  if(S==="remediation") return cnt(of((V.remediation||{}).steps),"stage","done");
+  if(S==="document") return cnt(of((V.document||{}).tasks),"stage","done");
   if(S==="research") return V.research&&V.research.nothing===true&&!questionsOf(V).length?"nothing to research":cnt(questionsOf(V),"question","returned",q=>q.findings!=null);
   if(S==="interview") return cnt(of(V.interview),"question","answered",qAnsweredOf);
   if(S==="qa"){ const p=of(V.qa)[0]; return p?findingsWords(p.findings,p.severity,true)||"":""; }
