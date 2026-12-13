@@ -2,6 +2,7 @@ package com.spartanlabs.testing.gating.buildlogic
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.buildlogic.TestSet
 import com.spartanlabs.testing.support.buildlogic.readRepositoryFile
 //endregion
 
@@ -23,11 +24,11 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Gating tests - the root files: `gradle.properties` declares the group, the two version lines and the build's
  * switches; the wrapper names Gradle 9.7.1 with a checksum; the root settings include build-logic alone as a build and
  * test-harness alone as a project, name the root project, never name the Gradle Plugin Portal and resolve from Maven
- * Central alone, failing on a project repository;
- * the root script's `check` runs build-logic's and its Dokka aggregate has the repository's name, no module version,
- * `failOnWarning`, the organization's theme and footer; the root settings import `buildLibs`, and build-logic's both
- * catalog files; `.gitignore` keeps the `build` directories under `src/main` and `src/test`; `.gitattributes` keeps
- * `gradlew` at LF, batch files at CRLF and the jar binary.
+ * Central alone, failing on a project repository; the root script's `check` runs build-logic's, its Dokka aggregate has
+ * the repository's name, no module version, `failOnWarning`, the organization's theme and footer, and it has a task for
+ * each test set that starts nested builds; the root settings import `buildLibs`, and build-logic's both catalog files;
+ * `.gitignore` keeps the `build` directories under `src/main` and `src/test`; `.gitattributes` keeps `gradlew` at LF,
+ * batch files at CRLF and the jar binary.
  */
 class RootBuildFilesGatingTest {
 
@@ -117,6 +118,16 @@ class RootBuildFilesGatingTest {
             Regex("""tasks\.named\("check"\)\s*\{\s*dependsOn\(gradle\.includedBuild\("build-logic"\)\.task\(":check"\)\)""")
                 .containsMatchIn(readRepositoryFile("build.gradle.kts")),
         )
+    }
+
+    @JUnitTest
+    fun `the root script has a task for each set that starts nested builds`() {
+        // The names of the list whose items are registered as tasks.
+        //language=RegExp
+        val names = Regex("""listOf\(([^)]+)\)\.forEach \{ setTask ->\s+tasks\.register\(setTask\)""")
+            .find(readRepositoryFile("build.gradle.kts"))?.groupValues?.get(1).orEmpty()
+
+        assertEquals(TestSet.nestedBuildTaskNames, names.split(", ").map { it.trim('"') }.toSet())
     }
 
     @JUnitTest

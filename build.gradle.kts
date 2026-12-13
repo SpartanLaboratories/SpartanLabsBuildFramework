@@ -1,5 +1,6 @@
 // The root project has no source. It holds the project-wide API reference, one Dokka aggregate over the published
-// Kotlin modules, and the plugin classpath that aggregate needs; its check also runs build-logic's.
+// Kotlin modules, the plugin classpath that aggregate needs, and a task for each test set that starts nested builds.
+// Its check also runs build-logic's.
 
 plugins {
     base
@@ -24,5 +25,22 @@ dokka {
 }
 //endregion
 
-// The root check runs build-logic's tests. dokkaGeneratePublicationHtml is not on check.
+//region the test sets that start nested builds
+// Gradle runs a task name given without a path in every project that has the task, and fails when none has. These tasks
+// keep each set's name valid while no module declares the set; a module that declares it runs its own task. The names
+// are those of build-logic's TestSet, which is not on this script's classpath: RootBuildFilesGatingTest compares them.
+listOf("integrationTest", "e2eTest", "nonfunctionalTest").forEach { setTask ->
+    tasks.register(setTask) {
+        group = "verification"
+        description = "Runs $setTask in each module that declares the set. The root project has no tests of its own."
+        doLast {
+            logger.lifecycle(
+                "$setTask runs in each module that declares the set: ./gradlew help --task $setTask lists them.",
+            )
+        }
+    }
+}
+//endregion
+
+// The root check runs build-logic's tests. dokkaGeneratePublicationHtml and the tasks above are not on check.
 tasks.named("check") { dependsOn(gradle.includedBuild("build-logic").task(":check")) }
