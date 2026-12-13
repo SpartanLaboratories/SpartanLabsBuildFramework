@@ -24,3 +24,7 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   sample in its workspace and of a workspace's deletion, the file repositories as the only source of the groups they
   list, and the refusal of a repository declared in a project), a smoke test of a nested build on Gradle 9.7.1 with the
   JDK 21 toolchain, and nested-build tests of `build-logic`'s conventions.
+- Continuous integration: `.github/workflows/ci.yml` runs the build, the API reference and the tests that start nested
+  builds on every push and pull request to `main`; the root project has a task for each test set that starts nested
+  builds, so a command can name a set that no module declares; a gating test checks the jobs' names, their commands and
+  that every action is pinned.

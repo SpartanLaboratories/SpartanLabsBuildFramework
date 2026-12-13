@@ -28,12 +28,18 @@ renders the API reference into `build/dokka/html`. No published module is in the
 build and read what it produced. It is never published. The tests that start nested builds are not part of
 `./gradlew build`:
 
-    ./gradlew integrationTest nonfunctionalTest
+    ./gradlew integrationTest e2eTest nonfunctionalTest
 
 runs them. The first run downloads what the nested builds need, about 1 GB, into `build/testkit/home`, so it needs the
 network; on a fast connection it takes two to three minutes. A nested build runs on the JVM that runs the test, which
 Gradle starts on the JDK 21 toolchain; started from an IDE on another JDK, the test fails with Gradle's "no matching
 toolchains" message.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs the build, the API reference and the tests that start nested builds on every push and
+pull request to `main`. [`CONTRIBUTING.md`](CONTRIBUTING.md#continuous-integration) says what each job runs and what a
+change to the workflow has to keep.
 
 ## Documentation
 
