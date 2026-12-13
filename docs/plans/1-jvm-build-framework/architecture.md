@@ -240,6 +240,10 @@ which stay in KotlinBottools. There is no release workflow: a release goes throu
 > `build-logic`'s tests. See
 > [`3-repository-build/final-implementation.md`](3-repository-build/final-implementation.md#build-skeleton).
 
+> **Corrected 2026-12-13 (#5 as built):** the root `build.gradle.kts` also registers a task for each of the three test
+> sets that start nested builds (`integrationTest`, `e2eTest`, `nonfunctionalTest`), so a command at the root can name a
+> set before any module declares it. See [`5-ci/final-implementation.md`](5-ci/final-implementation.md#as-built).
+
 ```
 SpartanLabsBuildFramework/
   settings.gradle.kts        includes build-logic and the modules; Maven Central only

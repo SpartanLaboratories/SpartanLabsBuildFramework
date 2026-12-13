@@ -129,6 +129,8 @@ section 4.
 Unit 2 `test-harness`, as built: [`4-test-harness/consequences.md`](4-test-harness/consequences.md#4-sibling-units),
 section 4.
 
+Unit 3 `ci`, as built: [`5-ci/consequences.md`](5-ci/consequences.md#4-sibling-units), section 4.
+
 What each unit gives the units after it, beyond the scope and blockers
 [`architecture.md`](architecture.md#11-decomposition) section 11 lists:
 
