@@ -1,0 +1,26 @@
+package com.spartanlabs.testing.support.base
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+//endregion
+
+/** The repository's root directory, which the tasks `gatingTest` and `test` hand to the test JVM. */
+internal val repositoryDirectory: File
+    get() = File(
+        checkNotNull(System.getProperty("buildframework.repository.dir")) {
+            "System property buildframework.repository.dir is not set; run through the gatingTest or test task of " +
+                "build-base"
+        },
+    )
+
+/**
+ * A version of the published catalog.
+ *
+ * @param key the version's key in `gradle/libs.versions.toml`.
+ * @return the version the file holds under the key.
+ */
+internal fun catalogVersion(key: String): String =
+    //language=RegExp
+    Regex("""(?m)^$key = "([^"]+)"""").findAll(repositoryDirectory.resolve("gradle/libs.versions.toml").readText())
+        .single().groupValues[1]

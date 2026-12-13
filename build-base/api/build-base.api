@@ -1,0 +1,27 @@
+public abstract interface annotation class com/spartanlabs/build/ExperimentalSpartanBuildApi : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class com/spartanlabs/build/SpartanBuildDsl : java/lang/annotation/Annotation {
+}
+
+public abstract class com/spartanlabs/build/SpartanBuildExtension {
+	public abstract fun getExperimentalMarker ()Lorg/gradle/api/provider/Property;
+	public abstract fun getJavaFloor ()Lorg/gradle/api/provider/Property;
+	public abstract fun getJavaToolchain ()Lorg/gradle/api/provider/Property;
+	public abstract fun getKotlinApiVersion ()Lorg/gradle/api/provider/Property;
+	public abstract fun getKotlinLanguageVersion ()Lorg/gradle/api/provider/Property;
+	public abstract fun getStaticAnalysis ()Lcom/spartanlabs/build/StaticAnalysisSettings;
+	public abstract fun getTestSets ()Lcom/spartanlabs/build/TestSetsSettings;
+	public final fun staticAnalysis (Lorg/gradle/api/Action;)V
+	public final fun testSets (Lorg/gradle/api/Action;)V
+}
+
+public abstract class com/spartanlabs/build/StaticAnalysisSettings {
+	public abstract fun getConfigFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public abstract class com/spartanlabs/build/TestSetsSettings {
+	public abstract fun getPackageRoot ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPackageSuffix ()Lorg/gradle/api/provider/Property;
+}
+

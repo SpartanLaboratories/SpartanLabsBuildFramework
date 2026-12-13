@@ -21,4 +21,5 @@ dependencyResolutionManagement {
 rootProject.name = "SpartanLabsBuildFramework"
 
 // Each module is a project of this build; the unit that adds a module adds its include here.
+include("build-base")
 include("test-harness")
