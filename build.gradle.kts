@@ -29,6 +29,7 @@ dokka {
 // Gradle runs a task name given without a path in every project that has the task, and fails when none has. These tasks
 // keep each set's name valid while no module declares the set; a module that declares it runs its own task. The names
 // are those of build-logic's TestSet, which is not on this script's classpath: RootBuildFilesGatingTest compares them.
+// That test reads the list from this script's text, so a reformatted loop fails it.
 listOf("integrationTest", "e2eTest", "nonfunctionalTest").forEach { setTask ->
     tasks.register(setTask) {
         group = "verification"

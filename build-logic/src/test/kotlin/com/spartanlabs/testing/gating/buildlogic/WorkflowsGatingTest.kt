@@ -31,15 +31,17 @@ import org.junit.jupiter.api.Test as JUnitTest
  *
  * The Gradle commands of `ci.yml` are three, and `--stacktrace` and `--continue` are their only options. Only a newer
  * push to a pull request cancels a run, never a push to `main`.
- *
- * No YAML parser is on the test classpath: the files are read by their indentation, two spaces a level.
  */
 class WorkflowsGatingTest {
 
+    // No YAML parser is on the test classpath, so the files are read by their indentation, two spaces a level. A
+    // Windows checkout may end lines with CRLF, which the patterns do not match, so every \r is removed.
     private val ci: String = readRepositoryFile(".github/workflows/ci.yml").replace("\r", "")
 
-    // What the one group of a pattern matches in ci.yml, in the file's order: one value for each job. The patterns tell
-    // the levels apart by their indentation: a job's own keys have four spaces, its steps six, an action's inputs ten.
+    // The values of a pattern's one group in ci.yml, one for each match, in the file's order. That is one value for
+    // each job only when the pattern matches once in each. The plugin-test job is the file's last, so the
+    // test of its limit takes the last match. The patterns tell the levels apart by their indentation: a job's own keys
+    // have four spaces, its steps six, an action's inputs ten.
     private fun inEachJob(pattern: Regex): List<String> = pattern.findAll(ci).map { it.groupValues[1] }.toList()
 
     // The `uses:` entries of every workflow file, each with the comment that follows it.
@@ -57,7 +59,8 @@ class WorkflowsGatingTest {
 
     @JUnitTest
     fun `the CI workflow runs on every push and pull request to main`() {
-        // A filter on paths, branches or event types would be one more line here.
+        // The block runs from the `on:` key to the next blank line, and each entry is read without a trailing " #"
+        // comment. A filter on paths, branches or event types would be one more line here.
         assertEquals(
             listOf("push:", "branches: [main]", "pull_request:", "branches: [main]", "workflow_dispatch:"),
             ci.substringAfter("\non:\n").substringBefore("\n\n").lines().map { it.substringBefore(" #").trim() },
@@ -106,6 +109,7 @@ class WorkflowsGatingTest {
 
     @JUnitTest
     fun `contents read is the only permission of the CI workflow`() {
+        //language=yaml
         assertTrue("\npermissions:\n  contents: read\n\n" in ci)
         // No job has a permissions block of its own.
         //language=RegExp
@@ -124,7 +128,8 @@ class WorkflowsGatingTest {
 
     @JUnitTest
     fun `setup-gradle is at a v5 release`() {
-        // From v6 on, the action's default caching is a separately licensed component.
+        // From v6 on, the action's default caching is a separately licensed component. The release is read from the
+        // comment beside the pin.
         val releases = uses.filter { "/setup-gradle@" in it }.map { it.substringAfter("# ") }
 
         assertTrue(releases.isNotEmpty() && releases.all { it.startsWith("v5.") }, "$releases")
@@ -145,8 +150,10 @@ class WorkflowsGatingTest {
     @JUnitTest
     fun `only a newer push to a pull request cancels a CI run`() {
         // The run's id gives every run outside a pull request a group of its own, so a push to main is never cancelled.
+        // `\$` is Kotlin's escape of the dollar sign: the text is GitHub's expression.
         val group = "ci-\${{ github.event.pull_request.number || github.run_id }}"
 
+        //language=yaml
         assertTrue("\nconcurrency:\n  group: $group\n  cancel-in-progress: true\n\n" in ci)
         // No job has a concurrency block of its own.
         //language=RegExp

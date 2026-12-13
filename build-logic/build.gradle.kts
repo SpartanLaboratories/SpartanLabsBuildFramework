@@ -105,7 +105,8 @@ kotlin {
 // registered here. Each fails on an empty run: every set has tests, so an empty run means a broken filter or a lost
 // test class.
 
-// Read by the gating tests: the repository root, whose catalogs, properties, scripts and branding files they read.
+// Read by the gating tests: the repository root, whose catalogs, properties, scripts, workflows, .gitattributes
+// and .gitignore, branding files and Dokka styles they read.
 val repositoryDir: String = layout.projectDirectory.asFile.parentFile.absolutePath
 
 // The gating tests read the repository's files, so the files named here are inputs of the tasks that run them. A

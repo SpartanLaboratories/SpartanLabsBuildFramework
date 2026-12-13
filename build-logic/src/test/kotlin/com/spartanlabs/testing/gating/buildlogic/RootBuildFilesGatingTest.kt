@@ -122,7 +122,8 @@ class RootBuildFilesGatingTest {
 
     @JUnitTest
     fun `the root script has a task for each set that starts nested builds`() {
-        // The names of the list whose items are registered as tasks.
+        // The names of the list whose items are registered as tasks. The pattern matches the loop as the script has it, so
+        // a reformatted loop fails this test.
         //language=RegExp
         val names = Regex("""listOf\(([^)]+)\)\.forEach \{ setTask ->\s+tasks\.register\(setTask\)""")
             .find(readRepositoryFile("build.gradle.kts"))?.groupValues?.get(1).orEmpty()

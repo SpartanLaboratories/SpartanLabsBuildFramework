@@ -17,11 +17,14 @@ concurrency:
   group: ci-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
+# The workflow's token may only read the repository: no job writes to it.
 permissions:
   contents: read
 
 # Every action is pinned to the commit of the release named beside it. setup-gradle stays on its v5 line: from v6 on,
-# its default caching is a separately licensed component.
+# its default caching is a separately licensed component. Every checkout sets persist-credentials to false, so no later
+# step holds the token. Each job that runs Gradle installs the toolchain's JDK, for the reason given at the first. A
+# job's limit only ends a job that hangs, long before GitHub's default of six hours.
 jobs:
   build:
     name: Build (gradlew build)
