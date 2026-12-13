@@ -31,7 +31,8 @@ become the required checks of `main`, and its commands name tasks by test set, n
   - Three sets start nested builds: `integration`, `e2e` and `nonfunctional`. Their tasks are not on `check`, run one at
     a time behind a build service with a single permit, share one TestKit home, and each has a timeout of 30 minutes.
   - On a Windows machine with a fast connection, `./gradlew integrationTest nonfunctionalTest` takes about 2 minutes 35
-    seconds from an empty TestKit home, which it fills with 1.1 GB, and 2 minutes 30 seconds with the home filled
+    seconds from an empty TestKit home, which it fills with 1.1 GB, and about 1 minute 30 seconds with the home filled,
+    both at one pace of the machine
     ([run times](../../4-test-harness/final-implementation.md#nested-build-run-times)). Nothing has run on Linux or on a
     hosted runner yet.
 
