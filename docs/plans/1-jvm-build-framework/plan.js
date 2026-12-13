@@ -35,7 +35,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "name": "Test harness",
       "slot": 8,
       "top": "Test harness",
-      "status": "planned",
+      "status": "built",
       "board": null
     },
     {
@@ -114,8 +114,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "implementation",
     "since": "2026-12-06T23:41:43Z",
-    "updated": "2026-12-06T23:41:43Z",
-    "detail": "0 of 12 units landed; #3 in progress; #4 up next.",
+    "updated": "2026-12-08T00:13:43Z",
+    "detail": "1 of 12 units landed; #4 in progress; #5 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -129,7 +129,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "landed"
     ],
     "current": [
-      "repository-build.built"
+      "test-harness.built"
     ],
     "questions": [],
     "research": null,
@@ -1242,7 +1242,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ]
     },
-    "next": "test-harness",
+    "next": "ci",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -1730,6 +1730,16 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-06",
       "column": "built",
       "label": "#3 started"
+    },
+    {
+      "date": "2026-12-07",
+      "column": "built",
+      "label": "#3 landed"
+    },
+    {
+      "date": "2026-12-08",
+      "column": "built",
+      "label": "#4 started"
     }
   ],
   "rows": [
@@ -1746,1657 +1756,9 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 3,
         "board": "3-repository-build/dashboard.html",
         "folder": "3-repository-build/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-07T03:50:42Z",
-          "updated": "2026-12-07T18:25:47Z",
-          "detail": "Document: 7 of 7 tasks done; every task done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-07",
-              "at": "2026-12-07T03:00:16Z",
-              "findings": {
-                "test": 11,
-                "code": 2
-              },
-              "severity": {
-                "minor": 9,
-                "other": 4
-              },
-              "route": "re-plan-then-remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/3-repository-build/ca070e8d/tests/index.html",
-              "note": "Changes requested on 13 findings, 11 on the tests and 2 on the code, 9 of them minor. They touch eight Rows: the conventions for tests, the published-module and plugin-module conventions, the included build logic, the settings and root scripts, the Dokka aggregate, the two version lines, and the licence, CHANGELOG and README. The test check ran every test of the build logic and all 73 passed (21 gating, 42 component, 10 deterministic). The plan is re-passed first, then the fixes, then Quality Review 2."
-            },
-            {
-              "pass": 2,
-              "verdict": "changes-requested",
-              "date": "2026-12-07",
-              "at": "2026-12-07T03:46:38Z",
-              "findings": {
-                "test": 7,
-                "code": 1
-              },
-              "severity": {
-                "minor": 8,
-                "other": 0
-              },
-              "route": "on-the-spot",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/3-repository-build/949b5d33/tests/index.html",
-              "note": "Changes requested on 8 findings, 7 on the tests and 1 on the code, all of them minor. They touch seven Rows: the Gradle wrapper, the settings and root scripts, the included build logic, the convention for a published module, the conventions for tests, the Dokka aggregate, and the licence, CHANGELOG and README. The test check ran every test of the build logic and all 91 passed (30 gating, 51 component, 10 deterministic). The minor fixes are made on the spot, then the Document step, with no additional review."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-3-repository-build",
-          "event": {
-            "name": "document",
-            "at": "2026-12-07T18:25:47Z",
-            "note": "7 of 7 tasks done"
-          },
-          "asked": [
-            {
-              "step": "plan",
-              "text": "How far should this unit test its own build-logic conventions, given that no module applies them yet?",
-              "options": [
-                "Plain helpers only: the set names and selector, and the version-line readers",
-                "The helpers plus one component test per convention on an in-memory project, with no nested build",
-                "The above plus one nested-build integration test per convention over a sample project"
-              ],
-              "answer": null,
-              "asked": "2026-12-07T00:15:01Z",
-              "answered": "2026-12-07T00:19:34Z"
-            },
-            {
-              "step": "plan",
-              "text": "Where is each version line's single declaration?",
-              "options": [
-                "Two entries in the root gradle.properties",
-                "Two constants in one Kotlin file in build-logic"
-              ],
-              "answer": null,
-              "asked": "2026-12-07T00:15:01Z",
-              "answered": "2026-12-07T00:19:34Z"
-            },
-            {
-              "step": "plan",
-              "text": "Should the parent design's layout section get a dated note that the root build also applies the base plugin and its check runs build-logic's check, written when the plan documents are brought in line with the build?",
-              "answer": null,
-              "asked": "2026-12-07T01:50:21Z",
-              "answered": "2026-12-07T02:05:13Z"
-            },
-            {
-              "step": "implementation",
-              "text": "The plan's log line for a declared test set names the project path, but the extension's pinned constructor cannot read it. How is the gap closed?",
-              "options": [
-                "Revise the plan: add the project path to the extension's constructor and log it",
-                "Accept the shorter log line that names the set only, recorded as a deviation"
-              ],
-              "answer": null,
-              "asked": "2026-12-07T02:38:27Z",
-              "answered": "2026-12-07T02:41:26Z"
-            }
-          ],
-          "plan": {
-            "state": "re-pass",
-            "from": "qa",
-            "pass": 1,
-            "since": "2026-12-07T03:00:16Z"
-          },
-          "stages": [
-            {
-              "id": "repository-files",
-              "name": "Repository files",
-              "state": "done",
-              "rows": [
-                "wrapper",
-                "settings-and-root",
-                "catalogs",
-                "version-lines"
-              ],
-              "brief": "The wrapper, the ignore and attribute rules, the root properties and the two catalogs are in place.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "wrapper",
-                  "name": "Copy the wrapper",
-                  "state": "done",
-                  "finished": "2026-12-07T02:09:29Z"
-                },
-                {
-                  "id": "ignore-rules",
-                  "name": "Write .gitignore and .gitattributes",
-                  "state": "done",
-                  "finished": "2026-12-07T02:09:53Z"
-                },
-                {
-                  "id": "properties",
-                  "name": "Write gradle.properties",
-                  "state": "done",
-                  "finished": "2026-12-07T02:10:07Z"
-                },
-                {
-                  "id": "catalogs",
-                  "name": "Write the two catalog files",
-                  "state": "done",
-                  "finished": "2026-12-07T02:10:20Z"
-                }
-              ],
-              "started": "2026-12-07T02:07:38Z",
-              "finished": "2026-12-07T02:10:33Z",
-              "report": "The Gradle 9.7.1 wrapper is copied byte for byte from KotlinBottools with its distribution checksum; .gitignore keeps the build-output and editor blocks; gradle.properties declares group, the framework and markers version lines at 1.0.0-SNAPSHOT and the build switches, each commented; libs.versions.toml and build.versions.toml hold the pinned entries."
-            },
-            {
-              "id": "build-skeleton",
-              "name": "Build skeleton",
-              "state": "done",
-              "rows": [
-                "settings-and-root",
-                "build-logic",
-                "dokka-aggregate"
-              ],
-              "brief": "The settings, the root script with the Dokka aggregate, and build-logic's build script with its generated constants exist.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "branding",
-                  "name": "Copy the branding files",
-                  "state": "done",
-                  "finished": "2026-12-07T02:10:56Z"
-                },
-                {
-                  "id": "settings",
-                  "name": "Write the two settings scripts",
-                  "state": "done",
-                  "finished": "2026-12-07T02:11:57Z"
-                },
-                {
-                  "id": "build-logic-build",
-                  "name": "Write build-logic's build script",
-                  "state": "done",
-                  "finished": "2026-12-07T02:13:05Z"
-                },
-                {
-                  "id": "root-build",
-                  "name": "Write the root build script",
-                  "state": "done",
-                  "finished": "2026-12-07T02:13:16Z"
-                }
-              ],
-              "started": "2026-12-07T02:10:33Z",
-              "finished": "2026-12-07T02:14:02Z",
-              "report": "The branding files are in place with the stylesheet header naming this API reference; the root settings resolve from Maven Central alone with FAIL_ON_PROJECT_REPOS and include build-logic; build-logic's script carries the five plugin markers from the catalog, generates BuildVersions from the catalog entries and registers its gating, component and deterministic test tasks; the root script holds the Dokka aggregate with no module version and makes check run build-logic's check. ./gradlew help runs."
-            },
-            {
-              "id": "spike",
-              "name": "Spike",
-              "state": "done",
-              "rows": [
-                "build-logic"
-              ],
-              "brief": "One in-memory project applies the carried plugins and evaluates, and the outcome fixes which assertions the convention tests keep.",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "first-run",
-                  "name": "Run the skeleton build",
-                  "state": "done",
-                  "finished": "2026-12-07T02:14:51Z"
-                },
-                {
-                  "id": "spike-test",
-                  "name": "Apply the six plugins to one project and evaluate it",
-                  "state": "done",
-                  "finished": "2026-12-07T02:15:56Z"
-                },
-                {
-                  "id": "record",
-                  "name": "Note the task names and the outcomes",
-                  "state": "done",
-                  "finished": "2026-12-07T02:16:10Z"
-                }
-              ],
-              "started": "2026-12-07T02:14:02Z",
-              "finished": "2026-12-07T02:16:16Z",
-              "report": "build-logic compiles with all five carried plugins resolved from Maven Central. One in-memory project applied a script plugin by id, java-gradle-plugin, the Kotlin JVM plugin, the publishing plugin's base plugin, Dokka with no plugin-mode property, detekt and the validator, took the Gradle-plugin platform, Maven Central and signing, and evaluated; the four internal reads all work. Assumptions U1, U2, U5, U6 and U9 hold, so no fallback is needed. The sources jar is sourcesJar, the javadoc jar dokkaJavadocJar and a signing task sign<Publication>Publication.",
-              "result": "passed"
-            },
-            {
-              "id": "helpers",
-              "name": "Helpers",
-              "state": "done",
-              "rows": [
-                "build-logic",
-                "test-conventions",
-                "catalogs",
-                "version-lines"
-              ],
-              "brief": "The test-set, lock and publication helpers exist with their gating and deterministic tests.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "repository-build-constants",
-                  "name": "Write RepositoryBuild",
-                  "state": "done",
-                  "finished": "2026-12-07T02:18:45Z"
-                },
-                {
-                  "id": "test-set",
-                  "name": "Write TestSet and its tests",
-                  "state": "done",
-                  "finished": "2026-12-07T02:20:02Z"
-                },
-                {
-                  "id": "extension",
-                  "name": "Write TestSetsExtension",
-                  "state": "done",
-                  "finished": "2026-12-07T02:20:27Z"
-                },
-                {
-                  "id": "lock",
-                  "name": "Write the lock and the nested-build configuration",
-                  "state": "done",
-                  "finished": "2026-12-07T02:20:48Z"
-                },
-                {
-                  "id": "publication-defaults",
-                  "name": "Write the POM, Dokka and repository helpers",
-                  "state": "done",
-                  "finished": "2026-12-07T02:21:38Z"
-                },
-                {
-                  "id": "gating-tests",
-                  "name": "Write the catalog, root-file, branding and test-environment gating tests",
-                  "state": "done",
-                  "finished": "2026-12-07T02:23:16Z"
-                }
-              ],
-              "ref": "plan.md#helpers-stage-helpers-package-comspartanlabsbuildlogic-under-build-logicsrcmainkotlincomspartanlabsbuildlogic",
-              "started": "2026-12-07T02:16:16Z",
-              "finished": "2026-12-07T02:23:22Z",
-              "report": "The helpers in com.spartanlabs.buildlogic are written: RepositoryBuild's constants, the TestSet enum with selectedByTest, the testSets extension that registers a task per declared set and narrows test to the gated sets, the single-permit TestKit lock with the nested-build task configuration, and the POM, Dokka-theme and test-repository helpers. The gating set checks the catalogs, the root files and the branding, and the deterministic set checks the test sets and their selection; both pass."
-            },
-            {
-              "id": "conventions",
-              "name": "Conventions",
-              "state": "done",
-              "rows": [
-                "build-logic",
-                "plugin-module-convention",
-                "published-module-convention",
-                "test-conventions"
-              ],
-              "brief": "The five conventions exist, each with a component test class, and a gating test applies them together.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "kotlin-jvm",
-                  "name": "Write the Kotlin/JVM convention and its test",
-                  "state": "done",
-                  "finished": "2026-12-07T02:25:23Z"
-                },
-                {
-                  "id": "test-sets",
-                  "name": "Write the test-set convention and its test",
-                  "state": "done",
-                  "finished": "2026-12-07T02:26:30Z"
-                },
-                {
-                  "id": "nested-build-tests",
-                  "name": "Write the nested-build convention and its test",
-                  "state": "done",
-                  "finished": "2026-12-07T02:27:27Z"
-                },
-                {
-                  "id": "plugin-module",
-                  "name": "Write the plugin-module convention and its test",
-                  "state": "done",
-                  "finished": "2026-12-07T02:28:57Z"
-                },
-                {
-                  "id": "publication",
-                  "name": "Write the publication convention and its test",
-                  "state": "done",
-                  "finished": "2026-12-07T02:30:51Z"
-                },
-                {
-                  "id": "ids-gating",
-                  "name": "Write the convention-id gating test",
-                  "state": "done",
-                  "finished": "2026-12-07T02:32:08Z"
-                },
-                {
-                  "id": "apply-gating",
-                  "name": "Write the gating test of the conventions applied together"
-                }
-              ],
-              "started": "2026-12-07T02:23:22Z",
-              "finished": "2026-12-07T02:32:14Z",
-              "report": "The five conventions are in build-logic: buildframework.kotlin-jvm, buildframework.test-sets, buildframework.nested-build-tests, buildframework.plugin-module and buildframework.publication, each applied by id in its own component test class on an in-memory project; the plugin-module project and the plugin-kind publication project are evaluated. The convention-id gating test pins the five ids, no group and no catalog read. build-logic's check passes with all gating, component and deterministic tests green; the throwaway spike test is deleted."
-            },
-            {
-              "id": "prose",
-              "name": "Prose",
-              "state": "done",
-              "rows": [
-                "licence-changelog-readme",
-                "version-lines"
-              ],
-              "brief": "The licence, the README, CONTRIBUTING and the changelog are written.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "licence",
-                  "name": "Add LICENSE",
-                  "state": "done",
-                  "finished": "2026-12-07T02:32:39Z"
-                },
-                {
-                  "id": "readme",
-                  "name": "Write the README's first form",
-                  "state": "done",
-                  "finished": "2026-12-07T02:33:20Z"
-                },
-                {
-                  "id": "contributing",
-                  "name": "Write CONTRIBUTING.md",
-                  "state": "done",
-                  "finished": "2026-12-07T02:33:47Z"
-                },
-                {
-                  "id": "changelog",
-                  "name": "Write CHANGELOG.md",
-                  "state": "done",
-                  "finished": "2026-12-07T02:33:57Z"
-                }
-              ],
-              "ref": "plan.md#prose-stage-prose",
-              "started": "2026-12-07T02:32:14Z",
-              "finished": "2026-12-07T02:34:08Z",
-              "report": "LICENSE is the organization's Apache 2.0 text with the 2026 Spartan Laboratories copyright. The README gains its purpose, status, building and licence sections around the unchanged Documentation section; CONTRIBUTING.md gives the coding rules, the commands, the five conventions, the two catalogs, the commit scopes and the two version lines; CHANGELOG.md opens with an Unreleased Added entry for the repository's build."
-            },
-            {
-              "id": "verification",
-              "name": "Verification",
-              "state": "done",
-              "rows": [
-                "settings-and-root",
-                "dokka-aggregate"
-              ],
-              "brief": "The build, its cache reuse, build-logic's check and the Dokka aggregate have been run and their outcomes recorded.",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "build",
-                  "name": "Run ./gradlew build",
-                  "state": "done",
-                  "finished": "2026-12-07T02:34:59Z"
-                },
-                {
-                  "id": "reuse",
-                  "name": "Run it again and see the configuration cache reused",
-                  "state": "done",
-                  "finished": "2026-12-07T02:35:14Z"
-                },
-                {
-                  "id": "build-logic-check",
-                  "name": "Run ./gradlew :build-logic:check",
-                  "state": "done",
-                  "finished": "2026-12-07T02:35:31Z"
-                },
-                {
-                  "id": "environment",
-                  "name": "Run it with an ORG_GRADLE_PROJECT_ variable changed and see the cache reused",
-                  "state": "done",
-                  "finished": "2026-12-07T02:36:11Z"
-                },
-                {
-                  "id": "dokka",
-                  "name": "Run ./gradlew dokkaGeneratePublicationHtml once",
-                  "state": "done",
-                  "finished": "2026-12-07T02:36:52Z"
-                }
-              ],
-              "started": "2026-12-07T02:34:08Z",
-              "finished": "2026-12-07T02:37:41Z",
-              "report": "./gradlew build passes from a clean build-logic, its root check running build-logic's gating, component and deterministic sets, all green; the second run reuses the configuration cache, as do two runs with different ORG_GRADLE_PROJECT_ values; ./gradlew :build-logic:check passes; ./gradlew dokkaGeneratePublicationHtml runs with no member module and no module version and writes an empty aggregate. Every assumption holds; the JDK 21 found here was auto-provisioned earlier, which Gradle 9.7.1 reports as deprecated.",
-              "result": "passed"
-            }
-          ],
-          "remediation": {
-            "pass": 2,
-            "route": "on-the-spot",
-            "steps": [
-              {
-                "name": "Minor fixes",
-                "state": "done",
-                "finished": "2026-12-07T03:49:12Z",
-                "report": "The test-set declaration snippet now carries its TestSet import, and build-logic's tests also cover the source link in a subproject, the declared sets' order, JUnit Platform on any Test task, a Kotlin module with no kind plugin, the environment filter in the component set's JVM, each test set's task and selection, and the .gitattributes rules and buildLibs import; ./gradlew build passes with 100 tests (gating 33, component 57, deterministic 10)."
-              }
-            ]
-          },
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-07T03:52:26Z",
-                "finished": "2026-12-07T04:13:12Z",
-                "report": "The documentation check found twelve gaps, all in the code's comments and KDoc and none in the Dokka configuration; they are being applied."
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-07T04:13:12Z",
-                "finished": "2026-12-07T04:40:44Z",
-                "report": "The comments and KDoc now match the code: every gap found in them is closed, with no executable line changed, and the same 100 tests pass. The API reference build is being checked."
-              },
-              {
-                "id": "dokka-check",
-                "name": "Dokka check",
-                "state": "done",
-                "started": "2026-12-07T04:40:44Z",
-                "finished": "2026-12-07T04:42:20Z",
-                "report": "The API reference task, dokkaGeneratePublicationHtml, completes with no warning; the aggregate has no module yet, so it writes no page. The plan documents are being brought in line with the build."
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-07T04:42:20Z",
-                "finished": "2026-12-07T05:00:04Z",
-                "report": "The plan documents now match the build: the as-built record states the final build with its seven departures from the plan, the consequences name two known gaps more and what the later units must keep to, and the parent design carries its dated correction. The README and the CHANGELOG are being checked against the build."
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "started": "2026-12-07T05:00:04Z",
-                "finished": "2026-12-07T05:05:06Z",
-                "report": "The README now says the API reference command writes no page until a module is in the build, and the CHANGELOG entry names the README's new parts; both changes are recorded in the as-built record as departures from the plan."
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-07T05:05:40Z",
-                "finished": "2026-12-07T18:22:28Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-07T18:22:28Z",
-                "finished": "2026-12-07T18:25:47Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-06T23:41:43Z",
-                "endedBy": "sized",
-                "to": "plan"
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-06T23:41:43Z",
-                "ended": "2026-12-07T00:15:01Z",
-                "endedBy": "halted",
-                "to": "plan",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-06T23:41:43Z"
-                },
-                "detail": "Sized; the plan starts.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-06T23:41:43Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "current",
-                      "started": "2026-12-06T23:41:43Z"
-                    },
-                    {
-                      "id": "write",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "check",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "report",
-                      "state": "todo"
-                    }
-                  ]
-                },
-                "held": true,
-                "asked": [
-                  {
-                    "text": "How far should this unit test its own build-logic conventions, given that no module applies them yet?",
-                    "options": [
-                      "Plain helpers only: the set names and selector, and the version-line readers",
-                      "The helpers plus one component test per convention on an in-memory project, with no nested build",
-                      "The above plus one nested-build integration test per convention over a sample project"
-                    ],
-                    "answer": null,
-                    "asked": "2026-12-07T00:15:01Z",
-                    "answered": "2026-12-07T00:19:34Z"
-                  },
-                  {
-                    "text": "Where is each version line's single declaration?",
-                    "options": [
-                      "Two entries in the root gradle.properties",
-                      "Two constants in one Kotlin file in build-logic"
-                    ],
-                    "answer": null,
-                    "asked": "2026-12-07T00:15:01Z",
-                    "answered": "2026-12-07T00:19:34Z"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-07T00:19:34Z",
-                "ended": "2026-12-07T00:25:29Z",
-                "endedBy": "research-planning",
-                "to": "research",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-07T00:19:34Z"
-                },
-                "detail": "Resumed at the plan.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-06T23:41:43Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "current",
-                      "started": "2026-12-06T23:41:43Z"
-                    },
-                    {
-                      "id": "write",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "check",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "report",
-                      "state": "todo"
-                    }
-                  ]
-                }
-              },
-              {
-                "since": "2026-12-07T01:12:15Z",
-                "ended": "2026-12-07T01:50:21Z",
-                "endedBy": "halted",
-                "to": "plan",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-07T01:47:52Z"
-                },
-                "detail": "consequences.md records that nothing is published, the new build files and commands, the values this build fixes for each later unit, two neighbouring issues and seven follow-ups, and leaves the outcome of each assumption to be recorded when the build ends.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-06T23:41:43Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-06T23:41:43Z",
-                      "finished": "2026-12-07T01:16:18Z",
-                      "report": "The re-validation found the baseline unchanged and no sibling unit landed, so the plan is drafted against the parent architecture's contracts for every later unit."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-07T01:16:18Z",
-                      "finished": "2026-12-07T01:31:43Z",
-                      "report": "The draft lays out five conventions by concern in the included build logic, the wrapper, the two catalogs, the root scripts and documents, with a component test per convention and seven build stages ending in a check."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-07T01:31:43Z",
-                      "finished": "2026-12-07T01:43:53Z",
-                      "report": "The plan meets the parent design and every sibling unit at its seams; the check corrected a branch note, an error-handling reading and three seam descriptions in place, and turned the included-build assumption into a fact read from Gradle's own source.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-07T01:43:53Z",
-                      "finished": "2026-12-07T01:47:52Z",
-                      "report": "consequences.md records that nothing is published, the new build files and commands, the values this build fixes for each later unit, two neighbouring issues and seven follow-ups, and leaves the outcome of each assumption to be recorded when the build ends."
-                    },
-                    {
-                      "id": "report",
-                      "state": "current",
-                      "started": "2026-12-07T01:47:52Z"
-                    }
-                  ]
-                },
-                "held": true,
-                "asked": [
-                  {
-                    "text": "Should the parent design's layout section get a dated note that the root build also applies the base plugin and its check runs build-logic's check, written when the plan documents are brought in line with the build?",
-                    "answer": null,
-                    "asked": "2026-12-07T01:50:21Z",
-                    "answered": "2026-12-07T02:05:13Z"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-07T02:05:13Z",
-                "ended": "2026-12-07T02:05:13Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-07T02:05:13Z"
-                },
-                "detail": "Resumed at the plan.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-06T23:41:43Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-06T23:41:43Z",
-                      "finished": "2026-12-07T01:16:18Z",
-                      "report": "The re-validation found the baseline unchanged and no sibling unit landed, so the plan is drafted against the parent architecture's contracts for every later unit."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-07T01:16:18Z",
-                      "finished": "2026-12-07T01:31:43Z",
-                      "report": "The draft lays out five conventions by concern in the included build logic, the wrapper, the two catalogs, the root scripts and documents, with a component test per convention and seven build stages ending in a check."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-07T01:31:43Z",
-                      "finished": "2026-12-07T01:43:53Z",
-                      "report": "The plan meets the parent design and every sibling unit at its seams; the check corrected a branch note, an error-handling reading and three seam descriptions in place, and turned the included-build assumption into a fact read from Gradle's own source.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-07T01:43:53Z",
-                      "finished": "2026-12-07T01:47:52Z",
-                      "report": "consequences.md records that nothing is published, the new build files and commands, the values this build fixes for each later unit, two neighbouring issues and seven follow-ups, and leaves the outcome of each assumption to be recorded when the build ends."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-07T01:47:52Z",
-                      "finished": "2026-12-07T02:05:13Z",
-                      "report": "The plan for the repository build is accepted, with its five conventions, their component tests and both version lines in the root properties file."
-                    }
-                  ]
-                }
-              }
-            ],
-            "research": [
-              {
-                "since": "2026-12-07T00:25:29Z",
-                "ended": "2026-12-07T01:12:15Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "verification-started",
-                  "at": "2026-12-07T00:49:22Z"
-                },
-                "detail": "Research: verifying 1 finding.",
-                "research": {
-                  "phase": "complete",
-                  "drafted": 0,
-                  "since": {
-                    "planning": "2026-12-07T00:25:29Z",
-                    "research": "2026-12-07T00:26:10Z",
-                    "verification": "2026-12-07T00:49:22Z",
-                    "complete": "2026-12-07T01:12:15Z"
-                  }
-                },
-                "questions": [
-                  {
-                    "question": "projectbuilder-convention-tests",
-                    "rows": [
-                      "build-logic",
-                      "plugin-module-convention",
-                      "published-module-convention",
-                      "test-conventions"
-                    ],
-                    "findings": "research/projectbuilder-convention-tests.md",
-                    "state": "complete",
-                    "started": "2026-12-07T00:26:10Z",
-                    "returned": "2026-12-07T00:48:14Z"
-                  }
-                ]
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-07T02:05:13Z",
-                "ended": "2026-12-07T02:07:38Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-07T02:05:13Z"
-                },
-                "detail": "The plan for the repository build is accepted, with its five conventions, their component tests and both version lines in the root properties file.",
-                "branch": "feat/issue-3-repository-build"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-07T02:07:38Z",
-                "ended": "2026-12-07T02:38:27Z",
-                "endedBy": "halted",
-                "to": "implementation",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-07T02:37:41Z",
-                  "note": "verification reported done; Quality Review next"
-                },
-                "detail": "./gradlew build passes from a clean build-logic, its root check running build-logic's gating, component and deterministic sets, all green; the second run reuses the configuration cache, as do two runs with different ORG_GRADLE_PROJECT_ values; ./gradlew :build-logic:check passes; ./gradlew dokkaGeneratePublicationHtml runs with no member module and no module version and writes an empty aggregate. Every assumption holds; the JDK 21 found here was auto-provisioned earlier, which Gradle 9.7.1 reports as deprecated.",
-                "stages": [
-                  {
-                    "id": "repository-files",
-                    "name": "Repository files",
-                    "state": "done",
-                    "rows": [
-                      "wrapper",
-                      "settings-and-root",
-                      "catalogs",
-                      "version-lines"
-                    ],
-                    "brief": "The wrapper, the ignore and attribute rules, the root properties and the two catalogs are in place.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "wrapper",
-                        "name": "Copy the wrapper",
-                        "state": "done",
-                        "finished": "2026-12-07T02:09:29Z"
-                      },
-                      {
-                        "id": "ignore-rules",
-                        "name": "Write .gitignore and .gitattributes",
-                        "state": "done",
-                        "finished": "2026-12-07T02:09:53Z"
-                      },
-                      {
-                        "id": "properties",
-                        "name": "Write gradle.properties",
-                        "state": "done",
-                        "finished": "2026-12-07T02:10:07Z"
-                      },
-                      {
-                        "id": "catalogs",
-                        "name": "Write the two catalog files",
-                        "state": "done",
-                        "finished": "2026-12-07T02:10:20Z"
-                      }
-                    ],
-                    "started": "2026-12-07T02:07:38Z",
-                    "finished": "2026-12-07T02:10:33Z",
-                    "report": "The Gradle 9.7.1 wrapper is copied byte for byte from KotlinBottools with its distribution checksum; .gitignore keeps the build-output and editor blocks; gradle.properties declares group, the framework and markers version lines at 1.0.0-SNAPSHOT and the build switches, each commented; libs.versions.toml and build.versions.toml hold the pinned entries."
-                  },
-                  {
-                    "id": "build-skeleton",
-                    "name": "Build skeleton",
-                    "state": "done",
-                    "rows": [
-                      "settings-and-root",
-                      "build-logic",
-                      "dokka-aggregate"
-                    ],
-                    "brief": "The settings, the root script with the Dokka aggregate, and build-logic's build script with its generated constants exist.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "branding",
-                        "name": "Copy the branding files",
-                        "state": "done",
-                        "finished": "2026-12-07T02:10:56Z"
-                      },
-                      {
-                        "id": "settings",
-                        "name": "Write the two settings scripts",
-                        "state": "done",
-                        "finished": "2026-12-07T02:11:57Z"
-                      },
-                      {
-                        "id": "build-logic-build",
-                        "name": "Write build-logic's build script",
-                        "state": "done",
-                        "finished": "2026-12-07T02:13:05Z"
-                      },
-                      {
-                        "id": "root-build",
-                        "name": "Write the root build script",
-                        "state": "done",
-                        "finished": "2026-12-07T02:13:16Z"
-                      }
-                    ],
-                    "started": "2026-12-07T02:10:33Z",
-                    "finished": "2026-12-07T02:14:02Z",
-                    "report": "The branding files are in place with the stylesheet header naming this API reference; the root settings resolve from Maven Central alone with FAIL_ON_PROJECT_REPOS and include build-logic; build-logic's script carries the five plugin markers from the catalog, generates BuildVersions from the catalog entries and registers its gating, component and deterministic test tasks; the root script holds the Dokka aggregate with no module version and makes check run build-logic's check. ./gradlew help runs."
-                  },
-                  {
-                    "id": "spike",
-                    "name": "Spike",
-                    "state": "done",
-                    "rows": [
-                      "build-logic"
-                    ],
-                    "brief": "One in-memory project applies the carried plugins and evaluates, and the outcome fixes which assertions the convention tests keep.",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "first-run",
-                        "name": "Run the skeleton build",
-                        "state": "done",
-                        "finished": "2026-12-07T02:14:51Z"
-                      },
-                      {
-                        "id": "spike-test",
-                        "name": "Apply the six plugins to one project and evaluate it",
-                        "state": "done",
-                        "finished": "2026-12-07T02:15:56Z"
-                      },
-                      {
-                        "id": "record",
-                        "name": "Note the task names and the outcomes",
-                        "state": "done",
-                        "finished": "2026-12-07T02:16:10Z"
-                      }
-                    ],
-                    "started": "2026-12-07T02:14:02Z",
-                    "finished": "2026-12-07T02:16:16Z",
-                    "report": "build-logic compiles with all five carried plugins resolved from Maven Central. One in-memory project applied a script plugin by id, java-gradle-plugin, the Kotlin JVM plugin, the publishing plugin's base plugin, Dokka with no plugin-mode property, detekt and the validator, took the Gradle-plugin platform, Maven Central and signing, and evaluated; the four internal reads all work. Assumptions U1, U2, U5, U6 and U9 hold, so no fallback is needed. The sources jar is sourcesJar, the javadoc jar dokkaJavadocJar and a signing task sign<Publication>Publication.",
-                    "result": "passed"
-                  },
-                  {
-                    "id": "helpers",
-                    "name": "Helpers",
-                    "state": "done",
-                    "rows": [
-                      "build-logic",
-                      "test-conventions",
-                      "catalogs",
-                      "version-lines"
-                    ],
-                    "brief": "The test-set, lock and publication helpers exist with their gating and deterministic tests.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "repository-build-constants",
-                        "name": "Write RepositoryBuild",
-                        "state": "done",
-                        "finished": "2026-12-07T02:18:45Z"
-                      },
-                      {
-                        "id": "test-set",
-                        "name": "Write TestSet and its tests",
-                        "state": "done",
-                        "finished": "2026-12-07T02:20:02Z"
-                      },
-                      {
-                        "id": "extension",
-                        "name": "Write TestSetsExtension",
-                        "state": "done",
-                        "finished": "2026-12-07T02:20:27Z"
-                      },
-                      {
-                        "id": "lock",
-                        "name": "Write the lock and the nested-build configuration",
-                        "state": "done",
-                        "finished": "2026-12-07T02:20:48Z"
-                      },
-                      {
-                        "id": "publication-defaults",
-                        "name": "Write the POM, Dokka and repository helpers",
-                        "state": "done",
-                        "finished": "2026-12-07T02:21:38Z"
-                      },
-                      {
-                        "id": "gating-tests",
-                        "name": "Write the catalog, root-file and branding gating tests",
-                        "state": "done",
-                        "finished": "2026-12-07T02:23:16Z"
-                      }
-                    ],
-                    "ref": "plan.md#helpers-stage-helpers-package-comspartanlabsbuildlogic-under-build-logicsrcmainkotlincomspartanlabsbuildlogic",
-                    "started": "2026-12-07T02:16:16Z",
-                    "finished": "2026-12-07T02:23:22Z",
-                    "report": "The helpers in com.spartanlabs.buildlogic are written: RepositoryBuild's constants, the TestSet enum with selectedByTest, the testSets extension that registers a task per declared set and narrows test to the gated sets, the single-permit TestKit lock with the nested-build task configuration, and the POM, Dokka-theme and test-repository helpers. The gating set checks the catalogs, the root files and the branding, and the deterministic set checks the test sets and their selection; both pass."
-                  },
-                  {
-                    "id": "conventions",
-                    "name": "Conventions",
-                    "state": "done",
-                    "rows": [
-                      "build-logic",
-                      "plugin-module-convention",
-                      "published-module-convention",
-                      "test-conventions"
-                    ],
-                    "brief": "The five conventions exist, each with a component test class.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "kotlin-jvm",
-                        "name": "Write the Kotlin/JVM convention and its test",
-                        "state": "done",
-                        "finished": "2026-12-07T02:25:23Z"
-                      },
-                      {
-                        "id": "test-sets",
-                        "name": "Write the test-set convention and its test",
-                        "state": "done",
-                        "finished": "2026-12-07T02:26:30Z"
-                      },
-                      {
-                        "id": "nested-build-tests",
-                        "name": "Write the nested-build convention and its test",
-                        "state": "done",
-                        "finished": "2026-12-07T02:27:27Z"
-                      },
-                      {
-                        "id": "plugin-module",
-                        "name": "Write the plugin-module convention and its test",
-                        "state": "done",
-                        "finished": "2026-12-07T02:28:57Z"
-                      },
-                      {
-                        "id": "publication",
-                        "name": "Write the publication convention and its test",
-                        "state": "done",
-                        "finished": "2026-12-07T02:30:51Z"
-                      },
-                      {
-                        "id": "ids-gating",
-                        "name": "Write the convention-id gating test",
-                        "state": "done",
-                        "finished": "2026-12-07T02:32:08Z"
-                      }
-                    ],
-                    "started": "2026-12-07T02:23:22Z",
-                    "finished": "2026-12-07T02:32:14Z",
-                    "report": "The five conventions are in build-logic: buildframework.kotlin-jvm, buildframework.test-sets, buildframework.nested-build-tests, buildframework.plugin-module and buildframework.publication, each applied by id in its own component test class on an in-memory project; the plugin-module project and the plugin-kind publication project are evaluated. The convention-id gating test pins the five ids, no group and no catalog read. build-logic's check passes with all gating, component and deterministic tests green; the throwaway spike test is deleted."
-                  },
-                  {
-                    "id": "prose",
-                    "name": "Prose",
-                    "state": "done",
-                    "rows": [
-                      "licence-changelog-readme",
-                      "version-lines"
-                    ],
-                    "brief": "The licence, the README, CONTRIBUTING and the changelog are written.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "licence",
-                        "name": "Add LICENSE",
-                        "state": "done",
-                        "finished": "2026-12-07T02:32:39Z"
-                      },
-                      {
-                        "id": "readme",
-                        "name": "Write the README's first form",
-                        "state": "done",
-                        "finished": "2026-12-07T02:33:20Z"
-                      },
-                      {
-                        "id": "contributing",
-                        "name": "Write CONTRIBUTING.md",
-                        "state": "done",
-                        "finished": "2026-12-07T02:33:47Z"
-                      },
-                      {
-                        "id": "changelog",
-                        "name": "Write CHANGELOG.md",
-                        "state": "done",
-                        "finished": "2026-12-07T02:33:57Z"
-                      }
-                    ],
-                    "ref": "plan.md#prose-stage-prose",
-                    "started": "2026-12-07T02:32:14Z",
-                    "finished": "2026-12-07T02:34:08Z",
-                    "report": "LICENSE is the organization's Apache 2.0 text with the 2026 Spartan Laboratories copyright. The README gains its purpose, status, building and licence sections around the unchanged Documentation section; CONTRIBUTING.md gives the coding rules, the commands, the five conventions, the two catalogs, the commit scopes and the two version lines; CHANGELOG.md opens with an Unreleased Added entry for the repository's build."
-                  },
-                  {
-                    "id": "verification",
-                    "name": "Verification",
-                    "state": "done",
-                    "rows": [
-                      "settings-and-root",
-                      "dokka-aggregate"
-                    ],
-                    "brief": "The build, its cache reuse, build-logic's check and the Dokka aggregate have been run and their outcomes recorded.",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "build",
-                        "name": "Run ./gradlew build",
-                        "state": "done",
-                        "finished": "2026-12-07T02:34:59Z"
-                      },
-                      {
-                        "id": "reuse",
-                        "name": "Run it again and see the configuration cache reused",
-                        "state": "done",
-                        "finished": "2026-12-07T02:35:14Z"
-                      },
-                      {
-                        "id": "build-logic-check",
-                        "name": "Run ./gradlew :build-logic:check",
-                        "state": "done",
-                        "finished": "2026-12-07T02:35:31Z"
-                      },
-                      {
-                        "id": "environment",
-                        "name": "Run it with an ORG_GRADLE_PROJECT_ variable changed and see the cache reused",
-                        "state": "done",
-                        "finished": "2026-12-07T02:36:11Z"
-                      },
-                      {
-                        "id": "dokka",
-                        "name": "Run ./gradlew dokkaGeneratePublicationHtml once",
-                        "state": "done",
-                        "finished": "2026-12-07T02:36:52Z"
-                      }
-                    ],
-                    "started": "2026-12-07T02:34:08Z",
-                    "finished": "2026-12-07T02:37:41Z",
-                    "report": "./gradlew build passes from a clean build-logic, its root check running build-logic's gating, component and deterministic sets, all green; the second run reuses the configuration cache, as do two runs with different ORG_GRADLE_PROJECT_ values; ./gradlew :build-logic:check passes; ./gradlew dokkaGeneratePublicationHtml runs with no member module and no module version and writes an empty aggregate. Every assumption holds; the JDK 21 found here was auto-provisioned earlier, which Gradle 9.7.1 reports as deprecated.",
-                    "result": "passed"
-                  }
-                ],
-                "held": true,
-                "asked": [
-                  {
-                    "text": "The plan's log line for a declared test set names the project path, but the extension's pinned constructor cannot read it. How is the gap closed?",
-                    "options": [
-                      "Revise the plan: add the project path to the extension's constructor and log it",
-                      "Accept the shorter log line that names the set only, recorded as a deviation"
-                    ],
-                    "answer": null,
-                    "asked": "2026-12-07T02:38:27Z",
-                    "answered": "2026-12-07T02:41:26Z"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-07T02:41:26Z",
-                "ended": "2026-12-07T02:48:26Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-07T02:48:07Z",
-                  "note": "conventions reported done; Quality Review next"
-                },
-                "detail": "The testSets extension now takes the project's path, which buildframework.test-sets passes in, and each declared test set is logged with that path; ./gradlew build and ./gradlew :build-logic:check pass with all gating, component and deterministic tests green.",
-                "stages": [
-                  {
-                    "id": "repository-files",
-                    "name": "Repository files",
-                    "state": "done",
-                    "rows": [
-                      "wrapper",
-                      "settings-and-root",
-                      "catalogs",
-                      "version-lines"
-                    ],
-                    "brief": "The wrapper, the ignore and attribute rules, the root properties and the two catalogs are in place.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "wrapper",
-                        "name": "Copy the wrapper",
-                        "state": "done",
-                        "finished": "2026-12-07T02:09:29Z"
-                      },
-                      {
-                        "id": "ignore-rules",
-                        "name": "Write .gitignore and .gitattributes",
-                        "state": "done",
-                        "finished": "2026-12-07T02:09:53Z"
-                      },
-                      {
-                        "id": "properties",
-                        "name": "Write gradle.properties",
-                        "state": "done",
-                        "finished": "2026-12-07T02:10:07Z"
-                      },
-                      {
-                        "id": "catalogs",
-                        "name": "Write the two catalog files",
-                        "state": "done",
-                        "finished": "2026-12-07T02:10:20Z"
-                      }
-                    ],
-                    "started": "2026-12-07T02:07:38Z",
-                    "finished": "2026-12-07T02:10:33Z",
-                    "report": "The Gradle 9.7.1 wrapper is copied byte for byte from KotlinBottools with its distribution checksum; .gitignore keeps the build-output and editor blocks; gradle.properties declares group, the framework and markers version lines at 1.0.0-SNAPSHOT and the build switches, each commented; libs.versions.toml and build.versions.toml hold the pinned entries."
-                  },
-                  {
-                    "id": "build-skeleton",
-                    "name": "Build skeleton",
-                    "state": "done",
-                    "rows": [
-                      "settings-and-root",
-                      "build-logic",
-                      "dokka-aggregate"
-                    ],
-                    "brief": "The settings, the root script with the Dokka aggregate, and build-logic's build script with its generated constants exist.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "branding",
-                        "name": "Copy the branding files",
-                        "state": "done",
-                        "finished": "2026-12-07T02:10:56Z"
-                      },
-                      {
-                        "id": "settings",
-                        "name": "Write the two settings scripts",
-                        "state": "done",
-                        "finished": "2026-12-07T02:11:57Z"
-                      },
-                      {
-                        "id": "build-logic-build",
-                        "name": "Write build-logic's build script",
-                        "state": "done",
-                        "finished": "2026-12-07T02:13:05Z"
-                      },
-                      {
-                        "id": "root-build",
-                        "name": "Write the root build script",
-                        "state": "done",
-                        "finished": "2026-12-07T02:13:16Z"
-                      }
-                    ],
-                    "started": "2026-12-07T02:10:33Z",
-                    "finished": "2026-12-07T02:14:02Z",
-                    "report": "The branding files are in place with the stylesheet header naming this API reference; the root settings resolve from Maven Central alone with FAIL_ON_PROJECT_REPOS and include build-logic; build-logic's script carries the five plugin markers from the catalog, generates BuildVersions from the catalog entries and registers its gating, component and deterministic test tasks; the root script holds the Dokka aggregate with no module version and makes check run build-logic's check. ./gradlew help runs."
-                  },
-                  {
-                    "id": "spike",
-                    "name": "Spike",
-                    "state": "done",
-                    "rows": [
-                      "build-logic"
-                    ],
-                    "brief": "One in-memory project applies the carried plugins and evaluates, and the outcome fixes which assertions the convention tests keep.",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "first-run",
-                        "name": "Run the skeleton build",
-                        "state": "done",
-                        "finished": "2026-12-07T02:14:51Z"
-                      },
-                      {
-                        "id": "spike-test",
-                        "name": "Apply the six plugins to one project and evaluate it",
-                        "state": "done",
-                        "finished": "2026-12-07T02:15:56Z"
-                      },
-                      {
-                        "id": "record",
-                        "name": "Note the task names and the outcomes",
-                        "state": "done",
-                        "finished": "2026-12-07T02:16:10Z"
-                      }
-                    ],
-                    "started": "2026-12-07T02:14:02Z",
-                    "finished": "2026-12-07T02:16:16Z",
-                    "report": "build-logic compiles with all five carried plugins resolved from Maven Central. One in-memory project applied a script plugin by id, java-gradle-plugin, the Kotlin JVM plugin, the publishing plugin's base plugin, Dokka with no plugin-mode property, detekt and the validator, took the Gradle-plugin platform, Maven Central and signing, and evaluated; the four internal reads all work. Assumptions U1, U2, U5, U6 and U9 hold, so no fallback is needed. The sources jar is sourcesJar, the javadoc jar dokkaJavadocJar and a signing task sign<Publication>Publication.",
-                    "result": "passed"
-                  },
-                  {
-                    "id": "helpers",
-                    "name": "Helpers",
-                    "state": "done",
-                    "rows": [
-                      "build-logic",
-                      "test-conventions",
-                      "catalogs",
-                      "version-lines"
-                    ],
-                    "brief": "The test-set, lock and publication helpers exist with their gating and deterministic tests.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "repository-build-constants",
-                        "name": "Write RepositoryBuild",
-                        "state": "done",
-                        "finished": "2026-12-07T02:18:45Z"
-                      },
-                      {
-                        "id": "test-set",
-                        "name": "Write TestSet and its tests",
-                        "state": "done",
-                        "finished": "2026-12-07T02:20:02Z"
-                      },
-                      {
-                        "id": "extension",
-                        "name": "Write TestSetsExtension",
-                        "state": "done",
-                        "finished": "2026-12-07T02:20:27Z"
-                      },
-                      {
-                        "id": "lock",
-                        "name": "Write the lock and the nested-build configuration",
-                        "state": "done",
-                        "finished": "2026-12-07T02:20:48Z"
-                      },
-                      {
-                        "id": "publication-defaults",
-                        "name": "Write the POM, Dokka and repository helpers",
-                        "state": "done",
-                        "finished": "2026-12-07T02:21:38Z"
-                      },
-                      {
-                        "id": "gating-tests",
-                        "name": "Write the catalog, root-file and branding gating tests",
-                        "state": "done",
-                        "finished": "2026-12-07T02:23:16Z"
-                      }
-                    ],
-                    "ref": "plan.md#helpers-stage-helpers-package-comspartanlabsbuildlogic-under-build-logicsrcmainkotlincomspartanlabsbuildlogic",
-                    "started": "2026-12-07T02:16:16Z",
-                    "finished": "2026-12-07T02:23:22Z",
-                    "report": "The helpers in com.spartanlabs.buildlogic are written: RepositoryBuild's constants, the TestSet enum with selectedByTest, the testSets extension that registers a task per declared set and narrows test to the gated sets, the single-permit TestKit lock with the nested-build task configuration, and the POM, Dokka-theme and test-repository helpers. The gating set checks the catalogs, the root files and the branding, and the deterministic set checks the test sets and their selection; both pass."
-                  },
-                  {
-                    "id": "conventions",
-                    "name": "Conventions",
-                    "state": "done",
-                    "rows": [
-                      "build-logic",
-                      "plugin-module-convention",
-                      "published-module-convention",
-                      "test-conventions"
-                    ],
-                    "brief": "The five conventions exist, each with a component test class.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "kotlin-jvm",
-                        "name": "Write the Kotlin/JVM convention and its test",
-                        "state": "done",
-                        "finished": "2026-12-07T02:25:23Z"
-                      },
-                      {
-                        "id": "test-sets",
-                        "name": "Write the test-set convention and its test",
-                        "state": "done",
-                        "finished": "2026-12-07T02:26:30Z"
-                      },
-                      {
-                        "id": "nested-build-tests",
-                        "name": "Write the nested-build convention and its test",
-                        "state": "done",
-                        "finished": "2026-12-07T02:27:27Z"
-                      },
-                      {
-                        "id": "plugin-module",
-                        "name": "Write the plugin-module convention and its test",
-                        "state": "done",
-                        "finished": "2026-12-07T02:28:57Z"
-                      },
-                      {
-                        "id": "publication",
-                        "name": "Write the publication convention and its test",
-                        "state": "done",
-                        "finished": "2026-12-07T02:30:51Z"
-                      },
-                      {
-                        "id": "ids-gating",
-                        "name": "Write the convention-id gating test",
-                        "state": "done",
-                        "finished": "2026-12-07T02:32:08Z"
-                      }
-                    ],
-                    "started": "2026-12-07T02:23:22Z",
-                    "finished": "2026-12-07T02:32:14Z",
-                    "report": "The five conventions are in build-logic: buildframework.kotlin-jvm, buildframework.test-sets, buildframework.nested-build-tests, buildframework.plugin-module and buildframework.publication, each applied by id in its own component test class on an in-memory project; the plugin-module project and the plugin-kind publication project are evaluated. The convention-id gating test pins the five ids, no group and no catalog read. build-logic's check passes with all gating, component and deterministic tests green; the throwaway spike test is deleted."
-                  },
-                  {
-                    "id": "prose",
-                    "name": "Prose",
-                    "state": "done",
-                    "rows": [
-                      "licence-changelog-readme",
-                      "version-lines"
-                    ],
-                    "brief": "The licence, the README, CONTRIBUTING and the changelog are written.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "licence",
-                        "name": "Add LICENSE",
-                        "state": "done",
-                        "finished": "2026-12-07T02:32:39Z"
-                      },
-                      {
-                        "id": "readme",
-                        "name": "Write the README's first form",
-                        "state": "done",
-                        "finished": "2026-12-07T02:33:20Z"
-                      },
-                      {
-                        "id": "contributing",
-                        "name": "Write CONTRIBUTING.md",
-                        "state": "done",
-                        "finished": "2026-12-07T02:33:47Z"
-                      },
-                      {
-                        "id": "changelog",
-                        "name": "Write CHANGELOG.md",
-                        "state": "done",
-                        "finished": "2026-12-07T02:33:57Z"
-                      }
-                    ],
-                    "ref": "plan.md#prose-stage-prose",
-                    "started": "2026-12-07T02:32:14Z",
-                    "finished": "2026-12-07T02:34:08Z",
-                    "report": "LICENSE is the organization's Apache 2.0 text with the 2026 Spartan Laboratories copyright. The README gains its purpose, status, building and licence sections around the unchanged Documentation section; CONTRIBUTING.md gives the coding rules, the commands, the five conventions, the two catalogs, the commit scopes and the two version lines; CHANGELOG.md opens with an Unreleased Added entry for the repository's build."
-                  },
-                  {
-                    "id": "verification",
-                    "name": "Verification",
-                    "state": "done",
-                    "rows": [
-                      "settings-and-root",
-                      "dokka-aggregate"
-                    ],
-                    "brief": "The build, its cache reuse, build-logic's check and the Dokka aggregate have been run and their outcomes recorded.",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "build",
-                        "name": "Run ./gradlew build",
-                        "state": "done",
-                        "finished": "2026-12-07T02:34:59Z"
-                      },
-                      {
-                        "id": "reuse",
-                        "name": "Run it again and see the configuration cache reused",
-                        "state": "done",
-                        "finished": "2026-12-07T02:35:14Z"
-                      },
-                      {
-                        "id": "build-logic-check",
-                        "name": "Run ./gradlew :build-logic:check",
-                        "state": "done",
-                        "finished": "2026-12-07T02:35:31Z"
-                      },
-                      {
-                        "id": "environment",
-                        "name": "Run it with an ORG_GRADLE_PROJECT_ variable changed and see the cache reused",
-                        "state": "done",
-                        "finished": "2026-12-07T02:36:11Z"
-                      },
-                      {
-                        "id": "dokka",
-                        "name": "Run ./gradlew dokkaGeneratePublicationHtml once",
-                        "state": "done",
-                        "finished": "2026-12-07T02:36:52Z"
-                      }
-                    ],
-                    "started": "2026-12-07T02:34:08Z",
-                    "finished": "2026-12-07T02:37:41Z",
-                    "report": "./gradlew build passes from a clean build-logic, its root check running build-logic's gating, component and deterministic sets, all green; the second run reuses the configuration cache, as do two runs with different ORG_GRADLE_PROJECT_ values; ./gradlew :build-logic:check passes; ./gradlew dokkaGeneratePublicationHtml runs with no member module and no module version and writes an empty aggregate. Every assumption holds; the JDK 21 found here was auto-provisioned earlier, which Gradle 9.7.1 reports as deprecated.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-07T02:48:26Z",
-                "ended": "2026-12-07T03:00:16Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-07T02:48:26Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-07",
-                    "at": "2026-12-07T03:00:16Z",
-                    "findings": {
-                      "test": 11,
-                      "code": 2
-                    },
-                    "severity": {
-                      "minor": 9,
-                      "other": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/3-repository-build/ca070e8d/tests/index.html",
-                    "note": "Changes requested on 13 findings, 11 on the tests and 2 on the code, 9 of them minor. They touch eight Rows: the conventions for tests, the published-module and plugin-module conventions, the included build logic, the settings and root scripts, the Dokka aggregate, the two version lines, and the licence, CHANGELOG and README. The test check ran every test of the build logic and all 73 passed (21 gating, 42 component, 10 deterministic). The plan is re-passed first, then the fixes, then Quality Review 2."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-07T03:34:18Z",
-                "ended": "2026-12-07T03:46:38Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-07T03:34:18Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-07",
-                    "at": "2026-12-07T03:46:38Z",
-                    "findings": {
-                      "test": 7,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 8,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/3-repository-build/949b5d33/tests/index.html",
-                    "note": "Changes requested on 8 findings, 7 on the tests and 1 on the code, all of them minor. They touch seven Rows: the Gradle wrapper, the settings and root scripts, the included build logic, the convention for a published module, the conventions for tests, the Dokka aggregate, and the licence, CHANGELOG and README. The test check ran every test of the build logic and all 91 passed (30 gating, 51 component, 10 deterministic). The minor fixes are made on the spot, then the Document step, with no additional review."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-07T03:00:16Z",
-                "ended": "2026-12-07T03:34:18Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-07T03:33:41Z",
-                  "note": "3 of 3 sub-steps done"
-                },
-                "detail": "Every Dokka source set now links the module's src directory to its folder on GitHub, build-logic's test tasks plant an ORG_GRADLE_PROJECT_ canary before their environment filter and a marker after it, and two new gating tests check the test JVMs' environment and apply the conventions together in the three module shapes; ./gradlew build passes with 91 tests (gating 30, component 51, deterministic 10).",
-                "remediation": {
-                  "pass": 1,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Test and documentation fixes",
-                      "state": "done",
-                      "finished": "2026-12-07T03:07:47Z",
-                      "report": "The review's test and documentation fixes are in: the declaration's documentation matches the plan, and the component, gating and deterministic tests cover the source links, the root-relative paths, the root build files and every task description."
-                    },
-                    {
-                      "name": "Plan re-pass",
-                      "state": "done",
-                      "started": "2026-12-07T03:07:47Z",
-                      "finished": "2026-12-07T03:33:41Z",
-                      "report": "Every Dokka source set now links the module's src directory to its folder on GitHub, build-logic's test tasks plant an ORG_GRADLE_PROJECT_ canary before their environment filter and a marker after it, and two new gating tests check the test JVMs' environment and apply the conventions together in the three module shapes; ./gradlew build passes with 91 tests (gating 30, component 51, deterministic 10)."
-                    },
-                    {
-                      "name": "Build the re-passed plan",
-                      "state": "done",
-                      "finished": "2026-12-07T03:33:41Z",
-                      "report": "Every Dokka source set now links the module's src directory to its folder on GitHub, build-logic's test tasks plant an ORG_GRADLE_PROJECT_ canary before their environment filter and a marker after it, and two new gating tests check the test JVMs' environment and apply the conventions together in the three module shapes; ./gradlew build passes with 91 tests (gating 30, component 51, deterministic 10)."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-07",
-                    "at": "2026-12-07T03:00:16Z",
-                    "findings": {
-                      "test": 11,
-                      "code": 2
-                    },
-                    "severity": {
-                      "minor": 9,
-                      "other": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/3-repository-build/ca070e8d/tests/index.html",
-                    "note": "Changes requested on 13 findings, 11 on the tests and 2 on the code, 9 of them minor. They touch eight Rows: the conventions for tests, the published-module and plugin-module conventions, the included build logic, the settings and root scripts, the Dokka aggregate, the two version lines, and the licence, CHANGELOG and README. The test check ran every test of the build logic and all 73 passed (21 gating, 42 component, 10 deterministic). The plan is re-passed first, then the fixes, then Quality Review 2."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-07T03:46:38Z",
-                "ended": "2026-12-07T03:50:42Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-07T03:49:12Z",
-                  "note": "1 of 1 sub-step done"
-                },
-                "detail": "The test-set declaration snippet now carries its TestSet import, and build-logic's tests also cover the source link in a subproject, the declared sets' order, JUnit Platform on any Test task, a Kotlin module with no kind plugin, the environment filter in the component set's JVM, each test set's task and selection, and the .gitattributes rules and buildLibs import; ./gradlew build passes with 100 tests (gating 33, component 57, deterministic 10).",
-                "remediation": {
-                  "pass": 2,
-                  "route": "on-the-spot",
-                  "steps": [
-                    {
-                      "name": "Minor fixes",
-                      "state": "done",
-                      "finished": "2026-12-07T03:49:12Z",
-                      "report": "The test-set declaration snippet now carries its TestSet import, and build-logic's tests also cover the source link in a subproject, the declared sets' order, JUnit Platform on any Test task, a Kotlin module with no kind plugin, the environment filter in the component set's JVM, each test set's task and selection, and the .gitattributes rules and buildLibs import; ./gradlew build passes with 100 tests (gating 33, component 57, deterministic 10)."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-07",
-                    "at": "2026-12-07T03:46:38Z",
-                    "findings": {
-                      "test": 7,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 8,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/3-repository-build/949b5d33/tests/index.html",
-                    "note": "Changes requested on 8 findings, 7 on the tests and 1 on the code, all of them minor. They touch seven Rows: the Gradle wrapper, the settings and root scripts, the included build logic, the convention for a published module, the conventions for tests, the Dokka aggregate, and the licence, CHANGELOG and README. The test check ran every test of the build logic and all 91 passed (30 gating, 51 component, 10 deterministic). The minor fixes are made on the spot, then the Document step, with no additional review."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "wrapper": "The Gradle wrapper",
-            "settings-and-root": "The settings and root scripts",
-            "catalogs": "The two catalog files",
-            "build-logic": "The included build logic, laid out by concern",
-            "plugin-module-convention": "The convention for a plugin module",
-            "published-module-convention": "The convention for a published module",
-            "test-conventions": "The conventions for tests",
-            "dokka-aggregate": "The root Dokka aggregate and the branding files",
-            "licence-changelog-readme": "The licence, the root CHANGELOG and the README",
-            "version-lines": "The two version lines"
-          },
-          "recon": {
-            "interview": {
-              "reconstructed": true,
-              "ended": null,
-              "trail": [],
-              "milestones": []
-            }
-          }
-        },
         "dates": {
           "created": "2026-12-06",
-          "landed": null
+          "landed": "2026-12-07"
         },
         "tests": {
           "updated": "2026-12-07T03:49:12Z",
@@ -3683,6 +2045,35 @@ window.dashboardLive&&window.dashboardLive("plan",
             "version-lines": "The two version lines"
           }
         },
+        "dump": {
+          "merge": "bebeca7",
+          "dumps": 0,
+          "changed": false,
+          "lines": [
+            0,
+            0
+          ],
+          "classes": [
+            0,
+            0
+          ],
+          "members": [
+            0,
+            0
+          ],
+          "added": {
+            "classes": 0,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 24,
+          "merge": "bebeca74777aab6154a98a8f3538cf07c7affce2"
+        },
         "run": {
           "visits": [
             {
@@ -3792,15 +2183,41 @@ window.dashboardLive&&window.dashboardLive("plan",
               "from": "2026-12-07T03:46:38Z",
               "to": "2026-12-07T03:50:42Z",
               "ms": 244000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-07T03:50:42Z",
+              "to": "2026-12-07T18:30:58Z",
+              "ms": 52816000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-07T18:30:58Z",
+              "to": "2026-12-07T18:31:28Z",
+              "ms": 30000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-07T18:31:28Z",
+              "to": "2026-12-07T18:31:43Z",
+              "ms": 15000
             }
           ],
-          "activeMs": 13595000,
+          "activeMs": 66456000,
           "untimed": 1,
           "rows": 12,
           "asBuilt": {
-            "as-planned": 6,
-            "amended": 4,
-            "pending": 2
+            "as-planned": 8,
+            "amended": 4
           },
           "qa": [
             {
@@ -3825,7 +2242,7 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ],
           "sized": "2026-12-06T23:41:43Z",
-          "merged": null
+          "merged": "2026-12-07T18:31:43Z"
         }
       },
       "gap": {
@@ -3935,8 +2352,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#5-the-repositorys-layout",
               "heading": "5. The repository's layout",
-              "paragraph": "Every published module is a project of the root build, not of an included build, because a release names its modules as `:module:task` in one invocation of the root build.",
-              "hash": "9164f9cee5fd"
+              "paragraph": "> Corrected 2026-12-06 (#3 as built): the root `build.gradle.kts` holds more than the aggregate and the plugin > classpath. It also applies `base`, and its `check` depends on `build-logic`'s `check` > (`tasks.named(\"check\") { dependsOn(gradle.includedBuild(\"build-logic\").task(\":check\")) }`), so the root `check` runs > `build-logic`'s tests. See > `3-repository-build/final-implementation.md`.",
+              "hash": "508868d22508"
             }
           }
         ],
@@ -3955,8 +2372,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#61-the-repository-build-build-logic-root-scripts-the-two-catalog-files"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#3's run has started; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #24 as `bebeca7`: the repository's own build, with the Gradle 9.7.1 wrapper, the two catalog files, `build-logic` with its five conventions and 100 tests, both version lines at `1.0.0-SNAPSHOT` and the root Dokka aggregate. Nothing is published. The markers' conventions are left to #11, and building the two test modules with a release to #23."
       }
     },
     {
@@ -3975,6 +2392,3683 @@ window.dashboardLive&&window.dashboardLive("plan",
         "dates": {
           "created": "2026-12-06",
           "landed": null
+        },
+        "board": "4-test-harness/dashboard.html",
+        "folder": "4-test-harness/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-13T04:54:25Z",
+          "updated": "2026-12-13T06:43:20Z",
+          "detail": "Document: 7 of 7 tasks done; every task done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-08",
+              "at": "2026-12-08T05:18:13Z",
+              "findings": {
+                "test": 14,
+                "code": 1
+              },
+              "severity": {
+                "minor": 10,
+                "other": 5
+              },
+              "route": "re-plan-then-remediation",
+              "note": "Changes requested on 15 findings, 14 on the tests and 1 on the code, 10 of them minor. They touch seven Rows: the `test-harness` module, the harness's component tests, the nested-build smoke test, the sample projects and the plugin source, the workspace and nested builds, the report readers, and the throwaway signing key. Nine findings are untested branches and boundary paths, and one is a path check missing from two functions of the sample project. Five ask for a gating set and a deterministic set in the module, security tests in its nonfunctional set, and another shape for the component tests on real files and for the listener's test. The test check ran every test and all 252 passed: 152 in `test-harness` (129 component, 19 integration, 4 nonfunctional) and 100 in `build-logic` (33 gating, 57 component, 10 deterministic). The plan is re-passed on those five, the four fixes the re-pass cannot change are made beside it, then come the fixes that follow the re-pass, then Quality Review 2.",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/4-test-harness/ca070e8d/tests/index.html"
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-08",
+              "at": "2026-12-08T16:49:43Z",
+              "findings": {
+                "test": 8,
+                "code": 0
+              },
+              "severity": {
+                "minor": 5,
+                "other": 3
+              },
+              "route": "re-plan-then-remediation",
+              "note": "Changes requested on 8 findings, all on the tests, 5 of them minor; the code check found nothing, and the fifteen findings of Quality Review 1 are closed. They touch six Rows: the workspace and nested builds, the harness's component tests, the throwaway signing key, the nested-build smoke test, the report readers, and the sample projects and the plugin source. Five findings are documented behaviours with no assertion and parts of the generated settings text that no nested build reads. Three need a decision in the plan: no test can reach the failure on a workspace name already in use, the component tests of the throwaway key read the wall clock, and three deterministic classes render a file repository through a look at the file system. The test check ran every test and all 302 passed: 201 in `test-harness` (16 gating, 79 component, 25 integration, 70 deterministic, 11 nonfunctional) and 101 in `build-logic` (34 gating, 57 component, 10 deterministic). The plan is re-passed on all eight, then the fixes are made, then Quality Review 3.",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/4-test-harness/949b5d33/tests/index.html"
+            },
+            {
+              "note": "Changes requested on 6 findings, 4 on the tests and 2 on the code, all of them minor; every finding of Quality Review 2 is closed. They touch three Rows: the workspace and nested builds, the sample projects and the plugin source, and the harness's component tests. In the code, closing a workspace leaves a read-only file on Windows, and a multi-project sample accepts a module named `buildSrc`. In the tests, the shared log recorder of the tests has no test of its own, and three documented behaviours have neither a case nor an entry among the checks that are not automated. The test check ran every test and all 385 passed: 284 in `test-harness` (16 gating, 120 component, 31 integration, 90 deterministic, 27 nonfunctional) and 101 in `build-logic` (34 gating, 57 component, 10 deterministic).",
+              "pass": 3,
+              "verdict": "changes-requested",
+              "date": "2026-12-09",
+              "at": "2026-12-09T00:35:44Z",
+              "findings": {
+                "test": 4,
+                "code": 2
+              },
+              "severity": {
+                "minor": 6,
+                "other": 0
+              },
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/4-test-harness/dda89436/tests/index.html",
+              "route": "on-the-spot"
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-4-test-harness",
+          "event": {
+            "name": "document",
+            "at": "2026-12-13T06:43:20Z",
+            "note": "7 of 7 tasks done"
+          },
+          "asked": [
+            {
+              "step": "plan",
+              "text": "How far should this unit put build-logic's conventions under nested-build test? The record of #3 leaves five behaviours its in-memory tests cannot show and addresses them to the nested-build tests, from #4 on: configuration-cache store and reuse, task execution, dependency resolution, the published plugin markers, and deleting the test repository before a publication. #4's own scope names only a smoke test.",
+              "options": [
+                "a. Every behaviour, on every convention and every module kind: each of the five behaviours asserted on an unpublished Kotlin module, a published Gradle plugin module, a published version catalog and a multi-module sample. About six test classes over four or more sample builds in test-harness's integration and nonfunctional sets, each sample with a copy of build-logic; the longest nested-build time of the three; it overlaps what the acceptance tests (#12) check on the published plugins.",
+                "b. Each behaviour once, on the two smallest samples: an unpublished Kotlin module applying buildframework.kotlin-jvm, buildframework.test-sets and buildframework.nested-build-tests, covering task execution and set selection, dependency resolution, and configuration-cache store and reuse; and a Gradle plugin module applying buildframework.plugin-module and buildframework.publication, published twice to its build/test-repo, covering the marker artifacts and the deletion. It needs a port of KotlinBottools' BuildLogicSource that copies build-logic's sources and the two catalog files into the sample. Three or four test classes in the integration and nonfunctional sets; it closes #3's follow-up row in full.",
+                "c. Only the conventions test-harness applies itself: the unpublished Kotlin module sample alone, covering configuration-cache store and reuse, task execution and dependency resolution. Two test classes and no plugin-module sample; the markers and the deletion stay open and move to #6, whose module build-base is the first to apply buildframework.publication."
+              ],
+              "answer": null,
+              "asked": "2026-12-08T00:39:25Z",
+              "answered": "2026-12-08T00:42:08Z"
+            },
+            {
+              "step": "plan",
+              "text": "Do the six assumptions the plan proceeds on stand? 1. The smoke test publishes a stand-in plugin to a file repository and resolves it by its marker, on Gradle 9.7.1 with the JDK 21 toolchain. 2. The walkthrough of CONTRIBUTING.md's test-set instructions is done by hand on test-harness and recorded in the as-built record, CONTRIBUTING.md corrected if it diverges, and #3's row for it marked closed by #4. 3. Both build-logic wording fixes land as one change in this unit. 4. The README's Building sentence is reworded to stay true: no published module is in the build yet, so no page is written. 5. The harness takes plugin ids, versions and repositories from its callers and holds no expected values; test-harness is unpublished and stays out of the Dokka aggregate; KotlinBottools' ModuleSource is not ported. 6. The follow-ups of #3 this unit closes are recorded in #4's consequences.md, and #3's rows get closed marks with links.",
+              "options": [
+                "They stand",
+                "Change one or more"
+              ],
+              "answer": null,
+              "asked": "2026-12-08T00:39:25Z",
+              "answered": "2026-12-08T00:42:08Z"
+            },
+            {
+              "step": "implementation",
+              "text": "The build is complete and every command the plan names passes. It leaves open points the plan does not settle. The slf4j.provider system property on test-harness's Test tasks makes Gradle's own test worker print an slf4j error with a stack trace as each test JVM starts, and CONTRIBUTING.md recommends the same property to a module that depends on the harness. Seven details the plan does not pin were chosen during the build. README.md and CONTRIBUTING.md say the first run of the nested-build tests takes several minutes, where it measured 2 minutes 10 seconds. consequences.md says test-harness sets no group, where it inherits the root's. Whether gradleTestKit() reaches a module that depends on the harness is not shown by this module alone. How are they settled?",
+              "options": [
+                "One revision of the plan settles them, and the build then makes what the revision changes.",
+                "The work stops here as it stands: built, uncommitted, on its branch."
+              ],
+              "answer": null,
+              "asked": "2026-12-08T02:49:32Z",
+              "answered": "2026-12-08T02:50:47Z"
+            },
+            {
+              "step": "remediation",
+              "text": "May the harness's component tests keep working on real files in a temporary directory the test creates itself? Eight component classes do, the review's rubric counts a real file as an external interface, and the landed component tests of build-logic use such directories too. The four other findings that change the plan are settled without it.",
+              "options": [
+                "a. Yes: a test's own temporary directory counts as part of the isolated unit, and the eight classes stay in the component set",
+                "b. No: real files are an external interface, so parsing is separated from file access in the readers, about 33 parsing cases move to the deterministic set and about 30 file cases move to the integration set, off check"
+              ],
+              "answer": null,
+              "asked": "2026-12-08T14:10:30Z",
+              "answered": "2026-12-08T14:10:30Z"
+            },
+            {
+              "step": "remediation",
+              "text": "The third quality review, the last one allowed, asked for changes: six small findings, with all 385 tests passing and every finding of the second review closed. Two are defects in the code, and fixing them changes what the code does: closing a workspace leaves a read-only file behind on Windows, and a multi-project sample accepts a module named buildSrc, which Gradle refuses as a project name. Four are in the tests: the log recorder the tests share has no test of its own, a multi-project sample's gradle.properties text is given by no test, and two documented behaviours have neither a test nor an entry among the checks that are not automated. How does the run go on?",
+              "options": [
+                "a. All six are fixed, the plan corrected first where its own text is wrong, and the change is documented and landed with no further review",
+                "b. All six are fixed in the same way, then one more review reads the fixes before the change is documented and landed",
+                "c. The four test findings are fixed now; the two code defects stay, recorded as known gaps and follow-ups; then the change is documented and landed",
+                "d. The work stops here as it stands: built, uncommitted, on its branch"
+              ],
+              "answer": null,
+              "asked": "2026-12-09T00:45:08Z",
+              "answered": "2026-12-13T04:01:33Z"
+            }
+          ],
+          "plan": {
+            "state": "re-pass",
+            "from": "qa",
+            "pass": 2,
+            "since": "2026-12-08T16:49:43Z"
+          },
+          "stages": [
+            {
+              "id": "module",
+              "name": "The module",
+              "state": "done",
+              "rows": [
+                "module",
+                "workspace-nested-build",
+                "sample-project-plugin-source",
+                "component-tests"
+              ],
+              "brief": "The `test-harness` module is in the build with its catalog entries, build script and logging configuration, and the project workspace has its component test.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "settings",
+                  "name": "Include the module in the root settings",
+                  "state": "done",
+                  "finished": "2026-12-08T02:09:43Z"
+                },
+                {
+                  "id": "catalogs",
+                  "name": "Add the four libraries and pin them in the catalog gating test",
+                  "state": "done",
+                  "finished": "2026-12-08T02:10:21Z"
+                },
+                {
+                  "id": "build-script",
+                  "name": "Write the module's build script",
+                  "state": "done",
+                  "finished": "2026-12-08T02:10:40Z"
+                },
+                {
+                  "id": "logging",
+                  "name": "Write the test logging configuration",
+                  "state": "done",
+                  "finished": "2026-12-08T02:10:44Z"
+                },
+                {
+                  "id": "workspace",
+                  "name": "Write ProjectWorkspace and its component test",
+                  "state": "done",
+                  "finished": "2026-12-08T02:13:53Z"
+                }
+              ],
+              "started": "2026-12-08T02:08:00Z",
+              "finished": "2026-12-08T02:14:08Z",
+              "report": "The module test-harness is a project of the root build: the root settings include it, gradle/build.versions.toml holds its four libraries (kotlin-logging 8.0.7, slf4j-api 2.0.20, kotlinx-serialization-json 1.13.0, bcpg-jdk18on 1.87) and the catalog gating test pins them, its build script and test logging configuration are as the plan gives them, and ProjectWorkspace has its component tests. Commands run: ./gradlew :build-logic:gatingTest passed; ./gradlew :test-harness:componentTest passed, 12 component tests; ./gradlew :test-harness:outgoingVariants --variant apiElements recorded; ./gradlew :test-harness:build passed. The module compiles at Kotlin API version 2.4 beside both standard libraries with no warning. Whether api(gradleTestKit()) reaches a consumer is not shown by the variant report and stays for the first consumer. One deviation: SampleProject.kt arrives in this stage in part (the class with files, withFile and EMPTY), because ProjectWorkspace.write takes a SampleProject and cannot compile without it; the next stage adds the rest. One finding: the slf4j.provider system property on the module's Test tasks also reaches Gradle's own test worker, which prints an SLF4J error and a ClassNotFoundException stack trace as each test JVM starts; the tasks pass and logback is the tests' backend."
+            },
+            {
+              "id": "samples",
+              "name": "Samples and nested builds",
+              "state": "done",
+              "rows": [
+                "sample-project-plugin-source",
+                "workspace-nested-build",
+                "component-tests"
+              ],
+              "brief": "A test can describe a sample build, choose how it gets its plugins and run it as a nested build.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "quoting",
+                  "name": "Write the Kotlin string quoting",
+                  "state": "done",
+                  "finished": "2026-12-08T02:15:23Z"
+                },
+                {
+                  "id": "file-repository",
+                  "name": "Write FileRepository",
+                  "state": "done",
+                  "finished": "2026-12-08T02:15:30Z"
+                },
+                {
+                  "id": "plugin-source",
+                  "name": "Write PluginSource and its component test",
+                  "state": "done",
+                  "finished": "2026-12-08T02:17:31Z"
+                },
+                {
+                  "id": "sample-project",
+                  "name": "Write SampleProject and its component test",
+                  "state": "done",
+                  "finished": "2026-12-08T02:17:37Z"
+                },
+                {
+                  "id": "nested-build",
+                  "name": "Write NestedBuild and its component test",
+                  "state": "done",
+                  "finished": "2026-12-08T02:18:27Z"
+                }
+              ],
+              "ref": "plan.md#samples-and-nested-builds-stage-samples-main-directory-test-harnesssrcmainkotlincomspartanlabstestingsupportbuild",
+              "started": "2026-12-08T02:14:08Z",
+              "finished": "2026-12-08T02:18:37Z",
+              "report": "A test can describe a sample build, choose how it gets its plugins and configure a nested build for it: kotlinString, FileRepository, PluginSource (Injected and Published), the rest of SampleProject (withoutFile, under, withGradleProperty, the generated settings and the single-project and multi-project factories) and NestedBuild are written, each with its component tests. PluginSource.repositoryStatements() returns the block line by line, and the generated settings indent those lines in both repositories blocks. The component test of NestedBuild reads the runner's TestKit directory through TestKit's own runner class, because the public GradleRunner has no reader for it. Command run: ./gradlew :test-harness:componentTest passed, 65 component tests in four classes. No deviation in this stage."
+            },
+            {
+              "id": "readers",
+              "name": "Readers and the key",
+              "state": "done",
+              "rows": [
+                "report-readers",
+                "throwaway-key",
+                "sample-project-plugin-source",
+                "component-tests"
+              ],
+              "brief": "A test can read a nested build's reports, module metadata, POMs, resolution reports and class files, and generate a throwaway signing key.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "test-reports",
+                  "name": "Write TestReports and its component test",
+                  "state": "done",
+                  "finished": "2026-12-08T02:21:56Z"
+                },
+                {
+                  "id": "module-metadata",
+                  "name": "Write ModuleMetadata and its component test",
+                  "state": "done",
+                  "finished": "2026-12-08T02:21:56Z"
+                },
+                {
+                  "id": "jar-classes",
+                  "name": "Write JarClasses and its component test",
+                  "state": "done",
+                  "finished": "2026-12-08T02:21:56Z"
+                },
+                {
+                  "id": "pom-file",
+                  "name": "Write PomFile and its component test",
+                  "state": "done",
+                  "finished": "2026-12-08T02:21:56Z"
+                },
+                {
+                  "id": "resolution-report",
+                  "name": "Write ResolutionReport, its script and withResolutionReport",
+                  "state": "done",
+                  "finished": "2026-12-08T02:24:01Z"
+                },
+                {
+                  "id": "throwaway-key",
+                  "name": "Write ThrowawayPgpKey and its component test",
+                  "state": "done",
+                  "finished": "2026-12-08T02:24:01Z"
+                }
+              ],
+              "ref": "plan.md#readers-and-the-key-stage-readers-same-main-directory",
+              "started": "2026-12-08T02:18:37Z",
+              "finished": "2026-12-08T02:24:17Z",
+              "report": "A test can read what a nested build produced and generate a throwaway signing key: TestReports, ModuleMetadata (read as a JSON tree with kotlinx-serialization-json), JarClasses, PomFile (a dependency now carries its version), ResolutionReport with its report script as a resource of the harness, SampleProject.withResolutionReport and ThrowawayPgpKey (the non-deprecated key-pair constructor of BouncyCastle 1.87) are written, each with its component tests. Command run: ./gradlew :test-harness:componentTest passed, 120 component tests in ten classes. kotlinx-serialization-json 1.13.0 and bcpg-jdk18on 1.87 compile and run under Kotlin 2.5.0 at API version 2.4 with no warning. No deviation in this stage."
+            },
+            {
+              "id": "smoke",
+              "name": "Smoke test",
+              "state": "done",
+              "rows": [
+                "smoke-test",
+                "nested-jdk"
+              ],
+              "brief": "A nested build starts on Gradle 9.7.1 with the JDK 21 toolchain and resolves a plugin by its marker from a file repository.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "published-files",
+                  "name": "Write the helpers that read a published repository",
+                  "state": "done",
+                  "finished": "2026-12-08T02:25:46Z"
+                },
+                {
+                  "id": "smoke-test",
+                  "name": "Write the smoke test",
+                  "state": "done",
+                  "finished": "2026-12-08T02:26:19Z"
+                }
+              ],
+              "started": "2026-12-08T02:24:17Z",
+              "finished": "2026-12-08T02:26:42Z",
+              "report": "A nested build starts on Gradle 9.7.1 with the JDK 21 toolchain and resolves a plugin by its marker from a file repository: the helpers that read a published repository and the smoke test are written. Command run: ./gradlew :test-harness:integrationTest passed on its first run, with a cold TestKit home, in 25 seconds: 8 integration tests, the producer's nested build taking 20 seconds and the three consumers under 3 seconds each; the TestKit home holds 220 MB afterwards. The sample task with a nested JavaLauncher property is configuration-cache compatible; the snapshot plugin resolves by its marker through pluginManagement with exclusiveContent, and the failure text names the artifact and the file repository as the plan asserts; isCurrentJvm prints true for the launcher of the JDK the nested daemon runs on. No deviation in this stage."
+            },
+            {
+              "id": "conventions",
+              "name": "Convention samples",
+              "state": "done",
+              "rows": [
+                "convention-samples"
+              ],
+              "brief": "build-logic's conventions run in nested builds: task execution, set selection, dependency resolution, configuration-cache reuse, the plugin markers and the emptying of the test repository.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "repository-property",
+                  "name": "Pass the repository directory and declare the copied files as inputs",
+                  "state": "done",
+                  "finished": "2026-12-08T02:27:10Z"
+                },
+                {
+                  "id": "build-logic-source",
+                  "name": "Write BuildLogicSource and its component test",
+                  "state": "done",
+                  "finished": "2026-12-08T02:28:36Z"
+                },
+                {
+                  "id": "samples",
+                  "name": "Write the two convention samples",
+                  "state": "done",
+                  "finished": "2026-12-08T02:29:56Z"
+                },
+                {
+                  "id": "kotlin-module-test",
+                  "name": "Write the Kotlin module integration test",
+                  "state": "done",
+                  "finished": "2026-12-08T02:32:19Z"
+                },
+                {
+                  "id": "plugin-module-test",
+                  "name": "Write the plugin module integration test",
+                  "state": "done",
+                  "finished": "2026-12-08T02:32:19Z"
+                },
+                {
+                  "id": "cache-test",
+                  "name": "Write the configuration-cache nonfunctional test",
+                  "state": "done",
+                  "finished": "2026-12-08T02:32:19Z"
+                }
+              ],
+              "started": "2026-12-08T02:26:42Z",
+              "finished": "2026-12-08T02:33:29Z",
+              "report": "build-logic's conventions run in nested builds on two samples that include a copy of build-logic: the module's build script passes the repository directory to the integration and nonfunctional tasks and declares the copied files as their inputs; BuildLogicSource, the two convention samples, the Kotlin module and plugin module integration tests and the configuration-cache nonfunctional test are written. Commands run: ./gradlew :test-harness:componentTest passed, 125 component tests in eleven classes; ./gradlew :test-harness:integrationTest :test-harness:nonfunctionalTest passed on its first run in 2 minutes 10 seconds: 19 integration tests in three classes and 4 nonfunctional tests in one. The Kotlin module sample took 71 seconds (the first compilation of the copied build-logic and the downloads), the plugin module sample 21 seconds for its two publications, the configuration-cache sample 25 seconds for its two runs and the smoke test 10 seconds; the TestKit home holds 1.1 GB afterwards. Shown by the runs: task execution and set selection, test skipped for an empty selection, dependency resolution at the conventions' versions, the configuration cache stored and reused with the work up to date, the plugin marker with its dependency on the implementation, Java 17 classes and variants, and the test repository emptied before the second publication. Dokka documents the plugin module sample with placeholder theme files; detekt configured with a missing baseline does not fail a build that never runs check; the copied build-logic compiles on the JDK 21 nested daemon; the nested paths stay within the Windows path limit on this machine. No assertion was changed and there is no deviation in this stage."
+            },
+            {
+              "id": "wording",
+              "name": "Wording fixes",
+              "state": "done",
+              "rows": [
+                "build-logic-wording"
+              ],
+              "brief": "componentTest's description and a Dokka test's name say what they cover.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "description",
+                  "name": "Reword componentTest's description",
+                  "state": "done",
+                  "finished": "2026-12-08T02:33:47Z"
+                },
+                {
+                  "id": "test-name",
+                  "name": "Rename the Dokka theme test",
+                  "state": "done",
+                  "finished": "2026-12-08T02:33:52Z"
+                }
+              ],
+              "started": "2026-12-08T02:33:29Z",
+              "finished": "2026-12-08T02:34:07Z",
+              "report": "componentTest's description in build-logic now names the test JVM's environment, and the Dokka theme test of PublicationConventionComponentTest is renamed to say that the theme comes from the root project directory and the footer is the build's constant; its assertions are unchanged. Command run: ./gradlew :build-logic:componentTest passed, 57 component tests in six classes, the renamed test and the two environment tests among them. No deviation in this stage."
+            },
+            {
+              "id": "verification",
+              "name": "Verification",
+              "state": "done",
+              "rows": [
+                "contributing"
+              ],
+              "brief": "The build, the three nested-build runs and the walkthrough of the test-set instructions have been run and their outcomes recorded.",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "build",
+                  "name": "Run ./gradlew build",
+                  "state": "done",
+                  "finished": "2026-12-08T02:34:43Z"
+                },
+                {
+                  "id": "reuse",
+                  "name": "Run it again and see the configuration cache reused",
+                  "state": "done",
+                  "finished": "2026-12-08T02:34:50Z"
+                },
+                {
+                  "id": "component",
+                  "name": "Run ./gradlew componentTest",
+                  "state": "done",
+                  "finished": "2026-12-08T02:35:06Z"
+                },
+                {
+                  "id": "integration",
+                  "name": "Run ./gradlew integrationTest",
+                  "state": "done",
+                  "finished": "2026-12-08T02:36:06Z"
+                },
+                {
+                  "id": "nonfunctional",
+                  "name": "Run ./gradlew nonfunctionalTest",
+                  "state": "done",
+                  "finished": "2026-12-08T02:36:50Z"
+                },
+                {
+                  "id": "dokka",
+                  "name": "Run ./gradlew dokkaGeneratePublicationHtml once",
+                  "state": "done",
+                  "finished": "2026-12-08T02:37:03Z"
+                },
+                {
+                  "id": "record",
+                  "name": "Record the outcomes, the run times and the walkthrough",
+                  "state": "done",
+                  "finished": "2026-12-08T02:38:08Z"
+                }
+              ],
+              "started": "2026-12-08T02:34:07Z",
+              "finished": "2026-12-08T02:39:22Z",
+              "report": "Every command of the stage passed and its outcome is in the as-built record. ./gradlew build ran the component tests of test-harness (125 in eleven classes) and build-logic's tests (100 in fourteen classes) and neither nested-build set; run again, it reused the configuration cache with every task up to date. ./gradlew componentTest ran the 125 component tests of test-harness. ./gradlew integrationTest ran the 19 integration tests in 51 seconds and ./gradlew nonfunctionalTest the 4 nonfunctional tests in 31 seconds, both with the TestKit home already filled. ./gradlew dokkaGeneratePublicationHtml passed with no member module and wrote no page. The walkthrough of CONTRIBUTING.md's test-set instructions on test-harness found no divergence: the import and testSets { declare(...) } work as written, a set's task runs in the module that declares it, a set no module declares has no task, and the nested-build sets are not on check; build-logic's own sets do not run under a root set task, as its own row of the commands table already says. One correction to an earlier stage's report: the smoke test does not itself show that the sample task with a nested JavaLauncher property is configuration-cache compatible, because it asserts nothing about the cache and a build whose entry is discarded also succeeds. The producer's build was therefore run twice by hand outside the tests on Gradle 9.7.1: the entry was stored, then reused, with no problem reported, so the assumption holds on that evidence. No outer-build log holds a warning that the Kotlin Gradle plugin was loaded twice; the one deprecation named is Gradle's, for a toolchain installed by auto-provisioning with no toolchain repository declared.",
+              "result": "passed"
+            },
+            {
+              "id": "prose",
+              "name": "Prose",
+              "state": "done",
+              "rows": [
+                "readme-changelog",
+                "contributing"
+              ],
+              "brief": "The README, the CHANGELOG and CONTRIBUTING describe the harness and the walkthrough's outcome.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "readme",
+                  "name": "Write the README's part",
+                  "state": "done",
+                  "finished": "2026-12-08T02:39:53Z"
+                },
+                {
+                  "id": "changelog",
+                  "name": "Write the CHANGELOG entry",
+                  "state": "done",
+                  "finished": "2026-12-08T02:40:11Z"
+                },
+                {
+                  "id": "contributing",
+                  "name": "Update CONTRIBUTING.md",
+                  "state": "done",
+                  "finished": "2026-12-08T02:40:41Z"
+                }
+              ],
+              "ref": "plan.md#prose-stage-prose",
+              "started": "2026-12-08T02:39:22Z",
+              "finished": "2026-12-08T02:42:29Z",
+              "report": "README.md's Building section now says that ./gradlew build also runs the component tests of test-harness, and a new Testing section describes the harness, the command for the nested-build sets, the first run's download into build/testkit/home and the JDK 21 the nested builds run on. CHANGELOG.md has a second entry under Unreleased / Added for test-harness. CONTRIBUTING.md has two new rows in the commands table, the paragraph on the JDK a nested build runs on, a new section The test harness, the catalogs sentence extended to the harness's libraries, and test-harness among the commit scopes; its paragraph on declaring test sets is unchanged, because the walkthrough found no divergence. ./gradlew build after these changes passed with the configuration cache reused. Two points stay open. README.md and CONTRIBUTING.md say the first nested-build run takes several minutes, as planned; measured here it took about two minutes. CONTRIBUTING.md tells a consumer of the harness to name its logging backend with the system property slf4j.provider, as planned; in test-harness's own build that property also reaches Gradle's test worker, which prints an slf4j error and a stack trace at the start of every test JVM before falling back to its own provider, with the tests passing and logback the tests' backend."
+            },
+            {
+              "id": "corrections",
+              "name": "Logging and corrections",
+              "state": "done",
+              "rows": [
+                "module",
+                "report-readers",
+                "component-tests",
+                "readme-changelog",
+                "contributing"
+              ],
+              "brief": "The module's tests bind slf4j to logback from a launcher session listener and print no slf4j error, module metadata that lacks a mandatory value fails to parse, and the README and CONTRIBUTING state the first run's measured cost and how a consumer's tests name logback.",
+              "steps": [
+                {
+                  "id": "listener",
+                  "name": "Write LogbackProviderSessionListener, its service file and its component test",
+                  "state": "done",
+                  "finished": "2026-12-08T04:04:22Z"
+                },
+                {
+                  "id": "build-script",
+                  "name": "Replace the Test tasks' slf4j.provider property with the launcher dependency",
+                  "state": "done",
+                  "finished": "2026-12-08T04:04:45Z"
+                },
+                {
+                  "id": "module-metadata",
+                  "name": "Make ModuleMetadata fail on a missing mandatory value, with its component test",
+                  "state": "done",
+                  "finished": "2026-12-08T04:05:40Z"
+                },
+                {
+                  "id": "readme",
+                  "name": "Reword the README's first-run sentence",
+                  "state": "done",
+                  "finished": "2026-12-08T04:05:51Z"
+                },
+                {
+                  "id": "contributing",
+                  "name": "Reword CONTRIBUTING's first-run cell and logging point",
+                  "state": "done",
+                  "finished": "2026-12-08T04:06:04Z"
+                },
+                {
+                  "id": "record",
+                  "name": "Run the first-run check and record its outcome",
+                  "state": "done",
+                  "finished": "2026-12-08T04:09:33Z"
+                }
+              ],
+              "started": "2026-12-08T04:02:55Z",
+              "finished": "2026-12-08T04:10:06Z",
+              "report": "The tests of test-harness now name logback from a JUnit Platform launcher session listener, LogbackProviderSessionListener, registered by a META-INF/services file in the test resources: when the launcher session opens it sets slf4j.provider and slf4j.internal.verbosity, makes slf4j bind, checks that it bound logback and puts both properties back. The build script no longer sets slf4j.provider on the Test tasks and has junit-platform-launcher as testImplementation. ModuleMetadata.parse fails with an IllegalArgumentException that names the entry, the file and the key when a variant's name, a capability's group, name or version, a dependency's or dependency constraint's group or module, or a file's name is absent or JSON null. README.md and CONTRIBUTING.md give the first run's measured cost, about 1 GB and two to three minutes on a fast connection, and CONTRIBUTING.md tells a module whose tests want logback to name it with a copy of the listener. ./gradlew :test-harness:componentTest passed with 129 tests in twelve classes. The first-run check held in each of its five steps: after ./gradlew :test-harness:clean, ./gradlew build and ./gradlew integrationTest nonfunctionalTest both passed (129 component, 19 integration and 4 nonfunctional tests; the second command took 1 minute 35 seconds with the TestKit home filled) and neither console output holds a line containing SLF4J(; no file under test-harness/build/test-results/ holds one; the listener's three component tests passed in test; and the smoke test's standard output holds thirteen of the harness's info lines in logback-test.xml's pattern, the first from ProjectWorkspace, created TestKit project. The plugin module sample's integration tests parse the module metadata Gradle writes and pass with the stricter reader. The one line of a report that mentions slf4j is kotlin-logging's own startup line, printed once per test JVM. The stage was built to the plan's texts as written, with no departure. A final ./gradlew build passed with the configuration cache reused."
+            },
+            {
+              "id": "sets",
+              "name": "Test sets and security controls",
+              "state": "done",
+              "rows": [
+                "module",
+                "workspace-nested-build",
+                "sample-project-plugin-source",
+                "report-readers",
+                "throwaway-key",
+                "component-tests",
+                "smoke-test",
+                "readme-changelog",
+                "contributing"
+              ],
+              "brief": "Each of the module's tests is in the set whose definition it meets, with the gating and deterministic sets declared; `NestedBuild` takes the environment a nested build starts from; a workspace is named at random and a name in use fails; every path a sample holds stays inside its workspace; the harness's security controls have nonfunctional tests; and the README, CONTRIBUTING and the CHANGELOG name the sets.",
+              "steps": [
+                {
+                  "id": "nested-build",
+                  "name": "Give NestedBuild an environment parameter, with the runner's component cases",
+                  "state": "done",
+                  "finished": "2026-12-08T14:29:44Z"
+                },
+                {
+                  "id": "workspace",
+                  "name": "Name workspaces at random and fail on a name in use, with the create failure case",
+                  "state": "done",
+                  "finished": "2026-12-08T14:30:18Z"
+                },
+                {
+                  "id": "containment",
+                  "name": "Keep every sample path inside its workspace",
+                  "state": "done",
+                  "finished": "2026-12-08T14:31:38Z"
+                },
+                {
+                  "id": "sets",
+                  "name": "Declare the gating and deterministic sets and give gatingTest and test the repository directory",
+                  "state": "done",
+                  "finished": "2026-12-08T14:32:15Z"
+                },
+                {
+                  "id": "deterministic",
+                  "name": "Move the pure cases into the deterministic set and add the quoting and text cases",
+                  "state": "done",
+                  "finished": "2026-12-08T14:33:53Z"
+                },
+                {
+                  "id": "component",
+                  "name": "Add the array and object cases of ModuleMetadata",
+                  "state": "done",
+                  "finished": "2026-12-08T14:34:12Z"
+                },
+                {
+                  "id": "listener",
+                  "name": "Give the launcher session listener a constructor for its bind and move its live checks to gating",
+                  "state": "done",
+                  "finished": "2026-12-08T14:34:33Z"
+                },
+                {
+                  "id": "gating",
+                  "name": "Write the gating tests of each part and of the declared sets",
+                  "state": "done",
+                  "finished": "2026-12-08T14:34:51Z"
+                },
+                {
+                  "id": "nonfunctional",
+                  "name": "Write the nonfunctional tests of the security controls",
+                  "state": "done",
+                  "finished": "2026-12-08T14:36:24Z"
+                },
+                {
+                  "id": "smoke",
+                  "name": "Add buildAndFail on a passing build to the smoke test",
+                  "state": "done",
+                  "finished": "2026-12-08T14:37:56Z"
+                },
+                {
+                  "id": "docs",
+                  "name": "Name the sets in the README, CONTRIBUTING and the CHANGELOG",
+                  "state": "done",
+                  "finished": "2026-12-08T14:38:04Z"
+                },
+                {
+                  "id": "record",
+                  "name": "Run the stage's commands and record the outcome",
+                  "state": "done",
+                  "finished": "2026-12-08T14:45:12Z"
+                }
+              ],
+              "started": "2026-12-08T14:23:18Z",
+              "finished": "2026-12-08T14:45:12Z",
+              "report": "Stage Test sets and security controls is built. The module declares the gating, component, deterministic, integration and nonfunctional sets, and each test is in the set whose definition it meets: three gating classes, nine deterministic classes holding the pure cases moved out of the component set with fourteen new ones, and five nonfunctional classes for the security controls. NestedBuild takes the environment a nested build starts from; a workspace is named at random and a name in use fails; every path a sample holds stays inside its workspace; the launcher session listener has a constructor for its bind; the smoke test shows buildAndFail throwing on a passing build; and the README, CONTRIBUTING and the CHANGELOG name the sets. The build passes with the 165 gating, component and deterministic tests, the 11 nonfunctional tests and the 25 integration tests pass, and no result holds an slf4j error. A project property planted in the test JVM's environment does not reach a nested build, and the same build reads it when its variable is passed to it."
+            },
+            {
+              "id": "coverage",
+              "name": "Seams and coverage",
+              "state": "done",
+              "rows": [
+                "module",
+                "workspace-nested-build",
+                "sample-project-plugin-source",
+                "report-readers",
+                "throwaway-key",
+                "component-tests",
+                "smoke-test",
+                "convention-samples",
+                "readme-changelog"
+              ],
+              "brief": "Every input from outside a test of the harness is one the test gives: a workspace's random source, a key's creation time and random source, a file repository's URL; a workspace's deletion follows no link; a sample refuses the names Windows keeps for devices and a module name that ends with a dot; every runner is out of debug mode and a report needs a configuration; each documented branch, text form and log line of the harness and its test support has a case; the repository controls, the scrub and the report script's configuration cache are shown in nested builds; and the CHANGELOG names the new controls.",
+              "steps": [
+                {
+                  "id": "workspace",
+                  "name": "Give ProjectWorkspace.create a random source and delete a workspace without following links, with the shared log recorder and their cases",
+                  "state": "done",
+                  "finished": "2026-12-08T20:28:56Z"
+                },
+                {
+                  "id": "file-repository",
+                  "name": "Give FileRepository its URL and render it as given, with its cases",
+                  "state": "done",
+                  "finished": "2026-12-08T20:30:21Z"
+                },
+                {
+                  "id": "key",
+                  "name": "Give ThrowawayPgpKey.generate a creation time and a random source, with its cases",
+                  "state": "done",
+                  "finished": "2026-12-08T20:32:30Z"
+                },
+                {
+                  "id": "sample-project",
+                  "name": "Refuse sample paths Windows keeps for a device and module names that end with a dot, with their cases",
+                  "state": "done",
+                  "finished": "2026-12-08T20:33:34Z"
+                },
+                {
+                  "id": "runner-report",
+                  "name": "Keep every runner out of debug mode, refuse an empty report list and document two readers' edge values",
+                  "state": "done",
+                  "finished": "2026-12-08T20:35:22Z"
+                },
+                {
+                  "id": "scrub-kdoc",
+                  "name": "Name in the scrub's deterministic test what the scrub removes and keeps",
+                  "state": "done",
+                  "finished": "2026-12-08T22:27:51Z"
+                },
+                {
+                  "id": "readers",
+                  "name": "Add the readers' and samples' unreached branches, text forms and logs",
+                  "state": "done",
+                  "finished": "2026-12-08T22:30:13Z"
+                },
+                {
+                  "id": "support",
+                  "name": "Test the test support and give the gating tests the set folders as an input",
+                  "state": "done",
+                  "finished": "2026-12-08T22:33:41Z"
+                },
+                {
+                  "id": "nonfunctional",
+                  "name": "Show the repository controls, the scrub and the report's cache in nested builds",
+                  "state": "done",
+                  "finished": "2026-12-08T20:51:59Z"
+                },
+                {
+                  "id": "smoke",
+                  "name": "Give the smoke test two repositories, a managed plugin request and every accepted module shape",
+                  "state": "done",
+                  "finished": "2026-12-08T22:37:01Z"
+                },
+                {
+                  "id": "docs",
+                  "name": "Name the new controls in the CHANGELOG",
+                  "state": "done",
+                  "finished": "2026-12-08T20:59:58Z"
+                },
+                {
+                  "id": "record",
+                  "name": "Run the stage's commands and record the outcome",
+                  "state": "done",
+                  "finished": "2026-12-08T22:40:38Z"
+                }
+              ],
+              "started": "2026-12-08T20:16:22Z",
+              "finished": "2026-12-08T22:41:23Z",
+              "report": "Stage Seams and coverage is built. Every input from outside a test of the harness is one the test gives: ProjectWorkspace.create takes the random source of a workspace's name, ThrowawayPgpKey.generate takes the key's creation time and its random source, and a FileRepository holds the URL it is given, or takes it from a directory once, when it is made. Closing a workspace deletes it without following a link, a sample refuses a path segment Windows keeps for a device and a module name that ends with a dot, every runner is out of TestKit's debug mode, and a resolution report needs at least one configuration. Each documented branch, text form and log line of the harness and of its test support has a case. The nonfunctional tests show the repository controls, the environment scrub and the report script under the configuration cache in nested builds. The smoke test has nineteen methods, among them a source over two repositories, a plugin version taken from the settings, every shape of module name a sample accepts and a report that runs after the jar it resolves. gatingTest and test take the set folders of the test sources as an input, empty folders counted: with an empty set folder added the gating tests run and fail, and with it removed they run and pass. The build passes with the 226 gating, component and deterministic tests, and the 31 integration tests and the 27 nonfunctional tests pass. With the TestKit home filled the two nested-build tasks took 1 minute 35 seconds and 58 seconds, which puts a first run at about 2 minutes 42 seconds, within the two to three minutes the README and CONTRIBUTING give."
+            }
+          ],
+          "remediation": {
+            "pass": 3,
+            "route": "on-the-spot",
+            "steps": [
+              {
+                "name": "The plan corrected for the six findings",
+                "state": "done",
+                "started": "2026-12-13T04:04:58Z",
+                "finished": "2026-12-13T04:47:47Z",
+                "report": "The plan now gives the text of every fix. Closing a workspace takes the read-only mark off an entry Windows refuses to delete and tries again, never through a link. A multi-project sample refuses the module name buildSrc in any case, since a file system that ignores case makes such a module the build logic as well. The log recorder of the tests gets a test of its own."
+              },
+              {
+                "name": "The six fixes",
+                "state": "done",
+                "started": "2026-12-13T04:47:47Z",
+                "finished": "2026-12-13T04:54:04Z",
+                "report": "All six findings are fixed as the plan now says, with no deviation. Every test set passes: 292 tests in test-harness and 101 in build-logic."
+              },
+              {
+                "name": "Every test set run again",
+                "state": "done",
+                "finished": "2026-12-13T04:54:04Z",
+                "report": "All six findings are fixed as the plan now says, with no deviation. Every test set passes: 292 tests in test-harness and 101 in build-logic."
+              }
+            ]
+          },
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-13T04:54:25Z",
+                "finished": "2026-12-13T05:14:33Z",
+                "report": "The code is committed at cda54cc. The documentation check found 31 points, all in KDoc, comments and editor hints: mostly failures a function's KDoc leaves out, and comments that state something the code does not do. They are being applied, with no change to behaviour, API or tests."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-13T05:14:33Z",
+                "finished": "2026-12-13T05:53:17Z",
+                "report": "KDoc, comments and editor hints are settled, with no change to behaviour, and the API reference generates with no warning. The plan's documents are being brought in line with what was built."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-13T05:53:17Z",
+                "report": "KDoc, comments and editor hints are settled, with no change to behaviour, and the API reference generates with no warning. The plan's documents are being brought in line with what was built."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-13T05:53:17Z",
+                "finished": "2026-12-13T06:28:22Z",
+                "report": "The plan's documents state the module as it was built, with three deviations and two known gaps. The early arrival of a part of SampleProject.kt is the first deviation. The nineteen smoke cases and the gating test of the included projects are in the plan, so they are no deviations. README, CHANGELOG and CONTRIBUTING came with the code and match it."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-13T06:28:22Z",
+                "report": "The plan's documents state the module as it was built, with three deviations and two known gaps. The early arrival of a part of SampleProject.kt is the first deviation. The nineteen smoke cases and the gating test of the included projects are in the plan, so they are no deviations. README, CHANGELOG and CONTRIBUTING came with the code and match it."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-13T06:28:22Z",
+                "finished": "2026-12-13T06:35:45Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-13T06:35:45Z",
+                "finished": "2026-12-13T06:43:20Z"
+              }
+            ]
+          },
+          "open": [
+            {
+              "text": "The plan's stage table builds ProjectWorkspace.write(sample: SampleProject) and its test in the stage module and creates SampleProject.kt in the stage samples; the module stage cannot compile without the type, so a part of SampleProject.kt arrives one stage early.",
+              "raised": "implementation-stage module",
+              "ref": "plan.md section 7",
+              "shownOpen": "2026-12-08T02:14:08Z",
+              "resolved": "2026-12-13T06:28:22Z"
+            },
+            {
+              "text": "The slf4j.provider system property of the module's Test tasks makes Gradle's test worker print an SLF4J error with a stack trace at the start of every test JVM of test-harness; the build script is the plan's and is unchanged.",
+              "raised": "implementation-stage module",
+              "ref": "plan.md section 6.1",
+              "shownOpen": "2026-12-08T02:14:08Z",
+              "resolved": "2026-12-08T04:08:36Z"
+            },
+            {
+              "text": "The system property slf4j.provider on test-harness's Test tasks makes Gradle's own test worker print an slf4j error and a ClassNotFoundException stack trace at the start of every test JVM; the tasks pass. The build script and CONTRIBUTING.md's sentence recommending the property are as planned.",
+              "raised": "implementation-stage prose",
+              "shownOpen": "2026-12-08T02:42:29Z",
+              "resolved": "2026-12-08T04:08:36Z"
+            },
+            {
+              "text": "Whether gradleTestKit() reaches a consumer through the harness's api configuration is not shown by this module alone; the first module that depends on the harness shows it.",
+              "raised": "implementation-stage prose",
+              "shownOpen": "2026-12-08T02:42:29Z",
+              "resolved": "2026-12-08T04:02:55Z"
+            },
+            {
+              "text": "Seven details the plan does not pin were chosen during the build: PluginSource.repositoryStatements() returns its block line by line and the generated settings indent those lines; every generated text ends with a line break; the three consumers of the smoke test share the root project name consumer; ModuleMetadata reads an absent group, module, capability part or file name as the text null; ResolutionReport.read and TestReports.resultClasses take an empty project directory for a project at the workspace's root; NestedBuildComponentTest reads the runner's TestKit directory through TestKit's internal DefaultGradleRunner; and CONTRIBUTING.md's section on the test harness sits between its build-logic section and its catalogs section.",
+              "raised": "halted",
+              "ref": "final-implementation.md, As built",
+              "shownOpen": "2026-12-08T02:49:32Z",
+              "resolved": "2026-12-08T04:05:40Z"
+            },
+            {
+              "text": "README.md and CONTRIBUTING.md say the first run of the nested-build tests takes several minutes, in the plan's words; it measured 2 minutes 10 seconds on one machine with a fast connection.",
+              "raised": "halted",
+              "ref": "plan.md section 6.12",
+              "shownOpen": "2026-12-08T02:49:32Z",
+              "resolved": "2026-12-08T04:06:04Z"
+            },
+            {
+              "text": "consequences.md says test-harness sets no group; its apiElements capability carries the group io.github.spartanlaboratories, which every project of the build inherits from the root gradle.properties.",
+              "raised": "halted",
+              "ref": "consequences.md section 1",
+              "shownOpen": "2026-12-08T02:49:32Z",
+              "resolved": "2026-12-08T04:02:55Z"
+            },
+            {
+              "text": "The plan's sections 6.8 and 9 give the smoke test eight cases and its section 7 no gating test of the included projects. The build now holds thirteen cases, with two more samples and a Gradle user home line in the producer's script, and that gating test. The as-built record logs them as deviations until the plan holds them.",
+              "raised": "implementation-stage",
+              "ref": "final-implementation.md",
+              "shownOpen": "2026-12-08T05:31:43Z",
+              "resolved": "2026-12-08T14:23:18Z"
+            },
+            {
+              "text": "The as-built record's second and third deviations, and its sentence that the smoke test has five cases beside the plan's, were written before the plan held those tests. Its walkthrough of the test-set instructions and its first-run check were run before this stage and are marked so. The record is reconciled with the revised plan when the change is documented.",
+              "raised": "implementation-stage sets",
+              "ref": "final-implementation.md",
+              "shownOpen": "2026-12-08T14:45:12Z",
+              "resolved": "2026-12-13T06:28:22Z"
+            },
+            {
+              "text": "The plan gives seven details of this stage in prose where the code needs text: the wording of two KDoc changes and of one line comment, the code of two test cases (the plugin module sample's published files read back, and the output a failing nested build carries), the scripts of the smoke test's multi-project sample, and a hand check of the gating task's inputs that an empty folder cannot show, since Gradle leaves empty folders out of a directory input. The steps readers, support, smoke and record wait on them.",
+              "raised": "implementation-stage coverage",
+              "ref": "plan.md",
+              "shownOpen": "2026-12-08T21:10:01Z",
+              "resolved": "2026-12-08T22:17:55Z"
+            }
+          ],
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-08T00:13:43Z",
+                "endedBy": "sized",
+                "to": "plan"
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-08T00:13:43Z",
+                "ended": "2026-12-08T00:39:25Z",
+                "endedBy": "halted",
+                "to": "plan",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-08T00:13:43Z"
+                },
+                "detail": "Sized; the plan starts.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-08T00:13:43Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "current",
+                      "started": "2026-12-08T00:13:43Z"
+                    },
+                    {
+                      "id": "write",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "check",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "report",
+                      "state": "todo"
+                    }
+                  ]
+                },
+                "held": true,
+                "asked": [
+                  {
+                    "text": "How far should this unit put build-logic's conventions under nested-build test? The record of #3 leaves five behaviours its in-memory tests cannot show and addresses them to the nested-build tests, from #4 on: configuration-cache store and reuse, task execution, dependency resolution, the published plugin markers, and deleting the test repository before a publication. #4's own scope names only a smoke test.",
+                    "options": [
+                      "a. Every behaviour, on every convention and every module kind: each of the five behaviours asserted on an unpublished Kotlin module, a published Gradle plugin module, a published version catalog and a multi-module sample. About six test classes over four or more sample builds in test-harness's integration and nonfunctional sets, each sample with a copy of build-logic; the longest nested-build time of the three; it overlaps what the acceptance tests (#12) check on the published plugins.",
+                      "b. Each behaviour once, on the two smallest samples: an unpublished Kotlin module applying buildframework.kotlin-jvm, buildframework.test-sets and buildframework.nested-build-tests, covering task execution and set selection, dependency resolution, and configuration-cache store and reuse; and a Gradle plugin module applying buildframework.plugin-module and buildframework.publication, published twice to its build/test-repo, covering the marker artifacts and the deletion. It needs a port of KotlinBottools' BuildLogicSource that copies build-logic's sources and the two catalog files into the sample. Three or four test classes in the integration and nonfunctional sets; it closes #3's follow-up row in full.",
+                      "c. Only the conventions test-harness applies itself: the unpublished Kotlin module sample alone, covering configuration-cache store and reuse, task execution and dependency resolution. Two test classes and no plugin-module sample; the markers and the deletion stay open and move to #6, whose module build-base is the first to apply buildframework.publication."
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-08T00:39:25Z",
+                    "answered": "2026-12-08T00:42:08Z"
+                  },
+                  {
+                    "text": "Do the six assumptions the plan proceeds on stand? 1. The smoke test publishes a stand-in plugin to a file repository and resolves it by its marker, on Gradle 9.7.1 with the JDK 21 toolchain. 2. The walkthrough of CONTRIBUTING.md's test-set instructions is done by hand on test-harness and recorded in the as-built record, CONTRIBUTING.md corrected if it diverges, and #3's row for it marked closed by #4. 3. Both build-logic wording fixes land as one change in this unit. 4. The README's Building sentence is reworded to stay true: no published module is in the build yet, so no page is written. 5. The harness takes plugin ids, versions and repositories from its callers and holds no expected values; test-harness is unpublished and stays out of the Dokka aggregate; KotlinBottools' ModuleSource is not ported. 6. The follow-ups of #3 this unit closes are recorded in #4's consequences.md, and #3's rows get closed marks with links.",
+                    "options": [
+                      "They stand",
+                      "Change one or more"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-08T00:39:25Z",
+                    "answered": "2026-12-08T00:42:08Z"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-08T00:42:08Z",
+                "ended": "2026-12-08T00:44:17Z",
+                "endedBy": "research-planning",
+                "to": "research",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-08T00:42:08Z"
+                },
+                "detail": "Each of the five behaviours is put under nested-build test once, on the two smallest samples (option b), and the six assumptions the plan proceeds on stand.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-08T00:13:43Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "current",
+                      "started": "2026-12-08T00:13:43Z"
+                    },
+                    {
+                      "id": "write",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "check",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "report",
+                      "state": "todo"
+                    }
+                  ]
+                }
+              },
+              {
+                "since": "2026-12-08T01:23:15Z",
+                "ended": "2026-12-08T02:06:29Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-08T02:00:34Z"
+                },
+                "detail": "consequences.md records that nothing is published, that the root settings, the second catalog file and two build-logic texts change while build-logic's conventions come under nested-build test from test-harness, the seams each later unit takes, the two follow-ups and two known gaps of the repository build that this change closes and the three rows it leaves with their units, and five follow-ups for later units.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-08T00:13:43Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-08T00:13:43Z",
+                      "finished": "2026-12-08T01:26:10Z",
+                      "report": "The unit's slice holds against the code as built: the harness attaches to the nested-build wiring, the per-module test repository and the two catalog files as they stand, its tests cover the five convention behaviours on two samples and a smoke test, and the research settled the nested build's JDK, the module's classpath and the published plugin settings."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-08T01:26:10Z",
+                      "finished": "2026-12-08T01:45:50Z",
+                      "report": "The draft plan builds test-harness in eight stages: the module and its catalog entries, the plugin source with the sample project and nested build, the report readers with the throwaway key, a smoke test that resolves a stand-in plugin by its marker on Gradle 9.7.1 and the JDK 21 toolchain, the two convention samples in the integration and nonfunctional sets, the two build-logic wording fixes, a verification of the whole build, and the README, CHANGELOG and CONTRIBUTING."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-08T01:45:50Z",
+                      "finished": "2026-12-08T01:54:00Z",
+                      "report": "The check corrected six points in place, namely the claim that build-logic's environment filter also covers the harness's test JVMs, what the nested-build methods' KDoc states, an assertion that proved nothing about a missing task, the repositories of the two failing consumers, the metadata file beside the published jars, and the Kotlin API version that modules whose tests use the harness compile at, and the plan is accepted.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-08T01:54:00Z",
+                      "finished": "2026-12-08T02:00:34Z",
+                      "report": "consequences.md records that nothing is published, that the root settings, the second catalog file and two build-logic texts change while build-logic's conventions come under nested-build test from test-harness, the seams each later unit takes, the two follow-ups and two known gaps of the repository build that this change closes and the three rows it leaves with their units, and five follow-ups for later units."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-08T02:00:34Z",
+                      "finished": "2026-12-08T02:06:29Z",
+                      "report": "The plan is complete with no open consideration: an unpublished test-harness module with a closed plugin source of two cases, a smoke test on Gradle 9.7.1 with the JDK 21 toolchain, and nested-build tests of build-logic's conventions on two samples."
+                    }
+                  ]
+                }
+              }
+            ],
+            "research": [
+              {
+                "since": "2026-12-08T00:44:17Z",
+                "ended": "2026-12-08T01:23:15Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "verification-started",
+                  "at": "2026-12-08T01:08:02Z"
+                },
+                "detail": "Research: verifying 3 findings.",
+                "research": {
+                  "phase": "complete",
+                  "drafted": 0,
+                  "since": {
+                    "planning": "2026-12-08T00:44:17Z",
+                    "research": "2026-12-08T00:50:48Z",
+                    "verification": "2026-12-08T01:08:02Z",
+                    "complete": "2026-12-08T01:23:15Z"
+                  }
+                },
+                "questions": [
+                  {
+                    "question": "nested-build-jdk",
+                    "rows": [
+                      "nested-jdk",
+                      "smoke-test"
+                    ],
+                    "findings": "research/nested-build-jdk.md",
+                    "state": "complete",
+                    "started": "2026-12-08T00:50:48Z",
+                    "returned": "2026-12-08T01:03:33Z"
+                  },
+                  {
+                    "question": "harness-classpath",
+                    "rows": [
+                      "module",
+                      "report-readers",
+                      "throwaway-key"
+                    ],
+                    "findings": "research/harness-classpath.md",
+                    "state": "complete",
+                    "started": "2026-12-08T00:50:48Z",
+                    "returned": "2026-12-08T01:04:46Z"
+                  },
+                  {
+                    "question": "published-plugin-settings",
+                    "rows": [
+                      "sample-project-plugin-source",
+                      "smoke-test"
+                    ],
+                    "findings": "research/published-plugin-settings.md",
+                    "state": "complete",
+                    "started": "2026-12-08T00:50:48Z",
+                    "returned": "2026-12-08T01:03:40Z"
+                  }
+                ]
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-08T02:06:29Z",
+                "ended": "2026-12-08T02:08:00Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-08T02:06:29Z"
+                },
+                "detail": "The plan is complete with no open consideration: an unpublished test-harness module with a closed plugin source of two cases, a smoke test on Gradle 9.7.1 with the JDK 21 toolchain, and nested-build tests of build-logic's conventions on two samples.",
+                "branch": "feat/issue-4-test-harness"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-08T02:08:00Z",
+                "ended": "2026-12-08T02:49:32Z",
+                "endedBy": "halted",
+                "to": "implementation",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-08T02:42:29Z",
+                  "note": "prose reported done; Quality Review next"
+                },
+                "detail": "README.md's Building section now says that ./gradlew build also runs the component tests of test-harness, and a new Testing section describes the harness, the command for the nested-build sets, the first run's download into build/testkit/home and the JDK 21 the nested builds run on. CHANGELOG.md has a second entry under Unreleased / Added for test-harness. CONTRIBUTING.md has two new rows in the commands table, the paragraph on the JDK a nested build runs on, a new section The test harness, the catalogs sentence extended to the harness's libraries, and test-harness among the commit scopes; its paragraph on declaring test sets is unchanged, because the walkthrough found no divergence. ./gradlew build after these changes passed with the configuration cache reused. Two points stay open. README.md and CONTRIBUTING.md say the first nested-build run takes several minutes, as planned; measured here it took about two minutes. CONTRIBUTING.md tells a consumer of the harness to name its logging backend with the system property slf4j.provider, as planned; in test-harness's own build that property also reaches Gradle's test worker, which prints an slf4j error and a stack trace at the start of every test JVM before falling back to its own provider, with the tests passing and logback the tests' backend.",
+                "open": [
+                  {
+                    "text": "The plan's stage table builds ProjectWorkspace.write(sample: SampleProject) and its test in the stage module and creates SampleProject.kt in the stage samples; the module stage cannot compile without the type, so a part of SampleProject.kt arrives one stage early.",
+                    "raised": "implementation-stage module",
+                    "ref": "plan.md section 7",
+                    "shownOpen": "2026-12-08T02:14:08Z"
+                  },
+                  {
+                    "text": "The slf4j.provider system property of the module's Test tasks makes Gradle's test worker print an SLF4J error with a stack trace at the start of every test JVM of test-harness; the build script is the plan's and is unchanged.",
+                    "raised": "implementation-stage module",
+                    "ref": "plan.md section 6.1",
+                    "shownOpen": "2026-12-08T02:14:08Z"
+                  },
+                  {
+                    "text": "The system property slf4j.provider on test-harness's Test tasks makes Gradle's own test worker print an slf4j error and a ClassNotFoundException stack trace at the start of every test JVM; the tasks pass. The build script and CONTRIBUTING.md's sentence recommending the property are as planned.",
+                    "raised": "implementation-stage prose",
+                    "shownOpen": "2026-12-08T02:42:29Z"
+                  },
+                  {
+                    "text": "Whether gradleTestKit() reaches a consumer through the harness's api configuration is not shown by this module alone; the first module that depends on the harness shows it.",
+                    "raised": "implementation-stage prose",
+                    "shownOpen": "2026-12-08T02:42:29Z"
+                  }
+                ],
+                "stages": [
+                  {
+                    "id": "module",
+                    "name": "The module",
+                    "state": "done",
+                    "rows": [
+                      "module",
+                      "workspace-nested-build",
+                      "sample-project-plugin-source",
+                      "component-tests"
+                    ],
+                    "brief": "The `test-harness` module is in the build with its catalog entries, build script and logging configuration, and the project workspace has its component test.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "settings",
+                        "name": "Include the module in the root settings",
+                        "state": "done",
+                        "finished": "2026-12-08T02:09:43Z"
+                      },
+                      {
+                        "id": "catalogs",
+                        "name": "Add the four libraries and pin them in the catalog gating test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:10:21Z"
+                      },
+                      {
+                        "id": "build-script",
+                        "name": "Write the module's build script",
+                        "state": "done",
+                        "finished": "2026-12-08T02:10:40Z"
+                      },
+                      {
+                        "id": "logging",
+                        "name": "Write the test logging configuration",
+                        "state": "done",
+                        "finished": "2026-12-08T02:10:44Z"
+                      },
+                      {
+                        "id": "workspace",
+                        "name": "Write ProjectWorkspace and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:13:53Z"
+                      }
+                    ],
+                    "started": "2026-12-08T02:08:00Z",
+                    "finished": "2026-12-08T02:14:08Z",
+                    "report": "The module test-harness is a project of the root build: the root settings include it, gradle/build.versions.toml holds its four libraries (kotlin-logging 8.0.7, slf4j-api 2.0.20, kotlinx-serialization-json 1.13.0, bcpg-jdk18on 1.87) and the catalog gating test pins them, its build script and test logging configuration are as the plan gives them, and ProjectWorkspace has its component tests. Commands run: ./gradlew :build-logic:gatingTest passed; ./gradlew :test-harness:componentTest passed, 12 component tests; ./gradlew :test-harness:outgoingVariants --variant apiElements recorded; ./gradlew :test-harness:build passed. The module compiles at Kotlin API version 2.4 beside both standard libraries with no warning. Whether api(gradleTestKit()) reaches a consumer is not shown by the variant report and stays for the first consumer. One deviation: SampleProject.kt arrives in this stage in part (the class with files, withFile and EMPTY), because ProjectWorkspace.write takes a SampleProject and cannot compile without it; the next stage adds the rest. One finding: the slf4j.provider system property on the module's Test tasks also reaches Gradle's own test worker, which prints an SLF4J error and a ClassNotFoundException stack trace as each test JVM starts; the tasks pass and logback is the tests' backend."
+                  },
+                  {
+                    "id": "samples",
+                    "name": "Samples and nested builds",
+                    "state": "done",
+                    "rows": [
+                      "sample-project-plugin-source",
+                      "workspace-nested-build",
+                      "component-tests"
+                    ],
+                    "brief": "A test can describe a sample build, choose how it gets its plugins and run it as a nested build.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "quoting",
+                        "name": "Write the Kotlin string quoting",
+                        "state": "done",
+                        "finished": "2026-12-08T02:15:23Z"
+                      },
+                      {
+                        "id": "file-repository",
+                        "name": "Write FileRepository",
+                        "state": "done",
+                        "finished": "2026-12-08T02:15:30Z"
+                      },
+                      {
+                        "id": "plugin-source",
+                        "name": "Write PluginSource and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:17:31Z"
+                      },
+                      {
+                        "id": "sample-project",
+                        "name": "Write SampleProject and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:17:37Z"
+                      },
+                      {
+                        "id": "nested-build",
+                        "name": "Write NestedBuild and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:18:27Z"
+                      }
+                    ],
+                    "ref": "plan.md#samples-and-nested-builds-stage-samples-main-directory-test-harnesssrcmainkotlincomspartanlabstestingsupportbuild",
+                    "started": "2026-12-08T02:14:08Z",
+                    "finished": "2026-12-08T02:18:37Z",
+                    "report": "A test can describe a sample build, choose how it gets its plugins and configure a nested build for it: kotlinString, FileRepository, PluginSource (Injected and Published), the rest of SampleProject (withoutFile, under, withGradleProperty, the generated settings and the single-project and multi-project factories) and NestedBuild are written, each with its component tests. PluginSource.repositoryStatements() returns the block line by line, and the generated settings indent those lines in both repositories blocks. The component test of NestedBuild reads the runner's TestKit directory through TestKit's own runner class, because the public GradleRunner has no reader for it. Command run: ./gradlew :test-harness:componentTest passed, 65 component tests in four classes. No deviation in this stage."
+                  },
+                  {
+                    "id": "readers",
+                    "name": "Readers and the key",
+                    "state": "done",
+                    "rows": [
+                      "report-readers",
+                      "throwaway-key",
+                      "sample-project-plugin-source",
+                      "component-tests"
+                    ],
+                    "brief": "A test can read a nested build's reports, module metadata, POMs, resolution reports and class files, and generate a throwaway signing key.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "test-reports",
+                        "name": "Write TestReports and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:21:56Z"
+                      },
+                      {
+                        "id": "module-metadata",
+                        "name": "Write ModuleMetadata and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:21:56Z"
+                      },
+                      {
+                        "id": "jar-classes",
+                        "name": "Write JarClasses and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:21:56Z"
+                      },
+                      {
+                        "id": "pom-file",
+                        "name": "Write PomFile and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:21:56Z"
+                      },
+                      {
+                        "id": "resolution-report",
+                        "name": "Write ResolutionReport, its script and withResolutionReport",
+                        "state": "done",
+                        "finished": "2026-12-08T02:24:01Z"
+                      },
+                      {
+                        "id": "throwaway-key",
+                        "name": "Write ThrowawayPgpKey and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:24:01Z"
+                      }
+                    ],
+                    "ref": "plan.md#readers-and-the-key-stage-readers-same-main-directory",
+                    "started": "2026-12-08T02:18:37Z",
+                    "finished": "2026-12-08T02:24:17Z",
+                    "report": "A test can read what a nested build produced and generate a throwaway signing key: TestReports, ModuleMetadata (read as a JSON tree with kotlinx-serialization-json), JarClasses, PomFile (a dependency now carries its version), ResolutionReport with its report script as a resource of the harness, SampleProject.withResolutionReport and ThrowawayPgpKey (the non-deprecated key-pair constructor of BouncyCastle 1.87) are written, each with its component tests. Command run: ./gradlew :test-harness:componentTest passed, 120 component tests in ten classes. kotlinx-serialization-json 1.13.0 and bcpg-jdk18on 1.87 compile and run under Kotlin 2.5.0 at API version 2.4 with no warning. No deviation in this stage."
+                  },
+                  {
+                    "id": "smoke",
+                    "name": "Smoke test",
+                    "state": "done",
+                    "rows": [
+                      "smoke-test",
+                      "nested-jdk"
+                    ],
+                    "brief": "A nested build starts on Gradle 9.7.1 with the JDK 21 toolchain and resolves a plugin by its marker from a file repository.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "published-files",
+                        "name": "Write the helpers that read a published repository",
+                        "state": "done",
+                        "finished": "2026-12-08T02:25:46Z"
+                      },
+                      {
+                        "id": "smoke-test",
+                        "name": "Write the smoke test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:26:19Z"
+                      }
+                    ],
+                    "started": "2026-12-08T02:24:17Z",
+                    "finished": "2026-12-08T02:26:42Z",
+                    "report": "A nested build starts on Gradle 9.7.1 with the JDK 21 toolchain and resolves a plugin by its marker from a file repository: the helpers that read a published repository and the smoke test are written. Command run: ./gradlew :test-harness:integrationTest passed on its first run, with a cold TestKit home, in 25 seconds: 8 integration tests, the producer's nested build taking 20 seconds and the three consumers under 3 seconds each; the TestKit home holds 220 MB afterwards. The sample task with a nested JavaLauncher property is configuration-cache compatible; the snapshot plugin resolves by its marker through pluginManagement with exclusiveContent, and the failure text names the artifact and the file repository as the plan asserts; isCurrentJvm prints true for the launcher of the JDK the nested daemon runs on. No deviation in this stage."
+                  },
+                  {
+                    "id": "conventions",
+                    "name": "Convention samples",
+                    "state": "done",
+                    "rows": [
+                      "convention-samples"
+                    ],
+                    "brief": "build-logic's conventions run in nested builds: task execution, set selection, dependency resolution, configuration-cache reuse, the plugin markers and the emptying of the test repository.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "repository-property",
+                        "name": "Pass the repository directory and declare the copied files as inputs",
+                        "state": "done",
+                        "finished": "2026-12-08T02:27:10Z"
+                      },
+                      {
+                        "id": "build-logic-source",
+                        "name": "Write BuildLogicSource and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:28:36Z"
+                      },
+                      {
+                        "id": "samples",
+                        "name": "Write the two convention samples",
+                        "state": "done",
+                        "finished": "2026-12-08T02:29:56Z"
+                      },
+                      {
+                        "id": "kotlin-module-test",
+                        "name": "Write the Kotlin module integration test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:32:19Z"
+                      },
+                      {
+                        "id": "plugin-module-test",
+                        "name": "Write the plugin module integration test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:32:19Z"
+                      },
+                      {
+                        "id": "cache-test",
+                        "name": "Write the configuration-cache nonfunctional test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:32:19Z"
+                      }
+                    ],
+                    "started": "2026-12-08T02:26:42Z",
+                    "finished": "2026-12-08T02:33:29Z",
+                    "report": "build-logic's conventions run in nested builds on two samples that include a copy of build-logic: the module's build script passes the repository directory to the integration and nonfunctional tasks and declares the copied files as their inputs; BuildLogicSource, the two convention samples, the Kotlin module and plugin module integration tests and the configuration-cache nonfunctional test are written. Commands run: ./gradlew :test-harness:componentTest passed, 125 component tests in eleven classes; ./gradlew :test-harness:integrationTest :test-harness:nonfunctionalTest passed on its first run in 2 minutes 10 seconds: 19 integration tests in three classes and 4 nonfunctional tests in one. The Kotlin module sample took 71 seconds (the first compilation of the copied build-logic and the downloads), the plugin module sample 21 seconds for its two publications, the configuration-cache sample 25 seconds for its two runs and the smoke test 10 seconds; the TestKit home holds 1.1 GB afterwards. Shown by the runs: task execution and set selection, test skipped for an empty selection, dependency resolution at the conventions' versions, the configuration cache stored and reused with the work up to date, the plugin marker with its dependency on the implementation, Java 17 classes and variants, and the test repository emptied before the second publication. Dokka documents the plugin module sample with placeholder theme files; detekt configured with a missing baseline does not fail a build that never runs check; the copied build-logic compiles on the JDK 21 nested daemon; the nested paths stay within the Windows path limit on this machine. No assertion was changed and there is no deviation in this stage."
+                  },
+                  {
+                    "id": "wording",
+                    "name": "Wording fixes",
+                    "state": "done",
+                    "rows": [
+                      "build-logic-wording"
+                    ],
+                    "brief": "componentTest's description and a Dokka test's name say what they cover.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "description",
+                        "name": "Reword componentTest's description",
+                        "state": "done",
+                        "finished": "2026-12-08T02:33:47Z"
+                      },
+                      {
+                        "id": "test-name",
+                        "name": "Rename the Dokka theme test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:33:52Z"
+                      }
+                    ],
+                    "started": "2026-12-08T02:33:29Z",
+                    "finished": "2026-12-08T02:34:07Z",
+                    "report": "componentTest's description in build-logic now names the test JVM's environment, and the Dokka theme test of PublicationConventionComponentTest is renamed to say that the theme comes from the root project directory and the footer is the build's constant; its assertions are unchanged. Command run: ./gradlew :build-logic:componentTest passed, 57 component tests in six classes, the renamed test and the two environment tests among them. No deviation in this stage."
+                  },
+                  {
+                    "id": "verification",
+                    "name": "Verification",
+                    "state": "done",
+                    "rows": [
+                      "contributing"
+                    ],
+                    "brief": "The build, the three nested-build runs and the walkthrough of the test-set instructions have been run and their outcomes recorded.",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "build",
+                        "name": "Run ./gradlew build",
+                        "state": "done",
+                        "finished": "2026-12-08T02:34:43Z"
+                      },
+                      {
+                        "id": "reuse",
+                        "name": "Run it again and see the configuration cache reused",
+                        "state": "done",
+                        "finished": "2026-12-08T02:34:50Z"
+                      },
+                      {
+                        "id": "component",
+                        "name": "Run ./gradlew componentTest",
+                        "state": "done",
+                        "finished": "2026-12-08T02:35:06Z"
+                      },
+                      {
+                        "id": "integration",
+                        "name": "Run ./gradlew integrationTest",
+                        "state": "done",
+                        "finished": "2026-12-08T02:36:06Z"
+                      },
+                      {
+                        "id": "nonfunctional",
+                        "name": "Run ./gradlew nonfunctionalTest",
+                        "state": "done",
+                        "finished": "2026-12-08T02:36:50Z"
+                      },
+                      {
+                        "id": "dokka",
+                        "name": "Run ./gradlew dokkaGeneratePublicationHtml once",
+                        "state": "done",
+                        "finished": "2026-12-08T02:37:03Z"
+                      },
+                      {
+                        "id": "record",
+                        "name": "Record the outcomes, the run times and the walkthrough",
+                        "state": "done",
+                        "finished": "2026-12-08T02:38:08Z"
+                      }
+                    ],
+                    "started": "2026-12-08T02:34:07Z",
+                    "finished": "2026-12-08T02:39:22Z",
+                    "report": "Every command of the stage passed and its outcome is in the as-built record. ./gradlew build ran the component tests of test-harness (125 in eleven classes) and build-logic's tests (100 in fourteen classes) and neither nested-build set; run again, it reused the configuration cache with every task up to date. ./gradlew componentTest ran the 125 component tests of test-harness. ./gradlew integrationTest ran the 19 integration tests in 51 seconds and ./gradlew nonfunctionalTest the 4 nonfunctional tests in 31 seconds, both with the TestKit home already filled. ./gradlew dokkaGeneratePublicationHtml passed with no member module and wrote no page. The walkthrough of CONTRIBUTING.md's test-set instructions on test-harness found no divergence: the import and testSets { declare(...) } work as written, a set's task runs in the module that declares it, a set no module declares has no task, and the nested-build sets are not on check; build-logic's own sets do not run under a root set task, as its own row of the commands table already says. One correction to an earlier stage's report: the smoke test does not itself show that the sample task with a nested JavaLauncher property is configuration-cache compatible, because it asserts nothing about the cache and a build whose entry is discarded also succeeds. The producer's build was therefore run twice by hand outside the tests on Gradle 9.7.1: the entry was stored, then reused, with no problem reported, so the assumption holds on that evidence. No outer-build log holds a warning that the Kotlin Gradle plugin was loaded twice; the one deprecation named is Gradle's, for a toolchain installed by auto-provisioning with no toolchain repository declared.",
+                    "result": "passed"
+                  },
+                  {
+                    "id": "prose",
+                    "name": "Prose",
+                    "state": "done",
+                    "rows": [
+                      "readme-changelog",
+                      "contributing"
+                    ],
+                    "brief": "The README, the CHANGELOG and CONTRIBUTING describe the harness and the walkthrough's outcome.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "readme",
+                        "name": "Write the README's part",
+                        "state": "done",
+                        "finished": "2026-12-08T02:39:53Z"
+                      },
+                      {
+                        "id": "changelog",
+                        "name": "Write the CHANGELOG entry",
+                        "state": "done",
+                        "finished": "2026-12-08T02:40:11Z"
+                      },
+                      {
+                        "id": "contributing",
+                        "name": "Update CONTRIBUTING.md",
+                        "state": "done",
+                        "finished": "2026-12-08T02:40:41Z"
+                      }
+                    ],
+                    "ref": "plan.md#prose-stage-prose",
+                    "started": "2026-12-08T02:39:22Z",
+                    "finished": "2026-12-08T02:42:29Z",
+                    "report": "README.md's Building section now says that ./gradlew build also runs the component tests of test-harness, and a new Testing section describes the harness, the command for the nested-build sets, the first run's download into build/testkit/home and the JDK 21 the nested builds run on. CHANGELOG.md has a second entry under Unreleased / Added for test-harness. CONTRIBUTING.md has two new rows in the commands table, the paragraph on the JDK a nested build runs on, a new section The test harness, the catalogs sentence extended to the harness's libraries, and test-harness among the commit scopes; its paragraph on declaring test sets is unchanged, because the walkthrough found no divergence. ./gradlew build after these changes passed with the configuration cache reused. Two points stay open. README.md and CONTRIBUTING.md say the first nested-build run takes several minutes, as planned; measured here it took about two minutes. CONTRIBUTING.md tells a consumer of the harness to name its logging backend with the system property slf4j.provider, as planned; in test-harness's own build that property also reaches Gradle's test worker, which prints an slf4j error and a stack trace at the start of every test JVM before falling back to its own provider, with the tests passing and logback the tests' backend."
+                  }
+                ],
+                "held": true,
+                "asked": [
+                  {
+                    "text": "The build is complete and every command the plan names passes. It leaves open points the plan does not settle. The slf4j.provider system property on test-harness's Test tasks makes Gradle's own test worker print an slf4j error with a stack trace as each test JVM starts, and CONTRIBUTING.md recommends the same property to a module that depends on the harness. Seven details the plan does not pin were chosen during the build. README.md and CONTRIBUTING.md say the first run of the nested-build tests takes several minutes, where it measured 2 minutes 10 seconds. consequences.md says test-harness sets no group, where it inherits the root's. Whether gradleTestKit() reaches a module that depends on the harness is not shown by this module alone. How are they settled?",
+                    "options": [
+                      "One revision of the plan settles them, and the build then makes what the revision changes.",
+                      "The work stops here as it stands: built, uncommitted, on its branch."
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-08T02:49:32Z",
+                    "answered": "2026-12-08T02:50:47Z"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-08T02:50:47Z",
+                "ended": "2026-12-08T04:11:14Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-08T04:10:06Z",
+                  "note": "corrections reported done; Quality Review next"
+                },
+                "detail": "The tests of test-harness now name logback from a JUnit Platform launcher session listener, LogbackProviderSessionListener, registered by a META-INF/services file in the test resources: when the launcher session opens it sets slf4j.provider and slf4j.internal.verbosity, makes slf4j bind, checks that it bound logback and puts both properties back. The build script no longer sets slf4j.provider on the Test tasks and has junit-platform-launcher as testImplementation. ModuleMetadata.parse fails with an IllegalArgumentException that names the entry, the file and the key when a variant's name, a capability's group, name or version, a dependency's or dependency constraint's group or module, or a file's name is absent or JSON null. README.md and CONTRIBUTING.md give the first run's measured cost, about 1 GB and two to three minutes on a fast connection, and CONTRIBUTING.md tells a module whose tests want logback to name it with a copy of the listener. ./gradlew :test-harness:componentTest passed with 129 tests in twelve classes. The first-run check held in each of its five steps: after ./gradlew :test-harness:clean, ./gradlew build and ./gradlew integrationTest nonfunctionalTest both passed (129 component, 19 integration and 4 nonfunctional tests; the second command took 1 minute 35 seconds with the TestKit home filled) and neither console output holds a line containing SLF4J(; no file under test-harness/build/test-results/ holds one; the listener's three component tests passed in test; and the smoke test's standard output holds thirteen of the harness's info lines in logback-test.xml's pattern, the first from ProjectWorkspace, created TestKit project. The plugin module sample's integration tests parse the module metadata Gradle writes and pass with the stricter reader. The one line of a report that mentions slf4j is kotlin-logging's own startup line, printed once per test JVM. The stage was built to the plan's texts as written, with no departure. A final ./gradlew build passed with the configuration cache reused.",
+                "open": [
+                  {
+                    "text": "The plan's stage table builds ProjectWorkspace.write(sample: SampleProject) and its test in the stage module and creates SampleProject.kt in the stage samples; the module stage cannot compile without the type, so a part of SampleProject.kt arrives one stage early.",
+                    "raised": "implementation-stage module",
+                    "ref": "plan.md section 7",
+                    "shownOpen": "2026-12-08T02:14:08Z"
+                  }
+                ],
+                "stages": [
+                  {
+                    "id": "module",
+                    "name": "The module",
+                    "state": "done",
+                    "rows": [
+                      "module",
+                      "workspace-nested-build",
+                      "sample-project-plugin-source",
+                      "component-tests"
+                    ],
+                    "brief": "The `test-harness` module is in the build with its catalog entries, build script and logging configuration, and the project workspace has its component test.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "settings",
+                        "name": "Include the module in the root settings",
+                        "state": "done",
+                        "finished": "2026-12-08T02:09:43Z"
+                      },
+                      {
+                        "id": "catalogs",
+                        "name": "Add the four libraries and pin them in the catalog gating test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:10:21Z"
+                      },
+                      {
+                        "id": "build-script",
+                        "name": "Write the module's build script",
+                        "state": "done",
+                        "finished": "2026-12-08T02:10:40Z"
+                      },
+                      {
+                        "id": "logging",
+                        "name": "Write the test logging configuration",
+                        "state": "done",
+                        "finished": "2026-12-08T02:10:44Z"
+                      },
+                      {
+                        "id": "workspace",
+                        "name": "Write ProjectWorkspace and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:13:53Z"
+                      }
+                    ],
+                    "started": "2026-12-08T02:08:00Z",
+                    "finished": "2026-12-08T02:14:08Z",
+                    "report": "The module test-harness is a project of the root build: the root settings include it, gradle/build.versions.toml holds its four libraries (kotlin-logging 8.0.7, slf4j-api 2.0.20, kotlinx-serialization-json 1.13.0, bcpg-jdk18on 1.87) and the catalog gating test pins them, its build script and test logging configuration are as the plan gives them, and ProjectWorkspace has its component tests. Commands run: ./gradlew :build-logic:gatingTest passed; ./gradlew :test-harness:componentTest passed, 12 component tests; ./gradlew :test-harness:outgoingVariants --variant apiElements recorded; ./gradlew :test-harness:build passed. The module compiles at Kotlin API version 2.4 beside both standard libraries with no warning. Whether api(gradleTestKit()) reaches a consumer is not shown by the variant report and stays for the first consumer. One deviation: SampleProject.kt arrives in this stage in part (the class with files, withFile and EMPTY), because ProjectWorkspace.write takes a SampleProject and cannot compile without it; the next stage adds the rest. One finding: the slf4j.provider system property on the module's Test tasks also reaches Gradle's own test worker, which prints an SLF4J error and a ClassNotFoundException stack trace as each test JVM starts; the tasks pass and logback is the tests' backend."
+                  },
+                  {
+                    "id": "samples",
+                    "name": "Samples and nested builds",
+                    "state": "done",
+                    "rows": [
+                      "sample-project-plugin-source",
+                      "workspace-nested-build",
+                      "component-tests"
+                    ],
+                    "brief": "A test can describe a sample build, choose how it gets its plugins and run it as a nested build.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "quoting",
+                        "name": "Write the Kotlin string quoting",
+                        "state": "done",
+                        "finished": "2026-12-08T02:15:23Z"
+                      },
+                      {
+                        "id": "file-repository",
+                        "name": "Write FileRepository",
+                        "state": "done",
+                        "finished": "2026-12-08T02:15:30Z"
+                      },
+                      {
+                        "id": "plugin-source",
+                        "name": "Write PluginSource and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:17:31Z"
+                      },
+                      {
+                        "id": "sample-project",
+                        "name": "Write SampleProject and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:17:37Z"
+                      },
+                      {
+                        "id": "nested-build",
+                        "name": "Write NestedBuild and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:18:27Z"
+                      }
+                    ],
+                    "ref": "plan.md#samples-and-nested-builds-stage-samples-main-directory-test-harnesssrcmainkotlincomspartanlabstestingsupportbuild",
+                    "started": "2026-12-08T02:14:08Z",
+                    "finished": "2026-12-08T02:18:37Z",
+                    "report": "A test can describe a sample build, choose how it gets its plugins and configure a nested build for it: kotlinString, FileRepository, PluginSource (Injected and Published), the rest of SampleProject (withoutFile, under, withGradleProperty, the generated settings and the single-project and multi-project factories) and NestedBuild are written, each with its component tests. PluginSource.repositoryStatements() returns the block line by line, and the generated settings indent those lines in both repositories blocks. The component test of NestedBuild reads the runner's TestKit directory through TestKit's own runner class, because the public GradleRunner has no reader for it. Command run: ./gradlew :test-harness:componentTest passed, 65 component tests in four classes. No deviation in this stage."
+                  },
+                  {
+                    "id": "readers",
+                    "name": "Readers and the key",
+                    "state": "done",
+                    "rows": [
+                      "report-readers",
+                      "throwaway-key",
+                      "sample-project-plugin-source",
+                      "component-tests"
+                    ],
+                    "brief": "A test can read a nested build's reports, module metadata, POMs, resolution reports and class files, and generate a throwaway signing key.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "test-reports",
+                        "name": "Write TestReports and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:21:56Z"
+                      },
+                      {
+                        "id": "module-metadata",
+                        "name": "Write ModuleMetadata and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:21:56Z"
+                      },
+                      {
+                        "id": "jar-classes",
+                        "name": "Write JarClasses and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:21:56Z"
+                      },
+                      {
+                        "id": "pom-file",
+                        "name": "Write PomFile and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:21:56Z"
+                      },
+                      {
+                        "id": "resolution-report",
+                        "name": "Write ResolutionReport, its script and withResolutionReport",
+                        "state": "done",
+                        "finished": "2026-12-08T02:24:01Z"
+                      },
+                      {
+                        "id": "throwaway-key",
+                        "name": "Write ThrowawayPgpKey and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:24:01Z"
+                      }
+                    ],
+                    "ref": "plan.md#readers-and-the-key-stage-readers-same-main-directory",
+                    "started": "2026-12-08T02:18:37Z",
+                    "finished": "2026-12-08T02:24:17Z",
+                    "report": "A test can read what a nested build produced and generate a throwaway signing key: TestReports, ModuleMetadata (read as a JSON tree with kotlinx-serialization-json), JarClasses, PomFile (a dependency now carries its version), ResolutionReport with its report script as a resource of the harness, SampleProject.withResolutionReport and ThrowawayPgpKey (the non-deprecated key-pair constructor of BouncyCastle 1.87) are written, each with its component tests. Command run: ./gradlew :test-harness:componentTest passed, 120 component tests in ten classes. kotlinx-serialization-json 1.13.0 and bcpg-jdk18on 1.87 compile and run under Kotlin 2.5.0 at API version 2.4 with no warning. No deviation in this stage."
+                  },
+                  {
+                    "id": "smoke",
+                    "name": "Smoke test",
+                    "state": "done",
+                    "rows": [
+                      "smoke-test",
+                      "nested-jdk"
+                    ],
+                    "brief": "A nested build starts on Gradle 9.7.1 with the JDK 21 toolchain and resolves a plugin by its marker from a file repository.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "published-files",
+                        "name": "Write the helpers that read a published repository",
+                        "state": "done",
+                        "finished": "2026-12-08T02:25:46Z"
+                      },
+                      {
+                        "id": "smoke-test",
+                        "name": "Write the smoke test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:26:19Z"
+                      }
+                    ],
+                    "started": "2026-12-08T02:24:17Z",
+                    "finished": "2026-12-08T02:26:42Z",
+                    "report": "A nested build starts on Gradle 9.7.1 with the JDK 21 toolchain and resolves a plugin by its marker from a file repository: the helpers that read a published repository and the smoke test are written. Command run: ./gradlew :test-harness:integrationTest passed on its first run, with a cold TestKit home, in 25 seconds: 8 integration tests, the producer's nested build taking 20 seconds and the three consumers under 3 seconds each; the TestKit home holds 220 MB afterwards. The sample task with a nested JavaLauncher property is configuration-cache compatible; the snapshot plugin resolves by its marker through pluginManagement with exclusiveContent, and the failure text names the artifact and the file repository as the plan asserts; isCurrentJvm prints true for the launcher of the JDK the nested daemon runs on. No deviation in this stage."
+                  },
+                  {
+                    "id": "conventions",
+                    "name": "Convention samples",
+                    "state": "done",
+                    "rows": [
+                      "convention-samples"
+                    ],
+                    "brief": "build-logic's conventions run in nested builds: task execution, set selection, dependency resolution, configuration-cache reuse, the plugin markers and the emptying of the test repository.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "repository-property",
+                        "name": "Pass the repository directory and declare the copied files as inputs",
+                        "state": "done",
+                        "finished": "2026-12-08T02:27:10Z"
+                      },
+                      {
+                        "id": "build-logic-source",
+                        "name": "Write BuildLogicSource and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:28:36Z"
+                      },
+                      {
+                        "id": "samples",
+                        "name": "Write the two convention samples",
+                        "state": "done",
+                        "finished": "2026-12-08T02:29:56Z"
+                      },
+                      {
+                        "id": "kotlin-module-test",
+                        "name": "Write the Kotlin module integration test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:32:19Z"
+                      },
+                      {
+                        "id": "plugin-module-test",
+                        "name": "Write the plugin module integration test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:32:19Z"
+                      },
+                      {
+                        "id": "cache-test",
+                        "name": "Write the configuration-cache nonfunctional test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:32:19Z"
+                      }
+                    ],
+                    "started": "2026-12-08T02:26:42Z",
+                    "finished": "2026-12-08T02:33:29Z",
+                    "report": "build-logic's conventions run in nested builds on two samples that include a copy of build-logic: the module's build script passes the repository directory to the integration and nonfunctional tasks and declares the copied files as their inputs; BuildLogicSource, the two convention samples, the Kotlin module and plugin module integration tests and the configuration-cache nonfunctional test are written. Commands run: ./gradlew :test-harness:componentTest passed, 125 component tests in eleven classes; ./gradlew :test-harness:integrationTest :test-harness:nonfunctionalTest passed on its first run in 2 minutes 10 seconds: 19 integration tests in three classes and 4 nonfunctional tests in one. The Kotlin module sample took 71 seconds (the first compilation of the copied build-logic and the downloads), the plugin module sample 21 seconds for its two publications, the configuration-cache sample 25 seconds for its two runs and the smoke test 10 seconds; the TestKit home holds 1.1 GB afterwards. Shown by the runs: task execution and set selection, test skipped for an empty selection, dependency resolution at the conventions' versions, the configuration cache stored and reused with the work up to date, the plugin marker with its dependency on the implementation, Java 17 classes and variants, and the test repository emptied before the second publication. Dokka documents the plugin module sample with placeholder theme files; detekt configured with a missing baseline does not fail a build that never runs check; the copied build-logic compiles on the JDK 21 nested daemon; the nested paths stay within the Windows path limit on this machine. No assertion was changed and there is no deviation in this stage."
+                  },
+                  {
+                    "id": "wording",
+                    "name": "Wording fixes",
+                    "state": "done",
+                    "rows": [
+                      "build-logic-wording"
+                    ],
+                    "brief": "componentTest's description and a Dokka test's name say what they cover.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "description",
+                        "name": "Reword componentTest's description",
+                        "state": "done",
+                        "finished": "2026-12-08T02:33:47Z"
+                      },
+                      {
+                        "id": "test-name",
+                        "name": "Rename the Dokka theme test",
+                        "state": "done",
+                        "finished": "2026-12-08T02:33:52Z"
+                      }
+                    ],
+                    "started": "2026-12-08T02:33:29Z",
+                    "finished": "2026-12-08T02:34:07Z",
+                    "report": "componentTest's description in build-logic now names the test JVM's environment, and the Dokka theme test of PublicationConventionComponentTest is renamed to say that the theme comes from the root project directory and the footer is the build's constant; its assertions are unchanged. Command run: ./gradlew :build-logic:componentTest passed, 57 component tests in six classes, the renamed test and the two environment tests among them. No deviation in this stage."
+                  },
+                  {
+                    "id": "verification",
+                    "name": "Verification",
+                    "state": "done",
+                    "rows": [
+                      "contributing"
+                    ],
+                    "brief": "The build, the three nested-build runs and the walkthrough of the test-set instructions have been run and their outcomes recorded.",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "build",
+                        "name": "Run ./gradlew build",
+                        "state": "done",
+                        "finished": "2026-12-08T02:34:43Z"
+                      },
+                      {
+                        "id": "reuse",
+                        "name": "Run it again and see the configuration cache reused",
+                        "state": "done",
+                        "finished": "2026-12-08T02:34:50Z"
+                      },
+                      {
+                        "id": "component",
+                        "name": "Run ./gradlew componentTest",
+                        "state": "done",
+                        "finished": "2026-12-08T02:35:06Z"
+                      },
+                      {
+                        "id": "integration",
+                        "name": "Run ./gradlew integrationTest",
+                        "state": "done",
+                        "finished": "2026-12-08T02:36:06Z"
+                      },
+                      {
+                        "id": "nonfunctional",
+                        "name": "Run ./gradlew nonfunctionalTest",
+                        "state": "done",
+                        "finished": "2026-12-08T02:36:50Z"
+                      },
+                      {
+                        "id": "dokka",
+                        "name": "Run ./gradlew dokkaGeneratePublicationHtml once",
+                        "state": "done",
+                        "finished": "2026-12-08T02:37:03Z"
+                      },
+                      {
+                        "id": "record",
+                        "name": "Record the outcomes, the run times and the walkthrough",
+                        "state": "done",
+                        "finished": "2026-12-08T02:38:08Z"
+                      }
+                    ],
+                    "started": "2026-12-08T02:34:07Z",
+                    "finished": "2026-12-08T02:39:22Z",
+                    "report": "Every command of the stage passed and its outcome is in the as-built record. ./gradlew build ran the component tests of test-harness (125 in eleven classes) and build-logic's tests (100 in fourteen classes) and neither nested-build set; run again, it reused the configuration cache with every task up to date. ./gradlew componentTest ran the 125 component tests of test-harness. ./gradlew integrationTest ran the 19 integration tests in 51 seconds and ./gradlew nonfunctionalTest the 4 nonfunctional tests in 31 seconds, both with the TestKit home already filled. ./gradlew dokkaGeneratePublicationHtml passed with no member module and wrote no page. The walkthrough of CONTRIBUTING.md's test-set instructions on test-harness found no divergence: the import and testSets { declare(...) } work as written, a set's task runs in the module that declares it, a set no module declares has no task, and the nested-build sets are not on check; build-logic's own sets do not run under a root set task, as its own row of the commands table already says. One correction to an earlier stage's report: the smoke test does not itself show that the sample task with a nested JavaLauncher property is configuration-cache compatible, because it asserts nothing about the cache and a build whose entry is discarded also succeeds. The producer's build was therefore run twice by hand outside the tests on Gradle 9.7.1: the entry was stored, then reused, with no problem reported, so the assumption holds on that evidence. No outer-build log holds a warning that the Kotlin Gradle plugin was loaded twice; the one deprecation named is Gradle's, for a toolchain installed by auto-provisioning with no toolchain repository declared.",
+                    "result": "passed"
+                  },
+                  {
+                    "id": "prose",
+                    "name": "Prose",
+                    "state": "done",
+                    "rows": [
+                      "readme-changelog",
+                      "contributing"
+                    ],
+                    "brief": "The README, the CHANGELOG and CONTRIBUTING describe the harness and the walkthrough's outcome.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "readme",
+                        "name": "Write the README's part",
+                        "state": "done",
+                        "finished": "2026-12-08T02:39:53Z"
+                      },
+                      {
+                        "id": "changelog",
+                        "name": "Write the CHANGELOG entry",
+                        "state": "done",
+                        "finished": "2026-12-08T02:40:11Z"
+                      },
+                      {
+                        "id": "contributing",
+                        "name": "Update CONTRIBUTING.md",
+                        "state": "done",
+                        "finished": "2026-12-08T02:40:41Z"
+                      }
+                    ],
+                    "ref": "plan.md#prose-stage-prose",
+                    "started": "2026-12-08T02:39:22Z",
+                    "finished": "2026-12-08T02:42:29Z",
+                    "report": "README.md's Building section now says that ./gradlew build also runs the component tests of test-harness, and a new Testing section describes the harness, the command for the nested-build sets, the first run's download into build/testkit/home and the JDK 21 the nested builds run on. CHANGELOG.md has a second entry under Unreleased / Added for test-harness. CONTRIBUTING.md has two new rows in the commands table, the paragraph on the JDK a nested build runs on, a new section The test harness, the catalogs sentence extended to the harness's libraries, and test-harness among the commit scopes; its paragraph on declaring test sets is unchanged, because the walkthrough found no divergence. ./gradlew build after these changes passed with the configuration cache reused. Two points stay open. README.md and CONTRIBUTING.md say the first nested-build run takes several minutes, as planned; measured here it took about two minutes. CONTRIBUTING.md tells a consumer of the harness to name its logging backend with the system property slf4j.provider, as planned; in test-harness's own build that property also reaches Gradle's test worker, which prints an slf4j error and a stack trace at the start of every test JVM before falling back to its own provider, with the tests passing and logback the tests' backend."
+                  },
+                  {
+                    "id": "corrections",
+                    "name": "Logging and corrections",
+                    "state": "done",
+                    "rows": [
+                      "module",
+                      "report-readers",
+                      "component-tests",
+                      "readme-changelog",
+                      "contributing"
+                    ],
+                    "brief": "The module's tests bind slf4j to logback from a launcher session listener and print no slf4j error, module metadata that lacks a mandatory value fails to parse, and the README and CONTRIBUTING state the first run's measured cost and how a consumer's tests name logback.",
+                    "steps": [
+                      {
+                        "id": "listener",
+                        "name": "Write LogbackProviderSessionListener, its service file and its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T04:04:22Z"
+                      },
+                      {
+                        "id": "build-script",
+                        "name": "Replace the Test tasks' slf4j.provider property with the launcher dependency",
+                        "state": "done",
+                        "finished": "2026-12-08T04:04:45Z"
+                      },
+                      {
+                        "id": "module-metadata",
+                        "name": "Make ModuleMetadata fail on a missing mandatory value, with its component test",
+                        "state": "done",
+                        "finished": "2026-12-08T04:05:40Z"
+                      },
+                      {
+                        "id": "readme",
+                        "name": "Reword the README's first-run sentence",
+                        "state": "done",
+                        "finished": "2026-12-08T04:05:51Z"
+                      },
+                      {
+                        "id": "contributing",
+                        "name": "Reword CONTRIBUTING's first-run cell and logging point",
+                        "state": "done",
+                        "finished": "2026-12-08T04:06:04Z"
+                      },
+                      {
+                        "id": "record",
+                        "name": "Run the first-run check and record its outcome",
+                        "state": "done",
+                        "finished": "2026-12-08T04:09:33Z"
+                      }
+                    ],
+                    "started": "2026-12-08T04:02:55Z",
+                    "finished": "2026-12-08T04:10:06Z",
+                    "report": "The tests of test-harness now name logback from a JUnit Platform launcher session listener, LogbackProviderSessionListener, registered by a META-INF/services file in the test resources: when the launcher session opens it sets slf4j.provider and slf4j.internal.verbosity, makes slf4j bind, checks that it bound logback and puts both properties back. The build script no longer sets slf4j.provider on the Test tasks and has junit-platform-launcher as testImplementation. ModuleMetadata.parse fails with an IllegalArgumentException that names the entry, the file and the key when a variant's name, a capability's group, name or version, a dependency's or dependency constraint's group or module, or a file's name is absent or JSON null. README.md and CONTRIBUTING.md give the first run's measured cost, about 1 GB and two to three minutes on a fast connection, and CONTRIBUTING.md tells a module whose tests want logback to name it with a copy of the listener. ./gradlew :test-harness:componentTest passed with 129 tests in twelve classes. The first-run check held in each of its five steps: after ./gradlew :test-harness:clean, ./gradlew build and ./gradlew integrationTest nonfunctionalTest both passed (129 component, 19 integration and 4 nonfunctional tests; the second command took 1 minute 35 seconds with the TestKit home filled) and neither console output holds a line containing SLF4J(; no file under test-harness/build/test-results/ holds one; the listener's three component tests passed in test; and the smoke test's standard output holds thirteen of the harness's info lines in logback-test.xml's pattern, the first from ProjectWorkspace, created TestKit project. The plugin module sample's integration tests parse the module metadata Gradle writes and pass with the stricter reader. The one line of a report that mentions slf4j is kotlin-logging's own startup line, printed once per test JVM. The stage was built to the plan's texts as written, with no departure. A final ./gradlew build passed with the configuration cache reused."
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-08T04:11:14Z",
+                "ended": "2026-12-08T05:18:13Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-08T04:11:14Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "open": [
+                  {
+                    "text": "The plan's stage table builds ProjectWorkspace.write(sample: SampleProject) and its test in the stage module and creates SampleProject.kt in the stage samples; the module stage cannot compile without the type, so a part of SampleProject.kt arrives one stage early.",
+                    "raised": "implementation-stage module",
+                    "ref": "plan.md section 7",
+                    "shownOpen": "2026-12-08T02:14:08Z"
+                  }
+                ],
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-08",
+                    "at": "2026-12-08T05:18:13Z",
+                    "findings": {
+                      "test": 14,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 10,
+                      "other": 5
+                    },
+                    "route": "re-plan-then-remediation",
+                    "note": "Changes requested on 15 findings, 14 on the tests and 1 on the code, 10 of them minor. They touch seven Rows: the `test-harness` module, the harness's component tests, the nested-build smoke test, the sample projects and the plugin source, the workspace and nested builds, the report readers, and the throwaway signing key. Nine findings are untested branches and boundary paths, and one is a path check missing from two functions of the sample project. Five ask for a gating set and a deterministic set in the module, security tests in its nonfunctional set, and another shape for the component tests on real files and for the listener's test. The test check ran every test and all 252 passed: 152 in `test-harness` (129 component, 19 integration, 4 nonfunctional) and 100 in `build-logic` (33 gating, 57 component, 10 deterministic). The plan is re-passed on those five, the four fixes the re-pass cannot change are made beside it, then come the fixes that follow the re-pass, then Quality Review 2.",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/4-test-harness/ca070e8d/tests/index.html"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-08T14:55:32Z",
+                "ended": "2026-12-08T16:49:43Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-08T14:55:32Z",
+                  "note": "Quality Review 2: running"
+                },
+                "detail": "Quality Review 2 running.",
+                "open": [
+                  {
+                    "text": "The plan's stage table builds ProjectWorkspace.write(sample: SampleProject) and its test in the stage module and creates SampleProject.kt in the stage samples; the module stage cannot compile without the type, so a part of SampleProject.kt arrives one stage early.",
+                    "raised": "implementation-stage module",
+                    "ref": "plan.md section 7",
+                    "shownOpen": "2026-12-08T02:14:08Z"
+                  },
+                  {
+                    "text": "The as-built record's second and third deviations, and its sentence that the smoke test has five cases beside the plan's, were written before the plan held those tests. Its walkthrough of the test-set instructions and its first-run check were run before this stage and are marked so. The record is reconciled with the revised plan when the change is documented.",
+                    "raised": "implementation-stage sets",
+                    "ref": "final-implementation.md",
+                    "shownOpen": "2026-12-08T14:45:12Z"
+                  }
+                ],
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-08",
+                    "at": "2026-12-08T16:49:43Z",
+                    "findings": {
+                      "test": 8,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 5,
+                      "other": 3
+                    },
+                    "route": "re-plan-then-remediation",
+                    "note": "Changes requested on 8 findings, all on the tests, 5 of them minor; the code check found nothing, and the fifteen findings of Quality Review 1 are closed. They touch six Rows: the workspace and nested builds, the harness's component tests, the throwaway signing key, the nested-build smoke test, the report readers, and the sample projects and the plugin source. Five findings are documented behaviours with no assertion and parts of the generated settings text that no nested build reads. Three need a decision in the plan: no test can reach the failure on a workspace name already in use, the component tests of the throwaway key read the wall clock, and three deterministic classes render a file repository through a look at the file system. The test check ran every test and all 302 passed: 201 in `test-harness` (16 gating, 79 component, 25 integration, 70 deterministic, 11 nonfunctional) and 101 in `build-logic` (34 gating, 57 component, 10 deterministic). The plan is re-passed on all eight, then the fixes are made, then Quality Review 3.",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/4-test-harness/949b5d33/tests/index.html"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-08T22:43:54Z",
+                "ended": "2026-12-09T00:35:44Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-08T22:43:54Z",
+                  "note": "Quality Review 3: running"
+                },
+                "detail": "Quality Review 3 running.",
+                "open": [
+                  {
+                    "text": "The plan's stage table builds ProjectWorkspace.write(sample: SampleProject) and its test in the stage module and creates SampleProject.kt in the stage samples; the module stage cannot compile without the type, so a part of SampleProject.kt arrives one stage early.",
+                    "raised": "implementation-stage module",
+                    "ref": "plan.md section 7",
+                    "shownOpen": "2026-12-08T02:14:08Z"
+                  },
+                  {
+                    "text": "The as-built record's second and third deviations, and its sentence that the smoke test has five cases beside the plan's, were written before the plan held those tests. Its walkthrough of the test-set instructions and its first-run check were run before this stage and are marked so. The record is reconciled with the revised plan when the change is documented.",
+                    "raised": "implementation-stage sets",
+                    "ref": "final-implementation.md",
+                    "shownOpen": "2026-12-08T14:45:12Z"
+                  }
+                ],
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-09",
+                    "at": "2026-12-09T00:35:44Z",
+                    "findings": {
+                      "test": 4,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 6,
+                      "other": 0
+                    },
+                    "note": "Changes requested on 6 findings, 4 on the tests and 2 on the code, all of them minor; every finding of Quality Review 2 is closed. They touch three Rows: the workspace and nested builds, the sample projects and the plugin source, and the harness's component tests. In the code, closing a workspace leaves a read-only file on Windows, and a multi-project sample accepts a module named `buildSrc`. In the tests, the shared log recorder of the tests has no test of its own, and three documented behaviours have neither a case nor an entry among the checks that are not automated. The test check ran every test and all 385 passed: 284 in `test-harness` (16 gating, 120 component, 31 integration, 90 deterministic, 27 nonfunctional) and 101 in `build-logic` (34 gating, 57 component, 10 deterministic).",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/4-test-harness/dda89436/tests/index.html"
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-08T05:18:13Z",
+                "ended": "2026-12-08T14:10:30Z",
+                "endedBy": "halted",
+                "to": "remediation",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-08T05:31:43Z",
+                  "note": "1 of 3 sub-steps done; the next current"
+                },
+                "detail": "The four fixes the plan's re-pass does not change are made. A gating test pins the root settings' included projects to test-harness alone. The smoke test has five more cases: the nested build's Gradle user home is the TestKit directory the system property names; run returns the result of a failing and of a passing build; build on a failing build throws TestKit's UnexpectedBuildFailure; a multi-line value written with withGradleProperty and asPropertyValue is the property the build reads; and a two-module sample builds with both projects in the result. build-logic's 101 tests and the 24 integration tests pass, and the build passes.",
+                "open": [
+                  {
+                    "text": "The plan's stage table builds ProjectWorkspace.write(sample: SampleProject) and its test in the stage module and creates SampleProject.kt in the stage samples; the module stage cannot compile without the type, so a part of SampleProject.kt arrives one stage early.",
+                    "raised": "implementation-stage module",
+                    "ref": "plan.md section 7",
+                    "shownOpen": "2026-12-08T02:14:08Z"
+                  },
+                  {
+                    "text": "The plan's sections 6.8 and 9 give the smoke test eight cases and its section 7 no gating test of the included projects. The build now holds thirteen cases, with two more samples and a Gradle user home line in the producer's script, and that gating test. The as-built record logs them as deviations until the plan holds them.",
+                    "raised": "implementation-stage",
+                    "ref": "final-implementation.md",
+                    "shownOpen": "2026-12-08T05:31:43Z"
+                  }
+                ],
+                "remediation": {
+                  "pass": 1,
+                  "route": "re-plan-then-remediation",
+                  "steps": [
+                    {
+                      "name": "Plan re-pass",
+                      "state": "current",
+                      "started": "2026-12-08T05:18:13Z"
+                    },
+                    {
+                      "name": "The gating test of the include and three integration cases of the smoke test",
+                      "state": "done",
+                      "started": "2026-12-08T05:18:13Z",
+                      "finished": "2026-12-08T05:31:43Z",
+                      "report": "The four fixes the plan's re-pass does not change are made. A gating test pins the root settings' included projects to test-harness alone. The smoke test has five more cases: the nested build's Gradle user home is the TestKit directory the system property names; run returns the result of a failing and of a passing build; build on a failing build throws TestKit's UnexpectedBuildFailure; a multi-line value written with withGradleProperty and asPropertyValue is the property the build reads; and a two-module sample builds with both projects in the result. build-logic's 101 tests and the 24 integration tests pass, and the build passes."
+                    },
+                    {
+                      "name": "The fixes that follow the plan re-pass",
+                      "state": "todo"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-08",
+                    "at": "2026-12-08T05:18:13Z",
+                    "findings": {
+                      "test": 14,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 10,
+                      "other": 5
+                    },
+                    "route": "re-plan-then-remediation",
+                    "note": "Changes requested on 15 findings, 14 on the tests and 1 on the code, 10 of them minor. They touch seven Rows: the `test-harness` module, the harness's component tests, the nested-build smoke test, the sample projects and the plugin source, the workspace and nested builds, the report readers, and the throwaway signing key. Nine findings are untested branches and boundary paths, and one is a path check missing from two functions of the sample project. Five ask for a gating set and a deterministic set in the module, security tests in its nonfunctional set, and another shape for the component tests on real files and for the listener's test. The test check ran every test and all 252 passed: 152 in `test-harness` (129 component, 19 integration, 4 nonfunctional) and 100 in `build-logic` (33 gating, 57 component, 10 deterministic). The plan is re-passed on those five, the four fixes the re-pass cannot change are made beside it, then come the fixes that follow the re-pass, then Quality Review 2.",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/4-test-harness/ca070e8d/tests/index.html"
+                  }
+                ],
+                "held": true,
+                "asked": [
+                  {
+                    "text": "May the harness's component tests keep working on real files in a temporary directory the test creates itself? Eight component classes do, the review's rubric counts a real file as an external interface, and the landed component tests of build-logic use such directories too. The four other findings that change the plan are settled without it.",
+                    "options": [
+                      "a. Yes: a test's own temporary directory counts as part of the isolated unit, and the eight classes stay in the component set",
+                      "b. No: real files are an external interface, so parsing is separated from file access in the readers, about 33 parsing cases move to the deterministic set and about 30 file cases move to the integration set, off check"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-08T14:10:30Z",
+                    "answered": "2026-12-08T14:10:30Z"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-08T14:10:30Z",
+                "ended": "2026-12-08T14:55:32Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-08T14:45:12Z",
+                  "note": "3 of 3 sub-steps done"
+                },
+                "detail": "Stage Test sets and security controls is built. The module declares the gating, component, deterministic, integration and nonfunctional sets, and each test is in the set whose definition it meets: three gating classes, nine deterministic classes holding the pure cases moved out of the component set with fourteen new ones, and five nonfunctional classes for the security controls. NestedBuild takes the environment a nested build starts from; a workspace is named at random and a name in use fails; every path a sample holds stays inside its workspace; the launcher session listener has a constructor for its bind; the smoke test shows buildAndFail throwing on a passing build; and the README, CONTRIBUTING and the CHANGELOG name the sets. The build passes with the 165 gating, component and deterministic tests, the 11 nonfunctional tests and the 25 integration tests pass, and no result holds an slf4j error. A project property planted in the test JVM's environment does not reach a nested build, and the same build reads it when its variable is passed to it.",
+                "open": [
+                  {
+                    "text": "The plan's stage table builds ProjectWorkspace.write(sample: SampleProject) and its test in the stage module and creates SampleProject.kt in the stage samples; the module stage cannot compile without the type, so a part of SampleProject.kt arrives one stage early.",
+                    "raised": "implementation-stage module",
+                    "ref": "plan.md section 7",
+                    "shownOpen": "2026-12-08T02:14:08Z"
+                  },
+                  {
+                    "text": "The as-built record's second and third deviations, and its sentence that the smoke test has five cases beside the plan's, were written before the plan held those tests. Its walkthrough of the test-set instructions and its first-run check were run before this stage and are marked so. The record is reconciled with the revised plan when the change is documented.",
+                    "raised": "implementation-stage sets",
+                    "ref": "final-implementation.md",
+                    "shownOpen": "2026-12-08T14:45:12Z"
+                  }
+                ],
+                "remediation": {
+                  "pass": 1,
+                  "route": "re-plan-then-remediation",
+                  "steps": [
+                    {
+                      "name": "Plan re-pass",
+                      "state": "done",
+                      "started": "2026-12-08T05:18:13Z",
+                      "finished": "2026-12-08T14:23:18Z",
+                      "report": "The plan is revised after the review. A new last stage, Test sets and security controls, declares the gating and deterministic sets and puts each of the module's tests in the set whose definition it meets; gives NestedBuild the environment a nested build starts from; names workspaces at random, a name in use failing; keeps every path a sample holds inside its workspace; adds nonfunctional tests of the security controls and one more case to the smoke test; and names the sets in the README, CONTRIBUTING and the CHANGELOG. The component tests keep working on the test's own temporary directories, which the plan now states with its reason. The plan also holds the gating test of the included projects and the smoke-test cases built beside the re-pass. The replaced plan is kept under superseded."
+                    },
+                    {
+                      "name": "The gating test of the include and three integration cases of the smoke test",
+                      "state": "done",
+                      "started": "2026-12-08T05:18:13Z",
+                      "finished": "2026-12-08T05:31:43Z",
+                      "report": "The four fixes the plan's re-pass does not change are made. A gating test pins the root settings' included projects to test-harness alone. The smoke test has five more cases: the nested build's Gradle user home is the TestKit directory the system property names; run returns the result of a failing and of a passing build; build on a failing build throws TestKit's UnexpectedBuildFailure; a multi-line value written with withGradleProperty and asPropertyValue is the property the build reads; and a two-module sample builds with both projects in the result. build-logic's 101 tests and the 24 integration tests pass, and the build passes."
+                    },
+                    {
+                      "name": "The fixes that follow the plan re-pass",
+                      "state": "done",
+                      "started": "2026-12-08T14:23:18Z",
+                      "finished": "2026-12-08T14:45:12Z",
+                      "report": "Stage Test sets and security controls is built. The module declares the gating, component, deterministic, integration and nonfunctional sets, and each test is in the set whose definition it meets: three gating classes, nine deterministic classes holding the pure cases moved out of the component set with fourteen new ones, and five nonfunctional classes for the security controls. NestedBuild takes the environment a nested build starts from; a workspace is named at random and a name in use fails; every path a sample holds stays inside its workspace; the launcher session listener has a constructor for its bind; the smoke test shows buildAndFail throwing on a passing build; and the README, CONTRIBUTING and the CHANGELOG name the sets. The build passes with the 165 gating, component and deterministic tests, the 11 nonfunctional tests and the 25 integration tests pass, and no result holds an slf4j error. A project property planted in the test JVM's environment does not reach a nested build, and the same build reads it when its variable is passed to it."
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-08",
+                    "at": "2026-12-08T05:18:13Z",
+                    "findings": {
+                      "test": 14,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 10,
+                      "other": 5
+                    },
+                    "route": "re-plan-then-remediation",
+                    "note": "Changes requested on 15 findings, 14 on the tests and 1 on the code, 10 of them minor. They touch seven Rows: the `test-harness` module, the harness's component tests, the nested-build smoke test, the sample projects and the plugin source, the workspace and nested builds, the report readers, and the throwaway signing key. Nine findings are untested branches and boundary paths, and one is a path check missing from two functions of the sample project. Five ask for a gating set and a deterministic set in the module, security tests in its nonfunctional set, and another shape for the component tests on real files and for the listener's test. The test check ran every test and all 252 passed: 152 in `test-harness` (129 component, 19 integration, 4 nonfunctional) and 100 in `build-logic` (33 gating, 57 component, 10 deterministic). The plan is re-passed on those five, the four fixes the re-pass cannot change are made beside it, then come the fixes that follow the re-pass, then Quality Review 2.",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/4-test-harness/ca070e8d/tests/index.html"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-08T16:49:43Z",
+                "ended": "2026-12-08T22:43:54Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-08T22:41:23Z",
+                  "note": "3 of 3 sub-steps done"
+                },
+                "detail": "Stage Seams and coverage is built. Every input from outside a test of the harness is one the test gives: ProjectWorkspace.create takes the random source of a workspace's name, ThrowawayPgpKey.generate takes the key's creation time and its random source, and a FileRepository holds the URL it is given, or takes it from a directory once, when it is made. Closing a workspace deletes it without following a link, a sample refuses a path segment Windows keeps for a device and a module name that ends with a dot, every runner is out of TestKit's debug mode, and a resolution report needs at least one configuration. Each documented branch, text form and log line of the harness and of its test support has a case. The nonfunctional tests show the repository controls, the environment scrub and the report script under the configuration cache in nested builds. The smoke test has nineteen methods, among them a source over two repositories, a plugin version taken from the settings, every shape of module name a sample accepts and a report that runs after the jar it resolves. gatingTest and test take the set folders of the test sources as an input, empty folders counted: with an empty set folder added the gating tests run and fail, and with it removed they run and pass. The build passes with the 226 gating, component and deterministic tests, and the 31 integration tests and the 27 nonfunctional tests pass. With the TestKit home filled the two nested-build tasks took 1 minute 35 seconds and 58 seconds, which puts a first run at about 2 minutes 42 seconds, within the two to three minutes the README and CONTRIBUTING give.",
+                "open": [
+                  {
+                    "text": "The plan's stage table builds ProjectWorkspace.write(sample: SampleProject) and its test in the stage module and creates SampleProject.kt in the stage samples; the module stage cannot compile without the type, so a part of SampleProject.kt arrives one stage early.",
+                    "raised": "implementation-stage module",
+                    "ref": "plan.md section 7",
+                    "shownOpen": "2026-12-08T02:14:08Z"
+                  },
+                  {
+                    "text": "The as-built record's second and third deviations, and its sentence that the smoke test has five cases beside the plan's, were written before the plan held those tests. Its walkthrough of the test-set instructions and its first-run check were run before this stage and are marked so. The record is reconciled with the revised plan when the change is documented.",
+                    "raised": "implementation-stage sets",
+                    "ref": "final-implementation.md",
+                    "shownOpen": "2026-12-08T14:45:12Z"
+                  }
+                ],
+                "remediation": {
+                  "pass": 2,
+                  "route": "re-plan-then-remediation",
+                  "steps": [
+                    {
+                      "name": "Second plan re-pass",
+                      "state": "done",
+                      "started": "2026-12-08T16:49:43Z",
+                      "finished": "2026-12-08T20:16:22Z",
+                      "report": "The plan is revised a second time after the review. A new last stage, Seams and coverage, gives the harness the inputs its tests could not fix: ProjectWorkspace.create takes a random source, ThrowawayPgpKey.generate takes the key's creation time and its random source, and a FileRepository holds the URL it is given or takes from a directory when it is made. Closing a workspace deletes it without following a link inside it, a sample refuses a path segment Windows keeps for a device and a module name that ends with a dot, every runner is kept out of TestKit's debug mode, and a resolution report needs at least one configuration. The stage adds a case for each documented branch, text form and log line of the harness and of its test support, nonfunctional tests of the repository controls, the environment scrub and the report under the configuration cache in real nested builds, and five more methods in the smoke test. The replaced plan is kept under superseded."
+                    },
+                    {
+                      "name": "The fixes that follow the second plan re-pass",
+                      "state": "done",
+                      "started": "2026-12-08T20:16:22Z",
+                      "finished": "2026-12-08T22:41:23Z",
+                      "report": "Stage Seams and coverage is built. Every input from outside a test of the harness is one the test gives: ProjectWorkspace.create takes the random source of a workspace's name, ThrowawayPgpKey.generate takes the key's creation time and its random source, and a FileRepository holds the URL it is given, or takes it from a directory once, when it is made. Closing a workspace deletes it without following a link, a sample refuses a path segment Windows keeps for a device and a module name that ends with a dot, every runner is out of TestKit's debug mode, and a resolution report needs at least one configuration. Each documented branch, text form and log line of the harness and of its test support has a case. The nonfunctional tests show the repository controls, the environment scrub and the report script under the configuration cache in nested builds. The smoke test has nineteen methods, among them a source over two repositories, a plugin version taken from the settings, every shape of module name a sample accepts and a report that runs after the jar it resolves. gatingTest and test take the set folders of the test sources as an input, empty folders counted: with an empty set folder added the gating tests run and fail, and with it removed they run and pass. The build passes with the 226 gating, component and deterministic tests, and the 31 integration tests and the 27 nonfunctional tests pass. With the TestKit home filled the two nested-build tasks took 1 minute 35 seconds and 58 seconds, which puts a first run at about 2 minutes 42 seconds, within the two to three minutes the README and CONTRIBUTING give."
+                    },
+                    {
+                      "name": "The details of the stage the plan gives in prose",
+                      "state": "done",
+                      "started": "2026-12-08T21:10:01Z",
+                      "finished": "2026-12-08T22:17:55Z",
+                      "report": "The plan now gives every declaration, test case, KDoc and comment of the stage as its text, the seven open details among them. The gating tasks count an empty set folder as an input, since a directory input leaves empty folders out unless told otherwise, and the hand check of that input is four runs: up to date, failing on an added empty folder, passing once it is removed, and up to date again. The stage gains a step for the KDoc of the scrub's deterministic test, after the step on the runners and the report. The plan also states how the first run's two to three minutes are derived from the measured times, to be checked when the stage's outcome is recorded. The replaced plan is kept under superseded. The open steps are finished from the plan as it now stands."
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-08",
+                    "at": "2026-12-08T16:49:43Z",
+                    "findings": {
+                      "test": 8,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 5,
+                      "other": 3
+                    },
+                    "route": "re-plan-then-remediation",
+                    "note": "Changes requested on 8 findings, all on the tests, 5 of them minor; the code check found nothing, and the fifteen findings of Quality Review 1 are closed. They touch six Rows: the workspace and nested builds, the harness's component tests, the throwaway signing key, the nested-build smoke test, the report readers, and the sample projects and the plugin source. Five findings are documented behaviours with no assertion and parts of the generated settings text that no nested build reads. Three need a decision in the plan: no test can reach the failure on a workspace name already in use, the component tests of the throwaway key read the wall clock, and three deterministic classes render a file repository through a look at the file system. The test check ran every test and all 302 passed: 201 in `test-harness` (16 gating, 79 component, 25 integration, 70 deterministic, 11 nonfunctional) and 101 in `build-logic` (34 gating, 57 component, 10 deterministic). The plan is re-passed on all eight, then the fixes are made, then Quality Review 3.",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/4-test-harness/949b5d33/tests/index.html"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-09T00:35:44Z",
+                "ended": "2026-12-09T00:45:08Z",
+                "endedBy": "halted",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-09T00:35:44Z",
+                  "note": "Quality Review 3: changes-requested"
+                },
+                "detail": "Quality Review 3: changes requested, 6 findings (6 minor; 4 test, 2 code).",
+                "open": [
+                  {
+                    "text": "The plan's stage table builds ProjectWorkspace.write(sample: SampleProject) and its test in the stage module and creates SampleProject.kt in the stage samples; the module stage cannot compile without the type, so a part of SampleProject.kt arrives one stage early.",
+                    "raised": "implementation-stage module",
+                    "ref": "plan.md section 7",
+                    "shownOpen": "2026-12-08T02:14:08Z"
+                  },
+                  {
+                    "text": "The as-built record's second and third deviations, and its sentence that the smoke test has five cases beside the plan's, were written before the plan held those tests. Its walkthrough of the test-set instructions and its first-run check were run before this stage and are marked so. The record is reconciled with the revised plan when the change is documented.",
+                    "raised": "implementation-stage sets",
+                    "ref": "final-implementation.md",
+                    "shownOpen": "2026-12-08T14:45:12Z"
+                  }
+                ],
+                "remediation": {
+                  "pass": 3
+                },
+                "qa": [
+                  {
+                    "note": "Changes requested on 6 findings, 4 on the tests and 2 on the code, all of them minor; every finding of Quality Review 2 is closed. They touch three Rows: the workspace and nested builds, the sample projects and the plugin source, and the harness's component tests. In the code, closing a workspace leaves a read-only file on Windows, and a multi-project sample accepts a module named `buildSrc`. In the tests, the shared log recorder of the tests has no test of its own, and three documented behaviours have neither a case nor an entry among the checks that are not automated. The test check ran every test and all 385 passed: 284 in `test-harness` (16 gating, 120 component, 31 integration, 90 deterministic, 27 nonfunctional) and 101 in `build-logic` (34 gating, 57 component, 10 deterministic).",
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-09",
+                    "at": "2026-12-09T00:35:44Z",
+                    "findings": {
+                      "test": 4,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 6,
+                      "other": 0
+                    },
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/4-test-harness/dda89436/tests/index.html"
+                  }
+                ],
+                "held": true,
+                "asked": [
+                  {
+                    "text": "The third quality review, the last one allowed, asked for changes: six small findings, with all 385 tests passing and every finding of the second review closed. Two are defects in the code, and fixing them changes what the code does: closing a workspace leaves a read-only file behind on Windows, and a multi-project sample accepts a module named buildSrc, which Gradle refuses as a project name. Four are in the tests: the log recorder the tests share has no test of its own, a multi-project sample's gradle.properties text is given by no test, and two documented behaviours have neither a test nor an entry among the checks that are not automated. How does the run go on?",
+                    "options": [
+                      "a. All six are fixed, the plan corrected first where its own text is wrong, and the change is documented and landed with no further review",
+                      "b. All six are fixed in the same way, then one more review reads the fixes before the change is documented and landed",
+                      "c. The four test findings are fixed now; the two code defects stay, recorded as known gaps and follow-ups; then the change is documented and landed",
+                      "d. The work stops here as it stands: built, uncommitted, on its branch"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-09T00:45:08Z",
+                    "answered": "2026-12-13T04:01:33Z"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-13T04:01:33Z",
+                "ended": "2026-12-13T04:54:25Z",
+                "endedBy": "document",
+                "to": "document",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-13T04:54:04Z",
+                  "note": "3 of 3 sub-steps done"
+                },
+                "detail": "All six findings are fixed as the plan now says, with no deviation. Every test set passes: 292 tests in test-harness and 101 in build-logic.",
+                "open": [
+                  {
+                    "text": "The plan's stage table builds ProjectWorkspace.write(sample: SampleProject) and its test in the stage module and creates SampleProject.kt in the stage samples; the module stage cannot compile without the type, so a part of SampleProject.kt arrives one stage early.",
+                    "raised": "implementation-stage module",
+                    "ref": "plan.md section 7",
+                    "shownOpen": "2026-12-08T02:14:08Z"
+                  },
+                  {
+                    "text": "The as-built record's second and third deviations, and its sentence that the smoke test has five cases beside the plan's, were written before the plan held those tests. Its walkthrough of the test-set instructions and its first-run check were run before this stage and are marked so. The record is reconciled with the revised plan when the change is documented.",
+                    "raised": "implementation-stage sets",
+                    "ref": "final-implementation.md",
+                    "shownOpen": "2026-12-08T14:45:12Z"
+                  }
+                ],
+                "remediation": {
+                  "pass": 3,
+                  "route": "on-the-spot",
+                  "steps": [
+                    {
+                      "name": "The plan corrected for the six findings",
+                      "state": "done",
+                      "started": "2026-12-13T04:04:58Z",
+                      "finished": "2026-12-13T04:47:47Z",
+                      "report": "The plan now gives the text of every fix. Closing a workspace takes the read-only mark off an entry Windows refuses to delete and tries again, never through a link. A multi-project sample refuses the module name buildSrc in any case, since a file system that ignores case makes such a module the build logic as well. The log recorder of the tests gets a test of its own."
+                    },
+                    {
+                      "name": "The six fixes",
+                      "state": "done",
+                      "started": "2026-12-13T04:47:47Z",
+                      "finished": "2026-12-13T04:54:04Z",
+                      "report": "All six findings are fixed as the plan now says, with no deviation. Every test set passes: 292 tests in test-harness and 101 in build-logic."
+                    },
+                    {
+                      "name": "Every test set run again",
+                      "state": "done",
+                      "finished": "2026-12-13T04:54:04Z",
+                      "report": "All six findings are fixed as the plan now says, with no deviation. Every test set passes: 292 tests in test-harness and 101 in build-logic."
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "note": "Changes requested on 6 findings, 4 on the tests and 2 on the code, all of them minor; every finding of Quality Review 2 is closed. They touch three Rows: the workspace and nested builds, the sample projects and the plugin source, and the harness's component tests. In the code, closing a workspace leaves a read-only file on Windows, and a multi-project sample accepts a module named `buildSrc`. In the tests, the shared log recorder of the tests has no test of its own, and three documented behaviours have neither a case nor an entry among the checks that are not automated. The test check ran every test and all 385 passed: 284 in `test-harness` (16 gating, 120 component, 31 integration, 90 deterministic, 27 nonfunctional) and 101 in `build-logic` (34 gating, 57 component, 10 deterministic).",
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-09",
+                    "at": "2026-12-09T00:35:44Z",
+                    "findings": {
+                      "test": 4,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 6,
+                      "other": 0
+                    },
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/4-test-harness/dda89436/tests/index.html",
+                    "route": "on-the-spot"
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "module": "The `test-harness` module",
+            "workspace-nested-build": "The workspace and nested builds",
+            "sample-project-plugin-source": "Sample projects and the plugin source",
+            "nested-jdk": "The nested build's JDK 21",
+            "report-readers": "The report readers",
+            "throwaway-key": "The throwaway signing key",
+            "build-logic-wording": "`build-logic`'s two wording fixes",
+            "component-tests": "The harness's component tests",
+            "smoke-test": "The nested-build smoke test",
+            "convention-samples": "`build-logic`'s conventions under nested-build test",
+            "readme-changelog": "The README and CHANGELOG",
+            "contributing": "`CONTRIBUTING.md` and its test-set walkthrough"
+          },
+          "recon": {
+            "interview": {
+              "reconstructed": true,
+              "ended": null,
+              "trail": [],
+              "milestones": []
+            }
+          }
+        },
+        "tests": {
+          "base": "main",
+          "updated": "2026-12-09T00:35:44Z",
+          "added": [
+            {
+              "class": "ProjectWorkspaceComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ProjectWorkspaceComponentTest.kt",
+              "tests": 22,
+              "stage": "Quality Review 3 fixes",
+              "rows": [
+                "workspace-nested-build",
+                "component-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 21,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "NestedBuildComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/NestedBuildComponentTest.kt",
+              "tests": 9,
+              "stage": "coverage",
+              "rows": [
+                "workspace-nested-build",
+                "component-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "TestReportsComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/TestReportsComponentTest.kt",
+              "tests": 11,
+              "stage": "coverage",
+              "rows": [
+                "report-readers",
+                "component-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "ModuleMetadataComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ModuleMetadataComponentTest.kt",
+              "tests": 23,
+              "stage": "coverage",
+              "rows": [
+                "report-readers",
+                "component-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 23,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "JarClassesComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/JarClassesComponentTest.kt",
+              "tests": 7,
+              "stage": "coverage",
+              "rows": [
+                "report-readers",
+                "component-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "PomFileComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/PomFileComponentTest.kt",
+              "tests": 12,
+              "stage": "coverage",
+              "rows": [
+                "report-readers",
+                "component-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "ResolutionReportComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ResolutionReportComponentTest.kt",
+              "tests": 10,
+              "stage": "coverage",
+              "rows": [
+                "report-readers",
+                "component-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "ThrowawayPgpKeyComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ThrowawayPgpKeyComponentTest.kt",
+              "tests": 9,
+              "stage": "coverage",
+              "rows": [
+                "throwaway-key",
+                "component-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "NestedBuildSmokeIntegrationTest",
+              "module": "test-harness",
+              "testSet": "integration",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt",
+              "tests": 19,
+              "stage": "coverage",
+              "rows": [
+                "smoke-test",
+                "nested-jdk"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 19,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "BuildLogicSourceComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/BuildLogicSourceComponentTest.kt",
+              "tests": 7,
+              "stage": "coverage",
+              "rows": [
+                "convention-samples",
+                "component-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "KotlinModuleConventionsIntegrationTest",
+              "module": "test-harness",
+              "testSet": "integration",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/KotlinModuleConventionsIntegrationTest.kt",
+              "tests": 5,
+              "stage": "coverage",
+              "rows": [
+                "convention-samples"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "PluginModuleConventionsIntegrationTest",
+              "module": "test-harness",
+              "testSet": "integration",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/PluginModuleConventionsIntegrationTest.kt",
+              "tests": 7,
+              "stage": "coverage",
+              "rows": [
+                "convention-samples"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "ConfigurationCacheNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/buildlogic/ConfigurationCacheNonFunctionalTest.kt",
+              "tests": 4,
+              "stage": "conventions",
+              "rows": [
+                "convention-samples"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "LogbackProviderSessionListenerComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/harness/LogbackProviderSessionListenerComponentTest.kt",
+              "tests": 6,
+              "stage": "coverage",
+              "rows": [
+                "module",
+                "component-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "BuildSupportGatingTest",
+              "module": "test-harness",
+              "testSet": "gating",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/build/BuildSupportGatingTest.kt",
+              "tests": 12,
+              "rows": [
+                "component-tests",
+                "module"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "LogbackProviderSessionListenerGatingTest",
+              "module": "test-harness",
+              "testSet": "gating",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/LogbackProviderSessionListenerGatingTest.kt",
+              "tests": 3,
+              "rows": [
+                "module",
+                "component-tests"
+              ],
+              "stage": "sets",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "TestSetsGatingTest",
+              "module": "test-harness",
+              "testSet": "gating",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/TestSetsGatingTest.kt",
+              "tests": 1,
+              "rows": [
+                "component-tests",
+                "module"
+              ],
+              "stage": "sets",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "KotlinTextDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/KotlinTextDeterministicTest.kt",
+              "tests": 8,
+              "rows": [
+                "component-tests",
+                "sample-project-plugin-source"
+              ],
+              "stage": "sets",
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "FileRepositoryDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/FileRepositoryDeterministicTest.kt",
+              "tests": 5,
+              "rows": [
+                "component-tests",
+                "sample-project-plugin-source"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "PluginSourceDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/PluginSourceDeterministicTest.kt",
+              "tests": 14,
+              "rows": [
+                "component-tests",
+                "sample-project-plugin-source"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "SampleProjectDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/SampleProjectDeterministicTest.kt",
+              "tests": 42,
+              "rows": [
+                "component-tests",
+                "sample-project-plugin-source"
+              ],
+              "stage": "Quality Review 3 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 41,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "NestedBuildDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/NestedBuildDeterministicTest.kt",
+              "tests": 3,
+              "rows": [
+                "component-tests",
+                "workspace-nested-build"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "ThrowawayPgpKeyDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/ThrowawayPgpKeyDeterministicTest.kt",
+              "tests": 2,
+              "rows": [
+                "component-tests",
+                "throwaway-key"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "ResolutionReportDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/ResolutionReportDeterministicTest.kt",
+              "tests": 5,
+              "rows": [
+                "component-tests",
+                "report-readers"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "ModuleMetadataDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/ModuleMetadataDeterministicTest.kt",
+              "tests": 4,
+              "rows": [
+                "component-tests",
+                "report-readers"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "PomFileDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/PomFileDeterministicTest.kt",
+              "tests": 1,
+              "rows": [
+                "component-tests",
+                "report-readers"
+              ],
+              "stage": "sets",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "NestedBuildNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/NestedBuildNonFunctionalTest.kt",
+              "tests": 6,
+              "rows": [
+                "workspace-nested-build",
+                "module"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "ThrowawayPgpKeyNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/ThrowawayPgpKeyNonFunctionalTest.kt",
+              "tests": 3,
+              "rows": [
+                "throwaway-key"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "PomFileNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/PomFileNonFunctionalTest.kt",
+              "tests": 1,
+              "rows": [
+                "report-readers"
+              ],
+              "stage": "sets",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "TestReportsNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/TestReportsNonFunctionalTest.kt",
+              "tests": 2,
+              "rows": [
+                "report-readers"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "SampleProjectNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/SampleProjectNonFunctionalTest.kt",
+              "tests": 4,
+              "rows": [
+                "sample-project-plugin-source"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "FileRepositoryComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/FileRepositoryComponentTest.kt",
+              "tests": 3,
+              "rows": [
+                "sample-project-plugin-source",
+                "component-tests"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "PublishedFilesComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/harness/PublishedFilesComponentTest.kt",
+              "tests": 2,
+              "rows": [
+                "smoke-test",
+                "component-tests",
+                "convention-samples"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "ConventionSamplesDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/ConventionSamplesDeterministicTest.kt",
+              "tests": 5,
+              "rows": [
+                "component-tests",
+                "convention-samples"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "PublishedFilesDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/harness/PublishedFilesDeterministicTest.kt",
+              "tests": 2,
+              "rows": [
+                "component-tests",
+                "smoke-test",
+                "convention-samples"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "PluginSourceNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/PluginSourceNonFunctionalTest.kt",
+              "tests": 2,
+              "rows": [
+                "sample-project-plugin-source"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "ProjectWorkspaceNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/ProjectWorkspaceNonFunctionalTest.kt",
+              "tests": 1,
+              "rows": [
+                "workspace-nested-build"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "ResolutionReportNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/ResolutionReportNonFunctionalTest.kt",
+              "tests": 4,
+              "rows": [
+                "report-readers"
+              ],
+              "stage": "coverage",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "HarnessLogsComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/harness/HarnessLogsComponentTest.kt",
+              "tests": 6,
+              "stage": "Quality Review 3 fixes",
+              "rows": [
+                "component-tests"
+              ]
+            }
+          ],
+          "amended": [
+            {
+              "class": "CatalogsGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/CatalogsGatingTest.kt",
+              "tests": 7,
+              "stage": "module",
+              "rows": [
+                "module"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "PublicationConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PublicationConventionComponentTest.kt",
+              "tests": 22,
+              "stage": "wording",
+              "rows": [
+                "build-logic-wording"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 22,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "RootBuildFilesGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+              "tests": 13,
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              },
+              "rows": [
+                "module"
+              ],
+              "stage": "Quality Review 1 fixes"
+            }
+          ],
+          "relevant": [
+            {
+              "class": "KotlinJvmConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/KotlinJvmConventionComponentTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "NestedBuildTestsConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/NestedBuildTestsConventionComponentTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "PluginModuleConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PluginModuleConventionComponentTest.kt",
+              "tests": 10,
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "TestEnvironmentComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/TestEnvironmentComponentTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "TestSetsConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/TestSetsConventionComponentTest.kt",
+              "tests": 14,
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "TestSetDeterministicTest",
+              "module": "build-logic",
+              "testSet": "deterministic",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/TestSetDeterministicTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "TestSetSelectionDeterministicTest",
+              "module": "build-logic",
+              "testSet": "deterministic",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/TestSetSelectionDeterministicTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "BrandingGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/BrandingGatingTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "ConventionIdsGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionIdsGatingTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "ConventionsApplyGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionsApplyGatingTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            },
+            {
+              "class": "TestEnvironmentGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/TestEnvironmentGatingTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-09T00:35:44Z"
+              }
+            }
+          ],
+          "rowNames": {
+            "module": "The `test-harness` module",
+            "workspace-nested-build": "The workspace and nested builds",
+            "sample-project-plugin-source": "Sample projects and the plugin source",
+            "nested-jdk": "The nested build's JDK 21",
+            "report-readers": "The report readers",
+            "throwaway-key": "The throwaway signing key",
+            "build-logic-wording": "`build-logic`'s two wording fixes",
+            "component-tests": "The harness's component tests",
+            "smoke-test": "The nested-build smoke test",
+            "convention-samples": "`build-logic`'s conventions under nested-build test"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "plan",
+              "label": "Plan · visit 1",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-08T00:13:43Z",
+              "to": "2026-12-08T00:39:25Z",
+              "ms": 1542000
+            },
+            {
+              "step": "plan",
+              "label": "Plan · visit 2",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-08T00:42:08Z",
+              "to": "2026-12-08T00:44:17Z",
+              "ms": 129000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 50,
+              "from": "2026-12-08T00:44:17Z",
+              "to": "2026-12-08T01:23:15Z",
+              "ms": 2338000
+            },
+            {
+              "step": "plan",
+              "label": "Plan · visit 3",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-08T01:23:15Z",
+              "to": "2026-12-08T02:06:29Z",
+              "ms": 2594000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-08T02:06:29Z",
+              "to": "2026-12-08T02:08:00Z",
+              "ms": 91000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation · visit 1",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-08T02:08:00Z",
+              "to": "2026-12-08T02:49:32Z",
+              "ms": 2492000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation · visit 2",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-08T02:50:47Z",
+              "to": "2026-12-08T04:11:14Z",
+              "ms": 4827000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-08T04:11:14Z",
+              "to": "2026-12-08T05:18:13Z",
+              "ms": 4019000
+            },
+            {
+              "step": "remediation",
+              "label": "Resolution · visit 1",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-08T05:18:13Z",
+              "to": "2026-12-08T14:10:30Z",
+              "ms": 31937000
+            },
+            {
+              "step": "remediation",
+              "label": "Resolution · visit 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-08T14:10:30Z",
+              "to": "2026-12-08T14:55:32Z",
+              "ms": 2702000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-08T14:55:32Z",
+              "to": "2026-12-08T16:49:43Z",
+              "ms": 6851000
+            },
+            {
+              "step": "remediation",
+              "label": "Resolution of Quality Review 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-08T16:49:43Z",
+              "to": "2026-12-08T22:43:54Z",
+              "ms": 21251000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 3",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-08T22:43:54Z",
+              "to": "2026-12-09T00:35:44Z",
+              "ms": 6710000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 3 · visit 1",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-09T00:35:44Z",
+              "to": "2026-12-09T00:45:08Z",
+              "ms": 564000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 3 · visit 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-13T04:01:33Z",
+              "to": "2026-12-13T04:54:25Z",
+              "ms": 3172000
+            }
+          ],
+          "activeMs": 91219000,
+          "untimed": 1,
+          "rows": 14,
+          "asBuilt": {
+            "amended": 10,
+            "as-planned": 2,
+            "pending": 2
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-08T05:18:13Z",
+              "findings": {
+                "test": 14,
+                "code": 1
+              },
+              "route": "re-plan-then-remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "at": "2026-12-08T16:49:43Z",
+              "findings": {
+                "test": 8,
+                "code": 0
+              },
+              "route": "re-plan-then-remediation"
+            },
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "at": "2026-12-09T00:35:44Z",
+              "findings": {
+                "test": 4,
+                "code": 2
+              },
+              "route": "on-the-spot"
+            }
+          ],
+          "sized": "2026-12-08T00:13:43Z",
+          "merged": null
         }
       },
       "gap": {
@@ -4065,7 +6159,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #4; its run has not started. It starts once #3 has landed."
+        "summary": "#4's run has started; it is not merged yet."
       }
     },
     {
@@ -5492,8 +7586,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#5-the-repositorys-layout",
               "heading": "5. The repository's layout",
-              "paragraph": "Every published module is a project of the root build, not of an included build, because a release names its modules as `:module:task` in one invocation of the root build.",
-              "hash": "9164f9cee5fd"
+              "paragraph": "> Corrected 2026-12-06 (#3 as built): the root `build.gradle.kts` holds more than the aggregate and the plugin > classpath. It also applies `base`, and its `check` depends on `build-logic`'s `check` > (`tasks.named(\"check\") { dependsOn(gradle.includedBuild(\"build-logic\").task(\":check\")) }`), so the root `check` runs > `build-logic`'s tests. See > `3-repository-build/final-implementation.md`.",
+              "hash": "508868d22508"
             }
           },
           {
@@ -5502,8 +7596,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#5-the-repositorys-layout",
               "heading": "5. The repository's layout",
-              "paragraph": "Every published module is a project of the root build, not of an included build, because a release names its modules as `:module:task` in one invocation of the root build.",
-              "hash": "9164f9cee5fd"
+              "paragraph": "> Corrected 2026-12-06 (#3 as built): the root `build.gradle.kts` holds more than the aggregate and the plugin > classpath. It also applies `base`, and its `check` depends on `build-logic`'s `check` > (`tasks.named(\"check\") { dependsOn(gradle.includedBuild(\"build-logic\").task(\":check\")) }`), so the root `check` runs > `build-logic`'s tests. See > `3-repository-build/final-implementation.md`.",
+              "hash": "508868d22508"
             }
           }
         ],
@@ -5722,14 +7816,42 @@ window.dashboardLive&&window.dashboardLive("plan",
     "units": [
       {
         "unit": "repository-build",
-        "basis": "plan",
-        "summary": "The repository's own build, with nothing published: the wrapper, the two catalog files, an unpublished `build-logic` with five conventions and its tests, both version lines at `1.0.0-SNAPSHOT` and the root Dokka aggregate. The later units take its seams: the conventions' ids, the TestKit properties and lock, the `test` repositories and the version entries.",
+        "basis": "as-built",
+        "summary": "The repository's own build, with nothing published: the wrapper, the two catalog files, an unpublished `build-logic` with five conventions and 100 tests, both version lines at `1.0.0-SNAPSHOT` and the root Dokka aggregate, which writes no page until a module joins it. The later units take its seams: the conventions' ids, the TestKit properties and lock, the `test` repositories and the version entries, and each published Kotlin module sits directly under the root directory, in a directory named as its project.",
         "release": {
           "bump": "none",
           "nothingPublished": true
         },
         "source": "3-repository-build/consequences.md",
-        "link": "3-repository-build/consequences.md"
+        "link": "3-repository-build/consequences.md",
+        "changes": [
+          {
+            "what": "Each Kotlin module that applies the publication convention sits directly under the root directory, in a directory named as its project: the three plugin modules, and the markers module if its Dokka configuration goes through `themeDokka()`.",
+            "why": "`themeDokka()` builds a module's Dokka source link from the project's name, so the link is right only for a module laid out where the parent's layout places it.",
+            "when": "#3 landing",
+            "ref": "3-repository-build/consequences.md#4-sibling-units"
+          }
+        ]
+      },
+      {
+        "unit": "test-harness",
+        "basis": "plan",
+        "summary": "The unpublished TestKit harness, with nothing published: the workspace, nested builds, sample projects with a plugin source of two cases, five report readers and a throwaway signing key, with its component tests, a smoke test on Gradle 9.7.1 with the JDK 21 toolchain and nested-build tests of `build-logic`'s conventions. Every later unit whose tests start a nested build takes it, compiling those tests at Kotlin API version 2.4 or lower.",
+        "release": {
+          "bump": "none",
+          "nothingPublished": true
+        },
+        "source": "4-test-harness/consequences.md",
+        "link": "4-test-harness/consequences.md"
+      }
+    ],
+    "changes": [
+      {
+        "unit": "repository-build",
+        "when": "#3 landing",
+        "none": true,
+        "why": "It publishes nothing and changes no entry of the initiative's impact; the module layout it relies on is the parent's own.",
+        "ref": "3-repository-build/consequences.md#1-published-artifacts"
       }
     ]
   },

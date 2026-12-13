@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "The repository's own build",
   "issueTitle": "The repository's own build",
   "function": "Lays this repository's own Gradle build, which every later unit of #1 builds on: the Gradle 9.7.1 wrapper, the settings and root scripts, the two catalog files and an included, unpublished `build-logic` whose conventions for plugin modules, published modules and tests stand as separate plugins by concern. It declares the framework and markers version lines at `1.0.0-SNAPSHOT`, adds the root Dokka aggregate with the branding files, the licence, `CONTRIBUTING.md`, the root `CHANGELOG.md` and the README's first form, and publishes no module.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-06T23:41:43Z",
   "parent": {
     "issue": 1,
@@ -23,7 +23,658 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "94b440201a78ed71b0b494a1e8b4c3f5ac1b8d73",
     "date": "2026-12-06"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "bebeca74777aab6154a98a8f3538cf07c7affce2",
+    "merge": "bebeca74777aab6154a98a8f3538cf07c7affce2",
+    "pr": 24,
+    "date": "2026-12-07",
+    "at": "2026-12-07T18:31:43Z",
+    "commits": [
+      {
+        "sha": "65c4a50",
+        "at": "2026-12-07T00:26:37Z",
+        "step": "research"
+      },
+      {
+        "sha": "2bed2f1",
+        "at": "2026-12-07T00:50:12Z",
+        "step": "research"
+      },
+      {
+        "sha": "82a30fb",
+        "at": "2026-12-07T01:12:38Z",
+        "step": "research"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "94b4402",
+        "merge": "bebeca7",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 67,
+        "add": 36012,
+        "del": 768,
+        "byKind": {
+          "tests": {
+            "files": 17,
+            "add": 1803,
+            "del": 0
+          },
+          "build": {
+            "files": 23,
+            "add": 1294,
+            "del": 0
+          },
+          "documents": {
+            "files": 14,
+            "add": 2971,
+            "del": 1
+          },
+          "boards": {
+            "files": 13,
+            "add": 29944,
+            "del": 767
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 23,
+          "add": 32602,
+          "del": 768,
+          "kinds": {
+            "documents": 2659,
+            "boards": 30711
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 17,
+              "add": 32231,
+              "del": 673,
+              "kinds": {
+                "documents": 2413,
+                "boards": 30491
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 14,
+                  "add": 28827,
+                  "del": 559,
+                  "kinds": {
+                    "documents": 2413,
+                    "boards": 26973
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/3-repository-build/",
+                      "files": 9,
+                      "add": 21578,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 2402,
+                        "boards": 19176
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dokka/",
+              "files": 1,
+              "add": 246,
+              "del": 0,
+              "kinds": {
+                "documents": 246
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dokka/styles/",
+                  "files": 1,
+                  "add": 246,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 246
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 125,
+              "del": 95,
+              "kinds": {
+                "boards": 220
+              },
+              "system": null
+            },
+            {
+              "path": "docs/brand/",
+              "files": 1,
+              "add": 0,
+              "del": 0,
+              "kinds": {
+                "documents": 0
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 29,
+          "add": 2601,
+          "del": 0,
+          "kinds": {
+            "tests": 1803,
+            "build": 798
+          },
+          "system": "repository-build",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 27,
+              "add": 2403,
+              "del": 0,
+              "kinds": {
+                "tests": 1803,
+                "build": 600
+              },
+              "system": "repository-build",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 17,
+                  "add": 1803,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 1803
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 17,
+                      "add": 1803,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 1803
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-logic/src/main/",
+                  "files": 10,
+                  "add": 600,
+                  "del": 0,
+                  "kinds": {
+                    "build": 600
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/main/kotlin/",
+                      "files": 10,
+                      "add": 600,
+                      "del": 0,
+                      "kinds": {
+                        "build": 600
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "gradle/",
+          "files": 4,
+          "add": 41,
+          "del": 0,
+          "kinds": {
+            "build": 41
+          },
+          "system": null,
+          "systems": 1,
+          "children": [
+            {
+              "path": "gradle/wrapper/",
+              "files": 2,
+              "add": 10,
+              "del": 0,
+              "kinds": {
+                "build": 10
+              },
+              "system": null
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/dashboard.html",
+          "add": 9935,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/plan.js",
+          "add": 4622,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/plan.json",
+          "add": 4619,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/dashboard.html",
+          "add": 2493,
+          "del": 242,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.js",
+          "add": 2373,
+          "del": 158,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.json",
+          "add": 2373,
+          "del": 158,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 1154,
+          "del": 52,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 1125,
+          "del": 31,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 1125,
+          "del": 31,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/plan.md",
+          "add": 804,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/superseded/plan-2026-12-06.md",
+          "add": 764,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PublicationConventionComponentTest.kt",
+          "add": 316,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/research/projectbuilder-convention-tests.md",
+          "add": 281,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "gradlew",
+          "add": 248,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "docs/dokka/styles/dokka-styles.css",
+          "add": 246,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/TestSetsConventionComponentTest.kt",
+          "add": 241,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/final-implementation.md",
+          "add": 229,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "LICENSE",
+          "add": 202,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/build.gradle.kts",
+          "add": 179,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+          "add": 164,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/research/README.md",
+          "add": 164,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 89,
+          "del": 72,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/consequences.md",
+          "add": 160,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PluginModuleConventionComponentTest.kt",
+          "add": 149,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/NestedBuildTestsConventionComponentTest.kt",
+          "add": 116,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionsApplyGatingTest.kt",
+          "add": 110,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/PublicationDefaults.kt",
+          "add": 109,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/CatalogsGatingTest.kt",
+          "add": 108,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestSetsExtension.kt",
+          "add": 96,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/TestSetDeterministicTest.kt",
+          "add": 91,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionIdsGatingTest.kt",
+          "add": 91,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/ConventionProjects.kt",
+          "add": 90,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/RepositoryBuild.kt",
+          "add": 82,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "gradlew.bat",
+          "add": 82,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/KotlinJvmConventionComponentTest.kt",
+          "add": 79,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 68,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/main/kotlin/buildframework.plugin-module.gradle.kts",
+          "add": 66,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/buildframework.publication.gradle.kts",
+          "add": 60,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/CatalogFile.kt",
+          "add": 60,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestSet.kt",
+          "add": 59,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestKitHomeLock.kt",
+          "add": 55,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/TestSetSelectionDeterministicTest.kt",
+          "add": 54,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/BrandingGatingTest.kt",
+          "add": 54,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": ".gitignore",
+          "add": 43,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/main/kotlin/buildframework.test-sets.gradle.kts",
+          "add": 42,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/RepositoryFiles.kt",
+          "add": 30,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "gradle.properties",
+          "add": 29,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "build.gradle.kts",
+          "add": 28,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 16,
+          "del": 11,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "README.md",
+          "add": 25,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 17,
+        "add": 214,
+        "del": 13
+      }
+    }
+  },
   "systems": [
     {
       "slug": "repository-build",
@@ -35,10 +686,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-07T03:50:42Z",
-    "updated": "2026-12-07T18:25:47Z",
-    "detail": "Document: 7 of 7 tasks done; every task done.",
+    "step": "landed",
+    "since": "2026-12-07T18:32:30Z",
+    "updated": "2026-12-07T18:32:30Z",
+    "detail": "Landed in PR #24.",
     "steps": [
       "sizing",
       "interview",
@@ -53,9 +704,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -399,9 +1048,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-07T18:25:47Z",
-      "note": "7 of 7 tasks done"
+      "name": "landed",
+      "at": "2026-12-07T18:32:30Z"
     },
     "history": {
       "sizing": [
@@ -1522,6 +2170,105 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-07T03:50:42Z",
+          "ended": "2026-12-07T18:30:58Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-07T18:25:47Z",
+            "note": "7 of 7 tasks done"
+          },
+          "detail": "Document: 7 of 7 tasks done; every task done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-07T03:52:26Z",
+                "finished": "2026-12-07T04:13:12Z",
+                "report": "The documentation check found twelve gaps, all in the code's comments and KDoc and none in the Dokka configuration; they are being applied."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-07T04:13:12Z",
+                "finished": "2026-12-07T04:40:44Z",
+                "report": "The comments and KDoc now match the code: every gap found in them is closed, with no executable line changed, and the same 100 tests pass. The API reference build is being checked."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "started": "2026-12-07T04:40:44Z",
+                "finished": "2026-12-07T04:42:20Z",
+                "report": "The API reference task, dokkaGeneratePublicationHtml, completes with no warning; the aggregate has no module yet, so it writes no page. The plan documents are being brought in line with the build."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-07T04:42:20Z",
+                "finished": "2026-12-07T05:00:04Z",
+                "report": "The plan documents now match the build: the as-built record states the final build with its seven departures from the plan, the consequences name two known gaps more and what the later units must keep to, and the parent design carries its dated correction. The README and the CHANGELOG are being checked against the build."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-07T05:00:04Z",
+                "finished": "2026-12-07T05:05:06Z",
+                "report": "The README now says the API reference command writes no page until a module is in the build, and the CHANGELOG entry names the README's new parts; both changes are recorded in the as-built record as departures from the plan."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-07T05:05:40Z",
+                "finished": "2026-12-07T18:22:28Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-07T18:22:28Z",
+                "finished": "2026-12-07T18:25:47Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-07T18:30:58Z",
+          "ended": "2026-12-07T18:31:28Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-07T18:30:58Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-07T18:31:28Z",
+          "ended": "2026-12-07T18:32:30Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-07T18:32:20Z"
+          },
+          "detail": "Landed in PR #24."
+        }
       ]
     },
     "next": null,
@@ -1728,6 +2475,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-07",
       "ref": "plan.md",
       "note": "The plan and this unit's research add options to five Rows: how the conventions are tested, where the repositories are declared, which publishing plugin the convention applies, how detekt reads the framework's baseline, and where the version lines are declared."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-07",
+      "ref": "PR #24",
+      "note": "merged as bebeca7"
     }
   ],
   "trail": [
@@ -1938,6 +2692,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-07",
       "column": "built",
       "label": "Document: every task done"
+    },
+    {
+      "date": "2026-12-07",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-07",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-07",
+      "column": "built",
+      "label": "Landed in PR #24, merge bebeca7",
+      "ref": "PR #24"
     }
   ],
   "rows": [
@@ -1969,41 +2739,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#1-requirements"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "The Gradle 9.7.1 wrapper is KotlinBottools' at `84ed6ea`, byte for byte, with the distribution checksum the plan names; `gradle-wrapper.jar` has the plan's SHA-256.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#repository-files",
-            "excerpt": {
-              "ref": "final-implementation.md#repository-files",
-              "heading": "Repository files",
-              "paragraph": "The Gradle 9.7.1 wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) is KotlinBottools' at `84ed6ea`, byte for byte from its repository blobs; `gradle-wrapper.jar` has the SHA-256 the plan names. · `.gitignore` holds KotlinBottools' build-output and IDE-and-editor blocks; `.gitattributes` the five lines of the plan. · `gradle.properties` holds the ten entries of plan section 5.3, each with a comment. · `gradle/libs.versions.toml` and `gradle/build.versions.toml` hold the entries of plan section 5.3, each file with a header comment.",
-              "hash": "4236841e405c"
-            }
-          },
-          {
-            "text": "`.gitattributes` holds the plan's five lines, `gradlew text eol=lf` and `*.bat text eol=crlf` among them.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#repository-files",
-            "excerpt": {
-              "ref": "final-implementation.md#repository-files",
-              "heading": "Repository files",
-              "paragraph": "The Gradle 9.7.1 wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) is KotlinBottools' at `84ed6ea`, byte for byte from its repository blobs; `gradle-wrapper.jar` has the SHA-256 the plan names. · `.gitignore` holds KotlinBottools' build-output and IDE-and-editor blocks; `.gitattributes` the five lines of the plan. · `gradle.properties` holds the ten entries of plan section 5.3, each with a comment. · `gradle/libs.versions.toml` and `gradle/build.versions.toml` hold the entries of plan section 5.3, each file with a header comment.",
-              "hash": "4236841e405c"
-            }
-          }
-        ],
-        "files": [
-          "gradlew",
-          "gradlew.bat",
-          "gradle/wrapper/gradle-wrapper.properties",
-          "gradle/wrapper/gradle-wrapper.jar",
-          ".gitattributes",
-          ".gitignore"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2053,6 +2788,41 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §1, §6, §9",
         "link": "plan.md#build-files-stage-repository-files-and-build-skeleton"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The Gradle 9.7.1 wrapper is KotlinBottools' at `84ed6ea`, byte for byte, with the distribution checksum the plan names; `gradle-wrapper.jar` has the plan's SHA-256.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#repository-files",
+            "excerpt": {
+              "ref": "final-implementation.md#repository-files",
+              "heading": "Repository files",
+              "paragraph": "The Gradle 9.7.1 wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) is KotlinBottools' at `84ed6ea`, byte for byte from its repository blobs; `gradle-wrapper.jar` has the SHA-256 the plan names. · `.gitignore` holds KotlinBottools' build-output and IDE-and-editor blocks, with two comments of its own in the first (deviation 7): one above `!gradle/wrapper/gradle-wrapper.jar`, saying the wrapper's jar is not ignored where a wider rule ignores jars, and one above the negations under `src/main` and `src/test`, saying a directory named `build`, `out` or `bin` there is a source package, not …",
+              "hash": "5297f7a7d3d0"
+            }
+          },
+          {
+            "text": "`.gitattributes` holds the plan's five lines, `gradlew text eol=lf` and `*.bat text eol=crlf` among them.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#repository-files",
+            "excerpt": {
+              "ref": "final-implementation.md#repository-files",
+              "heading": "Repository files",
+              "paragraph": "The Gradle 9.7.1 wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) is KotlinBottools' at `84ed6ea`, byte for byte from its repository blobs; `gradle-wrapper.jar` has the SHA-256 the plan names. · `.gitignore` holds KotlinBottools' build-output and IDE-and-editor blocks, with two comments of its own in the first (deviation 7): one above `!gradle/wrapper/gradle-wrapper.jar`, saying the wrapper's jar is not ignored where a wider rule ignores jars, and one above the negations under `src/main` and `src/test`, saying a directory named `build`, `out` or `bin` there is a source package, not …",
+              "hash": "5297f7a7d3d0"
+            }
+          }
+        ],
+        "files": [
+          "gradlew",
+          "gradlew.bat",
+          "gradle/wrapper/gradle-wrapper.properties",
+          "gradle/wrapper/gradle-wrapper.jar",
+          ".gitattributes",
+          ".gitignore"
+        ]
       }
     },
     {
@@ -2094,90 +2864,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#53-the-settings-the-root-build-and-the-properties"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "changes": [
-          {
-            "what": "Each entry of the root `gradle.properties` carries a comment written for this repository.",
-            "why": "The plan had the entries commented as KotlinBottools' file is, but that file at `84ed6ea` has no comments to copy.",
-            "when": "Repository files stage"
-          }
-        ],
-        "statements": [
-          {
-            "text": "The root settings resolve plugins and dependencies from Maven Central alone, and the gating test checks that they name no Gradle Plugin Portal.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#build-skeleton",
-            "excerpt": {
-              "ref": "final-implementation.md#build-skeleton",
-              "heading": "Build skeleton",
-              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
-              "hash": "fafd026a7729"
-            }
-          },
-          {
-            "text": "The root settings set `FAIL_ON_PROJECT_REPOS`, so a repository declared in a project fails the build.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#build-skeleton",
-            "excerpt": {
-              "ref": "final-implementation.md#build-skeleton",
-              "heading": "Build skeleton",
-              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
-              "hash": "fafd026a7729"
-            }
-          },
-          {
-            "text": "The root settings include `build-logic` as a plugin build in `pluginManagement`, with no `include`, and import `gradle/build.versions.toml` as `buildLibs`, which `RootBuildFilesGatingTest` checks.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#build-skeleton",
-            "excerpt": {
-              "ref": "final-implementation.md#build-skeleton",
-              "heading": "Build skeleton",
-              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
-              "hash": "fafd026a7729"
-            }
-          },
-          {
-            "text": "The root `check` depends on `build-logic`'s `check`, which the gating test pins: `./gradlew build` passes with its 100 tests, gating 33, component 57 and deterministic 10, and its plugin validation.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "The one deprecation the build reports comes from the machine, not the build: the JDK 21 that toolchain detection finds here was auto-provisioned into the Gradle user home earlier, and Gradle 9.7.1 warns \"Using toolchain … installed via auto-provisioning without toolchain repositories. This behavior has been deprecated. This will fail with an error in Gradle 10.\"",
-              "hash": "71262943ddfb"
-            }
-          },
-          {
-            "text": "`gradle.properties` turns the configuration cache on, and a second `./gradlew build`, like two runs with different `ORG_GRADLE_PROJECT_` values, reuses its entry; each of the file's entries carries a comment written for this repository, since KotlinBottools' file had none to copy.",
-            "state": "amended",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "The one deprecation the build reports comes from the machine, not the build: the JDK 21 that toolchain detection finds here was auto-provisioned into the Gradle user home earlier, and Gradle 9.7.1 warns \"Using toolchain … installed via auto-provisioning without toolchain repositories. This behavior has been deprecated. This will fail with an error in Gradle 10.\"",
-              "hash": "71262943ddfb"
-            }
-          },
-          {
-            "text": "`gradle.properties` turns the toolchain download off, and toolchain detection finds a JDK 21 on the machine; the one found here had been auto-provisioned earlier, a use Gradle 9.7.1 reports as deprecated.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "The one deprecation the build reports comes from the machine, not the build: the JDK 21 that toolchain detection finds here was auto-provisioned into the Gradle user home earlier, and Gradle 9.7.1 warns \"Using toolchain … installed via auto-provisioning without toolchain repositories. This behavior has been deprecated. This will fail with an error in Gradle 10.\"",
-              "hash": "71262943ddfb"
-            }
-          }
-        ],
-        "files": [
-          "settings.gradle.kts",
-          "build.gradle.kts",
-          "gradle.properties"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2280,6 +2966,90 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.3, §9, §10",
         "link": "plan.md#53-the-settings-the-root-build-and-the-properties"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "changes": [
+          {
+            "what": "Each entry of the root `gradle.properties` carries a comment written for this repository.",
+            "why": "The plan had the entries commented as KotlinBottools' file is, but that file at `84ed6ea` has no comments to copy.",
+            "when": "Repository files stage"
+          }
+        ],
+        "statements": [
+          {
+            "text": "The root settings resolve plugins and dependencies from Maven Central alone, and the gating test checks that they name no Gradle Plugin Portal.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#build-skeleton",
+            "excerpt": {
+              "ref": "final-implementation.md#build-skeleton",
+              "heading": "Build skeleton",
+              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
+              "hash": "b22b80af68b4"
+            }
+          },
+          {
+            "text": "The root settings set `FAIL_ON_PROJECT_REPOS`, so a repository declared in a project fails the build.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#build-skeleton",
+            "excerpt": {
+              "ref": "final-implementation.md#build-skeleton",
+              "heading": "Build skeleton",
+              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
+              "hash": "b22b80af68b4"
+            }
+          },
+          {
+            "text": "The root settings include `build-logic` as a plugin build in `pluginManagement`, with no `include`, and import `gradle/build.versions.toml` as `buildLibs`, which `RootBuildFilesGatingTest` checks.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#build-skeleton",
+            "excerpt": {
+              "ref": "final-implementation.md#build-skeleton",
+              "heading": "Build skeleton",
+              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
+              "hash": "b22b80af68b4"
+            }
+          },
+          {
+            "text": "The root `check` depends on `build-logic`'s `check`, which the gating test pins: `./gradlew build` passes with its 100 tests, gating 33, component 57 and deterministic 10, and its plugin validation.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Each run is of the build as it stands.",
+              "hash": "56e00eb90cc8"
+            }
+          },
+          {
+            "text": "`gradle.properties` turns the configuration cache on, and a second `./gradlew build`, like two runs with different `ORG_GRADLE_PROJECT_` values, reuses its entry; each of the file's entries carries a comment written for this repository, since KotlinBottools' file had none to copy.",
+            "state": "amended",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Each run is of the build as it stands.",
+              "hash": "56e00eb90cc8"
+            }
+          },
+          {
+            "text": "`gradle.properties` turns the toolchain download off, and toolchain detection finds a JDK 21 on the machine; the one found here had been auto-provisioned earlier, a use Gradle 9.7.1 reports as deprecated.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Each run is of the build as it stands.",
+              "hash": "56e00eb90cc8"
+            }
+          }
+        ],
+        "files": [
+          "settings.gradle.kts",
+          "build.gradle.kts",
+          "gradle.properties"
+        ]
       }
     },
     {
@@ -2319,51 +3089,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`gradle/libs.versions.toml` holds the five plugins and the three libraries of plan section 5.3 at their pinned versions, under a header comment.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#repository-files",
-            "excerpt": {
-              "ref": "final-implementation.md#repository-files",
-              "heading": "Repository files",
-              "paragraph": "The Gradle 9.7.1 wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) is KotlinBottools' at `84ed6ea`, byte for byte from its repository blobs; `gradle-wrapper.jar` has the SHA-256 the plan names. · `.gitignore` holds KotlinBottools' build-output and IDE-and-editor blocks; `.gitattributes` the five lines of the plan. · `gradle.properties` holds the ten entries of plan section 5.3, each with a comment. · `gradle/libs.versions.toml` and `gradle/build.versions.toml` hold the entries of plan section 5.3, each file with a header comment.",
-              "hash": "4236841e405c"
-            }
-          },
-          {
-            "text": "`gradle/build.versions.toml`, imported as `buildLibs` by both settings scripts, holds `junit-jupiter` and `junit-platform-launcher` with no version, under the JUnit BOM of `libs`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#repository-files",
-            "excerpt": {
-              "ref": "final-implementation.md#repository-files",
-              "heading": "Repository files",
-              "paragraph": "The Gradle 9.7.1 wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) is KotlinBottools' at `84ed6ea`, byte for byte from its repository blobs; `gradle-wrapper.jar` has the SHA-256 the plan names. · `.gitignore` holds KotlinBottools' build-output and IDE-and-editor blocks; `.gitattributes` the five lines of the plan. · `gradle.properties` holds the ten entries of plan section 5.3, each with a comment. · `gradle/libs.versions.toml` and `gradle/build.versions.toml` hold the entries of plan section 5.3, each file with a header comment.",
-              "hash": "4236841e405c"
-            }
-          },
-          {
-            "text": "`CatalogsGatingTest` holds both files to exactly these entries, and the generated `BuildVersions` constants to the catalogs' versions; it passes.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#helpers",
-            "excerpt": {
-              "ref": "final-implementation.md#helpers",
-              "heading": "Helpers",
-              "paragraph": "Under `build-logic/src/main/kotlin/com/spartanlabs/buildlogic/`:",
-              "hash": "d2626a9e785f"
-            }
-          }
-        ],
-        "files": [
-          "gradle/libs.versions.toml",
-          "gradle/build.versions.toml",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/CatalogsGatingTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/CatalogFile.kt"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2419,6 +3144,51 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.3, §9",
         "link": "plan.md#53-the-settings-the-root-build-and-the-properties"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`gradle/libs.versions.toml` holds the five plugins and the three libraries of plan section 5.3 at their pinned versions, under a header comment.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#repository-files",
+            "excerpt": {
+              "ref": "final-implementation.md#repository-files",
+              "heading": "Repository files",
+              "paragraph": "The Gradle 9.7.1 wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) is KotlinBottools' at `84ed6ea`, byte for byte from its repository blobs; `gradle-wrapper.jar` has the SHA-256 the plan names. · `.gitignore` holds KotlinBottools' build-output and IDE-and-editor blocks, with two comments of its own in the first (deviation 7): one above `!gradle/wrapper/gradle-wrapper.jar`, saying the wrapper's jar is not ignored where a wider rule ignores jars, and one above the negations under `src/main` and `src/test`, saying a directory named `build`, `out` or `bin` there is a source package, not …",
+              "hash": "5297f7a7d3d0"
+            }
+          },
+          {
+            "text": "`gradle/build.versions.toml`, imported as `buildLibs` by both settings scripts, holds `junit-jupiter` and `junit-platform-launcher` with no version, under the JUnit BOM of `libs`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#repository-files",
+            "excerpt": {
+              "ref": "final-implementation.md#repository-files",
+              "heading": "Repository files",
+              "paragraph": "The Gradle 9.7.1 wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) is KotlinBottools' at `84ed6ea`, byte for byte from its repository blobs; `gradle-wrapper.jar` has the SHA-256 the plan names. · `.gitignore` holds KotlinBottools' build-output and IDE-and-editor blocks, with two comments of its own in the first (deviation 7): one above `!gradle/wrapper/gradle-wrapper.jar`, saying the wrapper's jar is not ignored where a wider rule ignores jars, and one above the negations under `src/main` and `src/test`, saying a directory named `build`, `out` or `bin` there is a source package, not …",
+              "hash": "5297f7a7d3d0"
+            }
+          },
+          {
+            "text": "`CatalogsGatingTest` holds both files to exactly these entries, and the generated `BuildVersions` constants to the catalogs' versions; it passes.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#helpers",
+            "excerpt": {
+              "ref": "final-implementation.md#helpers",
+              "heading": "Helpers",
+              "paragraph": "Under `build-logic/src/main/kotlin/com/spartanlabs/buildlogic/`:",
+              "hash": "da5c5608f834"
+            }
+          }
+        ],
+        "files": [
+          "gradle/libs.versions.toml",
+          "gradle/build.versions.toml",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/CatalogsGatingTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/CatalogFile.kt"
+        ]
       }
     },
     {
@@ -2486,141 +3256,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "consequences.md#6-follow-ups-this-unit-leaves"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`build-logic` is an included build, never published, of five precompiled script plugins, one per concern (`kotlin-jvm`, `test-sets`, `nested-build-tests`, `plugin-module` and `publication`), with the helpers they share in `com.spartanlabs.buildlogic`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "Each of the five ids starts with `buildframework.` and none with the framework's own prefix; `ConventionIdsGatingTest` pins the five ids.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "`build-logic` sets no group, which the gating test checks as a top-level `group =` line, since a task's indented `group = \"verification\"` is no project group.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "No convention script reads a version catalog, which the same gating test checks.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "`build-logic/build.gradle.kts` puts the five carried plugins on its implementation classpath as marker dependencies built from the catalog's `libs.plugins.*`, so the conventions apply them by id with no version.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#build-skeleton",
-            "excerpt": {
-              "ref": "final-implementation.md#build-skeleton",
-              "heading": "Build skeleton",
-              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
-              "hash": "fafd026a7729"
-            }
-          },
-          {
-            "text": "The cacheable `generateBuildVersions` task writes `BuildVersions` from the two catalog files, four constants each holding its entry's full notation, and `buildframework.test-sets` adds the JUnit dependencies from it.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#build-skeleton",
-            "excerpt": {
-              "ref": "final-implementation.md#build-skeleton",
-              "heading": "Build skeleton",
-              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
-              "hash": "fafd026a7729"
-            }
-          },
-          {
-            "text": "Each convention has one component test class, five in all, applying it by id to an in-memory project; only the plugin-module test and the plugin-kind publication test evaluate their project, and none starts a nested build. The classes assert more than the plan's test plan lists: the behaviours the conventions' design specifies, among them the declaration's failures and order, the JUnit Platform on any `Test` task, the Dokka source links, language and API versions, the full POM, the theme, source-link and baseline paths in a subproject, and a Kotlin module with no kind plugin. A sixth component class, `TestEnvironmentComponentTest`, checks the environment filter in the component set's JVM.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`RepositoryBuild.NESTED_BUILD_TIMEOUT` is a `val` of type `java.time.Duration`, not a `const val` (plan section 5.4, \"Mutability: constants are `const val`\"). A `Duration` cannot be a compile-time constant; the value is immutable. · `gradle.properties`' comments are new text (plan section 5.3, \"Each entry commented, as KotlinBottools' is\"). KotlinBottools' `gradle.properties` at `84ed6ea` has no comments, so there was none to copy; each entry carries a comment written for this repository. · build-logic's gating task and `test` also declare `.gitignore` and `.gitattributes` as inputs (plan …",
-              "hash": "653dd9f29f70"
-            }
-          },
-          {
-            "text": "The helpers have the deterministic `TestSetDeterministicTest` and `TestSetSelectionDeterministicTest`, and the build files the gating `CatalogsGatingTest`, `RootBuildFilesGatingTest` and `BrandingGatingTest`; `RootBuildFilesGatingTest` also checks the root `check`, the aggregate, the repositories mode, `.gitignore`'s negations, `.gitattributes`' rules and the root settings' `buildLibs` import, so the gating task and `test` declare `.gitignore` and `.gitattributes` as inputs too, and `ConventionIdsGatingTest` checks each test set's task and its selection by `test`. Two more gating tests check the build itself: `TestEnvironmentGatingTest` finds no `ORG_GRADLE_PROJECT_` variable in the test JVM, the canary each test task adds before its filter included, and the marker it adds after it, and `ConventionsApplyGatingTest` applies and evaluates the conventions together in the three module shapes the later units write. `build-logic`'s `check` passes with all 100 tests green: gating 33, component 57 and deterministic 10.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`RepositoryBuild.NESTED_BUILD_TIMEOUT` is a `val` of type `java.time.Duration`, not a `const val` (plan section 5.4, \"Mutability: constants are `const val`\"). A `Duration` cannot be a compile-time constant; the value is immutable. · `gradle.properties`' comments are new text (plan section 5.3, \"Each entry commented, as KotlinBottools' is\"). KotlinBottools' `gradle.properties` at `84ed6ea` has no comments, so there was none to copy; each entry carries a comment written for this repository. · build-logic's gating task and `test` also declare `.gitignore` and `.gitattributes` as inputs (plan …",
-              "hash": "653dd9f29f70"
-            }
-          }
-        ],
-        "files": [
-          "build-logic/settings.gradle.kts",
-          "build-logic/build.gradle.kts",
-          "build-logic/src/main/kotlin/buildframework.kotlin-jvm.gradle.kts",
-          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/RepositoryBuild.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/KotlinJvmConventionComponentTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionIdsGatingTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/BrandingGatingTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/ConventionProjects.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/RepositoryFiles.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/TestEnvironmentGatingTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/TestEnvironmentComponentTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionsApplyGatingTest.kt"
-        ],
-        "changes": [
-          {
-            "what": "build-logic's gating task and `test` also declare `.gitignore` as an input.",
-            "why": "The plan listed the files they read without it, and `RootBuildFilesGatingTest` now reads `.gitignore` for its negations, so a change to it reruns the tests.",
-            "when": "Quality Review 1 remediation: test and documentation fixes"
-          },
-          {
-            "what": "The test classes assert more than the plan's test plan lists.",
-            "why": "The additions cover behaviours the conventions' design specifies and no test checked: the declaration's failures, the Dokka source links, language and API versions and `reportUndocumented` on every source set, the full POM, the test repository's deletion, the theme and baseline paths in a subproject, the root script's `check` and aggregate, the repositories mode and the `.gitignore` negations.",
-            "when": "Quality Review 1 remediation: test and documentation fixes"
-          },
-          {
-            "what": "Two gating tests are added: `TestEnvironmentGatingTest`, on the test JVMs' environment, and `ConventionsApplyGatingTest`, on the conventions applied together; the test tasks' environment filter adds a canary before it and a marker after it for the first to read.",
-            "why": "The filter of the test JVMs' environment had no test, and no test applied the conventions together in the shapes the later modules take; the re-passed plan added both, and the gating set now reads the build's own test tasks and conventions as well as the repository's files.",
-            "when": "Quality Review 1 remediation: plan re-pass and its build"
-          },
-          {
-            "what": "build-logic's gating task and `test` also declare `.gitattributes` as an input.",
-            "why": "`RootBuildFilesGatingTest` now reads `.gitattributes` for its line-ending and binary rules, so a change to it reruns the tests; the plan listed the files they read without it.",
-            "when": "Correction of Quality Review 2: minor fixes"
-          },
-          {
-            "what": "The test classes assert further behaviours, and the component set has a sixth class, `TestEnvironmentComponentTest`.",
-            "why": "Behaviours the conventions' design specifies still had no test: the source links in a subproject, `declared`'s order, the JUnit Platform on a `Test` task another plugin registers, a Kotlin module with no kind plugin, each test set's task and its selection by `test`, `.gitattributes`' rules and the root settings' `buildLibs`; and the environment filter was checked only in the gating set's JVM.",
-            "when": "Correction of Quality Review 2: minor fixes"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2753,6 +3388,141 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.1, §5.4 to §5.6, §9, §10",
         "link": "plan.md#51-the-pieces-and-how-versions-reach-them"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`build-logic` is an included build, never published, of five precompiled script plugins, one per concern (`kotlin-jvm`, `test-sets`, `nested-build-tests`, `plugin-module` and `publication`), with the helpers they share in `com.spartanlabs.buildlogic`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "Each of the five ids starts with `buildframework.` and none with the framework's own prefix; `ConventionIdsGatingTest` pins the five ids.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "`build-logic` sets no group, which the gating test checks as a top-level `group =` line, since a task's indented `group = \"verification\"` is no project group.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "No convention script reads a version catalog, which the same gating test checks.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "`build-logic/build.gradle.kts` puts the five carried plugins on its implementation classpath as marker dependencies built from the catalog's `libs.plugins.*`, so the conventions apply them by id with no version.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#build-skeleton",
+            "excerpt": {
+              "ref": "final-implementation.md#build-skeleton",
+              "heading": "Build skeleton",
+              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
+              "hash": "b22b80af68b4"
+            }
+          },
+          {
+            "text": "The cacheable `generateBuildVersions` task writes `BuildVersions` from the two catalog files, four constants each holding its entry's full notation, and `buildframework.test-sets` adds the JUnit dependencies from it.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#build-skeleton",
+            "excerpt": {
+              "ref": "final-implementation.md#build-skeleton",
+              "heading": "Build skeleton",
+              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
+              "hash": "b22b80af68b4"
+            }
+          },
+          {
+            "text": "Each convention has one component test class, five in all, applying it by id to an in-memory project; only the plugin-module test and the plugin-kind publication test evaluate their project, and none starts a nested build. The classes assert more than the plan's test plan lists: the behaviours the conventions' design specifies, among them the declaration's failures and order, the JUnit Platform on any `Test` task, the Dokka source links, language and API versions, the full POM, the theme, source-link and baseline paths in a subproject, and a Kotlin module with no kind plugin. A sixth component class, `TestEnvironmentComponentTest`, checks the environment filter in the component set's JVM.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`RepositoryBuild.NESTED_BUILD_TIMEOUT` is a `val` of type `java.time.Duration`, not a `const val` (plan section 5.4, \"Mutability: constants are `const val`\"). A `Duration` cannot be a compile-time constant; the value is immutable. The 30-minute timeout is KotlinBottools' (research, \"What the organization's repositories already do\"). · `gradle.properties`' comments are new text (plan section 5.3, \"Each entry commented, as KotlinBottools' is\"). KotlinBottools' `gradle.properties` at `84ed6ea` has no comments, so there was none to copy; each entry carries a comment written for this repository. …",
+              "hash": "50a64d4405e9"
+            }
+          },
+          {
+            "text": "The helpers have the deterministic `TestSetDeterministicTest` and `TestSetSelectionDeterministicTest`, and the build files the gating `CatalogsGatingTest`, `RootBuildFilesGatingTest` and `BrandingGatingTest`; `RootBuildFilesGatingTest` also checks the root `check`, the aggregate, the repositories mode, `.gitignore`'s negations, `.gitattributes`' rules and the root settings' `buildLibs` import, so the gating task and `test` declare `.gitignore` and `.gitattributes` as inputs too, and `ConventionIdsGatingTest` checks each test set's task and its selection by `test`. Two more gating tests check the build itself: `TestEnvironmentGatingTest` finds no `ORG_GRADLE_PROJECT_` variable in the test JVM, the canary each test task adds before its filter included, and the marker it adds after it, and `ConventionsApplyGatingTest` applies and evaluates the conventions together in the three module shapes the later units write. `build-logic`'s `check` passes with all 100 tests green: gating 33, component 57 and deterministic 10.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`RepositoryBuild.NESTED_BUILD_TIMEOUT` is a `val` of type `java.time.Duration`, not a `const val` (plan section 5.4, \"Mutability: constants are `const val`\"). A `Duration` cannot be a compile-time constant; the value is immutable. The 30-minute timeout is KotlinBottools' (research, \"What the organization's repositories already do\"). · `gradle.properties`' comments are new text (plan section 5.3, \"Each entry commented, as KotlinBottools' is\"). KotlinBottools' `gradle.properties` at `84ed6ea` has no comments, so there was none to copy; each entry carries a comment written for this repository. …",
+              "hash": "50a64d4405e9"
+            }
+          }
+        ],
+        "files": [
+          "build-logic/settings.gradle.kts",
+          "build-logic/build.gradle.kts",
+          "build-logic/src/main/kotlin/buildframework.kotlin-jvm.gradle.kts",
+          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/RepositoryBuild.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/KotlinJvmConventionComponentTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionIdsGatingTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/BrandingGatingTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/ConventionProjects.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/RepositoryFiles.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/TestEnvironmentGatingTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/TestEnvironmentComponentTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionsApplyGatingTest.kt"
+        ],
+        "changes": [
+          {
+            "what": "build-logic's gating task and `test` also declare `.gitignore` as an input.",
+            "why": "The plan listed the files they read without it, and `RootBuildFilesGatingTest` now reads `.gitignore` for its negations, so a change to it reruns the tests.",
+            "when": "Quality Review 1 remediation: test and documentation fixes"
+          },
+          {
+            "what": "The test classes assert more than the plan's test plan lists.",
+            "why": "The additions cover behaviours the conventions' design specifies and no test checked: the declaration's failures, the Dokka source links, language and API versions and `reportUndocumented` on every source set, the full POM, the test repository's deletion, the theme and baseline paths in a subproject, the root script's `check` and aggregate, the repositories mode and the `.gitignore` negations.",
+            "when": "Quality Review 1 remediation: test and documentation fixes"
+          },
+          {
+            "what": "Two gating tests are added: `TestEnvironmentGatingTest`, on the test JVMs' environment, and `ConventionsApplyGatingTest`, on the conventions applied together; the test tasks' environment filter adds a canary before it and a marker after it for the first to read.",
+            "why": "The filter of the test JVMs' environment had no test, and no test applied the conventions together in the shapes the later modules take; the re-passed plan added both, and the gating set now reads the build's own test tasks and conventions as well as the repository's files.",
+            "when": "Quality Review 1 remediation: plan re-pass and its build"
+          },
+          {
+            "what": "build-logic's gating task and `test` also declare `.gitattributes` as an input.",
+            "why": "`RootBuildFilesGatingTest` now reads `.gitattributes` for its line-ending and binary rules, so a change to it reruns the tests; the plan listed the files they read without it.",
+            "when": "Correction of Quality Review 2: minor fixes"
+          },
+          {
+            "what": "The test classes assert further behaviours, and the component set has a sixth class, `TestEnvironmentComponentTest`.",
+            "why": "Behaviours the conventions' design specifies still had no test: the source links in a subproject, `declared`'s order, the JUnit Platform on a `Test` task another plugin registers, a Kotlin module with no kind plugin, each test set's task and its selection by `test`, `.gitattributes`' rules and the root settings' `buildLibs`; and the environment filter was checked only in the gating set's JVM.",
+            "when": "Correction of Quality Review 2: minor fixes"
+          }
+        ]
       }
     },
     {
@@ -2800,95 +3570,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#2-current-state"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`buildframework.plugin-module` applies `java-gradle-plugin`, the Kotlin JVM plugin at the catalog's 2.5.0, the binary-compatibility validator and detekt, and not `buildframework.kotlin-jvm`. With `buildframework.test-sets`, `buildframework.nested-build-tests` and `buildframework.publication` and one declared plugin, a Gradle plugin module applies and evaluates, which `ConventionsApplyGatingTest` checks.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "Every compilation's language and API version are 2.4.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "It compiles on the JDK 21 toolchain for Java 17: `jvmTarget` 17 with `-Xjdk-release=17` and `-Xsam-conversions=class`, and Java source and target compatibility 17, each read from `RepositoryBuild`'s constants.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "Explicit API mode is strict.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "The validator's API check exists and is on `check`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "detekt builds upon its default configuration with the framework's baseline file, `build-base`'s `detekt-baseline.yml`, and each compilation's type-resolving detekt task is on `check`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "The standard library is `compileOnly` at Gradle's embedded Kotlin version and on no other configuration; the convention's ten component tests pass, one of them evaluating the project and one finding the detekt baseline under the root project directory in a subproject.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          }
-        ],
-        "files": [
-          "build-logic/src/main/kotlin/buildframework.plugin-module.gradle.kts",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PluginModuleConventionComponentTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionsApplyGatingTest.kt"
-        ],
-        "changes": []
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2984,6 +3665,95 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.2, §9, §12",
         "link": "plan.md#52-the-five-conventions"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`buildframework.plugin-module` applies `java-gradle-plugin`, the Kotlin JVM plugin at the catalog's 2.5.0, the binary-compatibility validator and detekt, and not `buildframework.kotlin-jvm`. With `buildframework.test-sets`, `buildframework.nested-build-tests` and `buildframework.publication` and one declared plugin, a Gradle plugin module applies and evaluates, which `ConventionsApplyGatingTest` checks.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "Every compilation's language and API version are 2.4.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "It compiles on the JDK 21 toolchain for Java 17: `jvmTarget` 17 with `-Xjdk-release=17` and `-Xsam-conversions=class`, and Java source and target compatibility 17, each read from `RepositoryBuild`'s constants.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "Explicit API mode is strict.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "The validator's API check exists and is on `check`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "detekt builds upon its default configuration with the framework's baseline file, `build-base`'s `detekt-baseline.yml`, and each compilation's type-resolving detekt task is on `check`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "The standard library is `compileOnly` at Gradle's embedded Kotlin version and on no other configuration; the convention's ten component tests pass, one of them evaluating the project and one finding the detekt baseline under the root project directory in a subproject.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          }
+        ],
+        "files": [
+          "build-logic/src/main/kotlin/buildframework.plugin-module.gradle.kts",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PluginModuleConventionComponentTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionsApplyGatingTest.kt"
+        ],
+        "changes": []
       }
     },
     {
@@ -3033,113 +3803,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#52-the-five-conventions"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`buildframework.publication` applies `com.vanniktech.maven.publish.base` and makes each choice itself: `publishToMavenCentral()`, `signAllPublications()`, `coordinates(...)` and the organization's POM.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "`plugins.withId` hooks set the platform whenever the kind plugin is applied, `GradlePlugin` with the Dokka javadoc jar and the sources jar for `java-gradle-plugin` and `VersionCatalog` for `version-catalog`; applied before or after `java-gradle-plugin`, the convention gives the same publications.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "Modules publish to Maven Central through `publishToMavenCentral()`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "Every publication has a signing task; signing is required at a release version and not at a snapshot.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "`organizationDefaults` gives the POM the repository's URL, the inception year 2026, the Apache 2.0 licence, the developer `SpaSinghOut` and the SCM entries, and leaves the name and description to each module.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#helpers",
-            "excerpt": {
-              "ref": "final-implementation.md#helpers",
-              "heading": "Helpers",
-              "paragraph": "Under `build-logic/src/main/kotlin/com/spartanlabs/buildlogic/`:",
-              "hash": "d2626a9e785f"
-            }
-          },
-          {
-            "text": "The coordinates are the project's group, name and version, read once when the convention is applied; on a plugin module `pluginMaven` carries them with the POM, and the marker publication keeps the plugin id as its group. `ConventionsApplyGatingTest` finds them on `pluginMaven` in a Gradle plugin module and on `maven` in a version catalog module, each applied with its other conventions.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "`addTestRepository` adds the `test` file repository at the module's `build/test-repo`, and every task that publishes to it depends on `deleteTestRepository`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#helpers",
-            "excerpt": {
-              "ref": "final-implementation.md#helpers",
-              "heading": "Helpers",
-              "paragraph": "Under `build-logic/src/main/kotlin/com/spartanlabs/buildlogic/`:",
-              "hash": "d2626a9e785f"
-            }
-          },
-          {
-            "text": "A Kotlin JVM module gets Dokka, themed from the root project directory's stylesheet, logo and footer, with `failOnWarning` on every publication, `reportUndocumented` on every source set and one source link on every source set, `javaMain` and `javaTest` among them, from the module's `src` directory to its folder on GitHub, in a subproject too; a catalog module gets no Dokka and no javadoc or sources jar, and a Kotlin module with neither kind plugin gets Dokka and no publication.",
-            "state": "amended",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          }
-        ],
-        "files": [
-          "build-logic/src/main/kotlin/buildframework.publication.gradle.kts",
-          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/PublicationDefaults.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PublicationConventionComponentTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionsApplyGatingTest.kt"
-        ],
-        "changes": [
-          {
-            "what": "Every Dokka source set has one source link, from the module's `src` directory to `<module>/src` on GitHub, where the plan first linked each set to `src/<set>/kotlin`.",
-            "why": "Dokka also registers `javaMain` and `javaTest`, whose sources sit under `src/main/java` and `src/test/java`, so a link named after the set pointed at no directory; one link from `src` gives every declaration its own file's path, whatever its set is named.",
-            "when": "Quality Review 1 remediation: plan re-pass and its build"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3246,6 +3909,113 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.2, §9, §10",
         "link": "plan.md#52-the-five-conventions"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`buildframework.publication` applies `com.vanniktech.maven.publish.base` and makes each choice itself: `publishToMavenCentral()`, `signAllPublications()`, `coordinates(...)` and the organization's POM.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "`plugins.withId` hooks set the platform whenever the kind plugin is applied, `GradlePlugin` with the Dokka javadoc jar and the sources jar for `java-gradle-plugin` and `VersionCatalog` for `version-catalog`; applied before or after `java-gradle-plugin`, the convention gives the same publications.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "Modules publish to Maven Central through `publishToMavenCentral()`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "Every publication has a signing task; signing is required at a release version and not at a snapshot.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "`organizationDefaults` gives the POM the repository's URL, the inception year 2026, the Apache 2.0 licence, the developer `SpaSinghOut` and the SCM entries, and leaves the name and description to each module.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#helpers",
+            "excerpt": {
+              "ref": "final-implementation.md#helpers",
+              "heading": "Helpers",
+              "paragraph": "Under `build-logic/src/main/kotlin/com/spartanlabs/buildlogic/`:",
+              "hash": "da5c5608f834"
+            }
+          },
+          {
+            "text": "The coordinates are the project's group, name and version, read once when the convention is applied; on a plugin module `pluginMaven` carries them with the POM, and the marker publication keeps the plugin id as its group. `ConventionsApplyGatingTest` finds them on `pluginMaven` in a Gradle plugin module and on `maven` in a version catalog module, each applied with its other conventions.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "`addTestRepository` adds the `test` file repository at the module's `build/test-repo`, and every task that publishes to it depends on `deleteTestRepository`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#helpers",
+            "excerpt": {
+              "ref": "final-implementation.md#helpers",
+              "heading": "Helpers",
+              "paragraph": "Under `build-logic/src/main/kotlin/com/spartanlabs/buildlogic/`:",
+              "hash": "da5c5608f834"
+            }
+          },
+          {
+            "text": "A Kotlin JVM module gets Dokka, themed from the root project directory's stylesheet, logo and footer, with `failOnWarning` on every publication, `reportUndocumented` on every source set and one source link on every source set, `javaMain` and `javaTest` among them, from the module's `src` directory to its folder on GitHub, in a subproject too; a catalog module gets no Dokka and no javadoc or sources jar, and a Kotlin module with neither kind plugin gets Dokka and no publication.",
+            "state": "amended",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          }
+        ],
+        "files": [
+          "build-logic/src/main/kotlin/buildframework.publication.gradle.kts",
+          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/PublicationDefaults.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PublicationConventionComponentTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionsApplyGatingTest.kt"
+        ],
+        "changes": [
+          {
+            "what": "Every Dokka source set has one source link, from the module's `src` directory to `<module>/src` on GitHub, where the plan first linked each set to `src/<set>/kotlin`.",
+            "why": "Dokka also registers `javaMain` and `javaTest`, whose sources sit under `src/main/java` and `src/test/java`, so a link named after the set pointed at no directory; one link from `src` gives every declaration its own file's path, whatever its set is named.",
+            "when": "Quality Review 1 remediation: plan re-pass and its build"
+          }
+        ]
       }
     },
     {
@@ -3277,119 +4047,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#61-the-repository-build-build-logic-root-scripts-the-two-catalog-files"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "changes": [
-          {
-            "what": "`RepositoryBuild.NESTED_BUILD_TIMEOUT` is an immutable `val` of type `java.time.Duration`, not a `const val`.",
-            "why": "A `Duration` cannot be a compile-time constant, where the plan made every constant of `RepositoryBuild` a `const val`.",
-            "when": "Helpers stage"
-          }
-        ],
-        "statements": [
-          {
-            "text": "`TestSet` holds the six sets, gating, component, integration, deterministic, end-to-end and nonfunctional, each with its id, task name, package pattern and whether it starts nested builds.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#helpers",
-            "excerpt": {
-              "ref": "final-implementation.md#helpers",
-              "heading": "Helpers",
-              "paragraph": "Under `build-logic/src/main/kotlin/com/spartanlabs/buildlogic/`:",
-              "hash": "d2626a9e785f"
-            }
-          },
-          {
-            "text": "`buildframework.test-sets` creates the `testSets` extension with the project's path, and its `declare` registers a `Test` task for each declared set only, none before a declaration, logging each declared set with that path; `declared` lists the sets in declaration order across calls. The declaration snippet in `CONTRIBUTING.md`, in the extension's KDoc and in the script's header comment carries the `TestSet` import it needs to compile in a module script.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "Each set's task selects `com.spartanlabs.testing.<set>.*` and fails on an empty run; `ConventionIdsGatingTest` checks that every set folder under `testing` has its task in `build-logic`'s build script and is selected by `test`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#helpers",
-            "excerpt": {
-              "ref": "final-implementation.md#helpers",
-              "heading": "Helpers",
-              "paragraph": "Under `build-logic/src/main/kotlin/com/spartanlabs/buildlogic/`:",
-              "hash": "d2626a9e785f"
-            }
-          },
-          {
-            "text": "`test` runs the declared gating, component and deterministic sets and fails on an empty run; a module that declares none of them keeps `test` from running through an `onlyIf` on its empty filter. Every `Test` task runs on the JUnit Platform, one another plugin registers included.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "The integration, end-to-end and nonfunctional tasks are not on `check`, and `test` never selects them.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "`buildframework.nested-build-tests` has `integrationTest`, `e2eTest` and `nonfunctionalTest`, whichever plugin registers them, use the build's one single-permit TestKit lock, with the TestKit home and projects directories as system properties. `ConventionsApplyGatingTest` finds the TestKit home property on `integrationTest` in an unpublished Kotlin module and in a Gradle plugin module, each applied with its other conventions.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          },
-          {
-            "text": "Each of those tasks times out after 30 minutes, from `RepositoryBuild.NESTED_BUILD_TIMEOUT`, an immutable `java.time.Duration` `val` where the plan made every constant a `const val`.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`RepositoryBuild.NESTED_BUILD_TIMEOUT` is a `val` of type `java.time.Duration`, not a `const val` (plan section 5.4, \"Mutability: constants are `const val`\"). A `Duration` cannot be a compile-time constant; the value is immutable. · `gradle.properties`' comments are new text (plan section 5.3, \"Each entry commented, as KotlinBottools' is\"). KotlinBottools' `gradle.properties` at `84ed6ea` has no comments, so there was none to copy; each entry carries a comment written for this repository. · build-logic's gating task and `test` also declare `.gitignore` and `.gitattributes` as inputs (plan …",
-              "hash": "653dd9f29f70"
-            }
-          },
-          {
-            "text": "A set declared twice, in two calls or in one, fails with a message that names it, and the failing call registers nothing; a set whose task name another plugin already took fails with Gradle's own `InvalidUserDataException`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#conventions",
-            "excerpt": {
-              "ref": "final-implementation.md#conventions",
-              "heading": "Conventions",
-              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
-              "hash": "a76ada003c62"
-            }
-          }
-        ],
-        "files": [
-          "build-logic/src/main/kotlin/buildframework.test-sets.gradle.kts",
-          "build-logic/src/main/kotlin/buildframework.nested-build-tests.gradle.kts",
-          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestSet.kt",
-          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestSetsExtension.kt",
-          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestKitHomeLock.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/TestSetDeterministicTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/TestSetSelectionDeterministicTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/TestSetsConventionComponentTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/NestedBuildTestsConventionComponentTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionsApplyGatingTest.kt"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3510,6 +4167,119 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.2, §5.4, §9, §10",
         "link": "plan.md#52-the-five-conventions"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "changes": [
+          {
+            "what": "`RepositoryBuild.NESTED_BUILD_TIMEOUT` is an immutable `val` of type `java.time.Duration`, not a `const val`.",
+            "why": "A `Duration` cannot be a compile-time constant, where the plan made every constant of `RepositoryBuild` a `const val`.",
+            "when": "Helpers stage"
+          }
+        ],
+        "statements": [
+          {
+            "text": "`TestSet` holds the six sets, gating, component, integration, deterministic, end-to-end and nonfunctional, each with its id, task name, package pattern and whether it starts nested builds.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#helpers",
+            "excerpt": {
+              "ref": "final-implementation.md#helpers",
+              "heading": "Helpers",
+              "paragraph": "Under `build-logic/src/main/kotlin/com/spartanlabs/buildlogic/`:",
+              "hash": "da5c5608f834"
+            }
+          },
+          {
+            "text": "`buildframework.test-sets` creates the `testSets` extension with the project's path, and its `declare` registers a `Test` task for each declared set only, none before a declaration, logging each declared set with that path; `declared` lists the sets in declaration order across calls. The declaration snippet in `CONTRIBUTING.md`, in the extension's KDoc and in the script's header comment carries the `TestSet` import it needs to compile in a module script.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "Each set's task selects `com.spartanlabs.testing.<set>.*` and fails on an empty run; `ConventionIdsGatingTest` checks that every set folder under `testing` has its task in `build-logic`'s build script and is selected by `test`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#helpers",
+            "excerpt": {
+              "ref": "final-implementation.md#helpers",
+              "heading": "Helpers",
+              "paragraph": "Under `build-logic/src/main/kotlin/com/spartanlabs/buildlogic/`:",
+              "hash": "da5c5608f834"
+            }
+          },
+          {
+            "text": "`test` runs the declared gating, component and deterministic sets and fails on an empty run; a module that declares none of them keeps `test` from running through an `onlyIf` on its empty filter. Every `Test` task runs on the JUnit Platform, one another plugin registers included.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "The integration, end-to-end and nonfunctional tasks are not on `check`, and `test` never selects them.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "`buildframework.nested-build-tests` has `integrationTest`, `e2eTest` and `nonfunctionalTest`, whichever plugin registers them, use the build's one single-permit TestKit lock, with the TestKit home and projects directories as system properties. `ConventionsApplyGatingTest` finds the TestKit home property on `integrationTest` in an unpublished Kotlin module and in a Gradle plugin module, each applied with its other conventions.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          },
+          {
+            "text": "Each of those tasks times out after 30 minutes, from `RepositoryBuild.NESTED_BUILD_TIMEOUT`, an immutable `java.time.Duration` `val` where the plan made every constant a `const val`.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`RepositoryBuild.NESTED_BUILD_TIMEOUT` is a `val` of type `java.time.Duration`, not a `const val` (plan section 5.4, \"Mutability: constants are `const val`\"). A `Duration` cannot be a compile-time constant; the value is immutable. The 30-minute timeout is KotlinBottools' (research, \"What the organization's repositories already do\"). · `gradle.properties`' comments are new text (plan section 5.3, \"Each entry commented, as KotlinBottools' is\"). KotlinBottools' `gradle.properties` at `84ed6ea` has no comments, so there was none to copy; each entry carries a comment written for this repository. …",
+              "hash": "50a64d4405e9"
+            }
+          },
+          {
+            "text": "A set declared twice, in two calls or in one, fails with a message that names it, and the failing call registers nothing; a set whose task name another plugin already took fails with Gradle's own `InvalidUserDataException`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          }
+        ],
+        "files": [
+          "build-logic/src/main/kotlin/buildframework.test-sets.gradle.kts",
+          "build-logic/src/main/kotlin/buildframework.nested-build-tests.gradle.kts",
+          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestSet.kt",
+          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestSetsExtension.kt",
+          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestKitHomeLock.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/TestSetDeterministicTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/TestSetSelectionDeterministicTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/TestSetsConventionComponentTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/NestedBuildTestsConventionComponentTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionsApplyGatingTest.kt"
+        ]
       }
     },
     {
@@ -3540,84 +4310,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#611-the-project-site-website-docsbrand-docsdokkastyles-githubworkflowspagesyml"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The root project holds the Dokka aggregate, named `SpartanLabsBuildFramework`, with no member module yet; `./gradlew dokkaGeneratePublicationHtml` passes and writes an empty aggregate.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "The one deprecation the build reports comes from the machine, not the build: the JDK 21 that toolchain detection finds here was auto-provisioned into the Gradle user home earlier, and Gradle 9.7.1 warns \"Using toolchain … installed via auto-provisioning without toolchain repositories. This behavior has been deprecated. This will fail with an error in Gradle 10.\"",
-              "hash": "71262943ddfb"
-            }
-          },
-          {
-            "text": "The aggregate has no module version: Dokka runs with `moduleVersion=null`, and the page that shows it is first rendered when a module joins.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "The one deprecation the build reports comes from the machine, not the build: the JDK 21 that toolchain detection finds here was auto-provisioned into the Gradle user home earlier, and Gradle 9.7.1 warns \"Using toolchain … installed via auto-provisioning without toolchain repositories. This behavior has been deprecated. This will fail with an error in Gradle 10.\"",
-              "hash": "71262943ddfb"
-            }
-          },
-          {
-            "text": "The aggregate carries the organization's stylesheet, logo and footer.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#build-skeleton",
-            "excerpt": {
-              "ref": "final-implementation.md#build-skeleton",
-              "heading": "Build skeleton",
-              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
-              "hash": "fafd026a7729"
-            }
-          },
-          {
-            "text": "Every publication of the aggregate fails on a warning.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#build-skeleton",
-            "excerpt": {
-              "ref": "final-implementation.md#build-skeleton",
-              "heading": "Build skeleton",
-              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
-              "hash": "fafd026a7729"
-            }
-          },
-          {
-            "text": "`dokkaGeneratePublicationHtml` is not on `check`; its job in continuous integration comes with the `ci` unit.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#build-skeleton",
-            "excerpt": {
-              "ref": "final-implementation.md#build-skeleton",
-              "heading": "Build skeleton",
-              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
-              "hash": "fafd026a7729"
-            }
-          },
-          {
-            "text": "The logo is KotlinBottools' file and the stylesheet its file with the header rewritten to name this API reference and `buildframework.publication`; `BrandingGatingTest` holds both.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#build-skeleton",
-            "excerpt": {
-              "ref": "final-implementation.md#build-skeleton",
-              "heading": "Build skeleton",
-              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
-              "hash": "fafd026a7729"
-            }
-          }
-        ],
-        "files": [
-          "build.gradle.kts",
-          "docs/brand/spartan-laboratories-logo.png",
-          "docs/dokka/styles/dokka-styles.css",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/BrandingGatingTest.kt"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3711,6 +4403,84 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.3, §6, §13",
         "link": "plan.md#53-the-settings-the-root-build-and-the-properties"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The root project holds the Dokka aggregate, named `SpartanLabsBuildFramework`, with no member module yet; `./gradlew dokkaGeneratePublicationHtml` passes and writes an empty aggregate.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Each run is of the build as it stands.",
+              "hash": "56e00eb90cc8"
+            }
+          },
+          {
+            "text": "The aggregate has no module version: Dokka runs with `moduleVersion=null`, and the page that shows it is first rendered when a module joins.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Each run is of the build as it stands.",
+              "hash": "56e00eb90cc8"
+            }
+          },
+          {
+            "text": "The aggregate carries the organization's stylesheet, logo and footer.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#build-skeleton",
+            "excerpt": {
+              "ref": "final-implementation.md#build-skeleton",
+              "heading": "Build skeleton",
+              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
+              "hash": "b22b80af68b4"
+            }
+          },
+          {
+            "text": "Every publication of the aggregate fails on a warning.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#build-skeleton",
+            "excerpt": {
+              "ref": "final-implementation.md#build-skeleton",
+              "heading": "Build skeleton",
+              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
+              "hash": "b22b80af68b4"
+            }
+          },
+          {
+            "text": "`dokkaGeneratePublicationHtml` is not on `check`; its job in continuous integration comes with the `ci` unit.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#build-skeleton",
+            "excerpt": {
+              "ref": "final-implementation.md#build-skeleton",
+              "heading": "Build skeleton",
+              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
+              "hash": "b22b80af68b4"
+            }
+          },
+          {
+            "text": "The logo is KotlinBottools' file and the stylesheet its file with the header rewritten to name this API reference and `buildframework.publication`; `BrandingGatingTest` holds both.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#build-skeleton",
+            "excerpt": {
+              "ref": "final-implementation.md#build-skeleton",
+              "heading": "Build skeleton",
+              "paragraph": "`docs/brand/spartan-laboratories-logo.png` is KotlinBottools' blob; `docs/dokka/styles/dokka-styles.css` is its blob with header lines 2 and 4 rewritten to name the SpartanLabsBuildFramework API reference and `buildframework.publication`. · `settings.gradle.kts`: `pluginManagement` includes `build-logic` and resolves from Maven Central; `FAIL_ON_PROJECT_REPOS` with Maven Central; `buildLibs` from `gradle/build.versions.toml`; no `include`. · `build-logic/settings.gradle.kts`: the Gradle Plugin Portal for plugins, Maven Central for dependencies, `libs` and `buildLibs` from the two catalog …",
+              "hash": "b22b80af68b4"
+            }
+          }
+        ],
+        "files": [
+          "build.gradle.kts",
+          "docs/brand/spartan-laboratories-logo.png",
+          "docs/dokka/styles/dokka-styles.css",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/BrandingGatingTest.kt"
+        ]
       }
     },
     {
@@ -3741,62 +4511,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#1-requirements"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`LICENSE` is KotlinBottools' Apache 2.0 text, whose appendix reads \"Copyright 2026 Spartan Laboratories\".",
-            "state": "as-planned",
-            "ref": "final-implementation.md#prose",
-            "excerpt": {
-              "ref": "final-implementation.md#prose",
-              "heading": "Prose",
-              "paragraph": "`LICENSE`: KotlinBottools' blob, whose appendix already reads \"Copyright 2026 Spartan Laboratories\". · `README.md`: the title, the purpose paragraph, Status, Building, the `## Documentation` section unchanged, and Licence. · `CONTRIBUTING.md`: coding rules, build and test commands, `build-logic`'s five conventions, the catalogs, commit scopes and versioning. · `CHANGELOG.md`: KotlinBottools' Keep a Changelog header, `## [Unreleased]` with one `### Added` entry.",
-              "hash": "2b173ec2a2e6"
-            }
-          },
-          {
-            "text": "`CHANGELOG.md` opens with the Keep a Changelog header and the organization's versioning standard, then `## [Unreleased]` with one Added entry for the repository's build.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#prose",
-            "excerpt": {
-              "ref": "final-implementation.md#prose",
-              "heading": "Prose",
-              "paragraph": "`LICENSE`: KotlinBottools' blob, whose appendix already reads \"Copyright 2026 Spartan Laboratories\". · `README.md`: the title, the purpose paragraph, Status, Building, the `## Documentation` section unchanged, and Licence. · `CONTRIBUTING.md`: coding rules, build and test commands, `build-logic`'s five conventions, the catalogs, commit scopes and versioning. · `CHANGELOG.md`: KotlinBottools' Keep a Changelog header, `## [Unreleased]` with one `### Added` entry.",
-              "hash": "2b173ec2a2e6"
-            }
-          },
-          {
-            "text": "The README gains its purpose paragraph and its Status, Building and Licence sections around the Documentation section, kept unchanged.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#prose",
-            "excerpt": {
-              "ref": "final-implementation.md#prose",
-              "heading": "Prose",
-              "paragraph": "`LICENSE`: KotlinBottools' blob, whose appendix already reads \"Copyright 2026 Spartan Laboratories\". · `README.md`: the title, the purpose paragraph, Status, Building, the `## Documentation` section unchanged, and Licence. · `CONTRIBUTING.md`: coding rules, build and test commands, `build-logic`'s five conventions, the catalogs, commit scopes and versioning. · `CHANGELOG.md`: KotlinBottools' Keep a Changelog header, `## [Unreleased]` with one `### Added` entry.",
-              "hash": "2b173ec2a2e6"
-            }
-          },
-          {
-            "text": "`CONTRIBUTING.md` gives the coding rules, the build and test commands, `build-logic`'s five conventions, the catalogs, the commit scopes and the versioning.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#prose",
-            "excerpt": {
-              "ref": "final-implementation.md#prose",
-              "heading": "Prose",
-              "paragraph": "`LICENSE`: KotlinBottools' blob, whose appendix already reads \"Copyright 2026 Spartan Laboratories\". · `README.md`: the title, the purpose paragraph, Status, Building, the `## Documentation` section unchanged, and Licence. · `CONTRIBUTING.md`: coding rules, build and test commands, `build-logic`'s five conventions, the catalogs, commit scopes and versioning. · `CHANGELOG.md`: KotlinBottools' Keep a Changelog header, `## [Unreleased]` with one `### Added` entry.",
-              "hash": "2b173ec2a2e6"
-            }
-          }
-        ],
-        "files": [
-          "LICENSE",
-          "CHANGELOG.md",
-          "README.md",
-          "CONTRIBUTING.md"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3860,6 +4574,62 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §6, §8",
         "link": "plan.md#prose-stage-prose"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`LICENSE` is KotlinBottools' Apache 2.0 text, whose appendix reads \"Copyright 2026 Spartan Laboratories\".",
+            "state": "as-planned",
+            "ref": "final-implementation.md#prose",
+            "excerpt": {
+              "ref": "final-implementation.md#prose",
+              "heading": "Prose",
+              "paragraph": "`LICENSE`: KotlinBottools' blob, whose appendix already reads \"Copyright 2026 Spartan Laboratories\". · `README.md`: its title and its `## Documentation` section as they were, with the purpose paragraph, Status, Building and Licence added. Building says that `./gradlew dokkaGeneratePublicationHtml` renders the API reference into `build/dokka/html` and, while no module is in the build, writes no page (deviation 8). · `CONTRIBUTING.md`: coding rules, build and test commands, `build-logic`'s five conventions, the catalogs, commit scopes and versioning. · `CHANGELOG.md`: KotlinBottools' Keep a …",
+              "hash": "8a91d1f065c8"
+            }
+          },
+          {
+            "text": "`CHANGELOG.md` opens with the Keep a Changelog header and the organization's versioning standard, then `## [Unreleased]` with one Added entry for the repository's build.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#prose",
+            "excerpt": {
+              "ref": "final-implementation.md#prose",
+              "heading": "Prose",
+              "paragraph": "`LICENSE`: KotlinBottools' blob, whose appendix already reads \"Copyright 2026 Spartan Laboratories\". · `README.md`: its title and its `## Documentation` section as they were, with the purpose paragraph, Status, Building and Licence added. Building says that `./gradlew dokkaGeneratePublicationHtml` renders the API reference into `build/dokka/html` and, while no module is in the build, writes no page (deviation 8). · `CONTRIBUTING.md`: coding rules, build and test commands, `build-logic`'s five conventions, the catalogs, commit scopes and versioning. · `CHANGELOG.md`: KotlinBottools' Keep a …",
+              "hash": "8a91d1f065c8"
+            }
+          },
+          {
+            "text": "The README gains its purpose paragraph and its Status, Building and Licence sections around the Documentation section, kept unchanged.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#prose",
+            "excerpt": {
+              "ref": "final-implementation.md#prose",
+              "heading": "Prose",
+              "paragraph": "`LICENSE`: KotlinBottools' blob, whose appendix already reads \"Copyright 2026 Spartan Laboratories\". · `README.md`: its title and its `## Documentation` section as they were, with the purpose paragraph, Status, Building and Licence added. Building says that `./gradlew dokkaGeneratePublicationHtml` renders the API reference into `build/dokka/html` and, while no module is in the build, writes no page (deviation 8). · `CONTRIBUTING.md`: coding rules, build and test commands, `build-logic`'s five conventions, the catalogs, commit scopes and versioning. · `CHANGELOG.md`: KotlinBottools' Keep a …",
+              "hash": "8a91d1f065c8"
+            }
+          },
+          {
+            "text": "`CONTRIBUTING.md` gives the coding rules, the build and test commands, `build-logic`'s five conventions, the catalogs, the commit scopes and the versioning.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#prose",
+            "excerpt": {
+              "ref": "final-implementation.md#prose",
+              "heading": "Prose",
+              "paragraph": "`LICENSE`: KotlinBottools' blob, whose appendix already reads \"Copyright 2026 Spartan Laboratories\". · `README.md`: its title and its `## Documentation` section as they were, with the purpose paragraph, Status, Building and Licence added. Building says that `./gradlew dokkaGeneratePublicationHtml` renders the API reference into `build/dokka/html` and, while no module is in the build, writes no page (deviation 8). · `CONTRIBUTING.md`: coding rules, build and test commands, `build-logic`'s five conventions, the catalogs, commit scopes and versioning. · `CHANGELOG.md`: KotlinBottools' Keep a …",
+              "hash": "8a91d1f065c8"
+            }
+          }
+        ],
+        "files": [
+          "LICENSE",
+          "CHANGELOG.md",
+          "README.md",
+          "CONTRIBUTING.md"
+        ]
       }
     },
     {
@@ -3898,61 +4668,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#1-requirements"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The root `gradle.properties` declares the framework line as `version` at `1.0.0-SNAPSHOT`, with a comment naming its modules.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#repository-files",
-            "excerpt": {
-              "ref": "final-implementation.md#repository-files",
-              "heading": "Repository files",
-              "paragraph": "The Gradle 9.7.1 wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) is KotlinBottools' at `84ed6ea`, byte for byte from its repository blobs; `gradle-wrapper.jar` has the SHA-256 the plan names. · `.gitignore` holds KotlinBottools' build-output and IDE-and-editor blocks; `.gitattributes` the five lines of the plan. · `gradle.properties` holds the ten entries of plan section 5.3, each with a comment. · `gradle/libs.versions.toml` and `gradle/build.versions.toml` hold the entries of plan section 5.3, each file with a header comment.",
-              "hash": "4236841e405c"
-            }
-          },
-          {
-            "text": "It declares the markers line as `markersVersion` at `1.0.0-SNAPSHOT`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#repository-files",
-            "excerpt": {
-              "ref": "final-implementation.md#repository-files",
-              "heading": "Repository files",
-              "paragraph": "The Gradle 9.7.1 wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) is KotlinBottools' at `84ed6ea`, byte for byte from its repository blobs; `gradle-wrapper.jar` has the SHA-256 the plan names. · `.gitignore` holds KotlinBottools' build-output and IDE-and-editor blocks; `.gitattributes` the five lines of the plan. · `gradle.properties` holds the ten entries of plan section 5.3, each with a comment. · `gradle/libs.versions.toml` and `gradle/build.versions.toml` hold the entries of plan section 5.3, each file with a header comment.",
-              "hash": "4236841e405c"
-            }
-          },
-          {
-            "text": "`CONTRIBUTING.md`'s Versioning section names each line's modules and the CHANGELOG that records it: the root `CHANGELOG.md` for the framework line, `markers-core/CHANGELOG.md` for the markers line.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#prose",
-            "excerpt": {
-              "ref": "final-implementation.md#prose",
-              "heading": "Prose",
-              "paragraph": "`LICENSE`: KotlinBottools' blob, whose appendix already reads \"Copyright 2026 Spartan Laboratories\". · `README.md`: the title, the purpose paragraph, Status, Building, the `## Documentation` section unchanged, and Licence. · `CONTRIBUTING.md`: coding rules, build and test commands, `build-logic`'s five conventions, the catalogs, commit scopes and versioning. · `CHANGELOG.md`: KotlinBottools' Keep a Changelog header, `## [Unreleased]` with one `### Added` entry.",
-              "hash": "2b173ec2a2e6"
-            }
-          },
-          {
-            "text": "`RootBuildFilesGatingTest` accepts any `Major.Feature.MinorChange` version in both entries, with or without `-SNAPSHOT`, and passes.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#helpers",
-            "excerpt": {
-              "ref": "final-implementation.md#helpers",
-              "heading": "Helpers",
-              "paragraph": "Under `build-logic/src/main/kotlin/com/spartanlabs/buildlogic/`:",
-              "hash": "d2626a9e785f"
-            }
-          }
-        ],
-        "files": [
-          "gradle.properties",
-          "CONTRIBUTING.md",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -4026,6 +4741,61 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §1, §5.3, §6, §9",
         "link": "plan.md#53-the-settings-the-root-build-and-the-properties"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The root `gradle.properties` declares the framework line as `version` at `1.0.0-SNAPSHOT`, with a comment naming its modules.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#repository-files",
+            "excerpt": {
+              "ref": "final-implementation.md#repository-files",
+              "heading": "Repository files",
+              "paragraph": "The Gradle 9.7.1 wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) is KotlinBottools' at `84ed6ea`, byte for byte from its repository blobs; `gradle-wrapper.jar` has the SHA-256 the plan names. · `.gitignore` holds KotlinBottools' build-output and IDE-and-editor blocks, with two comments of its own in the first (deviation 7): one above `!gradle/wrapper/gradle-wrapper.jar`, saying the wrapper's jar is not ignored where a wider rule ignores jars, and one above the negations under `src/main` and `src/test`, saying a directory named `build`, `out` or `bin` there is a source package, not …",
+              "hash": "5297f7a7d3d0"
+            }
+          },
+          {
+            "text": "It declares the markers line as `markersVersion` at `1.0.0-SNAPSHOT`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#repository-files",
+            "excerpt": {
+              "ref": "final-implementation.md#repository-files",
+              "heading": "Repository files",
+              "paragraph": "The Gradle 9.7.1 wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) is KotlinBottools' at `84ed6ea`, byte for byte from its repository blobs; `gradle-wrapper.jar` has the SHA-256 the plan names. · `.gitignore` holds KotlinBottools' build-output and IDE-and-editor blocks, with two comments of its own in the first (deviation 7): one above `!gradle/wrapper/gradle-wrapper.jar`, saying the wrapper's jar is not ignored where a wider rule ignores jars, and one above the negations under `src/main` and `src/test`, saying a directory named `build`, `out` or `bin` there is a source package, not …",
+              "hash": "5297f7a7d3d0"
+            }
+          },
+          {
+            "text": "`CONTRIBUTING.md`'s Versioning section names each line's modules and the CHANGELOG that records it: the root `CHANGELOG.md` for the framework line, `markers-core/CHANGELOG.md` for the markers line.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#prose",
+            "excerpt": {
+              "ref": "final-implementation.md#prose",
+              "heading": "Prose",
+              "paragraph": "`LICENSE`: KotlinBottools' blob, whose appendix already reads \"Copyright 2026 Spartan Laboratories\". · `README.md`: its title and its `## Documentation` section as they were, with the purpose paragraph, Status, Building and Licence added. Building says that `./gradlew dokkaGeneratePublicationHtml` renders the API reference into `build/dokka/html` and, while no module is in the build, writes no page (deviation 8). · `CONTRIBUTING.md`: coding rules, build and test commands, `build-logic`'s five conventions, the catalogs, commit scopes and versioning. · `CHANGELOG.md`: KotlinBottools' Keep a …",
+              "hash": "8a91d1f065c8"
+            }
+          },
+          {
+            "text": "`RootBuildFilesGatingTest` accepts any `Major.Feature.MinorChange` version in both entries, with or without `-SNAPSHOT`, and passes.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#helpers",
+            "excerpt": {
+              "ref": "final-implementation.md#helpers",
+              "heading": "Helpers",
+              "paragraph": "Under `build-logic/src/main/kotlin/com/spartanlabs/buildlogic/`:",
+              "hash": "da5c5608f834"
+            }
+          }
+        ],
+        "files": [
+          "gradle.properties",
+          "CONTRIBUTING.md",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt"
+        ]
       }
     },
     {
@@ -4056,9 +4826,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -4079,6 +4846,22 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §4, §12",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`build-logic` was built with its five conventions and none for the markers; the root properties carry `markersVersion`, the settings keep the repositories mode the markers module may relax, and the markers' conventions are left to #11.",
+            "state": "as-planned",
+            "ref": "consequences.md#6-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "consequences.md#6-follow-ups-this-unit-leaves",
+              "heading": "6. Follow-ups this unit leaves",
+              "paragraph": "",
+              "hash": "267f41f00ae6"
+            }
+          }
+        ]
       }
     },
     {
@@ -4133,9 +4916,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -4163,11 +4943,38 @@ window.dashboardLive&&window.dashboardLive("plan",
         "defense": "Left as is: nothing of the framework is on Maven Central before the first release, so `build-logic` builds every module until #23 takes the two test modules onto a release. The conventions are separate plugins by concern so that those modules can later take one concern from a release.",
         "source": "plan.md §4, §12",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No module is built with a release: nothing of the framework is published, neither test module exists yet, and building them with the latest release is left to #23.",
+            "state": "as-planned",
+            "ref": "consequences.md#5-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#5-neighbouring-issues",
+              "heading": "5. Neighbouring issues",
+              "paragraph": "[#22][i22], open: the organization's Dokka theme shipped with the framework (F9). Until it lands, the theme lives at R-104's paths, which this unit lays down from KotlinBottools' copy. · [#23][i23], open: `test-harness` and `acceptance-tests` built by the latest release (F10). It relies on the conventions being separate plugins, so that a module can take one concern from a release and the nested-build convention from `build-logic`, and it puts the pinned release in a `[plugins]` table of `gradle/build.versions.toml`.",
+              "hash": "810994955d5f"
+            }
+          },
+          {
+            "text": "The five conventions were built as separate plugins, each applied by its own file-name id, so a module can later take one concern from a release.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#conventions",
+            "excerpt": {
+              "ref": "final-implementation.md#conventions",
+              "heading": "Conventions",
+              "paragraph": "Under `build-logic/src/main/kotlin/`, each opening with a comment block and grouped in regions:",
+              "hash": "3af7c626944d"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "Nothing is published. The repository gains its own build: the wrapper, the two catalog files, an unpublished `build-logic` with five conventions and its tests, both version lines at `1.0.0-SNAPSHOT`, the root Dokka aggregate, the licence and its first prose. The later units build on its seams: the conventions' ids, the TestKit properties and lock, the `test` repositories and the version entries.",
     "none": null,
     "release": {
@@ -4251,10 +5058,17 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "consequences.md#4-sibling-units"
       },
       {
+        "who": "#6, #7 and #8, the three plugin modules",
+        "system": null,
+        "need": "required",
+        "summary": "Each sits directly under the root directory, in a directory named as its project, where the parent's layout places it: `themeDokka()` builds the module's Dokka source link, `<repository>/blob/main/<module name>/src`, from the project's name.",
+        "link": "consequences.md#4-sibling-units"
+      },
+      {
         "who": "#11, the markers module",
         "system": null,
         "need": "required",
-        "summary": "Sets its version from `markersVersion` before applying `buildframework.publication`, which reads the version once, and relaxes the repositories mode or declares the Node and Yarn repository in the settings if its JavaScript target needs it.",
+        "summary": "Sets its version from `markersVersion` before applying `buildframework.publication`, which reads the version once, and relaxes the repositories mode or declares the Node and Yarn repository in the settings if its JavaScript target needs it. If its Dokka configuration goes through `themeDokka()`, it also sits directly under the root directory, in a directory named as its project.",
         "link": "consequences.md#4-sibling-units"
       },
       {
@@ -4268,7 +5082,31 @@ window.dashboardLive&&window.dashboardLive("plan",
     "api": [],
     "conversion": [],
     "source": "consequences.md",
-    "link": "consequences.md"
+    "link": "consequences.md",
+    "dump": {
+      "computed": {
+        "base": "94b4402",
+        "merge": "bebeca7",
+        "from": "git"
+      },
+      "dumps": []
+    },
+    "changes": [
+      {
+        "what": "The three plugin modules each sit directly under the root directory, in a directory named as its project.",
+        "why": "`themeDokka()` builds a module's Dokka source link from the project's name, so the link is right only for a module whose directory sits directly under the root directory under that name; its KDoc states the precondition.",
+        "when": "#3 landing",
+        "ref": "consequences.md#4-sibling-units",
+        "entry": "adaptation.1"
+      },
+      {
+        "what": "The markers module takes the same layout if its Dokka configuration goes through `themeDokka()`.",
+        "why": "`themeDokka()` builds a module's Dokka source link from the project's name, so the link is right only for a module whose directory sits directly under the root directory under that name; its KDoc states the precondition.",
+        "when": "#3 landing",
+        "ref": "consequences.md#4-sibling-units",
+        "entry": "adaptation.2"
+      }
+    ]
   },
   "tests": {
     "updated": "2026-12-07T03:49:12Z",
