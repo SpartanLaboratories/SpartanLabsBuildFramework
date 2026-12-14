@@ -33,3 +33,9 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   reads the framework's configuration under the library's own and has the type-resolving analysis of each JVM
   compilation on `check`; and, for the plugins that bring a Kotlin target, a task per named test set, the test
   dependencies and the framework's version, behind the opt-in marker `ExperimentalSpartanBuildApi`.
+- `build-jvm-library`, the JVM library plugin `io.github.spartanlaboratories.build.jvm-library` (package
+  `com.spartanlabs.build.jvm`): it applies the base plugin, `java-library`, the Kotlin JVM plugin and the
+  binary-compatibility validator; compiles Kotlin and Java for the Java floor of `spartanBuild`, and Kotlin at its
+  language and API version, in explicit API mode; has `apiDump` and `apiCheck`, with dumps in `api/` that leave out what
+  carries the library's own opt-in marker; gives the `test` source set the named test sets and the test dependencies;
+  and fails, when it is applied, on a `build-base` of another framework version.
