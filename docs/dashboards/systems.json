@@ -1,6 +1,6 @@
 {
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "systems": [
     {
       "slug": "spartanlabsbuildframework",
@@ -8,13 +8,13 @@
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "The organization's build logic for JVM libraries: its own build, the catalog file, the test harness, continuous integration and the base plugin are built; the JVM library and publishing plugins, the published version catalog and the organization's markers, published to Maven Central, are planned.",
+      "function": "The organization's build logic for JVM libraries: its own build, the catalog file, the test harness, continuous integration, the base plugin and the JVM library plugin are built; the publishing plugin, the published version catalog and the organization's markers, published to Maven Central, are planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-6-base-plugin", "sha": "3eb8652", "date": "2026-12-13T21:10:57Z"},
-      "lastAmended": {"issue": 6, "sha": "3eb8652"},
+      "asIs": {"ref": "feat/issue-7-jvm-library-plugin", "sha": "c051445", "date": "2026-12-14T05:13:48Z"},
+      "lastAmended": {"issue": 7, "sha": "c051445"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -42,7 +42,7 @@
       },
       "c4": {
         "workspace.dsl": "repo.rb"
-      }, "asIs": {"ref": "feat/issue-6-base-plugin", "sha": "3eb8652", "date": "2026-12-13T21:10:57Z"}, "lastAmended": {"issue": 6, "sha": "3eb8652"}
+      }, "asIs": {"ref": "feat/issue-7-jvm-library-plugin", "sha": "c051445", "date": "2026-12-14T05:13:48Z"}, "lastAmended": {"issue": 7, "sha": "c051445"}
     },
     {
       "slug": "version-catalog",
@@ -80,25 +80,27 @@
       },
       "c4": {
         "workspace.dsl": "repo.base"
-      }, "asIs": {"ref": "feat/issue-6-base-plugin", "sha": "3eb8652", "date": "2026-12-13T21:10:57Z"}, "lastAmended": {"issue": 6, "sha": "3eb8652"}
+      }, "asIs": {"ref": "feat/issue-7-jvm-library-plugin", "sha": "c051445", "date": "2026-12-14T05:13:48Z"}, "lastAmended": {"issue": 7, "sha": "c051445"}
     },
     {
       "slug": "jvm-library-plugin",
       "name": "JVM library plugin",
       "kind": "system",
       "parent": null,
-      "status": "planned",
-      "function": "Makes a module a Kotlin/JVM library of the organization, on the base plugin.",
+      "status": "built",
+      "function": "Makes a module a Kotlin/JVM library of the organization: applies the base plugin, Kotlin/JVM and the binary-compatibility check, hands the settings of spartanBuild to the compilers and the check, turns explicit API mode on and gives the test source set the named test sets.",
       "paths": [
         "build-jvm-library/"
       ],
+      "published": null,
+      "unreleased": true,
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
       },
       "c4": {
         "workspace.dsl": "repo.jvm"
-      }
+      }, "asIs": {"ref": "feat/issue-7-jvm-library-plugin", "sha": "c051445", "date": "2026-12-14T05:13:48Z"}, "lastAmended": {"issue": 7, "sha": "c051445"}
     },
     {
       "slug": "publishing-plugin",

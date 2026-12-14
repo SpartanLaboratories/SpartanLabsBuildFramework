@@ -75,7 +75,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "name": "JVM library plugin",
       "slot": 4,
       "top": "JVM library plugin",
-      "status": "planned",
+      "status": "built",
       "board": null
     },
     {
@@ -114,8 +114,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "implementation",
     "since": "2026-12-06T23:41:43Z",
-    "updated": "2026-12-13T16:31:08Z",
-    "detail": "3 of 12 units landed; #6 in progress; #7 up next.",
+    "updated": "2026-12-13T23:18:46Z",
+    "detail": "4 of 12 units landed; #7 in progress; #8 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -129,7 +129,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "landed"
     ],
     "current": [
-      "base-plugin.built"
+      "jvm-library-plugin.built"
     ],
     "questions": [],
     "research": null,
@@ -1242,7 +1242,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ]
     },
-    "next": "jvm-library-plugin",
+    "next": "publishing-plugin",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -1760,6 +1760,16 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-13",
       "column": "built",
       "label": "#6 started"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "#6 landed"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "#7 started"
     }
   ],
   "rows": [
@@ -4082,10 +4092,6 @@ window.dashboardLive&&window.dashboardLive("plan",
             "members": 0
           }
         },
-        "landing": {
-          "pr": 28,
-          "merge": "0bc78d2ca01f9e273f40d3cafd58a18ebfd3a7ce"
-        },
         "run": {
           "visits": [
             {
@@ -4200,6 +4206,10 @@ window.dashboardLive&&window.dashboardLive("plan",
           ],
           "sized": "2026-12-13T09:34:22Z",
           "merged": "2026-12-13T12:34:49Z"
+        },
+        "landing": {
+          "pr": 28,
+          "merge": "0bc78d2ca01f9e273f40d3cafd58a18ebfd3a7ce"
         }
       },
       "gap": {
@@ -4320,1248 +4330,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 6,
         "dates": {
           "created": "2026-12-06",
-          "landed": null
+          "landed": "2026-12-13"
         },
         "board": "6-base-plugin/dashboard.html",
         "folder": "6-base-plugin/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-13T21:09:14Z",
-          "updated": "2026-12-13T22:32:10Z",
-          "detail": "Document: 7 of 7 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-13",
-              "at": "2026-12-13T20:01:39Z",
-              "findings": {
-                "test": 8,
-                "code": 1
-              },
-              "severity": {
-                "minor": 6,
-                "other": 3
-              },
-              "route": "re-plan-then-remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/6-base-plugin/ca070e8d/tests/index.html",
-              "note": "Changes requested on 9 findings, 8 on the tests and 1 on the code, 6 of them minor. They touch eight Rows: detekt with the framework's baseline, detekt's type-resolving tasks on `check`, the settings root `spartanBuild`, the toolchain convention, the generated constants, `build-base` and its plugin in the build, the named test sets and their dependencies, and the module's tests by set. On the tests, eight promises are tested in only one of their shapes. In the code, detekt's own task that generates a library's configuration, `detektGenerateConfig`, writes to the framework's generated file instead of the library's; where it writes in a library with no configuration file of its own is left open for the plan. The test check ran every test of the three modules, and all 472 passed. The plan is re-passed on the configuration task, the submodule test and the catalog helpers' test, six small test gaps are closed beside it, then comes what the revised plan settles, then Quality Review 2."
-            },
-            {
-              "pass": 2,
-              "verdict": "changes-requested",
-              "date": "2026-12-13",
-              "at": "2026-12-13T20:49:21Z",
-              "findings": {
-                "test": 2,
-                "code": 0
-              },
-              "severity": {
-                "minor": 1,
-                "other": 1
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/6-base-plugin/949b5d33/tests/index.html",
-              "note": "Changes requested on 2 findings, both on the tests, 1 of them minor. They touch four Rows: detekt's type-resolving tasks on `check`, the named test sets and their dependencies, the target seam and its opt-in marker, and the module's tests by set. The nine findings of Quality Review 1 are closed. Two assertions are still missing: that the analysis runs on `check` for a multiplatform module's JVM target with a name of its own, and that each set's task carries its own set's description. The test check ran every test of the three modules, freshly, and all 481 passed. Two component tests are sharpened, with no change to the production code, then comes Quality Review 3."
-            },
-            {
-              "pass": 3,
-              "verdict": "changes-requested",
-              "date": "2026-12-13",
-              "at": "2026-12-13T21:03:23Z",
-              "findings": {
-                "test": 4,
-                "code": 0
-              },
-              "severity": {
-                "minor": 4,
-                "other": 0
-              },
-              "route": "on-the-spot",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/6-base-plugin/dda89436/tests/index.html",
-              "note": "Changes requested on 4 findings, all on the tests, all 4 minor. They touch five Rows: detekt with the framework's baseline, detekt's type-resolving tasks on `check`, the named test sets and their dependencies, the target seam and its opt-in marker, and the module's tests by set. The code has no finding. Four assertions are missing: that a compilation added late to a multiplatform target has its analysis on `check`, that JUnit's version list is added as a platform, that two detekt tasks carry their descriptions, and that a package name with a digit or an underscore is accepted. The test check ran every test of the three modules, freshly, and all 482 passed. The four assertions are added to existing tests on the spot, with no change to the production code, and no further Quality Review follows."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-6-base-plugin",
-          "event": {
-            "name": "document",
-            "at": "2026-12-13T22:32:10Z",
-            "note": "7 of 7 stages done"
-          },
-          "asked": [
-            {
-              "step": "plan",
-              "text": "detekt cannot be applied in a module with no Kotlin plugin. How does the base plugin apply it?",
-              "options": [
-                "With the module's Kotlin plugin, with a dated note in the design's section 6.3",
-                "Always, the base plugin carrying the Kotlin plugin as a dependency",
-                "With the module's Kotlin plugin, the design's text left as it is"
-              ],
-              "answer": null,
-              "asked": "2026-12-13T18:50:28Z",
-              "answered": "2026-12-13T19:30:48Z"
-            },
-            {
-              "step": "plan",
-              "text": "The test harness is now compiled for Java 17, and its as-built record lists Java 21. What is done with the record?",
-              "options": [
-                "A dated note says the harness is now compiled for Java 17",
-                "The record is left as it is"
-              ],
-              "answer": null,
-              "asked": "2026-12-13T18:50:28Z",
-              "answered": "2026-12-13T19:30:48Z"
-            }
-          ],
-          "plan": {
-            "state": "re-pass",
-            "from": "qa",
-            "pass": 1,
-            "since": "2026-12-13T20:01:39Z"
-          },
-          "stages": [
-            {
-              "id": "build-logic",
-              "name": "Shared build logic",
-              "state": "done",
-              "rows": [
-                "generated-constants",
-                "target-seam",
-                "module-wiring"
-              ],
-              "brief": "A plugin module gets its run-time constants and its carried plugins' coordinates from build-logic, its API dump leaves out experimental members, and its tests can depend on the harness.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "generator",
-                  "name": "Write GenerateBuildVersions",
-                  "state": "done",
-                  "finished": "2026-12-13T19:33:13Z"
-                },
-                {
-                  "id": "notations",
-                  "name": "Write the catalog helpers",
-                  "state": "done",
-                  "finished": "2026-12-13T19:33:23Z"
-                },
-                {
-                  "id": "marker",
-                  "name": "Leave the opt-in marker's members out of the dump",
-                  "state": "done",
-                  "finished": "2026-12-13T19:33:28Z"
-                },
-                {
-                  "id": "harness",
-                  "name": "Compile the harness for Java 17",
-                  "state": "done",
-                  "finished": "2026-12-13T19:33:34Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "Write and extend the component tests",
-                  "state": "done",
-                  "finished": "2026-12-13T19:34:52Z"
-                }
-              ],
-              "ref": "plan.md#stage-build-logic",
-              "started": "2026-12-13T19:32:21Z",
-              "finished": "2026-12-13T19:34:52Z",
-              "report": "build-logic has the task type that generates a plugin module's run-time constants, the two catalog helpers and the opt-in marker's name, and the plugin-module convention leaves what the marker marks out of the API dump. The harness is compiled for Java 17. ./gradlew :build-logic:check :test-harness:check passed: 115 tests in build-logic and 234 in test-harness, none failed or skipped."
-            },
-            {
-              "id": "module",
-              "name": "Module and settings",
-              "state": "done",
-              "rows": [
-                "module-wiring",
-                "settings-root",
-                "toolchain",
-                "generated-constants",
-                "detekt-baseline",
-                "target-seam",
-                "logging",
-                "base-plugin-tests"
-              ],
-              "brief": "build-base is in the build, registers spartanBuild with its defaults, sets the toolchain convention and holds its generated constants.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "include",
-                  "name": "Add the module, its script and the detekt configuration",
-                  "state": "done",
-                  "finished": "2026-12-13T19:35:09Z"
-                },
-                {
-                  "id": "aggregate",
-                  "name": "Add the module to the API reference",
-                  "state": "done",
-                  "finished": "2026-12-13T19:35:15Z"
-                },
-                {
-                  "id": "settings",
-                  "name": "Write the settings types, the annotations and the version accessor",
-                  "state": "done",
-                  "finished": "2026-12-13T19:35:20Z"
-                },
-                {
-                  "id": "plugin",
-                  "name": "Write the plugin",
-                  "state": "done",
-                  "finished": "2026-12-13T19:35:27Z"
-                },
-                {
-                  "id": "dump",
-                  "name": "Write the API dump",
-                  "state": "done",
-                  "finished": "2026-12-13T19:35:45Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "Write the gating and component tests",
-                  "state": "done",
-                  "finished": "2026-12-13T19:36:13Z"
-                }
-              ],
-              "ref": "plan.md#stage-module",
-              "started": "2026-12-13T19:34:52Z",
-              "finished": "2026-12-13T19:36:13Z",
-              "report": "build-base is a project of the build and a member of the API reference. It registers spartanBuild with its defaults, makes the toolchain setting the default of Gradle's own and holds its generated constants. ./gradlew :build-base:apiDump wrote the API dump, and ./gradlew :build-base:check :build-logic:check passed: 15 tests in build-base and 116 in build-logic, none failed or skipped."
-            },
-            {
-              "id": "detekt",
-              "name": "detekt",
-              "state": "done",
-              "rows": [
-                "detekt-baseline",
-                "detekt-check",
-                "logging",
-                "base-plugin-tests"
-              ],
-              "brief": "detekt comes with the Kotlin plugin, reads the framework's configuration under the library's, and check runs each compilation's analysis.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "task",
-                  "name": "Write the configuration's task",
-                  "state": "done",
-                  "finished": "2026-12-13T19:36:27Z"
-                },
-                {
-                  "id": "convention",
-                  "name": "Apply and configure detekt",
-                  "state": "done",
-                  "finished": "2026-12-13T19:36:32Z"
-                },
-                {
-                  "id": "check",
-                  "name": "Join each compilation's analysis to check",
-                  "state": "done",
-                  "finished": "2026-12-13T19:36:43Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "Write the component and integration tests",
-                  "state": "done",
-                  "finished": "2026-12-13T19:38:00Z"
-                }
-              ],
-              "ref": "plan.md#stage-detekt",
-              "started": "2026-12-13T19:36:13Z",
-              "finished": "2026-12-13T19:38:00Z",
-              "report": "detekt comes with the module's Kotlin plugin, reads the framework's configuration under the library's own, and check depends on the type-resolving analysis of each JVM compilation. ./gradlew :build-base:check passed with 25 tests, and ./gradlew :build-base:integrationTest passed with 10 in 51 seconds, the seeded violation among them; none failed or skipped."
-            },
-            {
-              "id": "test-sets",
-              "name": "Test sets and seam",
-              "state": "done",
-              "rows": [
-                "test-sets",
-                "target-seam",
-                "logging",
-                "base-plugin-tests"
-              ],
-              "brief": "A plugin that brings a Kotlin target registers the seven set tasks and the test dependencies through one opt-in seam.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "sets",
-                  "name": "Write the named test sets",
-                  "state": "done",
-                  "finished": "2026-12-13T19:38:13Z"
-                },
-                {
-                  "id": "seam",
-                  "name": "Write the target seam",
-                  "state": "done",
-                  "finished": "2026-12-13T19:38:22Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "Write the deterministic, component, gating and integration tests",
-                  "state": "done",
-                  "finished": "2026-12-13T19:39:49Z"
-                }
-              ],
-              "ref": "plan.md#stage-test-sets",
-              "started": "2026-12-13T19:38:00Z",
-              "finished": "2026-12-13T19:39:49Z",
-              "report": "The seven named test sets and the opt-in target seam are in place: one call registers the set tasks over a Kotlin target's tests and another adds the test dependencies. ./gradlew :build-base:check passed with 44 tests, and ./gradlew :build-base:integrationTest passed with 20 in 61 seconds; none failed or skipped."
-            },
-            {
-              "id": "prose",
-              "name": "Prose",
-              "state": "done",
-              "rows": [
-                "prose"
-              ],
-              "brief": "The README, CONTRIBUTING, the CHANGELOG and two comments of the harness's tests say what the unit adds.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "readme",
-                  "name": "Write the README's part",
-                  "state": "done",
-                  "finished": "2026-12-13T19:40:10Z"
-                },
-                {
-                  "id": "contributing",
-                  "name": "Write CONTRIBUTING's part",
-                  "state": "done",
-                  "finished": "2026-12-13T19:40:21Z"
-                },
-                {
-                  "id": "changelog",
-                  "name": "Write the CHANGELOG entry",
-                  "state": "done",
-                  "finished": "2026-12-13T19:40:32Z"
-                },
-                {
-                  "id": "comments",
-                  "name": "Correct the two stale comments",
-                  "state": "done",
-                  "finished": "2026-12-13T19:40:40Z"
-                }
-              ],
-              "ref": "plan.md#stage-prose",
-              "started": "2026-12-13T19:39:49Z",
-              "finished": "2026-12-13T19:40:41Z",
-              "report": "The README has the base plugin's section and its corrected sentences, CONTRIBUTING says what a plugin module is and applies, the CHANGELOG has its entry under Unreleased, and the two comments of the harness's tests say that the sample has no detekt configuration. Nothing was run for this stage."
-            },
-            {
-              "id": "verification",
-              "name": "Verification",
-              "state": "done",
-              "rows": [
-                "base-plugin-tests"
-              ],
-              "brief": "The whole build, the nested-build sets and the API reference have run and their outcomes are recorded.",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "build",
-                  "name": "Run ./gradlew build",
-                  "state": "done",
-                  "finished": "2026-12-13T19:41:03Z"
-                },
-                {
-                  "id": "nested-builds",
-                  "name": "Run ./gradlew integrationTest e2eTest nonfunctionalTest --continue",
-                  "state": "done",
-                  "finished": "2026-12-13T19:46:36Z"
-                },
-                {
-                  "id": "api-reference",
-                  "name": "Run ./gradlew dokkaGeneratePublicationHtml and search its pages for a version",
-                  "state": "done",
-                  "finished": "2026-12-13T19:47:13Z"
-                },
-                {
-                  "id": "record",
-                  "name": "Record the outcomes",
-                  "state": "done",
-                  "finished": "2026-12-13T19:47:46Z"
-                }
-              ],
-              "ref": "plan.md#stage-verification",
-              "started": "2026-12-13T19:40:41Z",
-              "finished": "2026-12-13T19:47:46Z",
-              "report": "The whole build, the nested-build sets and the API reference passed. ./gradlew build passed with 116 tests in build-logic, 234 in test-harness and 44 in build-base. ./gradlew integrationTest e2eTest nonfunctionalTest --continue passed from an empty TestKit home in 4 minutes 2 seconds with 78 tests, and filled the home with 1.24 GB. ./gradlew dokkaGeneratePublicationHtml rendered build-base's pages, and none of them shows a version. The two numbers of the README and CONTRIBUTING follow the measured run.",
-              "result": "passed"
-            },
-            {
-              "id": "detekt-defaults",
-              "name": "detekt's defaults",
-              "state": "done",
-              "rows": [
-                "detekt-baseline",
-                "base-plugin-tests",
-                "generated-constants",
-                "prose"
-              ],
-              "brief": "detekt's own task writes detekt's default configuration to a file that no analysis reads, a module below the root is shown to read the root's detekt file, and the catalog helpers have their tests.",
-              "steps": [
-                {
-                  "id": "task",
-                  "name": "Give detekt's own configuration task its file, with its tests"
-                },
-                {
-                  "id": "root-file",
-                  "name": "Show a module below the root reading the root's file"
-                },
-                {
-                  "id": "helpers",
-                  "name": "Test the catalog helpers and bring the sets' descriptions up to date"
-                },
-                {
-                  "id": "readme",
-                  "name": "Say in the README what the library's file needs and where detekt's defaults are written"
-                },
-                {
-                  "id": "record",
-                  "name": "Run the stage's commands and record the outcomes"
-                }
-              ],
-              "ref": "plan.md#stage-detekt-defaults",
-              "started": "2026-12-13T20:34:42Z",
-              "finished": "2026-12-13T20:39:10Z",
-              "report": "detekt's configuration task writes to a file of its own that no analysis reads, a module below the root is shown to read the root's detekt file, and the catalog helpers have their tests. `check` runs 119 tests in build-logic, 234 in test-harness and 49 in build-base; the nested sets run 21 in build-base and 58 in test-harness. All pass."
-            }
-          ],
-          "remediation": {
-            "pass": 3,
-            "route": "on-the-spot",
-            "steps": [
-              {
-                "name": "Add four minor test assertions",
-                "state": "done",
-                "started": "2026-12-13T21:03:23Z",
-                "finished": "2026-12-13T21:09:14Z",
-                "report": "The four assertions are in, and each fails when the code it guards is broken. build-base has 52 tests on `check`; all 484 tests of the three modules pass, freshly run."
-              }
-            ]
-          },
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-13T21:11:23Z",
-                "finished": "2026-12-13T21:25:36Z",
-                "report": "The review has 28 findings, mostly wording and missing tags. One is a contract: the test-set seam's documentation places the failure of a bad package setting at the call, while it happens when the set's task is created."
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-13T21:25:36Z",
-                "finished": "2026-12-13T21:57:17Z",
-                "report": "The inline documentation is corrected, the tests still pass and the API reference builds with no documentation warning. The plan documents are being brought in line with the build."
-              },
-              {
-                "id": "dokka-check",
-                "name": "Dokka check",
-                "state": "done",
-                "finished": "2026-12-13T21:57:17Z",
-                "report": "The inline documentation is corrected, the tests still pass and the API reference builds with no documentation warning. The plan documents are being brought in line with the build."
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-13T21:57:17Z",
-                "finished": "2026-12-13T22:16:18Z",
-                "report": "The plan documents record the build with four deviations, and the README and CHANGELOG already describe it."
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "finished": "2026-12-13T22:16:18Z",
-                "report": "The plan documents record the build with four deviations, and the README and CHANGELOG already describe it."
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-13T22:17:04Z",
-                "finished": "2026-12-13T22:22:15Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-13T22:22:15Z",
-                "finished": "2026-12-13T22:32:10Z"
-              }
-            ]
-          },
-          "open": [
-            {
-              "text": "Where detekt's detektGenerateConfig task writes in a library that has no configuration file of its own, and what the generated file does to the framework's rule.",
-              "raised": "Quality Review 1",
-              "ref": "build-base/src/main/kotlin/com/spartanlabs/build/DetektConvention.kt:33",
-              "shownOpen": "2026-12-13T20:01:39Z",
-              "resolved": "2026-12-13T20:34:42Z"
-            }
-          ],
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-13T16:31:08Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-13T16:31:08Z",
-                "ended": "2026-12-13T17:17:21Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-13T16:31:08Z"
-                },
-                "detail": "Sized; the interview starts."
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-13T17:17:21Z",
-                "ended": "2026-12-13T18:50:28Z",
-                "endedBy": "halted",
-                "to": "plan",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-13T18:48:35Z"
-                },
-                "detail": "The consequences document records what the first published module changes in this repository, seven things every later plugin module is bound to, what each later unit meets, which follow-ups of the landed units close here, five follow-ups and four known gaps.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-13T17:17:21Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-13T17:17:21Z",
-                      "finished": "2026-12-13T17:38:16Z",
-                      "report": "The design's slice holds against the code on main, and trial builds settled assumptions A2, A7, U7 and A1; three details differ from the design: the settings types take an internal constructor because Gradle refuses a protected one, detekt is applied together with the module's Kotlin plugin because it cannot load without it, and the test harness moves to Java 17 so a plugin module can depend on it."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-13T17:38:16Z",
-                      "finished": "2026-12-13T18:23:23Z",
-                      "report": "The plan is drafted in full: the module's design, every file it adds or changes, its 64 tests by set, the prose and six stages, with the whole build, the nested-build sets and the API reference passing in a trial of its sources."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-13T18:23:23Z",
-                      "finished": "2026-12-13T18:39:29Z",
-                      "report": "The plan holds against the design, the landed units and the nine acceptance criteria: its stages were built in order on a clean copy of the branch and each ended green, with 44 tests on check and 20 in the nested-build set, and the rule for a library's root script was corrected to say that a root that names the base plugin names the Kotlin plugin too.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-13T18:39:29Z",
-                      "finished": "2026-12-13T18:48:35Z",
-                      "report": "The consequences document records what the first published module changes in this repository, seven things every later plugin module is bound to, what each later unit meets, which follow-ups of the landed units close here, five follow-ups and four known gaps."
-                    },
-                    {
-                      "id": "report",
-                      "state": "current",
-                      "started": "2026-12-13T18:48:35Z"
-                    }
-                  ]
-                },
-                "held": true,
-                "asked": [
-                  {
-                    "text": "detekt cannot be applied in a module with no Kotlin plugin. How does the base plugin apply it?",
-                    "options": [
-                      "With the module's Kotlin plugin, with a dated note in the design's section 6.3",
-                      "Always, the base plugin carrying the Kotlin plugin as a dependency",
-                      "With the module's Kotlin plugin, the design's text left as it is"
-                    ],
-                    "answer": null,
-                    "asked": "2026-12-13T18:50:28Z",
-                    "answered": "2026-12-13T19:30:48Z"
-                  },
-                  {
-                    "text": "The test harness is now compiled for Java 17, and its as-built record lists Java 21. What is done with the record?",
-                    "options": [
-                      "A dated note says the harness is now compiled for Java 17",
-                      "The record is left as it is"
-                    ],
-                    "answer": null,
-                    "asked": "2026-12-13T18:50:28Z",
-                    "answered": "2026-12-13T19:30:48Z"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-13T19:30:48Z",
-                "ended": "2026-12-13T19:30:48Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-13T19:30:48Z"
-                },
-                "detail": "detekt is applied with the module's Kotlin plugin, with a dated note in the design's section 6.3, and the test harness's record gets a dated note on Java 17.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-13T17:17:21Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-13T17:17:21Z",
-                      "finished": "2026-12-13T17:38:16Z",
-                      "report": "The design's slice holds against the code on main, and trial builds settled assumptions A2, A7, U7 and A1; three details differ from the design: the settings types take an internal constructor because Gradle refuses a protected one, detekt is applied together with the module's Kotlin plugin because it cannot load without it, and the test harness moves to Java 17 so a plugin module can depend on it."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-13T17:38:16Z",
-                      "finished": "2026-12-13T18:23:23Z",
-                      "report": "The plan is drafted in full: the module's design, every file it adds or changes, its 64 tests by set, the prose and six stages, with the whole build, the nested-build sets and the API reference passing in a trial of its sources."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-13T18:23:23Z",
-                      "finished": "2026-12-13T18:39:29Z",
-                      "report": "The plan holds against the design, the landed units and the nine acceptance criteria: its stages were built in order on a clean copy of the branch and each ended green, with 44 tests on check and 20 in the nested-build set, and the rule for a library's root script was corrected to say that a root that names the base plugin names the Kotlin plugin too.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-13T18:39:29Z",
-                      "finished": "2026-12-13T18:48:35Z",
-                      "report": "The consequences document records what the first published module changes in this repository, seven things every later plugin module is bound to, what each later unit meets, which follow-ups of the landed units close here, five follow-ups and four known gaps."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-13T18:48:35Z",
-                      "finished": "2026-12-13T19:30:48Z",
-                      "report": "The plan and its consequences are complete, with no open point: six stages, each tried in a scratch copy of the branch."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-13T19:30:48Z",
-                "ended": "2026-12-13T19:32:21Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-13T19:30:48Z"
-                },
-                "detail": "The plan and its consequences are complete, with no open point: six stages, each tried in a scratch copy of the branch.",
-                "branch": "feat/issue-6-base-plugin"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-13T19:32:21Z",
-                "ended": "2026-12-13T19:48:23Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-13T19:47:46Z",
-                  "note": "verification reported done; Quality Review next"
-                },
-                "detail": "The whole build, the nested-build sets and the API reference passed. ./gradlew build passed with 116 tests in build-logic, 234 in test-harness and 44 in build-base. ./gradlew integrationTest e2eTest nonfunctionalTest --continue passed from an empty TestKit home in 4 minutes 2 seconds with 78 tests, and filled the home with 1.24 GB. ./gradlew dokkaGeneratePublicationHtml rendered build-base's pages, and none of them shows a version. The two numbers of the README and CONTRIBUTING follow the measured run.",
-                "stages": [
-                  {
-                    "id": "build-logic",
-                    "name": "Shared build logic",
-                    "state": "done",
-                    "rows": [
-                      "generated-constants",
-                      "target-seam",
-                      "module-wiring"
-                    ],
-                    "brief": "A plugin module gets its run-time constants and its carried plugins' coordinates from build-logic, its API dump leaves out experimental members, and its tests can depend on the harness.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "generator",
-                        "name": "Write GenerateBuildVersions",
-                        "state": "done",
-                        "finished": "2026-12-13T19:33:13Z"
-                      },
-                      {
-                        "id": "notations",
-                        "name": "Write the catalog helpers",
-                        "state": "done",
-                        "finished": "2026-12-13T19:33:23Z"
-                      },
-                      {
-                        "id": "marker",
-                        "name": "Leave the opt-in marker's members out of the dump",
-                        "state": "done",
-                        "finished": "2026-12-13T19:33:28Z"
-                      },
-                      {
-                        "id": "harness",
-                        "name": "Compile the harness for Java 17",
-                        "state": "done",
-                        "finished": "2026-12-13T19:33:34Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "Write and extend the component tests",
-                        "state": "done",
-                        "finished": "2026-12-13T19:34:52Z"
-                      }
-                    ],
-                    "ref": "plan.md#stage-build-logic",
-                    "started": "2026-12-13T19:32:21Z",
-                    "finished": "2026-12-13T19:34:52Z",
-                    "report": "build-logic has the task type that generates a plugin module's run-time constants, the two catalog helpers and the opt-in marker's name, and the plugin-module convention leaves what the marker marks out of the API dump. The harness is compiled for Java 17. ./gradlew :build-logic:check :test-harness:check passed: 115 tests in build-logic and 234 in test-harness, none failed or skipped."
-                  },
-                  {
-                    "id": "module",
-                    "name": "Module and settings",
-                    "state": "done",
-                    "rows": [
-                      "module-wiring",
-                      "settings-root",
-                      "toolchain",
-                      "generated-constants",
-                      "detekt-baseline",
-                      "target-seam",
-                      "logging",
-                      "base-plugin-tests"
-                    ],
-                    "brief": "build-base is in the build, registers spartanBuild with its defaults, sets the toolchain convention and holds its generated constants.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "include",
-                        "name": "Add the module, its script and the detekt configuration",
-                        "state": "done",
-                        "finished": "2026-12-13T19:35:09Z"
-                      },
-                      {
-                        "id": "aggregate",
-                        "name": "Add the module to the API reference",
-                        "state": "done",
-                        "finished": "2026-12-13T19:35:15Z"
-                      },
-                      {
-                        "id": "settings",
-                        "name": "Write the settings types, the annotations and the version accessor",
-                        "state": "done",
-                        "finished": "2026-12-13T19:35:20Z"
-                      },
-                      {
-                        "id": "plugin",
-                        "name": "Write the plugin",
-                        "state": "done",
-                        "finished": "2026-12-13T19:35:27Z"
-                      },
-                      {
-                        "id": "dump",
-                        "name": "Write the API dump",
-                        "state": "done",
-                        "finished": "2026-12-13T19:35:45Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "Write the gating and component tests",
-                        "state": "done",
-                        "finished": "2026-12-13T19:36:13Z"
-                      }
-                    ],
-                    "ref": "plan.md#stage-module",
-                    "started": "2026-12-13T19:34:52Z",
-                    "finished": "2026-12-13T19:36:13Z",
-                    "report": "build-base is a project of the build and a member of the API reference. It registers spartanBuild with its defaults, makes the toolchain setting the default of Gradle's own and holds its generated constants. ./gradlew :build-base:apiDump wrote the API dump, and ./gradlew :build-base:check :build-logic:check passed: 15 tests in build-base and 116 in build-logic, none failed or skipped."
-                  },
-                  {
-                    "id": "detekt",
-                    "name": "detekt",
-                    "state": "done",
-                    "rows": [
-                      "detekt-baseline",
-                      "detekt-check",
-                      "logging",
-                      "base-plugin-tests"
-                    ],
-                    "brief": "detekt comes with the Kotlin plugin, reads the framework's configuration under the library's, and check runs each compilation's analysis.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "task",
-                        "name": "Write the configuration's task",
-                        "state": "done",
-                        "finished": "2026-12-13T19:36:27Z"
-                      },
-                      {
-                        "id": "convention",
-                        "name": "Apply and configure detekt",
-                        "state": "done",
-                        "finished": "2026-12-13T19:36:32Z"
-                      },
-                      {
-                        "id": "check",
-                        "name": "Join each compilation's analysis to check",
-                        "state": "done",
-                        "finished": "2026-12-13T19:36:43Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "Write the component and integration tests",
-                        "state": "done",
-                        "finished": "2026-12-13T19:38:00Z"
-                      }
-                    ],
-                    "ref": "plan.md#stage-detekt",
-                    "started": "2026-12-13T19:36:13Z",
-                    "finished": "2026-12-13T19:38:00Z",
-                    "report": "detekt comes with the module's Kotlin plugin, reads the framework's configuration under the library's own, and check depends on the type-resolving analysis of each JVM compilation. ./gradlew :build-base:check passed with 25 tests, and ./gradlew :build-base:integrationTest passed with 10 in 51 seconds, the seeded violation among them; none failed or skipped."
-                  },
-                  {
-                    "id": "test-sets",
-                    "name": "Test sets and seam",
-                    "state": "done",
-                    "rows": [
-                      "test-sets",
-                      "target-seam",
-                      "logging",
-                      "base-plugin-tests"
-                    ],
-                    "brief": "A plugin that brings a Kotlin target registers the seven set tasks and the test dependencies through one opt-in seam.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "sets",
-                        "name": "Write the named test sets",
-                        "state": "done",
-                        "finished": "2026-12-13T19:38:13Z"
-                      },
-                      {
-                        "id": "seam",
-                        "name": "Write the target seam",
-                        "state": "done",
-                        "finished": "2026-12-13T19:38:22Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "Write the deterministic, component, gating and integration tests",
-                        "state": "done",
-                        "finished": "2026-12-13T19:39:49Z"
-                      }
-                    ],
-                    "ref": "plan.md#stage-test-sets",
-                    "started": "2026-12-13T19:38:00Z",
-                    "finished": "2026-12-13T19:39:49Z",
-                    "report": "The seven named test sets and the opt-in target seam are in place: one call registers the set tasks over a Kotlin target's tests and another adds the test dependencies. ./gradlew :build-base:check passed with 44 tests, and ./gradlew :build-base:integrationTest passed with 20 in 61 seconds; none failed or skipped."
-                  },
-                  {
-                    "id": "prose",
-                    "name": "Prose",
-                    "state": "done",
-                    "rows": [
-                      "prose"
-                    ],
-                    "brief": "The README, CONTRIBUTING, the CHANGELOG and two comments of the harness's tests say what the unit adds.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "readme",
-                        "name": "Write the README's part",
-                        "state": "done",
-                        "finished": "2026-12-13T19:40:10Z"
-                      },
-                      {
-                        "id": "contributing",
-                        "name": "Write CONTRIBUTING's part",
-                        "state": "done",
-                        "finished": "2026-12-13T19:40:21Z"
-                      },
-                      {
-                        "id": "changelog",
-                        "name": "Write the CHANGELOG entry",
-                        "state": "done",
-                        "finished": "2026-12-13T19:40:32Z"
-                      },
-                      {
-                        "id": "comments",
-                        "name": "Correct the two stale comments",
-                        "state": "done",
-                        "finished": "2026-12-13T19:40:40Z"
-                      }
-                    ],
-                    "ref": "plan.md#stage-prose",
-                    "started": "2026-12-13T19:39:49Z",
-                    "finished": "2026-12-13T19:40:41Z",
-                    "report": "The README has the base plugin's section and its corrected sentences, CONTRIBUTING says what a plugin module is and applies, the CHANGELOG has its entry under Unreleased, and the two comments of the harness's tests say that the sample has no detekt configuration. Nothing was run for this stage."
-                  },
-                  {
-                    "id": "verification",
-                    "name": "Verification",
-                    "state": "done",
-                    "rows": [
-                      "base-plugin-tests"
-                    ],
-                    "brief": "The whole build, the nested-build sets and the API reference have run and their outcomes are recorded.",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "build",
-                        "name": "Run ./gradlew build",
-                        "state": "done",
-                        "finished": "2026-12-13T19:41:03Z"
-                      },
-                      {
-                        "id": "nested-builds",
-                        "name": "Run ./gradlew integrationTest e2eTest nonfunctionalTest --continue",
-                        "state": "done",
-                        "finished": "2026-12-13T19:46:36Z"
-                      },
-                      {
-                        "id": "api-reference",
-                        "name": "Run ./gradlew dokkaGeneratePublicationHtml and search its pages for a version",
-                        "state": "done",
-                        "finished": "2026-12-13T19:47:13Z"
-                      },
-                      {
-                        "id": "record",
-                        "name": "Record the outcomes",
-                        "state": "done",
-                        "finished": "2026-12-13T19:47:46Z"
-                      }
-                    ],
-                    "ref": "plan.md#stage-verification",
-                    "started": "2026-12-13T19:40:41Z",
-                    "finished": "2026-12-13T19:47:46Z",
-                    "report": "The whole build, the nested-build sets and the API reference passed. ./gradlew build passed with 116 tests in build-logic, 234 in test-harness and 44 in build-base. ./gradlew integrationTest e2eTest nonfunctionalTest --continue passed from an empty TestKit home in 4 minutes 2 seconds with 78 tests, and filled the home with 1.24 GB. ./gradlew dokkaGeneratePublicationHtml rendered build-base's pages, and none of them shows a version. The two numbers of the README and CONTRIBUTING follow the measured run.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-13T19:48:23Z",
-                "ended": "2026-12-13T20:01:39Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-13T19:48:23Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-13",
-                    "at": "2026-12-13T20:01:39Z",
-                    "findings": {
-                      "test": 8,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 6,
-                      "other": 3
-                    },
-                    "route": "re-plan-then-remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/6-base-plugin/ca070e8d/tests/index.html",
-                    "note": "Changes requested on 9 findings, 8 on the tests and 1 on the code, 6 of them minor. They touch eight Rows: detekt with the framework's baseline, detekt's type-resolving tasks on `check`, the settings root `spartanBuild`, the toolchain convention, the generated constants, `build-base` and its plugin in the build, the named test sets and their dependencies, and the module's tests by set. On the tests, eight promises are tested in only one of their shapes. In the code, detekt's own task that generates a library's configuration, `detektGenerateConfig`, writes to the framework's generated file instead of the library's; where it writes in a library with no configuration file of its own is left open for the plan. The test check ran every test of the three modules, and all 472 passed. The plan is re-passed on the configuration task, the submodule test and the catalog helpers' test, six small test gaps are closed beside it, then comes what the revised plan settles, then Quality Review 2."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-13T20:39:10Z",
-                "ended": "2026-12-13T20:49:21Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-13T20:39:10Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-13",
-                    "at": "2026-12-13T20:49:21Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 1
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/6-base-plugin/949b5d33/tests/index.html",
-                    "note": "Changes requested on 2 findings, both on the tests, 1 of them minor. They touch four Rows: detekt's type-resolving tasks on `check`, the named test sets and their dependencies, the target seam and its opt-in marker, and the module's tests by set. The nine findings of Quality Review 1 are closed. Two assertions are still missing: that the analysis runs on `check` for a multiplatform module's JVM target with a name of its own, and that each set's task carries its own set's description. The test check ran every test of the three modules, freshly, and all 481 passed. Two component tests are sharpened, with no change to the production code, then comes Quality Review 3."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-13T20:51:51Z",
-                "ended": "2026-12-13T21:03:23Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-13T20:51:51Z",
-                  "note": "Quality Review 3: running"
-                },
-                "detail": "Quality Review 3 running.",
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-13",
-                    "at": "2026-12-13T21:03:23Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 4,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/6-base-plugin/dda89436/tests/index.html",
-                    "note": "Changes requested on 4 findings, all on the tests, all 4 minor. They touch five Rows: detekt with the framework's baseline, detekt's type-resolving tasks on `check`, the named test sets and their dependencies, the target seam and its opt-in marker, and the module's tests by set. The code has no finding. Four assertions are missing: that a compilation added late to a multiplatform target has its analysis on `check`, that JUnit's version list is added as a platform, that two detekt tasks carry their descriptions, and that a package name with a digit or an underscore is accepted. The test check ran every test of the three modules, freshly, and all 482 passed. The four assertions are added to existing tests on the spot, with no change to the production code, and no further Quality Review follows."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-13T20:01:39Z",
-                "ended": "2026-12-13T20:39:10Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-13T20:39:10Z",
-                  "note": "3 of 3 stages done"
-                },
-                "detail": "detekt's configuration task writes to a file of its own that no analysis reads, a module below the root is shown to read the root's detekt file, and the catalog helpers have their tests. `check` runs 119 tests in build-logic, 234 in test-harness and 49 in build-base; the nested sets run 21 in build-base and 58 in test-harness. All pass.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Plan the configuration task, the submodule test and the catalog helpers' test",
-                      "state": "done",
-                      "started": "2026-12-13T20:01:39Z",
-                      "finished": "2026-12-13T20:34:42Z",
-                      "report": "The six small test gaps are closed. The plan now gives detekt's configuration task a file of its own in the build directory, which no analysis reads, and that change is being built with the last tests."
-                    },
-                    {
-                      "name": "Close six small test gaps",
-                      "state": "done",
-                      "started": "2026-12-13T20:01:39Z",
-                      "finished": "2026-12-13T20:34:42Z",
-                      "report": "The six small test gaps are closed. The plan now gives detekt's configuration task a file of its own in the build directory, which no analysis reads, and that change is being built with the last tests."
-                    },
-                    {
-                      "name": "Build what the revised plan settles",
-                      "state": "done",
-                      "started": "2026-12-13T20:34:42Z",
-                      "finished": "2026-12-13T20:39:10Z",
-                      "report": "detekt's configuration task writes to a file of its own that no analysis reads, a module below the root is shown to read the root's detekt file, and the catalog helpers have their tests. `check` runs 119 tests in build-logic, 234 in test-harness and 49 in build-base; the nested sets run 21 in build-base and 58 in test-harness. All pass."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-13",
-                    "at": "2026-12-13T20:01:39Z",
-                    "findings": {
-                      "test": 8,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 6,
-                      "other": 3
-                    },
-                    "route": "re-plan-then-remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/6-base-plugin/ca070e8d/tests/index.html",
-                    "note": "Changes requested on 9 findings, 8 on the tests and 1 on the code, 6 of them minor. They touch eight Rows: detekt with the framework's baseline, detekt's type-resolving tasks on `check`, the settings root `spartanBuild`, the toolchain convention, the generated constants, `build-base` and its plugin in the build, the named test sets and their dependencies, and the module's tests by set. On the tests, eight promises are tested in only one of their shapes. In the code, detekt's own task that generates a library's configuration, `detektGenerateConfig`, writes to the framework's generated file instead of the library's; where it writes in a library with no configuration file of its own is left open for the plan. The test check ran every test of the three modules, and all 472 passed. The plan is re-passed on the configuration task, the submodule test and the catalog helpers' test, six small test gaps are closed beside it, then comes what the revised plan settles, then Quality Review 2."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-13T20:49:21Z",
-                "ended": "2026-12-13T20:51:51Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-13T20:51:51Z",
-                  "note": "1 of 1 stage done"
-                },
-                "detail": "A multiplatform target named `desktop` is shown to have its analyses on `check`, and each set's task is compared with its own set's description. Both tests fail when the code they guard is broken. build-base now has 50 tests on `check`; all pass.",
-                "remediation": {
-                  "pass": 2,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "name": "Test a named multiplatform target and each task's description",
-                      "state": "done",
-                      "started": "2026-12-13T20:49:21Z",
-                      "finished": "2026-12-13T20:51:51Z",
-                      "report": "A multiplatform target named `desktop` is shown to have its analyses on `check`, and each set's task is compared with its own set's description. Both tests fail when the code they guard is broken. build-base now has 50 tests on `check`; all pass."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-13",
-                    "at": "2026-12-13T20:49:21Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 1
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/6-base-plugin/949b5d33/tests/index.html",
-                    "note": "Changes requested on 2 findings, both on the tests, 1 of them minor. They touch four Rows: detekt's type-resolving tasks on `check`, the named test sets and their dependencies, the target seam and its opt-in marker, and the module's tests by set. The nine findings of Quality Review 1 are closed. Two assertions are still missing: that the analysis runs on `check` for a multiplatform module's JVM target with a name of its own, and that each set's task carries its own set's description. The test check ran every test of the three modules, freshly, and all 481 passed. Two component tests are sharpened, with no change to the production code, then comes Quality Review 3."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-13T21:03:23Z",
-                "ended": "2026-12-13T21:09:14Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-13T21:09:14Z",
-                  "note": "1 of 1 stage done"
-                },
-                "detail": "The four assertions are in, and each fails when the code it guards is broken. build-base has 52 tests on `check`; all 484 tests of the three modules pass, freshly run.",
-                "remediation": {
-                  "pass": 3,
-                  "route": "on-the-spot",
-                  "steps": [
-                    {
-                      "name": "Add four minor test assertions",
-                      "state": "done",
-                      "started": "2026-12-13T21:03:23Z",
-                      "finished": "2026-12-13T21:09:14Z",
-                      "report": "The four assertions are in, and each fails when the code it guards is broken. build-base has 52 tests on `check`; all 484 tests of the three modules pass, freshly run."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-13",
-                    "at": "2026-12-13T21:03:23Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 4,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/6-base-plugin/dda89436/tests/index.html",
-                    "note": "Changes requested on 4 findings, all on the tests, all 4 minor. They touch five Rows: detekt with the framework's baseline, detekt's type-resolving tasks on `check`, the named test sets and their dependencies, the target seam and its opt-in marker, and the module's tests by set. The code has no finding. Four assertions are missing: that a compilation added late to a multiplatform target has its analysis on `check`, that JUnit's version list is added as a platform, that two detekt tasks carry their descriptions, and that a package name with a digit or an underscore is accepted. The test check ran every test of the three modules, freshly, and all 482 passed. The four assertions are added to existing tests on the spot, with no change to the production code, and no further Quality Review follows."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "settings-root": "The settings root `spartanBuild`",
-            "toolchain": "The toolchain convention",
-            "detekt-baseline": "detekt with the framework's baseline",
-            "detekt-check": "detekt's type-resolving tasks on `check`",
-            "test-sets": "The named test sets and their dependencies",
-            "target-seam": "The target seam and its opt-in marker",
-            "generated-constants": "The generated constants",
-            "logging": "The logging rule",
-            "module-wiring": "`build-base` and its plugin in the build",
-            "base-plugin-tests": "The module's tests by set",
-            "prose": "README and CHANGELOG"
-          },
-          "recon": {
-            "research": {
-              "reconstructed": true,
-              "ended": "2026-12-13",
-              "trail": [
-                {
-                  "date": "2026-12-13",
-                  "label": "Nothing to research; the plan next"
-                }
-              ],
-              "milestones": [
-                {
-                  "date": "2026-12-13",
-                  "label": "Gap from the parent's research",
-                  "ref": "../architecture.md#63-the-base-plugin-build-base",
-                  "note": "The parent's design of the base plugin and its verified research on the settings surface, detekt and testing the plugins, checked against the code at the baseline: the build includes `test-harness` alone, the baseline file the plugin-module convention lists is missing, and the test sets, their dependencies and the generated versions exist only in `build-logic`. The three landed units hand this one the baseline's path, the opt-in marker's place, the module's wiring and the first injected nested build."
-                }
-              ]
-            }
-          }
-        },
         "tests": {
           "base": "main",
           "updated": "2026-12-13T21:09:14Z",
@@ -6007,6 +4779,35 @@ window.dashboardLive&&window.dashboardLive("plan",
             "multiplatform-target": "A second target plugin on the seam"
           }
         },
+        "dump": {
+          "merge": "4630322",
+          "dumps": 1,
+          "changed": true,
+          "lines": [
+            0,
+            27
+          ],
+          "classes": [
+            0,
+            5
+          ],
+          "members": [
+            0,
+            12
+          ],
+          "added": {
+            "classes": 5,
+            "members": 12
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 30,
+          "merge": "46303221491ab93b8e743a926ad48eae0091726d"
+        },
         "run": {
           "visits": [
             {
@@ -6116,15 +4917,41 @@ window.dashboardLive&&window.dashboardLive("plan",
               "from": "2026-12-13T21:03:23Z",
               "to": "2026-12-13T21:09:14Z",
               "ms": 351000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-13T21:09:14Z",
+              "to": "2026-12-13T22:34:25Z",
+              "ms": 5111000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-13T22:34:25Z",
+              "to": "2026-12-13T22:35:00Z",
+              "ms": 35000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-13T22:35:00Z",
+              "to": "2026-12-13T22:40:34Z",
+              "ms": 334000
             }
           ],
-          "activeMs": 14266000,
+          "activeMs": 19746000,
           "untimed": 1,
           "rows": 13,
           "asBuilt": {
-            "pending": 5,
-            "amended": 6,
-            "as-planned": 2
+            "as-planned": 7,
+            "amended": 6
           },
           "qa": [
             {
@@ -6159,7 +4986,7 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ],
           "sized": "2026-12-13T16:31:08Z",
-          "merged": null
+          "merged": "2026-12-13T22:40:34Z"
         }
       },
       "gap": {
@@ -6311,8 +5138,22 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#63-the-base-plugin-build-base"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#6's run has started; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #30 as `4630322`: `build-base`, the framework's first published module, with nothing published, holding the base plugin `io.github.spartanlaboratories.build.base`: the settings `spartanBuild`, the toolchain convention, detekt with the framework's configuration under a library's own in a module that applies a Kotlin plugin, and the named test sets, their dependencies and the framework's version behind the opt-in marker `ExperimentalSpartanBuildApi`. `build-logic` gains the shared generator and helpers, and `test-harness` is compiled for Java 17. `check` runs 52 of the module's tests and `integrationTest` 21 more in nested builds. The pull request's first hosted run passed every job, the plugin tests in 4 minutes 45 seconds, so that job is not split.",
+        "changes": [
+          {
+            "what": "detekt is applied when a module applies the Kotlin JVM or Multiplatform plugin, and not to every module.",
+            "why": "detekt's plugin names types of the Kotlin Gradle plugin in its own signatures and its POM does not declare that plugin, so it cannot be applied where the class path has none, and `build-base` carries none.",
+            "when": "#6 landing",
+            "link": "architecture.md#63-the-base-plugin-build-base"
+          },
+          {
+            "what": "A settings type's constructor is `internal`, not protected.",
+            "why": "Gradle cannot create an abstract settings type whose only constructor is protected, with `@Inject` or without it; the `internal` one is absent from the API dump and out of reach of Kotlin code outside the module.",
+            "when": "#6 landing",
+            "link": "architecture.md#3-assumptions"
+          }
+        ]
       }
     },
     {
@@ -6331,6 +5172,1998 @@ window.dashboardLive&&window.dashboardLive("plan",
         "dates": {
           "created": "2026-12-06",
           "landed": null
+        },
+        "board": "7-jvm-library-plugin/dashboard.html",
+        "folder": "7-jvm-library-plugin/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-14T05:14:30Z",
+          "updated": "2026-12-14T06:28:06Z",
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-14",
+              "at": "2026-12-14T01:56:03Z",
+              "findings": {
+                "test": 4,
+                "code": 2
+              },
+              "severity": {
+                "minor": 2,
+                "other": 4
+              },
+              "route": "re-plan-then-remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/7-jvm-library-plugin/ca070e8d/tests/index.html",
+              "note": "Changes requested on 6 findings, 4 on the tests and 2 on the code, 2 of them minor. They touch six Rows: the Kotlin language and API version, the floor's compiler options and Java compatibility, the binary-compatibility check with the opt-in marker, the failure on another framework version, the module's tests by set, and the README and CHANGELOG. In the code, a script that lowers only the language version in Kotlin's own block is left with an API version above it, and its build fails; and the name of a marker nested in a class is not documented. On the tests, four promises have no test: the version check coming first, an added compiler argument, Java's compatibility settings having no effect, and a marker's name with a segment that starts with a digit. The test check ran the change's 21 test classes, and all 121 tests passed. The plan is re-passed first, then the fixes are made, then Quality Review 2."
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-14",
+              "at": "2026-12-14T02:54:24Z",
+              "findings": {
+                "test": 4,
+                "code": 1
+              },
+              "severity": {
+                "minor": 0,
+                "other": 5
+              },
+              "route": "re-plan-then-remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/7-jvm-library-plugin/949b5d33/tests/index.html",
+              "note": "Changes requested on 5 findings, 4 on the tests and 1 on the code, none of them minor; the six findings of Quality Review 1 are fixed. They touch four Rows: the floor's compiler options and Java compatibility, the binary-compatibility check with the opt-in marker, the module's tests by set, and the README and CHANGELOG. In the code, a Java target set on Kotlin's target, and not on its extension, does not reach the Java release or the limit on the Java API, and the build fails. On the tests, four cases have no test: a marker set after its task is made, a Java target of 1.8, the Java release of a further source set, and the published Java version of a library with no Java source. The test check ran 32 test classes, and all 168 tests passed. The plan is re-passed first, then the fixes are made, then Quality Review 3."
+            },
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "date": "2026-12-14",
+              "at": "2026-12-14T05:02:09Z",
+              "findings": {
+                "test": 3,
+                "code": 0
+              },
+              "severity": {
+                "minor": 3,
+                "other": 0
+              },
+              "route": "on-the-spot",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/7-jvm-library-plugin/dda89436/tests/index.html",
+              "note": "Changes requested on 3 findings, all on the tests and all minor; none in the code. They touch two Rows: the floor's compiler options and Java compatibility, and the module's tests by set. Every case of the plan's table on where a script can set a value came out as written in trial builds. Three cases get a test: a Java release set before the plugin is applied, the Kotlin side of a source set added later, and one more setting in the test that applying the plugin reads none. The test check ran 32 test classes, and all 176 tests passed. The three are made on the spot, with no further Quality Review."
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-7-jvm-library-plugin",
+          "event": {
+            "name": "document",
+            "at": "2026-12-14T06:28:06Z",
+            "note": "7 of 7 stages done"
+          },
+          "asked": [
+            {
+              "step": "plan",
+              "text": "Does the parent design get a dated note that `append` is not public on Gradle 9.7.1?",
+              "options": [
+                "A dated callout in the parent architecture and in its research",
+                "No note: the fact stays in this unit's documents alone"
+              ],
+              "answer": "A dated callout in the parent architecture and in its research, written with the as-built record",
+              "asked": "2026-12-14T01:20:54Z",
+              "answered": "2026-12-14T01:22:51Z"
+            }
+          ],
+          "plan": {
+            "state": "re-pass",
+            "from": "qa",
+            "pass": 2,
+            "since": "2026-12-14T02:54:24Z"
+          },
+          "stages": [
+            {
+              "id": "module",
+              "name": "module",
+              "state": "done",
+              "rows": [
+                "kotlin-jvm",
+                "version-check",
+                "module-wiring"
+              ],
+              "brief": "build-jvm-library is in the build, applies the base plugin, Kotlin/JVM and the API validator, and refuses a build-base of another framework version.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "include",
+                  "name": "Add the module to the settings and the API reference",
+                  "state": "done",
+                  "finished": "2026-12-14T01:35:54Z"
+                },
+                {
+                  "id": "script",
+                  "name": "Write the module's build script",
+                  "state": "done",
+                  "finished": "2026-12-14T01:36:00Z"
+                },
+                {
+                  "id": "version",
+                  "name": "Write the version check",
+                  "state": "done",
+                  "finished": "2026-12-14T01:36:06Z"
+                },
+                {
+                  "id": "plugin",
+                  "name": "Write the plugin class with the applied plugins",
+                  "state": "done",
+                  "finished": "2026-12-14T01:36:16Z"
+                },
+                {
+                  "id": "dump",
+                  "name": "Write the empty API dump",
+                  "state": "done",
+                  "finished": "2026-12-14T01:36:44Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "Write the support, gating, component, deterministic and integration tests",
+                  "state": "done",
+                  "finished": "2026-12-14T01:37:29Z"
+                }
+              ],
+              "ref": "plan.md#stage-module",
+              "started": "2026-12-14T01:34:54Z",
+              "finished": "2026-12-14T01:37:45Z",
+              "report": "build-jvm-library is in the root settings and the root API reference. Its plugin applies the base plugin, java-library, Kotlin/JVM and the API validator, and fails on a build-base of another framework version. apiDump wrote the empty dump; then check passed with 15 tests in the module and 119 in build-logic, and the one integration test passed."
+            },
+            {
+              "id": "compilers",
+              "name": "compilers",
+              "state": "done",
+              "rows": [
+                "language-version",
+                "floor-options",
+                "explicit-api"
+              ],
+              "brief": "The language and API version, the Java floor and explicit API mode reach the Kotlin and Java compilers from spartanBuild, and a value that is not valid fails with its setting's name.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "values",
+                  "name": "Write the checks of the floor and the versions",
+                  "state": "done",
+                  "finished": "2026-12-14T01:38:11Z"
+                },
+                {
+                  "id": "compilers",
+                  "name": "Configure the Kotlin and Java compilers and explicit API mode",
+                  "state": "done",
+                  "finished": "2026-12-14T01:38:17Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "Write the deterministic, component and integration tests",
+                  "state": "done",
+                  "finished": "2026-12-14T01:39:02Z"
+                }
+              ],
+              "ref": "plan.md#stage-compilers",
+              "started": "2026-12-14T01:37:45Z",
+              "finished": "2026-12-14T01:39:08Z",
+              "report": "The Kotlin language and API version, the Java floor and explicit API mode reach both compilers from spartanBuild, and a value that is not valid fails under its setting's name. check passed with 38 tests in the module (gating 6, component 10, deterministic 22), and the 6 integration tests passed."
+            },
+            {
+              "id": "api-and-tests",
+              "name": "api-and-tests",
+              "state": "done",
+              "rows": [
+                "abi-check",
+                "target-seam-call"
+              ],
+              "brief": "The API check leaves out what carries the library's marker, and the test source set has the named test sets and the test dependencies.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "marker",
+                  "name": "Check the marker's name",
+                  "state": "done",
+                  "finished": "2026-12-14T01:39:19Z"
+                },
+                {
+                  "id": "api",
+                  "name": "Leave the marker's members out of the dump",
+                  "state": "done",
+                  "finished": "2026-12-14T01:39:31Z"
+                },
+                {
+                  "id": "sets",
+                  "name": "Call the target seam with the test source set",
+                  "state": "done",
+                  "finished": "2026-12-14T01:39:40Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "Write the component and integration tests",
+                  "state": "done",
+                  "finished": "2026-12-14T01:40:46Z"
+                }
+              ],
+              "ref": "plan.md#stage-api-and-tests",
+              "started": "2026-12-14T01:39:08Z",
+              "finished": "2026-12-14T01:40:53Z",
+              "report": "The API check leaves out what carries the library's marker or a marker of the validator's own extension, and the test source set has the named test sets and the test dependencies. check passed with 56 tests in the module (gating 6, component 17, deterministic 33), and the 18 integration tests passed with their 14 nested builds in 50 seconds."
+            },
+            {
+              "id": "prose",
+              "name": "prose",
+              "state": "done",
+              "rows": [
+                "prose"
+              ],
+              "brief": "The README, CONTRIBUTING, the CHANGELOG and the KDoc of four settings say what the unit adds.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "readme",
+                  "name": "Write the README's part",
+                  "state": "done",
+                  "finished": "2026-12-14T01:41:07Z"
+                },
+                {
+                  "id": "contributing",
+                  "name": "Write CONTRIBUTING's part",
+                  "state": "done",
+                  "finished": "2026-12-14T01:41:13Z"
+                },
+                {
+                  "id": "changelog",
+                  "name": "Write the CHANGELOG entry",
+                  "state": "done",
+                  "finished": "2026-12-14T01:41:18Z"
+                },
+                {
+                  "id": "kdoc",
+                  "name": "Say in the KDoc of four settings which plugin reads them",
+                  "state": "done",
+                  "finished": "2026-12-14T01:41:29Z"
+                }
+              ],
+              "ref": "plan.md#stage-prose",
+              "started": "2026-12-14T01:40:53Z",
+              "finished": "2026-12-14T01:41:35Z",
+              "report": "The README has the section on the JVM library plugin, CONTRIBUTING and the CHANGELOG say what the module adds, and the KDoc of four settings says which plugin reads them and what values they take. The links of the prose resolve, build-base compiles and its public API is unchanged."
+            },
+            {
+              "id": "verification",
+              "name": "verification",
+              "state": "done",
+              "rows": [],
+              "brief": "The whole build, the nested-build sets and the API reference have run and their outcomes are recorded.",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "build",
+                  "name": "Run ./gradlew build",
+                  "state": "done",
+                  "finished": "2026-12-14T01:42:16Z"
+                },
+                {
+                  "id": "nested-builds",
+                  "name": "Run ./gradlew integrationTest e2eTest nonfunctionalTest --continue",
+                  "state": "done",
+                  "finished": "2026-12-14T01:46:46Z"
+                },
+                {
+                  "id": "api-reference",
+                  "name": "Run ./gradlew dokkaGeneratePublicationHtml and search its pages",
+                  "state": "done",
+                  "finished": "2026-12-14T01:47:12Z"
+                },
+                {
+                  "id": "record",
+                  "name": "Record the outcomes",
+                  "state": "done",
+                  "finished": "2026-12-14T01:47:26Z"
+                }
+              ],
+              "ref": "plan.md#stage-verification",
+              "started": "2026-12-14T01:41:35Z",
+              "finished": "2026-12-14T01:47:35Z",
+              "report": "The whole build passes with every task run: 119 tests in build-logic, 52 in build-base, 56 in build-jvm-library and 234 in test-harness. The nested-build sets pass from an empty TestKit home in 4 minutes 4 seconds, with 97 tests and 1.24 GB in the home, so the README and CONTRIBUTING keep about four minutes. The API reference renders with no warning and has pages for build-base alone. No test failed or was skipped.",
+              "result": "passed"
+            }
+          ],
+          "remediation": {
+            "pass": 3,
+            "route": "on-the-spot",
+            "steps": [
+              {
+                "name": "Add the small test cases and make one README sentence clear",
+                "state": "done",
+                "finished": "2026-12-14T05:10:46Z",
+                "report": "The small test additions are in, and no production code changed for them. build-jvm-library has 68 tests on check and 22 integration tests; all 473 tests on the build pass, freshly run."
+              }
+            ]
+          },
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-14T05:14:30Z",
+                "finished": "2026-12-14T05:29:56Z",
+                "report": "The review of the code's documentation has 20 findings, all on comments and KDoc and none on the API reference; they are being applied."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-14T05:29:56Z",
+                "finished": "2026-12-14T05:54:14Z",
+                "report": "The comments and KDoc are corrected and reviewed a second time, and the API reference is generated without a warning; the plan documents are brought level with the build next."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-14T05:54:14Z",
+                "report": "The comments and KDoc are corrected and reviewed a second time, and the API reference is generated without a warning; the plan documents are brought level with the build next."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-14T05:54:14Z",
+                "finished": "2026-12-14T06:17:36Z",
+                "report": "The plan documents match the build with no open point left, and the README, CONTRIBUTING and CHANGELOG are final; the state boards are next."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-14T06:17:36Z",
+                "report": "The plan documents match the build with no open point left, and the README, CONTRIBUTING and CHANGELOG are final; the state boards are next."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-14T06:17:36Z",
+                "finished": "2026-12-14T06:22:10Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-14T06:22:10Z",
+                "finished": "2026-12-14T06:28:06Z"
+              }
+            ]
+          },
+          "open": [
+            {
+              "text": "Whether the parent design gets a dated note that Gradle 9.7.1 has no public `append` on a collection property, the call its research names for adding to a convention.",
+              "raised": "plan-stage",
+              "ref": "plan.md#14-considerations",
+              "shownOpen": "2026-12-14T01:12:59Z",
+              "resolved": "2026-12-14T01:22:51Z"
+            }
+          ],
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-13T23:18:46Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-13T23:18:46Z",
+                "ended": "2026-12-13T23:37:25Z",
+                "endedBy": "halted",
+                "to": "interview",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-13T23:18:46Z"
+                },
+                "detail": "Sized; the interview starts.",
+                "held": true
+              },
+              {
+                "since": "2026-12-13T23:41:31Z",
+                "ended": "2026-12-13T23:57:30Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-13T23:41:31Z"
+                },
+                "detail": "The maintainer said to go on: the remaining trial builds come next, then the plan."
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-13T23:57:30Z",
+                "ended": "2026-12-14T01:20:54Z",
+                "endedBy": "halted",
+                "to": "plan",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-14T01:18:01Z"
+                },
+                "detail": "consequences.md records two published artifacts with no public API, what each later unit meets at this one's seams, six follow-ups with where each lands, seven known gaps, and that assumption A1 of the design holds.",
+                "open": [
+                  {
+                    "text": "Whether the parent design gets a dated note that Gradle 9.7.1 has no public `append` on a collection property, the call its research names for adding to a convention.",
+                    "raised": "plan-stage",
+                    "ref": "plan.md#14-considerations",
+                    "shownOpen": "2026-12-14T01:12:59Z"
+                  }
+                ],
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-13T23:57:30Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-13T23:57:30Z",
+                      "finished": "2026-12-14T00:27:25Z",
+                      "report": "Nothing in the code as built changes this unit's scope, its seams or its tiers, and assumption A1 holds: in trial builds the validator 0.18.2 checks the public API of libraries compiled with Kotlin 2.5.0."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-14T00:27:25Z",
+                      "finished": "2026-12-14T00:48:14Z",
+                      "report": "The draft holds the whole module with its tests, the two root lines, the KDoc of four settings and the prose, in five stages; every file it quotes has compiled and passed its tests in trial builds."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-14T00:48:14Z",
+                      "finished": "2026-12-14T01:12:59Z",
+                      "report": "The plan is accepted: each of its three code stages, built alone, ends green with the test counts it gives, its files and diffs rebuild the tested module from a clean copy, and what it said of a root script that names an older Kotlin plugin is corrected.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-14T01:12:59Z",
+                      "finished": "2026-12-14T01:18:01Z",
+                      "report": "consequences.md records two published artifacts with no public API, what each later unit meets at this one's seams, six follow-ups with where each lands, seven known gaps, and that assumption A1 of the design holds."
+                    },
+                    {
+                      "id": "report",
+                      "state": "current",
+                      "started": "2026-12-14T01:18:01Z"
+                    }
+                  ]
+                },
+                "held": true,
+                "asked": [
+                  {
+                    "text": "Does the parent design get a dated note that `append` is not public on Gradle 9.7.1?",
+                    "options": [
+                      "A dated callout in the parent architecture and in its research",
+                      "No note: the fact stays in this unit's documents alone"
+                    ],
+                    "answer": "A dated callout in the parent architecture and in its research, written with the as-built record",
+                    "asked": "2026-12-14T01:20:54Z",
+                    "answered": "2026-12-14T01:22:51Z"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-14T01:22:51Z",
+                "ended": "2026-12-14T01:29:39Z",
+                "endedBy": "halted",
+                "to": "plan",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-14T01:22:51Z"
+                },
+                "detail": "Answered: the parent architecture and its research each get a dated callout that `append` is not public on Gradle 9.7.1, written with the as-built record.",
+                "open": [
+                  {
+                    "text": "Whether the parent design gets a dated note that Gradle 9.7.1 has no public `append` on a collection property, the call its research names for adding to a convention.",
+                    "raised": "plan-stage",
+                    "ref": "plan.md#14-considerations",
+                    "shownOpen": "2026-12-14T01:12:59Z"
+                  }
+                ],
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-13T23:57:30Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-13T23:57:30Z",
+                      "finished": "2026-12-14T00:27:25Z",
+                      "report": "Nothing in the code as built changes this unit's scope, its seams or its tiers, and assumption A1 holds: in trial builds the validator 0.18.2 checks the public API of libraries compiled with Kotlin 2.5.0."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-14T00:27:25Z",
+                      "finished": "2026-12-14T00:48:14Z",
+                      "report": "The draft holds the whole module with its tests, the two root lines, the KDoc of four settings and the prose, in five stages; every file it quotes has compiled and passed its tests in trial builds."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-14T00:48:14Z",
+                      "finished": "2026-12-14T01:12:59Z",
+                      "report": "The plan is accepted: each of its three code stages, built alone, ends green with the test counts it gives, its files and diffs rebuild the tested module from a clean copy, and what it said of a root script that names an older Kotlin plugin is corrected.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-14T01:12:59Z",
+                      "finished": "2026-12-14T01:18:01Z",
+                      "report": "consequences.md records two published artifacts with no public API, what each later unit meets at this one's seams, six follow-ups with where each lands, seven known gaps, and that assumption A1 of the design holds."
+                    },
+                    {
+                      "id": "report",
+                      "state": "current",
+                      "started": "2026-12-14T01:18:01Z"
+                    }
+                  ]
+                },
+                "held": true
+              },
+              {
+                "since": "2026-12-14T01:33:31Z",
+                "ended": "2026-12-14T01:33:31Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-14T01:33:31Z"
+                },
+                "detail": "The maintainer said to go on: the plan is accepted next, then the module is built.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-13T23:57:30Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-13T23:57:30Z",
+                      "finished": "2026-12-14T00:27:25Z",
+                      "report": "Nothing in the code as built changes this unit's scope, its seams or its tiers, and assumption A1 holds: in trial builds the validator 0.18.2 checks the public API of libraries compiled with Kotlin 2.5.0."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-14T00:27:25Z",
+                      "finished": "2026-12-14T00:48:14Z",
+                      "report": "The draft holds the whole module with its tests, the two root lines, the KDoc of four settings and the prose, in five stages; every file it quotes has compiled and passed its tests in trial builds."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-14T00:48:14Z",
+                      "finished": "2026-12-14T01:12:59Z",
+                      "report": "The plan is accepted: each of its three code stages, built alone, ends green with the test counts it gives, its files and diffs rebuild the tested module from a clean copy, and what it said of a root script that names an older Kotlin plugin is corrected.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-14T01:12:59Z",
+                      "finished": "2026-12-14T01:18:01Z",
+                      "report": "consequences.md records two published artifacts with no public API, what each later unit meets at this one's seams, six follow-ups with where each lands, seven known gaps, and that assumption A1 of the design holds."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-14T01:18:01Z",
+                      "finished": "2026-12-14T01:33:31Z",
+                      "report": "The plan is complete in five stages with no question open, and the parent design gets two dated callouts on Gradle's `append` with the as-built record."
+                    }
+                  ]
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-14T01:33:31Z",
+                "ended": "2026-12-14T01:34:54Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-14T01:33:31Z"
+                },
+                "detail": "The plan is complete in five stages with no question open, and the parent design gets two dated callouts on Gradle's `append` with the as-built record."
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-14T01:34:54Z",
+                "ended": "2026-12-14T01:48:11Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-14T01:47:35Z",
+                  "note": "verification reported done; Quality Review next"
+                },
+                "detail": "The whole build passes with every task run: 119 tests in build-logic, 52 in build-base, 56 in build-jvm-library and 234 in test-harness. The nested-build sets pass from an empty TestKit home in 4 minutes 4 seconds, with 97 tests and 1.24 GB in the home, so the README and CONTRIBUTING keep about four minutes. The API reference renders with no warning and has pages for build-base alone. No test failed or was skipped.",
+                "stages": [
+                  {
+                    "id": "module",
+                    "name": "Module and version check",
+                    "state": "done",
+                    "rows": [
+                      "kotlin-jvm",
+                      "version-check",
+                      "module-wiring"
+                    ],
+                    "brief": "build-jvm-library is in the build, applies the base plugin, Kotlin/JVM and the API validator, and refuses a build-base of another framework version.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "include",
+                        "name": "Add the module to the settings and the API reference",
+                        "state": "done",
+                        "finished": "2026-12-14T01:35:54Z"
+                      },
+                      {
+                        "id": "script",
+                        "name": "Write the module's build script",
+                        "state": "done",
+                        "finished": "2026-12-14T01:36:00Z"
+                      },
+                      {
+                        "id": "version",
+                        "name": "Write the version check",
+                        "state": "done",
+                        "finished": "2026-12-14T01:36:06Z"
+                      },
+                      {
+                        "id": "plugin",
+                        "name": "Write the plugin class with the applied plugins",
+                        "state": "done",
+                        "finished": "2026-12-14T01:36:16Z"
+                      },
+                      {
+                        "id": "dump",
+                        "name": "Write the empty API dump",
+                        "state": "done",
+                        "finished": "2026-12-14T01:36:44Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "Write the support, gating, component, deterministic and integration tests",
+                        "state": "done",
+                        "finished": "2026-12-14T01:37:29Z"
+                      }
+                    ],
+                    "ref": "plan.md#stage-module",
+                    "started": "2026-12-14T01:34:54Z",
+                    "finished": "2026-12-14T01:37:45Z",
+                    "report": "build-jvm-library is in the root settings and the root API reference. Its plugin applies the base plugin, java-library, Kotlin/JVM and the API validator, and fails on a build-base of another framework version. apiDump wrote the empty dump; then check passed with 15 tests in the module and 119 in build-logic, and the one integration test passed."
+                  },
+                  {
+                    "id": "compilers",
+                    "name": "Compiler settings",
+                    "state": "done",
+                    "rows": [
+                      "language-version",
+                      "floor-options",
+                      "explicit-api"
+                    ],
+                    "brief": "The language and API version, the Java floor and explicit API mode reach the Kotlin and Java compilers from spartanBuild, and a value that is not valid fails with its setting's name.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "values",
+                        "name": "Write the checks of the floor and the versions",
+                        "state": "done",
+                        "finished": "2026-12-14T01:38:11Z"
+                      },
+                      {
+                        "id": "compilers",
+                        "name": "Configure the Kotlin and Java compilers and explicit API mode",
+                        "state": "done",
+                        "finished": "2026-12-14T01:38:17Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "Write the deterministic, component and integration tests",
+                        "state": "done",
+                        "finished": "2026-12-14T01:39:02Z"
+                      }
+                    ],
+                    "ref": "plan.md#stage-compilers",
+                    "started": "2026-12-14T01:37:45Z",
+                    "finished": "2026-12-14T01:39:08Z",
+                    "report": "The Kotlin language and API version, the Java floor and explicit API mode reach both compilers from spartanBuild, and a value that is not valid fails under its setting's name. check passed with 38 tests in the module (gating 6, component 10, deterministic 22), and the 6 integration tests passed."
+                  },
+                  {
+                    "id": "api-and-tests",
+                    "name": "API check and test sets",
+                    "state": "done",
+                    "rows": [
+                      "abi-check",
+                      "target-seam-call"
+                    ],
+                    "brief": "The API check leaves out what carries the library's marker, and the test source set has the named test sets and the test dependencies.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "marker",
+                        "name": "Check the marker's name",
+                        "state": "done",
+                        "finished": "2026-12-14T01:39:19Z"
+                      },
+                      {
+                        "id": "api",
+                        "name": "Leave the marker's members out of the dump",
+                        "state": "done",
+                        "finished": "2026-12-14T01:39:31Z"
+                      },
+                      {
+                        "id": "sets",
+                        "name": "Call the target seam with the test source set",
+                        "state": "done",
+                        "finished": "2026-12-14T01:39:40Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "Write the component and integration tests",
+                        "state": "done",
+                        "finished": "2026-12-14T01:40:46Z"
+                      }
+                    ],
+                    "ref": "plan.md#stage-api-and-tests",
+                    "started": "2026-12-14T01:39:08Z",
+                    "finished": "2026-12-14T01:40:53Z",
+                    "report": "The API check leaves out what carries the library's marker or a marker of the validator's own extension, and the test source set has the named test sets and the test dependencies. check passed with 56 tests in the module (gating 6, component 17, deterministic 33), and the 18 integration tests passed with their 14 nested builds in 50 seconds."
+                  },
+                  {
+                    "id": "prose",
+                    "name": "Prose",
+                    "state": "done",
+                    "rows": [
+                      "prose"
+                    ],
+                    "brief": "The README, CONTRIBUTING, the CHANGELOG and the KDoc of four settings say what the unit adds.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "readme",
+                        "name": "Write the README's part",
+                        "state": "done",
+                        "finished": "2026-12-14T01:41:07Z"
+                      },
+                      {
+                        "id": "contributing",
+                        "name": "Write CONTRIBUTING's part",
+                        "state": "done",
+                        "finished": "2026-12-14T01:41:13Z"
+                      },
+                      {
+                        "id": "changelog",
+                        "name": "Write the CHANGELOG entry",
+                        "state": "done",
+                        "finished": "2026-12-14T01:41:18Z"
+                      },
+                      {
+                        "id": "kdoc",
+                        "name": "Say in the KDoc of four settings which plugin reads them",
+                        "state": "done",
+                        "finished": "2026-12-14T01:41:29Z"
+                      }
+                    ],
+                    "ref": "plan.md#stage-prose",
+                    "started": "2026-12-14T01:40:53Z",
+                    "finished": "2026-12-14T01:41:35Z",
+                    "report": "The README has the section on the JVM library plugin, CONTRIBUTING and the CHANGELOG say what the module adds, and the KDoc of four settings says which plugin reads them and what values they take. The links of the prose resolve, build-base compiles and its public API is unchanged."
+                  },
+                  {
+                    "id": "verification",
+                    "name": "Verification",
+                    "state": "done",
+                    "rows": [],
+                    "brief": "The whole build, the nested-build sets and the API reference have run and their outcomes are recorded.",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "build",
+                        "name": "Run ./gradlew build",
+                        "state": "done",
+                        "finished": "2026-12-14T01:42:16Z"
+                      },
+                      {
+                        "id": "nested-builds",
+                        "name": "Run ./gradlew integrationTest e2eTest nonfunctionalTest --continue",
+                        "state": "done",
+                        "finished": "2026-12-14T01:46:46Z"
+                      },
+                      {
+                        "id": "api-reference",
+                        "name": "Run ./gradlew dokkaGeneratePublicationHtml and search its pages",
+                        "state": "done",
+                        "finished": "2026-12-14T01:47:12Z"
+                      },
+                      {
+                        "id": "record",
+                        "name": "Record the outcomes",
+                        "state": "done",
+                        "finished": "2026-12-14T01:47:26Z"
+                      }
+                    ],
+                    "ref": "plan.md#stage-verification",
+                    "started": "2026-12-14T01:41:35Z",
+                    "finished": "2026-12-14T01:47:35Z",
+                    "report": "The whole build passes with every task run: 119 tests in build-logic, 52 in build-base, 56 in build-jvm-library and 234 in test-harness. The nested-build sets pass from an empty TestKit home in 4 minutes 4 seconds, with 97 tests and 1.24 GB in the home, so the README and CONTRIBUTING keep about four minutes. The API reference renders with no warning and has pages for build-base alone. No test failed or was skipped.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-14T01:48:11Z",
+                "ended": "2026-12-14T01:56:03Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-14T01:48:11Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "The module is built and every test passes; the change is checked against its plan and the test sets.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-14",
+                    "at": "2026-12-14T01:56:03Z",
+                    "findings": {
+                      "test": 4,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 2,
+                      "other": 4
+                    },
+                    "route": "re-plan-then-remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/7-jvm-library-plugin/ca070e8d/tests/index.html",
+                    "note": "Changes requested on 6 findings, 4 on the tests and 2 on the code, 2 of them minor. They touch six Rows: the Kotlin language and API version, the floor's compiler options and Java compatibility, the binary-compatibility check with the opt-in marker, the failure on another framework version, the module's tests by set, and the README and CHANGELOG. In the code, a script that lowers only the language version in Kotlin's own block is left with an API version above it, and its build fails; and the name of a marker nested in a class is not documented. On the tests, four promises have no test: the version check coming first, an added compiler argument, Java's compatibility settings having no effect, and a marker's name with a segment that starts with a digit. The test check ran the change's 21 test classes, and all 121 tests passed. The plan is re-passed first, then the fixes are made, then Quality Review 2."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-14T02:44:10Z",
+                "ended": "2026-12-14T02:54:24Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-14T02:44:10Z",
+                  "note": "Quality Review 2: running"
+                },
+                "detail": "The fixes are in and every test passes; the whole change is checked again.",
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-14",
+                    "at": "2026-12-14T02:54:24Z",
+                    "findings": {
+                      "test": 4,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 5
+                    },
+                    "route": "re-plan-then-remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/7-jvm-library-plugin/949b5d33/tests/index.html",
+                    "note": "Changes requested on 5 findings, 4 on the tests and 1 on the code, none of them minor; the six findings of Quality Review 1 are fixed. They touch four Rows: the floor's compiler options and Java compatibility, the binary-compatibility check with the opt-in marker, the module's tests by set, and the README and CHANGELOG. In the code, a Java target set on Kotlin's target, and not on its extension, does not reach the Java release or the limit on the Java API, and the build fails. On the tests, four cases have no test: a marker set after its task is made, a Java target of 1.8, the Java release of a further source set, and the published Java version of a library with no Java source. The test check ran 32 test classes, and all 168 tests passed. The plan is re-passed first, then the fixes are made, then Quality Review 3."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-14T04:22:46Z",
+                "ended": "2026-12-14T05:02:09Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-14T04:22:46Z",
+                  "note": "verification reported done"
+                },
+                "detail": "The fixes are in and every test passes; the whole change is checked a last time.",
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-14",
+                    "at": "2026-12-14T05:02:09Z",
+                    "findings": {
+                      "test": 3,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 3,
+                      "other": 0
+                    },
+                    "route": "on-the-spot",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/7-jvm-library-plugin/dda89436/tests/index.html",
+                    "note": "Changes requested on 3 findings, all on the tests and all minor; none in the code. They touch two Rows: the floor's compiler options and Java compatibility, and the module's tests by set. Every case of the plan's table on where a script can set a value came out as written in trial builds. Three cases get a test: a Java release set before the plugin is applied, the Kotlin side of a source set added later, and one more setting in the test that applying the plugin reads none. The test check ran 32 test classes, and all 176 tests passed. The three are made on the spot, with no further Quality Review."
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-14T01:56:03Z",
+                "ended": "2026-12-14T02:44:10Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-14T02:44:10Z",
+                  "note": "verification"
+                },
+                "detail": "All six findings are fixed. The API version setting has no default any more, so the compiler takes the language version a library compiles at, also one its script sets in Kotlin's own block; the plan's section 5.5 and the base plugin follow. All 466 tests on the build and all 98 nested-build and nonfunctional tests pass, freshly run.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "re-plan-then-remediation",
+                  "steps": [
+                    {
+                      "name": "Correct the plan for the API version",
+                      "state": "done",
+                      "finished": "2026-12-14T02:44:10Z",
+                      "report": "All six findings are fixed. The API version setting has no default any more, so the compiler takes the language version a library compiles at, also one its script sets in Kotlin's own block; the plan's section 5.5 and the base plugin follow. All 466 tests on the build and all 98 nested-build and nonfunctional tests pass, freshly run."
+                    },
+                    {
+                      "name": "Add the four missing tests and the note on a nested marker's name",
+                      "state": "done",
+                      "finished": "2026-12-14T02:44:10Z",
+                      "report": "All six findings are fixed. The API version setting has no default any more, so the compiler takes the language version a library compiles at, also one its script sets in Kotlin's own block; the plan's section 5.5 and the base plugin follow. All 466 tests on the build and all 98 nested-build and nonfunctional tests pass, freshly run."
+                    },
+                    {
+                      "name": "Build the corrected API version",
+                      "state": "done",
+                      "finished": "2026-12-14T02:44:10Z",
+                      "report": "All six findings are fixed. The API version setting has no default any more, so the compiler takes the language version a library compiles at, also one its script sets in Kotlin's own block; the plan's section 5.5 and the base plugin follow. All 466 tests on the build and all 98 nested-build and nonfunctional tests pass, freshly run."
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-14",
+                    "at": "2026-12-14T01:56:03Z",
+                    "findings": {
+                      "test": 4,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 2,
+                      "other": 4
+                    },
+                    "route": "re-plan-then-remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/7-jvm-library-plugin/ca070e8d/tests/index.html",
+                    "note": "Changes requested on 6 findings, 4 on the tests and 2 on the code, 2 of them minor. They touch six Rows: the Kotlin language and API version, the floor's compiler options and Java compatibility, the binary-compatibility check with the opt-in marker, the failure on another framework version, the module's tests by set, and the README and CHANGELOG. In the code, a script that lowers only the language version in Kotlin's own block is left with an API version above it, and its build fails; and the name of a marker nested in a class is not documented. On the tests, four promises have no test: the version check coming first, an added compiler argument, Java's compatibility settings having no effect, and a marker's name with a segment that starts with a digit. The test check ran the change's 21 test classes, and all 121 tests passed. The plan is re-passed first, then the fixes are made, then Quality Review 2."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-14T02:54:24Z",
+                "ended": "2026-12-14T03:45:10Z",
+                "endedBy": "run-restarted",
+                "to": "remediation",
+                "remediation": {
+                  "pass": 2,
+                  "route": "re-plan-then-remediation"
+                },
+                "outage": "The session's process ended while the plan was being corrected, and the run was taken up again in the same session."
+              },
+              {
+                "since": "2026-12-14T03:50:33Z",
+                "ended": "2026-12-14T04:22:46Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-14T02:54:24Z",
+                  "note": "Quality Review 2: changes-requested"
+                },
+                "detail": "The six earlier findings are fixed. Changes requested on five more: a Java target set on Kotlin's target, and not on its extension, does not reach the Java release or the limit on the Java API, and the build fails; and four cases have no test: a marker set after its task is made, a Java target of 1.8, the Java release of a further source set, and the published Java version of a library with no Java source. The run of the change's tests is green.",
+                "remediation": {
+                  "pass": 2,
+                  "route": "re-plan-then-remediation"
+                },
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-14",
+                    "at": "2026-12-14T02:54:24Z",
+                    "findings": {
+                      "test": 4,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 5
+                    },
+                    "route": "re-plan-then-remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/7-jvm-library-plugin/949b5d33/tests/index.html",
+                    "note": "Changes requested on 5 findings, 4 on the tests and 1 on the code, none of them minor; the six findings of Quality Review 1 are fixed. They touch four Rows: the floor's compiler options and Java compatibility, the binary-compatibility check with the opt-in marker, the module's tests by set, and the README and CHANGELOG. In the code, a Java target set on Kotlin's target, and not on its extension, does not reach the Java release or the limit on the Java API, and the build fails. On the tests, four cases have no test: a marker set after its task is made, a Java target of 1.8, the Java release of a further source set, and the published Java version of a library with no Java source. The test check ran 32 test classes, and all 168 tests passed. The plan is re-passed first, then the fixes are made, then Quality Review 3."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-14T05:02:09Z",
+                "ended": "2026-12-14T05:14:30Z",
+                "endedBy": "document",
+                "to": "document",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-14T05:10:46Z",
+                  "note": "verification"
+                },
+                "detail": "The small test additions are in, and no production code changed for them. build-jvm-library has 68 tests on check and 22 integration tests; all 473 tests on the build pass, freshly run.",
+                "remediation": {
+                  "pass": 3,
+                  "route": "on-the-spot",
+                  "steps": [
+                    {
+                      "name": "Add the small test cases and make one README sentence clear",
+                      "state": "done",
+                      "finished": "2026-12-14T05:10:46Z",
+                      "report": "The small test additions are in, and no production code changed for them. build-jvm-library has 68 tests on check and 22 integration tests; all 473 tests on the build pass, freshly run."
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-14",
+                    "at": "2026-12-14T05:02:09Z",
+                    "findings": {
+                      "test": 3,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 3,
+                      "other": 0
+                    },
+                    "route": "on-the-spot",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/7-jvm-library-plugin/dda89436/tests/index.html",
+                    "note": "Changes requested on 3 findings, all on the tests and all minor; none in the code. They touch two Rows: the floor's compiler options and Java compatibility, and the module's tests by set. Every case of the plan's table on where a script can set a value came out as written in trial builds. Three cases get a test: a Java release set before the plugin is applied, the Kotlin side of a source set added later, and one more setting in the test that applying the plugin reads none. The test check ran 32 test classes, and all 176 tests passed. The three are made on the spot, with no further Quality Review."
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "kotlin-jvm": "Kotlin/JVM on the base plugin",
+            "language-version": "The Kotlin language and API version",
+            "floor-options": "The floor's compiler options and Java compatibility",
+            "explicit-api": "Explicit API mode",
+            "abi-check": "The binary-compatibility check with the opt-in marker",
+            "target-seam-call": "The call to the target seam",
+            "version-check": "The failure on another framework version",
+            "module-wiring": "`build-jvm-library` and its plugin in the build",
+            "prose": "README and CHANGELOG"
+          },
+          "recon": {
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-13",
+              "trail": [
+                {
+                  "date": "2026-12-13",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-13",
+                  "label": "Gap from the parent's research",
+                  "ref": "../architecture.md#64-the-jvm-library-plugin-build-jvm-library",
+                  "note": "The parent's design of the JVM library plugin and its verified research on the binary-compatibility check, checked against the code at the baseline: the base plugin holds the floor, the two Kotlin versions and the marker with no reader, its target seam and the framework's version wait for a plugin that brings a Kotlin target, and the build includes `build-base` and `test-harness` alone. The landed base plugin hands this unit seven rules every later plugin module keeps."
+                }
+              ]
+            }
+          }
+        },
+        "tests": {
+          "base": "main",
+          "updated": "2026-12-14T05:10:46Z",
+          "added": [
+            {
+              "class": "BuildVersionsGatingTest",
+              "module": "build-jvm-library",
+              "testSet": "gating",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/gating/build/jvm/BuildVersionsGatingTest.kt",
+              "tests": 1,
+              "rows": [
+                "version-check",
+                "jvm-library-plugin-tests"
+              ],
+              "stage": "module",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "PublishedPluginGatingTest",
+              "module": "build-jvm-library",
+              "testSet": "gating",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/gating/build/jvm/PublishedPluginGatingTest.kt",
+              "tests": 4,
+              "rows": [
+                "module-wiring",
+                "jvm-library-plugin-tests"
+              ],
+              "stage": "module",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "TestSetsGatingTest",
+              "module": "build-jvm-library",
+              "testSet": "gating",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/gating/build/jvm/TestSetsGatingTest.kt",
+              "tests": 1,
+              "rows": [
+                "jvm-library-plugin-tests"
+              ],
+              "stage": "module",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "AppliedPluginsComponentTest",
+              "module": "build-jvm-library",
+              "testSet": "component",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/component/build/jvm/AppliedPluginsComponentTest.kt",
+              "tests": 3,
+              "rows": [
+                "kotlin-jvm",
+                "jvm-library-plugin-tests"
+              ],
+              "stage": "module",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "FrameworkVersionDeterministicTest",
+              "module": "build-jvm-library",
+              "testSet": "deterministic",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/deterministic/build/jvm/FrameworkVersionDeterministicTest.kt",
+              "tests": 6,
+              "rows": [
+                "version-check",
+                "jvm-library-plugin-tests"
+              ],
+              "stage": "module",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "FrameworkVersionIntegrationTest",
+              "module": "build-jvm-library",
+              "testSet": "integration",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/FrameworkVersionIntegrationTest.kt",
+              "tests": 1,
+              "rows": [
+                "version-check",
+                "jvm-library-plugin-tests"
+              ],
+              "stage": "module",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "SettingValuesDeterministicTest",
+              "module": "build-jvm-library",
+              "testSet": "deterministic",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/deterministic/build/jvm/SettingValuesDeterministicTest.kt",
+              "tests": 28,
+              "rows": [
+                "language-version",
+                "floor-options",
+                "abi-check",
+                "jvm-library-plugin-tests"
+              ],
+              "stage": "api-and-tests",
+              "result": {
+                "state": "passed",
+                "passed": 28,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "CompilerSettingsComponentTest",
+              "module": "build-jvm-library",
+              "testSet": "component",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/component/build/jvm/CompilerSettingsComponentTest.kt",
+              "tests": 17,
+              "rows": [
+                "language-version",
+                "floor-options",
+                "explicit-api",
+                "jvm-library-plugin-tests"
+              ],
+              "stage": "compilers",
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "CompilationIntegrationTest",
+              "module": "build-jvm-library",
+              "testSet": "integration",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/CompilationIntegrationTest.kt",
+              "tests": 9,
+              "rows": [
+                "language-version",
+                "floor-options",
+                "explicit-api",
+                "jvm-library-plugin-tests"
+              ],
+              "stage": "compilers",
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "ApiValidationComponentTest",
+              "module": "build-jvm-library",
+              "testSet": "component",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/component/build/jvm/ApiValidationComponentTest.kt",
+              "tests": 6,
+              "rows": [
+                "abi-check",
+                "jvm-library-plugin-tests"
+              ],
+              "stage": "api-and-tests",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "TestSourceSetComponentTest",
+              "module": "build-jvm-library",
+              "testSet": "component",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/component/build/jvm/TestSourceSetComponentTest.kt",
+              "tests": 2,
+              "rows": [
+                "target-seam-call",
+                "jvm-library-plugin-tests"
+              ],
+              "stage": "api-and-tests",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "ApiValidationIntegrationTest",
+              "module": "build-jvm-library",
+              "testSet": "integration",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/ApiValidationIntegrationTest.kt",
+              "tests": 6,
+              "rows": [
+                "abi-check",
+                "target-seam-call",
+                "jvm-library-plugin-tests"
+              ],
+              "stage": "api-and-tests",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "BuildFeaturesIntegrationTest",
+              "module": "build-jvm-library",
+              "testSet": "integration",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/BuildFeaturesIntegrationTest.kt",
+              "tests": 1,
+              "rows": [
+                "kotlin-jvm",
+                "jvm-library-plugin-tests"
+              ],
+              "stage": "api-and-tests",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "InvalidSettingIntegrationTest",
+              "module": "build-jvm-library",
+              "testSet": "integration",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/InvalidSettingIntegrationTest.kt",
+              "tests": 5,
+              "rows": [
+                "language-version",
+                "floor-options",
+                "abi-check",
+                "jvm-library-plugin-tests"
+              ],
+              "stage": "api-and-tests",
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            }
+          ],
+          "amended": [
+            {
+              "class": "RootBuildFilesGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+              "tests": 15,
+              "rows": [
+                "module-wiring",
+                "jvm-library-plugin-tests"
+              ],
+              "stage": "module",
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "SpartanBuildExtensionComponentTest",
+              "module": "build-base",
+              "testSet": "component",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/SpartanBuildExtensionComponentTest.kt",
+              "tests": 9,
+              "rows": [
+                "language-version"
+              ],
+              "stage": "Quality Review 1 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            }
+          ],
+          "relevant": [
+            {
+              "class": "BrandingGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-14T01:56:03Z"
+              }
+            },
+            {
+              "class": "CatalogsGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-14T01:56:03Z"
+              }
+            },
+            {
+              "class": "ConventionIdsGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-14T01:56:03Z"
+              }
+            },
+            {
+              "class": "ConventionsApplyGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-14T01:56:03Z"
+              }
+            },
+            {
+              "class": "TestEnvironmentGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-14T01:56:03Z"
+              }
+            },
+            {
+              "class": "WorkflowsGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-14T01:56:03Z"
+              }
+            },
+            {
+              "class": "BuildVersionsGatingTest",
+              "module": "build-base",
+              "testSet": "gating",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "DetektBaselineGatingTest",
+              "module": "build-base",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "PublishedPluginGatingTest",
+              "module": "build-base",
+              "testSet": "gating",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "TestSetsGatingTest",
+              "module": "build-base",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "DetektConventionComponentTest",
+              "module": "build-base",
+              "testSet": "component",
+              "tests": 13,
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "SpartanBuildFrameworkComponentTest",
+              "module": "build-base",
+              "testSet": "component",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "TargetSeamComponentTest",
+              "module": "build-base",
+              "testSet": "component",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "WriteDetektBaselineConfigComponentTest",
+              "module": "build-base",
+              "testSet": "component",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "TestSetDeterministicTest",
+              "module": "build-base",
+              "testSet": "deterministic",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "BuildFeaturesIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "BuildScriptIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "DetektLayeringIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "ModuleWithoutKotlinIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "MultiplatformIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "StaticAnalysisIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            },
+            {
+              "class": "TestSetSelectionIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-14T05:02:09Z"
+              }
+            }
+          ],
+          "other": {
+            "byModule": {
+              "build-logic": {
+                "gating": 6,
+                "component": 7,
+                "deterministic": 3
+              },
+              "test-harness": {
+                "gating": 3,
+                "component": 13,
+                "integration": 3,
+                "deterministic": 11,
+                "nonfunctional": 9
+              }
+            }
+          },
+          "rowNames": {
+            "kotlin-jvm": "Kotlin/JVM on the base plugin",
+            "language-version": "The Kotlin language and API version",
+            "floor-options": "The floor's compiler options and Java compatibility",
+            "explicit-api": "Explicit API mode",
+            "abi-check": "The binary-compatibility check with the opt-in marker",
+            "target-seam-call": "The call to the target seam",
+            "version-check": "The failure on another framework version",
+            "module-wiring": "`build-jvm-library` and its plugin in the build",
+            "jvm-library-plugin-tests": "The module's tests by set"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "interview",
+              "label": "Interview · visit 1",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-13T23:18:46Z",
+              "to": "2026-12-13T23:37:25Z",
+              "ms": 1119000
+            },
+            {
+              "step": "interview",
+              "label": "Interview · visit 2",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-13T23:41:31Z",
+              "to": "2026-12-13T23:57:30Z",
+              "ms": 959000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 67,
+              "from": "2026-12-13T23:57:30Z",
+              "to": "2026-12-13T23:57:30Z",
+              "ms": 0
+            },
+            {
+              "step": "plan",
+              "label": "Plan · visit 1",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-13T23:57:30Z",
+              "to": "2026-12-14T01:20:54Z",
+              "ms": 5004000
+            },
+            {
+              "step": "plan",
+              "label": "Plan · visit 2",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-14T01:22:51Z",
+              "to": "2026-12-14T01:29:39Z",
+              "ms": 408000
+            },
+            {
+              "step": "plan",
+              "label": "Plan · visit 3",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-14T01:33:31Z",
+              "to": "2026-12-14T01:33:31Z",
+              "ms": 0
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-14T01:33:31Z",
+              "to": "2026-12-14T01:34:54Z",
+              "ms": 83000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-14T01:34:54Z",
+              "to": "2026-12-14T01:48:11Z",
+              "ms": 797000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-14T01:48:11Z",
+              "to": "2026-12-14T01:56:03Z",
+              "ms": 472000
+            },
+            {
+              "step": "remediation",
+              "label": "Resolution",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-14T01:56:03Z",
+              "to": "2026-12-14T02:44:10Z",
+              "ms": 2887000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-14T02:44:10Z",
+              "to": "2026-12-14T02:54:24Z",
+              "ms": 614000
+            },
+            {
+              "step": "remediation",
+              "label": "Resolution of Quality Review 2 · visit 1",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-14T02:54:24Z",
+              "to": "2026-12-14T03:45:10Z",
+              "ms": 3046000
+            },
+            {
+              "step": "remediation",
+              "label": "Resolution of Quality Review 2 · visit 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-14T03:50:33Z",
+              "to": "2026-12-14T04:22:46Z",
+              "ms": 1933000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 3",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-14T04:22:46Z",
+              "to": "2026-12-14T05:02:09Z",
+              "ms": 2363000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 3",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-14T05:02:09Z",
+              "to": "2026-12-14T05:14:30Z",
+              "ms": 741000
+            }
+          ],
+          "activeMs": 20426000,
+          "untimed": 1,
+          "rows": 12,
+          "asBuilt": {
+            "as-planned": 3,
+            "deviated": 1,
+            "amended": 6,
+            "pending": 2
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-14T01:56:03Z",
+              "findings": {
+                "test": 4,
+                "code": 2
+              },
+              "route": "re-plan-then-remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "at": "2026-12-14T02:54:24Z",
+              "findings": {
+                "test": 4,
+                "code": 1
+              },
+              "route": "re-plan-then-remediation"
+            },
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "at": "2026-12-14T05:02:09Z",
+              "findings": {
+                "test": 3,
+                "code": 0
+              },
+              "route": "on-the-spot"
+            }
+          ],
+          "sized": "2026-12-13T23:18:46Z",
+          "merged": null
         }
       },
       "gap": {
@@ -6444,7 +7277,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #7; its run has not started. It starts once #6 has landed."
+        "summary": "#7's run has started; it is not merged yet."
       }
     },
     {
@@ -7492,7 +8325,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "artifact",
         "system": "base-plugin",
         "effect": "additive",
-        "summary": "The settings root `spartanBuild`, the toolchain convention, detekt with the framework's baseline and a library's own file layered on it, the seven test-set tasks and their test dependencies. Brings detekt's Gradle plugin 2.0.0-alpha.7 onto the build classpath.",
+        "summary": "The settings root `spartanBuild`, the toolchain convention, the seven test-set tasks and their test dependencies, and, in a module that applies the Kotlin JVM or Multiplatform plugin, detekt with the framework's baseline and a library's own file layered on it; detekt's own `detektGenerateConfig` writes detekt's defaults into the build directory, where no analysis reads them. Brings detekt's Gradle plugin 2.0.0-alpha.7 onto the build classpath.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -7572,7 +8405,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "repository",
         "system": null,
         "effect": "additive",
-        "summary": "Cross-repository work in `SpartanLaboratories/.github`: the logging rule gains a sentence for build logic before the base plugin lands; the versioning and CHANGELOG rules and the release process change before the first release; the documentation rule's module-level lines when the first library moves.",
+        "summary": "Cross-repository work in `SpartanLaboratories/.github`: the logging rule gains a sentence for build logic, due before the base plugin landed and still open after it; the versioning and CHANGELOG rules and the release process change before the first release; the documentation rule's module-level lines when the first library moves.",
         "link": "consequences.md#5-the-organizations-rules-and-documents"
       }
     ],
@@ -7595,7 +8428,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "who": "A multi-module library's root",
         "system": null,
         "need": "required",
-        "summary": "Writes its own root block, the Dokka aggregate and the `apply false` lines, as the README documents it, until follow-up F3 brings the root of a multi-module library into the framework.",
+        "summary": "Writes its own root block, the Dokka aggregate and the `apply false` lines, as the README documents it, until follow-up F3 brings the root of a multi-module library into the framework. A root script that names the base plugin, or a plugin that brings it, names the Kotlin plugin too, unless one of those plugins carries it; otherwise the build fails while it is configured, with detekt's message.",
         "link": "architecture.md#4-non-goals"
       },
       {
@@ -7745,14 +8578,34 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       {
         "unit": "base-plugin",
-        "basis": "plan",
-        "summary": "The framework's first published module, `build-base`, built and tested with nothing published: the settings `spartanBuild`, the toolchain convention, detekt with the framework's configuration and each JVM compilation's analysis on `check`, the named test sets and their dependencies behind an opt-in seam, and the framework's version as a getter. `build-logic` gains the shared generator and helpers, and the harness moves to Java 17. Every later plugin module applies the base plugin by its id, compares the framework's version first and generates its constants in a package of its own.",
+        "basis": "as-built",
+        "summary": "The framework's first published module, `build-base`, built and tested with nothing published: the settings `spartanBuild`, the toolchain convention, detekt with the framework's configuration and each JVM compilation's analysis on `check` in a module that applies a Kotlin plugin, the named test sets and their dependencies behind an opt-in seam, and the framework's version as a getter. `build-logic` gains the shared generator and helpers, and the harness moves to Java 17. Every later plugin module applies the base plugin by its id, compares the framework's version first and generates its constants in a package of its own.",
         "release": {
           "bump": "none",
           "unreleased": true
         },
         "source": "6-base-plugin/consequences.md",
-        "link": "6-base-plugin/consequences.md"
+        "link": "6-base-plugin/consequences.md",
+        "changes": [
+          {
+            "what": "The nested-build sets take 4 minutes 2 seconds and 1.24 GB from an empty TestKit home, not about 4 minutes 50 seconds and 1.3 GB; on the hosted runner the plugin-test job took 4 minutes 45 seconds with this module's sets, where about 9 minutes were expected, and it is not split.",
+            "why": "Measured by the verification run and by the pull request's first hosted run, which settled the plan's B2 and B3, both holding.",
+            "when": "#6 landing",
+            "ref": "6-base-plugin/consequences.md#2-blast-radius-in-this-repository"
+          },
+          {
+            "what": "detekt's own task `detektGenerateConfig` writes detekt's default configuration to `build/spartan-build/detekt-defaults.yml` in each module, which no analysis reads, and a known gap follows: after a move to a framework release with another detekt, that file holds the earlier defaults until `clean`.",
+            "why": "The revised plan gives the task a file of its own, so it no longer overwrites the framework's file or undoes its overrides in the library's.",
+            "when": "#6 landing",
+            "ref": "6-base-plugin/consequences.md#1-published-artifacts"
+          },
+          {
+            "what": "`build-logic` also gains `CatalogNotationsDeterministicTest`, a test of the helpers `marker()` and `notation()`.",
+            "why": "The revised plan closes the gap of a helper no test called.",
+            "when": "#6 landing",
+            "ref": "6-base-plugin/consequences.md#2-blast-radius-in-this-repository"
+          }
+        ]
       }
     ],
     "changes": [
@@ -7776,6 +8629,32 @@ window.dashboardLive&&window.dashboardLive("plan",
         "none": true,
         "why": "It publishes nothing and changes no entry of the initiative's impact: the workflow and the root tasks are the repository's own, and what it fixes for the later units is their seams.",
         "ref": "5-ci/consequences.md#1-published-artifacts"
+      },
+      {
+        "unit": "base-plugin",
+        "when": "#6 landing",
+        "entry": "downstream.0",
+        "system": "base-plugin",
+        "what": "detekt comes with a module's Kotlin plugin, JVM or Multiplatform, so a module that applies neither gets the settings and the toolchain convention alone; and detekt's own `detektGenerateConfig` writes detekt's defaults to `build/spartan-build/detekt-defaults.yml`, where no analysis reads them, not to the library's `config/detekt/detekt.yml`.",
+        "why": "detekt's plugin cannot be applied where the class path has no Kotlin Gradle plugin, and `build-base` carries none; the task's file of its own keeps it from overwriting the framework's configuration or the library's own.",
+        "ref": "6-base-plugin/consequences.md#1-published-artifacts"
+      },
+      {
+        "unit": "base-plugin",
+        "when": "#6 landing",
+        "entry": "adaptation.2",
+        "system": "base-plugin",
+        "what": "A library's root script that names the base plugin, or a plugin that brings it, names the Kotlin plugin too, unless one of those plugins carries it.",
+        "why": "detekt comes with the Kotlin plugin, so a root script with neither fails while it is configured, with detekt's message; the release's account of how a library applies the framework holds the rule.",
+        "ref": "6-base-plugin/consequences.md#4-sibling-units"
+      },
+      {
+        "unit": "base-plugin",
+        "when": "#6 landing",
+        "entry": "downstream.10",
+        "what": "The logging rule's sentence for build logic, due before the base plugin landed, is still open: `build-base` logs through Gradle's logger and carries no logging library, while the rule's text has all Kotlin code log through kotlin-logging.",
+        "why": "It was due before this unit landed and was still open when the unit's consequences were reconciled; the follow-up stays with the organization's rules.",
+        "ref": "6-base-plugin/consequences.md#7-follow-ups-this-unit-leaves"
       }
     ]
   },

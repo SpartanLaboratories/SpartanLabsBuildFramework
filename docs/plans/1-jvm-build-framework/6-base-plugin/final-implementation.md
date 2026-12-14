@@ -21,6 +21,9 @@ is listed under [Deviations](#deviations).
 - **The settings and the toolchain.** `spartanBuild` has the eight settings and the defaults of
   [section 5.2](plan.md#52-the-settings-root). Its three types are abstract classes with an `internal` constructor. The
   toolchain setting is the convention of Gradle's own property ([section 5.3](plan.md#53-the-toolchain-convention)).
+  > **Corrected 2026-12-14 (#7 as built):** `kotlinApiVersion` has no default. Until a library sets it, the API version
+  > is the language version the library compiles at, also one its script sets in Kotlin's own block. See
+  > [`../7-jvm-library-plugin/plan.md`](../7-jvm-library-plugin/plan.md#55-the-kotlin-versions), section 5.5.
 - **detekt.** It comes with the module's Kotlin plugin, JVM or Multiplatform, and a module with neither has none
   ([section 5.4](plan.md#54-detekts-configuration)). `writeDetektBaselineConfig` writes the framework's configuration to
   `build/spartan-build/detekt-baseline.yml`, which the analyses read under the library's own file.

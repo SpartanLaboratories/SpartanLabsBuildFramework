@@ -12,7 +12,10 @@ plugins {
 
 //region API reference
 // Each published Kotlin module joins the aggregate with dokka(project(...)) here when it is added to the build.
-dependencies { dokka(project(":build-base")) }
+dependencies {
+    dokka(project(":build-base"))
+    dokka(project(":build-jvm-library"))
+}
 
 dokka {
     moduleName.set("SpartanLabsBuildFramework")

@@ -110,6 +110,10 @@ What each unit meets:
 - **[#7][i7] `jvm-library-plugin`:** `javaFloor`, the two Kotlin versions and `experimentalMarker` are on
   `spartanBuild`, with no check of their values: this unit reads and validates them. It calls the target seam once, with
   the `test` source set. It carries the Kotlin plugin, and detekt comes with that.
+  > **Corrected 2026-12-14 (#7 as built):** `kotlinApiVersion` no longer has the default that
+  > [`plan.md`](plan.md#52-the-settings-root) section 5.2 gives it. What a library gets instead is in
+  > [`../7-jvm-library-plugin/consequences.md`](../7-jvm-library-plugin/consequences.md#1-published-artifacts),
+  > section 1.
 - **[#8][i8] `publishing-plugin`:** in a module with no Kotlin plugin the base plugin applies, brings no detekt and does
   not fail, so this unit's own error for an unsupported module is the one a library sees. A block attached to
   `spartanBuild` gets a type-safe accessor in a library's script, and `@DslMarker` works with `Action` receivers: both

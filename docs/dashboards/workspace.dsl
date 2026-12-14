@@ -1,6 +1,6 @@
 // SpartanLabsBuildFramework — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-6-base-plugin 3eb8652 (2026-12-13). The repository build, the version catalog's file, the test harness, continuous integration and the base plugin are built; every other system, and the catalog's module, is planned. Code is authoritative on any conflict.
-workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build, its test harness, continuous integration and the base plugin are built, the rest of the published framework planned." {
+// As-is at SpartanLabsBuildFramework feat/issue-7-jvm-library-plugin c051445 (2026-12-14). The repository build, the version catalog's file, the test harness, continuous integration, the base plugin and the JVM library plugin are built; every other system, and the catalog's module, is planned. Code is authoritative on any conflict.
+workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build, its test harness, continuous integration, the base plugin and the JVM library plugin are built, the rest of the published framework planned." {
 
     !identifiers hierarchical
 
@@ -15,7 +15,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 module = component "Catalog module" "build-catalog: publishes the file as a Gradle version catalog with the framework's three plugins at the release version." "Gradle version catalog · framework line" "Public,Planned"
             }
             base = container "Base plugin" "build-base, the plugin io.github.spartanlaboratories.build.base: the settings spartanBuild, the Java toolchain's default and detekt for a Kotlin module; the target seam, behind its opt-in marker, gives the plugins that bring a Kotlin target the named test sets and the test dependencies. Built, not yet published." "Gradle plugin · framework line"
-            jvm = container "JVM library plugin" "Makes a module a Kotlin/JVM library of the organization, on the base plugin." "Gradle plugin · framework line" "Planned"
+            jvm = container "JVM library plugin" "build-jvm-library, the plugin io.github.spartanlaboratories.build.jvm-library: applies the base plugin, java-library, the Kotlin JVM plugin and the binary-compatibility validator, hands the settings spartanBuild to the compilers and the validator, turns explicit API mode on and gives the test source set the named test sets through the base plugin's target seam. Built, not yet published." "Gradle plugin · framework line"
             pub = container "Publishing plugin" "Publishes a library module to Maven Central with its API documentation, on the base plugin." "Gradle plugin · framework line" "Planned"
             chk = container "Published-output checks" "Fails a build whose published output breaks an organization rule; registered by the publishing plugin in its module." "Checks in build-publishing · framework line" "Planned"
             mk = container "Markers" "Gives every library one @SupportedExtension, on a version line of its own." "Kotlin Multiplatform library · markers line" "Planned"
@@ -25,10 +25,10 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             site = container "Project site" "Publishes the landing page and the aggregated API reference at /api/." "Static site · GitHub Pages" "Planned"
         }
         user -> repo.cat.module "Pins the framework's version through (planned)"
-        user -> repo.jvm "Applies (planned)"
+        user -> repo.jvm "Applies"
         user -> repo.pub "Applies (planned)"
         user -> repo.mk "Annotates its seams with (planned)"
-        repo.jvm -> repo.base "Depends on and applies (planned)"
+        repo.jvm -> repo.base "Depends on and applies"
         repo.pub -> repo.base "Depends on and applies (planned)"
         repo.pub -> repo.chk "Registers (planned)"
         repo.base -> repo.cat.file "Takes its generated version constants from the catalog file"
@@ -36,14 +36,17 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.rb -> repo.th "Configures"
         repo.cat.module -> repo.cat.file "Publishes the catalog file (planned)"
         repo.rb -> repo.base "Configures"
+        repo.rb -> repo.jvm "Configures"
         repo.rb -> repo.mk "Configures (planned)"
         repo.base -> repo.th "Tests use"
+        repo.jvm -> repo.th "Tests use"
         repo.mk -> repo.th "Tests use (planned)"
         repo.at -> repo.pub "Resolves the framework line from a file repository (planned)"
         repo.at -> repo.th "Uses (planned)"
         repo.ci -> repo.rb "Runs the build, the API reference and the root set tasks of"
         repo.ci -> repo.th "Runs the nested-build test sets of"
         repo.ci -> repo.base "Runs the build, the API reference and the nested-build test sets of"
+        repo.ci -> repo.jvm "Runs the build, the API reference and the nested-build test sets of"
         repo.site -> repo.rb "Publishes the Dokka aggregate of (planned)"
         repo.pub -> central "Publishes a library's modules to (planned)"
         repo.ci -> github "Is set to run on (no run there yet)"
@@ -55,7 +58,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             include *
             autoLayout lr
         }
-        container repo "Containers" "The systems in the repository: the repository build, the version catalog, the test harness, continuous integration and the base plugin built, the rest planned." {
+        container repo "Containers" "The systems in the repository: the repository build, the version catalog, the test harness, continuous integration, the base plugin and the JVM library plugin built, the rest planned." {
             include *
             autoLayout lr
         }
@@ -63,9 +66,9 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             include *
             autoLayout lr
         }
-        dynamic repo "LibraryBuild" "A library's build with the framework, as planned." {
-            user -> repo.jvm "Applies the JVM library plugin (planned)"
-            repo.jvm -> repo.base "Applies the base plugin (planned)"
+        dynamic repo "LibraryBuild" "A library's build with the framework: the JVM library plugin and the base plugin built, the rest planned." {
+            user -> repo.jvm "Applies the JVM library plugin"
+            repo.jvm -> repo.base "Applies the base plugin"
             user -> repo.pub "Applies the publishing plugin (planned)"
             repo.pub -> repo.chk "Registers the checks (planned)"
             repo.pub -> central "Publishes (planned)"

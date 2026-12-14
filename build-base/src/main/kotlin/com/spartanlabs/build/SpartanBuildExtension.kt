@@ -21,17 +21,21 @@ import org.gradle.api.tasks.Nested
  * Every setting has a default or is optional. The plugins read a setting when a task needs it, so neither the order of
  * the settings in a script nor the order of the plugins matters, with one exception: [javaToolchain],
  * [TestSetsSettings.packageRoot] and [TestSetsSettings.packageSuffix] are final once read. A script that sets one of
- * them after it was read, for example by creating a test set's task, fails.
+ * them after it was read, for example by creating a test set's task, fails. Setting another one late raises no error,
+ * and only what reads it afterwards sees the new value.
  *
  * Not for subclassing: Gradle creates the instance, one for each project.
  */
-// The constructor is internal, not protected: Gradle creates no type whose only constructor is protected.
+// The constructor cannot be protected: Gradle creates no type whose only constructor is protected.
 @SpartanBuildDsl
 public abstract class SpartanBuildExtension internal constructor() {
     /**
-     * The oldest Java release the library runs on. Default: 11.
+     * The oldest Java release the library runs on, 11 or newer. Default: 11.
      *
-     * The base plugin sets no compiler option from it: it is for the plugin that compiles the library.
+     * The plugin that compiles the library compiles Kotlin and Java for it, and neither may use an API of a newer Java
+     * release; the base plugin only gives the setting its default. A release below 11, or one the Kotlin plugin does
+     * not know, fails a build that needs the value. Above 22 the library compiles, but `apiBuild` fails until the
+     * library's script gives the binary-compatibility validator a newer ASM.
      */
     public abstract val javaFloor: Property<Int>
 
@@ -46,14 +50,17 @@ public abstract class SpartanBuildExtension internal constructor() {
     /**
      * The Kotlin language version the library compiles at, as `"major.minor"`. Default: `"2.5"`.
      *
-     * The base plugin sets no compiler option from it: it is for the plugin that compiles the library.
+     * It is for the plugin that compiles the library; the base plugin only gives the setting its default. A version the
+     * Kotlin plugin does not know fails a build that needs the value.
      */
     public abstract val kotlinLanguageVersion: Property<String>
 
     /**
-     * The Kotlin API version the library compiles against, as `"major.minor"`. Default: [kotlinLanguageVersion].
+     * The Kotlin API version the library compiles against, as `"major.minor"`. No default: unset, it is the language
+     * version the library compiles at, also one a script sets in Kotlin's own block.
      *
-     * The base plugin sets no compiler option from it: it is for the plugin that compiles the library.
+     * It is for the plugin that compiles the library; the base plugin does nothing with it. A version the Kotlin plugin
+     * does not know fails a build that needs the value.
      */
     public abstract val kotlinApiVersion: Property<String>
 
@@ -61,7 +68,10 @@ public abstract class SpartanBuildExtension internal constructor() {
      * The fully qualified name of the library's own opt-in marker, the annotation on its experimental API. No default:
      * a library without one sets nothing.
      *
-     * The base plugin does nothing with it: it is for the plugin that compiles the library.
+     * The plugin that checks the library's public API leaves out what carries it; the base plugin does nothing with it.
+     * A name without its package fails a build that needs the value. A name that no annotation has leaves nothing out
+     * and fails no build. A marker nested in a class has a `$` before its own name, `sample.Api$Marker`, which a Kotlin
+     * script writes as `"sample.Api\$Marker"`; with a dot it is accepted and leaves nothing out.
      */
     public abstract val experimentalMarker: Property<String>
 

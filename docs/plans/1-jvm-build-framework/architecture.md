@@ -163,6 +163,10 @@ the `CONSTRUCTOR` target).
   fails ([`publishing-plugin-shape.md`](research/publishing-plugin-shape.md)).
 - **Collection settings.** On Gradle 9.7.1, `add` on a collection property that holds only a convention discards the
   convention. Only `append` extends it (the verification results in [`research/README.md`](research/README.md)).
+  > **Corrected 2026-12-14 (#7 as built):** `append` is not public on Gradle 9.7.1, and a plugin that calls it does not
+  > compile. `set(provider { … })` with the earlier values is the way to add to a convention. The provider takes them
+  > from where the convention takes them, because one that reads the property it sets fails. See
+  > [`7-jvm-library-plugin/plan.md`](7-jvm-library-plugin/plan.md#58-the-binary-compatibility-check), section 5.8.
 - **The binary-compatibility check.** The validator 0.18.2 is in maintenance mode. The Kotlin Gradle plugin's own ABI
   validation is experimental at 2.5.0 and changed its task names and DSL in 2.3.20 and 2.4.0
   ([`abi-validation-tool.md`](research/abi-validation-tool.md)).

@@ -29,12 +29,14 @@ internal class BuildBasePlugin : Plugin<Project> {
             javaFloor.convention(DEFAULT_JAVA_FLOOR)
             javaToolchain.convention(DEFAULT_JAVA_TOOLCHAIN)
             kotlinLanguageVersion.convention(DEFAULT_KOTLIN_VERSION)
-            kotlinApiVersion.convention(kotlinLanguageVersion)
+            // kotlinApiVersion has no default: unset, it is the language version the library compiles at, also one a
+            // script sets in Kotlin's own block.
             testSets.packageRoot.convention(DEFAULT_TEST_PACKAGE_ROOT)
             // A value set after the base plugin's conventions have used the old one would change nothing, so it fails.
             listOf(javaToolchain, testSets.packageRoot, testSets.packageSuffix).forEach { it.finalizeValueOnRead() }
         }
         val rootConfig = layout.settingsDirectory.file(ROOT_DETEKT_CONFIG)
+        // Looks for the file each time the setting is read, not when the plugin is applied.
         settings.staticAnalysis.configFile.convention(provider { rootConfig.takeIf { it.asFile.exists() } })
     }
 
@@ -67,7 +69,7 @@ internal class BuildBasePlugin : Plugin<Project> {
         const val DEFAULT_KOTLIN_VERSION = "2.5"
         const val DEFAULT_TEST_PACKAGE_ROOT = "com.spartanlabs.testing"
 
-        /** The library's own detekt configuration, relative to the build's root directory. */
+        /** The library's own detekt configuration, relative to the settings directory. */
         const val ROOT_DETEKT_CONFIG = "config/detekt/detekt.yml"
     }
 }
