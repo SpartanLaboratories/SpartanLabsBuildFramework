@@ -32,8 +32,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Component tests - the settings and the toolchain convention on an in-memory project: the extension's name, each
- * default, the settings that have none, the API version that follows the language version, the nested blocks, and the
- * toolchain that follows its setting, in a multiplatform module too, until a script sets Gradle's or Kotlin's own.
+ * default, the settings that have none, the API version that the language version leaves absent, the nested blocks, and
+ * the toolchain that follows its setting, in a multiplatform module too, until a script sets Gradle's or Kotlin's own.
  */
 class SpartanBuildExtensionComponentTest {
 
@@ -56,19 +56,19 @@ class SpartanBuildExtensionComponentTest {
         assertEquals(11, settings.javaFloor.get())
         assertEquals(21, settings.javaToolchain.get())
         assertEquals("2.5", settings.kotlinLanguageVersion.get())
-        assertEquals("2.5", settings.kotlinApiVersion.get())
         assertEquals("com.spartanlabs.testing", settings.testSets.packageRoot.get())
+        assertNull(settings.kotlinApiVersion.orNull)
         assertNull(settings.experimentalMarker.orNull)
         assertNull(settings.testSets.packageSuffix.orNull)
         assertNull(settings.staticAnalysis.configFile.orNull)
     }
 
     @JUnitTest
-    fun `the API version follows the language version until it is set`() {
+    fun `the API version is absent until it is set, whatever the language version`() {
         val settings = inMemoryProject(directory, PluginIds.BASE).spartanBuild
 
         settings.kotlinLanguageVersion.set("2.4")
-        assertEquals("2.4", settings.kotlinApiVersion.get())
+        assertNull(settings.kotlinApiVersion.orNull)
 
         settings.kotlinApiVersion.set("2.3")
         assertEquals("2.3", settings.kotlinApiVersion.get())

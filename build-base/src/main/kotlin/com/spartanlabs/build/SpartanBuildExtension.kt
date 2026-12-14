@@ -29,9 +29,10 @@ import org.gradle.api.tasks.Nested
 @SpartanBuildDsl
 public abstract class SpartanBuildExtension internal constructor() {
     /**
-     * The oldest Java release the library runs on. Default: 11.
+     * The oldest Java release the library runs on, 11 or newer. Default: 11.
      *
-     * The base plugin sets no compiler option from it: it is for the plugin that compiles the library.
+     * The plugin that compiles the library compiles Kotlin and Java for it; the base plugin does nothing with it. A
+     * release below 11, or one the Kotlin plugin does not know, fails a build that needs the value.
      */
     public abstract val javaFloor: Property<Int>
 
@@ -46,14 +47,17 @@ public abstract class SpartanBuildExtension internal constructor() {
     /**
      * The Kotlin language version the library compiles at, as `"major.minor"`. Default: `"2.5"`.
      *
-     * The base plugin sets no compiler option from it: it is for the plugin that compiles the library.
+     * It is for the plugin that compiles the library; the base plugin does nothing with it. A version the Kotlin plugin
+     * does not know fails a build that needs the value.
      */
     public abstract val kotlinLanguageVersion: Property<String>
 
     /**
-     * The Kotlin API version the library compiles against, as `"major.minor"`. Default: [kotlinLanguageVersion].
+     * The Kotlin API version the library compiles against, as `"major.minor"`. No default: unset, it is the language
+     * version the library compiles at, also one a script sets in Kotlin's own block.
      *
-     * The base plugin sets no compiler option from it: it is for the plugin that compiles the library.
+     * It is for the plugin that compiles the library; the base plugin does nothing with it. A version the Kotlin plugin
+     * does not know fails a build that needs the value.
      */
     public abstract val kotlinApiVersion: Property<String>
 
@@ -61,7 +65,10 @@ public abstract class SpartanBuildExtension internal constructor() {
      * The fully qualified name of the library's own opt-in marker, the annotation on its experimental API. No default:
      * a library without one sets nothing.
      *
-     * The base plugin does nothing with it: it is for the plugin that compiles the library.
+     * The plugin that checks the library's public API leaves out what carries it; the base plugin does nothing with it.
+     * A name without its package fails a build that needs the value. A name that no annotation has leaves nothing out
+     * and fails no build. A marker nested in a class is written with `$` before its own name, such as
+     * `sample.Api\$Marker` in a Kotlin script; with a dot it is accepted and leaves nothing out.
      */
     public abstract val experimentalMarker: Property<String>
 
