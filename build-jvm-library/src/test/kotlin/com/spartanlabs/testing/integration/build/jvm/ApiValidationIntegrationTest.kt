@@ -67,6 +67,7 @@ class ApiValidationIntegrationTest {
     }
 
     private fun moduleScripts(): Map<String, String> {
+        // ${'$'} puts a $ into a raw string. The script's own string needs the backslash before it.
         //language=kotlin
         val markers = """
             |spartanBuild { experimentalMarker = "sample.ExperimentalSampleApi" }
@@ -76,6 +77,7 @@ class ApiValidationIntegrationTest {
             |    nonPublicMarkers.add("sample.Api\${'$'}Marker")
             |}
             |""".trimMargin()
+        // The README's lines for a floor above 22: `bcv-rt-jvm-cp` is the validator's own class path.
         //language=kotlin
         val newerAsm = """dependencies { "bcv-rt-jvm-cp"("org.ow2.asm:asm-tree:9.9") }"""
         return mapOf("library" to LibrarySamples.script(markers), "empty" to LibrarySamples.script(newerAsm))
@@ -150,6 +152,8 @@ class ApiValidationIntegrationTest {
 
     @JUnitTest
     fun `the dump has the public classes and leaves out what carries a marker`() {
+        // (?m) lets ^ match at the start of each line. The group is the name on a class's line, after the last `class`
+        // or `interface`; the lines of its members are indented.
         //language=RegExp
         val classes = Regex("""(?m)^public .*(?:class|interface) (?:abstract interface annotation class )?(\S+)""")
             .findAll(dump("library")).map { it.groupValues[1] }.toSet()

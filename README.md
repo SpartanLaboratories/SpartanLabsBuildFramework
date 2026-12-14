@@ -158,7 +158,7 @@ build and read what it produced. It is never published. The tests that start nes
     ./gradlew integrationTest e2eTest nonfunctionalTest
 
 runs them. The first run downloads what the nested builds need, about 1.2 GB, into `build/testkit/home`, so it needs the
-network; on a fast connection it takes five to seven minutes. A nested build runs on the JVM that runs the test, which
+network; on a fast connection it takes four to seven minutes. A nested build runs on the JVM that runs the test, which
 Gradle starts on the JDK 21 toolchain; started from an IDE on another JDK, the test fails with Gradle's "no matching
 toolchains" message.
 

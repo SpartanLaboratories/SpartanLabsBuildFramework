@@ -30,13 +30,18 @@ import java.util.concurrent.Callable
 /**
  * The JVM library plugin, `io.github.spartanlaboratories.build.jvm-library`: makes a module a Kotlin/JVM library of the
  * organization. It applies the base plugin, `java-library`, the Kotlin JVM plugin and the binary-compatibility
- * validator, hands the settings of `spartanBuild` to the compilers and the validator, turns explicit API mode on, and
- * gives the `test` source set the named test sets and the test dependencies.
+ * validator, hands the settings of `spartanBuild` to the compilers and the validator, turns explicit API mode on where
+ * the build has chosen no mode, and gives the `test` source set the named test sets and the test dependencies.
  *
- * It reads no setting while it is applied. The Kotlin versions and the `jvmTarget` that a script sets in Kotlin's own
- * block or on a compile task win over the settings, and so does the `release` of a Java compile task, also when they
- * are set before this plugin is applied.
+ * It reads no setting while it is applied. What a script sets itself wins, also when it is set before this plugin is
+ * applied: the explicit API mode, and in Kotlin's own block or on a compile task the Kotlin versions and the
+ * `jvmTarget`. A `jvmTarget` on a Kotlin compile task needs the same `release` on the Java compile task of its source
+ * set: the Kotlin plugin fails a build where the two differ.
+ *
+ * Beside a `build-base` of another framework version it fails when it is applied, with an `InvalidUserDataException`
+ * that names both versions.
  */
+// For the version of build-base, and for the base plugin's target seam that addTestSets calls.
 @OptIn(ExperimentalSpartanBuildApi::class)
 internal class BuildJvmLibraryPlugin : Plugin<Project> {
     override fun apply(target: Project) {
@@ -75,7 +80,7 @@ internal class BuildJvmLibraryPlugin : Plugin<Project> {
         // The task's option and not `java { targetCompatibility }`, which takes no provider. Gradle publishes it as the
         // library's org.gradle.jvm.version, also when the library has no Java source. It follows the jvmTarget of
         // Kotlin's target, which is the extension's until a script sets another there: the Kotlin plugin fails a build
-        // with releases that differ.
+        // with releases that differ. Kotlin writes Java 8 as "1.8", which JavaVersion reads as 8.
         val release = kotlin.target.compilerOptions.jvmTarget
             .map { JavaVersion.toVersion(it.target).majorVersion.toInt() }
         tasks.withType(JavaCompile::class.java).configureEach { it.options.release.convention(release) }

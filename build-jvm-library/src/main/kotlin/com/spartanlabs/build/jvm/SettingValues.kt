@@ -12,6 +12,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 /** The organization's Java floor (R-134): a library may have a higher one, and none has a lower one. */
 private const val OLDEST_JAVA_FLOOR = 11
 
+// One Java identifier. It may hold `$`, so the binary name of a nested class, `Api$Marker`, is one segment.
 //language=RegExp
 private const val NAME_SEGMENT = """\p{javaJavaIdentifierStart}\p{javaJavaIdentifierPart}*"""
 

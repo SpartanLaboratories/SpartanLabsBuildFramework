@@ -36,6 +36,7 @@ internal class BuildBasePlugin : Plugin<Project> {
             listOf(javaToolchain, testSets.packageRoot, testSets.packageSuffix).forEach { it.finalizeValueOnRead() }
         }
         val rootConfig = layout.settingsDirectory.file(ROOT_DETEKT_CONFIG)
+        // Looks for the file each time the setting is read, not when the plugin is applied.
         settings.staticAnalysis.configFile.convention(provider { rootConfig.takeIf { it.asFile.exists() } })
     }
 
@@ -68,7 +69,7 @@ internal class BuildBasePlugin : Plugin<Project> {
         const val DEFAULT_KOTLIN_VERSION = "2.5"
         const val DEFAULT_TEST_PACKAGE_ROOT = "com.spartanlabs.testing"
 
-        /** The library's own detekt configuration, relative to the build's root directory. */
+        /** The library's own detekt configuration, relative to the settings directory. */
         const val ROOT_DETEKT_CONFIG = "config/detekt/detekt.yml"
     }
 }

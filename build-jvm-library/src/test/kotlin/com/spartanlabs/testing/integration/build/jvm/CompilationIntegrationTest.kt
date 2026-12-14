@@ -48,6 +48,7 @@ class CompilationIntegrationTest {
     private lateinit var compiled: BuildResult
     private lateinit var refused: BuildResult
 
+    //region the two builds
     private fun workspace(label: String, sample: SampleProject): ProjectWorkspace =
         ProjectWorkspace.create(label).getOrThrow().also { workspaces += it }.also { it.write(sample).getOrThrow() }
 
@@ -140,7 +141,9 @@ class CompilationIntegrationTest {
             .withFile("kotlin-call/src/main/kotlin/sample/Later.kt", KOTLIN_CALL)
             .withFile("java-call/src/main/java/sample/LaterInJava.java", JAVA_CALL)
     }
+    //endregion
 
+    //region what a build produced
     private fun jar(module: String): Path = published.resolve("$module/build/libs/$module.jar")
 
     // The version the Kotlin compiler wrote into the class, read as a consumer's compiler reads it.
@@ -154,7 +157,9 @@ class CompilationIntegrationTest {
         val metadata = ModuleMetadata.parse(file).getOrThrow()
         return listOf("apiElements", "runtimeElements").map { metadata.jvmVersion(it).getOrThrow() }
     }
+    //endregion
 
+    //region libraries that compile
     @JUnitTest
     fun `Kotlin and Java classes are compiled for the floor`() {
         // A class file's major version is its Java release plus 44.
@@ -202,7 +207,9 @@ class CompilationIntegrationTest {
     fun `a language version set in Kotlin's own block alone is the one the library compiles at`() {
         assertEquals(listOf(2, 4, 0), metadataVersion("lowered"))
     }
+    //endregion
 
+    //region libraries that are refused
     @JUnitTest
     fun `a declaration without a visibility modifier is refused`() {
         assertEquals(TaskOutcome.FAILED, refused.task(":visibility:compileKotlin")?.outcome, refused.output)
@@ -224,6 +231,7 @@ class CompilationIntegrationTest {
         assertEquals(TaskOutcome.FAILED, refused.task(":one-task:compileKotlin")?.outcome, refused.output)
         assertTrue("Inconsistent JVM-target compatibility detected" in refused.output, refused.output)
     }
+    //endregion
 
     private companion object {
         /** A Kotlin source that calls a Java 21 method. */

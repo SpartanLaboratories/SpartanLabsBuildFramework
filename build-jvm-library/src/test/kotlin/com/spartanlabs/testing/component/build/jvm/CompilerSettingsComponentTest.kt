@@ -77,6 +77,7 @@ class CompilerSettingsComponentTest {
         assertTrue(assertNotNull(cause, "$failure").message.orEmpty().startsWith("spartanBuild.$setting is not "))
     }
 
+    //region the defaults and the settings
     @JUnitTest
     fun `a library that sets nothing compiles Kotlin 2_5 for Java 11 in explicit API mode`() {
         val project = inMemoryProject(directory)
@@ -98,6 +99,18 @@ class CompilerSettingsComponentTest {
         project.assertCompilers(KotlinVersion.KOTLIN_2_4, KotlinVersion.KOTLIN_2_3, JvmTarget.JVM_17)
     }
 
+    @JUnitTest
+    fun `the newest release the Kotlin plugin knows reaches both compilers as the floor`() {
+        val project = inMemoryProject(directory)
+        val newest = JvmTarget.entries.last()
+
+        project.spartanBuild.javaFloor.set(newest.target.toInt())
+
+        project.assertCompilers(KotlinVersion.KOTLIN_2_5, null, newest)
+    }
+    //endregion
+
+    //region Kotlin's own block
     private fun KotlinJvmProjectExtension.setOwnValues() {
         explicitApi = ExplicitApiMode.Disabled
         with(compilerOptions) {
@@ -151,16 +164,6 @@ class CompilerSettingsComponentTest {
     }
 
     @JUnitTest
-    fun `the newest release the Kotlin plugin knows reaches both compilers as the floor`() {
-        val project = inMemoryProject(directory)
-        val newest = JvmTarget.entries.last()
-
-        project.spartanBuild.javaFloor.set(newest.target.toInt())
-
-        project.assertCompilers(KotlinVersion.KOTLIN_2_5, null, newest)
-    }
-
-    @JUnitTest
     fun `a language version set alone leaves the API version to the compiler, also in Kotlin's own block`() {
         val settings = listOf<(Project) -> Unit>(
             { it.spartanBuild.kotlinLanguageVersion.set("2.4") },
@@ -209,7 +212,9 @@ class CompilerSettingsComponentTest {
             }
         }
     }
+    //endregion
 
+    //region Java's own block and single source sets
     @JUnitTest
     fun `Java's own compatibility settings leave the Java releases at the floor`() {
         val project = inMemoryProject(directory)
@@ -268,7 +273,9 @@ class CompilerSettingsComponentTest {
 
         project.assertTestsAloneFor17()
     }
+    //endregion
 
+    //region values that are not valid
     @JUnitTest
     fun `a floor that is not valid fails both compilers, and the failure names the setting`() {
         val project = inMemoryProject(directory)
@@ -301,4 +308,5 @@ class CompilerSettingsComponentTest {
 
         assertNamesSetting("kotlinApiVersion", project.kotlinOptions().first().apiVersion)
     }
+    //endregion
 }

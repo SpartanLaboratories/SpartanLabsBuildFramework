@@ -97,6 +97,7 @@ class SpartanBuildExtensionComponentTest {
 
         file.parentFile.mkdirs()
         file.writeText("")
+        // Canonical, because Gradle may write the path of the temporary directory in another form.
         assertEquals(file.canonicalFile, settings.configFile.get().asFile.canonicalFile)
     }
 

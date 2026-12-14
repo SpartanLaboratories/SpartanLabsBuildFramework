@@ -39,6 +39,7 @@ class RootBuildFilesGatingTest {
     private fun properties(path: String): Properties =
         Properties().apply { load(StringReader(readRepositoryFile(path))) }
 
+    //region gradle.properties and the wrapper
     @JUnitTest
     fun `gradle properties declares the group and the two version lines`() {
         val properties = properties("gradle.properties")
@@ -68,7 +69,9 @@ class RootBuildFilesGatingTest {
         assertTrue(properties.getProperty("distributionUrl").orEmpty().endsWith("/gradle-9.7.1-bin.zip"))
         assertTrue(properties.getProperty("distributionSha256Sum").orEmpty().isNotBlank())
     }
+    //endregion
 
+    //region the settings files
     @JUnitTest
     fun `the root settings include build-logic alone and name the root project`() {
         val settings = readRepositoryFile("settings.gradle.kts")
@@ -113,6 +116,32 @@ class RootBuildFilesGatingTest {
     }
 
     @JUnitTest
+    fun `the root settings import gradle build versions as buildLibs`() {
+        assertTrue(
+            //language=RegExp
+            Regex("""create\("buildLibs"\)\s*\{\s*from\(files\("gradle/build\.versions\.toml"\)\)""")
+                .containsMatchIn(readRepositoryFile("settings.gradle.kts")),
+        )
+    }
+
+    @JUnitTest
+    fun `build-logic's settings import libs and buildLibs from the two catalog files`() {
+        val settings = readRepositoryFile("build-logic/settings.gradle.kts")
+
+        assertTrue(
+            //language=RegExp
+            Regex("""create\("libs"\)\s*\{\s*from\(files\("\.\./gradle/libs\.versions\.toml"\)\)""").containsMatchIn(settings),
+        )
+        assertTrue(
+            //language=RegExp
+            Regex("""create\("buildLibs"\)\s*\{\s*from\(files\("\.\./gradle/build\.versions\.toml"\)\)""")
+                .containsMatchIn(settings),
+        )
+    }
+    //endregion
+
+    //region the root build script
+    @JUnitTest
     fun `the root check depends on build-logic's check`() {
         assertTrue(
             //language=RegExp
@@ -155,7 +184,9 @@ class RootBuildFilesGatingTest {
                 .map { it.groupValues[1] }.toList(),
         )
     }
+    //endregion
 
+    //region the Git files
     @JUnitTest
     fun `gitignore keeps the build directories under src main and src test`() {
         val lines = readRepositoryFile(".gitignore").lines().map(String::trim)
@@ -174,27 +205,5 @@ class RootBuildFilesGatingTest {
         listOf("gradlew text eol=lf", "*.bat text eol=crlf", "*.jar binary").forEach { assertTrue(it in lines, it) }
     }
 
-    @JUnitTest
-    fun `the root settings import gradle build versions as buildLibs`() {
-        assertTrue(
-            //language=RegExp
-            Regex("""create\("buildLibs"\)\s*\{\s*from\(files\("gradle/build\.versions\.toml"\)\)""")
-                .containsMatchIn(readRepositoryFile("settings.gradle.kts")),
-        )
-    }
-
-    @JUnitTest
-    fun `build-logic's settings import libs and buildLibs from the two catalog files`() {
-        val settings = readRepositoryFile("build-logic/settings.gradle.kts")
-
-        assertTrue(
-            //language=RegExp
-            Regex("""create\("libs"\)\s*\{\s*from\(files\("\.\./gradle/libs\.versions\.toml"\)\)""").containsMatchIn(settings),
-        )
-        assertTrue(
-            //language=RegExp
-            Regex("""create\("buildLibs"\)\s*\{\s*from\(files\("\.\./gradle/build\.versions\.toml"\)\)""")
-                .containsMatchIn(settings),
-        )
-    }
+    //endregion
 }

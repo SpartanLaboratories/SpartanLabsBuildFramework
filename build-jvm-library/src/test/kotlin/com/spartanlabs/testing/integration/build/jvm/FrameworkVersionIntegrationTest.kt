@@ -26,7 +26,7 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Integration tests - a build whose `build-base` is of another framework version, as a library gets it that requests
+ * Integration tests - a build whose `build-base` is of another framework version, as a library gets it when it requests
  * the framework's plugins at two versions: the plugin fails before it applies the base plugin, and the failure names
  * both versions.
  */
@@ -75,6 +75,7 @@ class FrameworkVersionIntegrationTest {
                 .buildAndFail().output
         }
 
+        // Gradle writes "> " before the cause of a failure. \S+ stands for this module's own version.
         //language=RegExp
         val message = Regex("""> build-jvm-library \S+ cannot run with build-base 0\.9\.0: the plugins of the build """)
         assertTrue(message.containsMatchIn(output), output)
