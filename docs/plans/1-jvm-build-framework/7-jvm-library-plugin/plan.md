@@ -236,7 +236,7 @@ projects `build-base` and `test-harness` beside the included `build-logic`. The 
   | this plugin, with the Kotlin plugin 2.4.0 or 2.2.0 | 2.5.0 | passes |
   | this plugin, with the base plugin | 2.5.0 | passes |
   | the Kotlin plugin 2.5.0, without this plugin | 2.5.0 | passes |
-  | the Kotlin plugin 2.4.20, 2.4.0, 2.3.20 or 2.2.0, without this plugin | the root's | fails; the whole message is "'kotlin.enums.EnumEntries org.jetbrains.kotlin.gradle.dsl.KotlinVersion.getEntries()'", a method that the older plugin does not have. `help` passes |
+  | the Kotlin plugin 2.4.20, 2.4.0, 2.3.20 or 2.2.0, without this plugin | the root's | fails; the whole message is "'kotlin.enums.EnumEntries org.jetbrains.kotlin.gradle.dsl.JvmTarget.getEntries()'", a method that the older plugin does not have. `help` passes |
   | the base plugin, without this plugin | 2.5.0 | fails with "Failed to apply plugin class 'dev.detekt.gradle.plugin.DetektBasePlugin'", the case in [#6's section 8](../6-base-plugin/consequences.md#8-known-gaps) |
 
   A module's own script that names the Kotlin plugin 2.4.0 beside this plugin runs 2.5.0 and passes.

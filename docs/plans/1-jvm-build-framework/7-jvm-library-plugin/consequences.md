@@ -5,8 +5,9 @@
 - **Scope:** what this unit's build does to the repository and what it leaves for the units after it. The whole design's
   consequences are the parent's [`../consequences.md`](../consequences.md); this file adds what this unit fixes.
 - **Baseline:** `main` at `4630322`.
-- **Related:** [`plan.md`](plan.md) (section 2 for the measurements, section 3 for the assumptions, section 12 for the
-  seams with the other units, section 13 for the follow-ups).
+- **Related:** [`plan.md`](plan.md) (section 2 for the trial builds, section 3 for the assumptions, section 12 for the
+  seams with the other units, section 13 for the follow-ups); [`final-implementation.md`](final-implementation.md) (what
+  was built, the deviations and the measurements).
 
 ## 1. Published artifacts
 
@@ -52,7 +53,8 @@ things:
 - **Changed in `build-logic/`:** one test, `RootBuildFilesGatingTest`, whose two lists name the module.
 - **Changed in `build-base/`:** `kotlinApiVersion` has no default, where it had the value of `kotlinLanguageVersion`,
   and two tests of `SpartanBuildExtensionComponentTest` hold that. The KDoc of `javaFloor`, `kotlinLanguageVersion`,
-  `kotlinApiVersion` and `experimentalMarker` says which plugin reads them and what values they take. The public API and
+  `kotlinApiVersion` and `experimentalMarker` says which plugin reads them and what values they take, and the one of
+  `staticAnalysis.configFile` names the settings directory, where it had the build's root directory. The public API and
   its dump are the same.
 - **Not changed:** `gradle/libs.versions.toml`, the conventions of `build-logic`, `test-harness` and the workflow.
 - **What `./gradlew build` does now:** it also compiles `build-jvm-library`, runs its gating, component and
@@ -60,17 +62,19 @@ things:
   over its main and test sources. A change to `gradle/libs.versions.toml`, `gradle.properties`, the module's script or
   its set folders runs those tests again, and so does a change to `build-base`, which the module is built on.
 - **What the nested-build sets do now:** `./gradlew integrationTest` also runs this module's 14 nested builds, in about
-  40 seconds. A first run of `./gradlew integrationTest e2eTest nonfunctionalTest --continue`, from an empty TestKit
-  home, takes 5 to 6 minutes, where it took about 4, and still leaves about 1.2 GB there
-  ([`plan.md`](plan.md#2-current-state) section 2).
+  a minute. A first run of `./gradlew integrationTest e2eTest nonfunctionalTest --continue`, from an empty TestKit home,
+  takes 4 to 7 minutes, where it took about 4, and still leaves about 1.2 GB there
+  ([`final-implementation.md`](final-implementation.md#verification)).
 - **What `./gradlew dokkaGeneratePublicationHtml` does now:** it also runs the module's own task, which writes no page.
   The root API reference has `build-base` as its one member with pages, as before.
 - **The CI jobs** take the module with no edit to the workflow. On a hosted runner the plugin-test job took 4 minutes 45
   seconds without it, and about 6 minutes are expected with it (section 9).
-- **Earlier documents:** three get a dated callout with the as-built record
-  ([`plan.md`](plan.md#with-the-as-built-record) section 6). The parent's `architecture.md` and `research/README.md`
-  name `append` as the call that adds to a convention, and the base plugin's `final-implementation.md` says that the
-  settings have the defaults of its plan.
+- **Earlier documents:** four have a dated note on what this unit made no longer current. Two are the parent's,
+  [`architecture.md`](../architecture.md#2-current-state) (section 2) and
+  [`research/README.md`](../research/README.md#does-not-hold) (**Does not hold**), on `append`. Two are the base
+  plugin's, [`final-implementation.md`](../6-base-plugin/final-implementation.md#as-built) (**As built**) and
+  [`consequences.md`](../6-base-plugin/consequences.md#4-sibling-units) (section 4), on the default of
+  `kotlinApiVersion`.
 - **Prose:** `README.md` (a section **The JVM library plugin**, a bullet and a table row of **The base plugin**, two
   sentences of **Building**, the time in **Testing**), `CONTRIBUTING.md` (the command table, the section **A plugin
   module**, the commit scope `build-jvm-library`) and `CHANGELOG.md` (an entry under `## [Unreleased]` / `### Added`).
@@ -130,8 +134,8 @@ What each unit meets:
 - **[#12][i12] `acceptance`:** three cases that need the plugins from a repository, all tried by hand: a library of one
   module and one of two, with a line in the root script and without it; a build with two framework versions; and a
   library that requests its own Kotlin plugin, which passes when its root script names this plugin beside it. The
-  javadoc jar of this module has no page, so an assertion on every module's cannot ask for one. It measures the
-  plugin-test job's time again.
+  javadoc jar of this module has no page, so an assertion on every module's cannot ask for one. It keeps the machine's
+  signing key out of the publication its tests read (section 7), and measures the plugin-test job's time again.
 - **[#13][i13] `project-site`:** the index of the root API reference names `build-base` alone. The rendered output has
   an empty folder `build-jvm-library`.
 - **[#14][i14] `first-release`:** the plugin id, the tasks `apiDump` and `apiCheck`, the dump's location and the meaning
@@ -182,6 +186,7 @@ file](../6-base-plugin/consequences.md) that concern it:
 |---|---|---|
 | The plan's J2 and J3 settled on a hosted runner (section 9) | The pull request's first run, before the merge | The outcome of each, and a fix, or the plugin-test job split by test set, where one fails |
 | The plugin taken from a repository, a build with two framework versions, and a library that requests its own Kotlin plugin | [#12][i12] | All three under test (the plan's J1) |
+| The machine's signing key kept out of the framework's own test publication | [#12][i12], whose tests read that publication | What the design's [section 7.3](../architecture.md#73-where-each-plugin-gets-tested) asks: a test publication is never signed with a real key, and at a snapshot version it is unsigned. `publishAllPublicationsToTestRepository` signs with the key of the machine's Gradle home where there is one, also at a snapshot version |
 | Four rules in the README's account of how a library applies the framework: `apiDump` once for a new library, with its file committed; the modules of a library side by side; a line of the library's own for a floor above 22; and the root script | [#14][i14] | A library author who reads them before a build fails. The rule on the root script holds for both plugins: one that names the base plugin or the Kotlin plugin names this plugin beside it, with `apply false`, and one with no line for any of them works |
 | One home for the helpers `RepositoryFiles.kt` and `inMemoryProject` | [#8][i8], whose tests need them third | The two in `test-harness`, and no copy in a plugin module |
 | Where the checks of the settings' values live | [#15][i15] | The same failures for a multiplatform library, with no second copy |
@@ -229,13 +234,13 @@ first run on a hosted runner settles J2 and J3 before the merge, and [#12][i12] 
 file, so this file does not say how the two came out: the run's link, the plugin-test job's time and the outcome of each
 are in the resolution comment of [#7][i7]. Where one fails, the fix, or the split of the job by test set that
 [`../5-ci/plan.md`](../5-ci/plan.md#64-the-split-applied-only-if-c1-is-false) section 6.4 holds ready, is made on the
-same branch and recorded with the as-built record.
+same branch and recorded in [`final-implementation.md`](final-implementation.md).
 
 | Assumption | What is known without the run |
 |---|---|
 | J1: taken from a repository, the plugin behaves as it does from an injected class path | It held in trial builds from a file repository, of a library of one module and of one with two, and the build with two framework versions failed as designed ([`plan.md`](plan.md#2-current-state) section 2) |
-| J2: the module's tests pass on Linux | They pass on Windows |
-| J3: the plugin-test job stays under 15 minutes with this module's sets | About 6 minutes are expected. The job took 4 minutes 45 seconds without them, and the same command takes one minute more with them on the machine the trial builds ran on |
+| J2: the module's tests pass on Linux | They pass on Windows ([`final-implementation.md`](final-implementation.md#verification)) |
+| J3: the plugin-test job stays under 15 minutes with this module's sets | About 6 minutes are expected. The job took 4 minutes 45 seconds without them, and they take up to a minute of the same command on the machine the work was done on. The slowest run of that command there took 7 minutes 15 seconds, half of the limit ([`final-implementation.md`](final-implementation.md#verification)) |
 
 This unit also settles one assumption of the design, and shows one of a landed unit again. What keeps each under test is
 in [`plan.md`](plan.md#3-assumptions) sections 3 and 13.

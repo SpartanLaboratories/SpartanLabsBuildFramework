@@ -455,6 +455,13 @@ rest on this organization's own repositories and rules were checked against thos
     fills that task's `nonPublicMarkers` as a convention from its extension
     ([`BuildTaskBase.kt`](https://github.com/Kotlin/binary-compatibility-validator/blob/0.18.2/src/main/kotlin/BuildTaskBase.kt),
     0.18.2), so `add` there would drop every marker the library set on the extension.
+  > **Did not hold in the build, 2026-12-14 (#7 as built):** `append` and `appendAll` are not public on Gradle 9.7.1.
+  > They are on the internal `CollectionPropertyInternal`, and plugin code that calls them does not compile. The way to
+  > add to a convention is `set(provider { … })` with the earlier values, which the provider takes from where the
+  > convention takes them: for the validator's task, from the validator's extension. A provider that reads the
+  > property it sets fails with "Circular evaluation detected". This also corrects two passages of the
+  > [summary](#summary) that name `append` as the call to use, **Collection defaults** and **The opt-in marker**. See
+  > [`7-jvm-library-plugin/plan.md`](../7-jvm-library-plugin/plan.md#58-the-binary-compatibility-check), section 5.8.
 
 ### Holds, with a correction that matters
 
