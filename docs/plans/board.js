@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-13T22:29:14Z",
-  "asOf": "2026-12-13",
+  "generated": "2026-12-14T06:21:54Z",
+  "asOf": "2026-12-14",
   "tree": {
-    "ref": "feat/issue-6-base-plugin",
-    "sha": "3eb8652"
+    "ref": "feat/issue-7-jvm-library-plugin",
+    "sha": "c051445"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -50,7 +50,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "name": "JVM library plugin",
       "slot": 4,
       "top": "JVM library plugin",
-      "status": "planned",
+      "status": "built",
       "board": null
     },
     {
@@ -124,9 +124,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "3 of 12 units landed; #6 in progress; #7 up next.",
+      "detail": "4 of 12 units landed; #7 in progress; #8 up next.",
       "since": "2026-12-06T23:41:43Z",
-      "updated": "2026-12-13T16:31:08Z",
+      "updated": "2026-12-13T23:18:46Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -134,13 +134,13 @@ window.dashboardLive&&window.dashboardLive("board",
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 3,
+        "landed": 4,
         "total": 12
       },
       "active": false,
       "chain": {
         "total": 12,
-        "landed": 3,
+        "landed": 4,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -148,19 +148,15 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 6,
-            "slug": "base-plugin",
+            "issue": 7,
+            "slug": "jvm-library-plugin",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 7,
-          "slug": "jvm-library-plugin",
-          "blockedBy": [
-            {
-              "issue": 6
-            }
-          ]
+          "issue": 8,
+          "slug": "publishing-plugin",
+          "blockedBy": []
         },
         "units": [
           {
@@ -185,13 +181,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 4,
             "issue": 6,
             "name": "The base plugin",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 5,
             "issue": 7,
             "name": "The JVM library plugin",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 6,
@@ -268,7 +264,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 6,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T22:40:35Z",
           "hold": "enables"
         },
         {
@@ -557,7 +555,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 6,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T22:40:35Z",
           "hold": "enables"
         },
         {
@@ -1062,7 +1062,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 6,
       "title": "The base plugin",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 1,
       "waitsOn": [
@@ -1087,32 +1088,32 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 14,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 13,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 8,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 7,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-jvm-build-framework/6-base-plugin/dashboard.html",
       "folder": "1-jvm-build-framework/6-base-plugin/",
-      "branch": "feat/issue-6-base-plugin",
+      "branch": null,
       "system": "base-plugin",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-13T21:09:14Z",
-      "updated": "2026-12-13T22:22:15Z",
+      "step": "landed",
+      "detail": "Landed in PR #30.",
+      "since": "2026-12-13T22:40:34Z",
+      "updated": "2026-12-13T22:40:34Z",
       "qa": [
         {
           "pass": 1,
@@ -1171,15 +1172,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 30,
+        "merge": "46303221491ab93b8e743a926ad48eae0091726d",
+        "version": null,
+        "date": "2026-12-13"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Base plugin",
       "run": {
         "visits": [
@@ -1290,15 +1296,41 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-13T21:03:23Z",
             "to": "2026-12-13T21:09:14Z",
             "ms": 351000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-13T21:09:14Z",
+            "to": "2026-12-13T22:34:25Z",
+            "ms": 5111000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-13T22:34:25Z",
+            "to": "2026-12-13T22:35:00Z",
+            "ms": 35000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-13T22:35:00Z",
+            "to": "2026-12-13T22:40:34Z",
+            "ms": 334000
           }
         ],
-        "activeMs": 14266000,
+        "activeMs": 19746000,
         "untimed": 1,
         "rows": 13,
         "asBuilt": {
-          "pending": 5,
-          "amended": 6,
-          "as-planned": 2
+          "as-planned": 7,
+          "amended": 6
         },
         "qa": [
           {
@@ -1333,7 +1365,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-13T16:31:08Z",
-        "merged": null
+        "merged": "2026-12-13T22:40:34Z"
       },
       "group": "1",
       "order": 4
@@ -1347,8 +1379,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 6,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T22:40:35Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -1364,26 +1398,264 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-jvm-build-framework/7-jvm-library-plugin/dashboard.html",
+      "folder": "1-jvm-build-framework/7-jvm-library-plugin/",
+      "branch": "feat/issue-7-jvm-library-plugin",
       "system": "jvm-library-plugin",
-      "step": null,
-      "detail": "Filed as #7; its run has not started. It starts once #6 has landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
-      "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
+      "step": "document",
+      "detail": "Document: 5 of 7 stages done; State boards current.",
+      "since": "2026-12-14T05:14:30Z",
+      "updated": "2026-12-14T06:18:16Z",
+      "qa": [
         {
-          "issue": 6
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-14",
+          "at": "2026-12-14T01:56:03Z",
+          "findings": {
+            "test": 4,
+            "code": 2
+          },
+          "severity": {
+            "minor": 2,
+            "other": 4
+          },
+          "route": "re-plan-then-remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/7-jvm-library-plugin/ca070e8d/tests/index.html",
+          "note": "Changes requested on 6 findings, 4 on the tests and 2 on the code, 2 of them minor. They touch six Rows: the Kotlin language and API version, the floor's compiler options and Java compatibility, the binary-compatibility check with the opt-in marker, the failure on another framework version, the module's tests by set, and the README and CHANGELOG. In the code, a script that lowers only the language version in Kotlin's own block is left with an API version above it, and its build fails; and the name of a marker nested in a class is not documented. On the tests, four promises have no test: the version check coming first, an added compiler argument, Java's compatibility settings having no effect, and a marker's name with a segment that starts with a digit. The test check ran the change's 21 test classes, and all 121 tests passed. The plan is re-passed first, then the fixes are made, then Quality Review 2."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-14",
+          "at": "2026-12-14T02:54:24Z",
+          "findings": {
+            "test": 4,
+            "code": 1
+          },
+          "severity": {
+            "minor": 0,
+            "other": 5
+          },
+          "route": "re-plan-then-remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/7-jvm-library-plugin/949b5d33/tests/index.html",
+          "note": "Changes requested on 5 findings, 4 on the tests and 1 on the code, none of them minor; the six findings of Quality Review 1 are fixed. They touch four Rows: the floor's compiler options and Java compatibility, the binary-compatibility check with the opt-in marker, the module's tests by set, and the README and CHANGELOG. In the code, a Java target set on Kotlin's target, and not on its extension, does not reach the Java release or the limit on the Java API, and the build fails. On the tests, four cases have no test: a marker set after its task is made, a Java target of 1.8, the Java release of a further source set, and the published Java version of a library with no Java source. The test check ran 32 test classes, and all 168 tests passed. The plan is re-passed first, then the fixes are made, then Quality Review 3."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-14",
+          "at": "2026-12-14T05:02:09Z",
+          "findings": {
+            "test": 3,
+            "code": 0
+          },
+          "severity": {
+            "minor": 3,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/7-jvm-library-plugin/dda89436/tests/index.html",
+          "note": "Changes requested on 3 findings, all on the tests and all minor; none in the code. They touch two Rows: the floor's compiler options and Java compatibility, and the module's tests by set. Every case of the plan's table on where a script can set a value came out as written in trial builds. Three cases get a test: a Java release set before the plugin is applied, the Kotlin side of a source set added later, and one more setting in the test that applying the plugin reads none. The test check ran 32 test classes, and all 176 tests passed. The three are made on the spot, with no further Quality Review.",
+          "inPlace": "fixed"
         }
       ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "JVM library plugin",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-13T23:18:46Z",
+            "to": "2026-12-13T23:37:25Z",
+            "ms": 1119000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-13T23:41:31Z",
+            "to": "2026-12-13T23:57:30Z",
+            "ms": 959000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-13T23:57:30Z",
+            "to": "2026-12-13T23:57:30Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-13T23:57:30Z",
+            "to": "2026-12-14T01:20:54Z",
+            "ms": 5004000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-14T01:22:51Z",
+            "to": "2026-12-14T01:29:39Z",
+            "ms": 408000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 3",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-14T01:33:31Z",
+            "to": "2026-12-14T01:33:31Z",
+            "ms": 0
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-14T01:33:31Z",
+            "to": "2026-12-14T01:34:54Z",
+            "ms": 83000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-14T01:34:54Z",
+            "to": "2026-12-14T01:48:11Z",
+            "ms": 797000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-14T01:48:11Z",
+            "to": "2026-12-14T01:56:03Z",
+            "ms": 472000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-14T01:56:03Z",
+            "to": "2026-12-14T02:44:10Z",
+            "ms": 2887000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-14T02:44:10Z",
+            "to": "2026-12-14T02:54:24Z",
+            "ms": 614000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 2 · visit 1",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-14T02:54:24Z",
+            "to": "2026-12-14T03:45:10Z",
+            "ms": 3046000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 2 · visit 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-14T03:50:33Z",
+            "to": "2026-12-14T04:22:46Z",
+            "ms": 1933000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-14T04:22:46Z",
+            "to": "2026-12-14T05:02:09Z",
+            "ms": 2363000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-14T05:02:09Z",
+            "to": "2026-12-14T05:14:30Z",
+            "ms": 741000
+          }
+        ],
+        "activeMs": 20426000,
+        "untimed": 1,
+        "rows": 12,
+        "asBuilt": {
+          "as-planned": 3,
+          "deviated": 1,
+          "amended": 6,
+          "pending": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-14T01:56:03Z",
+            "findings": {
+              "test": 4,
+              "code": 2
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-14T02:54:24Z",
+            "findings": {
+              "test": 4,
+              "code": 1
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-14T05:02:09Z",
+            "findings": {
+              "test": 3,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-13T23:18:46Z",
+        "merged": null
+      },
       "group": "1",
       "order": 5
     },
@@ -1396,8 +1668,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 6,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T22:40:35Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -1421,10 +1695,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "detail": "Filed as #8; its run has not started. It starts once #6 has landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [],
       "systemName": "Publishing plugin",
       "run": null,
       "group": "1",
@@ -1633,8 +1909,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 6,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T22:40:35Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -1721,8 +1999,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 6,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T22:40:35Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -1843,7 +2123,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 6,
           "title": "The base plugin",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 7,

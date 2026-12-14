@@ -8,7 +8,7 @@
   "title": "The base plugin",
   "issueTitle": "The base plugin",
   "function": "Adds the module `build-base` and its plugin `io.github.spartanlaboratories.build.base`, the base the framework's other plugins build on: the settings root `spartanBuild`, holding the settings that describe a library whichever Kotlin target it has; the toolchain as a convention; detekt with the framework's baseline first, a library's own file last, and each compilation's type-resolving task on `check`; the named test sets and their test dependencies, which a target plugin reaches through a seam behind the framework's own opt-in marker; and constants generated from the catalog, with the framework's own version. Every plugin and task logs through Gradle's logger. Its tests by set settle whether detekt's rule fires on Kotlin 2.5 sources and whether the Kotlin Gradle plugin 2.5.0 runs under TestKit on Gradle 9.7.1. Nothing is published, and both version lines stay at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-13T16:31:08Z",
   "parent": {
     "issue": 1,
@@ -21,7 +21,755 @@
     "sha": "0bc78d2ca01f9e273f40d3cafd58a18ebfd3a7ce",
     "date": "2026-12-13"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "46303221491ab93b8e743a926ad48eae0091726d",
+    "merge": "46303221491ab93b8e743a926ad48eae0091726d",
+    "pr": 30,
+    "date": "2026-12-13",
+    "at": "2026-12-13T22:40:34Z",
+    "footprint": {
+      "computed": {
+        "base": "0bc78d2",
+        "merge": "4630322",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 76,
+        "add": 40220,
+        "del": 4262,
+        "byKind": {
+          "code": {
+            "files": 13,
+            "add": 573,
+            "del": 0
+          },
+          "tests": {
+            "files": 27,
+            "add": 1837,
+            "del": 13
+          },
+          "dump": {
+            "files": 1,
+            "add": 27,
+            "del": 0
+          },
+          "build": {
+            "files": 9,
+            "add": 239,
+            "del": 5
+          },
+          "documents": {
+            "files": 10,
+            "add": 8764,
+            "del": 9
+          },
+          "boards": {
+            "files": 16,
+            "add": 28780,
+            "del": 4235
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 23,
+          "add": 37466,
+          "del": 4236,
+          "kinds": {
+            "documents": 8687,
+            "boards": 33015
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 19,
+              "add": 37297,
+              "del": 4161,
+              "kinds": {
+                "documents": 8687,
+                "boards": 32771
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 16,
+                  "add": 36322,
+                  "del": 4002,
+                  "kinds": {
+                    "documents": 8687,
+                    "boards": 31637
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/6-base-plugin/",
+                      "files": 7,
+                      "add": 26514,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 8660,
+                        "boards": 17854
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/5-ci/",
+                      "files": 3,
+                      "add": 3754,
+                      "del": 1702,
+                      "kinds": {
+                        "boards": 5456
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/4-test-harness/",
+                      "files": 1,
+                      "add": 4,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 4
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 169,
+              "del": 75,
+              "kinds": {
+                "boards": 244
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "build-base/",
+          "files": 36,
+          "add": 2352,
+          "del": 0,
+          "kinds": {
+            "code": 573,
+            "tests": 1651,
+            "dump": 27,
+            "build": 101
+          },
+          "system": "base-plugin",
+          "children": [
+            {
+              "path": "build-base/src/",
+              "files": 34,
+              "add": 2224,
+              "del": 0,
+              "kinds": {
+                "code": 573,
+                "tests": 1651
+              },
+              "system": "base-plugin",
+              "children": [
+                {
+                  "path": "build-base/src/test/",
+                  "files": 21,
+                  "add": 1651,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 1651
+                  },
+                  "system": "base-plugin",
+                  "children": [
+                    {
+                      "path": "build-base/src/test/kotlin/",
+                      "files": 21,
+                      "add": 1651,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 1651
+                      },
+                      "system": "base-plugin"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-base/src/main/",
+                  "files": 13,
+                  "add": 573,
+                  "del": 0,
+                  "kinds": {
+                    "code": 573
+                  },
+                  "system": "base-plugin",
+                  "children": [
+                    {
+                      "path": "build-base/src/main/kotlin/",
+                      "files": 12,
+                      "add": 569,
+                      "del": 0,
+                      "kinds": {
+                        "code": 569
+                      },
+                      "system": "base-plugin"
+                    },
+                    {
+                      "path": "build-base/src/main/resources/",
+                      "files": 1,
+                      "add": 4,
+                      "del": 0,
+                      "kinds": {
+                        "code": 4
+                      },
+                      "system": "base-plugin"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "build-base/api/",
+              "files": 1,
+              "add": 27,
+              "del": 0,
+              "kinds": {
+                "dump": 27
+              },
+              "system": "base-plugin"
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 9,
+          "add": 301,
+          "del": 12,
+          "kinds": {
+            "tests": 187,
+            "build": 126
+          },
+          "system": "repository-build",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 8,
+              "add": 298,
+              "del": 10,
+              "kinds": {
+                "tests": 187,
+                "build": 121
+              },
+              "system": "repository-build",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 4,
+                  "add": 179,
+                  "del": 8,
+                  "kinds": {
+                    "tests": 187
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 4,
+                      "add": 179,
+                      "del": 8,
+                      "kinds": {
+                        "tests": 187
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-logic/src/main/",
+                  "files": 4,
+                  "add": 119,
+                  "del": 2,
+                  "kinds": {
+                    "build": 121
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/main/kotlin/",
+                      "files": 4,
+                      "add": 119,
+                      "del": 2,
+                      "kinds": {
+                        "build": 121
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "test-harness/",
+          "files": 3,
+          "add": 18,
+          "del": 5,
+          "kinds": {
+            "tests": 12,
+            "build": 11
+          },
+          "system": "test-harness",
+          "children": [
+            {
+              "path": "test-harness/src/",
+              "files": 2,
+              "add": 7,
+              "del": 5,
+              "kinds": {
+                "tests": 12
+              },
+              "system": "test-harness",
+              "children": [
+                {
+                  "path": "test-harness/src/test/",
+                  "files": 2,
+                  "add": 7,
+                  "del": 5,
+                  "kinds": {
+                    "tests": 12
+                  },
+                  "system": "test-harness",
+                  "children": [
+                    {
+                      "path": "test-harness/src/test/kotlin/",
+                      "files": 2,
+                      "add": 7,
+                      "del": 5,
+                      "kinds": {
+                        "tests": 12
+                      },
+                      "system": "test-harness"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/6-base-plugin/dashboard.html",
+          "add": 9703,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/6-base-plugin/plan.md",
+          "add": 4285,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/6-base-plugin/plan.js",
+          "add": 4077,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/6-base-plugin/plan.json",
+          "add": 4074,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/6-base-plugin/superseded/plan-2026-12-13.md",
+          "add": 3992,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/dashboard.html",
+          "add": 2038,
+          "del": 795,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.js",
+          "add": 1995,
+          "del": 752,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.json",
+          "add": 1995,
+          "del": 752,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/dashboard.html",
+          "add": 1252,
+          "del": 568,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/plan.js",
+          "add": 1251,
+          "del": 567,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/plan.json",
+          "add": 1251,
+          "del": 567,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 325,
+          "del": 53,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 325,
+          "del": 53,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 325,
+          "del": 53,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/6-base-plugin/consequences.md",
+          "add": 239,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 143,
+          "del": 53,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/TargetSeamComponentTest.kt",
+          "add": 171,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/DetektConventionComponentTest.kt",
+          "add": 167,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/SpartanBuildExtensionComponentTest.kt",
+          "add": 144,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/6-base-plugin/final-implementation.md",
+          "add": 144,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/support/base/BaseSamples.kt",
+          "add": 140,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/DetektLayeringIntegrationTest.kt",
+          "add": 127,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/BuildScriptIntegrationTest.kt",
+          "add": 113,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/build.gradle.kts",
+          "add": 101,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildExtension.kt",
+          "add": 93,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/CatalogNotationsDeterministicTest.kt",
+          "add": 92,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/deterministic/build/TestSetDeterministicTest.kt",
+          "add": 82,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/MultiplatformIntegrationTest.kt",
+          "add": 82,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/StaticAnalysisIntegrationTest.kt",
+          "add": 81,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/gating/build/PublishedPluginGatingTest.kt",
+          "add": 80,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/TestSetSelectionIntegrationTest.kt",
+          "add": 78,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt",
+          "add": 77,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/GenerateBuildVersions.kt",
+          "add": 74,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-base/src/main/kotlin/com/spartanlabs/build/BuildBasePlugin.kt",
+          "add": 73,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/main/kotlin/com/spartanlabs/build/TestSet.kt",
+          "add": 71,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/ModuleWithoutKotlinIntegrationTest.kt",
+          "add": 65,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/GenerateBuildVersionsComponentTest.kt",
+          "add": 58,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-base/src/main/kotlin/com/spartanlabs/build/DetektConvention.kt",
+          "add": 56,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/main/kotlin/com/spartanlabs/build/CompilationAnalysis.kt",
+          "add": 52,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "base-plugin"
+        },
+        {
+          "path": "README.md",
+          "add": 46,
+          "del": 5,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/support/base/InMemoryProjects.kt",
+          "add": 49,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/WriteDetektBaselineConfigComponentTest.kt",
+          "add": 48,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/gating/build/BuildVersionsGatingTest.kt",
+          "add": 45,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/BuildFeaturesIntegrationTest.kt",
+          "add": 44,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/gating/build/TestSetsGatingTest.kt",
+          "add": 40,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/main/kotlin/com/spartanlabs/build/WriteDetektBaselineConfig.kt",
+          "add": 35,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/SpartanBuildFrameworkComponentTest.kt",
+          "add": 34,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-base/src/main/kotlin/com/spartanlabs/build/TestSetsSettings.kt",
+          "add": 32,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/CatalogNotations.kt",
+          "add": 31,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 27,
+          "del": 3,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 26,
+        "add": 298,
+        "del": 41
+      }
+    }
+  },
   "systems": [
     {
       "slug": "base-plugin",
@@ -49,10 +797,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-13T21:09:14Z",
-    "updated": "2026-12-13T22:32:10Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-13T22:40:34Z",
+    "updated": "2026-12-13T22:40:34Z",
+    "detail": "Landed in PR #30.",
     "steps": [
       "sizing",
       "interview",
@@ -67,9 +815,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -410,9 +1156,8 @@
       }
     ],
     "event": {
-      "name": "document",
-      "at": "2026-12-13T22:32:10Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-13T22:40:34Z"
     },
     "history": {
       "sizing": [
@@ -1114,6 +1859,103 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-13T21:09:14Z",
+          "ended": "2026-12-13T22:34:25Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-13T22:32:10Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-13T21:11:23Z",
+                "finished": "2026-12-13T21:25:36Z",
+                "report": "The review has 28 findings, mostly wording and missing tags. One is a contract: the test-set seam's documentation places the failure of a bad package setting at the call, while it happens when the set's task is created."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-13T21:25:36Z",
+                "finished": "2026-12-13T21:57:17Z",
+                "report": "The inline documentation is corrected, the tests still pass and the API reference builds with no documentation warning. The plan documents are being brought in line with the build."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-13T21:57:17Z",
+                "report": "The inline documentation is corrected, the tests still pass and the API reference builds with no documentation warning. The plan documents are being brought in line with the build."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-13T21:57:17Z",
+                "finished": "2026-12-13T22:16:18Z",
+                "report": "The plan documents record the build with four deviations, and the README and CHANGELOG already describe it."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-13T22:16:18Z",
+                "report": "The plan documents record the build with four deviations, and the README and CHANGELOG already describe it."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-13T22:17:04Z",
+                "finished": "2026-12-13T22:22:15Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-13T22:22:15Z",
+                "finished": "2026-12-13T22:32:10Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-13T22:34:25Z",
+          "ended": "2026-12-13T22:35:00Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-13T22:34:25Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-13T22:35:00Z",
+          "ended": "2026-12-13T22:40:34Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-13T22:41:20Z"
+          },
+          "detail": "Landed in PR #30."
+        }
       ]
     },
     "next": null,
@@ -1299,6 +2141,13 @@
       "date": "2026-12-13",
       "ref": "plan.md#5-design",
       "note": "The plan adds to the parent's options what its trial builds and design ruled out: the protected constructor the design named, interfaces for the nested settings, detekt applied in every module, a lookup of each analysis while configuring, a set that fails when it finds no test, the framework's version as a constant, and one package for every module's constants."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-13",
+      "ref": "PR #30",
+      "note": "merged as 4630322"
     }
   ],
   "trail": [
@@ -1493,6 +2342,22 @@
       "date": "2026-12-13",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "Landed in PR #30, merge 4630322",
+      "ref": "PR #30"
     }
   ],
   "rows": [
@@ -1571,35 +2436,6 @@
           "link": "plan.md#52-the-settings-root"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "statements": [
-          {
-            "text": "`BuildBasePlugin` registered `spartanBuild`, a `SpartanBuildExtension` with five settings and the blocks `testSets` and `staticAnalysis`, eight settings in all.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The three settings types were written as abstract classes with an `internal` constructor, and the API dump holds no constructor of theirs.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Every default was set as a convention: 11, 21, `\"2.5\"`, the API version following the language version, `\"com.spartanlabs.testing\"`, and the root's detekt file while it exists.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The plugin read no setting while it was applied: the toolchain and detekt's files were wired through providers and plugin reactions.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`javaToolchain`, `testSets.packageRoot` and `testSets.packageSuffix` were finalized on read, and a toolchain set after the read failed in `SpartanBuildExtensionComponentTest`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The Java settings were `Property<Int>` and the Kotlin versions `Property<String>`; the dump names only Gradle's `Property`, `RegularFileProperty` and `Action`.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1698,6 +2534,35 @@
         ],
         "source": "plan.md §5.2, §6.7 to §6.10, §6.13, §9",
         "link": "plan.md#52-the-settings-root"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`BuildBasePlugin` registered `spartanBuild`, a `SpartanBuildExtension` with five settings and the blocks `testSets` and `staticAnalysis`, eight settings in all.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The three settings types were written as abstract classes with an `internal` constructor, and the API dump holds no constructor of theirs.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Every default was set as a convention: 11, 21, `\"2.5\"`, the API version following the language version, `\"com.spartanlabs.testing\"`, and the root's detekt file while it exists.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The plugin read no setting while it was applied: the toolchain and detekt's files were wired through providers and plugin reactions.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`javaToolchain`, `testSets.packageRoot` and `testSets.packageSuffix` were finalized on read, and a toolchain set after the read failed in `SpartanBuildExtensionComponentTest`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The Java settings were `Property<Int>` and the Kotlin versions `Property<String>`; the dump names only Gradle's `Property`, `RegularFileProperty` and `Action`.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1728,23 +2593,6 @@
           "link": "../architecture.md#63-the-base-plugin-build-base"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "statements": [
-          {
-            "text": "`javaToolchain`, 21 by default, was set as the convention of `java.toolchain.languageVersion`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A toolchain set through `languageVersion` or Kotlin's `jvmToolchain` won over the setting in `SpartanBuildExtensionComponentTest`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The convention was set in the reaction to `java-base`, and reached Gradle's toolchain with `java-library` applied before or after the base plugin.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1799,6 +2647,23 @@
         ],
         "source": "plan.md §5.3, §6.12",
         "link": "plan.md#53-the-toolchain-convention"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`javaToolchain`, 21 by default, was set as the convention of `java.toolchain.languageVersion`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A toolchain set through `languageVersion` or Kotlin's `jvmToolchain` won over the setting in `SpartanBuildExtensionComponentTest`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The convention was set in the reaction to `java-base`, and reached Gradle's toolchain with `java-library` applied before or after the base plugin.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1867,53 +2732,6 @@
           "link": "plan.md#54-detekts-configuration"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "detekt was applied in the reactions to `org.jetbrains.kotlin.jvm` and `org.jetbrains.kotlin.multiplatform`, and a module without either got none.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The configuration was the resource `detekt-baseline.yml`, which the cacheable task `writeDetektBaselineConfig` wrote to `build/spartan-build/detekt-baseline.yml`; `WriteDetektBaselineConfigComponentTest` also asserted the task's description.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The README and `CONTRIBUTING.md` name other numbers for the first nested-build run (section 8, the README's Testing and the nested-build row of `CONTRIBUTING.md`'s command table): \"about 1.2 GB\" and \"about four minutes\", not \"about 1.3 GB\" and \"about five minutes\". The plan's numbers are a trial run's, and it has them corrected when the run measures others (section 6, stage `verification`): the run from an empty TestKit home took 4 minutes 2 seconds and left 1.24 GB there. That every nested build shares one home, which the first run fills, is the design's (`../architecture.md`, section 7.3). …",
-              "hash": "18df5e9027ae"
-            }
-          },
-          {
-            "text": "detekt's files were the framework's first and the library's last, over detekt's default rule set, and a rule the root's file switched off was off; detekt's own `detektGenerateConfig` was given `build/spartan-build/detekt-defaults.yml`, which no analysis reads, so it writes over neither file, and a component test asserted its description.",
-            "state": "amended"
-          },
-          {
-            "text": "`staticAnalysis.configFile` took `config/detekt/detekt.yml` under the settings directory as its convention while that file existed, and a file a setting named took its place.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`buildframework.plugin-module` points detekt at the same resource by `RepositoryBuild.DETEKT_BASELINE_PATH`, so this repository's plugin modules are analysed with it.",
-            "state": "as-planned"
-          }
-        ],
-        "summary": null,
-        "changes": [
-          {
-            "what": "detekt's own task `detektGenerateConfig` gets a file of its own, `build/spartan-build/detekt-defaults.yml`, which no analysis reads; the verdict left the task writing to the last of the configuration files.",
-            "why": "By default the task overwrites the framework's file in a library without one of its own, or writes a full copy of detekt's defaults into the library's file, read last, which undoes the framework's overrides; either way it could not run in one invocation with `check`.",
-            "when": "Resolution, stage `detekt-defaults`",
-            "link": "plan.md#54-detekts-configuration"
-          },
-          {
-            "what": "`WriteDetektBaselineConfigComponentTest` also asserts the description of `writeDetektBaselineConfig`, and the test of detekt's default configuration in `DetektConventionComponentTest` that of `detektGenerateConfig`.",
-            "why": "Quality Review 3 found no assertion that the two detekt tasks carry their descriptions. The production code is unchanged.",
-            "when": "Correction of Quality Review 3",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2009,6 +2827,53 @@
         ],
         "source": "plan.md §5.4, §6.5, §6.14, §6.15",
         "link": "plan.md#54-detekts-configuration"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "detekt was applied in the reactions to `org.jetbrains.kotlin.jvm` and `org.jetbrains.kotlin.multiplatform`, and a module without either got none.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The configuration was the resource `detekt-baseline.yml`, which the cacheable task `writeDetektBaselineConfig` wrote to `build/spartan-build/detekt-baseline.yml`; `WriteDetektBaselineConfigComponentTest` also asserted the task's description.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The README and `CONTRIBUTING.md` name other numbers for the first nested-build run (section 8, the README's Testing and the nested-build row of `CONTRIBUTING.md`'s command table): \"about 1.2 GB\" and \"about four minutes\", not \"about 1.3 GB\" and \"about five minutes\". The plan's numbers are a trial run's, and it has them corrected when the run measures others (section 6, stage `verification`): the run from an empty TestKit home took 4 minutes 2 seconds and left 1.24 GB there. That every nested build shares one home, which the first run fills, is the design's (`../architecture.md`, section 7.3). …",
+              "hash": "18df5e9027ae"
+            }
+          },
+          {
+            "text": "detekt's files were the framework's first and the library's last, over detekt's default rule set, and a rule the root's file switched off was off; detekt's own `detektGenerateConfig` was given `build/spartan-build/detekt-defaults.yml`, which no analysis reads, so it writes over neither file, and a component test asserted its description.",
+            "state": "amended"
+          },
+          {
+            "text": "`staticAnalysis.configFile` took `config/detekt/detekt.yml` under the settings directory as its convention while that file existed, and a file a setting named took its place.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`buildframework.plugin-module` points detekt at the same resource by `RepositoryBuild.DETEKT_BASELINE_PATH`, so this repository's plugin modules are analysed with it.",
+            "state": "as-planned"
+          }
+        ],
+        "summary": null,
+        "changes": [
+          {
+            "what": "detekt's own task `detektGenerateConfig` gets a file of its own, `build/spartan-build/detekt-defaults.yml`, which no analysis reads; the verdict left the task writing to the last of the configuration files.",
+            "why": "By default the task overwrites the framework's file in a library without one of its own, or writes a full copy of detekt's defaults into the library's file, read last, which undoes the framework's overrides; either way it could not run in one invocation with `check`.",
+            "when": "Resolution, stage `detekt-defaults`",
+            "link": "plan.md#54-detekts-configuration"
+          },
+          {
+            "what": "`WriteDetektBaselineConfigComponentTest` also asserts the description of `writeDetektBaselineConfig`, and the test of detekt's default configuration in `DetektConventionComponentTest` that of `detektGenerateConfig`.",
+            "why": "Quality Review 3 found no assertion that the two detekt tasks carry their descriptions. The production code is unchanged.",
+            "when": "Correction of Quality Review 3",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -2057,44 +2922,6 @@
           "link": "plan.md#55-the-analysis-on-check"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`CompilationAnalysis` made `check` depend on each JVM compilation's analysis, `detektMain`, `detektTest` and that of a source set added later; component tests showed that a multiplatform JVM target named `desktop` has `detektMainDesktop` and `detektTestDesktop` on `check` under its own name, and that a compilation `extra` added to that target later puts `detektExtraDesktop` on it.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The README and `CONTRIBUTING.md` name other numbers for the first nested-build run (section 8, the README's Testing and the nested-build row of `CONTRIBUTING.md`'s command table): \"about 1.2 GB\" and \"about four minutes\", not \"about 1.3 GB\" and \"about five minutes\". The plan's numbers are a trial run's, and it has them corrected when the run measures others (section 6, stage `verification`): the run from an empty TestKit home took 4 minutes 2 seconds and left 1.24 GB there. That every nested build shares one home, which the first run fills, is the design's (`../architecture.md`, section 7.3). …",
-              "hash": "18df5e9027ae"
-            }
-          },
-          {
-            "text": "Each analysis was looked up among `tasks.names` by the name detekt gives it, when the task graph is built, and a compilation with none added nothing.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`CompilationAnalysis` was the one class to name the Kotlin Gradle plugin's types; `BuildBasePlugin` names none.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`DetektConventionComponentTest` has one more test than the plan names: with a JVM target named `desktop`, `check` depends on `detekt`, `detektMainDesktop` and `detektTestDesktop`.",
-            "why": "The plan's multiplatform test names its target `jvm`, whose name and platform are the same word, so it could not tell which of the two the analyses are named by; Quality Review 2 found that case untested. The production code is unchanged.",
-            "when": "Correction of Quality Review 2",
-            "link": "plan.md#component-set"
-          },
-          {
-            "what": "`DetektConventionComponentTest` has a second test more than the plan names: a compilation `extra` added later to a multiplatform JVM target named `desktop` puts `detektExtraDesktop` on `check`.",
-            "why": "The plan adds a compilation later only with the Kotlin JVM plugin, so a later compilation of a multiplatform target was untested; Quality Review 3 found the assertion missing. The production code is unchanged.",
-            "when": "Correction of Quality Review 3",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2152,6 +2979,44 @@
         ],
         "source": "plan.md §5.5, §6.16, §10",
         "link": "plan.md#55-the-analysis-on-check"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`CompilationAnalysis` made `check` depend on each JVM compilation's analysis, `detektMain`, `detektTest` and that of a source set added later; component tests showed that a multiplatform JVM target named `desktop` has `detektMainDesktop` and `detektTestDesktop` on `check` under its own name, and that a compilation `extra` added to that target later puts `detektExtraDesktop` on it.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The README and `CONTRIBUTING.md` name other numbers for the first nested-build run (section 8, the README's Testing and the nested-build row of `CONTRIBUTING.md`'s command table): \"about 1.2 GB\" and \"about four minutes\", not \"about 1.3 GB\" and \"about five minutes\". The plan's numbers are a trial run's, and it has them corrected when the run measures others (section 6, stage `verification`): the run from an empty TestKit home took 4 minutes 2 seconds and left 1.24 GB there. That every nested build shares one home, which the first run fills, is the design's (`../architecture.md`, section 7.3). …",
+              "hash": "18df5e9027ae"
+            }
+          },
+          {
+            "text": "Each analysis was looked up among `tasks.names` by the name detekt gives it, when the task graph is built, and a compilation with none added nothing.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`CompilationAnalysis` was the one class to name the Kotlin Gradle plugin's types; `BuildBasePlugin` names none.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`DetektConventionComponentTest` has one more test than the plan names: with a JVM target named `desktop`, `check` depends on `detekt`, `detektMainDesktop` and `detektTestDesktop`.",
+            "why": "The plan's multiplatform test names its target `jvm`, whose name and platform are the same word, so it could not tell which of the two the analyses are named by; Quality Review 2 found that case untested. The production code is unchanged.",
+            "when": "Correction of Quality Review 2",
+            "link": "plan.md#component-set"
+          },
+          {
+            "what": "`DetektConventionComponentTest` has a second test more than the plan names: a compilation `extra` added later to a multiplatform JVM target named `desktop` puts `detektExtraDesktop` on `check`.",
+            "why": "The plan adds a compilation later only with the Kotlin JVM plugin, so a later compilation of a multiplatform target was untested; Quality Review 3 found the assertion missing. The production code is unchanged.",
+            "when": "Correction of Quality Review 3",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -2193,50 +3058,6 @@
           "link": "plan.md#56-the-named-test-sets"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`TestSet` held the seven sets, and the seam registered `gatingTest` to `uatTest`, each running the classes of its package and those below it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each filter was the root, the set and, where the library set one, its suffix.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A package setting that was no package name failed the creation of the set's task with a `GradleException` whose cause is an `InvalidUserDataException` naming the setting and its value, and `check` still ran; `TestSetDeterministicTest` also showed that a package name with digits and underscores is accepted.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The README and `CONTRIBUTING.md` name other numbers for the first nested-build run (section 8, the README's Testing and the nested-build row of `CONTRIBUTING.md`'s command table): \"about 1.2 GB\" and \"about four minutes\", not \"about 1.3 GB\" and \"about five minutes\". The plan's numbers are a trial run's, and it has them corrected when the run measures others (section 6, stage `verification`): the run from an empty TestKit home took 4 minutes 2 seconds and left 1.24 GB there. That every nested build shares one home, which the first run fills, is the design's (`../architecture.md`, section 7.3). …",
-              "hash": "18df5e9027ae"
-            }
-          },
-          {
-            "text": "A set with no tests passed: no set's task fails on no matching tests.",
-            "state": "as-planned"
-          },
-          {
-            "text": "No set task was put on `check`, and `test` ran every class.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`addTestDependencies` added the JUnit BOM, JUnit Jupiter and `kotlin-test-junit5` to the implementation configuration, and the launcher and logback to the runtime-only one.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`TestSetDeterministicTest` has one more test than the plan names, `a package name may have digits and underscores`.",
-            "why": "The plan's tests have the names that are refused and accepted ones of letters and dots alone; Quality Review 3 found no test that a name with a digit or an underscore is accepted. The production code is unchanged.",
-            "when": "Correction of Quality Review 3",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2324,6 +3145,50 @@
         ],
         "source": "plan.md §5.6, §6.17, §9",
         "link": "plan.md#56-the-named-test-sets"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`TestSet` held the seven sets, and the seam registered `gatingTest` to `uatTest`, each running the classes of its package and those below it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each filter was the root, the set and, where the library set one, its suffix.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A package setting that was no package name failed the creation of the set's task with a `GradleException` whose cause is an `InvalidUserDataException` naming the setting and its value, and `check` still ran; `TestSetDeterministicTest` also showed that a package name with digits and underscores is accepted.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The README and `CONTRIBUTING.md` name other numbers for the first nested-build run (section 8, the README's Testing and the nested-build row of `CONTRIBUTING.md`'s command table): \"about 1.2 GB\" and \"about four minutes\", not \"about 1.3 GB\" and \"about five minutes\". The plan's numbers are a trial run's, and it has them corrected when the run measures others (section 6, stage `verification`): the run from an empty TestKit home took 4 minutes 2 seconds and left 1.24 GB there. That every nested build shares one home, which the first run fills, is the design's (`../architecture.md`, section 7.3). …",
+              "hash": "18df5e9027ae"
+            }
+          },
+          {
+            "text": "A set with no tests passed: no set's task fails on no matching tests.",
+            "state": "as-planned"
+          },
+          {
+            "text": "No set task was put on `check`, and `test` ran every class.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`addTestDependencies` added the JUnit BOM, JUnit Jupiter and `kotlin-test-junit5` to the implementation configuration, and the launcher and logback to the runtime-only one.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`TestSetDeterministicTest` has one more test than the plan names, `a package name may have digits and underscores`.",
+            "why": "The plan's tests have the names that are refused and accepted ones of letters and dots alone; Quality Review 3 found no test that a name with a digit or an underscore is accepted. The production code is unchanged.",
+            "when": "Correction of Quality Review 3",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -2355,49 +3220,6 @@
           "link": "../architecture.md#9-extension-and-stability"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The seam was written as two functions on `Project`: `registerTestSetTasks`, over a target's test classes and class path, and `addTestDependencies`, naming its two configurations; a component test compared each set task's description with that of its own `TestSet`, and asserted that the JUnit BOM is declared as a platform that is not enforced.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The README and `CONTRIBUTING.md` name other numbers for the first nested-build run (section 8, the README's Testing and the nested-build row of `CONTRIBUTING.md`'s command table): \"about 1.2 GB\" and \"about four minutes\", not \"about 1.3 GB\" and \"about five minutes\". The plan's numbers are a trial run's, and it has them corrected when the run measures others (section 6, stage `verification`): the run from an empty TestKit home took 4 minutes 2 seconds and left 1.24 GB there. That every nested build shares one home, which the first run fills, is the design's (`../architecture.md`, section 7.3). …",
-              "hash": "18df5e9027ae"
-            }
-          },
-          {
-            "text": "Both carried `@ExperimentalSpartanBuildApi`, an error-level opt-in, and a script calling the seam without the opt-in failed to compile in `BuildScriptIntegrationTest`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The seam was left Experimental, behind the marker, with the multiplatform library plugin still to be built on it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "What carries the marker was left out of the API dumps: `build-base`'s holds neither the seam's functions nor `SpartanBuildFramework`.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`TargetSeamComponentTest` compares each set task's description with that of its `TestSet`, where the plan asserts only that the description is not blank.",
-            "why": "Quality Review 2 found no test that each set's task carries its own set's description, which a description that is not blank does not show. The production code is unchanged.",
-            "when": "Correction of Quality Review 2",
-            "link": "plan.md#component-set"
-          },
-          {
-            "what": "`TargetSeamComponentTest` also asserts that the JUnit BOM is declared as a platform that is not enforced.",
-            "why": "Quality Review 3 found no assertion that JUnit's version list is added as a platform. The production code is unchanged.",
-            "when": "Correction of Quality Review 3",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2476,6 +3298,49 @@
         ],
         "source": "plan.md §5.7, §6.6, §6.18",
         "link": "plan.md#57-the-target-seam-and-its-opt-in-marker"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The seam was written as two functions on `Project`: `registerTestSetTasks`, over a target's test classes and class path, and `addTestDependencies`, naming its two configurations; a component test compared each set task's description with that of its own `TestSet`, and asserted that the JUnit BOM is declared as a platform that is not enforced.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The README and `CONTRIBUTING.md` name other numbers for the first nested-build run (section 8, the README's Testing and the nested-build row of `CONTRIBUTING.md`'s command table): \"about 1.2 GB\" and \"about four minutes\", not \"about 1.3 GB\" and \"about five minutes\". The plan's numbers are a trial run's, and it has them corrected when the run measures others (section 6, stage `verification`): the run from an empty TestKit home took 4 minutes 2 seconds and left 1.24 GB there. That every nested build shares one home, which the first run fills, is the design's (`../architecture.md`, section 7.3). …",
+              "hash": "18df5e9027ae"
+            }
+          },
+          {
+            "text": "Both carried `@ExperimentalSpartanBuildApi`, an error-level opt-in, and a script calling the seam without the opt-in failed to compile in `BuildScriptIntegrationTest`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The seam was left Experimental, behind the marker, with the multiplatform library plugin still to be built on it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "What carries the marker was left out of the API dumps: `build-base`'s holds neither the seam's functions nor `SpartanBuildFramework`.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`TargetSeamComponentTest` compares each set task's description with that of its `TestSet`, where the plan asserts only that the description is not blank.",
+            "why": "Quality Review 2 found no test that each set's task carries its own set's description, which a description that is not blank does not show. The production code is unchanged.",
+            "when": "Correction of Quality Review 2",
+            "link": "plan.md#component-set"
+          },
+          {
+            "what": "`TargetSeamComponentTest` also asserts that the JUnit BOM is declared as a platform that is not enforced.",
+            "why": "Quality Review 3 found no assertion that JUnit's version list is added as a platform. The production code is unchanged.",
+            "when": "Correction of Quality Review 3",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -2535,36 +3400,6 @@
           "link": "plan.md#58-the-generated-constants"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`GenerateBuildVersions` was written in `build-logic`, and `build-base`'s script registered it to write `BuildVersions` from the catalog files and the project's version.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`build-base`'s constants were generated into `com.spartanlabs.build`, the module's own package.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`SpartanBuildFramework.version` was written as a getter that returns `BuildVersions.FRAMEWORK`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`BuildVersionsGatingTest` compared the constants with `gradle.properties` and the catalog, and passed.",
-            "state": "as-planned"
-          }
-        ],
-        "summary": null,
-        "changes": [
-          {
-            "what": "`build-logic` gains `CatalogNotationsDeterministicTest`, a test of the catalog helpers `marker()` and `notation()`, and the descriptions of its `componentTest` and `deterministicTest` name the task and the helpers this unit adds.",
-            "why": "No test called the two helpers, and the two descriptions did not say what this unit adds to their sets.",
-            "when": "Resolution, stage `detekt-defaults`",
-            "link": "plan.md#510-what-build-logic-and-the-harness-gain"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2642,6 +3477,36 @@
         ],
         "source": "plan.md §5.8, §6.1, §6.2, §6.11",
         "link": "plan.md#58-the-generated-constants"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`GenerateBuildVersions` was written in `build-logic`, and `build-base`'s script registered it to write `BuildVersions` from the catalog files and the project's version.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`build-base`'s constants were generated into `com.spartanlabs.build`, the module's own package.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`SpartanBuildFramework.version` was written as a getter that returns `BuildVersions.FRAMEWORK`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`BuildVersionsGatingTest` compared the constants with `gradle.properties` and the catalog, and passed.",
+            "state": "as-planned"
+          }
+        ],
+        "summary": null,
+        "changes": [
+          {
+            "what": "`build-logic` gains `CatalogNotationsDeterministicTest`, a test of the catalog helpers `marker()` and `notation()`, and the descriptions of its `componentTest` and `deterministicTest` name the task and the helpers this unit adds.",
+            "why": "No test called the two helpers, and the two descriptions did not say what this unit adds to their sets.",
+            "when": "Resolution, stage `detekt-defaults`",
+            "link": "plan.md#510-what-build-logic-and-the-harness-gain"
+          }
+        ]
       }
     },
     {
@@ -2672,20 +3537,6 @@
           "link": "../architecture.md#63-the-base-plugin-build-base"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The plugin, the detekt convention, its task and the seam logged their five events through Gradle's logger at info level, which `BuildScriptIntegrationTest` read in a nested build run with `--info`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The module carried no logging library, and `PublishedPluginGatingTest` asserted it of the plugin's class path and its POM.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2734,6 +3585,20 @@
         ],
         "source": "plan.md §5.9, §7",
         "link": "plan.md#59-logging"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The plugin, the detekt convention, its task and the seam logged their five events through Gradle's logger at info level, which `BuildScriptIntegrationTest` read in a nested build run with `--info`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The module carried no logging library, and `PublishedPluginGatingTest` asserted it of the plugin's class path and its POM.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2775,35 +3640,6 @@
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "statements": [
-          {
-            "text": "`build-base` was added as a binary plugin module applying `build-logic`'s four conventions, its plugin declared under `io.github.spartanlaboratories.build.base`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Its one published dependency was detekt's plugin, which `PublishedPluginGatingTest` read in the generated POM.",
-            "state": "as-planned"
-          },
-          {
-            "text": "It compiled against the Kotlin Gradle plugin as `compileOnly`, carrying none.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The root settings included `build-base`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The root API reference took `build-base` as its first member.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`test-harness` was compiled for Java 17, its toolchain still a JDK 21, and its 234 tests passed.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2910,6 +3746,35 @@
         ],
         "source": "plan.md §5.1, §5.10, §6.3, §6.4, §11",
         "link": "plan.md#51-the-module-and-its-build-script"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`build-base` was added as a binary plugin module applying `build-logic`'s four conventions, its plugin declared under `io.github.spartanlaboratories.build.base`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Its one published dependency was detekt's plugin, which `PublishedPluginGatingTest` read in the generated POM.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It compiled against the Kotlin Gradle plugin as `compileOnly`, carrying none.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The root settings included `build-base`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The root API reference took `build-base` as its first member.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`test-harness` was compiled for Java 17, its toolchain still a JDK 21, and its 234 tests passed.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2942,76 +3807,6 @@
           "link": "../architecture.md#73-where-each-plugin-gets-tested"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The gating, component and deterministic sets ran on `check`, 52 tests in `build-base` (gating 8, component 33, deterministic 11), and none of them starts a nested build: only the seven integration classes use TestKit.",
-            "state": "amended",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches filled, and the TestKit home too except where the table says it was empty. The first three runs are of the files as they are, and the fourth is of the same code under other comments. The fifth is of the code before the stage `detekt-defaults` (section 13), which adds one integration test and no nested build.",
-              "hash": "4008813a505a"
-            }
-          },
-          {
-            "text": "The integration set was written as seven classes, 21 tests as Gradle counts them, whose 22 nested builds all take the plugin through `PluginSource.Injected`; `:build-base:integrationTest` passed in 1 minute 24 seconds, and from an empty TestKit home, before stage `detekt-defaults`, its 20 tests passed.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches filled, and the TestKit home too except where the table says it was empty. The first three runs are of the files as they are, and the fourth is of the same code under other comments. The fifth is of the code before the stage `detekt-defaults` (section 13), which adds one integration test and no nested build.",
-              "hash": "4008813a505a"
-            }
-          },
-          {
-            "text": "The seeded violation failed `check` at the analysis of its own compilation alone, and assumptions A2 and A7 held in the runs.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches filled, and the TestKit home too except where the table says it was empty. The first three runs are of the files as they are, and the fourth is of the same code under other comments. The fifth is of the code before the stage `detekt-defaults` (section 13), which adds one integration test and no nested build.",
-              "hash": "4008813a505a"
-            }
-          },
-          {
-            "text": "No test takes the plugin from a repository: every nested build injects it, and the published plugin was left to the acceptance tests.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches filled, and the TestKit home too except where the table says it was empty. The first three runs are of the files as they are, and the fourth is of the same code under other comments. The fifth is of the code before the stage `detekt-defaults` (section 13), which adds one integration test and no nested build.",
-              "hash": "4008813a505a"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "`check` runs 49 tests in `build-base`, not 44 (gating 8, component 31, deterministic 10), and `integrationTest` 21, not 20.",
-            "why": "The Resolution of Quality Review 1 closed six small test gaps: the published POM's name and description, the toolchain of a multiplatform module, the sets' description texts, and three tests that now assert their case whole; and the revised plan adds two component tests and one integration test for detekt's configuration task and a module below the root.",
-            "when": "Resolution",
-            "link": "plan.md#9-test-plan"
-          },
-          {
-            "what": "`check` runs 50 tests in `build-base`, not 49: one more component test, 32 in all.",
-            "why": "The Correction of Quality Review 2 adds a test of a multiplatform JVM target with a name of its own to `DetektConventionComponentTest`, and sharpens a test of `TargetSeamComponentTest` without adding one.",
-            "when": "Correction of Quality Review 2",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`check` runs 52 tests in `build-base`, not 50: one more component test, 33 in all, and one more deterministic test, 11 in all.",
-            "why": "The Correction of Quality Review 3 adds a test of a compilation added later to a multiplatform target to `DetektConventionComponentTest` and one of package names with digits and underscores to `TestSetDeterministicTest`, and adds assertions to existing tests of `TargetSeamComponentTest`, `WriteDetektBaselineConfigComponentTest` and `DetektConventionComponentTest` without adding one.",
-            "when": "Correction of Quality Review 3",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3087,6 +3882,76 @@
         ],
         "source": "plan.md §3, §9",
         "link": "plan.md#9-test-plan"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The gating, component and deterministic sets ran on `check`, 52 tests in `build-base` (gating 8, component 33, deterministic 11), and none of them starts a nested build: only the seven integration classes use TestKit.",
+            "state": "amended",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches filled, and the TestKit home too except where the table says it was empty. The first three runs are of the files as they are, and the fourth is of the same code under other comments. The fifth is of the code before the stage `detekt-defaults` (section 13), which adds one integration test and no nested build.",
+              "hash": "4008813a505a"
+            }
+          },
+          {
+            "text": "The integration set was written as seven classes, 21 tests as Gradle counts them, whose 22 nested builds all take the plugin through `PluginSource.Injected`; `:build-base:integrationTest` passed in 1 minute 24 seconds, and from an empty TestKit home, before stage `detekt-defaults`, its 20 tests passed.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches filled, and the TestKit home too except where the table says it was empty. The first three runs are of the files as they are, and the fourth is of the same code under other comments. The fifth is of the code before the stage `detekt-defaults` (section 13), which adds one integration test and no nested build.",
+              "hash": "4008813a505a"
+            }
+          },
+          {
+            "text": "The seeded violation failed `check` at the analysis of its own compilation alone, and assumptions A2 and A7 held in the runs.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches filled, and the TestKit home too except where the table says it was empty. The first three runs are of the files as they are, and the fourth is of the same code under other comments. The fifth is of the code before the stage `detekt-defaults` (section 13), which adds one integration test and no nested build.",
+              "hash": "4008813a505a"
+            }
+          },
+          {
+            "text": "No test takes the plugin from a repository: every nested build injects it, and the published plugin was left to the acceptance tests.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home. The times are of the whole command, with the Gradle caches filled, and the TestKit home too except where the table says it was empty. The first three runs are of the files as they are, and the fourth is of the same code under other comments. The fifth is of the code before the stage `detekt-defaults` (section 13), which adds one integration test and no nested build.",
+              "hash": "4008813a505a"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "`check` runs 49 tests in `build-base`, not 44 (gating 8, component 31, deterministic 10), and `integrationTest` 21, not 20.",
+            "why": "The Resolution of Quality Review 1 closed six small test gaps: the published POM's name and description, the toolchain of a multiplatform module, the sets' description texts, and three tests that now assert their case whole; and the revised plan adds two component tests and one integration test for detekt's configuration task and a module below the root.",
+            "when": "Resolution",
+            "link": "plan.md#9-test-plan"
+          },
+          {
+            "what": "`check` runs 50 tests in `build-base`, not 49: one more component test, 32 in all.",
+            "why": "The Correction of Quality Review 2 adds a test of a multiplatform JVM target with a name of its own to `DetektConventionComponentTest`, and sharpens a test of `TargetSeamComponentTest` without adding one.",
+            "when": "Correction of Quality Review 2",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`check` runs 52 tests in `build-base`, not 50: one more component test, 33 in all, and one more deterministic test, 11 in all.",
+            "why": "The Correction of Quality Review 3 adds a test of a compilation added later to a multiplatform target to `DetektConventionComponentTest` and one of package names with digits and underscores to `TestSetDeterministicTest`, and adds assertions to existing tests of `TargetSeamComponentTest`, `WriteDetektBaselineConfigComponentTest` and `DetektConventionComponentTest` without adding one.",
+            "when": "Correction of Quality Review 3",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -3118,47 +3983,6 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "The README gained the section **The base plugin**, with an example block and a table of the settings and their defaults; its sentence on the order of the settings names the three that are final once read, `javaToolchain`, `testSets.packageRoot` and `testSets.packageSuffix`, where the plan's text says the order does not matter; its **detekt** bullet says that the library's file needs only the rules it changes, and that `./gradlew detektGenerateConfig` writes detekt's whole default configuration to each module's build directory.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The README and `CONTRIBUTING.md` name other numbers for the first nested-build run (section 8, the README's Testing and the nested-build row of `CONTRIBUTING.md`'s command table): \"about 1.2 GB\" and \"about four minutes\", not \"about 1.3 GB\" and \"about five minutes\". The plan's numbers are a trial run's, and it has them corrected when the run measures others (section 6, stage `verification`): the run from an empty TestKit home took 4 minutes 2 seconds and left 1.24 GB there. That every nested build shares one home, which the first run fills, is the design's (`../architecture.md`, section 7.3). …",
-              "hash": "18df5e9027ae"
-            }
-          },
-          {
-            "text": "The README's sentence after `dokkaGeneratePublicationHtml` says that it renders the published modules' API reference, so far `build-base`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`CONTRIBUTING.md` gained the section **A plugin module**: the conventions it applies, and what it carries, generates, logs and documents.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The root `CHANGELOG.md` gained the module's entry under `## [Unreleased]`, `### Added`.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The README's **Testing** and the nested-build row of `CONTRIBUTING.md` say about 1.2 GB and about four minutes for the first nested-build run, not about 1.3 GB and about five minutes.",
-            "why": "The run from an empty TestKit home measured 1.24 GB and 4 minutes 2 seconds, and the plan has the two numbers follow the measured run.",
-            "link": "plan.md#stage-verification"
-          },
-          {
-            "what": "The README's sentence on the order of the settings names the three settings that are final once read, `javaToolchain` and the two package settings, where the plan's README text says that the order does not matter.",
-            "why": "The plugin reads every setting when a task needs it, and those three are fixed once read, so a script that sets one of them after it was read fails; the KDoc of `SpartanBuildExtension` says the same.",
-            "link": "final-implementation.md#deviations"
-          }
-        ],
-        "summary": null
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3249,6 +4073,47 @@
         ],
         "source": "plan.md §8, §6",
         "link": "plan.md#8-documentation-impact"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "The README gained the section **The base plugin**, with an example block and a table of the settings and their defaults; its sentence on the order of the settings names the three that are final once read, `javaToolchain`, `testSets.packageRoot` and `testSets.packageSuffix`, where the plan's text says the order does not matter; its **detekt** bullet says that the library's file needs only the rules it changes, and that `./gradlew detektGenerateConfig` writes detekt's whole default configuration to each module's build directory.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The README and `CONTRIBUTING.md` name other numbers for the first nested-build run (section 8, the README's Testing and the nested-build row of `CONTRIBUTING.md`'s command table): \"about 1.2 GB\" and \"about four minutes\", not \"about 1.3 GB\" and \"about five minutes\". The plan's numbers are a trial run's, and it has them corrected when the run measures others (section 6, stage `verification`): the run from an empty TestKit home took 4 minutes 2 seconds and left 1.24 GB there. That every nested build shares one home, which the first run fills, is the design's (`../architecture.md`, section 7.3). …",
+              "hash": "18df5e9027ae"
+            }
+          },
+          {
+            "text": "The README's sentence after `dokkaGeneratePublicationHtml` says that it renders the published modules' API reference, so far `build-base`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`CONTRIBUTING.md` gained the section **A plugin module**: the conventions it applies, and what it carries, generates, logs and documents.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The root `CHANGELOG.md` gained the module's entry under `## [Unreleased]`, `### Added`.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The README's **Testing** and the nested-build row of `CONTRIBUTING.md` say about 1.2 GB and about four minutes for the first nested-build run, not about 1.3 GB and about five minutes.",
+            "why": "The run from an empty TestKit home measured 1.24 GB and 4 minutes 2 seconds, and the plan has the two numbers follow the measured run.",
+            "link": "plan.md#stage-verification"
+          },
+          {
+            "what": "The README's sentence on the order of the settings names the three settings that are final once read, `javaToolchain` and the two package settings, where the plan's README text says that the order does not matter.",
+            "why": "The plugin reads every setting when a task needs it, and those three are fixed once read, so a script that sets one of them after it was read fails; the KDoc of `SpartanBuildExtension` says the same.",
+            "link": "final-implementation.md#deviations"
+          }
+        ],
+        "summary": null
       }
     },
     {
@@ -3277,9 +4142,6 @@
           "link": "../architecture.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3314,6 +4176,33 @@
         ],
         "source": "plan.md §4, §5.7",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No multiplatform library plugin was built: the build's projects at the merge are `build-base` and `test-harness`, and that plugin stays with #15, which is open.",
+            "state": "as-planned",
+            "ref": "consequences.md#5-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#5-neighbouring-issues",
+              "heading": "5. Neighbouring issues",
+              "paragraph": "[#15][i15], open: the multiplatform library plugin, the second user of the target seam, which leaves the Experimental tier with it. `MultiplatformIntegrationTest` already makes the seam's call for a JVM target. · [#17][i17], open: the root of a multi-module library. Whatever writes that root block keeps the rule on the root script (section 4, [#14][i14]). · [#21][i21], open: values shared by a library's modules. Every default here is a convention, so a default that reads a property is added without a break. · [#23][i23], open: `test-harness` and `acceptance-tests` built by the latest release. …",
+              "hash": "c06ab97cd832"
+            }
+          },
+          {
+            "text": "The seam took a multiplatform target's tests with no change: `MultiplatformIntegrationTest` called `registerTestSetTasks` and `addTestDependencies` for a Kotlin Multiplatform module's JVM target, and a set's task ran that target's tests of the set alone.",
+            "state": "as-planned",
+            "ref": "consequences.md#5-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#5-neighbouring-issues",
+              "heading": "5. Neighbouring issues",
+              "paragraph": "[#15][i15], open: the multiplatform library plugin, the second user of the target seam, which leaves the Experimental tier with it. `MultiplatformIntegrationTest` already makes the seam's call for a JVM target. · [#17][i17], open: the root of a multi-module library. Whatever writes that root block keeps the rule on the root script (section 4, [#14][i14]). · [#21][i21], open: values shared by a library's modules. Every default here is a convention, so a default that reads a property is added without a break. · [#23][i23], open: `test-harness` and `acceptance-tests` built by the latest release. …",
+              "hash": "c06ab97cd832"
+            }
+          }
+        ]
       }
     },
     {
@@ -3342,9 +4231,6 @@
           "link": "../architecture.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3377,11 +4263,38 @@
         ],
         "source": "plan.md §4, §12",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No value shared by a library's modules was added: each module that applies the base plugin has its own `spartanBuild`, and the shared values stay with #21, which is open.",
+            "state": "as-planned",
+            "ref": "consequences.md#5-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#5-neighbouring-issues",
+              "heading": "5. Neighbouring issues",
+              "paragraph": "[#15][i15], open: the multiplatform library plugin, the second user of the target seam, which leaves the Experimental tier with it. `MultiplatformIntegrationTest` already makes the seam's call for a JVM target. · [#17][i17], open: the root of a multi-module library. Whatever writes that root block keeps the rule on the root script (section 4, [#14][i14]). · [#21][i21], open: values shared by a library's modules. Every default here is a convention, so a default that reads a property is added without a break. · [#23][i23], open: `test-harness` and `acceptance-tests` built by the latest release. …",
+              "hash": "c06ab97cd832"
+            }
+          },
+          {
+            "text": "Every default was set as a convention of its setting, the Java floor and toolchain, the two Kotlin versions, the test package root and the library's detekt file, so a default that reads a property can be added without a break.",
+            "state": "as-planned",
+            "ref": "consequences.md#5-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#5-neighbouring-issues",
+              "heading": "5. Neighbouring issues",
+              "paragraph": "[#15][i15], open: the multiplatform library plugin, the second user of the target seam, which leaves the Experimental tier with it. `MultiplatformIntegrationTest` already makes the seam's call for a JVM target. · [#17][i17], open: the root of a multi-module library. Whatever writes that root block keeps the rule on the root script (section 4, [#14][i14]). · [#21][i21], open: values shared by a library's modules. Every default here is a convention, so a default that reads a property is added without a break. · [#23][i23], open: `test-harness` and `acceptance-tests` built by the latest release. …",
+              "hash": "c06ab97cd832"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "Nothing is published: `build-base`, the framework's first published module, is built and tested here, and both version lines stay at `1.0.0-SNAPSHOT` until the first release. The build gains the module with its tests and 22 nested builds, `build-logic` the shared generator and helpers, and the harness moves to Java 17. Every later plugin module is bound by seven rules of this unit, applying the base plugin by its id and comparing the framework's version first among them.",
     "none": null,
     "release": {
@@ -3412,7 +4325,7 @@
         "kind": "operator",
         "system": "repository-build",
         "effect": "additive",
-        "summary": "`./gradlew build` also compiles `build-base` and runs its gating, component and deterministic sets, its API check, the plugin's validation and detekt. The nested-build sets also run its 22 builds, taking 4 minutes 2 seconds and 1.24 GB from an empty TestKit home in the verification run, where they took under three, and the API reference writes its first pages. The CI jobs take the module with no edit to the workflow.",
+        "summary": "`./gradlew build` also compiles `build-base` and runs its gating, component and deterministic sets, its API check, the plugin's validation and detekt. The nested-build sets also run its 22 builds, taking 4 minutes 2 seconds and 1.24 GB from an empty TestKit home in the verification run, where they took under three, and the API reference writes its first pages. The CI jobs take the module with no edit to the workflow; on the hosted runner the plugin-test job took 4 minutes 45 seconds with its sets, and it is not split.",
         "link": "consequences.md#2-blast-radius-in-this-repository"
       },
       {
@@ -3547,8 +4460,84 @@
         "when": "Resolution, stage `detekt-defaults`",
         "entry": "downstream.3",
         "system": "repository-build"
+      },
+      {
+        "what": "The plugin-test job took 4 minutes 45 seconds on the hosted runner with this module's sets, where about 9 minutes were expected; the module's tests passed on Linux, and the job is not split.",
+        "why": "The pull request's first hosted run measured it and settled the plan's assumptions B2 and B3, both holding, as the resolution comment of #6 records.",
+        "when": "the pull request's first hosted run",
+        "ref": "PR #30",
+        "entry": "downstream.2",
+        "system": "repository-build"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "0bc78d2",
+        "merge": "4630322",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": true,
+          "before": null,
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [
+              "ExperimentalSpartanBuildApi",
+              "SpartanBuildDsl",
+              "SpartanBuildExtension",
+              "StaticAnalysisSettings",
+              "TestSetsSettings"
+            ],
+            "removed": []
+          },
+          "members": {
+            "added": 12,
+            "removed": []
+          },
+          "addedKinds": {
+            "annotation": 2,
+            "abstract": 3
+          },
+          "seams": [
+            {
+              "name": "SpartanBuildExtension",
+              "kind": "abstract",
+              "members": 9,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": []
+            },
+            {
+              "name": "StaticAnalysisSettings",
+              "kind": "abstract",
+              "members": 1,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": [
+                "SpartanBuildExtension.getStaticAnalysis"
+              ]
+            },
+            {
+              "name": "TestSetsSettings",
+              "kind": "abstract",
+              "members": 2,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": [
+                "SpartanBuildExtension.getTestSets"
+              ]
+            }
+          ]
+        }
+      ]
+    }
   },
   "tests": {
     "base": "main",
