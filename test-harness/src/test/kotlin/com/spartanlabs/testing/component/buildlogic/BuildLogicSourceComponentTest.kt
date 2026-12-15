@@ -76,6 +76,7 @@ class BuildLogicSourceComponentTest {
                 .associate { directory.relativize(it).toString().replace('\\', '/') to Files.readString(it) }
         }
 
+    //region what is copied
     @JUnitTest
     fun `copyInto copies the two build-logic files, src main and the two catalogs and nothing else`() {
         writeRepository()
@@ -110,9 +111,12 @@ class BuildLogicSourceComponentTest {
         val copied = files(workspace.dir)
         assertEquals("// a changed build script\n", copied["build-logic/build.gradle.kts"])
         assertEquals("# changed libs\n", copied["gradle/libs.versions.toml"])
+        // The four files copied one by one, two of build-logic and the two catalogs, and the three files of src/main.
         assertEquals(7, copied.size)
     }
+    //endregion
 
+    //region the failures
     @JUnitTest
     fun `no repository directory is a failure that names the property`() {
         val failure = BuildLogicSource.copyInto(workspace(), null).exceptionOrNull()
@@ -138,7 +142,9 @@ class BuildLogicSourceComponentTest {
 
         assertIs<NoSuchFileException>(BuildLogicSource.copyInto(workspace(), repository.toString()).exceptionOrNull())
     }
+    //endregion
 
+    //region the log
     @JUnitTest
     fun `copyInto logs the count and a failure with its exception`() {
         writeRepository()
@@ -154,4 +160,5 @@ class BuildLogicSourceComponentTest {
         assertEquals(listOf(Level.WARN to "could not copy build-logic into ${workspace.dir}"), failed.levelsAndMessages())
         assertNotNull(failed.single().throwableProxy)
     }
+    //endregion
 }

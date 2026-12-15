@@ -88,7 +88,9 @@ class GitHubRepositoryDeterministicTest {
         "release/1.0, src, /blob/release/1.0/src",
         "v1.2.3, with space/a#b/c?d/e%f/src, /blob/v1.2.3/with%20space/a%23b/c%3Fd/e%25f/src",
         "HEAD, modules/café/src, /blob/HEAD/modules/caf%C3%A9/src",
+        // `e` followed by the combining acute accent U+0301, two characters that stay two.
         "HEAD, modules/cafe\u0301/src, /blob/HEAD/modules/cafe%CC%81/src",
+        // A character outside the Basic Multilingual Plane, one surrogate pair in a Kotlin string.
         "HEAD, modules/\uD83D\uDE00/src, /blob/HEAD/modules/%F0%9F%98%80/src",
     )
     fun `a file's address has the branch and the path, with what a URL does not take escaped`(

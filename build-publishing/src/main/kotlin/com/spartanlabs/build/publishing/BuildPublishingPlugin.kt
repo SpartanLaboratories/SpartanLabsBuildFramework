@@ -8,15 +8,11 @@ import com.spartanlabs.build.SpartanBuildFramework
 //endregion
 
 //region 2. Intended Function
+import javax.inject.Inject
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.configuration.BuildFeatures
 import org.gradle.api.plugins.ExtensionAware
-//endregion
-
-//region 3. Utility / Catch-all
-// 3.2 javax
-import javax.inject.Inject
 //endregion
 
 /**
@@ -38,7 +34,8 @@ import javax.inject.Inject
  *
  * @param features Gradle's build features; the plugin reads whether isolated projects are on.
  */
-// For the version of build-base.
+// SpartanBuildFramework.version is experimental API; the plugin reads it to refuse a build-base of another version,
+// whose API could differ from the one this plugin was built against.
 @OptIn(ExperimentalSpartanBuildApi::class)
 internal class BuildPublishingPlugin @Inject constructor(private val features: BuildFeatures) : Plugin<Project> {
     override fun apply(target: Project) {

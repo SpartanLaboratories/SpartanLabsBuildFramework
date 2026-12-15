@@ -50,8 +50,8 @@ internal object BuildLogicSource {
      * replacing a file already there.
      *
      * @param workspace the workspace that holds the sample.
-     * @param repositoryDirectory the repository's root directory; the value of [REPOSITORY_PROPERTY] by default, `null`
-     *   when that property is not set.
+     * @param repositoryDirectory the repository's root directory; by default the value of the system property that
+     *   [REPOSITORY_PROPERTY] names, `null` when that property is not set.
      * @return success, or a failure: an [IllegalStateException] naming [REPOSITORY_PROPERTY] when [repositoryDirectory]
      *   is `null` (the test was not run through a task that sets it), or the [java.io.IOException] of the copy, as for
      *   a repository without `build-logic/src/main`.

@@ -64,16 +64,16 @@ internal fun Project.evaluated(): Project = also { (it as ProjectInternal).evalu
 
 /**
  * Generates the POM of a Maven publication without dependencies, `sample`, as the task that publishes it would. The
- * publication is added unless the test has added it. The plugin fills it as it fills the library's own.
- *
- * The library's own is not generated: Gradle would resolve its dependencies and keep a file of the test's Gradle user
- * home open, and Windows does not delete an open file.
+ * publication is added unless the test has added it. The plugin fills it as it fills the library's own, which is not
+ * generated.
  *
  * @return the generated POM.
  */
 internal fun Project.generatedPom(): PomFile {
     extensions.getByType(PublishingExtension::class.java).publications
         .maybeCreate("sample", MavenPublication::class.java)
+    // The task of `sample` and not of the library's own: Gradle would resolve the library's dependencies and keep a
+    // file of the test's Gradle user home open, and Windows does not delete an open file.
     val task = tasks.named("generatePomFileForSamplePublication", GenerateMavenPom::class.java).get()
     task.destination.parentFile.mkdirs()
     task.doGenerate()

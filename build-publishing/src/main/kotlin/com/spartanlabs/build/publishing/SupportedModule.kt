@@ -48,4 +48,6 @@ internal fun Project.requireSupportedModule() {
  * @return whether it finds the plugin.
  */
 internal fun findsKotlinPlugin(loader: ClassLoader): Boolean =
+    // By name, through the loader given: what counts is whether Dokka's loader sees the plugin, and a reference to the
+    // class in code would be resolved through this plugin's own loader instead.
     runCatching { Class.forName("org.jetbrains.kotlin.gradle.plugin.KotlinBasePlugin", false, loader) }.isSuccess

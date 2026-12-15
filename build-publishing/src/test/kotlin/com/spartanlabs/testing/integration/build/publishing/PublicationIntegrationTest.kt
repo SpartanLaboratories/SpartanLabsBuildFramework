@@ -127,9 +127,11 @@ class PublicationIntegrationTest {
             }
             assertEquals(names[0], names[1], suffix)
         }
-        //language=RegExp
         val references = listOf("a", "b").map { library ->
-            entries(library, "-javadoc.jar").map { it.replace(Regex("^$library/"), "<library>/") }.sorted()
+            entries(library, "-javadoc.jar").map {
+                //language=RegExp
+                it.replace(Regex("^$library/"), "<library>/")
+            }.sorted()
         }
         assertEquals(references[0], references[1])
         val variants = listOf("a", "b").map { library ->

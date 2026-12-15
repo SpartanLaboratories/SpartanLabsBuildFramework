@@ -25,7 +25,8 @@ public val repositoryDirectory: File
     )
 
 /**
- * A version of the published catalog, `gradle/libs.versions.toml`, read from its line `<key> = "<version>"`.
+ * A version of the published catalog, `gradle/libs.versions.toml`, read from its line `<key> = "<version>"`. The file
+ * is read on the calling thread, at each call.
  *
  * @param key the version's key, as the file writes it.
  * @param repository the root directory of the repository; [repositoryDirectory] by default.
@@ -33,6 +34,7 @@ public val repositoryDirectory: File
  * @throws NoSuchElementException if the file has no such line.
  * @throws IllegalArgumentException if it has more than one.
  * @throws java.io.IOException if the file cannot be read.
+ * @throws IllegalStateException if the call takes the default [repository] and [REPOSITORY_PROPERTY] is not set.
  */
 public fun catalogVersion(key: String, repository: File = repositoryDirectory): String =
     // (?m) lets ^ match at the start of each line.

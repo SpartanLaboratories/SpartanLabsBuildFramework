@@ -44,17 +44,47 @@ class ApiDocsIntegrationTest {
     @BeforeAll
     fun generateTheReferences() {
         val modules = listOf("documented", "undocumented", "broken", "hidden").associateWith { LibrarySamples.script() }
+            // `parent` has `hidden` behind `implementation`, so `child`, which has `parent` through `api`, does not see
+            // the type `Hidden`: the last test relies on it.
             .plus("parent" to dependsOn("implementation", ":hidden"))
             .plus("child" to dependsOn("api", ":parent"))
         val sample = SampleProject.multiProject(PluginSource.Injected, "sample", "", modules)
-            .withFile("docs/dokka/styles/theme.css", ":root { --sample: 1; }\n")
-            .withFile("docs/brand/mark.svg", """<svg xmlns="http://www.w3.org/2000/svg"/>""")
+            .withFile(
+                "docs/dokka/styles/theme.css",
+                //language=CSS
+                ":root { --sample: 1; }\n",
+            )
+            .withFile(
+                "docs/brand/mark.svg",
+                //language=XML
+                """<svg xmlns="http://www.w3.org/2000/svg"/>""",
+            )
             .withGreeter("documented")
-            .withClass("undocumented", "public class Undocumented")
-            .withClass("broken", "/** See [Missing]. */ public class Broken")
-            .withClass("hidden", "/** Not on the child's class path. */ public class Hidden")
-            .withClass("parent", "/** A parent. */ public abstract class Parent { private val hidden = Hidden() }")
-            .withClass("child", "/** A child. */ public abstract class Child : Parent()")
+            .withClass(
+                "undocumented",
+                //language=kotlin
+                "public class Undocumented",
+            )
+            .withClass(
+                "broken",
+                //language=kotlin
+                "/** See [Missing]. */ public class Broken",
+            )
+            .withClass(
+                "hidden",
+                //language=kotlin
+                "/** Not on the child's class path. */ public class Hidden",
+            )
+            .withClass(
+                "parent",
+                //language=kotlin
+                "/** A parent. */ public abstract class Parent { private val hidden = Hidden() }",
+            )
+            .withClass(
+                "child",
+                //language=kotlin
+                "/** A child. */ public abstract class Child : Parent()",
+            )
 
         workspace = ProjectWorkspace.create("ad").getOrThrow()
         workspace.write(sample).getOrThrow()
@@ -63,10 +93,15 @@ class ApiDocsIntegrationTest {
     }
 
     private fun dependsOn(configuration: String, module: String): String =
+        //language=kotlin
         LibrarySamples.script(LibrarySamples.SETTINGS + """dependencies { $configuration(project("$module")) }""")
 
     private fun SampleProject.withClass(module: String, code: String): SampleProject =
-        withFile("$module/src/main/kotlin/sample/Sample.kt", "package sample; $code")
+        withFile(
+            "$module/src/main/kotlin/sample/Sample.kt",
+            //language=kotlin
+            "package sample; $code",
+        )
 
     @AfterAll
     fun closeTheWorkspace() {

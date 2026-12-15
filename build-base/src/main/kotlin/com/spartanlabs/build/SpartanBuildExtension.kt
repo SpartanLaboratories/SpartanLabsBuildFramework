@@ -27,6 +27,9 @@ import org.gradle.api.tasks.Nested
  * by creating a test set's task, fails. Setting another one late raises no error, and only what reads it afterwards
  * sees the new value.
  *
+ * A script sets them on the thread that evaluates it, and the plugins read them on that thread or later, through
+ * Gradle's providers.
+ *
  * Not for subclassing: Gradle creates the instance, one for each project.
  */
 // The constructor cannot be protected: Gradle creates no type whose only constructor is protected.

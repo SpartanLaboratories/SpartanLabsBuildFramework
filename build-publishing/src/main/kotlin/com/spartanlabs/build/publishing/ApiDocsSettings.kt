@@ -13,6 +13,9 @@ import org.gradle.api.provider.Property
 /**
  * The settings of the look of a library's API reference, which is also its javadoc jar.
  *
+ * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
+ * Gradle's providers.
+ *
  * Not for subclassing: Gradle creates the instance.
  */
 // A library could implement an interface, and a setting added later would break it.

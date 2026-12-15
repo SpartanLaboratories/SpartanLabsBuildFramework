@@ -18,6 +18,9 @@ import org.gradle.testfixtures.ProjectBuilder
  * An in-memory project, the root of a build of its own, with plugins applied by id in the order given. The plugins come
  * from the test's class path.
  *
+ * It runs on the calling thread. It creates the directory `project` under the directory given, and names `home` under
+ * it as the Gradle user home, which Gradle creates as it needs it.
+ *
  * The test JVM must not bind slf4j to logback: Gradle's own logger is what an in-memory project needs there.
  *
  * @param directory a directory of the test's own. The project's directory is `project` in it, with any files the test

@@ -49,6 +49,7 @@ class DetektConventionComponentTest {
 
     private fun Project.analyses(): Set<String> = checkDependencies().filter { it.startsWith("detekt") }.toSet()
 
+    //region the Kotlin plugin and detekt
     @JUnitTest
     fun `a module without a Kotlin plugin gets no detekt`() {
         val project = inMemoryProject(directory, PluginIds.BASE, "java-library")
@@ -73,7 +74,9 @@ class DetektConventionComponentTest {
                 assertEquals(listOf("detekt-baseline.yml"), project.configFiles())
             }
         }
+    //endregion
 
+    //region the configuration files
     @JUnitTest
     fun `the library's own file is read after the framework's`() {
         directory.resolve("project/config/detekt").mkdirs()
@@ -120,7 +123,9 @@ class DetektConventionComponentTest {
         )
         assertEquals(listOf("detekt-baseline.yml"), project.configFiles())
     }
+    //endregion
 
+    //region the analyses on check
     @JUnitTest
     fun `the analysis of each JVM compilation is on check, one added later included`() {
         val project = inMemoryProject(directory, PluginIds.KOTLIN_JVM, PluginIds.BASE)
@@ -164,4 +169,5 @@ class DetektConventionComponentTest {
             project.analyses(),
         )
     }
+    //endregion
 }

@@ -60,6 +60,7 @@ class PomComponentTest {
         return generateSequence<Throwable>(failure) { it.cause }.last().message
     }
 
+    //region the settings
     @JUnitTest
     fun `with the required settings alone the POM has the organization's defaults`() {
         val library = library()
@@ -151,7 +152,9 @@ class PomComponentTest {
             project.generatedPom().texts("organization/name", "organization/url"),
         )
     }
+    //endregion
 
+    //region the settings a POM cannot do without
     @JUnitTest
     fun `without a required setting there is no POM, and the failure names the setting`() {
         val plugins = arrayOf(PluginIds.KOTLIN_JVM, PluginIds.PUBLISHING)
@@ -195,7 +198,9 @@ class PomComponentTest {
         val named = library("named") { pomSettings.developer { it.id.set("jane"); it.name.set("Jane Doe") } }
         assertEquals("https://github.com/jane", named.generatedPom().text("developers/developer/url"))
     }
+    //endregion
 
+    //region what the script adds or sets itself
     @JUnitTest
     fun `customize adds what no setting covers, and wins over the settings`() {
         val pom = library {
@@ -304,4 +309,5 @@ class PomComponentTest {
         assertEquals(entries, added.texts("name", "description", "url"))
         assertEquals(entries, listOf(own.name, own.description, own.url).map { it.get() })
     }
+    //endregion
 }

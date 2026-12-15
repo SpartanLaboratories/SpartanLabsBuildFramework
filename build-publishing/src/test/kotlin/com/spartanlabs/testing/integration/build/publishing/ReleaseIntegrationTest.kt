@@ -130,6 +130,7 @@ class ReleaseIntegrationTest {
     private fun BuildResult.listedTasks(): Set<String> =
         output.lines().filter { it.endsWith(" SKIPPED") }.map { it.removeSuffix(" SKIPPED") }.toSet()
 
+    //region a release and an upload in one build
     @JUnitTest
     fun `an upload of the libraries beside the platform's release fails before any task runs, and names both`() {
         assertEquals(emptySet(), beside.listedTasks(), beside.output)
@@ -170,7 +171,9 @@ class ReleaseIntegrationTest {
         assertTrue(":platform:enableAutomaticMavenCentralPublishing" in tasks, snapshot.output)
         assertTrue(tasks.containsAll(listOf(":a:prepareMavenCentralPublishing", ":b:prepareMavenCentralPublishing")))
     }
+    //endregion
 
+    //region the upload's own version and repository
     @JUnitTest
     fun `an upload at a release version fails beside a release, though its publication is at a snapshot version`() {
         val premise = ":c: project 1.0, publication 1.0-SNAPSHOT, upload 1.0, repository file."
@@ -218,7 +221,9 @@ class ReleaseIntegrationTest {
             assertFalse("Project '$it' would be released" in snapshotAtCheck.output, snapshotAtCheck.output)
         }
     }
+    //endregion
 
+    //region isolated projects, and the tasks an upload creates
     @JUnitTest
     fun `with isolated projects an upload without its release fails beside another project, and a release passes`() {
         assertEquals(emptySet(), isolatedUpload.listedTasks(), isolatedUpload.output)
@@ -257,11 +262,14 @@ class ReleaseIntegrationTest {
             isolatedRoot.output,
         )
     }
+    //endregion
 
     private companion object {
         val MODULES = listOf("a", "b", "platform")
         val UPLOADS = listOf(":a:publishToMavenCentral", ":b:publishToMavenCentral")
         const val DRY_RUN = "--dry-run"
+        // Switches Gradle's isolated projects on for a nested build. Gradle names the property `unsafe` because the
+        // feature is incubating.
         const val ISOLATED = "-Dorg.gradle.unsafe.isolated-projects=true"
 
         // The library of the build of one library prints a line when Gradle creates its upload's task or its release's.
@@ -301,7 +309,9 @@ class ReleaseIntegrationTest {
         //language=kotlin
         val SNAPSHOT_AT_CHECK = LibrarySamples.SETTINGS + """
             |afterEvaluate { version = "1.0-SNAPSHOT" }
-            |""".trimMargin() + VERSIONS + """
+            |""".trimMargin() + VERSIONS +
+            //language=kotlin
+            """
             |gradle.taskGraph.whenReady { version = "1.0" }
             |""".trimMargin() + VERSIONS
     }

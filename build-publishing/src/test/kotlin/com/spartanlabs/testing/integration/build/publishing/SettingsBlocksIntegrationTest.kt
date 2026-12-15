@@ -69,14 +69,23 @@ class SettingsBlocksIntegrationTest {
     fun `a block does not open inside another`() {
         // Blocks inside another block, and the one of them that does not open there.
         val misplaced = mapOf(
+            //language=kotlin
             "pom { repository { } }" to "repository",
+            //language=kotlin
             "apiDocs { pom { } }" to "pom",
+            //language=kotlin
             "checks { repository { } }" to "repository",
+            //language=kotlin
             "pom { license { developer { } } }" to "developer",
+            //language=kotlin
             "repository { pom { } }" to "pom",
+            //language=kotlin
             "pom { developer { license { } } }" to "license",
+            //language=kotlin
             "pom { organization { developer { } } }" to "developer",
+            //language=kotlin
             "pom { customize { license { } } }" to "license",
+            //language=kotlin
             "pom { customize { developer { } } }" to "developer",
         )
         val script = misplaced.keys.joinToString("\n") { "spartanBuild { $it }" }

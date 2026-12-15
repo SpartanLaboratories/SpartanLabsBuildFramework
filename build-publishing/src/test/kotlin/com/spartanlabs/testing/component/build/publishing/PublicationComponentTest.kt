@@ -132,6 +132,8 @@ class PublicationComponentTest {
 
     @JUnitTest
     fun `no Gradle property makes an upload release, and a release waits for Central's validation`() {
+        // In the Gradle user home of the in-memory library, where a machine's own properties would be: the plugin has
+        // to ignore them.
         directory.resolve("home").apply(File::mkdirs).resolve("gradle.properties")
             .writeText("mavenCentralAutomaticPublishing=true\nmavenCentralDeploymentValidation=NONE\n")
         val project = inMemoryLibrary(directory).evaluated()
@@ -139,6 +141,7 @@ class PublicationComponentTest {
         val release = "enableAutomaticMavenCentralPublishing"
         assertFalse(release in project.dependenciesOf("publishMavenPublicationToMavenCentralRepository"))
         assertTrue(release in project.dependenciesOf("publishAndReleaseToMavenCentral"))
+        // Read by its name: the task's type, which declares the property, is internal to the Maven publish plugin.
         val validation = project.tasks.getByName(release).property("validateDeployment") as Provider<*>
         assertEquals(DeploymentValidation.VALIDATED, validation.get())
     }

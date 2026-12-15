@@ -22,25 +22,9 @@ import org.gradle.api.publish.maven.tasks.GenerateMavenPom
 import java.net.URI
 //endregion
 
-private const val LICENSE = "Apache-2.0"
-private const val LICENSE_URL = "https://www.apache.org/licenses/LICENSE-2.0.txt"
-private const val DEVELOPER = "SpaSinghOut"
-private const val DEVELOPER_NAME = "Spartak Singh"
-
+//region the publication
 /** The name the Maven publish plugin gives the library's publication. */
 private const val PUBLICATION = "maven"
-
-/** The Maven publish plugin's task that adds a module to the build's upload to Maven Central. */
-internal const val UPLOAD_TASK = "prepareMavenCentralPublishing"
-
-/** The input of [UPLOAD_TASK] that holds the version the module is uploaded at. */
-private const val UPLOAD_VERSION = "version"
-
-/** The Maven publish plugin's task that makes the build's upload to Maven Central a release. */
-internal const val RELEASE_TASK = "enableAutomaticMavenCentralPublishing"
-
-/** The repository the Maven publish plugin uploads to Maven Central through. */
-private const val REPOSITORY = "mavenCentral"
 
 /** The module's Maven publications, the ones added later included. */
 internal val Project.mavenPublications: NamedDomainObjectCollection<MavenPublication>
@@ -54,7 +38,8 @@ internal val Project.mavenPublications: NamedDomainObjectCollection<MavenPublica
  *
  * @param settings the block `pom`; it gets its defaults here.
  * @param repository the block `repository`.
- * @param isolatedProjects whether Gradle's isolated projects are on.
+ * @param isolatedProjects a provider of whether Gradle's isolated projects are on, `true` when they are; it is read
+ *   once the task graph is ready.
  */
 internal fun Project.configurePublication(
     settings: PomSettings,
@@ -77,18 +62,61 @@ internal fun Project.configurePublication(
 }
 
 /**
- * Fails the build where its upload to Maven Central could release the library without the library's own release. The
- * Maven publish plugin uploads the modules of a build as one deployment, which a release of any of them releases. The
- * module's two tasks for that upload are looked up by name, which fails where the Maven publish plugin has no task of
- * that name, and are found in the task graph by path: a task that the build does not run is not created.
+ * Creates the library's publication, `maven`: the jar, the sources jar, and the API reference as the javadoc jar. It is
+ * for a module whose script has run. Where the script has chosen the jars itself, with
+ * `mavenPublishing { configure(…) }`, the publication stays as that call has made it.
+ *
+ * @throws InvalidUserDataException when the module has a publication named `maven` that no such call has made; and,
+ *   rethrown as it is, Gradle's own, where the Maven publish plugin fails with one to make the publication while the
+ *   module had no publication of that name.
+ */
+internal fun Project.addPublication() {
+    // Also true after the script's call of `configure`. The detection below then does nothing; a publication of this
+    // name that was made in another way makes it fail.
+    val taken = PUBLICATION in extensions.getByType(PublishingExtension::class.java).publications.names
+    try {
+        extensions.getByType(MavenPublishBaseExtension::class.java)
+            .configureBasedOnAppliedPlugins(JavadocJar.Dokka(API_REFERENCE_TASK), SourcesJar.Sources())
+    } catch (failure: InvalidUserDataException) {
+        if (!taken) throw failure
+        throw InvalidUserDataException(
+            "io.github.spartanlaboratories.build.publishing creates the library's publication '$PUBLICATION', and " +
+                "the module already has one of that name. Remove that one. To choose the jars the library publishes, " +
+                "call `mavenPublishing { configure(KotlinJvm(javadocJar, sourcesJar)) }`.",
+            failure,
+        )
+    }
+}
+//endregion
+
+//region the upload to Maven Central and its release
+/** The Maven publish plugin's task that adds a module to the build's upload to Maven Central. */
+internal const val UPLOAD_TASK = "prepareMavenCentralPublishing"
+
+/** The input of [UPLOAD_TASK] that holds the version the module is uploaded at. */
+private const val UPLOAD_VERSION = "version"
+
+/** The Maven publish plugin's task that makes the build's upload to Maven Central a release. */
+internal const val RELEASE_TASK = "enableAutomaticMavenCentralPublishing"
+
+/** The repository the Maven publish plugin uploads to Maven Central through. */
+private const val REPOSITORY = "mavenCentral"
+
+/**
+ * Refuses a build that uploads the module to Maven Central without its own release where the upload could be released
+ * all the same. The Maven publish plugin uploads the modules of a build as one deployment, which a release of any of
+ * them releases. [checkUploadWithoutRelease] decides which such uploads are refused. It runs once the task graph is
+ * ready, when the script of every module has run.
  *
  * @param graph the build's tasks, before any of them runs.
  * @param isolatedProjects whether Gradle's isolated projects are on.
  * @throws InvalidUserDataException where [checkUploadWithoutRelease] fails.
  */
 private fun Project.refuseReleasingUpload(graph: TaskExecutionGraph, isolatedProjects: Boolean) {
+    // Looked up by name and found in the graph by path, so a task that the build does not run is not created.
     val upload = tasks.named(UPLOAD_TASK)
     val ownRelease = tasks.named(RELEASE_TASK)
+    // Nothing is checked where the build does not upload this module, or runs the module's own release.
     if (!graph.hasTask(absoluteProjectPath(upload.name)) || graph.hasTask(absoluteProjectPath(ownRelease.name))) return
     val repository = extensions.getByType(PublishingExtension::class.java).repositories.findByName(REPOSITORY)
     checkUploadWithoutRelease(
@@ -98,18 +126,20 @@ private fun Project.refuseReleasingUpload(graph: TaskExecutionGraph, isolatedPro
         repository = (repository as? MavenArtifactRepository)?.url,
         // With isolated projects a module may look at its own tasks alone.
         release = if (isolatedProjects) null else graph.allTasks.firstOrNull { it.name == RELEASE_TASK }?.toString(),
-        // The names of the child projects are not their state, so isolated projects allow them.
+        // With isolated projects a module cannot see the tasks of another project, so a parent (a depth above 0) or a
+        // child project makes the others hidden. The names of the child projects are not their state, so isolated
+        // projects allow them.
         othersHidden = isolatedProjects && (depth > 0 || childProjects.isNotEmpty()),
     ).getOrThrow()
 }
 
 /**
- * Checks an upload of a module to Maven Central in a build that does not release the module. The upload stays out of
- * the build's deployment only where its version is a snapshot and its repository is not a directory on this machine:
- * the Maven publish plugin chooses that repository by the project's version before the `afterEvaluate` actions of the
- * module's script run, and a version set after that changes the upload's version and not its repository. Any other
- * upload fails beside another module's release, which releases the whole deployment, and where the tasks of the build's
- * other projects are hidden from the module.
+ * Checks an upload of a module to Maven Central in a build that does not release the module. An upload at a snapshot
+ * version to a repository that is not a directory on this machine stays out of the build's deployment, and passes. Any
+ * other upload fails where another module's release is seen, since that release would release this module too, and
+ * where the tasks of the build's other projects are hidden from the module, since such a release cannot be ruled out;
+ * with neither, it passes. A failure is for the build to stop on before any of its tasks runs, so that the module is
+ * not released.
  *
  * @param module the module, as the failure names it.
  * @param version the version the upload is given; `null`, where it has none, counts as a release version.
@@ -126,6 +156,8 @@ internal fun checkUploadWithoutRelease(
     release: String?,
     othersHidden: Boolean,
 ): Result<Unit> {
+    // The Maven publish plugin chooses the repository by the project's version before the `afterEvaluate` actions of
+    // the module's script run: a version set after that changes the upload's version and not its repository.
     val outside = version?.endsWith("-SNAPSHOT") == true && repository != null && repository.scheme != "file"
     return when {
         outside -> Result.success(Unit)
@@ -146,6 +178,13 @@ internal fun checkUploadWithoutRelease(
         else -> Result.success(Unit)
     }
 }
+//endregion
+
+//region the POM
+private const val LICENSE = "Apache-2.0"
+private const val LICENSE_URL = "https://www.apache.org/licenses/LICENSE-2.0.txt"
+private const val DEVELOPER = "SpaSinghOut"
+private const val DEVELOPER_NAME = "Spartak Singh"
 
 private fun Project.setDefaults(settings: PomSettings) {
     settings.name.convention(name)
@@ -204,28 +243,4 @@ internal fun Project.nameOrganization(settings: OrganizationSettings) {
         }
     }
 }
-
-/**
- * Creates the library's publication, `maven`: the jar, the sources jar, and the API reference as the javadoc jar. It is
- * for a module whose script has run. Where the script has chosen the jars itself, with
- * `mavenPublishing { configure(…) }`, the publication stays as that call has made it.
- *
- * @throws InvalidUserDataException when the module has a publication named `maven` that no such call has made.
- */
-internal fun Project.addPublication() {
-    // Also true after the script's call of `configure`. The detection below then does nothing; a publication of this
-    // name that was made in another way makes it fail.
-    val taken = PUBLICATION in extensions.getByType(PublishingExtension::class.java).publications.names
-    try {
-        extensions.getByType(MavenPublishBaseExtension::class.java)
-            .configureBasedOnAppliedPlugins(JavadocJar.Dokka(API_REFERENCE_TASK), SourcesJar.Sources())
-    } catch (failure: InvalidUserDataException) {
-        if (!taken) throw failure
-        throw InvalidUserDataException(
-            "io.github.spartanlaboratories.build.publishing creates the library's publication '$PUBLICATION', and " +
-                "the module already has one of that name. Remove that one. To choose the jars the library publishes, " +
-                "call `mavenPublishing { configure(KotlinJvm(javadocJar, sourcesJar)) }`.",
-            failure,
-        )
-    }
-}
+//endregion

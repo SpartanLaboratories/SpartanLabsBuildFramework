@@ -55,6 +55,7 @@ internal fun Project.configureApiDocs(settings: ApiDocsSettings) {
 }
 
 private fun Project.filesIn(folder: Directory, pattern: String): Provider<List<FileSystemLocation>> =
+    // Sorted by name, so that the theme's files come in one order on every system.
     fileTree(folder) { it.include(pattern) }.elements.map { files -> files.sortedBy { it.asFile.name } }
 
 private fun requireFooter(task: DokkaGenerateTask) {

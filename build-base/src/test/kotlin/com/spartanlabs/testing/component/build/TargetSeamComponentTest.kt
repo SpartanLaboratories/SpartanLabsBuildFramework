@@ -66,6 +66,7 @@ class TargetSeamComponentTest {
         configurations.getByName(configuration).dependencies
             .map { listOfNotNull(it.group, it.name, it.version).joinToString(":") }
 
+    //region the set tasks
     @JUnitTest
     fun `each set has a task that runs its package of the given classes on the given class path`() {
         val project = projectWithSets()
@@ -112,7 +113,9 @@ class TargetSeamComponentTest {
 
         assertEquals("Cannot add task 'gatingTest' as a task with that name already exists.", failure.message)
     }
+    //endregion
 
+    //region a package setting that fails
     @JUnitTest
     fun `a package setting that is no package name fails when a set's task is created`() {
         val project = projectWithSets()
@@ -133,7 +136,9 @@ class TargetSeamComponentTest {
             assertFailsWith<IllegalStateException> { it.set("com.example.testing") }
         }
     }
+    //endregion
 
+    //region what the set tasks need
     @JUnitTest
     fun `the set tasks need the base plugin`() {
         val project = inMemoryProject(directory, "java-library")
@@ -168,4 +173,5 @@ class TargetSeamComponentTest {
 
         assertEquals("Configuration with name 'nope' not found.", failure.message)
     }
+    //endregion
 }

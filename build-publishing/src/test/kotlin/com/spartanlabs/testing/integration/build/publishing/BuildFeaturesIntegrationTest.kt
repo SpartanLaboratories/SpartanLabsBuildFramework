@@ -51,15 +51,27 @@ class BuildFeaturesIntegrationTest {
         val body = LibrarySamples.published("1.0-SNAPSHOT") + LibrarySamples.CREATED
         val modules = MODULES.associateWith { LibrarySamples.script(body) }
         val sample = SampleProject.multiProject(PluginSource.Injected, "sample", "", modules)
-            .withFile("docs/dokka/styles/theme.css", ":root { --sample: 1; }\n")
-            .withFile("docs/brand/mark.svg", """<svg xmlns="http://www.w3.org/2000/svg"/>""")
+            .withFile(
+                "docs/dokka/styles/theme.css",
+                //language=CSS
+                ":root { --sample: 1; }\n",
+            )
+            .withFile(
+                "docs/brand/mark.svg",
+                //language=XML
+                """<svg xmlns="http://www.w3.org/2000/svg"/>""",
+            )
         workspace = ProjectWorkspace.create("bf").getOrThrow()
         workspace.write(sample.withGreeter("a").withGreeter("b")).getOrThrow()
 
         val build = NestedBuild(workspace, PluginSource.Injected)
         first = build.build(*ARGUMENTS)
         second = build.build(*ARGUMENTS)
-        Files.writeString(workspace.resolve("docs/dokka/styles/added.css"), ":root { --added: 1; }\n")
+        Files.writeString(
+            workspace.resolve("docs/dokka/styles/added.css"),
+            //language=CSS
+            ":root { --added: 1; }\n",
+        )
         third = build.build(*ARGUMENTS)
     }
 
@@ -114,6 +126,8 @@ class BuildFeaturesIntegrationTest {
         val MODULES = listOf("a", "b")
         val ARGUMENTS = arrayOf(
             "publishAllPublicationsToLocalRepository", "dokkaGeneratePublicationHtml",
+            // Switches Gradle's isolated projects on for the nested build. Gradle names the property `unsafe` because
+            // the feature is incubating.
             "-Dorg.gradle.unsafe.isolated-projects=true",
         )
     }

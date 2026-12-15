@@ -144,6 +144,9 @@ class RootBuildFilesGatingTest {
     @JUnitTest
     fun `the root check depends on build-logic's check`() {
         assertTrue(
+            // `tasks.named("check") { dependsOn(gradle.includedBuild("build-logic").task(":check"))`, with any white
+            // space around its opening brace. The pattern matches the block as the script has it, so a reformatted
+            // block fails this test.
             //language=RegExp
             Regex("""tasks\.named\("check"\)\s*\{\s*dependsOn\(gradle\.includedBuild\("build-logic"\)\.task\(":check"\)\)""")
                 .containsMatchIn(readRepositoryFile("build.gradle.kts")),

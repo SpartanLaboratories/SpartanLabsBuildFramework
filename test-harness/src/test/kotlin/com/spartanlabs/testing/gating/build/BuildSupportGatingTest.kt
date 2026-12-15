@@ -57,6 +57,7 @@ class BuildSupportGatingTest {
 
     private fun workspace(): ProjectWorkspace = ProjectWorkspace.create("gate", projects.toString(), random).getOrThrow()
 
+    //region samples and nested builds
     @JUnitTest
     fun `kotlinString quotes and escapes a text`() {
         assertEquals("\"a\\\"b\\\$c\"", kotlinString("a\"b\$c"))
@@ -111,16 +112,21 @@ class BuildSupportGatingTest {
             assertEquals(listOf("help"), runner.arguments)
         }
     }
+    //endregion
 
+    //region the throwaway key
     @JUnitTest
     fun `a throwaway key is an armoured block that becomes a one-line property value`() {
+        // A SHA1PRNG seeded before its first use gives the same bytes on every run: the key's random input is fixed.
         val key = ThrowawayPgpKey.generate("gate", CREATED, SecureRandom.getInstance("SHA1PRNG").apply { setSeed(byteArrayOf(1)) })
             .getOrThrow()
 
         assertTrue(key.startsWith("-----BEGIN PGP PRIVATE KEY BLOCK-----"), key.lineSequence().first())
         assertFalse('\n' in ThrowawayPgpKey.asPropertyValue(key))
     }
+    //endregion
 
+    //region what a build writes
     @JUnitTest
     fun `module metadata parses a variant's JVM version`() {
         val file = Files.writeString(
@@ -162,6 +168,7 @@ class BuildSupportGatingTest {
         val jar = projects.resolve("sample.jar")
         ZipOutputStream(Files.newOutputStream(jar)).use { zip ->
             zip.putNextEntry(ZipEntry("a/B.class").apply { timeLocal = LocalDateTime.of(2000, 1, 1, 0, 0) })
+            // The header of a class file: the magic number 0xCAFEBABE, minor version 0 and major version 65.
             zip.write(byteArrayOf(0xCA.toByte(), 0xFE.toByte(), 0xBA.toByte(), 0xBE.toByte(), 0, 0, 0, 65))
             zip.closeEntry()
         }
@@ -185,7 +192,9 @@ class BuildSupportGatingTest {
             assertEquals(listOf("m-1.0.jar"), report.files)
         }
     }
+    //endregion
 
+    //region the repository's files
     @JUnitTest
     fun `a catalog's version is read by its key`() {
         val catalog = Files.createDirectories(projects.resolve("gradle")).resolve("libs.versions.toml")
@@ -194,6 +203,7 @@ class BuildSupportGatingTest {
 
         assertEquals("2.5.0", catalogVersion("kotlin", projects.toFile()))
     }
+    //endregion
 
     private companion object {
         val CREATED: Instant = Instant.parse("2026-01-01T00:00:00Z")
