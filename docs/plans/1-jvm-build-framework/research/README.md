@@ -462,6 +462,11 @@ rest on this organization's own repositories and rules were checked against thos
   > property it sets fails with "Circular evaluation detected". This also corrects two passages of the
   > [summary](#summary) that name `append` as the call to use, **Collection defaults** and **The opt-in marker**. See
   > [`7-jvm-library-plugin/plan.md`](../7-jvm-library-plugin/plan.md#58-the-binary-compatibility-check), section 5.8.
+- **[`settings-dsl-shape.md`](settings-dsl-shape.md), claim 10 (F3).**
+  > **Did not hold in the build, 2026-12-15 (#8 as built):** `from(…)` on a file collection that holds only its
+  > convention adds to the convention, and `setFrom(…)` and `=` replace it. The note under F3 names the other passages
+  > of that file it corrects. See
+  > [`8-publishing-plugin/plan.md`](../8-publishing-plugin/plan.md#511-the-theme-and-the-footer), section 5.11.
 
 ### Holds, with a correction that matters
 

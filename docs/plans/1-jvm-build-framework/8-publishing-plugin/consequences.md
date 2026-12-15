@@ -82,7 +82,7 @@ The four published-output checks of that section arrive with [#9][i9]. Until the
   workflow does: the gating test of the carried plugins reads it from the catalog, and the case that 2.3.0 fails is a
   test of its own ([`plan.md`](plan.md#integration-set) section 9). The state board `docs/dashboards/index.html` shows
   2.3.0 until the board tooling brings it up to date. The plan documents of the design, of [#3][i3] and of [#4][i4] name
-  2.3.0 as records of their time; the passages of the design that say what the framework carries get a dated note
+  2.3.0 as records of their time; the passages of the design that say what the framework carries have a dated note
   (below).
 - **What `./gradlew build` does now:** it also compiles `build-publishing`, runs its gating, component and deterministic
   sets through `test`, compares its public API with the dump, validates the plugin and runs detekt over its main and
@@ -90,26 +90,22 @@ The four published-output checks of that section arrive with [#9][i9]. Until the
   runs those tests again, and so does a change to `build-base`, which the module is built on, or to `build-jvm-library`,
   which its tests apply.
 - **What the nested-build sets do now:** `./gradlew integrationTest` also runs this module's 30 tests with 27 nested
-  builds, in one to two minutes. From an empty TestKit home,
-  `./gradlew integrationTest e2eTest nonfunctionalTest --continue` took 5 minutes 29 seconds in the trial builds with
-  this module's first 16 tests, and left 1,272 MiB there. Two later runs, with the 24 tests the module had at the end of
-  stage `shared-deployment`, left 1,273 MiB and took 9 minutes 28 seconds and 10 minutes 42 seconds, with the sets of
-  the other modules, unchanged since the first run, at 1.5 to 1.9 times their time in it; the eight builds of
-  `ReleaseIntegrationTest` took 6 and 8 seconds of them.
-  The "about 1.2 GB" of the README and `CONTRIBUTING.md` still holds. Their four to seven minutes on a fast
-  connection rest on the first run, since every module's set ran slower in the later ones.
+  builds. What they take, and what the command of the plugin-test job takes from an empty TestKit home with the size of
+  the home it fills, are in [`final-implementation.md`](final-implementation.md#verification).
 - **What `./gradlew dokkaGeneratePublicationHtml` does now:** it renders pages for `build-base` and `build-publishing`,
   with Dokka 2.3.1.
 - **The CI jobs** take the module with no edit to the workflow. On a hosted runner the plugin-test job took 5 minutes 32
   seconds without it, and about 7 minutes are expected with it (section 9).
-- **Earlier documents:** three of the parent's get dated notes when the build is recorded, on what this unit made no
-  longer current ([`plan.md`](plan.md#with-the-as-built-record) section 6): [`architecture.md`](../architecture.md)
-  (sections 3, 6.3, 6.5, 7.1, 8.3 and 11), [`consequences.md`](../consequences.md) (section 1, beside this unit's line
-  in section 6 and the link to its known gaps in section 9) and
-  [`research/settings-dsl-shape.md`](../research/settings-dsl-shape.md) (finding F3).
-- **Prose:** `README.md` (a section **The publishing plugin** and two sentences of **Building**), `CONTRIBUTING.md` (the
-  sections **A plugin module** and **The test harness**, the commit scope `build-publishing`) and `CHANGELOG.md` (an
-  entry under `## [Unreleased]` / `### Added`, and the harness's entry extended).
+- **Earlier documents:** four of the parent's have dated notes on what this unit made no longer current
+  ([`plan.md`](plan.md#with-the-as-built-record) section 6): [`architecture.md`](../architecture.md) (sections 3, 6.3,
+  6.5, 7.1, 8.3 and 11), [`consequences.md`](../consequences.md) (section 1, beside this unit's line in section 6
+  and the link to its known gaps in section 9), [`research/settings-dsl-shape.md`](../research/settings-dsl-shape.md)
+  (finding F3) and [`research/README.md`](../research/README.md#verification-results) (claim 10 of that finding, among
+  the claims that do not hold).
+- **Prose:** `README.md` (a section **The publishing plugin**, two sentences of **Building**, and the time and the size
+  of a first nested-build run in **Testing**), `CONTRIBUTING.md` (the sections **A plugin module** and **The test
+  harness**, the commit scope `build-publishing`, and the same two numbers in its table of commands) and `CHANGELOG.md`
+  (an entry under `## [Unreleased]` / `### Added`, and the harness's entry extended).
 
 ## 3. Adoption
 
@@ -202,6 +198,23 @@ What each unit meets:
 
 ## 5. Neighbouring issues
 
+Ten issues were opened from this unit's work. All but the eighth are for what it found outside its own scope: the first
+seven are among the issues below, the ninth is in section 6 and the last in section 7. The eighth is for one of this
+module's own tests, and is in section 8:
+
+- [SpartanLaboratories/SpartanLabsBuildFramework#33][i33]
+- [SpartanLaboratories/SpartanLabsBuildFramework#34][i34]
+- [SpartanLaboratories/SpartanLabsBuildFramework#35][i35]
+- [SpartanLaboratories/SpartanLabsBuildFramework#36][i36]
+- [SpartanLaboratories/SpartanLabsBuildFramework#37][i37]
+- [SpartanLaboratories/SpartanLabsBuildFramework#38][i38]
+- [SpartanLaboratories/SpartanLabsBuildFramework#39][i39]
+- [SpartanLaboratories/SpartanLabsBuildFramework#40][i40]
+- [SpartanLaboratories/.github#31][g31]
+- [SpartanLaboratories/.github#32][g32]
+
+The issues that bear on this unit:
+
 - **[#15][i15]**, open: the multiplatform library plugin. The refusal of a multiplatform module becomes support there.
   The Maven publish plugin's detection knows that kind already. The versions Dokka reads at come from the Kotlin/JVM
   plugin's options alone, so they need the multiplatform plugin's beside them. Its module takes `build-base` as `api`
@@ -235,10 +248,27 @@ What each unit meets:
   library's own with that plugin's marker alone does not compile `spartanBuild { }`: "Unresolved reference 'javaFloor'".
   With this plugin's marker beside it, it does. The issue asks for the scope this module has, with the gating test that
   names it. This unit does not touch `build-jvm-library`'s script.
+- **[#35][i35]**, open: the gating sets of `build-base` and `build-jvm-library` check the build's metadata alone, so
+  `gatingTest` passes where a change breaks what either plugin does to a project. The issue asks for one test in each
+  that applies the plugin to an in-memory project, as this module's `PluginAppliesGatingTest` does (section 7).
 - **[#36][i36]**, open: the framework's own publication. `buildframework.publication.gradle.kts` calls
   `publishToMavenCentral()` without its arguments, so a Gradle property such as `mavenCentralAutomaticPublishing=true`
   makes an upload of the framework's modules a release. The issue asks for the two arguments this plugin gives, in
   `build-logic`. This unit changes nothing there.
+- **[#37][i37]**, open: with Gradle's isolated projects the JVM library plugin fails in a root project that has any
+  project below it, through the binary-compatibility validator ([#19][i19] above). Section 2 of [#7's
+  plan](../7-jvm-library-plugin/plan.md#2-current-state) says that such a library works, which holds only with isolated
+  projects off. The issue asks for the limit to be stated, or for the plugin to fail early with a message of its own.
+  The integration test of a root library with a child project here applies the Kotlin plugin alone for that reason.
+- **[#38][i38]**, open: the tests of the harness's `inMemoryProject` are in `build-base`, since the harness's own test
+  JVMs bind logback and Gradle's `ProjectBuilder` cannot run there. The issue asks for a test JVM of the harness without
+  logback, and the two classes moved into it (section 7).
+- **[#39][i39]**, open: the framework's own publication again, as a question of design.
+  `buildframework.publication.gradle.kts` makes a publication for a Gradle plugin module, with Dokka's output as its
+  javadoc jar and a sources jar, and for a version catalog; a module with neither plugin has none. The three published
+  modules are Gradle plugin modules, and no other module of the build applies the convention. The issue asks whether the
+  convention should give a Kotlin/JVM module that is not a Gradle plugin a publication with the same two jars, for when
+  the build first has one. Nothing published today is affected, and this unit changes nothing there.
 - **[KotlinBottools#65][kb65]**, open: that library's test-fixtures variants kept out of its publication. The plugin
   publishes them where `java-test-fixtures` is applied, as the Maven publish plugin does.
 
@@ -269,14 +299,17 @@ file](../6-base-plugin/consequences.md) and [#7's file](../7-jvm-library-plugin/
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
 | The plan's P2 and P3 settled on a hosted runner (section 9) | The pull request's first run, before the merge | The outcome of each, and a fix, or the plugin-test job split by test set, where one fails |
-| The plugin taken from a repository, the root scripts that pass and the ones that fail, a convention plugin of a library's own, and the refusal of a Dokka that does not see the Kotlin plugin | [#12][i12] | All of them under test (the plan's P1), the refusal with the root script that reaches it (section 4) |
+| The plugin taken from a repository, the root scripts that pass and the ones that fail, a convention plugin of a library's own, the refusal of a Dokka that does not see the Kotlin plugin, and a module in a build that has no Kotlin Gradle plugin | [#12][i12] | All of them under test (the plan's P1), the refusal with the root script that reaches it (section 4), and the module refused with the plugin's own message (section 8) |
 | Three rules in the README's account of how a library applies the framework: the three required values; a root script that names this plugin or Dokka names both plugins, with `apply false`; and a library drops its own two calls of the Maven publish plugin, and that plugin's id | [#14][i14] | A library author who reads them before a build fails |
 | The names of the settings, looked at once more before they freeze | [#14][i14] | `repository.defaultBranch` also takes a tag or a commit, which its name does not say, and the name of the block `checks` once [#9][i9] has filled it |
 | The framework's own POMs in the forms the plugin writes (section 5) | [#33][i33], before the first release ([#14][i14]), since a published POM cannot change | The framework's modules described as the libraries it publishes are. `PublicationConventionComponentTest` holds the old forms and changes with them |
 | `build-base` in compile scope in `build-jvm-library` too (section 5) | [#34][i34], before the first release ([#14][i14]), which freezes the scopes | A convention plugin that has the JVM library plugin's marker alone compiles `spartanBuild { }` |
 | The framework's own publication given both arguments of `publishToMavenCentral` (section 5) | [#36][i36], before the first release ([#14][i14]), since a release cannot be undone | An upload of the framework's modules that no Gradle property makes a release |
 | A gating test that applies the plugin, in `build-base` and in `build-jvm-library`, whose gating sets check the build's metadata alone | [#35][i35] | A change that breaks either plugin fails in the set that runs before a commit, as in this module, whose `PluginAppliesGatingTest` evaluates a library with the plugin |
-| The tests of the harness's `inMemoryProject`, `InMemoryProjectsComponentTest` and `InMemoryProjectsGatingTest`, moved from `build-base` to `test-harness` | `test-harness`, in a change that gives its tests a JVM without logback, where an in-memory project runs | The helper's tests in the module that holds the helper, and `build-base`'s tests of its own plugin alone |
+| The tests of the harness's `inMemoryProject`, `InMemoryProjectsComponentTest` and `InMemoryProjectsGatingTest`, moved from `build-base` to `test-harness` | [#38][i38], which gives the harness's tests a JVM without logback, where an in-memory project runs | The helper's tests in the module that holds the helper, and `build-base`'s tests of its own plugin alone |
+| Whether the framework's own publication convention gives a Kotlin/JVM module that is not a Gradle plugin a publication, with Dokka's output as its javadoc jar and a sources jar, as the plugin modules have (section 5) | [#39][i39] | The convention's answer for such a module, for when the build first has one: a publication like the plugin modules', or none, as today |
+| `BuildFeaturesIntegrationTest`, `a build that does not upload to Maven Central creates neither task of the upload`, which fails at times (section 8): the cause found, and the test made to observe the creation of the tasks in a way that cannot be lost | [#40][i40] | An integration set of the module that does not fail at times, and a failure of that test that says something of the plugin's tasks |
+| Whether a module that is not published belongs in the root API reference: R-104 says to aggregate the modules of a multi-module build at the root, and not whether one that is not published is among them | [SpartanLaboratories/.github#32][g32], in the organization's rules | The rule stated for a module that is not published, and the root API reference of this build, which holds the three published modules and leaves out `test-harness`, as it did before this unit, shown to follow it or brought in line with it |
 | The release process for a module without `coordinates(…)`, and R-104's lines on a module | The organization's rules, before and with the first library that moves (the parent's [section 5](../consequences.md#5-the-organizations-rules-and-documents)) | A library that moves is recognised as published, and the rule names this plugin |
 | The first real upload to Maven Central, as an exploratory step: `publishToMavenCentral`, Central's validation of the deployment, which is then dropped, and `publishAndReleaseToMavenCentral` | The first library that moves, after the first release ([#14][i14]) | The outcome of the plan's P4: Central's answer to a publication of this plugin, and a fix in a release of the framework where it refuses one |
 
@@ -331,6 +364,11 @@ The other follow-ups of [`plan.md`](plan.md#follow-ups) section 13 are the skip 
   Copyright", and `description = ""` gives the POM an empty `<description/>`.
 - **A root script that names this plugin alone fails with detekt's message,** "Failed to apply plugin class
   'dev.detekt.gradle.plugin.DetektBasePlugin'.", which does not say that the Kotlin plugin is missing there.
+- **No test runs the plugin in a build that has no Kotlin Gradle plugin.** The plugin keeps its one use of that
+  plugin's types in `KotlinVersions`, a class of its own, so that it runs in such a build and refuses the module, which
+  has no Kotlin JVM plugin, with its own message. That it does is not shown: the module's test JVMs and its nested
+  builds all have the Kotlin Gradle plugin on their class path. A build from a repository can show it ([#12][i12],
+  section 7).
 - **A release can be published unsigned where a script asks for it.** `signing { isRequired = false }` takes the
   requirement away, and a repository other than Maven Central may take the files.
 - **With Gradle's isolated projects an upload without the release fails in a build of more than one project,** also
@@ -340,6 +378,9 @@ The other follow-ups of [`plan.md`](plan.md#follow-ups) section 13 are the skip 
 - **A release of the library also releases a module of the build that the Maven publish plugin's own uploads without
   its release.** The deployment is one for the build, and only a module with this plugin refuses an upload beside a
   release ([`plan.md`](plan.md#57-the-publication) section 5.7).
+- **On a hit of the configuration cache the check of an upload without its release does not run again.** The build
+  takes its task graph from the stored entry, which the check let through when the entry was stored. No change has been
+  found that alters what the check decides and still lets a build reuse that entry, and none is under test.
 - **Only a repository on GitHub has a setting.** A library elsewhere sets the POM's address, its SCM entries and Dokka's
   source link in Gradle's and Dokka's own blocks.
 - **In a Groovy script a block opens inside another.** No marker binds Groovy, which looks a name up in the blocks
@@ -348,6 +389,11 @@ The other follow-ups of [`plan.md`](plan.md#follow-ups) section 13 are the skip 
   Gradle's there: `license { … }` inside `customize` adds a licence to the POM ([`plan.md`](plan.md#2-current-state)
   section 2). GitHub's code search finds a Groovy build script in one repository of the organizations,
   `SpartanLaboratories/BotTools`, whose default branch was last changed in 2022.
+- **`BuildFeaturesIntegrationTest`, `a build that does not upload to Maven Central creates neither task of the upload`,
+  fails at times.** Its first assertion is its premise: the lines that the libraries' scripts print as Gradle creates
+  the publishing tasks of the class's first build. That build has run its tasks without printing any of them, and the
+  test then fails ([`final-implementation.md`](final-implementation.md#verification)). What keeps the lines out of the
+  build's output is not known ([#40][i40], section 7). A failure on that assertion says nothing of the plugin's tasks.
 
 ## 9. The plan's assumptions
 
@@ -363,7 +409,7 @@ same branch.
 |---|---|
 | P1: taken from a repository, the plugin behaves as it does from the class path of its own tests | It held in trial builds from a file repository, of libraries of one module and of two, and of one with a convention plugin of its own ([`plan.md`](plan.md#2-current-state) section 2) |
 | P2: the module's tests pass on Linux | They pass on Windows |
-| P3: the plugin-test job stays under 15 minutes with this module's set | About 7 minutes are expected. The job took 5 minutes 32 seconds without it, and the set took 71 seconds of the same command on the machine of the trial builds with its first 16 tests, and about 2 minutes 20 seconds with all 24, in two runs where every set ran slower |
+| P3: the plugin-test job stays under 15 minutes with this module's set | About 7 minutes are expected. The job took 5 minutes 32 seconds without it on a hosted runner. What the module's set and the job's command take on one machine is in [`final-implementation.md`](final-implementation.md#verification) |
 | P4: Maven Central accepts a library's publication as this plugin makes it | A release made with a throwaway key has the five files with their signatures, and its POM has every entry that Maven Central requires |
 | P5: GitHub keeps answering `blob/HEAD/<path>` with the default branch's file | It does today, without a redirect. GitHub does not document it ([the research's second question](research/README.md#2-where-the-source-links-point)) |
 
@@ -403,4 +449,10 @@ is in [`plan.md`](plan.md#3-assumptions) section 3.
 [i34]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/34
 [i35]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/35
 [i36]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/36
+[i37]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/37
+[i38]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/38
+[i39]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/39
+[i40]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/40
+[g31]: https://github.com/SpartanLaboratories/.github/issues/31
+[g32]: https://github.com/SpartanLaboratories/.github/issues/32
 [kb65]: https://github.com/SpartanLaboratories/KotlinBottools/issues/65

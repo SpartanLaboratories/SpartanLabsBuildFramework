@@ -184,7 +184,9 @@ both; a build that compiles or runs the tests makes neither.
   build uploads all its modules as one deployment, which a release of any module releases whole, so a build that
   releases another module and uploads the library without its release fails before any task runs. With Gradle's
   isolated projects the plugin cannot see another module's tasks, so there an upload without the release fails in any
-  build of more than one project. A `-SNAPSHOT` version is not part of the deployment.
+  build of more than one project. An upload at a `-SNAPSHOT` version goes to Central's repository of snapshots and is
+  not part of the deployment, as long as the version is set before the script's `afterEvaluate` actions run: the Maven
+  publish plugin chooses the repository by the version then, and a version set later is uploaded with the deployment.
 - **The signing key and the account** are no settings. They are the Gradle properties `signingInMemoryKey` and
   `signingInMemoryKeyPassword`, and `mavenCentralUsername` and `mavenCentralPassword`, in the user's Gradle home or as
   `ORG_GRADLE_PROJECT_…` variables. Without a key a `-SNAPSHOT` version is published unsigned, and publishing any other
@@ -193,8 +195,9 @@ both; a build that compiles or runs the tests makes neither.
   public declaration without KDoc or for a link that leads nowhere. Dokka reads the sources at the Kotlin versions the
   library compiles at, which the JVM library plugin takes from `spartanBuild`. Dokka reads Java's own classes from the
   JDK that runs Gradle, not from the toolchain, and reports a type that JDK does not have as unresolved: a library that
-  uses the API of Java 21 needs Gradle on a JDK 21 or newer. Each declaration links to its source on GitHub. A link to
-  a branch shows the branch as it is when the reader follows it, where the line may have moved since the release.
+  uses the API of Java 21 needs Gradle on a JDK 21 or newer. Each declaration links to its source on GitHub, except in a
+  module whose sources are outside the settings directory, which has no links. A link to a branch shows the branch as it
+  is when the reader follows it, where the line may have moved since the release.
 - **What a script can still set.** A value that a script sets in Dokka's `dokka { }`, or on a POM in Gradle's
   `publishing { }` or in `mavenPublishing { pom { } }`, wins over the setting. Only a licence or a developer added there
   comes beside the one of the settings, not in its place. What the POM's settings do not cover goes in `customize`:
@@ -256,10 +259,10 @@ build and read what it produced. It is never published. The tests that start nes
 
     ./gradlew integrationTest e2eTest nonfunctionalTest
 
-runs them. The first run downloads what the nested builds need, about 1.2 GB, into `build/testkit/home`, so it needs the
-network; on a fast connection it takes four to seven minutes. A nested build runs on the JVM that runs the test, which
-Gradle starts on the JDK 21 toolchain; started from an IDE on another JDK, the test fails with Gradle's "no matching
-toolchains" message.
+runs them. The first run downloads what the nested builds need, about 1.3 GB, into `build/testkit/home`, so it needs the
+network; on a fast connection it takes five and a half to eleven minutes. A nested build runs on the JVM that runs the
+test, which Gradle starts on the JDK 21 toolchain; started from an IDE on another JDK, the test fails with Gradle's "no
+matching toolchains" message.
 
 ## Continuous integration
 

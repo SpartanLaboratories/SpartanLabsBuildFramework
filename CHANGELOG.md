@@ -33,7 +33,9 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   settings `spartanBuild` with their defaults; the JDK toolchain; detekt, which comes with the module's Kotlin plugin,
   reads the framework's configuration under the library's own and has the type-resolving analysis of each JVM
   compilation on `check`; and, for the plugins that bring a Kotlin target, a task per named test set, the test
-  dependencies and the framework's version, behind the opt-in marker `ExperimentalSpartanBuildApi`.
+  dependencies and the framework's version, behind the opt-in marker `ExperimentalSpartanBuildApi`; and the DSL marker
+  `SpartanBuildDsl`, on the settings and on a type, so that inside a block a script reaches no setting of the blocks
+  around it.
 - `build-jvm-library`, the JVM library plugin `io.github.spartanlaboratories.build.jvm-library` (package
   `com.spartanlabs.build.jvm`): it applies the base plugin, `java-library`, the Kotlin JVM plugin and the
   binary-compatibility validator; compiles Kotlin and Java for the Java floor of `spartanBuild`, and Kotlin at its

@@ -22,6 +22,9 @@ Everything below is new on Maven Central, under `io.github.spartanlaboratories`,
 | `build-catalog` | framework | A version catalog, `toml` packaging and no jars: the versions the conventions use and the three plugins at the release version, under aliases that are Stable Core. |
 | `markers-core`, with `markers-core-jvm` | markers | `@SupportedExtension` in `com.spartanlabs.annotation`: Java 11 class files, language and API version 2.3, a dependency on the standard library 2.3.0. The root POM depends on `markers-core-jvm`, so a consumer that reads only the POM resolves the classes. |
 
+> **Corrected 2026-12-15 (#8 as built):** `build-publishing` brings Dokka 2.3.1 and not 2.3.0, and so does the move of
+> MyGameTools in section 3. See [`architecture.md`](architecture.md#3-assumptions), section 3.
+
 **Every plugin module** is Java 17 bytecode with Kotlin metadata that Gradle 9.7.1's script compiler reads. It is built
 and tested on Gradle 9.7.1, later 9.x releases are meant to work, and no plugin refuses a newer Gradle. A build that
 mixes framework versions fails with one clear message
@@ -137,6 +140,9 @@ section 4.
 Unit 5 `jvm-library-plugin`, as built:
 [`7-jvm-library-plugin/consequences.md`](7-jvm-library-plugin/consequences.md#4-sibling-units), section 4.
 
+Unit 6 `publishing-plugin`, as built:
+[`8-publishing-plugin/consequences.md`](8-publishing-plugin/consequences.md#4-sibling-units), section 4.
+
 What each unit gives the units after it, beyond the scope and blockers
 [`architecture.md`](architecture.md#11-decomposition) section 11 lists:
 
@@ -215,7 +221,8 @@ Named in [`architecture.md`](architecture.md#4-non-goals) section 4; none is par
 The known gaps of what is built are in section 8 of each landed unit's own file:
 [`3-repository-build`](3-repository-build/consequences.md#8-known-gaps),
 [`4-test-harness`](4-test-harness/consequences.md#8-known-gaps), [`5-ci`](5-ci/consequences.md#8-known-gaps),
-[`6-base-plugin`](6-base-plugin/consequences.md#8-known-gaps) and
-[`7-jvm-library-plugin`](7-jvm-library-plugin/consequences.md#8-known-gaps). What the design could not establish is in
+[`6-base-plugin`](6-base-plugin/consequences.md#8-known-gaps),
+[`7-jvm-library-plugin`](7-jvm-library-plugin/consequences.md#8-known-gaps) and
+[`8-publishing-plugin`](8-publishing-plugin/consequences.md#8-known-gaps). What the design could not establish is in
 its assumptions ([`architecture.md`](architecture.md#3-assumptions) section 3), each proved or disproved by the tests of
 the unit the table names, with what changes if it is false.

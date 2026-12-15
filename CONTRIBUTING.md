@@ -24,7 +24,7 @@ download.
 | `./gradlew dokkaGeneratePublicationHtml` | the API reference, aggregated at the root; not part of `check` |
 | `./gradlew apiDump` | writes each plugin module's public API into its `api/` directory; a change to the API comes with its new dump |
 | `./gradlew <set>Test` | one test set, for example `componentTest`, in each module that declares it |
-| `./gradlew integrationTest e2eTest nonfunctionalTest` | the sets that start nested builds, in each module that declares one; not on `check`; the first run downloads about 1.2 GB into `build/testkit/home`, needs the network, Maven Central and the Gradle Plugin Portal, and takes four to seven minutes on a fast connection |
+| `./gradlew integrationTest e2eTest nonfunctionalTest` | the sets that start nested builds, in each module that declares one; not on `check`; the first run downloads about 1.3 GB into `build/testkit/home`, needs the network, Maven Central and the Gradle Plugin Portal, and takes five and a half to eleven minutes on a fast connection |
 | `./gradlew :test-harness:test` | the harness's own gating, component and deterministic tests, which `build` also runs |
 
 The root project has a task for each of the three sets that start nested builds. It runs nothing itself: it keeps the
