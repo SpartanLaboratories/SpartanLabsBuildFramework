@@ -2,8 +2,8 @@ package com.spartanlabs.testing.component.build.jvm
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.testing.support.build.inMemoryProject
 import com.spartanlabs.testing.support.jvm.PluginIds
-import com.spartanlabs.testing.support.jvm.inMemoryProject
 import com.spartanlabs.testing.support.jvm.spartanBuild
 //endregion
 
@@ -38,7 +38,7 @@ class AppliedPluginsComponentTest {
 
     @JUnitTest
     fun `the plugin brings the base plugin, the Kotlin plugin, the validator and detekt`() {
-        val project = inMemoryProject(directory)
+        val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY)
 
         assertEquals(brought, brought.filter(project.pluginManager::hasPlugin))
     }

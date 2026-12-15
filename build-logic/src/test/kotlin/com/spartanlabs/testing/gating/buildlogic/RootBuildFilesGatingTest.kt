@@ -90,7 +90,7 @@ class RootBuildFilesGatingTest {
         val settings = readRepositoryFile("settings.gradle.kts")
 
         assertEquals(
-            listOf("build-base", "build-jvm-library", "test-harness"),
+            listOf("build-base", "build-jvm-library", "build-publishing", "test-harness"),
             // The parenthesis follows `include` at once, so an includeBuild(...) is not a match.
             //language=RegExp
             Regex("""include\("([^"]+)"\)""").findAll(settings).map { it.groupValues[1] }.toList(),
@@ -144,6 +144,9 @@ class RootBuildFilesGatingTest {
     @JUnitTest
     fun `the root check depends on build-logic's check`() {
         assertTrue(
+            // `tasks.named("check") { dependsOn(gradle.includedBuild("build-logic").task(":check"))`, with any white
+            // space around its opening brace. The pattern matches the block as the script has it, so a reformatted
+            // block fails this test.
             //language=RegExp
             Regex("""tasks\.named\("check"\)\s*\{\s*dependsOn\(gradle\.includedBuild\("build-logic"\)\.task\(":check"\)\)""")
                 .containsMatchIn(readRepositoryFile("build.gradle.kts")),
@@ -178,7 +181,7 @@ class RootBuildFilesGatingTest {
     @JUnitTest
     fun `the root Dokka aggregate has each published Kotlin module`() {
         assertEquals(
-            listOf(":build-base", ":build-jvm-library"),
+            listOf(":build-base", ":build-jvm-library", ":build-publishing"),
             //language=RegExp
             Regex("""dokka\(project\("([^"]+)"\)\)""").findAll(readRepositoryFile("build.gradle.kts"))
                 .map { it.groupValues[1] }.toList(),

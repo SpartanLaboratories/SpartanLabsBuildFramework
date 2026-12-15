@@ -2,8 +2,8 @@ package com.spartanlabs.testing.component.build.jvm
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.testing.support.build.inMemoryProject
 import com.spartanlabs.testing.support.jvm.PluginIds
-import com.spartanlabs.testing.support.jvm.inMemoryProject
 import com.spartanlabs.testing.support.jvm.spartanBuild
 //endregion
 
@@ -80,7 +80,7 @@ class CompilerSettingsComponentTest {
     //region the defaults and the settings
     @JUnitTest
     fun `a library that sets nothing compiles Kotlin 2_5 for Java 11 in explicit API mode`() {
-        val project = inMemoryProject(directory)
+        val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY)
 
         project.assertCompilers(KotlinVersion.KOTLIN_2_5, null, JvmTarget.JVM_11)
         assertEquals(ExplicitApiMode.Strict, project.kotlin.explicitApi)
@@ -88,7 +88,7 @@ class CompilerSettingsComponentTest {
 
     @JUnitTest
     fun `settings made after the plugin is applied reach both compilers`() {
-        val project = inMemoryProject(directory)
+        val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY)
 
         with(project.spartanBuild) {
             javaFloor.set(17)
@@ -101,7 +101,7 @@ class CompilerSettingsComponentTest {
 
     @JUnitTest
     fun `the newest release the Kotlin plugin knows reaches both compilers as the floor`() {
-        val project = inMemoryProject(directory)
+        val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY)
         val newest = JvmTarget.entries.last()
 
         project.spartanBuild.javaFloor.set(newest.target.toInt())
@@ -122,7 +122,7 @@ class CompilerSettingsComponentTest {
 
     @JUnitTest
     fun `what a script sets in Kotlin's own block wins, after the plugin is applied or before`() {
-        val after = inMemoryProject(directory.resolve("after"))
+        val after = inMemoryProject(directory.resolve("after"), PluginIds.JVM_LIBRARY)
         after.kotlin.setOwnValues()
         val before = inMemoryProject(directory.resolve("before"), PluginIds.KOTLIN_JVM)
         before.kotlin.setOwnValues()
@@ -136,7 +136,7 @@ class CompilerSettingsComponentTest {
 
     @JUnitTest
     fun `jvmTarget set on Kotlin's target alone moves both compilers`() {
-        val project = inMemoryProject(directory)
+        val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY)
 
         project.kotlin.target.compilerOptions.jvmTarget.set(JvmTarget.JVM_17)
 
@@ -155,7 +155,7 @@ class CompilerSettingsComponentTest {
 
     @JUnitTest
     fun `jvmTarget of Java 8 in Kotlin's own block gives the Java releases 8`() {
-        val project = inMemoryProject(directory)
+        val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY)
 
         // Kotlin writes this one release with a dot: "1.8".
         project.kotlin.compilerOptions.jvmTarget.set(JvmTarget.JVM_1_8)
@@ -172,7 +172,7 @@ class CompilerSettingsComponentTest {
         )
 
         settings.forEachIndexed { index, set ->
-            val project = inMemoryProject(directory.resolve("$index"))
+            val project = inMemoryProject(directory.resolve("$index"), PluginIds.JVM_LIBRARY)
 
             set(project)
 
@@ -182,7 +182,7 @@ class CompilerSettingsComponentTest {
 
     @JUnitTest
     fun `an API version that is set stays, also beside a language version of Kotlin's own block`() {
-        val project = inMemoryProject(directory)
+        val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY)
 
         with(project.spartanBuild) {
             kotlinLanguageVersion.set("2.4")
@@ -203,7 +203,7 @@ class CompilerSettingsComponentTest {
         )
 
         changes.forEachIndexed { index, change ->
-            val project = inMemoryProject(directory.resolve("$index"))
+            val project = inMemoryProject(directory.resolve("$index"), PluginIds.JVM_LIBRARY)
 
             change(project)
 
@@ -217,7 +217,7 @@ class CompilerSettingsComponentTest {
     //region Java's own block and single source sets
     @JUnitTest
     fun `Java's own compatibility settings leave the Java releases at the floor`() {
-        val project = inMemoryProject(directory)
+        val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY)
 
         with(project.extensions.getByType(JavaPluginExtension::class.java)) {
             sourceCompatibility = JavaVersion.VERSION_17
@@ -229,7 +229,7 @@ class CompilerSettingsComponentTest {
 
     @JUnitTest
     fun `a source set a script adds later compiles Kotlin and Java for the floor`() {
-        val project = inMemoryProject(directory)
+        val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY)
 
         val added = project.extensions.getByType(JavaPluginExtension::class.java).sourceSets.create("added")
 
@@ -257,7 +257,7 @@ class CompilerSettingsComponentTest {
 
     @JUnitTest
     fun `a release set on both compile tasks of a source set holds for that source set alone`() {
-        val project = inMemoryProject(directory)
+        val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY)
 
         project.releaseTestsFor17()
 
@@ -278,7 +278,7 @@ class CompilerSettingsComponentTest {
     //region values that are not valid
     @JUnitTest
     fun `a floor that is not valid fails both compilers, and the failure names the setting`() {
-        val project = inMemoryProject(directory)
+        val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY)
 
         project.spartanBuild.javaFloor.set(8)
 
@@ -292,7 +292,7 @@ class CompilerSettingsComponentTest {
 
     @JUnitTest
     fun `a language version that is not valid fails under its own name, and the API version stays unset`() {
-        val project = inMemoryProject(directory)
+        val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY)
 
         project.spartanBuild.kotlinLanguageVersion.set("2.5.0")
 
@@ -302,7 +302,7 @@ class CompilerSettingsComponentTest {
 
     @JUnitTest
     fun `an API version that is not valid fails, and the failure names the setting`() {
-        val project = inMemoryProject(directory)
+        val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY)
 
         project.spartanBuild.kotlinApiVersion.set("2.5.0")
 

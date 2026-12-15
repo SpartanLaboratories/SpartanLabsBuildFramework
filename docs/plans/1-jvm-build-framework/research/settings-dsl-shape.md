@@ -103,6 +103,11 @@ and [2.0.0-alpha.7](https://github.com/detekt/detekt/blob/v2.0.0-alpha.7/detekt-
 - `ConfigurableFileCollection.convention` is "the convention (default value) to be used when resolving this file collection, if no
   source paths are explicitly defined", so `from(...)` on it replaces the default instead of adding to it. A theme whose default
   is one logo and whose library wants two names both explicitly.
+  > **Did not hold in the build, 2026-12-15 (#8 as built):** `from(…)` on a file collection that holds only its
+  > convention adds to the convention: Gradle first makes the convention's files the collection's own. `setFrom(…)` and
+  > `=` replace them. This also corrects the heading of this finding, the pitfall **Property-semantics differences** and
+  > claim 10 of the load-bearing claims. See
+  > [`8-publishing-plugin/plan.md`](../8-publishing-plugin/plan.md#511-the-theme-and-the-footer), section 5.11.
 - The two behave differently and must be documented per setting.
 
 Sources: [`AbstractCollectionProperty` at v9.7.1](https://github.com/gradle/gradle/blob/v9.7.1/platforms/core-configuration/model-core/src/main/java/org/gradle/api/internal/provider/AbstractCollectionProperty.java),

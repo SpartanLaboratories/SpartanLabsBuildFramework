@@ -1,0 +1,43 @@
+public abstract class com/spartanlabs/build/publishing/ApiDocsSettings {
+	public abstract fun getAssets ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getFooter ()Lorg/gradle/api/provider/Property;
+	public abstract fun getStyleSheets ()Lorg/gradle/api/file/ConfigurableFileCollection;
+}
+
+public abstract class com/spartanlabs/build/publishing/ChecksSettings {
+}
+
+public abstract class com/spartanlabs/build/publishing/DeveloperSettings {
+	public abstract fun getId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getUrl ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class com/spartanlabs/build/publishing/LicenseSettings {
+	public abstract fun getName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getUrl ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class com/spartanlabs/build/publishing/OrganizationSettings {
+	public abstract fun getName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getUrl ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class com/spartanlabs/build/publishing/PomSettings {
+	public final fun customize (Lorg/gradle/api/Action;)V
+	public final fun developer (Lorg/gradle/api/Action;)V
+	public abstract fun getDescription ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDeveloper ()Lcom/spartanlabs/build/publishing/DeveloperSettings;
+	public abstract fun getInceptionYear ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLicense ()Lcom/spartanlabs/build/publishing/LicenseSettings;
+	public abstract fun getName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOrganization ()Lcom/spartanlabs/build/publishing/OrganizationSettings;
+	public final fun license (Lorg/gradle/api/Action;)V
+	public final fun organization (Lorg/gradle/api/Action;)V
+}
+
+public abstract class com/spartanlabs/build/publishing/RepositorySettings {
+	public abstract fun getDefaultBranch ()Lorg/gradle/api/provider/Property;
+	public abstract fun getUrl ()Lorg/gradle/api/provider/Property;
+}
+

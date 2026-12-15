@@ -1,0 +1,82 @@
+package com.spartanlabs.build.publishing
+
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
+import com.spartanlabs.build.ExperimentalSpartanBuildApi
+import com.spartanlabs.build.SpartanBuildExtension
+import com.spartanlabs.build.SpartanBuildFramework
+//endregion
+
+//region 2. Intended Function
+import javax.inject.Inject
+import org.gradle.api.Plugin
+import org.gradle.api.Project
+import org.gradle.api.configuration.BuildFeatures
+import org.gradle.api.plugins.ExtensionAware
+//endregion
+
+/**
+ * The publishing plugin, `io.github.spartanlaboratories.build.publishing`: publishes a Kotlin/JVM library to Maven
+ * Central, with its sources and its API reference. It applies the base plugin, Dokka and
+ * `com.vanniktech.maven.publish.base`, adds the blocks `repository`, `pom`, `apiDocs` and `checks` to `spartanBuild`,
+ * fills the POM and the API reference from them, signs every publication, and makes `check` generate the POM and the
+ * API reference.
+ *
+ * It reads no setting while it is applied, and the Kotlin plugin may come before it or after it. A value that a script
+ * sets on Dokka or on a publication's POM itself wins. The publication `maven` is the plugin's, and a script chooses
+ * its jars with `mavenPublishing { configure(…) }`.
+ *
+ * A module that is not a Kotlin/JVM library, and one whose script makes a publication `maven` in another way, fails
+ * with an `InvalidUserDataException` once its script has run. Beside a `build-base` of another framework version the
+ * plugin fails when it is applied, with an `InvalidUserDataException` that names both versions. A build whose upload to
+ * Maven Central could release the library without its own `publishAndReleaseToMavenCentral` fails with one before any
+ * task runs.
+ *
+ * @param features Gradle's build features; the plugin reads whether isolated projects are on.
+ */
+// SpartanBuildFramework.version is experimental API; the plugin reads it to refuse a build-base of another version,
+// whose API could differ from the one this plugin was built against.
+@OptIn(ExperimentalSpartanBuildApi::class)
+internal class BuildPublishingPlugin @Inject constructor(private val features: BuildFeatures) : Plugin<Project> {
+    override fun apply(target: Project) {
+        // Comes first: a build-base of another version may lack what the rest of this class calls.
+        checkFrameworkVersion(SpartanBuildFramework.version).getOrThrow()
+
+        APPLIED_PLUGINS.forEach(target.pluginManager::apply)
+        val settings = target.extensions.getByType(SpartanBuildExtension::class.java)
+        val blocks = (settings as ExtensionAware).extensions
+        val repository = blocks.create("repository", RepositorySettings::class.java)
+        val pom = blocks.create("pom", PomSettings::class.java, target.mavenPublications)
+        val apiDocs = blocks.create("apiDocs", ApiDocsSettings::class.java)
+        blocks.create("checks", ChecksSettings::class.java)
+        repository.defaultBranch.convention(DEFAULT_BRANCH)
+
+        target.configurePublication(pom, repository, features.isolatedProjects.active)
+        target.configureApiDocs(apiDocs)
+        // One action, whose first step stops the others: Gradle runs each action even when an earlier one has failed,
+        // and a module of another kind is to fail with one error.
+        target.afterEvaluate { project ->
+            project.requireSupportedModule()
+            project.addPublication()
+            // These two ask whether a setting has a value. Gradle runs an action added here after every one the script
+            // has added, so a value set there counts too.
+            project.afterEvaluate {
+                it.linkSources(repository)
+                it.nameOrganization(pom.organization)
+            }
+        }
+        target.logger.info("spartanBuild: publishing plugin {} applied in {}", BuildVersions.FRAMEWORK, target.path)
+    }
+
+    private companion object {
+        /** The ids of the plugins a library gets from this one. */
+        val APPLIED_PLUGINS = listOf(
+            "io.github.spartanlaboratories.build.base",
+            "org.jetbrains.dokka",
+            "com.vanniktech.maven.publish.base",
+        )
+
+        /** GitHub shows the default branch of a repository under this name, whatever the branch's own. */
+        const val DEFAULT_BRANCH = "HEAD"
+    }
+}

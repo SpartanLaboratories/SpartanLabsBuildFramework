@@ -4,9 +4,9 @@ package com.spartanlabs.testing.gating.build.jvm
 // 1.1 Spartan Laboratories
 import com.spartanlabs.build.jvm.BuildVersions
 import com.spartanlabs.testing.support.build.PomFile
+import com.spartanlabs.testing.support.build.catalogVersion
+import com.spartanlabs.testing.support.build.repositoryDirectory
 import com.spartanlabs.testing.support.jvm.PluginIds
-import com.spartanlabs.testing.support.jvm.catalogVersion
-import com.spartanlabs.testing.support.jvm.repositoryDirectory
 //endregion
 
 //region 3. Utility / Catch-all

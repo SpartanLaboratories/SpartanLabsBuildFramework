@@ -1,0 +1,46 @@
+package com.spartanlabs.build.publishing
+
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
+import com.spartanlabs.build.SpartanBuildDsl
+//endregion
+
+//region 2. Intended Function
+import org.gradle.api.file.ConfigurableFileCollection
+import org.gradle.api.provider.Property
+//endregion
+
+/**
+ * The settings of the look of a library's API reference, which is also its javadoc jar.
+ *
+ * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
+ * Gradle's providers.
+ *
+ * Not for subclassing: Gradle creates the instance.
+ */
+// A library could implement an interface, and a setting added later would break it.
+@Suppress("AbstractClassCanBeInterface")
+@SpartanBuildDsl
+public abstract class ApiDocsSettings internal constructor() {
+    /**
+     * The style sheets added to every page, in their order. Default: the `.css` files in `docs/dokka/styles` of the
+     * settings directory, by name, and none when the folder is missing.
+     *
+     * `from` adds to the default; `setFrom` and an assignment replace it.
+     */
+    public abstract val styleSheets: ConfigurableFileCollection
+
+    /**
+     * The files the style sheets refer to, such as the logo, copied to the pages' `images` folder. Default: the files
+     * in `docs/brand` of the settings directory, and none when the folder is missing.
+     *
+     * `from` adds to the default; `setFrom` and an assignment replace it.
+     */
+    public abstract val assets: ConfigurableFileCollection
+
+    /**
+     * The text at the foot of every page. It may hold HTML, for example `&copy; 2026 Spartan Laboratories`. Required:
+     * without it the API reference is not generated, and the failure names this setting.
+     */
+    public abstract val footer: Property<String>
+}

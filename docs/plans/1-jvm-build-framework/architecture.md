@@ -213,6 +213,14 @@ and the settings surface freezes at the release unit, not when a unit lands, so 
 > reach of Kotlin code outside the module. The assumption stays with the publishing plugin for its own blocks. See
 > [`6-base-plugin/final-implementation.md`](6-base-plugin/final-implementation.md#as-built).
 
+> **Corrected 2026-12-15 (#8 as built):** A3 holds. With the JVM library plugin or the Kotlin plugin alone, applied
+> before the publishing plugin or after it, the publication has the same jar, sources jar, API reference, POM and module
+> metadata. A4 holds for the publishing plugin's blocks as well, which have an `internal` constructor. A8 is false on
+> Dokka 2.3.0 in one case: the API reference of a class that inherits a private property of a type its own library does
+> not see fails with a warning about the unresolved type. Dokka 2.3.1 carries the fix of issue 4620 and passes, so the
+> framework carries 2.3.1, and `failOnWarning` stays on. See
+> [`8-publishing-plugin/plan.md`](8-publishing-plugin/plan.md#3-assumptions), section 3.
+
 ## 4. Non-goals
 
 Left out of this work, each a named follow-up:
@@ -429,6 +437,10 @@ target.
     (the barred logging modules), the list stays inside the framework, the setting holds only the library's additions, and
     the check combines the two. A collection setting that does carry a default (the theme's assets) is replaced whole by
     any value a library sets. `add` therefore never drops a default silently.
+    > **Corrected 2026-12-15 (#8 as built):** a collection setting that carries a default follows Gradle. On a file
+    > collection, which the theme's style sheets and assets are, `from(…)` adds to the default, and `setFrom(…)` and `=`
+    > replace it whole. See [`8-publishing-plugin/plan.md`](8-publishing-plugin/plan.md#511-the-theme-and-the-footer),
+    > section 5.11.
   - Gradle properties are not the settings API. The release tag is the one input external by nature.
   - A default with no single organization-wide value is not invented: the unit that owns the setting either leaves it
     without a default or derives it. A year is never a constant default.
@@ -464,10 +476,19 @@ target.
     library plugin gives one result.
   - The API documentation: `failOnWarning`, `reportUndocumented`, the language version from the settings, the theme and
     the source links.
+    > **Corrected 2026-12-15 (#8 as built):** Dokka reads the sources at the Kotlin versions the library compiles at,
+    > from the options of Kotlin's target, and at Kotlin's own default language version where they name none. The JVM
+    > library plugin fills those options from the settings, so in a library that applies it Dokka follows
+    > `kotlinLanguageVersion` and `kotlinApiVersion`. See
+    > [`8-publishing-plugin/plan.md`](8-publishing-plugin/plan.md#510-the-kotlin-versions-dokka-reads-at), section 5.10.
   - Four settings blocks attached to `spartanBuild`, present only where the plugin is applied: the repository (its URL and
     default branch, from which the POM's URL, the SCM entries and the source links derive), the POM (name, description,
     licence, developer, organization, and a hook over Gradle's own `MavenPom`), the API documentation (style sheets,
     assets, footer) and the checks (section 6.6).
+    > **Corrected 2026-12-15 (#8 as built):** three settings are required and have no default: the repository's address,
+    > the POM's description and the footer of the API reference. A missing one fails only the tasks that need it, with a
+    > message that names the setting. See
+    > [`8-publishing-plugin/plan.md`](8-publishing-plugin/plan.md#56-the-required-settings), section 5.6.
   - Failing with one clear error on a module it does not support.
 - **Does not own.** Applying a Kotlin plugin. The root Dokka aggregate. A library's credentials and signing key, which
   stay Gradle properties of the library's environment.
@@ -628,6 +649,9 @@ flowchart TD
   - `build-jvm-library` to `build-base`: a call (apply the plugin, read the settings, call the target seam).
   - `build-publishing` to `build-base`: a call (apply the plugin, attach its blocks to `spartanBuild`, read the floor and the
     Kotlin language version).
+    > **Corrected 2026-12-15 (#8 as built):** the publishing plugin reads the framework version of `build-base` first,
+    > then attaches its blocks. The Kotlin versions come from the options of Kotlin's target and not from `build-base`,
+    > for the reason in section 6.5's note. The floor is read by the checks, which arrive with #9.
   - The plugin modules to the catalog file: shared state, read at build time, guarded by tests (each plugin module's
     runtime classpath holds the file's version of every plugin it carries; the generated constants equal the file).
   - `acceptance-tests` to the framework line: files in a repository, nothing else. It never sees a project dependency on
@@ -765,6 +789,8 @@ across a code base that has no `public` modifiers; the first binary-compatibilit
 R-104 already requires of it; group `io.github.spartanlabsgaming`, the Gaming theme with two logos and an HTML footer,
 its organization URL and the test package root `com.spartanlabs.gaming.testing` as settings; toolchain 23 kept or moved
 to 21. **What blocks it:** only the first release.
+
+> **Corrected 2026-12-15 (#8 as built):** the framework carries Dokka 2.3.1, for the reason in section 3's note on A8.
 
 ### 8.4 GeneralTools (waits for the multiplatform library plugin)
 
@@ -961,6 +987,11 @@ other. `project-site` may land any time after its two blockers.
 | Gradle after 9.8.1 | Section 9: a documented range, no refusal |
 | Building this repository's own modules with a release of the framework | Section 5: after the first release, the latest release builds the two test modules at a pinned version (F10); `build-logic` builds the rest |
 | Which mechanism generates the constants; the settings' exact names and minor defaults; the release-tag property's name; the CI job split | The unit that owns each |
+
+> **Settled 2026-12-15 (#8 as built):** the default branch is `HEAD`, GitHub's own name for whichever branch is the
+> default. The footer is required: it has no default. The POM's inception year has no default either, and the POM leaves
+> it out while it is unset. Dokka issue 4620 is settled by Dokka 2.3.1 (section 3's note on A8). See
+> [`8-publishing-plugin/plan.md`](8-publishing-plugin/plan.md#55-the-four-blocks), section 5.5.
 
 ## 12. Risks at the systems level
 

@@ -2,7 +2,7 @@ package com.spartanlabs.testing.gating.build.jvm
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
-import com.spartanlabs.testing.support.jvm.repositoryDirectory
+import com.spartanlabs.testing.support.build.repositoryDirectory
 //endregion
 
 //region 4. Programming Infrastructure and Support

@@ -3,6 +3,7 @@ package com.spartanlabs.testing.support.buildlogic
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.build.ProjectWorkspace
+import com.spartanlabs.testing.support.build.REPOSITORY_PROPERTY
 //endregion
 
 //region 3. Utility / Catch-all
@@ -33,13 +34,6 @@ private val log = KotlinLogging.logger {}
  * `gradle/build.versions.toml` are copied beside it.
  */
 internal object BuildLogicSource {
-    /**
-     * The system property that names the repository's root directory. `test-harness`'s build script sets it on four
-     * tasks: `gatingTest` and `test`, which run the gating tests, and `integrationTest` and `nonfunctionalTest`, which
-     * copy `build-logic` into their samples.
-     */
-    const val REPOSITORY_PROPERTY: String = "buildframework.repository.dir"
-
     // The files copied one by one; the files under MAIN_SOURCES are copied with them.
     private val FILES = listOf(
         "build-logic/settings.gradle.kts",
@@ -56,8 +50,8 @@ internal object BuildLogicSource {
      * replacing a file already there.
      *
      * @param workspace the workspace that holds the sample.
-     * @param repositoryDirectory the repository's root directory; the value of [REPOSITORY_PROPERTY] by default, `null`
-     *   when that property is not set.
+     * @param repositoryDirectory the repository's root directory; by default the value of the system property that
+     *   [REPOSITORY_PROPERTY] names, `null` when that property is not set.
      * @return success, or a failure: an [IllegalStateException] naming [REPOSITORY_PROPERTY] when [repositoryDirectory]
      *   is `null` (the test was not run through a task that sets it), or the [java.io.IOException] of the copy, as for
      *   a repository without `build-logic/src/main`.
