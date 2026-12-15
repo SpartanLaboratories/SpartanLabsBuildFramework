@@ -90,7 +90,7 @@ class RootBuildFilesGatingTest {
         val settings = readRepositoryFile("settings.gradle.kts")
 
         assertEquals(
-            listOf("build-base", "build-jvm-library", "test-harness"),
+            listOf("build-base", "build-jvm-library", "build-publishing", "test-harness"),
             // The parenthesis follows `include` at once, so an includeBuild(...) is not a match.
             //language=RegExp
             Regex("""include\("([^"]+)"\)""").findAll(settings).map { it.groupValues[1] }.toList(),
@@ -178,7 +178,7 @@ class RootBuildFilesGatingTest {
     @JUnitTest
     fun `the root Dokka aggregate has each published Kotlin module`() {
         assertEquals(
-            listOf(":build-base", ":build-jvm-library"),
+            listOf(":build-base", ":build-jvm-library", ":build-publishing"),
             //language=RegExp
             Regex("""dokka\(project\("([^"]+)"\)\)""").findAll(readRepositoryFile("build.gradle.kts"))
                 .map { it.groupValues[1] }.toList(),

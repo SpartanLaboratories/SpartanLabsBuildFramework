@@ -4,7 +4,7 @@
 
 [versions]
 kotlin = "2.5.0"
-dokka = "2.3.0"
+dokka = "2.3.1"
 detekt = "2.0.0-alpha.7"
 binary-compatibility-validator = "0.18.2"
 vanniktech-maven-publish = "0.37.0"

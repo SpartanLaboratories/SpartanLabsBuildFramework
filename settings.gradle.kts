@@ -23,4 +23,5 @@ rootProject.name = "SpartanLabsBuildFramework"
 // Each module is a project of this build; the unit that adds a module adds its include here.
 include("build-base")
 include("build-jvm-library")
+include("build-publishing")
 include("test-harness")

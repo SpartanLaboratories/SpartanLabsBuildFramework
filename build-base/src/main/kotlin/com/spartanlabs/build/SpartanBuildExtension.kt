@@ -18,11 +18,14 @@ import org.gradle.api.tasks.Nested
  * }
  * ```
  *
- * Every setting has a default or is optional. The plugins read a setting when a task needs it, so neither the order of
- * the settings in a script nor the order of the plugins matters, with one exception: [javaToolchain],
- * [TestSetsSettings.packageRoot] and [TestSetsSettings.packageSuffix] are final once read. A script that sets one of
- * them after it was read, for example by creating a test set's task, fails. Setting another one late raises no error,
- * and only what reads it afterwards sees the new value.
+ * Every setting here has a default or is optional. Another plugin of the framework can add blocks of its own, which
+ * open beside the ones here, and a setting there can be required: its own documentation says so.
+ *
+ * The plugins read a setting when a task needs it, so neither the order of the settings in a script nor the order of
+ * the plugins matters, with one exception: [javaToolchain], [TestSetsSettings.packageRoot] and
+ * [TestSetsSettings.packageSuffix] are final once read. A script that sets one of them after it was read, for example
+ * by creating a test set's task, fails. Setting another one late raises no error, and only what reads it afterwards
+ * sees the new value.
  *
  * Not for subclassing: Gradle creates the instance, one for each project.
  */
