@@ -134,19 +134,118 @@ annotation has leaves nothing out of the dump and fails no build.
   plugin with a `build-base` of another version fails when the plugin is applied, with a message that names both
   versions.
 
+## The publishing plugin
+
+`build-publishing` publishes a Kotlin/JVM library to Maven Central, signed, with its sources and its API reference:
+`io.github.spartanlaboratories.build.publishing`. It applies the base plugin, Dokka and
+`com.vanniktech.maven.publish.base`, in that order, and adds four blocks to `spartanBuild`. It brings no Kotlin plugin,
+so a library applies it beside the JVM library plugin, in either order:
+
+```kotlin
+plugins {
+    id("io.github.spartanlaboratories.build.jvm-library")
+    id("io.github.spartanlaboratories.build.publishing")
+}
+
+spartanBuild {
+    repository { url = "https://github.com/SpartanLaboratories/Sample" }
+    pom { description = "What the library does, in a sentence." }
+    apiDocs { footer = "&copy; 2026 Spartan Laboratories" }
+}
+```
+
+These three values are required. Every other setting has a default or is optional:
+
+| Setting | Default | What it says |
+|---|---|---|
+| `repository.url` | required | the library's repository on GitHub, `https://github.com/<owner>/<repository>` with nothing after it |
+| `repository.defaultBranch` | `HEAD`, GitHub's name for the default branch | the branch, tag or commit the API reference's source links lead to |
+| `pom.name` | the project's name | the library's name |
+| `pom.description` | required | what the library does, in a sentence |
+| `pom.inceptionYear` | none | the year the library was begun |
+| `pom.license.name`, `pom.license.url` | `Apache-2.0` and the address of its text | the licence; a library under another one sets both |
+| `pom.developer.id`, `pom.developer.name`, `pom.developer.url` | `SpaSinghOut`, `Spartak Singh` and the GitHub page of the `id` | the developer; another `id` needs a `name` |
+| `pom.organization.name`, `pom.organization.url` | none | the organization behind the library |
+| `apiDocs.styleSheets` | the `.css` files in `docs/dokka/styles` at the root, if there are any | the style sheets of the API reference |
+| `apiDocs.assets` | the files in `docs/brand` at the root, if there are any | the files the style sheets refer to, such as the logo |
+| `apiDocs.footer` | required | the text at the foot of every page, which may hold HTML |
+
+The fourth block, `checks`, has no setting yet. On `apiDocs.styleSheets` and `apiDocs.assets`, `from(…)` adds to the
+default, and `setFrom(…)` and `=` replace it.
+
+A required value that is missing, or an address of another form, fails only the builds that need it, with a message that
+names the setting: the POM needs the address and the description, and the API reference needs the footer. `check` makes
+both; a build that compiles or runs the tests makes neither.
+
+- **What is published** is the library's jar, its sources jar, its API reference as the javadoc jar, its POM and
+  Gradle's module metadata, under the project's name and Gradle's own `group` and `version`.
+  `./gradlew publishToMavenCentral` uploads them and does not release them, whatever Gradle property is set.
+  `./gradlew publishAndReleaseToMavenCentral` also releases them, and waits until Central has validated them. One
+  build uploads all its modules as one deployment, which a release of any module releases whole, so a build that
+  releases another module and uploads the library without its release fails before any task runs. With Gradle's
+  isolated projects the plugin cannot see another module's tasks, so there an upload without the release fails in any
+  build of more than one project. A `-SNAPSHOT` version is not part of the deployment.
+- **The signing key and the account** are no settings. They are the Gradle properties `signingInMemoryKey` and
+  `signingInMemoryKeyPassword`, and `mavenCentralUsername` and `mavenCentralPassword`, in the user's Gradle home or as
+  `ORG_GRADLE_PROJECT_…` variables. Without a key a `-SNAPSHOT` version is published unsigned, and publishing any other
+  version fails.
+- **The API reference** is Dokka's, from `./gradlew dokkaGeneratePublicationHtml`. A warning fails it, such as one for a
+  public declaration without KDoc or for a link that leads nowhere. Dokka reads the sources at the Kotlin versions the
+  library compiles at, which the JVM library plugin takes from `spartanBuild`. Dokka reads Java's own classes from the
+  JDK that runs Gradle, not from the toolchain, and reports a type that JDK does not have as unresolved: a library that
+  uses the API of Java 21 needs Gradle on a JDK 21 or newer. Each declaration links to its source on GitHub. A link to
+  a branch shows the branch as it is when the reader follows it, where the line may have moved since the release.
+- **What a script can still set.** A value that a script sets in Dokka's `dokka { }`, or on a POM in Gradle's
+  `publishing { }` or in `mavenPublishing { pom { } }`, wins over the setting. Only a licence or a developer added there
+  comes beside the one of the settings, not in its place. What the POM's settings do not cover goes in `customize`:
+
+  ```kotlin
+  spartanBuild {
+      pom { customize { issueManagement { url = "https://github.com/SpartanLaboratories/Sample/issues" } } }
+  }
+  ```
+
+- **The library's publication** is the plugin's, and its name is `maven`. A script that itself makes a publication of
+  that name fails, with a message that says what to call instead. A script states other coordinates with
+  `mavenPublishing { coordinates(…) }`, and chooses the jars with `mavenPublishing { configure(KotlinJvm(…)) }`, whose
+  types are in `com.vanniktech.maven.publish`. It leaves out `java { withJavadocJar() }`, because the API reference is
+  the javadoc jar: with both, `check` passes and publishing fails. A second publication needs an `artifactId` of its
+  own: with the library's coordinates the two overwrite each other, and Gradle only warns.
+
+  A script does not call `publishToMavenCentral()` or `signAllPublications()` in `mavenPublishing { }`: the plugin calls
+  both, and a second call fails with "The value for this property is final and cannot be changed any further."
+
+  A module does not apply `com.vanniktech.maven.publish` as well: this plugin applies its base,
+  `com.vanniktech.maven.publish.base`, and the full plugin reads Gradle properties of its own. With
+  `mavenCentralPublishing=true` or `signAllPublications=true` it makes one of the two calls again, and the build fails
+  while the plugins are applied, with the same message; its `POM_*` properties set the POM over the settings.
+- **A convention of the library's own,** in its build logic, can state what its modules share, such as the address and
+  the footer. With this plugin's marker, `<id>:<id>.gradle.plugin:<version>`, as a dependency it compiles
+  `spartanBuild { }` and the four blocks. One that also uses `dokka { }` or `mavenPublishing { }` needs the marker of
+  `org.jetbrains.dokka` or of `com.vanniktech.maven.publish` as well, at the version this plugin brings.
+- **A library of several modules.** When the root script names this plugin, or Dokka for one API reference over the
+  modules, it names both plugins above, with `apply false`. Without those lines the build of the modules fails, because
+  a plugin the root script names does not see the Kotlin plugin a module brings. The root's own API reference is for the
+  library to configure, in Dokka's own block.
+- **What the plugin does not publish** is any module that is not a Kotlin/JVM library: a Kotlin Multiplatform module, a
+  Gradle plugin, a version catalog, a platform, and a module without the Kotlin JVM plugin. Each fails once its script
+  has run, with a message that says what the module is.
+- **One framework version.** As with the JVM library plugin, a `build-base` of another version fails the build when the
+  plugin is applied.
+
 ## Building
 
 Gradle needs a JDK 21 on the machine: the build finds it with Gradle's toolchain detection and never downloads one.
 
     ./gradlew build
 
-builds the repository, runs the gating, component and deterministic tests of `build-base`, `build-jvm-library` and
-`test-harness`, and also runs `build-logic`'s tests.
+builds the repository, runs the gating, component and deterministic tests of `build-base`, `build-jvm-library`,
+`build-publishing` and `test-harness`, and also runs `build-logic`'s tests.
 
     ./gradlew dokkaGeneratePublicationHtml
 
-renders the API reference of the published modules into `build/dokka/html`. It has pages for `build-base` alone:
-`build-jvm-library` has no public API.
+renders the API reference of the published modules into `build/dokka/html`. It has pages for `build-base` and
+`build-publishing`: `build-jvm-library` has no public API.
 [`CONTRIBUTING.md`](CONTRIBUTING.md) lists the other commands and how the build is laid out.
 
 ## Testing

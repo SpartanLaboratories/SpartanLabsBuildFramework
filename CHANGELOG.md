@@ -18,8 +18,9 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   its Status, Building and Licence sections.
 - `test-harness`, the unpublished TestKit harness (package `com.spartanlabs.testing.support.build`): project
   workspaces, nested builds, sample projects with a plugin source that injects the framework's plugins or resolves
-  them from a file repository, readers for test reports, module metadata, POMs, resolution reports and class files,
-  and a throwaway signing key; its gating, component and deterministic tests, nonfunctional tests of its security
+  them from a file repository, readers for test reports, module metadata, POMs, resolution reports, class files and
+  this repository's own files, in-memory projects for component tests, and a throwaway signing key; its gating,
+  component and deterministic tests, nonfunctional tests of its security
   controls (the environment scrub, the key kept out of the log, the refusal of external entities, the containment of a
   sample in its workspace and of a workspace's deletion, the file repositories as the only source of the groups they
   list, and the refusal of a repository declared in a project), a smoke test of a nested build on Gradle 9.7.1 with the
@@ -39,3 +40,11 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   language and API version, in explicit API mode; has `apiDump` and `apiCheck`, with dumps in `api/` that leave out what
   carries the library's own opt-in marker; gives the `test` source set the named test sets and the test dependencies;
   and fails, when it is applied, on a `build-base` of another framework version.
+- `build-publishing`, the publishing plugin `io.github.spartanlaboratories.build.publishing` (package
+  `com.spartanlabs.build.publishing`): it applies the base plugin, Dokka 2.3.1 and the Maven publish plugin's base; adds
+  the blocks `repository`, `pom`, `apiDocs` and `checks` to `spartanBuild`; publishes a Kotlin/JVM library to Maven
+  Central with its POM, its sources jar and its API reference as the javadoc jar, every publication signed, and
+  releases it only with `publishAndReleaseToMavenCentral`; has Dokka fail on a warning, report undocumented
+  declarations, read the sources at the library's Kotlin versions and link them to GitHub; has `check` generate the POM
+  and the API reference; and fails on a module that is not a Kotlin/JVM library, on a `build-base` of another framework
+  version, and on a build that could release the library otherwise.

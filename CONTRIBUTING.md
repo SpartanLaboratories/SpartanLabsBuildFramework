@@ -85,8 +85,8 @@ testSets { declare(TestSet.COMPONENT, TestSet.INTEGRATION) }
 
 A module that holds a plugin of the framework applies `buildframework.plugin-module`, `buildframework.test-sets`,
 `buildframework.nested-build-tests` and `buildframework.publication`, declares its plugin in `gradlePlugin`, and sets
-the name and the description of its POM. `build-base/build.gradle.kts` and `build-jvm-library/build.gradle.kts` are the
-examples.
+the name and the description of its POM. `build-base/build.gradle.kts`, `build-jvm-library/build.gradle.kts` and
+`build-publishing/build.gradle.kts` are the examples.
 
 - **The plugins it carries** come from their catalog entries: `implementation(libs.plugins.detekt.marker())`. A plugin
   it only reacts to is `compileOnly`, and one class of the module alone names that plugin's types: Gradle then loads the
@@ -94,12 +94,19 @@ examples.
   validator the same way: `build-jvm-library` does.
 - **A plugin that builds on the base plugin** applies it by its id, since its class is internal, and compares
   `SpartanBuildFramework.version` with its own `BuildVersions.FRAMEWORK` before it calls anything else of `build-base`,
-  failing with a message that names both versions. `checkFrameworkVersion` in `build-jvm-library` is the example.
+  failing with a message that names both versions. `checkFrameworkVersion` in `build-jvm-library` is the example. Each
+  plugin module has its own copy: a shared one in `build-base` would be of the version it is there to check. It has
+  `build-base` as `api`, as `build-publishing` does: a convention plugin in a library's own build logic then compiles
+  `spartanBuild { }` with that plugin's marker as its one dependency.
 - **The versions it needs at run time** are constants of a generated object, because a library's build has neither this
   repository's catalogs nor its `gradle.properties`. The module registers `GenerateBuildVersions` with its own package:
   two modules' objects in one package would hide each other.
 - **Its tests** reach a plugin it does not carry through the configuration `samplePlugins`, which joins the test class
-  path and the plugins injected into a nested build.
+  path and the plugins injected into a nested build. A component test applies the plugin with the harness's
+  `inMemoryProject`.
+- **A plugin that signs or publishes** keeps the machine's key out of its tests: `build-publishing` removes every
+  `ORG_GRADLE_PROJECT_…` variable from its test JVMs. A test that needs a key makes one with the harness's
+  `ThrowawayPgpKey`.
 - **What only the framework's other plugins call** carries `@ExperimentalSpartanBuildApi`.
 - **It logs** through Gradle's logger, at info level, and carries no logging library.
 - **A change to its public API** comes with a new dump, which `./gradlew apiDump` writes to the module's `api/`
@@ -116,7 +123,11 @@ examples.
   applies `buildframework.nested-build-tests`.
 - A sample's plugins come from `PluginSource.Injected` (the module's own classpath) or `PluginSource.Published` (file
   repositories at a version).
-- The harness holds no expected value, so a test writes the ids, task names and versions out.
+- The harness holds no expected value, so a test writes the ids, task names and versions out. A gating test that
+  compares a value with this repository's files reads them through `repositoryDirectory` and `catalogVersion`. Both
+  need the system property `buildframework.repository.dir`, which the module's script sets on `gatingTest` and `test`.
+- `inMemoryProject` gives a component test a project with a Gradle user home of the test's own. It does not run in a
+  module whose tests bind slf4j to logback, so the harness's test of it is in `build-base`.
 - A module whose tests depend on the harness compiles those tests at Kotlin API version 2.4 or lower: Gradle's own
   Kotlin standard library 2.4.0 is on their classpath beside the module's.
 - The harness ships no logging backend. A module whose tests want logback adds it with `testRuntimeOnly` and names it
@@ -135,8 +146,8 @@ needs and is never published: the test harness's libraries and the versionless J
 
 ## Commit scopes
 
-`build`, `ci` and `docs`, `build-base`, `build-jvm-library`, `test-harness` and `build-logic`, and the scopes the other
-modules add as they arrive.
+`build`, `ci` and `docs`, `build-base`, `build-jvm-library`, `build-publishing`, `test-harness` and `build-logic`, and
+the scopes the other modules add as they arrive.
 
 ## Versioning
 
