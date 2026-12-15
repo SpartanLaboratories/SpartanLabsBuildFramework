@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "The JVM library plugin",
   "issueTitle": "The JVM library plugin",
   "function": "Adds the module `build-jvm-library` and its plugin `io.github.spartanlaboratories.build.jvm-library`, which makes a module a Kotlin/JVM library of the organization on the base plugin: it applies the base plugin and Kotlin/JVM; sets the Kotlin language and API version, and the Java floor's compiler options and Java compatibility, from the settings on `spartanBuild`; turns on explicit API mode; applies the binary-compatibility check with the library's opt-in marker (`apiDump`, `apiCheck`, dumps in `api/`); hands the `test` source set to the base plugin's target seam; and fails with a clear message on a `build-base` of another framework version. Its tests settle whether the binary-compatibility validator 0.18.2 works on the Kotlin Gradle plugin 2.5.0. Nothing is published, and both version lines stay at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-13T23:18:46Z",
   "parent": {
     "issue": 1,
@@ -23,7 +23,745 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "46303221491ab93b8e743a926ad48eae0091726d",
     "date": "2026-12-13"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "7e64a26901f97d883800f1724575483b3c1603d1",
+    "merge": "7e64a26901f97d883800f1724575483b3c1603d1",
+    "pr": 31,
+    "date": "2026-12-14",
+    "at": "2026-12-14T06:37:14Z",
+    "footprint": {
+      "computed": {
+        "base": "4630322",
+        "merge": "7e64a26",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 59,
+        "add": 42441,
+        "del": 5160,
+        "byKind": {
+          "code": {
+            "files": 6,
+            "add": 229,
+            "del": 11
+          },
+          "tests": {
+            "files": 20,
+            "add": 1699,
+            "del": 30
+          },
+          "dump": {
+            "files": 1,
+            "add": 0,
+            "del": 0
+          },
+          "build": {
+            "files": 3,
+            "add": 85,
+            "del": 1
+          },
+          "documents": {
+            "files": 13,
+            "add": 11414,
+            "del": 16
+          },
+          "boards": {
+            "files": 16,
+            "add": 29014,
+            "del": 5102
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 26,
+          "add": 40318,
+          "del": 5106,
+          "kinds": {
+            "documents": 11308,
+            "boards": 34116
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 22,
+              "add": 40184,
+              "del": 5018,
+              "kinds": {
+                "documents": 11308,
+                "boards": 33894
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 19,
+                  "add": 39143,
+                  "del": 4820,
+                  "kinds": {
+                    "documents": 11308,
+                    "boards": 32655
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/",
+                      "files": 8,
+                      "add": 28697,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 11278,
+                        "boards": 17419
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/6-base-plugin/",
+                      "files": 5,
+                      "add": 4343,
+                      "del": 1369,
+                      "kinds": {
+                        "documents": 7,
+                        "boards": 5705
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/research/",
+                      "files": 1,
+                      "add": 7,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 7
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 134,
+              "del": 88,
+              "kinds": {
+                "boards": 222
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "build-jvm-library/",
+          "files": 23,
+          "add": 1945,
+          "del": 0,
+          "kinds": {
+            "code": 206,
+            "tests": 1659,
+            "dump": 0,
+            "build": 80
+          },
+          "system": "jvm-library-plugin",
+          "children": [
+            {
+              "path": "build-jvm-library/src/",
+              "files": 21,
+              "add": 1865,
+              "del": 0,
+              "kinds": {
+                "code": 206,
+                "tests": 1659
+              },
+              "system": "jvm-library-plugin",
+              "children": [
+                {
+                  "path": "build-jvm-library/src/test/",
+                  "files": 18,
+                  "add": 1659,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 1659
+                  },
+                  "system": "jvm-library-plugin",
+                  "children": [
+                    {
+                      "path": "build-jvm-library/src/test/kotlin/",
+                      "files": 18,
+                      "add": 1659,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 1659
+                      },
+                      "system": "jvm-library-plugin"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-jvm-library/src/main/",
+                  "files": 3,
+                  "add": 206,
+                  "del": 0,
+                  "kinds": {
+                    "code": 206
+                  },
+                  "system": "jvm-library-plugin",
+                  "children": [
+                    {
+                      "path": "build-jvm-library/src/main/kotlin/",
+                      "files": 3,
+                      "add": 206,
+                      "del": 0,
+                      "kinds": {
+                        "code": 206
+                      },
+                      "system": "jvm-library-plugin"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "build-jvm-library/api/",
+              "files": 1,
+              "add": 0,
+              "del": 0,
+              "kinds": {
+                "dump": 0
+              },
+              "system": "jvm-library-plugin"
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 1,
+          "add": 34,
+          "del": 25,
+          "kinds": {
+            "tests": 59
+          },
+          "system": "repository-build",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 1,
+              "add": 34,
+              "del": 25,
+              "kinds": {
+                "tests": 59
+              },
+              "system": "repository-build",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 1,
+                  "add": 34,
+                  "del": 25,
+                  "kinds": {
+                    "tests": 59
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 1,
+                      "add": 34,
+                      "del": 25,
+                      "kinds": {
+                        "tests": 59
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-base/",
+          "files": 4,
+          "add": 29,
+          "del": 16,
+          "kinds": {
+            "code": 34,
+            "tests": 11
+          },
+          "system": "base-plugin",
+          "children": [
+            {
+              "path": "build-base/src/",
+              "files": 4,
+              "add": 29,
+              "del": 16,
+              "kinds": {
+                "code": 34,
+                "tests": 11
+              },
+              "system": "base-plugin",
+              "children": [
+                {
+                  "path": "build-base/src/main/",
+                  "files": 3,
+                  "add": 23,
+                  "del": 11,
+                  "kinds": {
+                    "code": 34
+                  },
+                  "system": "base-plugin",
+                  "children": [
+                    {
+                      "path": "build-base/src/main/kotlin/",
+                      "files": 3,
+                      "add": 23,
+                      "del": 11,
+                      "kinds": {
+                        "code": 34
+                      },
+                      "system": "base-plugin"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-base/src/test/",
+                  "files": 1,
+                  "add": 6,
+                  "del": 5,
+                  "kinds": {
+                    "tests": 11
+                  },
+                  "system": "base-plugin",
+                  "children": [
+                    {
+                      "path": "build-base/src/test/kotlin/",
+                      "files": 1,
+                      "add": 6,
+                      "del": 5,
+                      "kinds": {
+                        "tests": 11
+                      },
+                      "system": "base-plugin"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/dashboard.html",
+          "add": 9558,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/plan.js",
+          "add": 3932,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/plan.json",
+          "add": 3929,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/plan.md",
+          "add": 3876,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/superseded/plan-2026-12-13-2.md",
+          "add": 3614,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/superseded/plan-2026-12-13.md",
+          "add": 3360,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/dashboard.html",
+          "add": 2028,
+          "del": 1149,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.js",
+          "add": 2028,
+          "del": 1149,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.json",
+          "add": 2028,
+          "del": 1149,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/6-base-plugin/dashboard.html",
+          "add": 1446,
+          "del": 457,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/6-base-plugin/plan.js",
+          "add": 1445,
+          "del": 456,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/6-base-plugin/plan.json",
+          "add": 1445,
+          "del": 456,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 347,
+          "del": 66,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 347,
+          "del": 66,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 347,
+          "del": 66,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/component/build/jvm/CompilerSettingsComponentTest.kt",
+          "add": 312,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/consequences.md",
+          "add": 272,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/CompilationIntegrationTest.kt",
+          "add": 255,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/ApiValidationIntegrationTest.kt",
+          "add": 197,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 105,
+          "del": 64,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/final-implementation.md",
+          "add": 156,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/BuildJvmLibraryPlugin.kt",
+          "add": 116,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/component/build/jvm/ApiValidationComponentTest.kt",
+          "add": 99,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/deterministic/build/jvm/SettingValuesDeterministicTest.kt",
+          "add": 99,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "README.md",
+          "add": 92,
+          "del": 6,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/gating/build/jvm/PublishedPluginGatingTest.kt",
+          "add": 91,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/FrameworkVersionIntegrationTest.kt",
+          "add": 85,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-jvm-library/build.gradle.kts",
+          "add": 80,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/InvalidSettingIntegrationTest.kt",
+          "add": 79,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/component/build/jvm/AppliedPluginsComponentTest.kt",
+          "add": 77,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/component/build/jvm/TestSourceSetComponentTest.kt",
+          "add": 77,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/SettingValues.kt",
+          "add": 66,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+          "add": 34,
+          "del": 25,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/support/jvm/LibrarySamples.kt",
+          "add": 52,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/BuildFeaturesIntegrationTest.kt",
+          "add": 45,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/deterministic/build/jvm/FrameworkVersionDeterministicTest.kt",
+          "add": 42,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/gating/build/jvm/TestSetsGatingTest.kt",
+          "add": 40,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/support/jvm/InMemoryProjects.kt",
+          "add": 39,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/support/jvm/RepositoryFiles.kt",
+          "add": 31,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/gating/build/jvm/BuildVersionsGatingTest.kt",
+          "add": 29,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildExtension.kt",
+          "add": 18,
+          "del": 8,
+          "bin": false,
+          "kind": "code",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/FrameworkVersion.kt",
+          "add": 24,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 12,
+          "del": 9,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 11,
+          "del": 9,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 12,
+          "del": 6,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/consequences.md",
+          "add": 8,
+          "del": 4,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/SpartanBuildExtensionComponentTest.kt",
+          "add": 6,
+          "del": 5,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/support/jvm/PluginIds.kt",
+          "add": 10,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/research/README.md",
+          "add": 7,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 9,
+        "add": 27,
+        "del": 4
+      }
+    }
+  },
   "systems": [
     {
       "slug": "jvm-library-plugin",
@@ -51,10 +789,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-14T05:14:30Z",
-    "updated": "2026-12-14T06:28:06Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-14T06:45:22Z",
+    "updated": "2026-12-14T06:45:22Z",
+    "detail": "Landed in PR #31.",
     "steps": [
       "sizing",
       "interview",
@@ -69,9 +807,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -315,9 +1051,8 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     ],
     "event": {
-      "name": "document",
-      "at": "2026-12-14T06:28:06Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-14T06:45:22Z"
     },
     "history": {
       "sizing": [
@@ -1028,6 +1763,103 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-14T05:14:30Z",
+          "ended": "2026-12-14T06:30:39Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-14T06:28:06Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-14T05:14:30Z",
+                "finished": "2026-12-14T05:29:56Z",
+                "report": "The review of the code's documentation has 20 findings, all on comments and KDoc and none on the API reference; they are being applied."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-14T05:29:56Z",
+                "finished": "2026-12-14T05:54:14Z",
+                "report": "The comments and KDoc are corrected and reviewed a second time, and the API reference is generated without a warning; the plan documents are brought level with the build next."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-14T05:54:14Z",
+                "report": "The comments and KDoc are corrected and reviewed a second time, and the API reference is generated without a warning; the plan documents are brought level with the build next."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-14T05:54:14Z",
+                "finished": "2026-12-14T06:17:36Z",
+                "report": "The plan documents match the build with no open point left, and the README, CONTRIBUTING and CHANGELOG are final; the state boards are next."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-14T06:17:36Z",
+                "report": "The plan documents match the build with no open point left, and the README, CONTRIBUTING and CHANGELOG are final; the state boards are next."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-14T06:17:36Z",
+                "finished": "2026-12-14T06:22:10Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-14T06:22:10Z",
+                "finished": "2026-12-14T06:28:06Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-14T06:30:39Z",
+          "ended": "2026-12-14T06:31:17Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-14T06:30:39Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-14T06:31:17Z",
+          "ended": "2026-12-14T06:45:22Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-14T06:37:58Z"
+          },
+          "detail": "Landed in PR #31."
+        }
       ]
     },
     "next": null,
@@ -1221,6 +2053,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-14",
       "ref": "plan.md#5-design",
       "note": "The plan adds to the parent's options what its trial builds and design ruled out: the Kotlin plugin compile-only, a check of the root script, an API version read on its own, the compiler's own refusals checked again, the limit and the Java release from the setting, Java's compatibility settings, `append` and a provider reading the task's own markers, the generated constants in `build-base`'s package, and a class path captured at apply time."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-14",
+      "ref": "PR #31",
+      "note": "merged as 7e64a26"
     }
   ],
   "trail": [
@@ -1395,6 +2234,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-14",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-14",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-14",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-14",
+      "column": "built",
+      "label": "Landed in PR #31, merge 7e64a26",
+      "ref": "PR #31"
     }
   ],
   "rows": [
@@ -1454,31 +2309,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#10-risks-and-edge-cases"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`BuildJvmLibraryPlugin` applied the base plugin, `java-library`, the Kotlin JVM plugin and the validator by id from one list, in that order, right after the version check.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The module's script carried the Kotlin JVM plugin and the validator as `implementation`, by `marker()` from the catalog, and `PublishedPluginGatingTest` found both on the plugin's class path at the catalog's versions.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Every setting reached its tool as a provider, and `AppliedPluginsComponentTest` applied the plugin with settings that fail when read.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The README's section on the plugin stated the rule: a root script that names the Kotlin plugin or the base plugin names this plugin beside it, with `apply false`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The plugin made no check of the root script.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1564,6 +2394,31 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.1, §5.3, §5.4, §6.2, §10",
         "link": "plan.md#53-the-plugins-it-applies"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`BuildJvmLibraryPlugin` applied the base plugin, `java-library`, the Kotlin JVM plugin and the validator by id from one list, in that order, right after the version check.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The module's script carried the Kotlin JVM plugin and the validator as `implementation`, by `marker()` from the catalog, and `PublishedPluginGatingTest` found both on the plugin's class path at the catalog's versions.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Every setting reached its tool as a provider, and `AppliedPluginsComponentTest` applied the plugin with settings that fail when read.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The README's section on the plugin stated the rule: a root script that names the Kotlin plugin or the base plugin names this plugin beside it, with `apply false`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The plugin made no check of the root script.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1631,51 +2486,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#510-checking-the-values"
         }
       ],
-      "asBuilt": {
-        "state": "deviated",
-        "statements": [
-          {
-            "text": "`configureCompilers` gave `languageVersion` the convention of `kotlinLanguageVersion`, and `apiVersion` that of `kotlinApiVersion` only once a library sets it: the setting lost its default in `build-base`, so until then the compiler takes the language version the library compiles at, and a version a build sets in Kotlin's own block wins, also one set before the plugin is applied, as `CompilerSettingsComponentTest` and `CompilationIntegrationTest` showed.",
-            "state": "deviated",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The code of the module, of `build-base` and of the root build files is the plan's (section 6). What differs is in the module's tests, in comments and in the prose, and is listed under Deviations.",
-              "hash": "f2d03c605303"
-            }
-          },
-          {
-            "text": "The API version no longer followed the language version's provider: while `kotlinApiVersion` is absent, a language version that is not valid was the only failure, under its own name, and `CompilerSettingsComponentTest` showed the API version staying unset.",
-            "state": "deviated",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The code of the module, of `build-base` and of the root build files is the plan's (section 6). What differs is in the module's tests, in comments and in the prose, and is listed under Deviations.",
-              "hash": "f2d03c605303"
-            }
-          },
-          {
-            "text": "`kotlinVersion` failed a version the Kotlin plugin does not know with a message that names the setting, and `InvalidSettingIntegrationTest` found that message in the output of a build that needed the value.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`kotlinApiVersion` has no default any more, and the API version is passed to the compiler only once a library sets it; the verdict took it from the setting, whose default was the language version, read first.",
-            "why": "Quality Review 1 found that a script lowering only the language version in Kotlin's own block was left with an API version above it, and its build failed. The plan's section 5.5 was corrected, and the base plugin follows it: the compiler takes the language version the library compiles at, wherever it is set.",
-            "when": "Resolution after Quality Review 1",
-            "link": "plan.md#55-the-kotlin-versions"
-          },
-          {
-            "what": "The two Kotlin versions are conventions, so a version a build sets in Kotlin's own block keeps its place over the settings, also when it is set before the plugin is applied.",
-            "why": "The plan was corrected after Quality Review 2 for every place a script can set a value: each value the plugin hands to a tool is a default that a value set earlier keeps its place over, where `set` replaced it.",
-            "when": "Resolution after Quality Review 2",
-            "link": "plan.md#54-no-setting-is-read-while-the-plugin-is-applied"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1695,8 +2505,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan.md#55-the-kotlin-versions",
               "heading": "5.5 The Kotlin versions",
-              "paragraph": "`configureCompilers` sets, in `kotlin.compilerOptions`, which holds for every compilation of the module:",
-              "hash": "40ba80e511a1"
+              "paragraph": "`configureCompilers` gives two conventions in `kotlin.compilerOptions`, which holds for every compilation of the module:",
+              "hash": "073ae4c4a8ea"
             }
           },
           {
@@ -1742,6 +2552,51 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.5, §5.10",
         "link": "plan.md#55-the-kotlin-versions"
+      },
+      "asBuilt": {
+        "state": "deviated",
+        "statements": [
+          {
+            "text": "`configureCompilers` gave `languageVersion` the convention of `kotlinLanguageVersion`, and `apiVersion` that of `kotlinApiVersion` only once a library sets it: the setting lost its default in `build-base`, so until then the compiler takes the language version the library compiles at, and a version a build sets in Kotlin's own block wins, also one set before the plugin is applied, as `CompilerSettingsComponentTest` and `CompilationIntegrationTest` showed.",
+            "state": "deviated",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The code of the module, of `build-base` and of the root build files is the plan's (section 6). What differs is in the module's tests, in comments and in the prose, and is listed under Deviations.",
+              "hash": "f2d03c605303"
+            }
+          },
+          {
+            "text": "The API version no longer followed the language version's provider: while `kotlinApiVersion` is absent, a language version that is not valid was the only failure, under its own name, and `CompilerSettingsComponentTest` showed the API version staying unset.",
+            "state": "deviated",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The code of the module, of `build-base` and of the root build files is the plan's (section 6). What differs is in the module's tests, in comments and in the prose, and is listed under Deviations.",
+              "hash": "f2d03c605303"
+            }
+          },
+          {
+            "text": "`kotlinVersion` failed a version the Kotlin plugin does not know with a message that names the setting, and `InvalidSettingIntegrationTest` found that message in the output of a build that needed the value.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`kotlinApiVersion` has no default any more, and the API version is passed to the compiler only once a library sets it; the verdict took it from the setting, whose default was the language version, read first.",
+            "why": "Quality Review 1 found that a script lowering only the language version in Kotlin's own block was left with an API version above it, and its build failed. The plan's section 5.5 was corrected, and the base plugin follows it: the compiler takes the language version the library compiles at, wherever it is set.",
+            "when": "Resolution after Quality Review 1",
+            "link": "plan.md#55-the-kotlin-versions"
+          },
+          {
+            "what": "The two Kotlin versions are conventions, so a version a build sets in Kotlin's own block keeps its place over the settings, also when it is set before the plugin is applied.",
+            "why": "The plan was corrected after Quality Review 2 for every place a script can set a value: each value the plugin hands to a tool is a default that a value set earlier keeps its place over, where `set` replaced it.",
+            "when": "Resolution after Quality Review 2",
+            "link": "plan.md#54-no-setting-is-read-while-the-plugin-is-applied"
+          }
+        ]
       }
     },
     {
@@ -1791,74 +2646,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#56-the-java-floor"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`javaFloor` was the convention of `jvmTarget` in the `compilerOptions` of Kotlin's extension, through `jvmTarget(floor)`, so a `jvmTarget` a build sets in Kotlin's own block wins, also one set before the plugin is applied.",
-            "state": "amended",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The code of the module, of `build-base` and of the root build files is the plan's (section 6). What differs is in the module's tests, in comments and in the prose, and is listed under Deviations.",
-              "hash": "f2d03c605303"
-            }
-          },
-          {
-            "text": "Each Kotlin compile task added `-Xjdk-release` from its own `jvmTarget`, not from the setting; `CompilerSettingsComponentTest` kept compiler arguments a script adds or sets in Kotlin's own block, or adds on the compile tasks, beside it, and `CompilationIntegrationTest` refused a Java API newer than the floor, in Kotlin and in Java.",
-            "state": "amended",
-            "ref": "final-implementation.md#where-the-build-differs-from-the-designs-wording",
-            "excerpt": {
-              "ref": "final-implementation.md#where-the-build-differs-from-the-designs-wording",
-              "heading": "Where the build differs from the design's wording",
-              "paragraph": "The design's section 6.4 has `jvmTarget`, `-Xjdk-release` and the Java compatibility come from the floor. Two things are built as section 5.6 plans them:",
-              "hash": "a21c09817bc7"
-            }
-          },
-          {
-            "text": "Every Java compile task's `release` took the convention of the `jvmTarget` of Kotlin's target, so a `jvmTarget` set on the target alone moved both compilers and the published `org.gradle.jvm.version`, and a release set on both compile tasks of a source set held for that source set alone; `CompilationIntegrationTest` read 11 and 17 on the published variants, and 11 for a library with no Java source, and `CompilerSettingsComponentTest` showed Java's own compatibility settings leaving the releases at the floor, a target of Java 8 giving the release 8, a source set added later compiling for the floor in Kotlin and in Java, and a release set on both compile tasks, or a `jvmTarget` set on Kotlin's target, before the plugin is applied holding.",
-            "state": "amended",
-            "ref": "final-implementation.md#where-the-build-differs-from-the-designs-wording",
-            "excerpt": {
-              "ref": "final-implementation.md#where-the-build-differs-from-the-designs-wording",
-              "heading": "Where the build differs from the design's wording",
-              "paragraph": "The design's section 6.4 has `jvmTarget`, `-Xjdk-release` and the Java compatibility come from the floor. Two things are built as section 5.6 plans them:",
-              "hash": "a21c09817bc7"
-            }
-          },
-          {
-            "text": "`jvmTarget` failed a floor below 11, or one the Kotlin plugin does not know, with a message that names the setting, which a build that needed the value showed.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "Two tests were added to `CompilerSettingsComponentTest`: a compiler argument a script adds is kept beside the limit on the Java API, and Java's own compatibility settings leave the Java releases at the floor.",
-            "why": "Quality Review 1 found these two promises of the plan without a test.",
-            "when": "Resolution after Quality Review 1",
-            "link": "plan.md#56-the-java-floor"
-          },
-          {
-            "what": "`-Xjdk-release` follows the `jvmTarget` of each Kotlin compile task, and the `release` of every Java compile task the `jvmTarget` of Kotlin's target, so a `jvmTarget` set on the target moves them all, and one source set can have a release of its own, set on both of its compile tasks.",
-            "why": "Quality Review 2 found that a Java target set on Kotlin's target, and not on its extension, reached neither the Java release nor the limit on the Java API, and the build failed. The plan's section 5.6 was corrected first.",
-            "when": "Resolution after Quality Review 2",
-            "link": "plan.md#56-the-java-floor"
-          },
-          {
-            "what": "Tests were added for a Java target of 1.8, the Java release of a source set added later, and the published Java version of a library with no Java source.",
-            "why": "Quality Review 2 found these three cases without a test.",
-            "when": "Resolution after Quality Review 2",
-            "link": "plan.md#9-test-plan"
-          },
-          {
-            "what": "Two tests were added to `CompilerSettingsComponentTest`: a release set on both compile tasks before the plugin is applied holds, and so does a `jvmTarget` set on Kotlin's target before. The test of a source set added later also covers its Kotlin compile task, and the test of compiler arguments one added on the compile tasks, the way the README recommends: the class has 17 tests, where the plan lists 15.",
-            "why": "Quality Review 3 found a Java release set before the plugin is applied, and the Kotlin side of a source set added later, without a test; the plan covers values set before the plugin is applied in Kotlin's own block alone.",
-            "when": "Resolution after Quality Review 3",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1937,6 +2724,74 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.6, §5.10, §5.13, §10",
         "link": "plan.md#56-the-java-floor"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`javaFloor` was the convention of `jvmTarget` in the `compilerOptions` of Kotlin's extension, through `jvmTarget(floor)`, so a `jvmTarget` a build sets in Kotlin's own block wins, also one set before the plugin is applied.",
+            "state": "amended",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The code of the module, of `build-base` and of the root build files is the plan's (section 6). What differs is in the module's tests, in comments and in the prose, and is listed under Deviations.",
+              "hash": "f2d03c605303"
+            }
+          },
+          {
+            "text": "Each Kotlin compile task added `-Xjdk-release` from its own `jvmTarget`, not from the setting; `CompilerSettingsComponentTest` kept compiler arguments a script adds or sets in Kotlin's own block, or adds on the compile tasks, beside it, and `CompilationIntegrationTest` refused a Java API newer than the floor, in Kotlin and in Java.",
+            "state": "amended",
+            "ref": "final-implementation.md#where-the-build-differs-from-the-designs-wording",
+            "excerpt": {
+              "ref": "final-implementation.md#where-the-build-differs-from-the-designs-wording",
+              "heading": "Where the build differs from the design's wording",
+              "paragraph": "The design's section 6.4 has `jvmTarget`, `-Xjdk-release` and the Java compatibility come from the floor. Two things are built as section 5.6 plans them:",
+              "hash": "a21c09817bc7"
+            }
+          },
+          {
+            "text": "Every Java compile task's `release` took the convention of the `jvmTarget` of Kotlin's target, so a `jvmTarget` set on the target alone moved both compilers and the published `org.gradle.jvm.version`, and a release set on both compile tasks of a source set held for that source set alone; `CompilationIntegrationTest` read 11 and 17 on the published variants, and 11 for a library with no Java source, and `CompilerSettingsComponentTest` showed Java's own compatibility settings leaving the releases at the floor, a target of Java 8 giving the release 8, a source set added later compiling for the floor in Kotlin and in Java, and a release set on both compile tasks, or a `jvmTarget` set on Kotlin's target, before the plugin is applied holding.",
+            "state": "amended",
+            "ref": "final-implementation.md#where-the-build-differs-from-the-designs-wording",
+            "excerpt": {
+              "ref": "final-implementation.md#where-the-build-differs-from-the-designs-wording",
+              "heading": "Where the build differs from the design's wording",
+              "paragraph": "The design's section 6.4 has `jvmTarget`, `-Xjdk-release` and the Java compatibility come from the floor. Two things are built as section 5.6 plans them:",
+              "hash": "a21c09817bc7"
+            }
+          },
+          {
+            "text": "`jvmTarget` failed a floor below 11, or one the Kotlin plugin does not know, with a message that names the setting, which a build that needed the value showed.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "Two tests were added to `CompilerSettingsComponentTest`: a compiler argument a script adds is kept beside the limit on the Java API, and Java's own compatibility settings leave the Java releases at the floor.",
+            "why": "Quality Review 1 found these two promises of the plan without a test.",
+            "when": "Resolution after Quality Review 1",
+            "link": "plan.md#56-the-java-floor"
+          },
+          {
+            "what": "`-Xjdk-release` follows the `jvmTarget` of each Kotlin compile task, and the `release` of every Java compile task the `jvmTarget` of Kotlin's target, so a `jvmTarget` set on the target moves them all, and one source set can have a release of its own, set on both of its compile tasks.",
+            "why": "Quality Review 2 found that a Java target set on Kotlin's target, and not on its extension, reached neither the Java release nor the limit on the Java API, and the build failed. The plan's section 5.6 was corrected first.",
+            "when": "Resolution after Quality Review 2",
+            "link": "plan.md#56-the-java-floor"
+          },
+          {
+            "what": "Tests were added for a Java target of 1.8, the Java release of a source set added later, and the published Java version of a library with no Java source.",
+            "why": "Quality Review 2 found these three cases without a test.",
+            "when": "Resolution after Quality Review 2",
+            "link": "plan.md#9-test-plan"
+          },
+          {
+            "what": "Two tests were added to `CompilerSettingsComponentTest`: a release set on both compile tasks before the plugin is applied holds, and so does a `jvmTarget` set on Kotlin's target before. The test of a source set added later also covers its Kotlin compile task, and the test of compiler arguments one added on the compile tasks, the way the README recommends: the class has 17 tests, where the plan lists 15.",
+            "why": "Quality Review 3 found a Java release set before the plugin is applied, and the Kotlin side of a source set added later, without a test; the plan covers values set before the plugin is applied in Kotlin's own block alone.",
+            "when": "Resolution after Quality Review 3",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1967,30 +2822,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#64-the-jvm-library-plugin-build-jvm-library"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`kotlin.explicitApi()` turned strict explicit API mode on with no setting, unless the build had chosen a mode before the plugin was applied, and a script could turn it off in Kotlin's own block; `CompilationIntegrationTest` saw a declaration of the main source without a visibility modifier refused.",
-            "state": "amended",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The code of the module, of `build-base` and of the root build files is the plan's (section 6). What differs is in the module's tests, in comments and in the prose, and is listed under Deviations.",
-              "hash": "f2d03c605303"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "Strict explicit API mode is turned on only where the build has chosen no mode, so a mode chosen before the plugin is applied keeps its place, and one chosen in Kotlin's own block afterwards wins.",
-            "why": "The plan was corrected after Quality Review 2 for every place a script can set a value: explicit API mode, like the versions and the floor, is a default that a value set earlier keeps its place over.",
-            "when": "Resolution after Quality Review 2",
-            "link": "plan.md#57-explicit-api-mode"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2024,6 +2855,30 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §5.7",
         "link": "plan.md#57-explicit-api-mode"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`kotlin.explicitApi()` turned strict explicit API mode on with no setting, unless the build had chosen a mode before the plugin was applied, and a script could turn it off in Kotlin's own block; `CompilationIntegrationTest` saw a declaration of the main source without a visibility modifier refused.",
+            "state": "amended",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The code of the module, of `build-base` and of the root build files is the plan's (section 6). What differs is in the module's tests, in comments and in the prose, and is listed under Deviations.",
+              "hash": "f2d03c605303"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "Strict explicit API mode is turned on only where the build has chosen no mode, so a mode chosen before the plugin is applied keeps its place, and one chosen in Kotlin's own block afterwards wins.",
+            "why": "The plan was corrected after Quality Review 2 for every place a script can set a value: explicit API mode, like the versions and the floor, is a default that a value set earlier keeps its place over.",
+            "when": "Resolution after Quality Review 2",
+            "link": "plan.md#57-explicit-api-mode"
+          }
+        ]
       }
     },
     {
@@ -2103,54 +2958,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#58-the-binary-compatibility-check"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "The validator 0.18.2 checked the public API on the Kotlin plugin 2.5.0: `ApiValidationIntegrationTest` ran a dump's whole life on the carried versions, with a marker nested in a class, named with `$` on the validator's own extension, leaving the class that carries it out of the dump, so A1 held.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The README and `CONTRIBUTING.md` give a range for the time of the first nested-build run (section 8, the README's Testing and the nested-build row of `CONTRIBUTING.md`'s command table), up to seven minutes, and not \"about five minutes\". The plan's number is from its trial builds, and the plan has it corrected when the run measures another (section 6, stage `verification`): from an empty TestKit home the command took between 4 minutes 10 seconds and 7 minutes 15 seconds (Verification). That every nested build shares one home, which the first run fills, is the design's (`../architecture.md`, …",
-              "hash": "1dc7901be55c"
-            }
-          },
-          {
-            "text": "The plugin applied the validator in the module it is applied to, and nothing at the root.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`excludeMarkedApi` set each `KotlinApiBuildTask`'s markers to a provider of the validator extension's markers and the library's, and `ApiValidationComponentTest` kept a script's added and replaced markers beside it, and markers set after the task exists.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`annotationName` failed a marker without its package, or with a part that starts with a digit, with a message that names the setting, which a build that needed the value showed; the KDoc of `experimentalMarker` and the README said that a marker nested in a class is written with `$` before its own name.",
-            "state": "amended"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`SettingValuesDeterministicTest` refuses a marker with a part that starts with a digit, and the KDoc of `experimentalMarker` and the README say how a marker nested in a class is named.",
-            "why": "Quality Review 1 found the digit case without a test, and a nested marker's name undocumented: with a dot it is accepted and leaves nothing out of the dump.",
-            "when": "Resolution after Quality Review 1",
-            "link": "plan.md#58-the-binary-compatibility-check"
-          },
-          {
-            "what": "`ApiValidationComponentTest` holds markers set after the task `apiBuild` exists, the library's and one added to the validator's extension.",
-            "why": "Quality Review 2 found that case without a test.",
-            "when": "Resolution after Quality Review 2",
-            "link": "plan.md#58-the-binary-compatibility-check"
-          },
-          {
-            "what": "The sample of `ApiValidationIntegrationTest` has a marker nested in a class, named with `$` on the validator's own extension, and a class that carries it, which is left out of the dump.",
-            "why": "Made with the fixes after Quality Review 3; the plan's section 9 has the nested name in the check of the values alone.",
-            "when": "Resolution after Quality Review 3",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2231,6 +3038,54 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §3, §5.8, §5.10, §10",
         "link": "plan.md#58-the-binary-compatibility-check"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "The validator 0.18.2 checked the public API on the Kotlin plugin 2.5.0: `ApiValidationIntegrationTest` ran a dump's whole life on the carried versions, with a marker nested in a class, named with `$` on the validator's own extension, leaving the class that carries it out of the dump, so A1 held.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The README and `CONTRIBUTING.md` give a range for the time of the first nested-build run (section 8, the README's Testing and the nested-build row of `CONTRIBUTING.md`'s command table), up to seven minutes, and not \"about five minutes\". The plan's number is from its trial builds, and the plan has it corrected when the run measures another (section 6, stage `verification`): from an empty TestKit home the command took between 4 minutes 10 seconds and 7 minutes 15 seconds (Verification). That every nested build shares one home, which the first run fills, is the design's (`../architecture.md`, …",
+              "hash": "1dc7901be55c"
+            }
+          },
+          {
+            "text": "The plugin applied the validator in the module it is applied to, and nothing at the root.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`excludeMarkedApi` set each `KotlinApiBuildTask`'s markers to a provider of the validator extension's markers and the library's, and `ApiValidationComponentTest` kept a script's added and replaced markers beside it, and markers set after the task exists.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`annotationName` failed a marker without its package, or with a part that starts with a digit, with a message that names the setting, which a build that needed the value showed; the KDoc of `experimentalMarker` and the README said that a marker nested in a class is written with `$` before its own name.",
+            "state": "amended"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`SettingValuesDeterministicTest` refuses a marker with a part that starts with a digit, and the KDoc of `experimentalMarker` and the README say how a marker nested in a class is named.",
+            "why": "Quality Review 1 found the digit case without a test, and a nested marker's name undocumented: with a dot it is accepted and leaves nothing out of the dump.",
+            "when": "Resolution after Quality Review 1",
+            "link": "plan.md#58-the-binary-compatibility-check"
+          },
+          {
+            "what": "`ApiValidationComponentTest` holds markers set after the task `apiBuild` exists, the library's and one added to the validator's extension.",
+            "why": "Quality Review 2 found that case without a test.",
+            "when": "Resolution after Quality Review 2",
+            "link": "plan.md#58-the-binary-compatibility-check"
+          },
+          {
+            "what": "The sample of `ApiValidationIntegrationTest` has a marker nested in a class, named with `$` on the validator's own extension, and a class that carries it, which is left out of the dump.",
+            "why": "Made with the fixes after Quality Review 3; the plan's section 9 has the nested name in the check of the values alone.",
+            "when": "Resolution after Quality Review 3",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -2271,19 +3126,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#59-the-call-to-the-target-seam"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`addTestSets` called `registerTestSetTasks` and `addTestDependencies` once, with the `test` source set.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The class path reached the seam through a callable, and `TestSourceSetComponentTest` found a class path a script set later on every set's task.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2329,6 +3171,19 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.9",
         "link": "plan.md#59-the-call-to-the-target-seam"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`addTestSets` called `registerTestSetTasks` and `addTestDependencies` once, with the `test` source set.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The class path reached the seam through a callable, and `TestSourceSetComponentTest` found a class path a script set later on every set's task.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2359,27 +3214,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#71-in-this-repository"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`checkFrameworkVersion` was the first statement of `apply`, comparing `build-base`'s framework version with the module's own as strings, snapshots included, and `FrameworkVersionIntegrationTest` found no line of the base plugin in the output of the failing build.",
-            "state": "amended"
-          },
-          {
-            "text": "A difference failed the build with a message that names both versions, as `FrameworkVersionIntegrationTest` showed.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`FrameworkVersionIntegrationTest` runs at info level and asserts that the line the base plugin logs when it is applied is missing.",
-            "why": "Quality Review 1 found no test of the version check coming first.",
-            "when": "Resolution after Quality Review 1",
-            "link": "plan.md#52-the-version-check"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2426,6 +3260,27 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.2, §6.3",
         "link": "plan.md#52-the-version-check"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`checkFrameworkVersion` was the first statement of `apply`, comparing `build-base`'s framework version with the module's own as strings, snapshots included, and `FrameworkVersionIntegrationTest` found no line of the base plugin in the output of the failing build.",
+            "state": "amended"
+          },
+          {
+            "text": "A difference failed the build with a message that names both versions, as `FrameworkVersionIntegrationTest` showed.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`FrameworkVersionIntegrationTest` runs at info level and asserts that the line the base plugin logs when it is applied is missing.",
+            "why": "Quality Review 1 found no test of the version check coming first.",
+            "when": "Resolution after Quality Review 1",
+            "link": "plan.md#52-the-version-check"
+          }
+        ]
       }
     },
     {
@@ -2475,27 +3330,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#51-the-module-and-its-build-script"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`build-jvm-library/build.gradle.kts` applied the same four conventions as `build-base`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The module joined `settings.gradle.kts` and the root API reference, and `RootBuildFilesGatingTest`'s two lists name it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`generateBuildVersions` wrote `BuildVersions` with `FRAMEWORK` alone into `com.spartanlabs.build.jvm`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Everything the module declares was internal, and its committed dump `api/build-jvm-library.api` is an empty file.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2582,6 +3416,27 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.1, §5.12, §6.1, §6.5 to §6.8",
         "link": "plan.md#51-the-module-and-its-build-script"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`build-jvm-library/build.gradle.kts` applied the same four conventions as `build-base`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The module joined `settings.gradle.kts` and the root API reference, and `RootBuildFilesGatingTest`'s two lists name it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`generateBuildVersions` wrote `BuildVersions` with `FRAMEWORK` alone into `com.spartanlabs.build.jvm`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Everything the module declares was internal, and its committed dump `api/build-jvm-library.api` is an empty file.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2613,46 +3468,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#73-where-each-plugin-gets-tested"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "The tests were written in the gating, component, deterministic and integration sets the script declares: 14 classes, with `check` running 68 tests (gating 6, component 28, deterministic 34) and `integrationTest` 22.",
-            "state": "amended",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home, in a fresh copy of the repository with the files as they are. The times are of the whole command, with the Gradle caches filled, and the TestKit home too except where the table says it was empty.",
-              "hash": "2a2d203cc4e5"
-            }
-          },
-          {
-            "text": "The five integration classes took the plugin from the injected class path, and `integrationTest` ran in 35 seconds, and in up to 1 minute 19 seconds in other runs.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "Six tests were added: four in `CompilerSettingsComponentTest`, one case in `SettingValuesDeterministicTest` and one in `CompilationIntegrationTest`, so `check` runs 61 tests and `integrationTest` 19, where they ran 56 and 18.",
-            "why": "Quality Review 1 found four promises without a test, and the corrected API version needed its own.",
-            "when": "Resolution after Quality Review 1",
-            "link": "final-implementation.md#verification"
-          },
-          {
-            "what": "Eight tests were added, five in the component set and three in the integration set, so `check` runs 66 tests and `integrationTest` 22, where they ran 61 and 19.",
-            "why": "Quality Review 2 found four cases without a test, and the corrected Java target needed tests of its own.",
-            "when": "Resolution after Quality Review 2",
-            "link": "final-implementation.md#verification"
-          },
-          {
-            "what": "Two tests were added to `CompilerSettingsComponentTest`, and the test of `AppliedPluginsComponentTest` that applying the plugin reads no setting holds `staticAnalysis.configFile` too, so `check` runs 68 tests and `integrationTest` 22, where they ran 66 and 22.",
-            "why": "Quality Review 3 found three cases without a test, all minor, made on the spot with no further Quality Review; the plan's section 9 leaves `staticAnalysis.configFile` out of that test.",
-            "when": "Resolution after Quality Review 3",
-            "link": "final-implementation.md#verification"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2717,6 +3532,46 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §3, §9",
         "link": "plan.md#9-test-plan"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "The tests were written in the gating, component, deterministic and integration sets the script declares: 14 classes, with `check` running 68 tests (gating 6, component 28, deterministic 34) and `integrationTest` 22.",
+            "state": "amended",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain from the Gradle user home, in a fresh copy of the repository with the files as they are. The times are of the whole command, with the Gradle caches filled, and the TestKit home too except where the table says it was empty.",
+              "hash": "2a2d203cc4e5"
+            }
+          },
+          {
+            "text": "The five integration classes took the plugin from the injected class path, and `integrationTest` ran in 35 seconds, and in up to 1 minute 19 seconds in other runs.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "Six tests were added: four in `CompilerSettingsComponentTest`, one case in `SettingValuesDeterministicTest` and one in `CompilationIntegrationTest`, so `check` runs 61 tests and `integrationTest` 19, where they ran 56 and 18.",
+            "why": "Quality Review 1 found four promises without a test, and the corrected API version needed its own.",
+            "when": "Resolution after Quality Review 1",
+            "link": "final-implementation.md#verification"
+          },
+          {
+            "what": "Eight tests were added, five in the component set and three in the integration set, so `check` runs 66 tests and `integrationTest` 22, where they ran 61 and 19.",
+            "why": "Quality Review 2 found four cases without a test, and the corrected Java target needed tests of its own.",
+            "when": "Resolution after Quality Review 2",
+            "link": "final-implementation.md#verification"
+          },
+          {
+            "what": "Two tests were added to `CompilerSettingsComponentTest`, and the test of `AppliedPluginsComponentTest` that applying the plugin reads no setting holds `staticAnalysis.configFile` too, so `check` runs 68 tests and `integrationTest` 22, where they ran 66 and 22.",
+            "why": "Quality Review 3 found three cases without a test, all minor, made on the spot with no further Quality Review; the plan's section 9 leaves `staticAnalysis.configFile` out of that test.",
+            "when": "Resolution after Quality Review 3",
+            "link": "final-implementation.md#verification"
+          }
+        ]
       }
     },
     {
@@ -2747,60 +3602,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "The README got the section on the JVM library plugin, with its settings, a marker nested in a class among them, the values a build that compiles needs and the marker needed only when `apiBuild` runs, the lines that give one source set a release of its own, the validator's two limits and the rule on the root script, and its **Testing** says four to seven minutes for the first nested-build run, as the runs measured.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The README and `CONTRIBUTING.md` give a range for the time of the first nested-build run (section 8, the README's Testing and the nested-build row of `CONTRIBUTING.md`'s command table), up to seven minutes, and not \"about five minutes\". The plan's number is from its trial builds, and the plan has it corrected when the run measures another (section 6, stage `verification`): from an empty TestKit home the command took between 4 minutes 10 seconds and 7 minutes 15 seconds (Verification). That every nested build shares one home, which the first run fills, is the design's (`../architecture.md`, …",
-              "hash": "1dc7901be55c"
-            }
-          },
-          {
-            "text": "`CONTRIBUTING.md` said that a plugin that builds on the base plugin applies it by its id and compares the framework versions before anything else.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The CHANGELOG got one entry for `build-jvm-library` under `## [Unreleased]`, after the entry of `build-base`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The KDoc of `javaFloor`, `kotlinLanguageVersion`, `kotlinApiVersion` and `experimentalMarker` said which values fail a build that needs them, `kotlinApiVersion`'s that it has no default, and `experimentalMarker`'s how a marker nested in a class is named.",
-            "state": "amended"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The README's **Testing** and the nested-build row of `CONTRIBUTING.md` keep about four minutes for the first nested-build run, where the plan's texts change it to about five minutes.",
-            "why": "The run from an empty TestKit home took 4 minutes 30 seconds, and an earlier one 4 minutes 4 seconds, and the plan has the two texts follow the measured run; about 1.2 GB stands.",
-            "when": "Implementation, stage `verification`",
-            "link": "plan.md#stage-verification"
-          },
-          {
-            "what": "The README and the KDoc of `experimentalMarker` say how a marker nested in a class is named, and the KDoc of `kotlinApiVersion` and the README's settings tables say it has no default.",
-            "why": "Quality Review 1 found the nested marker's name undocumented, and the API version's default went with the corrected section 5.5.",
-            "when": "Resolution after Quality Review 1",
-            "link": "plan.md#8-documentation-impact"
-          },
-          {
-            "what": "The README's **Testing** and the nested-build row of `CONTRIBUTING.md` say five to seven minutes for the first nested-build run, where the plan's section 8 has about five minutes and the texts had kept about four.",
-            "why": "The two runs from an empty TestKit home after the fixes took 6 minutes 56 seconds and 7 minutes 15 seconds, and the plan's own took 5 minutes 0 seconds to 6 minutes 22 seconds.",
-            "when": "Resolution after Quality Review 2",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The README's paragraph after the settings table says that a build that compiles needs the floor and the Kotlin versions, and that the marker is needed only when `apiBuild` runs.",
-            "why": "The plan's section 8 can be read as if every build that compiles needed the marker too; the sentence was made clear with the fixes after Quality Review 3.",
-            "when": "Resolution after Quality Review 3",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2890,6 +3691,60 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.9, §8",
         "link": "plan.md#8-documentation-impact"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "The README got the section on the JVM library plugin, with its settings, a marker nested in a class among them, the values a build that compiles needs and the marker needed only when `apiBuild` runs, the lines that give one source set a release of its own, the validator's two limits and the rule on the root script, and its **Testing** says four to seven minutes for the first nested-build run, as the runs measured.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The README and `CONTRIBUTING.md` give a range for the time of the first nested-build run (section 8, the README's Testing and the nested-build row of `CONTRIBUTING.md`'s command table), up to seven minutes, and not \"about five minutes\". The plan's number is from its trial builds, and the plan has it corrected when the run measures another (section 6, stage `verification`): from an empty TestKit home the command took between 4 minutes 10 seconds and 7 minutes 15 seconds (Verification). That every nested build shares one home, which the first run fills, is the design's (`../architecture.md`, …",
+              "hash": "1dc7901be55c"
+            }
+          },
+          {
+            "text": "`CONTRIBUTING.md` said that a plugin that builds on the base plugin applies it by its id and compares the framework versions before anything else.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The CHANGELOG got one entry for `build-jvm-library` under `## [Unreleased]`, after the entry of `build-base`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The KDoc of `javaFloor`, `kotlinLanguageVersion`, `kotlinApiVersion` and `experimentalMarker` said which values fail a build that needs them, `kotlinApiVersion`'s that it has no default, and `experimentalMarker`'s how a marker nested in a class is named.",
+            "state": "amended"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The README's **Testing** and the nested-build row of `CONTRIBUTING.md` keep about four minutes for the first nested-build run, where the plan's texts change it to about five minutes.",
+            "why": "The run from an empty TestKit home took 4 minutes 30 seconds, and an earlier one 4 minutes 4 seconds, and the plan has the two texts follow the measured run; about 1.2 GB stands.",
+            "when": "Implementation, stage `verification`",
+            "link": "plan.md#stage-verification"
+          },
+          {
+            "what": "The README and the KDoc of `experimentalMarker` say how a marker nested in a class is named, and the KDoc of `kotlinApiVersion` and the README's settings tables say it has no default.",
+            "why": "Quality Review 1 found the nested marker's name undocumented, and the API version's default went with the corrected section 5.5.",
+            "when": "Resolution after Quality Review 1",
+            "link": "plan.md#8-documentation-impact"
+          },
+          {
+            "what": "The README's **Testing** and the nested-build row of `CONTRIBUTING.md` say five to seven minutes for the first nested-build run, where the plan's section 8 has about five minutes and the texts had kept about four.",
+            "why": "The two runs from an empty TestKit home after the fixes took 6 minutes 56 seconds and 7 minutes 15 seconds, and the plan's own took 5 minutes 0 seconds to 6 minutes 22 seconds.",
+            "when": "Resolution after Quality Review 2",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The README's paragraph after the settings table says that a build that compiles needs the floor and the Kotlin versions, and that the marker is needed only when `apiBuild` runs.",
+            "why": "The plan's section 8 can be read as if every build that compiles needed the marker too; the sentence was made clear with the fixes after Quality Review 3.",
+            "when": "Resolution after Quality Review 3",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -2918,9 +3773,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2943,6 +3795,22 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §4, §5.8",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The plugin applied the binary-compatibility validator 0.18.2, the catalog's version, and not the Kotlin plugin's own ABI validation; the move stays with #19, which is open, and keeps the task names, the dump's location and the opt-in marker. Until then the validator's two limits stand as known gaps: library projects below one another fail while the build is configured, and a floor above 22 needs a line in the library's script.",
+            "state": "as-planned",
+            "ref": "consequences.md#5-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#5-neighbouring-issues",
+              "heading": "5. Neighbouring issues",
+              "paragraph": "[#15][i15], open: the multiplatform library plugin. It reads the same four settings and calls the same seam, for its own target. An absent `kotlinApiVersion`, handed on as it is, leaves the API version to the compiler there too. On a JVM target, `-Xjdk-release` goes to each Kotlin compile task, from that task's own `jvmTarget`, as here. The checks of the settings' values are internal to this module (section 7). If it applies the validator, its marker joins the validator's as this plugin's does (section 4). · [#17][i17], open: the root of a multi-module library. Whatever writes that root block …",
+              "hash": "bd5606db5513"
+            }
+          }
+        ]
       }
     },
     {
@@ -2971,9 +3839,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#5-the-repositorys-layout"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2994,11 +3859,27 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §4",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No module of this repository moved onto the plugin: `buildframework.plugin-module` of `build-logic` compiles `build-base` and `build-jvm-library`, and the move of `test-harness` and `acceptance-tests` onto a release stays with #23, which is open.",
+            "state": "as-planned",
+            "ref": "consequences.md#3-adoption",
+            "excerpt": {
+              "ref": "consequences.md#3-adoption",
+              "heading": "3. Adoption",
+              "paragraph": "Nothing in this repository moves onto the plugin with this unit, and no library does before its own move, as the parent's section 3 says. Two mechanisms do the same work, and both stay until then:",
+              "hash": "c355cd531612"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "Nothing is published: `build-jvm-library`, the framework's second published module, is built and tested here, and both version lines stay at `1.0.0-SNAPSHOT` until the first release. A library that applies the plugin gets the base plugin, Kotlin/JVM, the validator and detekt, with the floor, the two Kotlin versions and the marker reaching the compilers and the API check, explicit API mode on, and the named test sets. The build gains the module with its tests and 14 nested builds, and a root script that names the Kotlin or the base plugin names this plugin beside it.",
     "none": null,
     "release": {
@@ -3029,7 +3910,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "operator",
         "system": "repository-build",
         "effect": "additive",
-        "summary": "`./gradlew build` also compiles `build-jvm-library` and runs its gating, component and deterministic sets, its API check against the empty dump, the plugin's validation and detekt. The nested-build sets add 14 builds, about 35 seconds; a first run from an empty TestKit home takes about five minutes where it took about four, and the plugin-test job on the hosted runner is expected at about six.",
+        "summary": "`./gradlew build` also compiles `build-jvm-library` and runs its gating, component and deterministic sets, its API check against the empty dump, the plugin's validation and detekt. The nested-build sets add 14 builds, about a minute; a first run from an empty TestKit home takes four to seven minutes where it took about four and leaves about 1.2 GB, and the plugin-test job on the hosted runner took 5 minutes 32 seconds.",
         "link": "consequences.md#2-blast-radius-in-this-repository"
       },
       {
@@ -3037,7 +3918,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "system",
         "system": "base-plugin",
         "effect": "behaviour",
-        "summary": "`kotlinApiVersion` has no default, where it had the value of `kotlinLanguageVersion`, and two tests of `SpartanBuildExtensionComponentTest` hold that. The KDoc of `javaFloor`, `kotlinLanguageVersion`, `kotlinApiVersion` and `experimentalMarker` says which plugin reads them and what values they take; the public API and its dump are the same.",
+        "summary": "`kotlinApiVersion` has no default, where it had the value of `kotlinLanguageVersion`, and two tests of `SpartanBuildExtensionComponentTest` hold that. The KDoc of `javaFloor`, `kotlinLanguageVersion`, `kotlinApiVersion` and `experimentalMarker` says which plugin reads them and what values they take, and the one of `staticAnalysis.configFile` names the settings directory; the public API and its dump are the same.",
         "link": "consequences.md#2-blast-radius-in-this-repository"
       },
       {
@@ -3053,7 +3934,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "system",
         "system": null,
         "effect": "additive",
-        "summary": "The publishing plugin meets `java-library`, the `java` component and `org.gradle.jvm.version` on the variants; the publication checks find a library whose class files left the floor; the catalog's alias names this plugin; the acceptance tests take three cases tried by hand; the project site's index names `build-base` alone; and the first release freezes the plugin id, the task names, the dump's location and the meaning of the four settings.",
+        "summary": "The publishing plugin meets `java-library`, the `java` component and `org.gradle.jvm.version` on the variants; the publication checks find a library whose class files left the floor; the catalog's alias names this plugin; the acceptance tests take three cases tried by hand and keep the machine's signing key out of the test publication their tests read; the project site's index names `build-base` alone; and the first release freezes the plugin id, the task names, the dump's location and the meaning of the four settings.",
         "link": "consequences.md#4-sibling-units"
       }
     ],
@@ -3157,8 +4038,94 @@ window.dashboardLive&&window.dashboardLive("plan",
         "entry": "downstream.1",
         "system": "jvm-library-plugin",
         "link": "consequences.md#1-published-artifacts"
+      },
+      {
+        "what": "`integrationTest` runs this module's 22 tests in about a minute, 35 seconds to 1 minute 19 seconds, where the plan expected about 35 seconds; a first run from an empty TestKit home took 4 minutes 10 seconds to 7 minutes 15 seconds and fills about 1.2 GB, and the README and `CONTRIBUTING.md` say four to seven minutes.",
+        "why": "Measured by the verification runs; the plan has the two texts follow the measured run.",
+        "when": "Correction of Quality Review 3, stage `verification`",
+        "entry": "downstream.2",
+        "system": "repository-build",
+        "link": "final-implementation.md#verification"
+      },
+      {
+        "what": "The plugin-test job took 5 minutes 32 seconds on the hosted runner with this module's sets, where about six minutes were expected; the module's tests passed on Linux, and the job is not split.",
+        "why": "The pull request's first hosted run measured it and settled the plan's assumptions J2 and J3, both holding, as the resolution comment of #7 records.",
+        "when": "the pull request's first hosted run",
+        "entry": "downstream.2",
+        "system": "repository-build",
+        "link": "consequences.md#9-the-plans-assumptions"
+      },
+      {
+        "what": "The KDoc of `staticAnalysis.configFile` names the settings directory as the place of a library's own detekt configuration, where it had the build's root directory; `build-base`'s public API and its dump are the same.",
+        "why": "The KDoc was made more exact where two texts of `build-base` named the build's root directory; one of them is in `StaticAnalysisSettings.kt`, a file the plan leaves alone.",
+        "when": "Document",
+        "entry": "downstream.3",
+        "system": "base-plugin",
+        "link": "final-implementation.md#deviations"
+      },
+      {
+        "what": "The acceptance tests (#12) also keep the machine's signing key out of the framework's own test publication, which `publishAllPublicationsToTestRepository` signs with the key of the machine's Gradle home where there is one, also at a snapshot version.",
+        "why": "The design's section 7.3 has a test publication never signed with a real key, and unsigned at a snapshot version; #12's tests read that publication.",
+        "when": "Document",
+        "entry": "downstream.5",
+        "link": "consequences.md#7-follow-ups-this-unit-leaves"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "4630322",
+        "merge": "7e64a26",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": null,
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "base": "main",
