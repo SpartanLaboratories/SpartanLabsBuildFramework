@@ -2,7 +2,8 @@ package com.spartanlabs.testing.component.build.jvm
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
-import com.spartanlabs.testing.support.jvm.inMemoryProject
+import com.spartanlabs.testing.support.build.inMemoryProject
+import com.spartanlabs.testing.support.jvm.PluginIds
 //endregion
 
 //region 2. Intended Function
@@ -45,7 +46,7 @@ class TestSourceSetComponentTest {
 
     @JUnitTest
     fun `each set runs the source set's classes on its class path, also one a script puts there later`() {
-        val project = inMemoryProject(directory)
+        val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY)
         val classes = project.testSource.output.classesDirs.files
         val classpath = project.files("classes", "library.jar")
 
@@ -61,7 +62,7 @@ class TestSourceSetComponentTest {
 
     @JUnitTest
     fun `the test configurations have the organization's test dependencies`() {
-        val project = inMemoryProject(directory)
+        val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY)
 
         val implementation = project.declared("testImplementation")
         listOf(

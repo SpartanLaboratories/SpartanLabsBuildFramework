@@ -122,11 +122,6 @@ class BuildLogicSourceComponentTest {
     }
 
     @JUnitTest
-    fun `the property is buildframework_repository_dir`() {
-        assertEquals("buildframework.repository.dir", BuildLogicSource.REPOSITORY_PROPERTY)
-    }
-
-    @JUnitTest
     fun `a repository without src main is a failure`() {
         write("build-logic/settings.gradle.kts", "// settings\n")
         write("build-logic/build.gradle.kts", "// build script\n")

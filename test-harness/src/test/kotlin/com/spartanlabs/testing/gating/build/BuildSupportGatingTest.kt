@@ -13,6 +13,7 @@ import com.spartanlabs.testing.support.build.ResolutionReport
 import com.spartanlabs.testing.support.build.SampleProject
 import com.spartanlabs.testing.support.build.TestReports
 import com.spartanlabs.testing.support.build.ThrowawayPgpKey
+import com.spartanlabs.testing.support.build.catalogVersion
 import com.spartanlabs.testing.support.build.kotlinString
 //endregion
 
@@ -44,7 +45,9 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Gating tests - one check of each part of the harness, over a temporary directory, starting no build and with every
  * input from outside the test given by the test: the Kotlin quoting, a file repository's statement, the plugin requests
  * of both plugin sources, a single-project sample's files, a workspace that writes a sample and closes, a nested
- * build's runner, a throwaway key and its property form, and the five readers, each on the smallest file it parses.
+ * build's runner, a throwaway key and its property form, and the six readers, each on the smallest file it parses. The
+ * in-memory project's check is in `build-base`: an in-memory project cannot run in this module's test JVMs, which bind
+ * slf4j to logback.
  */
 class BuildSupportGatingTest {
 
@@ -181,6 +184,15 @@ class BuildSupportGatingTest {
             assertEquals(listOf("g:m:1.0"), report.variants.map { it.module })
             assertEquals(listOf("m-1.0.jar"), report.files)
         }
+    }
+
+    @JUnitTest
+    fun `a catalog's version is read by its key`() {
+        val catalog = Files.createDirectories(projects.resolve("gradle")).resolve("libs.versions.toml")
+        //language=TOML
+        Files.writeString(catalog, "[versions]\nkotlin = \"2.5.0\"\n")
+
+        assertEquals("2.5.0", catalogVersion("kotlin", projects.toFile()))
     }
 
     private companion object {

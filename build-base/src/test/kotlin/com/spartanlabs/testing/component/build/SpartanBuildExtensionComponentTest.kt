@@ -3,8 +3,8 @@ package com.spartanlabs.testing.component.build
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.base.PluginIds
-import com.spartanlabs.testing.support.base.inMemoryProject
 import com.spartanlabs.testing.support.base.spartanBuild
+import com.spartanlabs.testing.support.build.inMemoryProject
 //endregion
 
 //region 2. Intended Function

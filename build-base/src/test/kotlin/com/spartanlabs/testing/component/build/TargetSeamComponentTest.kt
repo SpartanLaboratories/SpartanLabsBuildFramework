@@ -11,8 +11,8 @@ import com.spartanlabs.build.addTestDependencies
 import com.spartanlabs.build.registerTestSetTasks
 import com.spartanlabs.testing.support.base.PluginIds
 import com.spartanlabs.testing.support.base.checkDependencies
-import com.spartanlabs.testing.support.base.inMemoryProject
 import com.spartanlabs.testing.support.base.spartanBuild
+import com.spartanlabs.testing.support.build.inMemoryProject
 //endregion
 
 //region 2. Intended Function
