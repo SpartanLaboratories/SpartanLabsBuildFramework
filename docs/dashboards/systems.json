@@ -1,6 +1,6 @@
 {
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "updated": "2026-12-15",
+  "updated": "2026-12-20",
   "systems": [
     {
       "slug": "spartanlabsbuildframework",
@@ -13,8 +13,8 @@
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-8-publishing-plugin", "sha": "0f1217c", "date": "2026-12-15T10:33:49Z"},
-      "lastAmended": {"issue": 8, "sha": "0f1217c"},
+      "asIs": {"ref": "fix/issue-42-api-docs-dokka-plugin-resolution", "sha": "b71ed33", "date": "2026-12-20T16:49:10Z"},
+      "lastAmended": {"issue": 42, "sha": "b71ed33"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -42,7 +42,7 @@
       },
       "c4": {
         "workspace.dsl": "repo.rb"
-      }, "asIs": {"ref": "feat/issue-8-publishing-plugin", "sha": "0f1217c", "date": "2026-12-15T10:33:49Z"}, "lastAmended": {"issue": 8, "sha": "0f1217c"}
+      }, "asIs": {"ref": "fix/issue-42-api-docs-dokka-plugin-resolution", "sha": "b71ed33", "date": "2026-12-20T16:49:10Z"}, "lastAmended": {"issue": 42, "sha": "b71ed33"}
     },
     {
       "slug": "version-catalog",
@@ -209,7 +209,7 @@
       },
       "c4": {
         "workspace.dsl": "repo.ci"
-      }, "asIs": {"ref": "feat/issue-5-ci", "sha": "c3257a1", "date": "2026-12-13T11:40:10Z"}, "lastAmended": {"issue": 5, "sha": "c3257a1"}
+      }, "asIs": {"ref": "fix/issue-42-api-docs-dokka-plugin-resolution", "sha": "b71ed33", "date": "2026-12-20T16:49:10Z"}, "lastAmended": {"issue": 42, "sha": "b71ed33"}
     },
     {
       "slug": "project-site",

@@ -21,13 +21,13 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Gating tests - the root files: `gradle.properties` declares the group, the two version lines and the build's
- * switches; the wrapper names Gradle 9.7.1 with a checksum; the root settings include build-logic alone as a build and
- * each module as a project, name the root project, never name the Gradle Plugin Portal and resolve from Maven Central
- * alone, failing on a project repository; the root script's `check` runs build-logic's, its Dokka aggregate has each
- * published Kotlin module, the repository's name, no module version, `failOnWarning`, the organization's theme and
- * footer, and it has a task for each test set that starts nested builds; the root settings import `buildLibs`, and
- * build-logic's both catalog files;
+ * Gating tests - the root files: `gradle.properties` declares the group, the two version lines, the build's switches
+ * and Gradle's retries of a failing repository; the wrapper names Gradle 9.7.1 with a checksum; the root settings
+ * include build-logic alone as a build and each module as a project, name the root project, never name the Gradle
+ * Plugin Portal and resolve from Maven Central alone, failing on a project repository; the root script's `check` runs
+ * build-logic's, its Dokka aggregate has each published Kotlin module, the repository's name, no module version,
+ * `failOnWarning`, the organization's theme and footer, and it has a task for each test set that starts nested builds;
+ * the root settings import `buildLibs`, and build-logic's both catalog files;
  * `.gitignore` keeps the `build` directories under `src/main` and `src/test`; `.gitattributes` keeps `gradlew` at LF,
  * batch files at CRLF and the jar binary.
  */
@@ -60,6 +60,14 @@ class RootBuildFilesGatingTest {
         assertEquals("false", properties.getProperty("org.gradle.java.installations.auto-download"))
         assertEquals("V2Enabled", properties.getProperty("org.jetbrains.dokka.experimental.gradle.pluginMode"))
         assertEquals("true", properties.getProperty("org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn"))
+    }
+
+    @JUnitTest
+    fun `gradle properties widens Gradle's retries of a failing repository`() {
+        val properties = properties("gradle.properties")
+
+        assertEquals("5", properties.getProperty("systemProp.org.gradle.internal.repository.max.tentatives"))
+        assertEquals("2000", properties.getProperty("systemProp.org.gradle.internal.repository.initial.backoff"))
     }
 
     @JUnitTest

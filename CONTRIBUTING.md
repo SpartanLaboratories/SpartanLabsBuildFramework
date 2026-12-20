@@ -57,6 +57,10 @@ a JDK 21:
   read the release's commit with `gh api repos/<owner>/<repository>/commits/<tag> --jq .sha` and change both.
   `setup-gradle` stays on its v5 line: from v6 on, its default caching is a separately licensed component.
 - **A failed build or plugin-test job uploads its reports** as an artifact of the run.
+- **`Plugin [id: ...] was not found` on a hosted run is not always a missing plugin.** Gradle reports any failed
+  request for a plugin's marker that way and hides the cause, a 403 or a dropped connection among them.
+  `gradle.properties` makes Gradle retry the answers worth a retry for up to 30 seconds. If the message still comes,
+  check that the version is on Maven Central, then re-run the job once.
 
 ## `build-logic`
 

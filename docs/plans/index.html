@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-15T12:11:23Z",
-  "asOf": "2026-12-15",
+  "generated": "2026-12-20T17:12:12Z",
+  "asOf": "2026-12-20",
   "tree": {
-    "ref": "feat/issue-8-publishing-plugin",
-    "sha": "0f1217c"
+    "ref": "fix/issue-42-api-docs-dokka-plugin-resolution",
+    "sha": "b71ed33"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -728,6 +728,12 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "top": "Project site",
       "status": "planned",
       "board": null
+    },
+    {
+      "slug": "ci",
+      "name": "ci",
+      "slot": 0,
+      "top": "ci"
     }
   ],
   "groups": [
@@ -736,6 +742,12 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "issue": 1,
       "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
       "board": "1-jvm-build-framework/dashboard.html"
+    },
+    {
+      "key": "other",
+      "issue": null,
+      "title": "Other runs, oldest first",
+      "board": null
     }
   ],
   "rows": [
@@ -752,9 +764,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "5 of 12 units landed; #8 in progress; #9 up next.",
+      "detail": "6 of 12 units landed; #9 up next.",
       "since": "2026-12-06T23:41:43Z",
-      "updated": "2026-12-14T17:43:48Z",
+      "updated": "2026-12-15T12:44:10Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -762,33 +774,23 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 5,
+        "landed": 6,
         "total": 12
       },
       "active": false,
       "chain": {
         "total": 12,
-        "landed": 5,
+        "landed": 6,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
         "planned": false,
         "done": false,
-        "current": [
-          {
-            "issue": 8,
-            "slug": "publishing-plugin",
-            "step": "document"
-          }
-        ],
+        "current": [],
         "next": {
           "issue": 9,
           "slug": "publication-checks",
-          "blockedBy": [
-            {
-              "issue": 8
-            }
-          ]
+          "blockedBy": []
         },
         "units": [
           {
@@ -825,7 +827,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "n": 6,
             "issue": 8,
             "name": "The publishing plugin: publication and API documentation",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 7,
@@ -1729,7 +1731,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 8,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-15T12:30:54Z",
           "hold": "enables"
         },
         {
@@ -2328,7 +2332,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     {
       "issue": 8,
       "title": "The publishing plugin: publication and API documentation",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 1,
       "waitsOn": [
@@ -2345,22 +2350,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 14,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 9,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-jvm-build-framework/8-publishing-plugin/dashboard.html",
       "folder": "1-jvm-build-framework/8-publishing-plugin/",
-      "branch": "feat/issue-8-publishing-plugin",
+      "branch": null,
       "system": "publishing-plugin",
-      "step": "document",
-      "detail": "Document: 6 of 8 stages done; State boards current.",
-      "since": "2026-12-15T10:32:45Z",
-      "updated": "2026-12-15T12:05:14Z",
+      "step": "landed",
+      "detail": "Landed in PR #41.",
+      "since": "2026-12-15T12:44:10Z",
+      "updated": "2026-12-15T12:44:10Z",
       "qa": [
         {
           "pass": 1,
@@ -2585,15 +2590,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 41,
+        "merge": "007976ccfb86a6c3effb5449ce22853572623de4",
+        "version": null,
+        "date": "2026-12-15"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Publishing plugin",
       "run": {
         "visits": [
@@ -2884,9 +2894,54 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "from": "2026-12-15T10:30:37Z",
             "to": "2026-12-15T10:32:45Z",
             "ms": 128000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-15T10:32:45Z",
+            "to": "2026-12-15T12:18:22Z",
+            "ms": 6337000
+          },
+          {
+            "step": "landing",
+            "label": "Landing · visit 1",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-15T12:18:22Z",
+            "to": "2026-12-15T12:18:46Z",
+            "ms": 24000
+          },
+          {
+            "step": "merge",
+            "label": "Merge · visit 1",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-15T12:18:46Z",
+            "to": "2026-12-15T12:28:03Z",
+            "ms": 557000
+          },
+          {
+            "step": "landing",
+            "label": "Landing · visit 2",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-15T12:28:03Z",
+            "to": "2026-12-15T12:30:44Z",
+            "ms": 161000
+          },
+          {
+            "step": "merge",
+            "label": "Merge · visit 2",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-15T12:30:44Z",
+            "to": "2026-12-15T12:30:53Z",
+            "ms": 9000
           }
         ],
-        "activeMs": 60361000,
+        "activeMs": 67449000,
         "untimed": 1,
         "rows": 12,
         "asBuilt": {
@@ -3039,7 +3094,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-14T17:43:48Z",
-        "merged": null
+        "merged": "2026-12-15T12:30:53Z"
       },
       "group": "1",
       "order": 6
@@ -3053,8 +3108,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "waitsOn": [
         {
           "issue": 8,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-15T12:30:54Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -3083,11 +3140,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "reconciliation": null,
       "active": false,
       "next": true,
-      "blockedBy": [
-        {
-          "issue": 8
-        }
-      ],
+      "blockedBy": [],
       "systemName": "Published-output checks",
       "run": null,
       "group": "1",
@@ -3333,8 +3386,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 8,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-15T12:30:54Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -3379,6 +3434,12 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "blocks": [
+        {
+          "issue": 14,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
         {
           "issue": 23,
           "state": "OPEN",
@@ -3441,6 +3502,117 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "run": null,
       "group": "1",
       "order": 12
+    },
+    {
+      "issue": 42,
+      "title": "CI's API docs job fails to resolve the Dokka 2.3.1 plugin from Maven Central",
+      "state": "OPEN",
+      "created": "2026-12-15",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": "42-ci-api-docs-dokka-plugin-resolution/dashboard.html",
+      "folder": "42-ci-api-docs-dokka-plugin-resolution/",
+      "branch": null,
+      "system": "continuous-integration",
+      "step": "document",
+      "detail": "Document: 5 of 7 stages done; State boards current.",
+      "since": "2026-12-20T16:50:00Z",
+      "updated": "2026-12-20T17:09:22Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-20",
+          "at": "2026-12-20T16:48:30Z",
+          "findings": {
+            "documentation": 0,
+            "test": 0,
+            "code": 1
+          },
+          "severity": {
+            "minor": 1,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "note": "One minor code finding: the class KDoc of `RootBuildFilesGatingTest`, which gained Gradle's retries of a failing repository among the subjects of `gradle.properties`, was re-wrapped. Fixed on the spot; the gating test ran again green, 16 of 16.",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "planning",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "Continuous integration",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-20T16:12:30Z",
+            "to": "2026-12-20T16:43:00Z",
+            "ms": 1830000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 50,
+            "from": "2026-12-20T16:43:00Z",
+            "to": "2026-12-20T16:47:00Z",
+            "ms": 240000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-20T16:47:00Z",
+            "to": "2026-12-20T16:48:30Z",
+            "ms": 90000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-20T16:48:30Z",
+            "to": "2026-12-20T16:50:00Z",
+            "ms": 90000
+          }
+        ],
+        "activeMs": 2250000,
+        "untimed": 2,
+        "rows": 7,
+        "asBuilt": {
+          "pending": 7
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-20T16:48:30Z",
+            "findings": {
+              "documentation": 0,
+              "test": 0,
+              "code": 1
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-20T16:12:30Z",
+        "merged": null
+      },
+      "group": "other",
+      "order": 0
     }
   ],
   "roadmap": [
@@ -3483,7 +3655,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 8,
           "title": "The publishing plugin: publication and API documentation",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 9,
@@ -3519,6 +3692,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "unscheduled": [
+    {
+      "issue": 42,
+      "title": "CI's API docs job fails to resolve the Dokka 2.3.1 plugin from Maven Central",
+      "labels": [],
+      "created": "2026-12-15",
+      "system": "ci"
+    },
     {
       "issue": 40,
       "title": "BuildFeaturesIntegrationTest's first build at times prints none of its scripts' lines",

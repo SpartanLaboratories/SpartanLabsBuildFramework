@@ -112,8 +112,8 @@
   "wip": {
     "step": "implementation",
     "since": "2026-12-06T23:41:43Z",
-    "updated": "2026-12-14T17:43:48Z",
-    "detail": "5 of 12 units landed; #8 in progress; #9 up next.",
+    "updated": "2026-12-15T12:44:10Z",
+    "detail": "6 of 12 units landed; #9 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -126,9 +126,7 @@
       "implementation",
       "landed"
     ],
-    "current": [
-      "publishing-plugin.built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -1778,6 +1776,11 @@
       "date": "2026-12-14",
       "column": "built",
       "label": "#8 started"
+    },
+    {
+      "date": "2026-12-15",
+      "column": "built",
+      "label": "#8 landed"
     }
   ],
   "rows": [
@@ -5053,7 +5056,7 @@
               "ref": "architecture.md#63-the-base-plugin-build-base",
               "heading": "6.3 The base plugin (`build-base`)",
               "paragraph": "Responsibility: hold the settings that describe a library, and apply the conventions that do not depend on the Kotlin target.",
-              "hash": "283faeb388b8"
+              "hash": "b7087f3dd6ff"
             }
           },
           {
@@ -5063,7 +5066,7 @@
               "ref": "architecture.md#63-the-base-plugin-build-base",
               "heading": "6.3 The base plugin (`build-base`)",
               "paragraph": "Responsibility: hold the settings that describe a library, and apply the conventions that do not depend on the Kotlin target.",
-              "hash": "283faeb388b8"
+              "hash": "b7087f3dd6ff"
             }
           },
           {
@@ -5073,7 +5076,7 @@
               "ref": "architecture.md#63-the-base-plugin-build-base",
               "heading": "6.3 The base plugin (`build-base`)",
               "paragraph": "Responsibility: hold the settings that describe a library, and apply the conventions that do not depend on the Kotlin target.",
-              "hash": "283faeb388b8"
+              "hash": "b7087f3dd6ff"
             }
           },
           {
@@ -5083,7 +5086,7 @@
               "ref": "architecture.md#63-the-base-plugin-build-base",
               "heading": "6.3 The base plugin (`build-base`)",
               "paragraph": "Responsibility: hold the settings that describe a library, and apply the conventions that do not depend on the Kotlin target.",
-              "hash": "283faeb388b8"
+              "hash": "b7087f3dd6ff"
             }
           },
           {
@@ -5093,7 +5096,7 @@
               "ref": "architecture.md#63-the-base-plugin-build-base",
               "heading": "6.3 The base plugin (`build-base`)",
               "paragraph": "Responsibility: hold the settings that describe a library, and apply the conventions that do not depend on the Kotlin target.",
-              "hash": "283faeb388b8"
+              "hash": "b7087f3dd6ff"
             }
           },
           {
@@ -5113,7 +5116,7 @@
               "ref": "architecture.md#63-the-base-plugin-build-base",
               "heading": "6.3 The base plugin (`build-base`)",
               "paragraph": "Responsibility: hold the settings that describe a library, and apply the conventions that do not depend on the Kotlin target.",
-              "hash": "283faeb388b8"
+              "hash": "b7087f3dd6ff"
             }
           },
           {
@@ -5123,7 +5126,7 @@
               "ref": "architecture.md#63-the-base-plugin-build-base",
               "heading": "6.3 The base plugin (`build-base`)",
               "paragraph": "Responsibility: hold the settings that describe a library, and apply the conventions that do not depend on the Kotlin target.",
-              "hash": "283faeb388b8"
+              "hash": "b7087f3dd6ff"
             }
           }
         ],
@@ -6182,8 +6185,8 @@
             "excerpt": {
               "ref": "architecture.md#71-in-this-repository",
               "heading": "7.1 In this repository",
-              "paragraph": "Dependency direction. `build-jvm-library` and `build-publishing` each depend on `build-base`, and not on each other. Nothing depends on `build-catalog` at build time; it shares the file. `markers-core` depends on no framework module and no framework module depends on it. · What crosses each boundary. · `build-jvm-library` to `build-base`: a call (apply the plugin, read the settings, call the target seam). · `build-publishing` to `build-base`: a call (apply the plugin, attach its blocks to `spartanBuild`, read the floor and the Kotlin language version). · The plugin modules to the catalog …",
-              "hash": "4272d03cdc4a"
+              "paragraph": "Dependency direction. `build-jvm-library` and `build-publishing` each depend on `build-base`, and not on each other. Nothing depends on `build-catalog` at build time; it shares the file. `markers-core` depends on no framework module and no framework module depends on it. · What crosses each boundary. · `build-jvm-library` to `build-base`: a call (apply the plugin, read the settings, call the target seam). · `build-publishing` to `build-base`: a call (apply the plugin, attach its blocks to `spartanBuild`, read the floor and the Kotlin language version). > Corrected 2026-12-15 (#8 as built): …",
+              "hash": "54deee03a24a"
             }
           }
         ],
@@ -6240,2543 +6243,6 @@
         },
         "board": "8-publishing-plugin/dashboard.html",
         "folder": "8-publishing-plugin/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-15T10:32:45Z",
-          "updated": "2026-12-15T12:14:05Z",
-          "detail": "Document: 8 of 8 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-14",
-              "at": "2026-12-14T21:47:25Z",
-              "findings": {
-                "documentation": 0,
-                "test": 13,
-                "code": 3
-              },
-              "severity": {
-                "minor": 2,
-                "other": 14
-              },
-              "route": "re-plan-then-remediation",
-              "note": "Changes requested on 16 findings, 13 on the tests and 3 on the code, 2 of them minor. They touch six Rows: the module and its build, the publication to Maven Central, the POM from the settings, the API documentation, the four settings blocks on `spartanBuild`, and the publishing plugin's tests. Among the code findings, `build-base` is published in runtime scope, so a library's own convention plugin cannot compile the settings blocks; and a publication a script declares itself collides with the plugin's. On the tests, several values a script sets itself have no test. The test check ran 19 test classes, and all 83 tests passed (7 gating, 32 component, 14 integration, 30 deterministic). The plan is re-passed for the points it could change, the other fixes are made beside it, then Quality Review 2."
-            },
-            {
-              "pass": 2,
-              "verdict": "changes-requested",
-              "date": "2026-12-14",
-              "at": "2026-12-14T23:22:04Z",
-              "findings": {
-                "documentation": 0,
-                "test": 6,
-                "code": 2
-              },
-              "severity": {
-                "minor": 2,
-                "other": 6
-              },
-              "route": "re-plan-then-remediation",
-              "note": "Changes requested on 8 findings, 6 on the tests and 2 on the code, 2 of them minor. They touch five Rows: the API documentation, the publication to Maven Central, the POM from the settings, the four settings blocks on `spartanBuild`, and the publishing plugin's tests. Dokka reads Java's classes from the JDK that runs Gradle, so a library that uses a newer Java type compiles and then fails `check`, with nothing saying why; and a source link to a name in decomposed Unicode form gets another name's address. On the tests, six regressions would still pass them, most of them about when a value is set. The test check ran 19 test classes, and all 103 tests passed (7 gating, 49 component, 16 integration, 31 deterministic). The plan is re-passed for the points it could change, the other fixes are made beside it, then Quality Review 3."
-            },
-            {
-              "pass": 3,
-              "verdict": "changes-requested",
-              "date": "2026-12-15",
-              "at": "2026-12-15T00:17:26Z",
-              "findings": {
-                "documentation": 0,
-                "test": 5,
-                "code": 1
-              },
-              "severity": {
-                "minor": 0,
-                "other": 6
-              },
-              "route": "re-plan-then-remediation",
-              "note": "Changes requested on 6 findings, 5 on the tests and 1 on the code, none of them minor. They touch three Rows: the API documentation, the POM from the settings, and the publishing plugin's tests. A source link's address is taken relative to the settings directory, so a module whose folder lies outside it makes the source link fail its configuration, or point to a wrong address. Among the test findings, no nested build shows a missing or invalid repository address, and the message of a required setting has no test of its own. The test check ran 19 test classes, and all 108 tests passed (7 gating, 52 component, 16 integration, 33 deterministic). The plan is re-passed for the points it could change, and the other fixes are made beside it."
-            },
-            {
-              "pass": 4,
-              "verdict": "changes-requested",
-              "date": "2026-12-15",
-              "at": "2026-12-15T01:42:00Z",
-              "findings": {
-                "documentation": 0,
-                "test": 3,
-                "code": 1
-              },
-              "severity": {
-                "minor": 0,
-                "other": 4
-              },
-              "route": "re-plan-then-remediation",
-              "note": "Changes requested on 4 findings, 3 on the tests and 1 on the code, none of them minor. They touch three Rows: the publication to Maven Central, the API documentation, and the publishing plugin's tests. An upload to Maven Central still reads the Maven publish plugin's Gradle property for an automatic release, so a property left in a library's settings would release it. Two cases of what a script sets itself have no test, and a repository address of '.' or '..' is accepted. The test check ran 22 test classes, and all 122 tests passed (8 gating, 54 component, 18 integration, 42 deterministic). The plan is re-passed for the points it could change, and the other fixes are made beside it."
-            },
-            {
-              "pass": 5,
-              "verdict": "changes-requested",
-              "date": "2026-12-15",
-              "at": "2026-12-15T02:53:12Z",
-              "findings": {
-                "documentation": 0,
-                "test": 4,
-                "code": 1
-              },
-              "severity": {
-                "minor": 1,
-                "other": 4
-              },
-              "route": "re-plan-then-remediation",
-              "note": "Changes requested on 5 findings, 4 on the tests and 1 on the code, 1 of them minor. They touch three Rows: the publication to Maven Central, the publishing plugin's tests, and the README and the CHANGELOG. The Maven publish plugin uploads one deployment for the whole build, so another module that releases automatically releases this plugin's modules with it, and the claim that no Gradle property makes an upload a release holds for one module only. The shared in-memory project helper has no gating check, and the first real upload has no exploratory step. The test check ran 22 test classes, and all 131 tests passed (8 gating, 57 component, 18 integration, 48 deterministic). The plan is re-passed for the points it could change, and the other fixes are made beside it."
-            },
-            {
-              "pass": 6,
-              "verdict": "changes-requested",
-              "date": "2026-12-15",
-              "at": "2026-12-15T04:37:16Z",
-              "findings": {
-                "documentation": 0,
-                "test": 1,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 1
-              },
-              "route": "re-plan-then-remediation",
-              "note": "Changes requested on 1 finding, on the tests, not minor. It touches two Rows: the publication to Maven Central and the publishing plugin's tests. The code holds; two paths of the check that refuses an upload beside another module's release have no integration test: a root library with child projects under isolated projects, and which version decides that an upload is a snapshot. The test check ran 5 test classes, and all 65 tests passed (14 gating, 14 component, 6 integration, 31 deterministic). The plan is re-passed for the point it could change, and the fix is made beside it."
-            },
-            {
-              "pass": 7,
-              "verdict": "changes-requested",
-              "date": "2026-12-15",
-              "at": "2026-12-15T05:36:47Z",
-              "findings": {
-                "documentation": 0,
-                "test": 2,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 2
-              },
-              "route": "re-plan-then-remediation",
-              "note": "Changes requested on 2 findings, both on the tests, none of them minor. They touch one Row: the publishing plugin's tests. The code holds; the integration test of a publication at a snapshot version does not check that the two versions it rests on really differ, and an upload without the version input has no test. The test check ran 1 test class, and all 8 tests passed (8 integration). The plan is re-passed for the points it could change, and the fixes are made beside it."
-            },
-            {
-              "pass": 8,
-              "verdict": "changes-requested",
-              "date": "2026-12-15",
-              "at": "2026-12-15T06:30:19Z",
-              "findings": {
-                "documentation": 0,
-                "test": 4,
-                "code": 1
-              },
-              "severity": {
-                "minor": 1,
-                "other": 4
-              },
-              "route": "re-plan-then-remediation",
-              "note": "Changes requested on 5 findings, 4 on the tests and 1 on the code, 1 of them minor. They touch two Rows: the publication to Maven Central and the publishing plugin's tests. The Maven publish plugin chooses an upload's repository in its own `afterEvaluate`, before the script's, so a script that moves its version to a snapshot after that, and back to a release once the task graph is ready, gets a library's files into another module's release past the check. On the tests, the check's decision has no test that runs before a commit, and the refusal tests do not show that only the named module is refused. The test check ran 4 test classes, and all 16 tests passed (1 gating, 3 component, 12 integration). The plan is re-passed for the points it could change, and the other fixes are made beside it."
-            },
-            {
-              "pass": 9,
-              "verdict": "changes-requested",
-              "date": "2026-12-15",
-              "at": "2026-12-15T07:26:33Z",
-              "findings": {
-                "documentation": 0,
-                "test": 0,
-                "code": 1
-              },
-              "severity": {
-                "minor": 0,
-                "other": 1
-              },
-              "route": "re-plan-then-remediation",
-              "note": "Changes requested on 1 finding, on the code, not minor. It touches one Row: the publication to Maven Central. The tests hold; the check that refuses an upload beside another module's release creates the Maven publish plugin's upload task in every build, also in one that will not run it, so it is to look the tasks up in the task graph by path first. The test check ran 3 test classes, and all 24 tests passed (1 gating, 10 integration, 13 deterministic). The plan is re-passed for the point it could change, and the fix is made beside it."
-            },
-            {
-              "pass": 10,
-              "verdict": "changes-requested",
-              "date": "2026-12-15",
-              "at": "2026-12-15T08:15:01Z",
-              "findings": {
-                "documentation": 0,
-                "test": 1,
-                "code": 0
-              },
-              "severity": {
-                "minor": 1,
-                "other": 0
-              },
-              "route": "on-the-spot"
-            },
-            {
-              "pass": 11,
-              "verdict": "changes-requested",
-              "date": "2026-12-15",
-              "at": "2026-12-15T09:07:36Z",
-              "findings": {
-                "documentation": 0,
-                "test": 2,
-                "code": 0
-              },
-              "severity": {
-                "minor": 1,
-                "other": 1
-              },
-              "route": "remediation",
-              "note": "Changes requested on 2 findings, both on the tests, 1 of them minor. They touch one Row: the publishing plugin's tests. The code holds, and the settings' marker on the receiver of `customize` holds in Gradle's script compiler and in plain Kotlin; only the integration tests notice the marker's loss, so a gating test is to check it, and the component test of the upload's task names is to assert the names the plugin looks the tasks up by. The test check ran 2 test classes, and all 17 tests passed (15 component, 2 integration). The fixes are made, then Quality Review 12."
-            },
-            {
-              "pass": 12,
-              "verdict": "changes-requested",
-              "date": "2026-12-15",
-              "at": "2026-12-15T10:09:49Z",
-              "findings": {
-                "documentation": 0,
-                "test": 1,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 1
-              },
-              "route": "remediation",
-              "note": "Changes requested on 1 finding, on the tests, not minor. It touches one Row: the publishing plugin's tests. The code holds and every test passes; but the gating tests reach each part of the plugin on its passing path alone, so a gating test is to check that a library of another kind, or one without a required setting, is refused. The test check ran 3 test classes, and all 22 tests passed (1 gating, 21 component). The fix is made, then Quality Review 13."
-            },
-            {
-              "pass": 13,
-              "verdict": "changes-requested",
-              "date": "2026-12-15",
-              "at": "2026-12-15T10:30:37Z",
-              "findings": {
-                "documentation": 0,
-                "test": 0,
-                "code": 1
-              },
-              "severity": {
-                "minor": 1,
-                "other": 0
-              },
-              "route": "on-the-spot",
-              "note": "Changes requested on 1 finding, on the code, minor. It touches one Row: the publishing plugin's tests. The test sets are compliant and every test passes; but the gating tests of the refusals leave out the refusal of a publication named `maven` that a script makes itself, so a gating test is to check it as well. The test check ran 1 test class, and all 5 tests passed (5 gating). The fix is made on the spot, and the Document step follows with no additional review."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-8-publishing-plugin",
-          "event": {
-            "name": "document",
-            "at": "2026-12-15T12:14:05Z",
-            "note": "8 of 8 stages done"
-          },
-          "interview": [
-            {
-              "text": "What do a library's API pages show in the footer when the library sets none?",
-              "options": [
-                "Dokka's own line, with the year of the build",
-                "The footer is a required setting",
-                "A line derived from the POM's organization and inception year"
-              ],
-              "answer": "The footer is a required setting, with no default.",
-              "asked": "2026-12-14T18:38:57Z",
-              "answered": "2026-12-14T18:41:53Z"
-            },
-            {
-              "text": "Which Kotlin language and API version does Dokka analyse a library with?",
-              "options": [
-                "The version Kotlin compiles the library at, from Kotlin's own options",
-                "Kotlin's own options, and the spartanBuild setting where they name none",
-                "The spartanBuild setting alone, as the design says"
-              ],
-              "answer": "The version Kotlin compiles the library at, read from Kotlin's own options.",
-              "asked": "2026-12-14T18:38:57Z",
-              "answered": "2026-12-14T18:41:53Z"
-            }
-          ],
-          "plan": {
-            "state": "re-pass",
-            "from": "qa",
-            "pass": 9,
-            "since": "2026-12-15T07:26:33Z"
-          },
-          "stages": [
-            {
-              "id": "helpers",
-              "name": "Shared test helpers",
-              "state": "done",
-              "rows": [
-                "publishing-plugin-tests"
-              ],
-              "brief": "The in-memory project and the readers of the repository's files are in test-harness, and no plugin module keeps a copy.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "harness",
-                  "name": "Write the two files and their tests",
-                  "state": "done",
-                  "finished": "2026-12-14T21:12:29Z"
-                },
-                {
-                  "id": "landed-tests",
-                  "name": "Point the landed modules' tests at them and remove the copies",
-                  "state": "done",
-                  "finished": "2026-12-14T21:12:58Z"
-                }
-              ],
-              "ref": "plan.md#stage-helpers",
-              "started": "2026-12-14T21:10:45Z",
-              "finished": "2026-12-14T21:13:13Z",
-              "report": "The in-memory project and the readers of the repository's files are in test-harness, and build-base and build-jvm-library use them and keep no copy. The check of the three modules passes: 239 tests in test-harness, 55 in build-base and 68 in build-jvm-library."
-            },
-            {
-              "id": "plugin",
-              "name": "The publishing plugin",
-              "state": "done",
-              "rows": [
-                "module-wiring",
-                "version-check",
-                "settings-blocks",
-                "publication",
-                "platform-detection",
-                "pom",
-                "api-docs",
-                "unsupported-modules",
-                "publishing-plugin-tests"
-              ],
-              "brief": "A Kotlin/JVM library is published with its POM and its API reference from the settings, and any other module is refused.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "root-files",
-                  "name": "Add the module to the settings and the API reference, and move the catalog to Dokka 2.3.1",
-                  "state": "done",
-                  "finished": "2026-12-14T21:13:36Z"
-                },
-                {
-                  "id": "script",
-                  "name": "Write the module's build script",
-                  "state": "done",
-                  "finished": "2026-12-14T21:14:15Z"
-                },
-                {
-                  "id": "version",
-                  "name": "Write the version check",
-                  "state": "done",
-                  "finished": "2026-12-14T21:14:24Z"
-                },
-                {
-                  "id": "settings",
-                  "name": "Write the settings of the four blocks",
-                  "state": "done",
-                  "finished": "2026-12-14T21:14:29Z"
-                },
-                {
-                  "id": "publication",
-                  "name": "Write the publication and its POM",
-                  "state": "done",
-                  "finished": "2026-12-14T21:14:35Z"
-                },
-                {
-                  "id": "api-docs",
-                  "name": "Write Dokka's conventions, the Kotlin versions and the source links",
-                  "state": "done",
-                  "finished": "2026-12-14T21:14:40Z"
-                },
-                {
-                  "id": "refusals",
-                  "name": "Write the check of the module's kind",
-                  "state": "done",
-                  "finished": "2026-12-14T21:14:46Z"
-                },
-                {
-                  "id": "plugin",
-                  "name": "Write the plugin class",
-                  "state": "done",
-                  "finished": "2026-12-14T21:15:01Z"
-                },
-                {
-                  "id": "dump",
-                  "name": "Write the API dump",
-                  "state": "done",
-                  "finished": "2026-12-14T21:15:12Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "Write the support, gating, component and deterministic tests and the test of two framework versions",
-                  "state": "done",
-                  "finished": "2026-12-14T21:15:57Z"
-                }
-              ],
-              "ref": "plan.md#stage-plugin",
-              "started": "2026-12-14T21:13:13Z",
-              "finished": "2026-12-14T21:15:57Z",
-              "report": "The module build-publishing is in the build with its plugin, its settings and its API dump, and the catalog carries Dokka 2.3.1. The check of the module passes with 69 tests (gating 7, component 32, deterministic 30), the 119 tests of build-logic pass, and the integration test of two framework versions passes."
-            },
-            {
-              "id": "nested-builds",
-              "name": "Builds of sample libraries",
-              "state": "done",
-              "rows": [
-                "publishing-plugin-tests"
-              ],
-              "brief": "What a library publishes, signs and documents is checked in the files a real build writes.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "publication",
-                  "name": "Write the tests of the published files and their signatures",
-                  "state": "done",
-                  "finished": "2026-12-14T21:17:00Z"
-                },
-                {
-                  "id": "api-docs",
-                  "name": "Write the tests of the API reference",
-                  "state": "done",
-                  "finished": "2026-12-14T21:17:37Z"
-                },
-                {
-                  "id": "settings",
-                  "name": "Write the tests of the missing values and of the blocks in a script",
-                  "state": "done",
-                  "finished": "2026-12-14T21:18:07Z"
-                },
-                {
-                  "id": "features",
-                  "name": "Write the test with isolated projects and the configuration cache",
-                  "state": "done",
-                  "finished": "2026-12-14T21:19:16Z"
-                }
-              ],
-              "ref": "plan.md#stage-nested-builds",
-              "started": "2026-12-14T21:15:57Z",
-              "finished": "2026-12-14T21:19:16Z",
-              "report": "The integration set of build-publishing passes with its 14 tests in 1 minute: the published files and their signatures, the API reference, the missing settings, the blocks in a script, and isolated projects with the configuration cache. The tests sign with a throwaway key alone and publish to folders of their own."
-            },
-            {
-              "id": "prose",
-              "name": "Prose",
-              "state": "done",
-              "rows": [
-                "prose"
-              ],
-              "brief": "The README, CONTRIBUTING, the CHANGELOG and the KDoc of the settings' root say what the unit adds.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "readme",
-                  "name": "Write the README's part",
-                  "state": "done",
-                  "finished": "2026-12-14T21:19:31Z"
-                },
-                {
-                  "id": "contributing",
-                  "name": "Write CONTRIBUTING's part",
-                  "state": "done",
-                  "finished": "2026-12-14T21:19:37Z"
-                },
-                {
-                  "id": "changelog",
-                  "name": "Write the CHANGELOG entry",
-                  "state": "done",
-                  "finished": "2026-12-14T21:19:42Z"
-                },
-                {
-                  "id": "kdoc",
-                  "name": "Say in the KDoc of the settings' root that a block of another plugin can hold a required setting",
-                  "state": "done",
-                  "finished": "2026-12-14T21:19:57Z"
-                }
-              ],
-              "ref": "plan.md#stage-prose",
-              "started": "2026-12-14T21:19:16Z",
-              "finished": "2026-12-14T21:19:58Z",
-              "report": "The README has the section on the publishing plugin, CONTRIBUTING and the CHANGELOG have their parts, and the KDoc of the settings' root says that a block of another plugin can hold a required setting. build-base compiles, its API dump is unchanged, and the links of the prose resolve."
-            },
-            {
-              "id": "verification",
-              "name": "Verification",
-              "state": "done",
-              "rows": [],
-              "brief": "The whole build, the nested-build sets and the API reference have run and their outcomes are recorded.",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "build",
-                  "name": "Run ./gradlew build",
-                  "state": "done",
-                  "finished": "2026-12-14T21:20:45Z"
-                },
-                {
-                  "id": "nested-builds",
-                  "name": "Run ./gradlew integrationTest e2eTest nonfunctionalTest --continue",
-                  "state": "done",
-                  "finished": "2026-12-14T21:26:31Z"
-                },
-                {
-                  "id": "api-reference",
-                  "name": "Run ./gradlew dokkaGeneratePublicationHtml and search its pages",
-                  "state": "done",
-                  "finished": "2026-12-14T21:27:22Z"
-                },
-                {
-                  "id": "record",
-                  "name": "Record the outcomes",
-                  "state": "done",
-                  "finished": "2026-12-14T21:27:34Z"
-                }
-              ],
-              "ref": "plan.md#stage-verification",
-              "started": "2026-12-14T21:19:58Z",
-              "finished": "2026-12-14T21:27:34Z",
-              "report": "Everything passes on Windows. The whole build ran its 68 tasks in 33 seconds with 550 tests. The nested builds of every module ran from an empty TestKit home in 5 minutes 12 seconds with 115 tests. The API reference was built in 33 seconds without a documentation warning: it has pages for build-base and build-publishing, and none holds 1.0.0-SNAPSHOT. Linux and the hosted runner's time are for the pull request's first run.",
-              "result": "passed"
-            },
-            {
-              "id": "library-scripts",
-              "name": "A library's own scripts",
-              "state": "done",
-              "rows": [
-                "module-wiring",
-                "publication",
-                "pom",
-                "api-docs",
-                "settings-blocks",
-                "publishing-plugin-tests",
-                "prose"
-              ],
-              "brief": "A library's own convention plugin compiles the settings, a script's own publication maven is refused with a message that says what to call, a setting given in an afterEvaluate counts, a source link is in ASCII, and what a script sets itself has its tests.",
-              "steps": [
-                {
-                  "id": "module",
-                  "name": "Make build-base an api dependency, and change the publication, the steps after the script and the source links",
-                  "state": "done",
-                  "finished": "2026-12-14T22:49:25Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "Extend the gating, deterministic and component tests",
-                  "state": "done",
-                  "finished": "2026-12-14T22:49:46Z"
-                },
-                {
-                  "id": "prose",
-                  "name": "Say in the README and in CONTRIBUTING what a script and a convention can do",
-                  "state": "done",
-                  "finished": "2026-12-14T22:49:53Z"
-                },
-                {
-                  "id": "record",
-                  "name": "Run the stage's commands and record the outcomes",
-                  "state": "done",
-                  "finished": "2026-12-14T22:57:43Z"
-                }
-              ],
-              "ref": "plan.md#stage-library-scripts",
-              "started": "2026-12-14T22:47:49Z",
-              "finished": "2026-12-14T22:57:43Z",
-              "report": "build-base is an api dependency of build-publishing, a script's own publication maven is refused with a message that says what to call, a setting given in an afterEvaluate of the script counts, and a source link is in ASCII. The public API is unchanged. The whole build passes with 568 tests, 87 of them in build-publishing, the nested builds of every module pass with 117 tests in 5 minutes 10 seconds, and the API reference has no documentation warning."
-            },
-            {
-              "id": "source-address",
-              "name": "The address of a source link",
-              "state": "done",
-              "rows": [
-                "api-docs",
-                "publishing-plugin-tests",
-                "prose"
-              ],
-              "brief": "A source link leads to its file also where a folder's name has an accent as a character of its own, and the README says which JDK Gradle has to run on for the API reference.",
-              "steps": [
-                {
-                  "id": "module",
-                  "name": "Escape the letters outside ASCII without composing them",
-                  "state": "done",
-                  "finished": "2026-12-14T23:53:14Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "Add the two cases of a file's address",
-                  "state": "done",
-                  "finished": "2026-12-14T23:53:29Z"
-                },
-                {
-                  "id": "prose",
-                  "name": "Say in the README which JDK Gradle has to run on",
-                  "state": "done",
-                  "finished": "2026-12-14T23:53:47Z"
-                },
-                {
-                  "id": "record",
-                  "name": "Run the stage's commands and record the outcomes",
-                  "state": "done",
-                  "finished": "2026-12-14T23:56:05Z"
-                }
-              ],
-              "ref": "plan.md#stage-source-address",
-              "started": "2026-12-14T23:52:52Z",
-              "finished": "2026-12-14T23:56:22Z",
-              "report": "A source link keeps the characters of its file's path: a letter outside ASCII is escaped as it stands, so an accent written as a character of its own stays one, and the README says that the API reference needs Gradle on a JDK that has the Java API the library uses. The public API is unchanged. The module's check passes with 92 tests, the API reference's nested builds pass, the whole build passes with 573 tests, and the API reference has no documentation warning."
-            },
-            {
-              "id": "outside-sources",
-              "name": "A module outside the settings directory, and a gating check",
-              "state": "done",
-              "rows": [
-                "api-docs",
-                "publishing-plugin-tests"
-              ],
-              "brief": "A module whose sources are outside the settings directory has no source link, and the plugin fails nothing for it there; the gating set evaluates a library with the plugin.",
-              "steps": [
-                {
-                  "id": "module",
-                  "name": "Give no source link to a module outside the settings directory",
-                  "state": "done",
-                  "finished": "2026-12-15T01:10:25Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "Add the component, deterministic and gating tests",
-                  "state": "done",
-                  "finished": "2026-12-15T01:10:30Z"
-                },
-                {
-                  "id": "record",
-                  "name": "Run the stage's commands and record the outcomes",
-                  "state": "done",
-                  "finished": "2026-12-15T01:21:31Z"
-                }
-              ],
-              "ref": "plan.md#stage-outside-sources",
-              "started": "2026-12-15T01:08:31Z",
-              "finished": "2026-12-15T01:21:36Z",
-              "report": "A module whose sources are outside the settings directory has no source link and the plugin fails nothing for it, and the gating set evaluates a library with the plugin and finds each of its parts. The public API is unchanged. The module's check passes with 104 tests, the whole build with 585, the nested builds of every module with 119 in 6 minutes 47 seconds, and the API reference has no documentation warning."
-            },
-            {
-              "id": "upload-and-address",
-              "name": "An upload that does not release, and the repository's address",
-              "state": "done",
-              "rows": [
-                "publication",
-                "pom",
-                "publishing-plugin-tests",
-                "prose"
-              ],
-              "brief": "No Gradle property makes an upload to Maven Central a release, a release waits until Central has validated the upload, and an address whose owner starts with a hyphen or whose repository is named . or .. is refused.",
-              "steps": [
-                {
-                  "id": "module",
-                  "name": "Give publishToMavenCentral both of its arguments, and refuse an owner that starts with a hyphen and a repository named . or ..",
-                  "state": "done",
-                  "finished": "2026-12-15T02:27:42Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "Add the component test of the two Gradle properties and the addresses of the deterministic test",
-                  "state": "done",
-                  "finished": "2026-12-15T02:28:37Z"
-                },
-                {
-                  "id": "prose",
-                  "name": "Say in the README that an upload does not release",
-                  "state": "done",
-                  "finished": "2026-12-15T02:28:48Z"
-                },
-                {
-                  "id": "record",
-                  "name": "Run the stage's commands and record the outcomes",
-                  "state": "done",
-                  "finished": "2026-12-15T02:33:05Z"
-                }
-              ],
-              "ref": "plan.md#stage-upload-and-address",
-              "started": "2026-12-15T02:26:53Z",
-              "finished": "2026-12-15T02:33:10Z",
-              "report": "An upload to Maven Central does not release the library whatever Gradle property is set, a release waits until Central has validated it, and the README says both. An address whose owner starts with a hyphen or whose repository is . or .. is refused, while an owner that ends in a hyphen or holds two and a repository such as .github are taken. The public API is unchanged. The module's check passes with 113 tests, its nested builds with 18, the whole build with 594, and the API reference has no documentation warning."
-            },
-            {
-              "id": "shared-deployment",
-              "name": "One upload for the build, and the in-memory project's gating check",
-              "state": "done",
-              "rows": [
-                "publication",
-                "publishing-plugin-tests",
-                "prose"
-              ],
-              "brief": "A build that could release a library with another module's release fails before any task runs, with isolated projects an upload without its release fails beside another project, the harness's in-memory project has a gating check, and the README says to leave out the Maven publish plugin's own id.",
-              "steps": [
-                {
-                  "id": "module",
-                  "name": "Refuse an upload that another module's release would release, and with isolated projects one beside another project",
-                  "state": "done",
-                  "finished": "2026-12-15T04:09:45Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "Add the integration test of the refusal and the gating check of the in-memory project",
-                  "state": "done",
-                  "finished": "2026-12-15T04:13:29Z"
-                },
-                {
-                  "id": "prose",
-                  "name": "Say in the README and the CHANGELOG when a build fails, and that a library leaves out the Maven publish plugin's own id",
-                  "state": "done",
-                  "finished": "2026-12-15T04:13:45Z"
-                },
-                {
-                  "id": "record",
-                  "name": "Run the stage's commands and record the outcomes",
-                  "state": "done",
-                  "finished": "2026-12-15T04:15:48Z"
-                }
-              ],
-              "ref": "plan.md#stage-shared-deployment",
-              "started": "2026-12-15T04:08:34Z",
-              "finished": "2026-12-15T04:15:52Z",
-              "report": "A build that uploads the library at a release version without its own release, while another module's release would release the build's one deployment, fails before any task runs and names both modules; with isolated projects an upload without its release fails in any build of more than one project, a snapshot is never refused, and a module with the Maven publish plugin's own stays unguarded. The gating set of build-base checks the in-memory project, and the README says how upload and release go together and not to apply com.vanniktech.maven.publish as well. The checks of three modules pass, the module's nested builds pass with 24 tests in dry runs that upload nothing, the whole build passes with 595 tests, and the API reference has no documentation warning."
-            },
-            {
-              "id": "upload-version",
-              "name": "The upload's own version",
-              "state": "done",
-              "rows": [
-                "publication",
-                "publishing-plugin-tests"
-              ],
-              "brief": "A module whose upload is at a release version fails beside another module's release also where its publication is at a snapshot version, and the refusal of a library in the root project with isolated projects has its test.",
-              "steps": [
-                {
-                  "id": "module",
-                  "name": "Read the version the upload task is given, in place of the publication's",
-                  "state": "done",
-                  "finished": "2026-12-15T05:09:56Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "Add the dry runs of a library in the root project with a library below it",
-                  "state": "done",
-                  "finished": "2026-12-15T05:13:40Z"
-                },
-                {
-                  "id": "record",
-                  "name": "Run the stage's commands and record the outcomes",
-                  "state": "done",
-                  "finished": "2026-12-15T05:15:14Z"
-                }
-              ],
-              "ref": "plan.md#stage-upload-version",
-              "started": "2026-12-15T05:09:08Z",
-              "finished": "2026-12-15T05:15:19Z",
-              "report": "The guard on the build's one upload reads the version of the upload task's input, the one by which the Maven publish plugin leaves a snapshot out, and counts an upload without it as a release version, so a library whose publication is at a snapshot version and whose upload is not is refused beside another module's release; with isolated projects a root library with a child project is refused too. The module's check passes with 113 tests, its nested builds with 26 in dry runs that upload nothing, the whole build with 595, and the API reference has no documentation warning."
-            },
-            {
-              "id": "upload-version-tests",
-              "name": "The tests of the upload's version",
-              "state": "done",
-              "rows": [
-                "publication",
-                "publishing-plugin-tests"
-              ],
-              "brief": "The test of a publication at a snapshot version asserts its premise, and an upload with no version fails beside a release, under test.",
-              "steps": [
-                {
-                  "id": "tests",
-                  "name": "Print the versions of the libraries below the root, and add the dry run of an upload with no version",
-                  "state": "done",
-                  "finished": "2026-12-15T06:04:18Z"
-                },
-                {
-                  "id": "record",
-                  "name": "Run the stage's commands and record the outcomes",
-                  "state": "done",
-                  "finished": "2026-12-15T06:04:54Z"
-                }
-              ],
-              "ref": "plan.md#stage-upload-version-tests",
-              "started": "2026-12-15T06:01:57Z",
-              "finished": "2026-12-15T06:04:58Z",
-              "report": "The test of a publication at a snapshot version with an upload at a release version first asserts that premise from the versions each library prints, and a new test shows an upload with no version refused beside a release, also where its project is at a snapshot version. The module's check passes with 113 tests, its nested builds with 27 in dry runs that upload nothing, and the whole build with 595."
-            },
-            {
-              "id": "upload-repository",
-              "name": "The upload's repository",
-              "state": "done",
-              "rows": [
-                "publication",
-                "publishing-plugin-tests"
-              ],
-              "brief": "A module whose repository was chosen at a release version fails beside another module's release also where its version is a snapshot when the check runs, the check's decision has deterministic and gating tests, and the refusals below the root are shown to name no other library.",
-              "steps": [
-                {
-                  "id": "module",
-                  "name": "Read the address of the upload's repository, and decide in a function of the values read",
-                  "state": "done",
-                  "finished": "2026-12-15T07:07:13Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "Add the deterministic and gating tests, and the dry run of a version changed after the repository is chosen",
-                  "state": "done",
-                  "finished": "2026-12-15T07:09:43Z"
-                },
-                {
-                  "id": "record",
-                  "name": "Run the stage's commands and record the outcomes",
-                  "state": "done",
-                  "finished": "2026-12-15T07:10:51Z"
-                }
-              ],
-              "ref": "plan.md#stage-upload-repository",
-              "started": "2026-12-15T07:06:39Z",
-              "finished": "2026-12-15T07:10:56Z",
-              "report": "An upload without its release stays out of the build's deployment only where its version is a snapshot and its repository is not a directory on this machine, a missing repository counting as a directory; the decision is checkUploadWithoutRelease, with a deterministic table and a gating case, and a dry run shows a version made a snapshot in afterEvaluate and a release again in whenReady refused, each refusal below the root naming no other library. The module's check passes with 127 tests, its nested builds with 28 in dry runs that upload nothing, the whole build with 609, and the API reference has no documentation warning."
-            },
-            {
-              "id": "lazy-refusal",
-              "name": "The refusal creates no task",
-              "state": "done",
-              "rows": [
-                "publication",
-                "module-wiring",
-                "publishing-plugin-tests"
-              ],
-              "brief": "A build that does not upload to Maven Central creates neither task of the upload, and an upload without its release does not create the release's task.",
-              "steps": [
-                {
-                  "id": "module",
-                  "name": "Look the two tasks up by name and find them in the task graph by path",
-                  "state": "done",
-                  "finished": "2026-12-15T07:52:01Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "Print when the tasks are created, assert it in the build that publishes to a directory and in the upload of one library, and find both tasks by name in an evaluated library",
-                  "state": "done",
-                  "finished": "2026-12-15T07:54:24Z"
-                },
-                {
-                  "id": "record",
-                  "name": "Run the stage's commands and record the outcomes",
-                  "state": "done",
-                  "finished": "2026-12-15T07:55:45Z"
-                }
-              ],
-              "ref": "plan.md#stage-lazy-refusal",
-              "started": "2026-12-15T07:51:32Z",
-              "finished": "2026-12-15T07:55:49Z",
-              "report": "The check of an upload looks the module's two tasks for it up by name and finds them in the task graph by path, so a build that does not run either task does not create it; a build that publishes to a directory creates neither, and an upload without its release does not create the release's task. The module's check passes with 127 tests, its nested builds with 30, the dry runs uploading nothing, the whole build with 609, and the API reference has no documentation warning."
-            },
-            {
-              "id": "customize-receiver",
-              "name": "The receiver of customize",
-              "state": "done",
-              "rows": [
-                "settings-blocks",
-                "publishing-plugin-tests"
-              ],
-              "brief": "Inside `customize` a script reaches Gradle's model of the POM and none of the settings: a block or a setting of `pom` there does not compile, and Gradle's own blocks open as before.",
-              "steps": [
-                {
-                  "id": "module",
-                  "name": "Mark the type argument of customize, and let the marker of build-base mark a type",
-                  "state": "done",
-                  "finished": "2026-12-15T08:46:36Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "Open Gradle's own blocks in customize, and add the settings' blocks in customize to the misplaced ones",
-                  "state": "done",
-                  "finished": "2026-12-15T08:49:11Z"
-                },
-                {
-                  "id": "record",
-                  "name": "Run the stage's commands and record the outcomes",
-                  "state": "done",
-                  "finished": "2026-12-15T08:50:14Z"
-                }
-              ],
-              "ref": "plan.md#stage-customize-receiver",
-              "started": "2026-12-15T08:46:03Z",
-              "finished": "2026-12-15T08:50:18Z",
-              "report": "customize takes an Action of a MavenPom marked with the build's DSL marker, so inside it a script reaches Gradle's model of the POM and none of the settings: license and developer do not compile there, and Gradle's licenses and developers add to the POM. The marker of build-base also targets types, and neither API dump changes. The module's check passes with 128 tests, its nested builds with 30, the whole build with 610, and the API reference has no documentation warning."
-            },
-            {
-              "id": "exact-tests",
-              "name": "Exact tests",
-              "state": "done",
-              "rows": [
-                "publishing-plugin-tests"
-              ],
-              "brief": "A gating test fails where the type argument of `customize` loses its marker, the component test asserts the two names that the check of an upload looks up, and a catalog's key is read as it is written.",
-              "steps": [
-                {
-                  "id": "module",
-                  "name": "Make the names of the upload's two tasks internal",
-                  "state": "done",
-                  "finished": "2026-12-15T09:48:20Z"
-                },
-                {
-                  "id": "harness",
-                  "name": "Read a catalog's key as it is written, and test a key that holds a dot",
-                  "state": "done",
-                  "finished": "2026-12-15T09:48:24Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "Read the marker of customize's type argument in a gating test, and assert the two names in the component test",
-                  "state": "done",
-                  "finished": "2026-12-15T09:51:41Z"
-                },
-                {
-                  "id": "record",
-                  "name": "Run the stage's commands and record the outcomes",
-                  "state": "done",
-                  "finished": "2026-12-15T09:52:03Z"
-                }
-              ],
-              "ref": "plan.md#stage-exact-tests",
-              "started": "2026-12-15T09:46:37Z",
-              "finished": "2026-12-15T09:52:06Z",
-              "report": "A gating test reads the type argument of customize, Gradle's MavenPom, with the Kotlin reflection that Gradle's API brings, and fails without the build's DSL marker on it. The names of the upload's two tasks are internal constants, which a component test asserts against the Maven publish plugin's tasks, and the test helpers read a catalog's key as it is written, one with a dot included. The module's check passes with 129 tests, test-harness's with 240, its nested builds with 30, and the whole build with 612."
-            }
-          ],
-          "remediation": {
-            "pass": 13,
-            "route": "on-the-spot",
-            "steps": [
-              {
-                "name": "The refusal of a publication named maven checked before a commit",
-                "state": "done",
-                "finished": "2026-12-15T10:32:21Z",
-                "report": "The gating set also refuses a publication named maven that the script makes, so it checks six refusals, each with a fragment of its message; the version test calls the version check directly. Each test fails where its refusal does nothing. The module's check passes with 135 tests, gating 16, and the whole build with 618."
-              }
-            ]
-          },
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-15T10:34:08Z",
-                "finished": "2026-12-15T10:50:17Z",
-                "report": "The review found gaps in the inline documentation, most in the publishing module's internal helpers and in line comments of test code; they are being applied."
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-15T10:50:17Z",
-                "finished": "2026-12-15T11:20:35Z",
-                "report": "The inline documentation is reconciled with both reviews and the API reference renders with no warning; the plan documents are being reconciled with the build."
-              },
-              {
-                "id": "dokka-check",
-                "name": "API reference check",
-                "state": "done",
-                "finished": "2026-12-15T11:20:35Z",
-                "report": "The inline documentation is reconciled with both reviews and the API reference renders with no warning; the plan documents are being reconciled with the build."
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-15T11:20:35Z",
-                "finished": "2026-12-15T12:04:32Z",
-                "report": "The plan documents, README, CONTRIBUTING and CHANGELOG match the build; the state boards are being built."
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "finished": "2026-12-15T12:04:32Z",
-                "report": "The plan documents, README, CONTRIBUTING and CHANGELOG match the build; the state boards are being built."
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-15T12:04:32Z",
-                "finished": "2026-12-15T12:11:42Z"
-              },
-              {
-                "id": "prepare-landing",
-                "name": "Commit and sync",
-                "state": "done",
-                "started": "2026-12-15T10:32:45Z",
-                "finished": "2026-12-15T10:34:08Z",
-                "report": "The change is committed at 0f1217c, with main unchanged since the branch was cut; its inline documentation and API reference are under review."
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-15T12:11:42Z",
-                "finished": "2026-12-15T12:14:05Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-14T17:43:48Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-14T17:43:48Z",
-                "ended": "2026-12-14T18:38:57Z",
-                "endedBy": "halted",
-                "to": "interview",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-14T17:43:48Z"
-                },
-                "detail": "The module build-publishing: the publication, signing, the jars, the POM, the API documentation and the settings blocks, without the published-output checks.",
-                "interview": [
-                  {
-                    "text": "What do a library's API pages show in the footer when the library sets none?",
-                    "options": [
-                      "Dokka's own line, with the year of the build",
-                      "The footer is a required setting",
-                      "A line derived from the POM's organization and inception year"
-                    ],
-                    "answer": "The footer is a required setting, with no default.",
-                    "asked": "2026-12-14T18:38:57Z",
-                    "answered": "2026-12-14T18:41:53Z"
-                  },
-                  {
-                    "text": "Which Kotlin language and API version does Dokka analyse a library with?",
-                    "options": [
-                      "The version Kotlin compiles the library at, from Kotlin's own options",
-                      "Kotlin's own options, and the spartanBuild setting where they name none",
-                      "The spartanBuild setting alone, as the design says"
-                    ],
-                    "answer": "The version Kotlin compiles the library at, read from Kotlin's own options.",
-                    "asked": "2026-12-14T18:38:57Z",
-                    "answered": "2026-12-14T18:41:53Z"
-                  }
-                ],
-                "held": true
-              },
-              {
-                "since": "2026-12-14T18:41:53Z",
-                "ended": "2026-12-14T18:42:30Z",
-                "endedBy": "research-planning",
-                "to": "research",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-14T18:41:53Z"
-                },
-                "detail": "The footer is a required setting with no default. The API reference is analysed with the Kotlin version the library compiles at, read from Kotlin's own options.",
-                "interview": [
-                  {
-                    "text": "What do a library's API pages show in the footer when the library sets none?",
-                    "options": [
-                      "Dokka's own line, with the year of the build",
-                      "The footer is a required setting",
-                      "A line derived from the POM's organization and inception year"
-                    ],
-                    "answer": "The footer is a required setting, with no default.",
-                    "asked": "2026-12-14T18:38:57Z",
-                    "answered": "2026-12-14T18:41:53Z"
-                  },
-                  {
-                    "text": "Which Kotlin language and API version does Dokka analyse a library with?",
-                    "options": [
-                      "The version Kotlin compiles the library at, from Kotlin's own options",
-                      "Kotlin's own options, and the spartanBuild setting where they name none",
-                      "The spartanBuild setting alone, as the design says"
-                    ],
-                    "answer": "The version Kotlin compiles the library at, read from Kotlin's own options.",
-                    "asked": "2026-12-14T18:38:57Z",
-                    "answered": "2026-12-14T18:41:53Z"
-                  }
-                ]
-              }
-            ],
-            "research": [
-              {
-                "since": "2026-12-14T18:42:30Z",
-                "ended": "2026-12-14T19:10:32Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "verification-started",
-                  "at": "2026-12-14T19:00:27Z"
-                },
-                "detail": "Research: verifying 3 findings.",
-                "research": {
-                  "phase": "complete",
-                  "drafted": 0,
-                  "since": {
-                    "planning": "2026-12-14T18:42:30Z",
-                    "research": "2026-12-14T18:43:29Z",
-                    "verification": "2026-12-14T19:00:27Z",
-                    "complete": "2026-12-14T19:10:32Z"
-                  }
-                },
-                "questions": [
-                  {
-                    "question": "pom-entries",
-                    "rows": [
-                      "pom"
-                    ],
-                    "findings": "research/pom-entries.md",
-                    "state": "complete",
-                    "started": "2026-12-14T18:43:29Z",
-                    "returned": "2026-12-14T19:00:05Z"
-                  },
-                  {
-                    "question": "source-link-address",
-                    "rows": [
-                      "api-docs",
-                      "settings-blocks"
-                    ],
-                    "findings": "research/source-link-address.md",
-                    "state": "complete",
-                    "started": "2026-12-14T18:43:29Z",
-                    "returned": "2026-12-14T19:00:05Z"
-                  },
-                  {
-                    "question": "dokka-release",
-                    "rows": [
-                      "api-docs"
-                    ],
-                    "findings": "research/dokka-release.md",
-                    "state": "complete",
-                    "started": "2026-12-14T18:43:29Z",
-                    "returned": "2026-12-14T19:00:05Z"
-                  }
-                ]
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-14T19:10:32Z",
-                "ended": "2026-12-14T21:09:26Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-14T21:08:05Z"
-                },
-                "detail": "The consequences are recorded: what the unit publishes, what it changes in this repository, what each library's move meets, what the later units take from it, seven follow-ups and eleven known gaps.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-14T19:10:32Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-14T19:10:32Z",
-                      "finished": "2026-12-14T20:30:53Z",
-                      "report": "The unit's part of the design holds against the landed modules, and changes in four places: the footer is a required setting, Dokka reads at the Kotlin versions the library compiles at, from(…) adds to a default theme, and the catalog moves to Dokka 2.3.1, because 2.3.0 fails a library that inherits a private member whose type it does not see."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-14T20:30:53Z",
-                      "finished": "2026-12-14T20:49:41Z",
-                      "report": "The plan is drafted in full: the module with its four settings blocks, 83 tests in four sets, the two test helpers moved to the harness, the prose, and the notes for the earlier documents, in five stages."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-14T20:49:41Z",
-                      "finished": "2026-12-14T20:56:13Z",
-                      "report": "The plan holds: every file in it is the one that passed in the trial builds, each acceptance criterion names what meets it, and its seams match the landed modules as built. The check corrected wording alone, and nothing is left open.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-14T20:56:13Z",
-                      "finished": "2026-12-14T21:08:05Z",
-                      "report": "The consequences are recorded: what the unit publishes, what it changes in this repository, what each library's move meets, what the later units take from it, seven follow-ups and eleven known gaps."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-14T21:08:05Z",
-                      "finished": "2026-12-14T21:09:26Z",
-                      "report": "The plan and its consequences are complete, with no open decision."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-14T21:09:26Z",
-                "ended": "2026-12-14T21:10:45Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-14T21:09:26Z"
-                },
-                "detail": "The plan and its consequences are complete, with no open decision.",
-                "branch": "feat/issue-8-publishing-plugin"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-14T21:10:45Z",
-                "ended": "2026-12-14T21:28:03Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-14T21:27:34Z",
-                  "note": "verification reported done; Quality Review next"
-                },
-                "detail": "Everything passes on Windows. The whole build ran its 68 tasks in 33 seconds with 550 tests. The nested builds of every module ran from an empty TestKit home in 5 minutes 12 seconds with 115 tests. The API reference was built in 33 seconds without a documentation warning: it has pages for build-base and build-publishing, and none holds 1.0.0-SNAPSHOT. Linux and the hosted runner's time are for the pull request's first run.",
-                "stages": [
-                  {
-                    "id": "helpers",
-                    "name": "Shared test helpers",
-                    "state": "done",
-                    "rows": [
-                      "publishing-plugin-tests"
-                    ],
-                    "brief": "The in-memory project and the readers of the repository's files are in test-harness, and no plugin module keeps a copy.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "harness",
-                        "name": "Write the two files and their tests",
-                        "state": "done",
-                        "finished": "2026-12-14T21:12:29Z"
-                      },
-                      {
-                        "id": "landed-tests",
-                        "name": "Point the landed modules' tests at them and remove the copies",
-                        "state": "done",
-                        "finished": "2026-12-14T21:12:58Z"
-                      }
-                    ],
-                    "ref": "plan.md#stage-helpers",
-                    "started": "2026-12-14T21:10:45Z",
-                    "finished": "2026-12-14T21:13:13Z",
-                    "report": "The in-memory project and the readers of the repository's files are in test-harness, and build-base and build-jvm-library use them and keep no copy. The check of the three modules passes: 239 tests in test-harness, 55 in build-base and 68 in build-jvm-library."
-                  },
-                  {
-                    "id": "plugin",
-                    "name": "The publishing plugin",
-                    "state": "done",
-                    "rows": [
-                      "module-wiring",
-                      "version-check",
-                      "settings-blocks",
-                      "publication",
-                      "platform-detection",
-                      "pom",
-                      "api-docs",
-                      "unsupported-modules",
-                      "publishing-plugin-tests"
-                    ],
-                    "brief": "A Kotlin/JVM library is published with its POM and its API reference from the settings, and any other module is refused.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "root-files",
-                        "name": "Add the module to the settings and the API reference, and move the catalog to Dokka 2.3.1",
-                        "state": "done",
-                        "finished": "2026-12-14T21:13:36Z"
-                      },
-                      {
-                        "id": "script",
-                        "name": "Write the module's build script",
-                        "state": "done",
-                        "finished": "2026-12-14T21:14:15Z"
-                      },
-                      {
-                        "id": "version",
-                        "name": "Write the version check",
-                        "state": "done",
-                        "finished": "2026-12-14T21:14:24Z"
-                      },
-                      {
-                        "id": "settings",
-                        "name": "Write the settings of the four blocks",
-                        "state": "done",
-                        "finished": "2026-12-14T21:14:29Z"
-                      },
-                      {
-                        "id": "publication",
-                        "name": "Write the publication and its POM",
-                        "state": "done",
-                        "finished": "2026-12-14T21:14:35Z"
-                      },
-                      {
-                        "id": "api-docs",
-                        "name": "Write Dokka's conventions, the Kotlin versions and the source links",
-                        "state": "done",
-                        "finished": "2026-12-14T21:14:40Z"
-                      },
-                      {
-                        "id": "refusals",
-                        "name": "Write the check of the module's kind",
-                        "state": "done",
-                        "finished": "2026-12-14T21:14:46Z"
-                      },
-                      {
-                        "id": "plugin",
-                        "name": "Write the plugin class",
-                        "state": "done",
-                        "finished": "2026-12-14T21:15:01Z"
-                      },
-                      {
-                        "id": "dump",
-                        "name": "Write the API dump",
-                        "state": "done",
-                        "finished": "2026-12-14T21:15:12Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "Write the support, gating, component and deterministic tests and the test of two framework versions",
-                        "state": "done",
-                        "finished": "2026-12-14T21:15:57Z"
-                      }
-                    ],
-                    "ref": "plan.md#stage-plugin",
-                    "started": "2026-12-14T21:13:13Z",
-                    "finished": "2026-12-14T21:15:57Z",
-                    "report": "The module build-publishing is in the build with its plugin, its settings and its API dump, and the catalog carries Dokka 2.3.1. The check of the module passes with 69 tests (gating 7, component 32, deterministic 30), the 119 tests of build-logic pass, and the integration test of two framework versions passes."
-                  },
-                  {
-                    "id": "nested-builds",
-                    "name": "Builds of sample libraries",
-                    "state": "done",
-                    "rows": [
-                      "publishing-plugin-tests"
-                    ],
-                    "brief": "What a library publishes, signs and documents is checked in the files a real build writes.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "publication",
-                        "name": "Write the tests of the published files and their signatures",
-                        "state": "done",
-                        "finished": "2026-12-14T21:17:00Z"
-                      },
-                      {
-                        "id": "api-docs",
-                        "name": "Write the tests of the API reference",
-                        "state": "done",
-                        "finished": "2026-12-14T21:17:37Z"
-                      },
-                      {
-                        "id": "settings",
-                        "name": "Write the tests of the missing values and of the blocks in a script",
-                        "state": "done",
-                        "finished": "2026-12-14T21:18:07Z"
-                      },
-                      {
-                        "id": "features",
-                        "name": "Write the test with isolated projects and the configuration cache",
-                        "state": "done",
-                        "finished": "2026-12-14T21:19:16Z"
-                      }
-                    ],
-                    "ref": "plan.md#stage-nested-builds",
-                    "started": "2026-12-14T21:15:57Z",
-                    "finished": "2026-12-14T21:19:16Z",
-                    "report": "The integration set of build-publishing passes with its 14 tests in 1 minute: the published files and their signatures, the API reference, the missing settings, the blocks in a script, and isolated projects with the configuration cache. The tests sign with a throwaway key alone and publish to folders of their own."
-                  },
-                  {
-                    "id": "prose",
-                    "name": "Prose",
-                    "state": "done",
-                    "rows": [
-                      "prose"
-                    ],
-                    "brief": "The README, CONTRIBUTING, the CHANGELOG and the KDoc of the settings' root say what the unit adds.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "readme",
-                        "name": "Write the README's part",
-                        "state": "done",
-                        "finished": "2026-12-14T21:19:31Z"
-                      },
-                      {
-                        "id": "contributing",
-                        "name": "Write CONTRIBUTING's part",
-                        "state": "done",
-                        "finished": "2026-12-14T21:19:37Z"
-                      },
-                      {
-                        "id": "changelog",
-                        "name": "Write the CHANGELOG entry",
-                        "state": "done",
-                        "finished": "2026-12-14T21:19:42Z"
-                      },
-                      {
-                        "id": "kdoc",
-                        "name": "Say in the KDoc of the settings' root that a block of another plugin can hold a required setting",
-                        "state": "done",
-                        "finished": "2026-12-14T21:19:57Z"
-                      }
-                    ],
-                    "ref": "plan.md#stage-prose",
-                    "started": "2026-12-14T21:19:16Z",
-                    "finished": "2026-12-14T21:19:58Z",
-                    "report": "The README has the section on the publishing plugin, CONTRIBUTING and the CHANGELOG have their parts, and the KDoc of the settings' root says that a block of another plugin can hold a required setting. build-base compiles, its API dump is unchanged, and the links of the prose resolve."
-                  },
-                  {
-                    "id": "verification",
-                    "name": "Verification",
-                    "state": "done",
-                    "rows": [],
-                    "brief": "The whole build, the nested-build sets and the API reference have run and their outcomes are recorded.",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "build",
-                        "name": "Run ./gradlew build",
-                        "state": "done",
-                        "finished": "2026-12-14T21:20:45Z"
-                      },
-                      {
-                        "id": "nested-builds",
-                        "name": "Run ./gradlew integrationTest e2eTest nonfunctionalTest --continue",
-                        "state": "done",
-                        "finished": "2026-12-14T21:26:31Z"
-                      },
-                      {
-                        "id": "api-reference",
-                        "name": "Run ./gradlew dokkaGeneratePublicationHtml and search its pages",
-                        "state": "done",
-                        "finished": "2026-12-14T21:27:22Z"
-                      },
-                      {
-                        "id": "record",
-                        "name": "Record the outcomes",
-                        "state": "done",
-                        "finished": "2026-12-14T21:27:34Z"
-                      }
-                    ],
-                    "ref": "plan.md#stage-verification",
-                    "started": "2026-12-14T21:19:58Z",
-                    "finished": "2026-12-14T21:27:34Z",
-                    "report": "Everything passes on Windows. The whole build ran its 68 tasks in 33 seconds with 550 tests. The nested builds of every module ran from an empty TestKit home in 5 minutes 12 seconds with 115 tests. The API reference was built in 33 seconds without a documentation warning: it has pages for build-base and build-publishing, and none holds 1.0.0-SNAPSHOT. Linux and the hosted runner's time are for the pull request's first run.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-14T21:28:03Z",
-                "ended": "2026-12-14T21:47:25Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-14T21:28:03Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-14",
-                    "at": "2026-12-14T21:47:25Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 13,
-                      "code": 3
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 14
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 16 findings, 13 on the tests and 3 on the code, 2 of them minor. They touch six Rows: the module and its build, the publication to Maven Central, the POM from the settings, the API documentation, the four settings blocks on `spartanBuild`, and the publishing plugin's tests. Among the code findings, `build-base` is published in runtime scope, so a library's own convention plugin cannot compile the settings blocks; and a publication a script declares itself collides with the plugin's. On the tests, several values a script sets itself have no test. The test check ran 19 test classes, and all 83 tests passed (7 gating, 32 component, 14 integration, 30 deterministic). The plan is re-passed for the points it could change, the other fixes are made beside it, then Quality Review 2."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-14T22:58:15Z",
-                "ended": "2026-12-14T23:22:04Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-14T22:58:15Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-14",
-                    "at": "2026-12-14T23:22:04Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 6,
-                      "code": 2
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 6
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 8 findings, 6 on the tests and 2 on the code, 2 of them minor. They touch five Rows: the API documentation, the publication to Maven Central, the POM from the settings, the four settings blocks on `spartanBuild`, and the publishing plugin's tests. Dokka reads Java's classes from the JDK that runs Gradle, so a library that uses a newer Java type compiles and then fails `check`, with nothing saying why; and a source link to a name in decomposed Unicode form gets another name's address. On the tests, six regressions would still pass them, most of them about when a value is set. The test check ran 19 test classes, and all 103 tests passed (7 gating, 49 component, 16 integration, 31 deterministic). The plan is re-passed for the points it could change, the other fixes are made beside it, then Quality Review 3."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-14T23:56:55Z",
-                "ended": "2026-12-15T00:17:26Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-14T23:56:55Z",
-                  "note": "Quality Review 3: running"
-                },
-                "detail": "Quality Review 3 running.",
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T00:17:26Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 5,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 6
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 6 findings, 5 on the tests and 1 on the code, none of them minor. They touch three Rows: the API documentation, the POM from the settings, and the publishing plugin's tests. A source link's address is taken relative to the settings directory, so a module whose folder lies outside it makes the source link fail its configuration, or point to a wrong address. Among the test findings, no nested build shows a missing or invalid repository address, and the message of a required setting has no test of its own. The test check ran 19 test classes, and all 108 tests passed (7 gating, 52 component, 16 integration, 33 deterministic). The plan is re-passed for the points it could change, and the other fixes are made beside it."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T01:22:09Z",
-                "ended": "2026-12-15T01:42:00Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-15T01:22:09Z",
-                  "note": "Quality Review 4: running"
-                },
-                "detail": "Quality Review 4 running.",
-                "qa": [
-                  {
-                    "pass": 4,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T01:42:00Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 3,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 4 findings, 3 on the tests and 1 on the code, none of them minor. They touch three Rows: the publication to Maven Central, the API documentation, and the publishing plugin's tests. An upload to Maven Central still reads the Maven publish plugin's Gradle property for an automatic release, so a property left in a library's settings would release it. Two cases of what a script sets itself have no test, and a repository address of '.' or '..' is accepted. The test check ran 22 test classes, and all 122 tests passed (8 gating, 54 component, 18 integration, 42 deterministic). The plan is re-passed for the points it could change, and the other fixes are made beside it."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T02:33:38Z",
-                "ended": "2026-12-15T02:53:12Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-15T02:33:38Z",
-                  "note": "Quality Review 5: running"
-                },
-                "detail": "Quality Review 5 running.",
-                "qa": [
-                  {
-                    "pass": 5,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T02:53:12Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 4,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 5 findings, 4 on the tests and 1 on the code, 1 of them minor. They touch three Rows: the publication to Maven Central, the publishing plugin's tests, and the README and the CHANGELOG. The Maven publish plugin uploads one deployment for the whole build, so another module that releases automatically releases this plugin's modules with it, and the claim that no Gradle property makes an upload a release holds for one module only. The shared in-memory project helper has no gating check, and the first real upload has no exploratory step. The test check ran 22 test classes, and all 131 tests passed (8 gating, 57 component, 18 integration, 48 deterministic). The plan is re-passed for the points it could change, and the other fixes are made beside it."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T04:16:27Z",
-                "ended": "2026-12-15T04:37:16Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-15T04:16:27Z",
-                  "note": "Quality Review 6: running"
-                },
-                "detail": "Quality Review 6 running.",
-                "qa": [
-                  {
-                    "pass": 6,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T04:37:16Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 1,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 1
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 1 finding, on the tests, not minor. It touches two Rows: the publication to Maven Central and the publishing plugin's tests. The code holds; two paths of the check that refuses an upload beside another module's release have no integration test: a root library with child projects under isolated projects, and which version decides that an upload is a snapshot. The test check ran 5 test classes, and all 65 tests passed (14 gating, 14 component, 6 integration, 31 deterministic). The plan is re-passed for the point it could change, and the fix is made beside it."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T05:15:41Z",
-                "ended": "2026-12-15T05:36:47Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-15T05:15:41Z",
-                  "note": "Quality Review 7: running"
-                },
-                "detail": "Quality Review 7 running.",
-                "qa": [
-                  {
-                    "pass": 7,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T05:36:47Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 2,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 2
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 2 findings, both on the tests, none of them minor. They touch one Row: the publishing plugin's tests. The code holds; the integration test of a publication at a snapshot version does not check that the two versions it rests on really differ, and an upload without the version input has no test. The test check ran 1 test class, and all 8 tests passed (8 integration). The plan is re-passed for the points it could change, and the fixes are made beside it."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T06:05:16Z",
-                "ended": "2026-12-15T06:30:19Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-15T06:05:16Z",
-                  "note": "Quality Review 8: running"
-                },
-                "detail": "Quality Review 8 running.",
-                "qa": [
-                  {
-                    "pass": 8,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T06:30:19Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 4,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 5 findings, 4 on the tests and 1 on the code, 1 of them minor. They touch two Rows: the publication to Maven Central and the publishing plugin's tests. The Maven publish plugin chooses an upload's repository in its own `afterEvaluate`, before the script's, so a script that moves its version to a snapshot after that, and back to a release once the task graph is ready, gets a library's files into another module's release past the check. On the tests, the check's decision has no test that runs before a commit, and the refusal tests do not show that only the named module is refused. The test check ran 4 test classes, and all 16 tests passed (1 gating, 3 component, 12 integration). The plan is re-passed for the points it could change, and the other fixes are made beside it."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T07:11:22Z",
-                "ended": "2026-12-15T07:26:33Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-15T07:11:22Z",
-                  "note": "Quality Review 9: running"
-                },
-                "detail": "Quality Review 9 running.",
-                "qa": [
-                  {
-                    "pass": 9,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T07:26:33Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 0,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 1
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 1 finding, on the code, not minor. It touches one Row: the publication to Maven Central. The tests hold; the check that refuses an upload beside another module's release creates the Maven publish plugin's upload task in every build, also in one that will not run it, so it is to look the tasks up in the task graph by path first. The test check ran 3 test classes, and all 24 tests passed (1 gating, 10 integration, 13 deterministic). The plan is re-passed for the point it could change, and the fix is made beside it."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T07:56:17Z",
-                "ended": "2026-12-15T08:15:01Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-15T07:56:17Z",
-                  "note": "Quality Review 10: running"
-                },
-                "detail": "Quality Review 10 running.",
-                "qa": [
-                  {
-                    "pass": 10,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T08:15:01Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 1,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 0
-                    },
-                    "route": "on-the-spot"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T08:50:42Z",
-                "ended": "2026-12-15T09:07:36Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-15T08:50:42Z",
-                  "note": "Quality Review 11: running"
-                },
-                "detail": "Quality Review 11 running.",
-                "qa": [
-                  {
-                    "pass": 11,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T09:07:36Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 2,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 1
-                    },
-                    "route": "remediation",
-                    "note": "Changes requested on 2 findings, both on the tests, 1 of them minor. They touch one Row: the publishing plugin's tests. The code holds, and the settings' marker on the receiver of `customize` holds in Gradle's script compiler and in plain Kotlin; only the integration tests notice the marker's loss, so a gating test is to check it, and the component test of the upload's task names is to assert the names the plugin looks the tasks up by. The test check ran 2 test classes, and all 17 tests passed (15 component, 2 integration). The fixes are made, then Quality Review 12."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T09:52:33Z",
-                "ended": "2026-12-15T10:09:49Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-15T09:52:33Z",
-                  "note": "Quality Review 12: running"
-                },
-                "detail": "Quality Review 12 running.",
-                "qa": [
-                  {
-                    "pass": 12,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T10:09:49Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 1,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 1
-                    },
-                    "route": "remediation",
-                    "note": "Changes requested on 1 finding, on the tests, not minor. It touches one Row: the publishing plugin's tests. The code holds and every test passes; but the gating tests reach each part of the plugin on its passing path alone, so a gating test is to check that a library of another kind, or one without a required setting, is refused. The test check ran 3 test classes, and all 22 tests passed (1 gating, 21 component). The fix is made, then Quality Review 13."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T10:14:52Z",
-                "ended": "2026-12-15T10:30:37Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-15T10:14:52Z",
-                  "note": "Quality Review 13: running"
-                },
-                "detail": "Quality Review 13 running.",
-                "qa": [
-                  {
-                    "pass": 13,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T10:30:37Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 0,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "note": "Changes requested on 1 finding, on the code, minor. It touches one Row: the publishing plugin's tests. The test sets are compliant and every test passes; but the gating tests of the refusals leave out the refusal of a publication named `maven` that a script makes itself, so a gating test is to check it as well. The test check ran 1 test class, and all 5 tests passed (5 gating). The fix is made on the spot, and the Document step follows with no additional review."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-14T21:47:25Z",
-                "ended": "2026-12-14T22:58:15Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-14T22:57:43Z",
-                  "note": "library-scripts"
-                },
-                "detail": "build-base is an api dependency of build-publishing, a script's own publication maven is refused with a message that says what to call, a setting given in an afterEvaluate of the script counts, and a source link is in ASCII. The public API is unchanged. The whole build passes with 568 tests, 87 of them in build-publishing, the nested builds of every module pass with 117 tests in 5 minutes 10 seconds, and the API reference has no documentation warning.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Tests of what a script sets itself",
-                      "state": "done",
-                      "finished": "2026-12-14T22:47:49Z",
-                      "report": "The plan is revised: build-base becomes an api dependency, a script's own publication named maven is refused with a clear message, a setting given in an afterEvaluate counts, and a source link is in ASCII. The tests that did not depend on the revision are added and pass."
-                    },
-                    {
-                      "name": "Plan revised",
-                      "state": "done",
-                      "finished": "2026-12-14T22:47:49Z",
-                      "report": "The plan is revised: build-base becomes an api dependency, a script's own publication named maven is refused with a clear message, a setting given in an afterEvaluate counts, and a source link is in ASCII. The tests that did not depend on the revision are added and pass."
-                    },
-                    {
-                      "name": "A library's own scripts",
-                      "state": "done",
-                      "started": "2026-12-14T22:47:49Z",
-                      "finished": "2026-12-14T22:57:43Z",
-                      "report": "build-base is an api dependency of build-publishing, a script's own publication maven is refused with a message that says what to call, a setting given in an afterEvaluate of the script counts, and a source link is in ASCII. The public API is unchanged. The whole build passes with 568 tests, 87 of them in build-publishing, the nested builds of every module pass with 117 tests in 5 minutes 10 seconds, and the API reference has no documentation warning."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-14",
-                    "at": "2026-12-14T21:47:25Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 13,
-                      "code": 3
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 14
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 16 findings, 13 on the tests and 3 on the code, 2 of them minor. They touch six Rows: the module and its build, the publication to Maven Central, the POM from the settings, the API documentation, the four settings blocks on `spartanBuild`, and the publishing plugin's tests. Among the code findings, `build-base` is published in runtime scope, so a library's own convention plugin cannot compile the settings blocks; and a publication a script declares itself collides with the plugin's. On the tests, several values a script sets itself have no test. The test check ran 19 test classes, and all 83 tests passed (7 gating, 32 component, 14 integration, 30 deterministic). The plan is re-passed for the points it could change, the other fixes are made beside it, then Quality Review 2."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-14T23:22:04Z",
-                "ended": "2026-12-14T23:56:55Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-14T23:56:22Z",
-                  "note": "source-address"
-                },
-                "detail": "A source link keeps the characters of its file's path: a letter outside ASCII is escaped as it stands, so an accent written as a character of its own stays one, and the README says that the API reference needs Gradle on a JDK that has the Java API the library uses. The public API is unchanged. The module's check passes with 92 tests, the API reference's nested builds pass, the whole build passes with 573 tests, and the API reference has no documentation warning.",
-                "remediation": {
-                  "pass": 2,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Tests of when a value is set",
-                      "state": "done",
-                      "finished": "2026-12-14T23:52:52Z",
-                      "report": "The plan is revised: a source link keeps the characters of the file's path, without composing an accent with its letter, and the README says that Dokka reads Java's own classes from the JDK that runs Gradle. The tests of when a value is set and who wins are added and pass."
-                    },
-                    {
-                      "name": "Plan revised",
-                      "state": "done",
-                      "finished": "2026-12-14T23:52:52Z",
-                      "report": "The plan is revised: a source link keeps the characters of the file's path, without composing an accent with its letter, and the README says that Dokka reads Java's own classes from the JDK that runs Gradle. The tests of when a value is set and who wins are added and pass."
-                    },
-                    {
-                      "name": "The address of a source link",
-                      "state": "done",
-                      "started": "2026-12-14T23:52:52Z",
-                      "finished": "2026-12-14T23:56:22Z",
-                      "report": "A source link keeps the characters of its file's path: a letter outside ASCII is escaped as it stands, so an accent written as a character of its own stays one, and the README says that the API reference needs Gradle on a JDK that has the Java API the library uses. The public API is unchanged. The module's check passes with 92 tests, the API reference's nested builds pass, the whole build passes with 573 tests, and the API reference has no documentation warning."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-14",
-                    "at": "2026-12-14T23:22:04Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 6,
-                      "code": 2
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 6
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 8 findings, 6 on the tests and 2 on the code, 2 of them minor. They touch five Rows: the API documentation, the publication to Maven Central, the POM from the settings, the four settings blocks on `spartanBuild`, and the publishing plugin's tests. Dokka reads Java's classes from the JDK that runs Gradle, so a library that uses a newer Java type compiles and then fails `check`, with nothing saying why; and a source link to a name in decomposed Unicode form gets another name's address. On the tests, six regressions would still pass them, most of them about when a value is set. The test check ran 19 test classes, and all 103 tests passed (7 gating, 49 component, 16 integration, 31 deterministic). The plan is re-passed for the points it could change, the other fixes are made beside it, then Quality Review 3."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T00:17:26Z",
-                "ended": "2026-12-15T01:22:09Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-15T01:21:36Z",
-                  "note": "outside-sources"
-                },
-                "detail": "A module whose sources are outside the settings directory has no source link and the plugin fails nothing for it, and the gating set evaluates a library with the plugin and finds each of its parts. The public API is unchanged. The module's check passes with 104 tests, the whole build with 585, the nested builds of every module with 119 in 6 minutes 47 seconds, and the API reference has no documentation warning.",
-                "remediation": {
-                  "pass": 3,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Tests of a missing or invalid address",
-                      "state": "done",
-                      "finished": "2026-12-15T01:08:31Z",
-                      "report": "The plan is revised: a module whose sources are outside the settings directory gets no source link, and the gating set evaluates a library with the plugin. The tests of a missing or invalid repository address in a real build, of a late organization address and of a required setting's message are added and pass."
-                    },
-                    {
-                      "name": "Plan revised",
-                      "state": "done",
-                      "finished": "2026-12-15T01:08:31Z",
-                      "report": "The plan is revised: a module whose sources are outside the settings directory gets no source link, and the gating set evaluates a library with the plugin. The tests of a missing or invalid repository address in a real build, of a late organization address and of a required setting's message are added and pass."
-                    },
-                    {
-                      "name": "A module outside the settings directory, and a gating check",
-                      "state": "done",
-                      "started": "2026-12-15T01:08:31Z",
-                      "finished": "2026-12-15T01:21:36Z",
-                      "report": "A module whose sources are outside the settings directory has no source link and the plugin fails nothing for it, and the gating set evaluates a library with the plugin and finds each of its parts. The public API is unchanged. The module's check passes with 104 tests, the whole build with 585, the nested builds of every module with 119 in 6 minutes 47 seconds, and the API reference has no documentation warning."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T00:17:26Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 5,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 6
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 6 findings, 5 on the tests and 1 on the code, none of them minor. They touch three Rows: the API documentation, the POM from the settings, and the publishing plugin's tests. A source link's address is taken relative to the settings directory, so a module whose folder lies outside it makes the source link fail its configuration, or point to a wrong address. Among the test findings, no nested build shows a missing or invalid repository address, and the message of a required setting has no test of its own. The test check ran 19 test classes, and all 108 tests passed (7 gating, 52 component, 16 integration, 33 deterministic). The plan is re-passed for the points it could change, and the other fixes are made beside it."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T01:42:00Z",
-                "ended": "2026-12-15T02:33:38Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-15T02:33:10Z",
-                  "note": "upload-and-address"
-                },
-                "detail": "An upload to Maven Central does not release the library whatever Gradle property is set, a release waits until Central has validated it, and the README says both. An address whose owner starts with a hyphen or whose repository is . or .. is refused, while an owner that ends in a hyphen or holds two and a repository such as .github are taken. The public API is unchanged. The module's check passes with 113 tests, its nested builds with 18, the whole build with 594, and the API reference has no documentation warning.",
-                "remediation": {
-                  "pass": 4,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Tests of what a script sets on the theme and the sources jar",
-                      "state": "done",
-                      "finished": "2026-12-15T02:26:53Z",
-                      "report": "The plan is revised: an upload to Maven Central does not release whatever Gradle property is set, a release waits for Central's validation, and an address whose owner starts with a hyphen or whose repository is named '.' or '..' is refused. The tests of the theme beside a script's own files and of a sources jar the script asks Java for are added and pass."
-                    },
-                    {
-                      "name": "Plan revised",
-                      "state": "done",
-                      "finished": "2026-12-15T02:26:53Z",
-                      "report": "The plan is revised: an upload to Maven Central does not release whatever Gradle property is set, a release waits for Central's validation, and an address whose owner starts with a hyphen or whose repository is named '.' or '..' is refused. The tests of the theme beside a script's own files and of a sources jar the script asks Java for are added and pass."
-                    },
-                    {
-                      "name": "An upload that does not release, and the repository's address",
-                      "state": "done",
-                      "started": "2026-12-15T02:26:53Z",
-                      "finished": "2026-12-15T02:33:10Z",
-                      "report": "An upload to Maven Central does not release the library whatever Gradle property is set, a release waits until Central has validated it, and the README says both. An address whose owner starts with a hyphen or whose repository is . or .. is refused, while an owner that ends in a hyphen or holds two and a repository such as .github are taken. The public API is unchanged. The module's check passes with 113 tests, its nested builds with 18, the whole build with 594, and the API reference has no documentation warning."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 4,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T01:42:00Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 3,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 4 findings, 3 on the tests and 1 on the code, none of them minor. They touch three Rows: the publication to Maven Central, the API documentation, and the publishing plugin's tests. An upload to Maven Central still reads the Maven publish plugin's Gradle property for an automatic release, so a property left in a library's settings would release it. Two cases of what a script sets itself have no test, and a repository address of '.' or '..' is accepted. The test check ran 22 test classes, and all 122 tests passed (8 gating, 54 component, 18 integration, 42 deterministic). The plan is re-passed for the points it could change, and the other fixes are made beside it."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T02:53:12Z",
-                "ended": "2026-12-15T04:16:27Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-15T04:15:52Z",
-                  "note": "shared-deployment"
-                },
-                "detail": "A build that uploads the library at a release version without its own release, while another module's release would release the build's one deployment, fails before any task runs and names both modules; with isolated projects an upload without its release fails in any build of more than one project, a snapshot is never refused, and a module with the Maven publish plugin's own stays unguarded. The gating set of build-base checks the in-memory project, and the README says how upload and release go together and not to apply com.vanniktech.maven.publish as well. The checks of three modules pass, the module's nested builds pass with 24 tests in dry runs that upload nothing, the whole build passes with 595 tests, and the API reference has no documentation warning.",
-                "remediation": {
-                  "pass": 5,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Plan revised",
-                      "state": "done",
-                      "finished": "2026-12-15T04:08:34Z",
-                      "report": "The plan is revised: a build that would release the library with another module's release now fails before any task runs, the harness's in-memory project gets a gating check, and the README says to leave out the Maven publish plugin's own id."
-                    },
-                    {
-                      "name": "One upload for the build, and the in-memory project's gating check",
-                      "state": "done",
-                      "started": "2026-12-15T04:08:34Z",
-                      "finished": "2026-12-15T04:15:52Z",
-                      "report": "A build that uploads the library at a release version without its own release, while another module's release would release the build's one deployment, fails before any task runs and names both modules; with isolated projects an upload without its release fails in any build of more than one project, a snapshot is never refused, and a module with the Maven publish plugin's own stays unguarded. The gating set of build-base checks the in-memory project, and the README says how upload and release go together and not to apply com.vanniktech.maven.publish as well. The checks of three modules pass, the module's nested builds pass with 24 tests in dry runs that upload nothing, the whole build passes with 595 tests, and the API reference has no documentation warning."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 5,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T02:53:12Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 4,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 5 findings, 4 on the tests and 1 on the code, 1 of them minor. They touch three Rows: the publication to Maven Central, the publishing plugin's tests, and the README and the CHANGELOG. The Maven publish plugin uploads one deployment for the whole build, so another module that releases automatically releases this plugin's modules with it, and the claim that no Gradle property makes an upload a release holds for one module only. The shared in-memory project helper has no gating check, and the first real upload has no exploratory step. The test check ran 22 test classes, and all 131 tests passed (8 gating, 57 component, 18 integration, 48 deterministic). The plan is re-passed for the points it could change, and the other fixes are made beside it."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T04:37:16Z",
-                "ended": "2026-12-15T05:15:41Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-15T05:15:19Z",
-                  "note": "upload-version"
-                },
-                "detail": "The guard on the build's one upload reads the version of the upload task's input, the one by which the Maven publish plugin leaves a snapshot out, and counts an upload without it as a release version, so a library whose publication is at a snapshot version and whose upload is not is refused beside another module's release; with isolated projects a root library with a child project is refused too. The module's check passes with 113 tests, its nested builds with 26 in dry runs that upload nothing, the whole build with 595, and the API reference has no documentation warning.",
-                "remediation": {
-                  "pass": 6,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Plan revised",
-                      "state": "done",
-                      "finished": "2026-12-15T05:09:08Z",
-                      "report": "The plan is revised: the check of an upload beside another module's release reads the version the upload is given, which decides whether a module is part of the deployment, in place of the publication's version; two dry runs are added for it and for a library in the root project with isolated projects."
-                    },
-                    {
-                      "name": "The upload's own version",
-                      "state": "done",
-                      "started": "2026-12-15T05:09:08Z",
-                      "finished": "2026-12-15T05:15:19Z",
-                      "report": "The guard on the build's one upload reads the version of the upload task's input, the one by which the Maven publish plugin leaves a snapshot out, and counts an upload without it as a release version, so a library whose publication is at a snapshot version and whose upload is not is refused beside another module's release; with isolated projects a root library with a child project is refused too. The module's check passes with 113 tests, its nested builds with 26 in dry runs that upload nothing, the whole build with 595, and the API reference has no documentation warning."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 6,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T04:37:16Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 1,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 1
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 1 finding, on the tests, not minor. It touches two Rows: the publication to Maven Central and the publishing plugin's tests. The code holds; two paths of the check that refuses an upload beside another module's release have no integration test: a root library with child projects under isolated projects, and which version decides that an upload is a snapshot. The test check ran 5 test classes, and all 65 tests passed (14 gating, 14 component, 6 integration, 31 deterministic). The plan is re-passed for the point it could change, and the fix is made beside it."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T05:36:47Z",
-                "ended": "2026-12-15T06:05:16Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-15T06:04:58Z",
-                  "note": "upload-version-tests"
-                },
-                "detail": "The test of a publication at a snapshot version with an upload at a release version first asserts that premise from the versions each library prints, and a new test shows an upload with no version refused beside a release, also where its project is at a snapshot version. The module's check passes with 113 tests, its nested builds with 27 in dry runs that upload nothing, and the whole build with 595.",
-                "remediation": {
-                  "pass": 7,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Plan revised",
-                      "state": "done",
-                      "finished": "2026-12-15T06:01:57Z",
-                      "report": "The plan is revised: the integration test of a publication at a snapshot version asserts the versions it rests on, and an upload with no version gets a dry run of its own; a script that changes its version once the task graph is ready is recorded as a risk."
-                    },
-                    {
-                      "name": "The tests of the upload's version",
-                      "state": "done",
-                      "started": "2026-12-15T06:01:57Z",
-                      "finished": "2026-12-15T06:04:58Z",
-                      "report": "The test of a publication at a snapshot version with an upload at a release version first asserts that premise from the versions each library prints, and a new test shows an upload with no version refused beside a release, also where its project is at a snapshot version. The module's check passes with 113 tests, its nested builds with 27 in dry runs that upload nothing, and the whole build with 595."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 7,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T05:36:47Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 2,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 2
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 2 findings, both on the tests, none of them minor. They touch one Row: the publishing plugin's tests. The code holds; the integration test of a publication at a snapshot version does not check that the two versions it rests on really differ, and an upload without the version input has no test. The test check ran 1 test class, and all 8 tests passed (8 integration). The plan is re-passed for the points it could change, and the fixes are made beside it."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T06:30:19Z",
-                "ended": "2026-12-15T07:11:22Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-15T07:10:56Z",
-                  "note": "upload-repository"
-                },
-                "detail": "An upload without its release stays out of the build's deployment only where its version is a snapshot and its repository is not a directory on this machine, a missing repository counting as a directory; the decision is checkUploadWithoutRelease, with a deterministic table and a gating case, and a dry run shows a version made a snapshot in afterEvaluate and a release again in whenReady refused, each refusal below the root naming no other library. The module's check passes with 127 tests, its nested builds with 28 in dry runs that upload nothing, the whole build with 609, and the API reference has no documentation warning.",
-                "remediation": {
-                  "pass": 8,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Plan revised",
-                      "state": "done",
-                      "finished": "2026-12-15T07:06:39Z",
-                      "report": "The plan is revised: the check of an upload beside another module's release also reads the address of the upload's repository, which the Maven publish plugin chose before the script's own afterEvaluate actions, so a version changed after that choice no longer gets past it; the decision becomes a function with deterministic and gating tests, and each refusal below the root is shown to name no other library."
-                    },
-                    {
-                      "name": "The upload's repository",
-                      "state": "done",
-                      "started": "2026-12-15T07:06:39Z",
-                      "finished": "2026-12-15T07:10:56Z",
-                      "report": "An upload without its release stays out of the build's deployment only where its version is a snapshot and its repository is not a directory on this machine, a missing repository counting as a directory; the decision is checkUploadWithoutRelease, with a deterministic table and a gating case, and a dry run shows a version made a snapshot in afterEvaluate and a release again in whenReady refused, each refusal below the root naming no other library. The module's check passes with 127 tests, its nested builds with 28 in dry runs that upload nothing, the whole build with 609, and the API reference has no documentation warning."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 8,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T06:30:19Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 4,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 5 findings, 4 on the tests and 1 on the code, 1 of them minor. They touch two Rows: the publication to Maven Central and the publishing plugin's tests. The Maven publish plugin chooses an upload's repository in its own `afterEvaluate`, before the script's, so a script that moves its version to a snapshot after that, and back to a release once the task graph is ready, gets a library's files into another module's release past the check. On the tests, the check's decision has no test that runs before a commit, and the refusal tests do not show that only the named module is refused. The test check ran 4 test classes, and all 16 tests passed (1 gating, 3 component, 12 integration). The plan is re-passed for the points it could change, and the other fixes are made beside it."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T07:26:33Z",
-                "ended": "2026-12-15T07:56:17Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-15T07:55:49Z",
-                  "note": "lazy-refusal"
-                },
-                "detail": "The check of an upload looks the module's two tasks for it up by name and finds them in the task graph by path, so a build that does not run either task does not create it; a build that publishes to a directory creates neither, and an upload without its release does not create the release's task. The module's check passes with 127 tests, its nested builds with 30, the dry runs uploading nothing, the whole build with 609, and the API reference has no documentation warning.",
-                "remediation": {
-                  "pass": 9,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Plan revised",
-                      "state": "done",
-                      "finished": "2026-12-15T07:51:32Z",
-                      "report": "The plan is revised: the check of an upload beside a release looks the two tasks of the upload up by name and finds them in the task graph by path, so it creates neither in a build that does not run them, and two integration tests show it."
-                    },
-                    {
-                      "name": "The refusal creates no task",
-                      "state": "done",
-                      "started": "2026-12-15T07:51:32Z",
-                      "finished": "2026-12-15T07:55:49Z",
-                      "report": "The check of an upload looks the module's two tasks for it up by name and finds them in the task graph by path, so a build that does not run either task does not create it; a build that publishes to a directory creates neither, and an upload without its release does not create the release's task. The module's check passes with 127 tests, its nested builds with 30, the dry runs uploading nothing, the whole build with 609, and the API reference has no documentation warning."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 9,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T07:26:33Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 0,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 1
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested on 1 finding, on the code, not minor. It touches one Row: the publication to Maven Central. The tests hold; the check that refuses an upload beside another module's release creates the Maven publish plugin's upload task in every build, also in one that will not run it, so it is to look the tasks up in the task graph by path first. The test check ran 3 test classes, and all 24 tests passed (1 gating, 10 integration, 13 deterministic). The plan is re-passed for the point it could change, and the fix is made beside it."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T08:15:01Z",
-                "ended": "2026-12-15T08:50:42Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-15T08:50:18Z",
-                  "note": "customize-receiver"
-                },
-                "detail": "customize takes an Action of a MavenPom marked with the build's DSL marker, so inside it a script reaches Gradle's model of the POM and none of the settings: license and developer do not compile there, and Gradle's licenses and developers add to the POM. The marker of build-base also targets types, and neither API dump changes. The module's check passes with 128 tests, its nested builds with 30, the whole build with 610, and the API reference has no documentation warning.",
-                "remediation": {
-                  "pass": 10,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "The names of the upload's tasks pinned",
-                      "state": "done",
-                      "finished": "2026-12-15T08:17:07Z",
-                      "report": "A component test pins the names of the Maven publish plugin's two tasks that the check of an upload looks up. The module's check passes with 128 tests and the whole build with 610."
-                    },
-                    {
-                      "name": "Plan revised",
-                      "state": "done",
-                      "finished": "2026-12-15T08:46:03Z",
-                      "report": "The plan is revised: inside pom's customize block the settings' own license and developer blocks were still in reach and set the settings rather than the POM, so customize's type argument carries the settings' marker, which build-base lets mark a type, and the integration test of misplaced blocks covers both."
-                    },
-                    {
-                      "name": "The receiver of customize",
-                      "state": "done",
-                      "started": "2026-12-15T08:46:03Z",
-                      "finished": "2026-12-15T08:50:18Z",
-                      "report": "customize takes an Action of a MavenPom marked with the build's DSL marker, so inside it a script reaches Gradle's model of the POM and none of the settings: license and developer do not compile there, and Gradle's licenses and developers add to the POM. The marker of build-base also targets types, and neither API dump changes. The module's check passes with 128 tests, its nested builds with 30, the whole build with 610, and the API reference has no documentation warning."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 10,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T08:15:01Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 1,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 0
-                    },
-                    "route": "on-the-spot"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T09:07:36Z",
-                "ended": "2026-12-15T09:52:33Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-15T09:52:06Z",
-                  "note": "exact-tests"
-                },
-                "detail": "A gating test reads the type argument of customize, Gradle's MavenPom, with the Kotlin reflection that Gradle's API brings, and fails without the build's DSL marker on it. The names of the upload's two tasks are internal constants, which a component test asserts against the Maven publish plugin's tasks, and the test helpers read a catalog's key as it is written, one with a dot included. The module's check passes with 129 tests, test-harness's with 240, its nested builds with 30, and the whole build with 612.",
-                "remediation": {
-                  "pass": 11,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "name": "Plan revised",
-                      "state": "done",
-                      "finished": "2026-12-15T09:46:37Z",
-                      "report": "The plan is revised: the names of the upload's two tasks are internal and asserted by the component test, the harness reads a catalog key as it is written, and a gating test reads the marker of customize's type argument with the Kotlin reflection that Gradle's API already brings."
-                    },
-                    {
-                      "name": "Exact tests",
-                      "state": "done",
-                      "started": "2026-12-15T09:46:37Z",
-                      "finished": "2026-12-15T09:52:06Z",
-                      "report": "A gating test reads the type argument of customize, Gradle's MavenPom, with the Kotlin reflection that Gradle's API brings, and fails without the build's DSL marker on it. The names of the upload's two tasks are internal constants, which a component test asserts against the Maven publish plugin's tasks, and the test helpers read a catalog's key as it is written, one with a dot included. The module's check passes with 129 tests, test-harness's with 240, its nested builds with 30, and the whole build with 612."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 11,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T09:07:36Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 2,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 1
-                    },
-                    "route": "remediation",
-                    "note": "Changes requested on 2 findings, both on the tests, 1 of them minor. They touch one Row: the publishing plugin's tests. The code holds, and the settings' marker on the receiver of `customize` holds in Gradle's script compiler and in plain Kotlin; only the integration tests notice the marker's loss, so a gating test is to check it, and the component test of the upload's task names is to assert the names the plugin looks the tasks up by. The test check ran 2 test classes, and all 17 tests passed (15 component, 2 integration). The fixes are made, then Quality Review 12."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T10:09:49Z",
-                "ended": "2026-12-15T10:14:52Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-15T10:14:25Z",
-                  "note": "exact-tests"
-                },
-                "detail": "The gating set checks each of the plugin's refusals: a module of another kind, a missing required setting, an API reference without a footer, an address that is not a repository's page, and a build-base of another version, each with a fragment of its message. Each test fails where its refusal does nothing. The module's check passes with 134 tests, gating 15, and the whole build with 617.",
-                "remediation": {
-                  "pass": 12,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "name": "The refusals checked before a commit",
-                      "state": "done",
-                      "finished": "2026-12-15T10:14:25Z",
-                      "report": "The gating set checks each of the plugin's refusals: a module of another kind, a missing required setting, an API reference without a footer, an address that is not a repository's page, and a build-base of another version, each with a fragment of its message. Each test fails where its refusal does nothing. The module's check passes with 134 tests, gating 15, and the whole build with 617."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 12,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T10:09:49Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 1,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 1
-                    },
-                    "route": "remediation",
-                    "note": "Changes requested on 1 finding, on the tests, not minor. It touches one Row: the publishing plugin's tests. The code holds and every test passes; but the gating tests reach each part of the plugin on its passing path alone, so a gating test is to check that a library of another kind, or one without a required setting, is refused. The test check ran 3 test classes, and all 22 tests passed (1 gating, 21 component). The fix is made, then Quality Review 13."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-15T10:30:37Z",
-                "ended": "2026-12-15T10:32:45Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-15T10:32:21Z",
-                  "note": "exact-tests"
-                },
-                "detail": "The gating set also refuses a publication named maven that the script makes, so it checks six refusals, each with a fragment of its message; the version test calls the version check directly. Each test fails where its refusal does nothing. The module's check passes with 135 tests, gating 16, and the whole build with 618.",
-                "remediation": {
-                  "pass": 13,
-                  "route": "on-the-spot",
-                  "steps": [
-                    {
-                      "name": "The refusal of a publication named maven checked before a commit",
-                      "state": "done",
-                      "finished": "2026-12-15T10:32:21Z",
-                      "report": "The gating set also refuses a publication named maven that the script makes, so it checks six refusals, each with a fragment of its message; the version test calls the version check directly. Each test fails where its refusal does nothing. The module's check passes with 135 tests, gating 16, and the whole build with 618."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 13,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-15",
-                    "at": "2026-12-15T10:30:37Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 0,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "note": "Changes requested on 1 finding, on the code, minor. It touches one Row: the publishing plugin's tests. The test sets are compliant and every test passes; but the gating tests of the refusals leave out the refusal of a publication named `maven` that a script makes itself, so a gating test is to check it as well. The test check ran 1 test class, and all 5 tests passed (5 gating). The fix is made on the spot, and the Document step follows with no additional review."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "publication": "The publication to Maven Central",
-            "platform-detection": "The platform, detected once",
-            "pom": "The POM from the settings",
-            "api-docs": "The API documentation",
-            "settings-blocks": "The four settings blocks on `spartanBuild`",
-            "unsupported-modules": "The rejection of unsupported modules",
-            "version-check": "The failure on another framework version",
-            "module-wiring": "The module and its build",
-            "publishing-plugin-tests": "The publishing plugin's tests",
-            "prose": "The README and the CHANGELOG"
-          }
-        },
         "tests": {
           "base": "main",
           "updated": "2026-12-15T10:32:21Z",
@@ -9894,9 +7360,54 @@
               "from": "2026-12-15T10:30:37Z",
               "to": "2026-12-15T10:32:45Z",
               "ms": 128000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-15T10:32:45Z",
+              "to": "2026-12-15T12:18:22Z",
+              "ms": 6337000
+            },
+            {
+              "step": "landing",
+              "label": "Landing · visit 1",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-15T12:18:22Z",
+              "to": "2026-12-15T12:18:46Z",
+              "ms": 24000
+            },
+            {
+              "step": "merge",
+              "label": "Merge · visit 1",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-15T12:18:46Z",
+              "to": "2026-12-15T12:28:03Z",
+              "ms": 557000
+            },
+            {
+              "step": "landing",
+              "label": "Landing · visit 2",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-15T12:28:03Z",
+              "to": "2026-12-15T12:30:44Z",
+              "ms": 161000
+            },
+            {
+              "step": "merge",
+              "label": "Merge · visit 2",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-15T12:30:44Z",
+              "to": "2026-12-15T12:30:53Z",
+              "ms": 9000
             }
           ],
-          "activeMs": 60361000,
+          "activeMs": 67449000,
           "untimed": 1,
           "rows": 12,
           "asBuilt": {
@@ -10049,7 +7560,36 @@
             }
           ],
           "sized": "2026-12-14T17:43:48Z",
-          "merged": null
+          "merged": "2026-12-15T12:30:53Z"
+        },
+        "dump": {
+          "merge": "007976c",
+          "dumps": 3,
+          "changed": true,
+          "lines": [
+            27,
+            70
+          ],
+          "classes": [
+            5,
+            12
+          ],
+          "members": [
+            12,
+            34
+          ],
+          "added": {
+            "classes": 7,
+            "members": 22
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 41,
+          "merge": "007976ccfb86a6c3effb5449ce22853572623de4"
         }
       },
       "gap": {
@@ -10099,7 +7639,7 @@
               "ref": "architecture.md#65-the-publishing-plugin-publication-and-api-documentation-build-publishing",
               "heading": "6.5 The publishing plugin: publication and API documentation (`build-publishing`)",
               "paragraph": "Responsibility: publish a library module to Maven Central with its documentation.",
-              "hash": "f28d359024ab"
+              "hash": "faa2831e32ae"
             }
           },
           {
@@ -10109,7 +7649,7 @@
               "ref": "architecture.md#65-the-publishing-plugin-publication-and-api-documentation-build-publishing",
               "heading": "6.5 The publishing plugin: publication and API documentation (`build-publishing`)",
               "paragraph": "Responsibility: publish a library module to Maven Central with its documentation.",
-              "hash": "f28d359024ab"
+              "hash": "faa2831e32ae"
             }
           },
           {
@@ -10119,7 +7659,7 @@
               "ref": "architecture.md#65-the-publishing-plugin-publication-and-api-documentation-build-publishing",
               "heading": "6.5 The publishing plugin: publication and API documentation (`build-publishing`)",
               "paragraph": "Responsibility: publish a library module to Maven Central with its documentation.",
-              "hash": "f28d359024ab"
+              "hash": "faa2831e32ae"
             }
           },
           {
@@ -10129,7 +7669,7 @@
               "ref": "architecture.md#65-the-publishing-plugin-publication-and-api-documentation-build-publishing",
               "heading": "6.5 The publishing plugin: publication and API documentation (`build-publishing`)",
               "paragraph": "Responsibility: publish a library module to Maven Central with its documentation.",
-              "hash": "f28d359024ab"
+              "hash": "faa2831e32ae"
             }
           },
           {
@@ -10139,7 +7679,7 @@
               "ref": "architecture.md#65-the-publishing-plugin-publication-and-api-documentation-build-publishing",
               "heading": "6.5 The publishing plugin: publication and API documentation (`build-publishing`)",
               "paragraph": "Responsibility: publish a library module to Maven Central with its documentation.",
-              "hash": "f28d359024ab"
+              "hash": "faa2831e32ae"
             }
           },
           {
@@ -10149,7 +7689,7 @@
               "ref": "architecture.md#65-the-publishing-plugin-publication-and-api-documentation-build-publishing",
               "heading": "6.5 The publishing plugin: publication and API documentation (`build-publishing`)",
               "paragraph": "Responsibility: publish a library module to Maven Central with its documentation.",
-              "hash": "f28d359024ab"
+              "hash": "faa2831e32ae"
             }
           },
           {
@@ -10159,7 +7699,7 @@
               "ref": "architecture.md#65-the-publishing-plugin-publication-and-api-documentation-build-publishing",
               "heading": "6.5 The publishing plugin: publication and API documentation (`build-publishing`)",
               "paragraph": "Responsibility: publish a library module to Maven Central with its documentation.",
-              "hash": "f28d359024ab"
+              "hash": "faa2831e32ae"
             }
           }
         ],
@@ -10182,8 +7722,34 @@
         "link": "architecture.md#65-the-publishing-plugin-publication-and-api-documentation-build-publishing"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#8's run has started; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #41 as `007976c`: `build-publishing`, the framework's third published module, with nothing published, holding the publishing plugin `io.github.spartanlaboratories.build.publishing`: it compares the framework's version first, then applies the base plugin, Dokka and the base of the Maven publish plugin, and publishes a Kotlin/JVM library to Maven Central, signed, with a sources jar, Dokka's output as the javadoc jar and a POM from the settings, whichever plugin is applied first. Its four blocks on `spartanBuild` hold three required values, and `checks` stays empty until #9; `check` generates the POM and the API reference, any other kind of module is refused with one error, and an upload without its release fails beside another module's release. The catalog moves to Dokka 2.3.1, and the two shared test helpers move to `test-harness`. `check` runs 135 of the module's tests and `integrationTest` 30 more in 27 nested builds, one of which fails at times (#40). The pull request's hosted run passed every job, the plugin tests in 7 minutes 10 seconds, so that job is not split.",
+        "changes": [
+          {
+            "what": "On a file collection with a default, the theme's style sheets and assets, `from(…)` adds to the default and `setFrom(…)` and `=` replace it, where the design had any value replace the default whole.",
+            "why": "That is how Gradle's file collections take a value.",
+            "when": "#8 landing",
+            "link": "architecture.md#63-the-base-plugin-build-base"
+          },
+          {
+            "what": "Dokka reads the sources at the Kotlin versions of Kotlin's target options, which the JVM library plugin fills from the settings, and not at the settings themselves.",
+            "why": "A version a library's script sets in Kotlin's own block then reaches the API reference too.",
+            "when": "#8 landing",
+            "link": "architecture.md#65-the-publishing-plugin-publication-and-api-documentation-build-publishing"
+          },
+          {
+            "what": "Three settings are required and have no default: the repository's address, the POM's description and the footer of the API reference.",
+            "why": "No default fits every library; a missing one fails only the tasks that need it, naming the setting.",
+            "when": "#8 landing",
+            "link": "architecture.md#65-the-publishing-plugin-publication-and-api-documentation-build-publishing"
+          },
+          {
+            "what": "The framework carries Dokka 2.3.1, not 2.3.0.",
+            "why": "The design's assumption A8 is false on 2.3.0 in one case, a private member inherited from another library; 2.3.1 has the fix, so `failOnWarning` stays on.",
+            "when": "#8 landing",
+            "link": "architecture.md#3-assumptions"
+          }
+        ]
       }
     },
     {
@@ -10319,7 +7885,7 @@
               "ref": "architecture.md#63-the-base-plugin-build-base",
               "heading": "6.3 The base plugin (`build-base`)",
               "paragraph": "Responsibility: hold the settings that describe a library, and apply the conventions that do not depend on the Kotlin target.",
-              "hash": "283faeb388b8"
+              "hash": "b7087f3dd6ff"
             }
           }
         ],
@@ -10892,7 +8458,7 @@
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of #1, lands on its own, leaves the repository building with its tests green, and stays at `1.0.0-SNAPSHOT`. Each unit adds its part to the README and its entry under `## [Unreleased]` in the CHANGELOG of its version line (R-135).",
-              "hash": "22c46ca35b8a"
+              "hash": "bb45b6b2d3ce"
             }
           },
           {
@@ -10932,7 +8498,7 @@
               "ref": "architecture.md#11-decomposition",
               "heading": "11. Decomposition",
               "paragraph": "Each unit is a sub-issue of #1, lands on its own, leaves the repository building with its tests green, and stays at `1.0.0-SNAPSHOT`. Each unit adds its part to the README and its entry under `## [Unreleased]` in the CHANGELOG of its version line (R-135).",
-              "hash": "22c46ca35b8a"
+              "hash": "bb45b6b2d3ce"
             }
           }
         ],
@@ -11095,7 +8661,7 @@
         "kind": "artifact",
         "system": "publishing-plugin",
         "effect": "additive",
-        "summary": "Publication to Maven Central with signing, the sources jar, the Dokka javadoc jar and the POM from the settings; the API documentation with `failOnWarning` and `reportUndocumented`; the four published-output checks. Kotlin/JVM modules only. Brings Dokka 2.3.0, `com.vanniktech.maven.publish` 0.37.0 and `build-base` at the same version.",
+        "summary": "Publication to Maven Central with signing, the sources jar, the Dokka javadoc jar and the POM from the settings, three of which are required; `check` generates the POM and the API documentation, with `failOnWarning` and `reportUndocumented`; the four published-output checks. Kotlin/JVM modules only. Brings Dokka 2.3.1, `com.vanniktech.maven.publish` 0.37.0 and `build-base` at the same version, in compile scope.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -11168,7 +8734,7 @@
         "who": "A library moving onto the framework",
         "system": null,
         "need": "required",
-        "summary": "Replaces its own convention plugins with the framework's at one pinned version, its own values set on `spartanBuild`, and meets the defaults at once: Kotlin 2.5.0, explicit API mode, detekt, the binary-compatibility check and the published-output checks, each a setting it may change. Its modules sit side by side, and a floor above 22 needs a line of its own for the validator, until the Kotlin plugin's own ABI validation replaces the validator (follow-up F5).",
+        "summary": "Replaces its own convention plugins with the framework's at one pinned version, its own values set on `spartanBuild`, and meets the defaults at once: Kotlin 2.5.0, explicit API mode, detekt, the binary-compatibility check and the published-output checks, each a setting it may change. Its modules sit side by side, and a floor above 22 needs a line of its own for the validator, until the Kotlin plugin's own ABI validation replaces the validator (follow-up F5). With the publishing plugin it states three required values, and drops its own calls of `publishToMavenCentral()` and `signAllPublications()` and the id `com.vanniktech.maven.publish`.",
         "link": "consequences.md#3-adoption"
       },
       {
@@ -11182,7 +8748,7 @@
         "who": "A multi-module library's root",
         "system": null,
         "need": "required",
-        "summary": "Writes its own root block, the Dokka aggregate and the `apply false` lines, as the README documents it, until follow-up F3 brings the root of a multi-module library into the framework. A root script that names the Kotlin plugin or the base plugin names the JVM library plugin beside it, with `apply false`, and one with no line for any of them works; otherwise the base plugin there fails while the build is configured, with detekt's message, and an older Kotlin plugin with the name of a method.",
+        "summary": "Writes its own root block, the Dokka aggregate and the `apply false` lines, as the README documents it, until follow-up F3 brings the root of a multi-module library into the framework. A root script that names the Kotlin plugin or the base plugin names the JVM library plugin beside it, with `apply false`, and one with no line for any of them works; otherwise the base plugin there fails while the build is configured, with detekt's message, and an older Kotlin plugin with the name of a method. A root script that names the publishing plugin or Dokka names the JVM library plugin and the publishing plugin, with `apply false`.",
         "link": "architecture.md#4-non-goals"
       },
       {
@@ -11394,14 +8960,34 @@
       },
       {
         "unit": "publishing-plugin",
-        "basis": "plan",
-        "summary": "The publishing plugin, with nothing published: `build-publishing`, the framework's third published module, publishes a Kotlin/JVM library to Maven Central, signed, with its sources, its API reference and a POM from the settings, whichever plugin is applied first. Its four blocks on `spartanBuild` hold three required values, `check` generates the POM and the API reference, any other kind of module is refused, the catalog moves to Dokka 2.3.1 and the two shared test helpers move to `test-harness`. Both version lines stay at `1.0.0-SNAPSHOT`.",
+        "basis": "as-built",
+        "summary": "The framework's third published module, `build-publishing`, built and tested with nothing published: the publishing plugin publishes a Kotlin/JVM library to Maven Central, signed, with its sources, its API reference and a POM from the settings, whichever plugin is applied first, refuses any other kind of module, and fails a build that uploads the library without its release beside another module's release. Its four blocks on `spartanBuild` hold three required values, `check` generates the POM and the API reference, the catalog moves to Dokka 2.3.1, the two shared test helpers move to `test-harness`, and a library's root script that names the plugin or Dokka names both of the framework's library plugins, with `apply false`. Both version lines stay at `1.0.0-SNAPSHOT`.",
         "release": {
           "bump": "none",
           "unreleased": true
         },
         "source": "8-publishing-plugin/consequences.md",
-        "link": "8-publishing-plugin/consequences.md"
+        "link": "8-publishing-plugin/consequences.md",
+        "changes": [
+          {
+            "what": "`integrationTest` runs the module's 30 tests in 27 nested builds, about a minute and a quarter, one of which fails at times (#40); on the hosted runner the plugin-test job took 7 minutes 10 seconds, where about seven were expected, and it is not split.",
+            "why": "Measured by the verification runs and by the pull request's hosted run, which settled the plan's P2 and P3, both holding.",
+            "when": "#8 landing",
+            "ref": "8-publishing-plugin/final-implementation.md#verification"
+          },
+          {
+            "what": "On a hit of the configuration cache the check of an upload without its release does not run again.",
+            "why": "The build reuses the task graph the check let through when the entry was stored; no change has been found that alters the decision and still reuses the entry.",
+            "when": "#8 landing",
+            "ref": "8-publishing-plugin/consequences.md#8-known-gaps"
+          },
+          {
+            "what": "The acceptance tests (#12) also run the plugin in a build that has no Kotlin Gradle plugin.",
+            "why": "No test of the module can show it: its test JVMs and nested builds all have the Kotlin Gradle plugin on their class path.",
+            "when": "#8 landing",
+            "ref": "8-publishing-plugin/consequences.md#7-follow-ups-this-unit-leaves"
+          }
+        ]
       }
     ],
     "changes": [
@@ -11486,6 +9072,33 @@
         "what": "A library moving onto the framework lays its modules side by side and, with a floor above 22, gives the validator a newer ASM in its own script, until the Kotlin plugin's own ABI validation replaces the validator (#19).",
         "why": "The validator configures every project below the one it is applied in, and reads class files with an ASM that knows Java up to 22.",
         "ref": "7-jvm-library-plugin/consequences.md#8-known-gaps"
+      },
+      {
+        "unit": "publishing-plugin",
+        "when": "#8 landing",
+        "entry": "downstream.2",
+        "system": "publishing-plugin",
+        "what": "`build-publishing` brings Dokka 2.3.1, not 2.3.0, and `build-base` in compile scope; three of its settings are required, and `check` generates the POM and the API documentation.",
+        "why": "Dokka 2.3.0 fails the API reference of a class that inherits a private member whose type its library does not see (the design's A8, false); a library's own convention compiles `spartanBuild { }` with the plugin's marker alone; no default fits every library's address, description and footer.",
+        "ref": "8-publishing-plugin/consequences.md#1-published-artifacts"
+      },
+      {
+        "unit": "publishing-plugin",
+        "when": "#8 landing",
+        "entry": "adaptation.0",
+        "system": "publishing-plugin",
+        "what": "A library moving onto the publishing plugin states three required values and drops its own calls of `publishToMavenCentral()` and `signAllPublications()` and the id `com.vanniktech.maven.publish`.",
+        "why": "The plugin makes both calls, and a second call, or the full Maven publish plugin beside it, fails the build.",
+        "ref": "8-publishing-plugin/consequences.md#3-adoption"
+      },
+      {
+        "unit": "publishing-plugin",
+        "when": "#8 landing",
+        "entry": "adaptation.2",
+        "system": "publishing-plugin",
+        "what": "A root script that names the publishing plugin or Dokka names the JVM library plugin and the publishing plugin, with `apply false`.",
+        "why": "A plugin the root script names does not see the Kotlin plugin a module brings, and the build of the modules fails.",
+        "ref": "8-publishing-plugin/consequences.md#1-published-artifacts"
       }
     ]
   },
