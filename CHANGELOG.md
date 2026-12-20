@@ -50,6 +50,15 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   declarations, read the sources at the library's Kotlin versions and link them to GitHub; has `check` generate the POM
   and the API reference; and fails on a module that is not a Kotlin/JVM library, on a `build-base` of another framework
   version, and on a build that could release the library otherwise.
+- The published-output checks of `build-publishing`, on every Kotlin/JVM module with the publishing plugin:
+  `verifyJavaFloor` holds the library's jar, its runtime classpath and its module metadata to `spartanBuild.javaFloor`
+  and refuses a floor below 11; `verifyNoLoggingBackend` fails on a logging backend on the runtime classpath;
+  `verifyReleasableMetadata` checks the module metadata's version, its `-SNAPSHOT` dependencies at a release version,
+  the library's `strictly` pins and the release tag of the Gradle property `spartanBuild.releaseTag`; and
+  `verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar` check that an umbrella's sources jar and javadoc jar hold
+  what its modules have. Their settings are the blocks `loggingBackend`, `releaseMetadata` and `umbrellaJars` of
+  `spartanBuild.checks`. `check` runs the checks that are on, and every publication runs the release-metadata check
+  first.
 
 ### Fixed
 
