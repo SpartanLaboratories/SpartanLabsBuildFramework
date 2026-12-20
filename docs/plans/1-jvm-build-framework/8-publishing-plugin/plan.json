@@ -8,7 +8,7 @@
   "title": "The publishing plugin: publication and API documentation",
   "issueTitle": "The publishing plugin: publication and API documentation",
   "function": "Adds the module `build-publishing` and its plugin `io.github.spartanlaboratories.build.publishing`, which publishes a library module to Maven Central with its API documentation on the base plugin: it applies the base plugin, Dokka and the base plugin of `com.vanniktech.maven.publish`; publishes to Maven Central with every publication signed, a sources jar, the Dokka output as the javadoc jar and the POM from the settings, at Gradle's own group, name and version read lazily; detects the platform once every plugin is applied, so applying it before or after the JVM library plugin gives one result; sets Dokka's `failOnWarning`, `reportUndocumented`, the language version from the settings, the theme and the source links; attaches four blocks to `spartanBuild`, the repository, the POM, the API documentation and the checks, the last as a shell for the next unit; rejects any module but a Kotlin/JVM one with one clear error; and fails on a `build-base` of another framework version. Its tests settle three assumptions of the design: the detection in both orders, the blocks on `spartanBuild`, and Dokka 2.3.0 on Kotlin 2.5.0 sources. The published-output checks follow in #9, and both version lines stay at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-14T17:43:48Z",
   "parent": {
     "issue": 1,
@@ -21,7 +21,887 @@
     "sha": "7e64a26901f97d883800f1724575483b3c1603d1",
     "date": "2026-12-14"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "007976ccfb86a6c3effb5449ce22853572623de4",
+    "merge": "007976ccfb86a6c3effb5449ce22853572623de4",
+    "pr": 41,
+    "date": "2026-12-15",
+    "at": "2026-12-15T12:30:53Z",
+    "commits": [
+      {
+        "sha": "54a4ed3",
+        "at": "2026-12-14T18:45:20Z",
+        "step": "research"
+      },
+      {
+        "sha": "5a60bfc",
+        "at": "2026-12-14T19:01:17Z",
+        "step": "research"
+      },
+      {
+        "sha": "05e7643",
+        "at": "2026-12-14T19:11:14Z",
+        "step": "research"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "7e64a26",
+        "merge": "007976c",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 108,
+        "add": 62995,
+        "del": 6560,
+        "byKind": {
+          "code": {
+            "files": 16,
+            "add": 1011,
+            "del": 6
+          },
+          "tests": {
+            "files": 56,
+            "add": 3482,
+            "del": 180
+          },
+          "dump": {
+            "files": 1,
+            "add": 43,
+            "del": 0
+          },
+          "build": {
+            "files": 4,
+            "add": 119,
+            "del": 1
+          },
+          "documents": {
+            "files": 15,
+            "add": 14801,
+            "del": 21
+          },
+          "boards": {
+            "files": 16,
+            "add": 43539,
+            "del": 6352
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 28,
+          "add": 58197,
+          "del": 6354,
+          "kinds": {
+            "documents": 14660,
+            "boards": 49891
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 24,
+              "add": 58094,
+              "del": 6264,
+              "kinds": {
+                "documents": 14660,
+                "boards": 49698
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 21,
+                  "add": 55259,
+                  "del": 5781,
+                  "kinds": {
+                    "documents": 14660,
+                    "boards": 46380
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/",
+                      "files": 11,
+                      "add": 38030,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 14608,
+                        "boards": 23422
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/",
+                      "files": 3,
+                      "add": 4162,
+                      "del": 1261,
+                      "kinds": {
+                        "boards": 5423
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/research/",
+                      "files": 2,
+                      "add": 10,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 10
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 103,
+              "del": 90,
+              "kinds": {
+                "boards": 193
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "build-publishing/",
+          "files": 44,
+          "add": 4261,
+          "del": 0,
+          "kinds": {
+            "code": 914,
+            "tests": 3188,
+            "dump": 43,
+            "build": 116
+          },
+          "system": "publishing-plugin",
+          "children": [
+            {
+              "path": "build-publishing/src/",
+              "files": 42,
+              "add": 4102,
+              "del": 0,
+              "kinds": {
+                "code": 914,
+                "tests": 3188
+              },
+              "system": "publishing-plugin",
+              "children": [
+                {
+                  "path": "build-publishing/src/test/",
+                  "files": 30,
+                  "add": 3188,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 3188
+                  },
+                  "system": "publishing-plugin",
+                  "children": [
+                    {
+                      "path": "build-publishing/src/test/kotlin/",
+                      "files": 30,
+                      "add": 3188,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 3188
+                      },
+                      "system": "publishing-plugin"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-publishing/src/main/",
+                  "files": 12,
+                  "add": 914,
+                  "del": 0,
+                  "kinds": {
+                    "code": 914
+                  },
+                  "system": "publishing-plugin",
+                  "children": [
+                    {
+                      "path": "build-publishing/src/main/kotlin/",
+                      "files": 12,
+                      "add": 914,
+                      "del": 0,
+                      "kinds": {
+                        "code": 914
+                      },
+                      "system": "publishing-plugin"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "build-publishing/api/",
+              "files": 1,
+              "add": 43,
+              "del": 0,
+              "kinds": {
+                "dump": 43
+              },
+              "system": "publishing-plugin"
+            }
+          ]
+        },
+        {
+          "path": "test-harness/",
+          "files": 7,
+          "add": 217,
+          "del": 29,
+          "kinds": {
+            "code": 81,
+            "tests": 165
+          },
+          "system": "test-harness",
+          "children": [
+            {
+              "path": "test-harness/src/",
+              "files": 7,
+              "add": 217,
+              "del": 29,
+              "kinds": {
+                "code": 81,
+                "tests": 165
+              },
+              "system": "test-harness",
+              "children": [
+                {
+                  "path": "test-harness/src/test/",
+                  "files": 5,
+                  "add": 136,
+                  "del": 29,
+                  "kinds": {
+                    "tests": 165
+                  },
+                  "system": "test-harness",
+                  "children": [
+                    {
+                      "path": "test-harness/src/test/kotlin/",
+                      "files": 5,
+                      "add": 136,
+                      "del": 29,
+                      "kinds": {
+                        "tests": 165
+                      },
+                      "system": "test-harness"
+                    }
+                  ]
+                },
+                {
+                  "path": "test-harness/src/main/",
+                  "files": 2,
+                  "add": 81,
+                  "del": 0,
+                  "kinds": {
+                    "code": 81
+                  },
+                  "system": "test-harness",
+                  "children": [
+                    {
+                      "path": "test-harness/src/main/kotlin/",
+                      "files": 2,
+                      "add": 81,
+                      "del": 0,
+                      "kinds": {
+                        "code": 81
+                      },
+                      "system": "test-harness"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-base/",
+          "files": 13,
+          "add": 135,
+          "del": 67,
+          "kinds": {
+            "code": 22,
+            "tests": 180
+          },
+          "system": "base-plugin",
+          "children": [
+            {
+              "path": "build-base/src/",
+              "files": 13,
+              "add": 135,
+              "del": 67,
+              "kinds": {
+                "code": 22,
+                "tests": 180
+              },
+              "system": "base-plugin",
+              "children": [
+                {
+                  "path": "build-base/src/test/",
+                  "files": 11,
+                  "add": 119,
+                  "del": 61,
+                  "kinds": {
+                    "tests": 180
+                  },
+                  "system": "base-plugin",
+                  "children": [
+                    {
+                      "path": "build-base/src/test/kotlin/",
+                      "files": 11,
+                      "add": 119,
+                      "del": 61,
+                      "kinds": {
+                        "tests": 180
+                      },
+                      "system": "base-plugin"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-base/src/main/",
+                  "files": 2,
+                  "add": 16,
+                  "del": 6,
+                  "kinds": {
+                    "code": 22
+                  },
+                  "system": "base-plugin",
+                  "children": [
+                    {
+                      "path": "build-base/src/main/kotlin/",
+                      "files": 2,
+                      "add": 16,
+                      "del": 6,
+                      "kinds": {
+                        "code": 22
+                      },
+                      "system": "base-plugin"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-jvm-library/",
+          "files": 9,
+          "add": 34,
+          "del": 88,
+          "kinds": {
+            "tests": 122
+          },
+          "system": "jvm-library-plugin",
+          "children": [
+            {
+              "path": "build-jvm-library/src/",
+              "files": 9,
+              "add": 34,
+              "del": 88,
+              "kinds": {
+                "tests": 122
+              },
+              "system": "jvm-library-plugin",
+              "children": [
+                {
+                  "path": "build-jvm-library/src/test/",
+                  "files": 9,
+                  "add": 34,
+                  "del": 88,
+                  "kinds": {
+                    "tests": 122
+                  },
+                  "system": "jvm-library-plugin",
+                  "children": [
+                    {
+                      "path": "build-jvm-library/src/test/kotlin/",
+                      "files": 9,
+                      "add": 34,
+                      "del": 88,
+                      "kinds": {
+                        "tests": 122
+                      },
+                      "system": "jvm-library-plugin"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 1,
+          "add": 5,
+          "del": 2,
+          "kinds": {
+            "tests": 7
+          },
+          "system": "repository-build",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 1,
+              "add": 5,
+              "del": 2,
+              "kinds": {
+                "tests": 7
+              },
+              "system": "repository-build",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 1,
+                  "add": 5,
+                  "del": 2,
+                  "kinds": {
+                    "tests": 7
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 1,
+                      "add": 5,
+                      "del": 2,
+                      "kinds": {
+                        "tests": 7
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "gradle/",
+          "files": 1,
+          "add": 1,
+          "del": 1,
+          "kinds": {
+            "build": 2
+          },
+          "system": "version-catalog"
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/dashboard.html",
+          "add": 11559,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/plan.md",
+          "add": 7538,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/plan.js",
+          "add": 5933,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/plan.json",
+          "add": 5930,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/dashboard.html",
+          "add": 4339,
+          "del": 1506,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.js",
+          "add": 4339,
+          "del": 1506,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.json",
+          "add": 4339,
+          "del": 1506,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/superseded/plan-2026-12-14.md",
+          "add": 5392,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/dashboard.html",
+          "add": 1388,
+          "del": 421,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/plan.js",
+          "add": 1387,
+          "del": 420,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/plan.json",
+          "add": 1387,
+          "del": 420,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 945,
+          "del": 161,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 945,
+          "del": 161,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 945,
+          "del": 161,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/consequences.md",
+          "add": 458,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ApiDocsComponentTest.kt",
+          "add": 335,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ReleaseIntegrationTest.kt",
+          "add": 318,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/PomComponentTest.kt",
+          "add": 313,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/research/dokka-release.md",
+          "add": 264,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/research/pom-entries.md",
+          "add": 255,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Publication.kt",
+          "add": 246,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/PublicationComponentTest.kt",
+          "add": 246,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/research/README.md",
+          "add": 238,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/final-implementation.md",
+          "add": 233,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/research/source-link-address.md",
+          "add": 230,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PomSettings.kt",
+          "add": 168,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/PublicationIntegrationTest.kt",
+          "add": 146,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ApiDocsIntegrationTest.kt",
+          "add": 141,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/BuildFeaturesIntegrationTest.kt",
+          "add": 134,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 69,
+          "del": 61,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "README.md",
+          "add": 110,
+          "del": 8,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-publishing/build.gradle.kts",
+          "add": 116,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/MissingSettingIntegrationTest.kt",
+          "add": 110,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/SettingsBlocksIntegrationTest.kt",
+          "add": 107,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/UploadWithoutReleaseDeterministicTest.kt",
+          "add": 106,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/RefusalsGatingTest.kt",
+          "add": 106,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/GitHubRepositoryDeterministicTest.kt",
+          "add": 103,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ApiDocs.kt",
+          "add": 99,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/RepositoryFilesComponentTest.kt",
+          "add": 99,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/LibrarySamples.kt",
+          "add": 98,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/AppliedPluginsComponentTest.kt",
+          "add": 96,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/SigningIntegrationTest.kt",
+          "add": 93,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/InMemoryLibraries.kt",
+          "add": 92,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/PublishedPluginGatingTest.kt",
+          "add": 91,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/FrameworkVersionIntegrationTest.kt",
+          "add": 87,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UnsupportedModuleComponentTest.kt",
+          "add": 85,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/GitHubRepository.kt",
+          "add": 84,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/BuildPublishingPlugin.kt",
+          "add": 82,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/InMemoryProjectsComponentTest.kt",
+          "add": 63,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/PluginAppliesGatingTest.kt",
+          "add": 56,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        }
+      ],
+      "rest": {
+        "files": 58,
+        "add": 952,
+        "del": 229
+      }
+    }
+  },
   "systems": [
     {
       "slug": "publishing-plugin",
@@ -73,10 +953,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-15T10:32:45Z",
-    "updated": "2026-12-15T12:14:05Z",
-    "detail": "Document: 8 of 8 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-15T12:44:10Z",
+    "updated": "2026-12-15T12:44:10Z",
+    "detail": "Landed in PR #41.",
     "steps": [
       "sizing",
       "interview",
@@ -91,9 +971,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -780,9 +1658,8 @@
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-15T12:14:05Z",
-      "note": "8 of 8 stages done"
+      "name": "landed",
+      "at": "2026-12-15T12:44:10Z"
     },
     "history": {
       "sizing": [
@@ -2309,6 +3186,136 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-15T10:32:45Z",
+          "ended": "2026-12-15T12:18:22Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-15T12:14:05Z",
+            "note": "8 of 8 stages done"
+          },
+          "detail": "Document: 8 of 8 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-15T10:34:08Z",
+                "finished": "2026-12-15T10:50:17Z",
+                "report": "The review found gaps in the inline documentation, most in the publishing module's internal helpers and in line comments of test code; they are being applied."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-15T10:50:17Z",
+                "finished": "2026-12-15T11:20:35Z",
+                "report": "The inline documentation is reconciled with both reviews and the API reference renders with no warning; the plan documents are being reconciled with the build."
+              },
+              {
+                "id": "dokka-check",
+                "name": "API reference check",
+                "state": "done",
+                "finished": "2026-12-15T11:20:35Z",
+                "report": "The inline documentation is reconciled with both reviews and the API reference renders with no warning; the plan documents are being reconciled with the build."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-15T11:20:35Z",
+                "finished": "2026-12-15T12:04:32Z",
+                "report": "The plan documents, README, CONTRIBUTING and CHANGELOG match the build; the state boards are being built."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-15T12:04:32Z",
+                "report": "The plan documents, README, CONTRIBUTING and CHANGELOG match the build; the state boards are being built."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-15T12:04:32Z",
+                "finished": "2026-12-15T12:11:42Z"
+              },
+              {
+                "id": "prepare-landing",
+                "name": "Commit and sync",
+                "state": "done",
+                "started": "2026-12-15T10:32:45Z",
+                "finished": "2026-12-15T10:34:08Z",
+                "report": "The change is committed at 0f1217c, with main unchanged since the branch was cut; its inline documentation and API reference are under review."
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-15T12:11:42Z",
+                "finished": "2026-12-15T12:14:05Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-15T12:18:22Z",
+          "ended": "2026-12-15T12:18:46Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-15T12:18:22Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        },
+        {
+          "since": "2026-12-15T12:28:03Z",
+          "ended": "2026-12-15T12:30:44Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-15T12:28:03Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-15T12:18:46Z",
+          "ended": "2026-12-15T12:28:03Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-15T12:18:46Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
+        },
+        {
+          "since": "2026-12-15T12:30:44Z",
+          "ended": "2026-12-15T12:44:10Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-15T12:30:44Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
+        }
       ]
     },
     "next": null,
@@ -2643,6 +3650,13 @@
       "date": "2026-12-14",
       "ref": "plan.md",
       "note": "A plan in five stages, the shared test helpers, the plugin, the builds of sample libraries, the prose and a verification, with no question open. Trial builds showed assumptions A3 and A4 of the design holding and A8 false on Dokka 2.3.0 in one case, so the catalog moves to Dokka 2.3.1 and `failOnWarning` stays on; the plan departs from the design in two places, the theme's file collections, where `from(…)` adds to the default, and the versions Dokka reads at, taken from the options of Kotlin's target. The pull request's first run settles whether the tests pass on Linux and how long the plugin-test job takes."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-15",
+      "ref": "PR #41",
+      "note": "merged as 007976c"
     }
   ],
   "trail": [
@@ -3045,6 +4059,22 @@
       "date": "2026-12-15",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-15",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-15",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-15",
+      "column": "built",
+      "label": "Landed in PR #41, merge 007976c",
+      "ref": "PR #41"
     }
   ],
   "rows": [
@@ -3095,69 +4125,6 @@
           "link": "../research/publishing-plugin-shape.md#2-bottom-line"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`BuildPublishingPlugin` applied `com.vanniktech.maven.publish.base` by id, and not the main plugin, so no Gradle property of that tool reaches a setting.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`configurePublication` called `publishToMavenCentral` with both of its arguments, `automaticRelease = false` and `validateDeployment = DeploymentValidation.VALIDATED`, and `signAllPublications()`, while the plugin is applied. An upload does not release whatever Gradle property of the Maven publish plugin is set, and `publishAndReleaseToMavenCentral` releases and waits for Central's validation, as `PublicationComponentTest` showed with both properties set the other way. Once the task graph is ready, before any task runs, `refuseReleasingUpload` fails a build that uploads the library without its `publishAndReleaseToMavenCentral` while another module's release would release the build's one deployment, with a message naming both modules, unless the upload's version is a snapshot and its repository `mavenCentral` is not a directory on this machine. The version is the input `version` of the upload task, `prepareMavenCentralPublishing`, and an upload without that input counts as one at a release version. The repository is the one the Maven publish plugin chose by the project's version before the script's own `afterEvaluate` actions ran, and a module without it counts as one whose repository is a directory, so a version a script makes a snapshot after that choice gets no upload past the check. The decision is the internal function `checkUploadWithoutRelease`, which returns a `Result`: `UploadWithoutReleaseDeterministicTest` runs it over 13 cases of versions, repositories and the two causes of failure, and `UploadWithoutReleaseGatingTest` runs its case of a snapshot beside a release, which passes to Central's repository of snapshots and fails to a directory. A release of every module passes, and so does an upload that nothing releases. With Gradle's isolated projects an upload without its release fails in any build of more than one project, a library in the root project with a child project among them, and passes where the library is the build's one project. A module with the Maven publish plugin's own refuses nothing, so a release of the library also releases such a module that the build uploads without its release. `ReleaseIntegrationTest` showed each case in dry runs; beside a release it refused a library whose publication is at a snapshot version and whose upload is not, one whose upload has no version, and one whose version becomes a snapshot in its `afterEvaluate` and a release again once the task graph is ready, each test first asserting its premise from what the library prints once the task graph is ready, and each refusal below the root naming that library and no other. The check looks the module's two tasks of the upload up by name, which creates neither and fails where the Maven publish plugin has no task of that name, finds them in the task graph by path, and reads the upload's version only once the graph holds the upload, so a build that does not upload to Maven Central creates neither task and an upload without its release does not create the release's task, as `BuildFeaturesIntegrationTest` and `ReleaseIntegrationTest` showed. The check runs before an action a script adds once the task graph is ready, so a version a script changes there is not the one it reads; the repository chosen before decides where such an upload goes ([section 10](plan.md#10-risks-and-edge-cases)).",
-            "state": "amended"
-          },
-          {
-            "text": "`addPublication` made the publication `maven` with the sources jar and the output of `dokkaGeneratePublicationHtml` as its javadoc jar, as the second step of the one action after the script; a publication `maven` the script made itself is refused with a message that says to call `mavenPublishing { configure(…) }`. `PublicationComponentTest` passed in every order of the plugins, and showed a script finding the publication, and setting its `artifactId`, in an `afterEvaluate` of its own; a sources jar the script asks Java for leaves the publication with one sources artifact.",
-            "state": "amended"
-          },
-          {
-            "text": "No `coordinates(…)` is called; `PublicationComponentTest` passed with a `group` and `version` set after the plugins.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A signature was required at a release version and not at a `-SNAPSHOT` one, as `PublicationComponentTest` showed.",
-            "state": "as-planned"
-          }
-        ],
-        "summary": null,
-        "changes": [
-          {
-            "what": "A publication `maven` that a script makes itself is refused, with a message that names the plugin and says what to call, and the publication is made as the second step of the action after the script",
-            "why": "Quality Review 1 found a publication a script declares itself colliding with the plugin's, and Gradle's own message named neither the plugin nor a way out; the revised plan, section 5.7",
-            "when": "Resolution of Quality Review 1: A library's own scripts"
-          },
-          {
-            "what": "`publishToMavenCentral` is called with both of its arguments, so an upload does not release whatever Gradle property is set, and a release waits for Central's validation",
-            "why": "Quality Review 4 found that an upload still read the Maven publish plugin's Gradle property for an automatic release, so such a property left in a library's environment would release it; the revised plan, sections 5.3 and 5.7",
-            "when": "Resolution of Quality Review 4: An upload that does not release, and the repository's address"
-          },
-          {
-            "what": "A build that would release the library with another module's release fails before any task runs, naming both modules, and with isolated projects an upload without its release fails in a build of more than one project",
-            "why": "Quality Review 5 found that the Maven publish plugin uploads one deployment for the whole build, so another module that releases automatically released this plugin's modules with it, and an upload that does not release held for one module only; the revised plan, section 5.7",
-            "when": "Resolution of Quality Review 5: One upload for the build, and the in-memory project's gating check"
-          },
-          {
-            "what": "The check of an upload beside another module's release reads the version the upload is given, the input `version` of `prepareMavenCentralPublishing`, in place of the version of the publication `maven`, and counts an upload without that input as one at a release version",
-            "why": "Quality Review 6 found no test of which version decides that an upload is a snapshot; the Maven publish plugin leaves a module out of the deployment by the version its upload is given, which can differ from the publication's; the revised plan, section 5.7",
-            "when": "Resolution of Quality Review 6: The upload's own version"
-          },
-          {
-            "what": "The test of a publication at a snapshot version first asserts the versions it rests on, and an upload with no version is refused in a dry run of its own",
-            "why": "Quality Review 7 found that the test did not check that the two versions it rests on differ, and that an upload without the version input had no test; the revised plan, section 9",
-            "when": "Resolution of Quality Review 7: The tests of the upload's version"
-          },
-          {
-            "what": "The check of an upload beside another module's release also reads the repository the Maven publish plugin chose for it, and its decision is the internal function `checkUploadWithoutRelease`, with a deterministic and a gating test",
-            "why": "Quality Review 8 found that the Maven publish plugin chooses an upload's repository in its own `afterEvaluate`, before the script's, so a script that made its version a snapshot after that choice and a release again once the task graph is ready got a library's files into another module's release past the check, and that the check's decision had no test that runs before a commit; the revised plan, sections 5.7 and 9",
-            "when": "Resolution of Quality Review 8: The upload's repository"
-          },
-          {
-            "what": "The check of an upload beside another module's release looks the module's two tasks of the upload up by name and finds them in the task graph by path, so a build that does not run them creates neither",
-            "why": "Quality Review 9 found that the check created the Maven publish plugin's upload task in every build, also in one that would not run it; the revised plan, sections 5.4 and 5.7",
-            "when": "Resolution of Quality Review 9: The refusal creates no task"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3236,6 +4203,69 @@
         ],
         "source": "plan.md §5.3, §5.7, §6.15",
         "link": "plan.md#57-the-publication"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`BuildPublishingPlugin` applied `com.vanniktech.maven.publish.base` by id, and not the main plugin, so no Gradle property of that tool reaches a setting.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`configurePublication` called `publishToMavenCentral` with both of its arguments, `automaticRelease = false` and `validateDeployment = DeploymentValidation.VALIDATED`, and `signAllPublications()`, while the plugin is applied. An upload does not release whatever Gradle property of the Maven publish plugin is set, and `publishAndReleaseToMavenCentral` releases and waits for Central's validation, as `PublicationComponentTest` showed with both properties set the other way. Once the task graph is ready, before any task runs, `refuseReleasingUpload` fails a build that uploads the library without its `publishAndReleaseToMavenCentral` while another module's release would release the build's one deployment, with a message naming both modules, unless the upload's version is a snapshot and its repository `mavenCentral` is not a directory on this machine. The version is the input `version` of the upload task, `prepareMavenCentralPublishing`, and an upload without that input counts as one at a release version. The repository is the one the Maven publish plugin chose by the project's version before the script's own `afterEvaluate` actions ran, and a module without it counts as one whose repository is a directory, so a version a script makes a snapshot after that choice gets no upload past the check. The decision is the internal function `checkUploadWithoutRelease`, which returns a `Result`: `UploadWithoutReleaseDeterministicTest` runs it over 13 cases of versions, repositories and the two causes of failure, and `UploadWithoutReleaseGatingTest` runs its case of a snapshot beside a release, which passes to Central's repository of snapshots and fails to a directory. A release of every module passes, and so does an upload that nothing releases. With Gradle's isolated projects an upload without its release fails in any build of more than one project, a library in the root project with a child project among them, and passes where the library is the build's one project. A module with the Maven publish plugin's own refuses nothing, so a release of the library also releases such a module that the build uploads without its release. `ReleaseIntegrationTest` showed each case in dry runs; beside a release it refused a library whose publication is at a snapshot version and whose upload is not, one whose upload has no version, and one whose version becomes a snapshot in its `afterEvaluate` and a release again once the task graph is ready, each test first asserting its premise from what the library prints once the task graph is ready, and each refusal below the root naming that library and no other. The check looks the module's two tasks of the upload up by name, which creates neither and fails where the Maven publish plugin has no task of that name, finds them in the task graph by path, and reads the upload's version only once the graph holds the upload, so a build that does not upload to Maven Central creates neither task and an upload without its release does not create the release's task, as `BuildFeaturesIntegrationTest` and `ReleaseIntegrationTest` showed. The check runs before an action a script adds once the task graph is ready, so a version a script changes there is not the one it reads; the repository chosen before decides where such an upload goes ([section 10](plan.md#10-risks-and-edge-cases)).",
+            "state": "amended"
+          },
+          {
+            "text": "`addPublication` made the publication `maven` with the sources jar and the output of `dokkaGeneratePublicationHtml` as its javadoc jar, as the second step of the one action after the script; a publication `maven` the script made itself is refused with a message that says to call `mavenPublishing { configure(…) }`. `PublicationComponentTest` passed in every order of the plugins, and showed a script finding the publication, and setting its `artifactId`, in an `afterEvaluate` of its own; a sources jar the script asks Java for leaves the publication with one sources artifact.",
+            "state": "amended"
+          },
+          {
+            "text": "No `coordinates(…)` is called; `PublicationComponentTest` passed with a `group` and `version` set after the plugins.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A signature was required at a release version and not at a `-SNAPSHOT` one, as `PublicationComponentTest` showed.",
+            "state": "as-planned"
+          }
+        ],
+        "summary": null,
+        "changes": [
+          {
+            "what": "A publication `maven` that a script makes itself is refused, with a message that names the plugin and says what to call, and the publication is made as the second step of the action after the script",
+            "why": "Quality Review 1 found a publication a script declares itself colliding with the plugin's, and Gradle's own message named neither the plugin nor a way out; the revised plan, section 5.7",
+            "when": "Resolution of Quality Review 1: A library's own scripts"
+          },
+          {
+            "what": "`publishToMavenCentral` is called with both of its arguments, so an upload does not release whatever Gradle property is set, and a release waits for Central's validation",
+            "why": "Quality Review 4 found that an upload still read the Maven publish plugin's Gradle property for an automatic release, so such a property left in a library's environment would release it; the revised plan, sections 5.3 and 5.7",
+            "when": "Resolution of Quality Review 4: An upload that does not release, and the repository's address"
+          },
+          {
+            "what": "A build that would release the library with another module's release fails before any task runs, naming both modules, and with isolated projects an upload without its release fails in a build of more than one project",
+            "why": "Quality Review 5 found that the Maven publish plugin uploads one deployment for the whole build, so another module that releases automatically released this plugin's modules with it, and an upload that does not release held for one module only; the revised plan, section 5.7",
+            "when": "Resolution of Quality Review 5: One upload for the build, and the in-memory project's gating check"
+          },
+          {
+            "what": "The check of an upload beside another module's release reads the version the upload is given, the input `version` of `prepareMavenCentralPublishing`, in place of the version of the publication `maven`, and counts an upload without that input as one at a release version",
+            "why": "Quality Review 6 found no test of which version decides that an upload is a snapshot; the Maven publish plugin leaves a module out of the deployment by the version its upload is given, which can differ from the publication's; the revised plan, section 5.7",
+            "when": "Resolution of Quality Review 6: The upload's own version"
+          },
+          {
+            "what": "The test of a publication at a snapshot version first asserts the versions it rests on, and an upload with no version is refused in a dry run of its own",
+            "why": "Quality Review 7 found that the test did not check that the two versions it rests on differ, and that an upload without the version input had no test; the revised plan, section 9",
+            "when": "Resolution of Quality Review 7: The tests of the upload's version"
+          },
+          {
+            "what": "The check of an upload beside another module's release also reads the repository the Maven publish plugin chose for it, and its decision is the internal function `checkUploadWithoutRelease`, with a deterministic and a gating test",
+            "why": "Quality Review 8 found that the Maven publish plugin chooses an upload's repository in its own `afterEvaluate`, before the script's, so a script that made its version a snapshot after that choice and a release again once the task graph is ready got a library's files into another module's release past the check, and that the check's decision had no test that runs before a commit; the revised plan, sections 5.7 and 9",
+            "when": "Resolution of Quality Review 8: The upload's repository"
+          },
+          {
+            "what": "The check of an upload beside another module's release looks the module's two tasks of the upload up by name and finds them in the task graph by path, so a build that does not run them creates neither",
+            "why": "Quality Review 9 found that the check created the Maven publish plugin's upload task in every build, also in one that would not run it; the revised plan, sections 5.4 and 5.7",
+            "when": "Resolution of Quality Review 9: The refusal creates no task"
+          }
+        ]
       }
     },
     {
@@ -3293,19 +4323,6 @@
           "link": "../architecture.md#3-assumptions"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`addPublication` called `configureBasedOnAppliedPlugins` once, as the last step of the plugin's one `afterEvaluate` action.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`PublicationComponentTest` found one publication with the jar, the sources jar and the javadoc jar with the Kotlin JVM plugin and with the JVM library plugin, each applied before and after the publishing plugin, and `PublicationIntegrationTest` showed in a nested build that the published files are the same whichever plugin comes first.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3352,6 +4369,19 @@
         ],
         "source": "plan.md §3, §5.4, §5.7",
         "link": "plan.md#57-the-publication"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`addPublication` called `configureBasedOnAppliedPlugins` once, as the last step of the plugin's one `afterEvaluate` action.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`PublicationComponentTest` found one publication with the jar, the sources jar and the javadoc jar with the Kotlin JVM plugin and with the JVM library plugin, each applied before and after the publishing plugin, and `PublicationIntegrationTest` showed in a nested build that the published files are the same whichever plugin comes first.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -3404,52 +4434,6 @@
           "link": "research/pom-entries.md#6-recommendation-for-this-repository"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "Every POM entry was set as a convention of Gradle's own POM, from the `repository` and `pom` blocks, on every Maven publication.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`repository.url` and `pom.description` were made required through `required(…)`, a provider that fails the POM's task alone with a message naming the setting; `PomComponentTest` and `RequiredSettingDeterministicTest` passed, and `MissingSettingIntegrationTest` showed in nested builds that without the address, or with one that is not a GitHub repository's, only the POM's task fails, naming the setting. `GitHubRepository` refuses an address whose owner starts with a hyphen or whose repository is named `.` or `..`, and takes an owner that ends in a hyphen or holds two and a repository whose name starts with a dot, such as `.github`; `GitHubRepositoryDeterministicTest` passed.",
-            "state": "amended"
-          },
-          {
-            "text": "The licence defaulted to `Apache-2.0` with its `https` address and `repo`, the address only with the default name.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The developer defaulted to `SpaSinghOut`, its name only with the default id and its address from the id.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The inception year and the organization got no default. `nameOrganization` writes the organization element only when a script gives it a value, in an action that runs after the script's own `afterEvaluate` actions, so a value set in one of them reaches the POM, an organization given only its address included; `PomComponentTest` passed.",
-            "state": "amended"
-          },
-          {
-            "text": "`GitHubRepository` built the SCM entries from the address: `connection` over `https`, `developerConnection` over `ssh`; `GitHubRepositoryDeterministicTest` passed.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`pom { customize { … } }` took an action on Gradle's `MavenPom`, applied to every Maven publication; an organization it gives wins over the setting's, and the setting's address stays where it gives none, as `PomComponentTest` shows.",
-            "state": "as-planned"
-          }
-        ],
-        "summary": null,
-        "changes": [
-          {
-            "what": "The organization is named after the script's own `afterEvaluate` actions",
-            "why": "Before the revision of the plan after Quality Review 1, an organization a script set in an `afterEvaluate` of its own was not in the POM; the revised plan, sections 5.4 and 5.8",
-            "when": "Resolution of Quality Review 1: A library's own scripts"
-          },
-          {
-            "what": "An address whose owner starts with a hyphen, or whose repository is named `.` or `..`, is refused as no GitHub repository's",
-            "why": "Quality Review 4 found a repository named `.` or `..` accepted, though in an address it is a step of the path, so the POM's address and the source links would lead to other pages; the revised plan, section 5.6",
-            "when": "Resolution of Quality Review 4: An upload that does not release, and the repository's address"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3568,6 +4552,52 @@
         ],
         "source": "plan.md §5.5, §5.6, §5.8",
         "link": "plan.md#58-the-pom"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "Every POM entry was set as a convention of Gradle's own POM, from the `repository` and `pom` blocks, on every Maven publication.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`repository.url` and `pom.description` were made required through `required(…)`, a provider that fails the POM's task alone with a message naming the setting; `PomComponentTest` and `RequiredSettingDeterministicTest` passed, and `MissingSettingIntegrationTest` showed in nested builds that without the address, or with one that is not a GitHub repository's, only the POM's task fails, naming the setting. `GitHubRepository` refuses an address whose owner starts with a hyphen or whose repository is named `.` or `..`, and takes an owner that ends in a hyphen or holds two and a repository whose name starts with a dot, such as `.github`; `GitHubRepositoryDeterministicTest` passed.",
+            "state": "amended"
+          },
+          {
+            "text": "The licence defaulted to `Apache-2.0` with its `https` address and `repo`, the address only with the default name.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The developer defaulted to `SpaSinghOut`, its name only with the default id and its address from the id.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The inception year and the organization got no default. `nameOrganization` writes the organization element only when a script gives it a value, in an action that runs after the script's own `afterEvaluate` actions, so a value set in one of them reaches the POM, an organization given only its address included; `PomComponentTest` passed.",
+            "state": "amended"
+          },
+          {
+            "text": "`GitHubRepository` built the SCM entries from the address: `connection` over `https`, `developerConnection` over `ssh`; `GitHubRepositoryDeterministicTest` passed.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`pom { customize { … } }` took an action on Gradle's `MavenPom`, applied to every Maven publication; an organization it gives wins over the setting's, and the setting's address stays where it gives none, as `PomComponentTest` shows.",
+            "state": "as-planned"
+          }
+        ],
+        "summary": null,
+        "changes": [
+          {
+            "what": "The organization is named after the script's own `afterEvaluate` actions",
+            "why": "Before the revision of the plan after Quality Review 1, an organization a script set in an `afterEvaluate` of its own was not in the POM; the revised plan, sections 5.4 and 5.8",
+            "when": "Resolution of Quality Review 1: A library's own scripts"
+          },
+          {
+            "what": "An address whose owner starts with a hyphen, or whose repository is named `.` or `..`, is refused as no GitHub repository's",
+            "why": "Quality Review 4 found a repository named `.` or `..` accepted, though in an address it is a step of the path, so the POM's address and the source links would lead to other pages; the revised plan, section 5.6",
+            "when": "Resolution of Quality Review 4: An upload that does not release, and the repository's address"
+          }
+        ]
       }
     },
     {
@@ -3656,53 +4686,6 @@
           "link": "plan.md#56-the-required-settings"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`failOnWarning` and `reportUndocumented` were set to true as conventions on every publication and source set.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`KotlinVersions` gave Dokka's source sets the language and API versions of Kotlin's target options, the language version Kotlin's default where none is set; `ApiDocsComponentTest` passed.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The theme defaulted to the `.css` files in `docs/dokka/styles` and the files in `docs/brand` at the settings directory, sorted by name.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A missing `apiDocs.footer` fails each Dokka generating task first thing, with a message naming the setting, and no other task.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`linkSources` gave each source set one link to its `src` on GitHub, at `repository.defaultBranch`, `HEAD` by default, and none without a valid address. The address is in ASCII and keeps the characters of the file's path: `GitHubRepository.source` escapes each letter outside ASCII as it stands, with `URLEncoder`, so an accent written as a character of its own stays one. The links are made after the script's own `afterEvaluate` actions, so an address set in one of them gives links. A module whose sources are not in the settings directory has no links, `pathIn` giving no path for it, and the plugin fails nothing for it; `ApiDocsComponentTest`, `ApiDocsIntegrationTest`, `GitHubRepositoryDeterministicTest` and `FilePathDeterministicTest` passed.",
-            "state": "amended"
-          },
-          {
-            "text": "The catalog carries Dokka 2.3.1, and `ApiDocsIntegrationTest` showed that a private property inherited from another library does not fail the reference.",
-            "state": "as-planned"
-          }
-        ],
-        "summary": null,
-        "changes": [
-          {
-            "what": "The links to the source are made after the script's own `afterEvaluate` actions, and their address is in ASCII",
-            "why": "Before the revision of the plan after Quality Review 1, an address a script set in an `afterEvaluate` of its own gave no links, and a folder whose name has a letter outside ASCII kept that letter in the address; the revised plan, sections 5.4 and 5.12",
-            "when": "Resolution of Quality Review 1: A library's own scripts"
-          },
-          {
-            "what": "A letter outside ASCII in a source link's address is escaped as it stands, with `URLEncoder`, and not through `toASCIIString()`",
-            "why": "Quality Review 2 found that `toASCIIString()` composes an accent with its letter, so a path whose name writes the accent as a character of its own got another name's address, which GitHub answers with a 404; the revised plan, section 5.12",
-            "when": "Resolution of Quality Review 2: The address of a source link"
-          },
-          {
-            "what": "A module whose sources are not in the settings directory has no source link, and the plugin fails nothing for it",
-            "why": "Quality Review 3 found that a source link took its address relative to the settings directory, so a module whose folder lies outside it failed its configuration or linked to a wrong address; the revised plan, section 5.12",
-            "when": "Resolution of Quality Review 3: A module outside the settings directory, and a gating check"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3812,6 +4795,53 @@
         ],
         "source": "plan.md §5.6, §5.9 to §5.12, §5.15",
         "link": "plan.md#59-what-dokka-is-told"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`failOnWarning` and `reportUndocumented` were set to true as conventions on every publication and source set.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`KotlinVersions` gave Dokka's source sets the language and API versions of Kotlin's target options, the language version Kotlin's default where none is set; `ApiDocsComponentTest` passed.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The theme defaulted to the `.css` files in `docs/dokka/styles` and the files in `docs/brand` at the settings directory, sorted by name.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A missing `apiDocs.footer` fails each Dokka generating task first thing, with a message naming the setting, and no other task.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`linkSources` gave each source set one link to its `src` on GitHub, at `repository.defaultBranch`, `HEAD` by default, and none without a valid address. The address is in ASCII and keeps the characters of the file's path: `GitHubRepository.source` escapes each letter outside ASCII as it stands, with `URLEncoder`, so an accent written as a character of its own stays one. The links are made after the script's own `afterEvaluate` actions, so an address set in one of them gives links. A module whose sources are not in the settings directory has no links, `pathIn` giving no path for it, and the plugin fails nothing for it; `ApiDocsComponentTest`, `ApiDocsIntegrationTest`, `GitHubRepositoryDeterministicTest` and `FilePathDeterministicTest` passed.",
+            "state": "amended"
+          },
+          {
+            "text": "The catalog carries Dokka 2.3.1, and `ApiDocsIntegrationTest` showed that a private property inherited from another library does not fail the reference.",
+            "state": "as-planned"
+          }
+        ],
+        "summary": null,
+        "changes": [
+          {
+            "what": "The links to the source are made after the script's own `afterEvaluate` actions, and their address is in ASCII",
+            "why": "Before the revision of the plan after Quality Review 1, an address a script set in an `afterEvaluate` of its own gave no links, and a folder whose name has a letter outside ASCII kept that letter in the address; the revised plan, sections 5.4 and 5.12",
+            "when": "Resolution of Quality Review 1: A library's own scripts"
+          },
+          {
+            "what": "A letter outside ASCII in a source link's address is escaped as it stands, with `URLEncoder`, and not through `toASCIIString()`",
+            "why": "Quality Review 2 found that `toASCIIString()` composes an accent with its letter, so a path whose name writes the accent as a character of its own got another name's address, which GitHub answers with a 404; the revised plan, section 5.12",
+            "when": "Resolution of Quality Review 2: The address of a source link"
+          },
+          {
+            "what": "A module whose sources are not in the settings directory has no source link, and the plugin fails nothing for it",
+            "why": "Quality Review 3 found that a source link took its address relative to the settings directory, so a module whose folder lies outside it failed its configuration or linked to a wrong address; the revised plan, section 5.12",
+            "when": "Resolution of Quality Review 3: A module outside the settings directory, and a gating check"
+          }
+        ]
       }
     },
     {
@@ -3870,45 +4900,6 @@
           "link": "plan.md#511-the-theme-and-the-footer"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "The plugin created `repository`, `pom`, `apiDocs` and `checks` as extensions of `spartanBuild`; `AppliedPluginsComponentTest` passed. A setting of these blocks given in an `afterEvaluate` of the script counts as one given in its body.",
-            "state": "amended"
-          },
-          {
-            "text": "`ChecksSettings` was written with no member.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`apiDocs.styleSheets` and `apiDocs.assets` are file collections with the theme as their convention; `ApiDocsComponentTest` showed `from` adding to it and `setFrom` replacing it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The seven settings types are abstract classes with an `internal` constructor and `@SpartanBuildDsl`, which Gradle created in every component test. `customize` takes `Action<in @SpartanBuildDsl MavenPom>`, the marker of `build-base` also targeting types, so inside it a script reaches Gradle's model of the POM and none of the settings, and neither API dump changed. `SettingsBlocksIntegrationTest` showed a script opening every block by its name, with Gradle's own `licenses` and `developers` inside `customize`, and a block not opening inside another, and asserts the error of nine misplaced blocks, `license` and `developer` inside `customize` among them.",
-            "state": "amended"
-          }
-        ],
-        "summary": null,
-        "changes": [
-          {
-            "what": "A setting given in an `afterEvaluate` of the script counts as one given in its body",
-            "why": "Before the revision of the plan after Quality Review 1, the one action after the script read the address and the organization before the script's own `afterEvaluate` actions ran; the revised plan, sections 5.4 and 5.16",
-            "when": "Resolution of Quality Review 1: A library's own scripts"
-          },
-          {
-            "what": "`SettingsBlocksIntegrationTest` asserts the error of seven misplaced blocks, and not four",
-            "why": "Quality Review 2 found regressions the tests would still let pass; the revised plan's section 9 names the test as built",
-            "when": "Resolution of Quality Review 2: Tests of when a value is set"
-          },
-          {
-            "what": "`customize` takes `Action<in @SpartanBuildDsl MavenPom>`, and `SettingsBlocksIntegrationTest` asserts the error of nine misplaced blocks, and not seven",
-            "why": "Inside `customize` the settings' own `license` and `developer` blocks were still in reach and set the settings rather than the POM; the revised plan, sections 5.5 and 9",
-            "when": "Resolution of Quality Review 10: The receiver of customize"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3987,6 +4978,45 @@
         ],
         "source": "plan.md §5.4, §5.5, §5.11, §5.19",
         "link": "plan.md#55-the-four-blocks"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "The plugin created `repository`, `pom`, `apiDocs` and `checks` as extensions of `spartanBuild`; `AppliedPluginsComponentTest` passed. A setting of these blocks given in an `afterEvaluate` of the script counts as one given in its body.",
+            "state": "amended"
+          },
+          {
+            "text": "`ChecksSettings` was written with no member.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`apiDocs.styleSheets` and `apiDocs.assets` are file collections with the theme as their convention; `ApiDocsComponentTest` showed `from` adding to it and `setFrom` replacing it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The seven settings types are abstract classes with an `internal` constructor and `@SpartanBuildDsl`, which Gradle created in every component test. `customize` takes `Action<in @SpartanBuildDsl MavenPom>`, the marker of `build-base` also targeting types, so inside it a script reaches Gradle's model of the POM and none of the settings, and neither API dump changed. `SettingsBlocksIntegrationTest` showed a script opening every block by its name, with Gradle's own `licenses` and `developers` inside `customize`, and a block not opening inside another, and asserts the error of nine misplaced blocks, `license` and `developer` inside `customize` among them.",
+            "state": "amended"
+          }
+        ],
+        "summary": null,
+        "changes": [
+          {
+            "what": "A setting given in an `afterEvaluate` of the script counts as one given in its body",
+            "why": "Before the revision of the plan after Quality Review 1, the one action after the script read the address and the organization before the script's own `afterEvaluate` actions ran; the revised plan, sections 5.4 and 5.16",
+            "when": "Resolution of Quality Review 1: A library's own scripts"
+          },
+          {
+            "what": "`SettingsBlocksIntegrationTest` asserts the error of seven misplaced blocks, and not four",
+            "why": "Quality Review 2 found regressions the tests would still let pass; the revised plan's section 9 names the test as built",
+            "when": "Resolution of Quality Review 2: Tests of when a value is set"
+          },
+          {
+            "what": "`customize` takes `Action<in @SpartanBuildDsl MavenPom>`, and `SettingsBlocksIntegrationTest` asserts the error of nine misplaced blocks, and not seven",
+            "why": "Inside `customize` the settings' own `license` and `developer` blocks were still in reach and set the settings rather than the POM; the revised plan, sections 5.5 and 9",
+            "when": "Resolution of Quality Review 10: The receiver of customize"
+          }
+        ]
       }
     },
     {
@@ -4035,23 +5065,6 @@
           "link": "plan.md#54-when-the-settings-are-read"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`requireSupportedModule` refused a multiplatform, Gradle plugin, version catalog or platform module, or one without Kotlin/JVM, with one message naming the reason; `UnsupportedModuleComponentTest` passed.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The refusal is the first step of the plugin's one `afterEvaluate` action, before the source links and the publication, so a refused module whose script also makes a publication `maven` of its own gets the one error on its kind, as `UnsupportedModuleComponentTest` shows.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A Dokka whose class loader does not find the Kotlin plugin is refused with a message naming the `apply false` lines of the root script; `KotlinPluginDeterministicTest` passed.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -4108,6 +5121,23 @@
         ],
         "source": "plan.md §5.4, §5.14",
         "link": "plan.md#514-the-modules-it-refuses"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`requireSupportedModule` refused a multiplatform, Gradle plugin, version catalog or platform module, or one without Kotlin/JVM, with one message naming the reason; `UnsupportedModuleComponentTest` passed.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The refusal is the first step of the plugin's one `afterEvaluate` action, before the source links and the publication, so a refused module whose script also makes a publication `maven` of its own gets the one error on its kind, as `UnsupportedModuleComponentTest` shows.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A Dokka whose class loader does not find the Kotlin plugin is refused with a message naming the `apply false` lines of the root script; `KotlinPluginDeterministicTest` passed.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -4147,19 +5177,6 @@
           "link": "plan.md#52-the-version-check"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`checkFrameworkVersion` is unwrapped as the first statement of `apply`; `FrameworkVersionIntegrationTest` passed, failing before the base plugin logged anything.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The module has its own `checkFrameworkVersion`, a pure function returning a `Result`; `FrameworkVersionDeterministicTest` passed.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -4207,6 +5224,19 @@
         ],
         "source": "plan.md §5.2",
         "link": "plan.md#52-the-version-check"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`checkFrameworkVersion` is unwrapped as the first statement of `apply`; `FrameworkVersionIntegrationTest` passed, failing before the base plugin logged anything.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The module has its own `checkFrameworkVersion`, a pure function returning a `Result`; `FrameworkVersionDeterministicTest` passed.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -4255,40 +5285,6 @@
           "link": "plan.md#53-the-plugins-it-applies"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`build-publishing` was added to the build as a binary plugin on `build-base`, with the four conventions of a plugin module, and joined the root API reference. It takes `build-base` as an `api` dependency, so its published POM names `build-base` in compile scope, as `PublishedPluginGatingTest` checks, and a convention plugin of a library's own compiles `spartanBuild { }` with this plugin's marker alone.",
-            "state": "amended"
-          },
-          {
-            "text": "Its script carries the markers of Dokka and of the Maven publish plugin as `implementation`, from the catalog; `PublishedPluginGatingTest` passed.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The Kotlin JVM plugin is `compileOnly`, and only `KotlinVersions` names its types.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Once the Kotlin JVM plugin is applied, `check` depends on every POM's task and on `dokkaGeneratePublicationHtml`, and the plugin's lookups of the Maven publish plugin's tasks create none: `BuildFeaturesIntegrationTest` showed a build that publishes to a directory creating each library's task of that publication and neither task of the upload to Maven Central.",
-            "state": "amended"
-          }
-        ],
-        "summary": null,
-        "changes": [
-          {
-            "what": "`build-base` is an `api` dependency of the module, and not `implementation`",
-            "why": "Quality Review 1 found `build-base` published in runtime scope, so a convention plugin of a library's own could not compile the settings blocks; the revised plan, section 5.1",
-            "when": "Resolution of Quality Review 1: A library's own scripts"
-          },
-          {
-            "what": "A build that publishes to a directory is shown to create neither task of the upload to Maven Central",
-            "why": "Quality Review 9 found the check of an upload creating the upload task in every build; the revised plan, sections 5.4 and 9",
-            "when": "Resolution of Quality Review 9: The refusal creates no task"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -4377,6 +5373,40 @@
         ],
         "source": "plan.md §5.1, §5.3, §5.13",
         "link": "plan.md#51-the-module-and-its-build-script"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`build-publishing` was added to the build as a binary plugin on `build-base`, with the four conventions of a plugin module, and joined the root API reference. It takes `build-base` as an `api` dependency, so its published POM names `build-base` in compile scope, as `PublishedPluginGatingTest` checks, and a convention plugin of a library's own compiles `spartanBuild { }` with this plugin's marker alone.",
+            "state": "amended"
+          },
+          {
+            "text": "Its script carries the markers of Dokka and of the Maven publish plugin as `implementation`, from the catalog; `PublishedPluginGatingTest` passed.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The Kotlin JVM plugin is `compileOnly`, and only `KotlinVersions` names its types.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Once the Kotlin JVM plugin is applied, `check` depends on every POM's task and on `dokkaGeneratePublicationHtml`, and the plugin's lookups of the Maven publish plugin's tasks create none: `BuildFeaturesIntegrationTest` showed a build that publishes to a directory creating each library's task of that publication and neither task of the upload to Maven Central.",
+            "state": "amended"
+          }
+        ],
+        "summary": null,
+        "changes": [
+          {
+            "what": "`build-base` is an `api` dependency of the module, and not `implementation`",
+            "why": "Quality Review 1 found `build-base` published in runtime scope, so a convention plugin of a library's own could not compile the settings blocks; the revised plan, section 5.1",
+            "when": "Resolution of Quality Review 1: A library's own scripts"
+          },
+          {
+            "what": "A build that publishes to a directory is shown to create neither task of the upload to Maven Central",
+            "why": "Quality Review 9 found the check of an upload creating the upload task in every build; the revised plan, sections 5.4 and 9",
+            "when": "Resolution of Quality Review 9: The refusal creates no task"
+          }
+        ]
       }
     },
     {
@@ -4416,6 +5446,95 @@
           "link": "plan.md#517-the-shared-test-helpers"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The module has the gating, component, deterministic and integration sets, with one integration class for each behaviour.",
+            "ref": "plan.md#9-test-plan",
+            "excerpt": {
+              "ref": "plan.md#9-test-plan",
+              "heading": "9. Test plan",
+              "paragraph": "The rules.",
+              "hash": "1918673ad3ce"
+            }
+          },
+          {
+            "text": "A release is signed in the tests with the harness's throwaway key.",
+            "ref": "plan.md#integration-set",
+            "excerpt": {
+              "ref": "plan.md#integration-set",
+              "heading": "Integration set",
+              "paragraph": "Eight classes, 30 tests, 27 nested builds, all with `PluginSource.Injected`. They run through `./gradlew :build-publishing:integrationTest`, not on `check`, and took 1 minute 26 seconds in the trial builds. A class whose tests read the same build runs it once, in `@BeforeAll` with `@TestInstance(PER_CLASS)`. `FrameworkVersionIntegrationTest` is stage `plugin`, `ReleaseIntegrationTest` is stages `shared-deployment`, `upload-version`, `upload-version-tests`, `upload-repository` and `lazy-refusal`, `BuildFeaturesIntegrationTest` is stages `nested-builds` and `lazy-refusal`, …",
+              "hash": "13c585571b56"
+            }
+          },
+          {
+            "text": "No test of the module can reach the machine's signing key, because its test JVMs get no `ORG_GRADLE_PROJECT_*` variable and a nested build has its own Gradle home.",
+            "ref": "plan.md#51-the-module-and-its-build-script",
+            "excerpt": {
+              "ref": "plan.md#51-the-module-and-its-build-script",
+              "heading": "5.1 The module and its build script",
+              "paragraph": "`build-publishing/build.gradle.kts` is the whole script, built like the scripts of `build-base` and `build-jvm-library`. It applies the four conventions of a plugin module and registers one plugin, `gradlePlugin { plugins.register(\"buildPublishing\") { … } }`, which names the id and the class. The POM's name is `build-publishing`, and its description says what the plugin is. The dependencies:",
+              "hash": "0454757054f0"
+            }
+          },
+          {
+            "text": "`repositoryDirectory`, `catalogVersion` and `inMemoryProject` move to `test-harness`, and the plugin modules' own copies go.",
+            "ref": "plan.md#517-the-shared-test-helpers",
+            "excerpt": {
+              "ref": "plan.md#517-the-shared-test-helpers",
+              "heading": "5.17 The shared test helpers",
+              "paragraph": "`build-base` and `build-jvm-library` each have a copy of two helpers, and this module would be the third. They move to `test-harness`, package `com.spartanlabs.testing.support.build`:",
+              "hash": "9963b34785ac"
+            }
+          }
+        ],
+        "defense": "The module's tests sit in four sets: the gating, component and deterministic sets on `check`, and the integration set in nested builds of sample libraries on the injected class path, one class per behaviour. No test can reach the machine's signing key or a remote repository: the test JVMs get no `ORG_GRADLE_PROJECT_*` variable, each nested build has its own Gradle home, a release is signed with the harness's throwaway key and every publication goes to the test's own workspace. The two helpers every plugin module needs move to `test-harness`, so no module keeps a copy.",
+        "steps": [
+          {
+            "id": "helpers",
+            "what": "Move the in-memory project and the readers of the repository's files to `test-harness`, and point the landed modules' tests at them.",
+            "files": [
+              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/RepositoryFiles.kt",
+              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/InMemoryProjects.kt"
+            ],
+            "check": "`./gradlew :test-harness:check :build-base:check :build-jvm-library:check` passes",
+            "link": "plan.md#stage-helpers"
+          },
+          {
+            "id": "tests",
+            "what": "Write the support and the gating, component and deterministic tests, and the test of two framework versions.",
+            "files": [
+              "build-publishing/src/test/kotlin/com/spartanlabs/testing/"
+            ],
+            "check": "`./gradlew :build-publishing:check` passes",
+            "link": "plan.md#stage-plugin"
+          },
+          {
+            "id": "nested-builds",
+            "what": "Write the integration tests of the published files and their signatures, the API reference, the missing values, the blocks in a script and Gradle's build features.",
+            "files": [
+              "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/"
+            ],
+            "check": "`./gradlew :build-publishing:integrationTest` passes, 14 tests",
+            "link": "plan.md#stage-nested-builds"
+          }
+        ],
+        "tests": [
+          "gating — four classes, new: 7 tests, among them `TestEnvironmentGatingTest`, no variable that sets a Gradle property reaching the test JVM, and `TestSetsGatingTest`, the set folders equal to the declared sets",
+          "component — five classes, new: 32 tests on in-memory projects",
+          "deterministic — three classes, new: 30 tests",
+          "integration — seven classes, new: 14 tests in 11 nested builds",
+          "component — `RepositoryFilesComponentTest` in `test-harness` and `InMemoryProjectsComponentTest` in `build-base`, new: the two shared helpers"
+        ],
+        "risks": [
+          "The tests ran on Windows; the pull request's first run settles whether they pass on Linux and whether the plugin-test job stays under 15 minutes.",
+          "An upload to Maven Central, the plugin taken from a repository and what GitHub answers for a `blob/HEAD` link are not tested here."
+        ],
+        "source": "plan.md §5.17, §9",
+        "link": "plan.md#9-test-plan"
+      },
       "asBuilt": {
         "state": "amended",
         "summary": null,
@@ -4529,95 +5648,6 @@
             "when": "Correction of Quality Review 13: The refusal of a publication named maven checked before a commit"
           }
         ]
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "The module has the gating, component, deterministic and integration sets, with one integration class for each behaviour.",
-            "ref": "plan.md#9-test-plan",
-            "excerpt": {
-              "ref": "plan.md#9-test-plan",
-              "heading": "9. Test plan",
-              "paragraph": "The rules.",
-              "hash": "1918673ad3ce"
-            }
-          },
-          {
-            "text": "A release is signed in the tests with the harness's throwaway key.",
-            "ref": "plan.md#integration-set",
-            "excerpt": {
-              "ref": "plan.md#integration-set",
-              "heading": "Integration set",
-              "paragraph": "Eight classes, 30 tests, 27 nested builds, all with `PluginSource.Injected`. They run through `./gradlew :build-publishing:integrationTest`, not on `check`, and took 1 minute 26 seconds in the trial builds. A class whose tests read the same build runs it once, in `@BeforeAll` with `@TestInstance(PER_CLASS)`. `FrameworkVersionIntegrationTest` is stage `plugin`, `ReleaseIntegrationTest` is stages `shared-deployment`, `upload-version`, `upload-version-tests`, `upload-repository` and `lazy-refusal`, `BuildFeaturesIntegrationTest` is stages `nested-builds` and `lazy-refusal`, …",
-              "hash": "13c585571b56"
-            }
-          },
-          {
-            "text": "No test of the module can reach the machine's signing key, because its test JVMs get no `ORG_GRADLE_PROJECT_*` variable and a nested build has its own Gradle home.",
-            "ref": "plan.md#51-the-module-and-its-build-script",
-            "excerpt": {
-              "ref": "plan.md#51-the-module-and-its-build-script",
-              "heading": "5.1 The module and its build script",
-              "paragraph": "`build-publishing/build.gradle.kts` is the whole script, built like the scripts of `build-base` and `build-jvm-library`. It applies the four conventions of a plugin module and registers one plugin, `gradlePlugin { plugins.register(\"buildPublishing\") { … } }`, which names the id and the class. The POM's name is `build-publishing`, and its description says what the plugin is. The dependencies:",
-              "hash": "0454757054f0"
-            }
-          },
-          {
-            "text": "`repositoryDirectory`, `catalogVersion` and `inMemoryProject` move to `test-harness`, and the plugin modules' own copies go.",
-            "ref": "plan.md#517-the-shared-test-helpers",
-            "excerpt": {
-              "ref": "plan.md#517-the-shared-test-helpers",
-              "heading": "5.17 The shared test helpers",
-              "paragraph": "`build-base` and `build-jvm-library` each have a copy of two helpers, and this module would be the third. They move to `test-harness`, package `com.spartanlabs.testing.support.build`:",
-              "hash": "9963b34785ac"
-            }
-          }
-        ],
-        "defense": "The module's tests sit in four sets: the gating, component and deterministic sets on `check`, and the integration set in nested builds of sample libraries on the injected class path, one class per behaviour. No test can reach the machine's signing key or a remote repository: the test JVMs get no `ORG_GRADLE_PROJECT_*` variable, each nested build has its own Gradle home, a release is signed with the harness's throwaway key and every publication goes to the test's own workspace. The two helpers every plugin module needs move to `test-harness`, so no module keeps a copy.",
-        "steps": [
-          {
-            "id": "helpers",
-            "what": "Move the in-memory project and the readers of the repository's files to `test-harness`, and point the landed modules' tests at them.",
-            "files": [
-              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/RepositoryFiles.kt",
-              "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/InMemoryProjects.kt"
-            ],
-            "check": "`./gradlew :test-harness:check :build-base:check :build-jvm-library:check` passes",
-            "link": "plan.md#stage-helpers"
-          },
-          {
-            "id": "tests",
-            "what": "Write the support and the gating, component and deterministic tests, and the test of two framework versions.",
-            "files": [
-              "build-publishing/src/test/kotlin/com/spartanlabs/testing/"
-            ],
-            "check": "`./gradlew :build-publishing:check` passes",
-            "link": "plan.md#stage-plugin"
-          },
-          {
-            "id": "nested-builds",
-            "what": "Write the integration tests of the published files and their signatures, the API reference, the missing values, the blocks in a script and Gradle's build features.",
-            "files": [
-              "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/"
-            ],
-            "check": "`./gradlew :build-publishing:integrationTest` passes, 14 tests",
-            "link": "plan.md#stage-nested-builds"
-          }
-        ],
-        "tests": [
-          "gating — four classes, new: 7 tests, among them `TestEnvironmentGatingTest`, no variable that sets a Gradle property reaching the test JVM, and `TestSetsGatingTest`, the set folders equal to the declared sets",
-          "component — five classes, new: 32 tests on in-memory projects",
-          "deterministic — three classes, new: 30 tests",
-          "integration — seven classes, new: 14 tests in 11 nested builds",
-          "component — `RepositoryFilesComponentTest` in `test-harness` and `InMemoryProjectsComponentTest` in `build-base`, new: the two shared helpers"
-        ],
-        "risks": [
-          "The tests ran on Windows; the pull request's first run settles whether they pass on Linux and whether the plugin-test job stays under 15 minutes.",
-          "An upload to Maven Central, the plugin taken from a repository and what GitHub answers for a `blob/HEAD` link are not tested here."
-        ],
-        "source": "plan.md §5.17, §9",
-        "link": "plan.md#9-test-plan"
       }
     },
     {
@@ -4648,42 +5678,6 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "The README gained the section \"The publishing plugin\", with its three required settings, `repository.url`, `pom.description` and `apiDocs.footer`, a table of every setting and its default, and the rule that a root script naming the plugin, or Dokka, names both plugins with `apply false`. The section also says what a script can still set, that the library's publication `maven` is the plugin's, and what a convention plugin of a library's own compiles; `CONTRIBUTING.md` says a plugin module takes `build-base` as `api`. Its bullet \"The API reference\" says that Dokka reads Java's own classes from the JDK that runs Gradle, so a library that uses the API of Java 21 needs Gradle on a JDK 21 or newer. Its bullet \"What is published\" says that `publishToMavenCentral` uploads and does not release, whatever Gradle property is set, and that `publishAndReleaseToMavenCentral` releases and waits until Central has validated the upload. The same bullet says that one build uploads all its modules as one deployment, which a release of any module releases whole, so a build that releases another module and uploads the library without its release fails before any task runs, and that with Gradle's isolated projects an upload without the release fails in any build of more than one project. The bullet \"The library's publication\" says that a module does not apply `com.vanniktech.maven.publish` as well, as the full plugin reads Gradle properties of its own.",
-            "state": "amended"
-          },
-          {
-            "text": "The CHANGELOG gained the entry for `build-publishing` under `## [Unreleased]`, which says that the plugin releases the library only with `publishAndReleaseToMavenCentral` and fails a build that could release it otherwise, and its `test-harness` entry names the two helpers that moved there.",
-            "state": "amended"
-          }
-        ],
-        "summary": null,
-        "changes": [
-          {
-            "what": "Two more bullets in the README's section on the publishing plugin, \"The library's publication\" and \"A convention of the library's own\", the first sentences of \"What a script can still set\", and a sentence in `CONTRIBUTING.md`",
-            "why": "They document what the revised plan changed for a library's own scripts: the refusal of a script's own publication `maven` and `build-base` as `api`; the revised plan, section 8",
-            "when": "Resolution of Quality Review 1: A library's own scripts"
-          },
-          {
-            "what": "The README's bullet \"The API reference\" says which JDK Gradle has to run on",
-            "why": "Quality Review 2 found that a library using a Java type newer than the JDK that runs Gradle compiles and then fails `check`, with nothing saying why, and Dokka has no setting for another JDK; the revised plan, section 8",
-            "when": "Resolution of Quality Review 2: The address of a source link"
-          },
-          {
-            "what": "The README's bullet \"What is published\" says that an upload does not release, and that a release waits for Central's validation",
-            "why": "It documents the upload the revised plan changed after Quality Review 4; the revised plan, section 8",
-            "when": "Resolution of Quality Review 4: An upload that does not release, and the repository's address"
-          },
-          {
-            "what": "The README's bullet \"What is published\" gains the one upload of a build and when a build fails, the bullet \"The library's publication\" a paragraph on leaving out the Maven publish plugin's own id, and the CHANGELOG's entry for `build-publishing` says when the library is released",
-            "why": "They document the one upload of a build that the revised plan added after Quality Review 5; the revised plan, section 8",
-            "when": "Resolution of Quality Review 5: One upload for the build, and the in-memory project's gating check"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -4729,6 +5723,42 @@
         ],
         "source": "plan.md §8, §13",
         "link": "plan.md#8-documentation-impact"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "The README gained the section \"The publishing plugin\", with its three required settings, `repository.url`, `pom.description` and `apiDocs.footer`, a table of every setting and its default, and the rule that a root script naming the plugin, or Dokka, names both plugins with `apply false`. The section also says what a script can still set, that the library's publication `maven` is the plugin's, and what a convention plugin of a library's own compiles; `CONTRIBUTING.md` says a plugin module takes `build-base` as `api`. Its bullet \"The API reference\" says that Dokka reads Java's own classes from the JDK that runs Gradle, so a library that uses the API of Java 21 needs Gradle on a JDK 21 or newer. Its bullet \"What is published\" says that `publishToMavenCentral` uploads and does not release, whatever Gradle property is set, and that `publishAndReleaseToMavenCentral` releases and waits until Central has validated the upload. The same bullet says that one build uploads all its modules as one deployment, which a release of any module releases whole, so a build that releases another module and uploads the library without its release fails before any task runs, and that with Gradle's isolated projects an upload without the release fails in any build of more than one project. The bullet \"The library's publication\" says that a module does not apply `com.vanniktech.maven.publish` as well, as the full plugin reads Gradle properties of its own.",
+            "state": "amended"
+          },
+          {
+            "text": "The CHANGELOG gained the entry for `build-publishing` under `## [Unreleased]`, which says that the plugin releases the library only with `publishAndReleaseToMavenCentral` and fails a build that could release it otherwise, and its `test-harness` entry names the two helpers that moved there.",
+            "state": "amended"
+          }
+        ],
+        "summary": null,
+        "changes": [
+          {
+            "what": "Two more bullets in the README's section on the publishing plugin, \"The library's publication\" and \"A convention of the library's own\", the first sentences of \"What a script can still set\", and a sentence in `CONTRIBUTING.md`",
+            "why": "They document what the revised plan changed for a library's own scripts: the refusal of a script's own publication `maven` and `build-base` as `api`; the revised plan, section 8",
+            "when": "Resolution of Quality Review 1: A library's own scripts"
+          },
+          {
+            "what": "The README's bullet \"The API reference\" says which JDK Gradle has to run on",
+            "why": "Quality Review 2 found that a library using a Java type newer than the JDK that runs Gradle compiles and then fails `check`, with nothing saying why, and Dokka has no setting for another JDK; the revised plan, section 8",
+            "when": "Resolution of Quality Review 2: The address of a source link"
+          },
+          {
+            "what": "The README's bullet \"What is published\" says that an upload does not release, and that a release waits for Central's validation",
+            "why": "It documents the upload the revised plan changed after Quality Review 4; the revised plan, section 8",
+            "when": "Resolution of Quality Review 4: An upload that does not release, and the repository's address"
+          },
+          {
+            "what": "The README's bullet \"What is published\" gains the one upload of a build and when a build fails, the bullet \"The library's publication\" a paragraph on leaving out the Maven publish plugin's own id, and the CHANGELOG's entry for `build-publishing` says when the library is released",
+            "why": "They document the one upload of a build that the revised plan added after Quality Review 5; the revised plan, section 8",
+            "when": "Resolution of Quality Review 5: One upload for the build, and the in-memory project's gating check"
+          }
+        ]
       }
     },
     {
@@ -4758,22 +5788,6 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "No check of the published output was built: `checks` was left a block of type `ChecksSettings` with no member, and the checks stay with #9, which is open.",
-            "state": "as-planned",
-            "ref": "consequences.md#4-sibling-units",
-            "excerpt": {
-              "ref": "consequences.md#4-sibling-units",
-              "heading": "4. Sibling units",
-              "paragraph": "[#3][i3] `repository-build`, [#4][i4] `test-harness`, [#5][i5] `ci`, [#6][i6] `base-plugin` and [#7][i7] `jvm-library-plugin` have landed, and this unit's seams with them are pinned to their code as built. What each later unit takes from this one is the parent's section 6; the values this unit fixes at each seam are in `plan.md` section 12.",
-              "hash": "6bbb85738b12"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -4794,6 +5808,22 @@
         "risks": [],
         "source": "plan.md §4, §12",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No check of the published output was built: `checks` was left a block of type `ChecksSettings` with no member, and the checks stay with #9, which is open.",
+            "state": "as-planned",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "[#3][i3] `repository-build`, [#4][i4] `test-harness`, [#5][i5] `ci`, [#6][i6] `base-plugin` and [#7][i7] `jvm-library-plugin` have landed, and this unit's seams with them are pinned to their code as built. What each later unit takes from this one is the parent's section 6; the values this unit fixes at each seam are in `plan.md` section 12.",
+              "hash": "6bbb85738b12"
+            }
+          }
+        ]
       }
     },
     {
@@ -4824,33 +5854,6 @@
           "link": "../architecture.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "The plugin sets the theme and the footer on a module alone, and the root of a multi-module library stays with #17, which is open.",
-            "state": "as-planned",
-            "ref": "consequences.md#5-neighbouring-issues",
-            "excerpt": {
-              "ref": "consequences.md#5-neighbouring-issues",
-              "heading": "5. Neighbouring issues",
-              "paragraph": "[#15][i15], open: the multiplatform library plugin. The refusal of a multiplatform module becomes support there. The Maven publish plugin's detection knows that kind already. The versions Dokka reads at come from the Kotlin/JVM plugin's options alone, so they need the multiplatform plugin's beside them. Its module takes `build-base` as `api` (section 4). · [#17][i17], open: the root of a multi-module library. Whatever writes that root block names both plugins with `apply false` where it names Dokka, and gives the aggregate its theme and its footer, which this plugin sets on modules alone. · …",
-              "hash": "0358a3f211b1"
-            }
-          },
-          {
-            "text": "No setting leaves a library's test-fixtures variants out: the publication keeps them where `java-test-fixtures` is applied, as the Maven publish plugin does.",
-            "state": "as-planned",
-            "ref": "consequences.md#5-neighbouring-issues",
-            "excerpt": {
-              "ref": "consequences.md#5-neighbouring-issues",
-              "heading": "5. Neighbouring issues",
-              "paragraph": "[#15][i15], open: the multiplatform library plugin. The refusal of a multiplatform module becomes support there. The Maven publish plugin's detection knows that kind already. The versions Dokka reads at come from the Kotlin/JVM plugin's options alone, so they need the multiplatform plugin's beside them. Its module takes `build-base` as `api` (section 4). · [#17][i17], open: the root of a multi-module library. Whatever writes that root block names both plugins with `apply false` where it names Dokka, and gives the aggregate its theme and its footer, which this plugin sets on modules alone. · …",
-              "hash": "0358a3f211b1"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -4881,11 +5884,38 @@
         "risks": [],
         "source": "plan.md §4",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The plugin sets the theme and the footer on a module alone, and the root of a multi-module library stays with #17, which is open.",
+            "state": "as-planned",
+            "ref": "consequences.md#5-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#5-neighbouring-issues",
+              "heading": "5. Neighbouring issues",
+              "paragraph": "Ten issues were opened from this unit's work. All but the eighth are for what it found outside its own scope: the first seven are among the issues below, the ninth is in section 6 and the last in section 7. The eighth is for one of this module's own tests, and is in section 8:",
+              "hash": "e7320a269337"
+            }
+          },
+          {
+            "text": "No setting leaves a library's test-fixtures variants out: the publication keeps them where `java-test-fixtures` is applied, as the Maven publish plugin does.",
+            "state": "as-planned",
+            "ref": "consequences.md#5-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#5-neighbouring-issues",
+              "heading": "5. Neighbouring issues",
+              "paragraph": "Ten issues were opened from this unit's work. All but the eighth are for what it found outside its own scope: the first seven are among the issues below, the ninth is in section 6 and the last in section 7. The eighth is for one of this module's own tests, and is in section 8:",
+              "hash": "e7320a269337"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "Nothing is published: `build-publishing`, the framework's third published module, is built and tested here, and both version lines stay at `1.0.0-SNAPSHOT` until the first release. A library that applies the plugin publishes to Maven Central, signed, with its sources, its API reference and a POM from the settings, states three required values and drops its own two calls of the Maven publish plugin. The catalog moves to Dokka 2.3.1, and the two test helpers every plugin module needs move to `test-harness`.",
     "none": null,
     "release": {
@@ -4908,7 +5938,7 @@
         "kind": "consumer",
         "system": "publishing-plugin",
         "effect": "additive",
-        "summary": "Is published to Maven Central with every publication signed, a sources jar, Dokka's output as the javadoc jar and a POM from the settings, the same whichever plugin it applies first. Three settings are required, `check` generates the POM and the API reference, Dokka reads the sources at the Kotlin versions the library compiles at, and what its script sets in Dokka's, Gradle's or the Maven publish plugin's own block wins. Java's own classes Dokka takes from the JDK that runs Gradle, and not from the toolchain, so a type that JDK lacks fails the API reference and `check`.",
+        "summary": "Is published to Maven Central with every publication signed, a sources jar, Dokka's output as the javadoc jar and a POM from the settings, the same whichever plugin it applies first. Three settings are required, `check` generates the POM and the API reference, Dokka reads the sources at the Kotlin versions the library compiles at, and what its script sets in Dokka's, Gradle's or the Maven publish plugin's own block wins. Java's own classes Dokka takes from the JDK that runs Gradle, and not from the toolchain, so a type that JDK lacks fails the API reference and `check`. On a hit of the configuration cache the check of an upload without its release does not run again.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -4916,7 +5946,7 @@
         "kind": "operator",
         "system": "repository-build",
         "effect": "additive",
-        "summary": "`./gradlew build` also compiles `build-publishing`, runs its gating, component and deterministic sets, its API check, the plugin's validation and detekt; `integrationTest` adds 14 tests in 11 nested builds, about a minute, and the plugin-test job is expected to take about 7 minutes where it took 5 minutes 32 seconds.",
+        "summary": "`./gradlew build` also compiles `build-publishing`, runs its gating, component and deterministic sets, 135 tests, its API check, the plugin's validation and detekt; `integrationTest` adds 30 tests in 27 nested builds, about a minute and a quarter, one of which fails at times (#40), and on the hosted runner the plugin-test job took 7 minutes 10 seconds where it took 5 minutes 32 seconds.",
         "link": "consequences.md#2-blast-radius-in-this-repository"
       },
       {
@@ -4948,7 +5978,7 @@
         "kind": "system",
         "system": null,
         "effect": "additive",
-        "summary": "The checks meet the empty `checks` block, the publications and the required-value helpers; the catalog's alias names this plugin; the acceptance tests take the cases tried by hand; the project site's index names `build-publishing`; and the first release freezes the plugin id, the four blocks with their settings and defaults, what `check` generates and the name of `dokkaGeneratePublicationHtml`.",
+        "summary": "The checks meet the empty `checks` block, the publications and the required-value helpers; the catalog's alias names this plugin; the acceptance tests take the cases tried by hand and a build that has no Kotlin Gradle plugin; the project site's index names `build-publishing`; and the first release freezes the plugin id, the four blocks with their settings and defaults, what `check` generates and the name of `dokkaGeneratePublicationHtml`.",
         "link": "consequences.md#4-sibling-units"
       }
     ],
@@ -5022,7 +6052,201 @@
     ],
     "conversion": [],
     "source": "consequences.md",
-    "link": "consequences.md"
+    "link": "consequences.md",
+    "changes": [
+      {
+        "what": "`integrationTest` runs this module's 30 tests in 27 nested builds, in about a minute and a quarter, where the plan counted 14 tests in 11 builds; a first run of the nested-build sets from an empty TestKit home takes five and a half to eleven minutes and fills about 1.3 GB, and the README and `CONTRIBUTING.md` give both numbers.",
+        "why": "The integration set grew with the check of an upload without its release, its isolated-projects cases and its dry runs; the verification runs measured it.",
+        "when": "At the landing, from the reconciled documents",
+        "entry": "downstream.2",
+        "system": "repository-build",
+        "link": "final-implementation.md#verification"
+      },
+      {
+        "what": "The plugin-test job took 7 minutes 10 seconds on the hosted runner with this module's sets, where about seven minutes were expected; the module's tests passed on Linux, and the job is not split.",
+        "why": "The pull request's hosted run measured it and settled the plan's assumptions P2 and P3, both holding.",
+        "when": "the pull request's hosted run",
+        "entry": "downstream.2",
+        "system": "repository-build",
+        "link": "consequences.md#9-the-plans-assumptions"
+      },
+      {
+        "what": "One of the module's integration tests, `BuildFeaturesIntegrationTest`'s `a build that does not upload to Maven Central creates neither task of the upload`, fails at times, and #40 follows it.",
+        "why": "In one verification run from an empty TestKit home the class's first build printed none of the lines the test's premise reads; what keeps them out is not known.",
+        "when": "At the landing, from the reconciled documents",
+        "entry": "downstream.2",
+        "system": "repository-build",
+        "link": "consequences.md#8-known-gaps"
+      },
+      {
+        "what": "On a hit of the configuration cache the check of an upload without its release does not run again: the build reuses the task graph the check let through when the entry was stored.",
+        "why": "No change has been found that alters what the check decides and still lets a build reuse that entry, and none is under test.",
+        "when": "At the landing, from the reconciled documents",
+        "entry": "downstream.1",
+        "system": "publishing-plugin",
+        "link": "consequences.md#8-known-gaps"
+      },
+      {
+        "what": "The acceptance tests (#12) also run the plugin in a build that has no Kotlin Gradle plugin, where it refuses the module with its own message.",
+        "why": "No test of this module can show it: its test JVMs and its nested builds all have the Kotlin Gradle plugin on their class path.",
+        "when": "At the landing, from the reconciled documents",
+        "entry": "downstream.6",
+        "link": "consequences.md#7-follow-ups-this-unit-leaves"
+      }
+    ],
+    "dump": {
+      "computed": {
+        "base": "7e64a26",
+        "merge": "007976c",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": true,
+          "before": null,
+          "after": {
+            "lines": 43,
+            "classes": 7,
+            "members": 22
+          },
+          "classes": {
+            "added": [
+              "ApiDocsSettings",
+              "ChecksSettings",
+              "DeveloperSettings",
+              "LicenseSettings",
+              "OrganizationSettings",
+              "PomSettings",
+              "RepositorySettings"
+            ],
+            "removed": []
+          },
+          "members": {
+            "added": 22,
+            "removed": []
+          },
+          "addedKinds": {
+            "abstract": 7
+          },
+          "seams": [
+            {
+              "name": "ApiDocsSettings",
+              "kind": "abstract",
+              "members": 3,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": []
+            },
+            {
+              "name": "ChecksSettings",
+              "kind": "abstract",
+              "members": 0,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": []
+            },
+            {
+              "name": "DeveloperSettings",
+              "kind": "abstract",
+              "members": 3,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": [
+                "PomSettings.getDeveloper"
+              ]
+            },
+            {
+              "name": "LicenseSettings",
+              "kind": "abstract",
+              "members": 2,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": [
+                "PomSettings.getLicense"
+              ]
+            },
+            {
+              "name": "OrganizationSettings",
+              "kind": "abstract",
+              "members": 2,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": [
+                "PomSettings.getOrganization"
+              ]
+            },
+            {
+              "name": "PomSettings",
+              "kind": "abstract",
+              "members": 10,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": []
+            },
+            {
+              "name": "RepositorySettings",
+              "kind": "abstract",
+              "members": 2,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": []
+            }
+          ]
+        }
+      ]
+    }
   },
   "tests": {
     "base": "main",
