@@ -1113,6 +1113,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "system",
       "parent": null,
       "status": "built",
+      "visibility": "internal-repo",
       "function": "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with its five conventions, the task that generates a plugin module's version constants and the catalog helpers, and the root scripts.",
       "paths": [
         "build-logic/",
@@ -1134,6 +1135,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "system",
       "parent": null,
       "status": "built",
+      "visibility": "internal-org",
       "function": "The single source of every version the conventions use: the catalog file gradle/libs.versions.toml, read as libs by this repository's build; its publication as a Gradle version catalog, with the framework's three plugins at the release version, is planned.",
       "paths": [
         "gradle/libs.versions.toml"
@@ -1152,6 +1154,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "system",
       "parent": null,
       "status": "built",
+      "visibility": "internal-org",
       "function": "Holds the settings that describe a library (spartanBuild), makes its Java toolchain the default of Gradle's and brings detekt to a Kotlin module; the plugins that bring a Kotlin target reach the named test sets and the test dependencies through its target seam.",
       "paths": [
         "build-base/"
@@ -1172,6 +1175,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "system",
       "parent": null,
       "status": "built",
+      "visibility": "internal-org",
       "function": "Makes a module a Kotlin/JVM library of the organization: applies the base plugin, Kotlin/JVM and the binary-compatibility check, hands the settings of spartanBuild to the compilers and the check, turns explicit API mode on and gives the test source set the named test sets.",
       "paths": [
         "build-jvm-library/"
@@ -1192,6 +1196,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "system",
       "parent": null,
       "status": "built",
+      "visibility": "internal-org",
       "function": "Publishes a Kotlin/JVM library module signed to Maven Central, with its sources, its POM and its API reference, from the blocks it adds to spartanBuild; on the base plugin, with Dokka and the Maven publish plugin.",
       "paths": [
         "build-publishing/"
@@ -1212,6 +1217,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "system",
       "parent": null,
       "status": "planned",
+      "visibility": "internal-org",
       "function": "Fails a build whose published output breaks an organization rule; registered by the publishing plugin in its module.",
       "paths": [],
       "plannedBy": {
@@ -1228,6 +1234,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "system",
       "parent": null,
       "status": "planned",
+      "visibility": "internal-org",
       "function": "Gives every library one @SupportedExtension, on a version line of its own.",
       "paths": [
         "markers-core/",
@@ -1247,6 +1254,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "system",
       "parent": null,
       "status": "built",
+      "visibility": "internal-repo",
       "function": "Lets a test describe a sample build, run it as a nested build and read what it produced; unpublished.",
       "paths": [
         "test-harness/"
@@ -1265,6 +1273,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "system",
       "parent": null,
       "status": "planned",
+      "visibility": "internal-repo",
       "function": "Proves the framework as a library consumes it, from published files alone; unpublished.",
       "paths": [
         "acceptance-tests/"
@@ -1283,6 +1292,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "system",
       "parent": null,
       "status": "built",
+      "visibility": "internal-repo",
       "function": "Runs the build, the API documentation job and the nested-build tests on every push and pull request to main.",
       "paths": [
         ".github/workflows/ci.yml"
@@ -1301,6 +1311,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "kind": "system",
       "parent": null,
       "status": "planned",
+      "visibility": "internal-repo",
       "function": "Publishes the landing page and the aggregated API reference at /api/.",
       "paths": [
         "website/",
