@@ -141,6 +141,12 @@ the name and the description of its POM. `build-base/build.gradle.kts`, `build-j
   test worker and in the Tooling API, which cannot load logback and print an error, and every nested build.
 - The harness is compiled for Java 17, the level of a plugin module, so that a plugin module's tests can depend on it: a
   test class path asks for the module's own Java level, and a variant of a newer level does not resolve there.
+- **A sample's script that a test must observe at configuration time records it in a file; it does not print a line.**
+  While Gradle compiles a Kotlin script it replaces the process's standard output, and where two scripts compile at
+  once, as those of a multi-project sample do under isolated projects while `build/testkit/home` holds no compiled copy
+  of them, it can leave it replaced: the line is then in neither the build's output nor the daemon's log.
+  `LibrarySamples.CREATED` of `build-publishing` writes a file for each task it watches, and
+  `LibrarySamples.createdTasks` reads them.
 
 ## The catalogs
 

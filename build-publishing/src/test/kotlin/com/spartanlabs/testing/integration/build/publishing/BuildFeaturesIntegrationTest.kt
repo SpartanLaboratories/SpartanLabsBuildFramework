@@ -42,6 +42,7 @@ class BuildFeaturesIntegrationTest {
 
     private lateinit var workspace: ProjectWorkspace
     private lateinit var first: BuildResult
+    private lateinit var createdByFirst: Set<String>
     private lateinit var second: BuildResult
     private lateinit var third: BuildResult
 
@@ -66,6 +67,8 @@ class BuildFeaturesIntegrationTest {
 
         val build = NestedBuild(workspace, PluginSource.Injected)
         first = build.build(*ARGUMENTS)
+        // What the first build created, read before the next builds, which may create tasks too.
+        createdByFirst = LibrarySamples.createdTasks(workspace)
         second = build.build(*ARGUMENTS)
         Files.writeString(
             workspace.resolve("docs/dokka/styles/added.css"),
@@ -97,10 +100,11 @@ class BuildFeaturesIntegrationTest {
 
     @JUnitTest
     fun `a build that does not upload to Maven Central creates neither task of the upload`() {
+        val report = "Created by the first build: $createdByFirst\n${first.output}"
         MODULES.forEach {
-            assertTrue(":$it:publishMavenPublicationToLocalRepository created" in first.output, first.output)
+            assertTrue(":$it:publishMavenPublicationToLocalRepository" in createdByFirst, report)
             listOf("prepareMavenCentralPublishing", "enableAutomaticMavenCentralPublishing").forEach { task ->
-                assertFalse(":$it:$task created" in first.output, first.output)
+                assertFalse(":$it:$task" in createdByFirst, report)
             }
         }
     }

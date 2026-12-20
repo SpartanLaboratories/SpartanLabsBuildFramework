@@ -56,3 +56,7 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 - The `API docs (Dokka)` job no longer fails on the first request for a plugin version that no cache holds when Maven
   Central answers it with a failure that clears within 30 seconds: `gradle.properties` sets Gradle's retries of a
   failing repository to 5 tries from 2 seconds, where they were 3 from 1.
+- The integration tests of `build-publishing` that observe which tasks a sample build creates,
+  `BuildFeaturesIntegrationTest` and `ReleaseIntegrationTest`, no longer fail at times: they read a file that the
+  sample's script writes when Gradle creates a task, where they read a line the script printed, which Gradle's compiler
+  of Kotlin scripts can keep out of the build's output.
