@@ -13,8 +13,8 @@
         "."
       ],
       "version": null,
-      "asIs": {"ref": "fix/issue-42-api-docs-dokka-plugin-resolution", "sha": "b71ed33", "date": "2026-12-20T16:49:10Z"},
-      "lastAmended": {"issue": 42, "sha": "b71ed33"},
+      "asIs": {"ref": "fix/issue-40-build-features-test-first-build-output", "sha": "bf38485", "date": "2026-12-20T19:49:37Z"},
+      "lastAmended": {"issue": 40, "sha": "bf38485"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -120,7 +120,7 @@
       },
       "c4": {
         "workspace.dsl": "repo.pub"
-      }, "asIs": {"ref": "feat/issue-8-publishing-plugin", "sha": "0f1217c", "date": "2026-12-15T10:33:49Z"}, "lastAmended": {"issue": 8, "sha": "0f1217c"}
+      }, "asIs": {"ref": "fix/issue-40-build-features-test-first-build-output", "sha": "bf38485", "date": "2026-12-20T19:49:37Z"}, "lastAmended": {"issue": 40, "sha": "bf38485"}
     },
     {
       "slug": "published-output-checks",

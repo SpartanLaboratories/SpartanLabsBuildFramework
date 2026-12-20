@@ -1766,7 +1766,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "title": "Ci api docs dokka plugin resolution",
   "issueTitle": "CI's API docs job fails to resolve the Dokka 2.3.1 plugin from Maven Central",
   "function": "Since Dokka moved from 2.3.0 to 2.3.1 (#8, PR #41), the `API docs (Dokka)` job has failed twice on its first attempt with `Plugin [id: 'org.jetbrains.dokka', version: '2.3.1'] was not found`, on runs whose restored caches held nothing of the new version. Gradle requests a plugin version no cache holds from Maven Central once, retries a failing request for 3 seconds at most, and reports any failure as not found. This fix sets Gradle's retries of a failing repository request in `gradle.properties` to 5 tries from 2 seconds, 30 seconds in all, keeps them with a gating test, and says in `CONTRIBUTING.md` and `CHANGELOG.md` what they cover; the workflow, the cache, the repositories and the Dokka version stay as they are. A fix to the repository's build settings that moves no version.",
-  "status": "planned",
+  "status": "built",
   "sized": "2026-12-20T16:12:30Z",
   "parent": null,
   "fixOf": null,
@@ -1776,7 +1776,355 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "sha": "007976ccfb86a6c3effb5449ce22853572623de4",
     "date": "2026-12-15"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "47d90bfd337eb1e34dcf0c88f0bc7da303ed9c6b",
+    "merge": "47d90bfd337eb1e34dcf0c88f0bc7da303ed9c6b",
+    "pr": 43,
+    "date": "2026-12-20",
+    "at": "2026-12-20T18:16:29Z",
+    "footprint": {
+      "computed": {
+        "base": "007976c",
+        "merge": "47d90bf",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 23,
+        "add": 15141,
+        "del": 9455,
+        "byKind": {
+          "tests": {
+            "files": 1,
+            "add": 15,
+            "del": 7
+          },
+          "build": {
+            "files": 1,
+            "add": 9,
+            "del": 0
+          },
+          "documents": {
+            "files": 5,
+            "add": 319,
+            "del": 0
+          },
+          "boards": {
+            "files": 16,
+            "add": 14798,
+            "del": 9448
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 19,
+          "add": 15107,
+          "del": 9448,
+          "kinds": {
+            "documents": 309,
+            "boards": 24246
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 15,
+              "add": 15041,
+              "del": 9391,
+              "kinds": {
+                "documents": 309,
+                "boards": 24123
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 6,
+                  "add": 5764,
+                  "del": 9253,
+                  "kinds": {
+                    "boards": 15017
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/",
+                      "files": 3,
+                      "add": 5133,
+                      "del": 1461,
+                      "kinds": {
+                        "boards": 6594
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/",
+                  "files": 6,
+                  "add": 8599,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 309,
+                    "boards": 8290
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 66,
+              "del": 57,
+              "kinds": {
+                "boards": 123
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 1,
+          "add": 15,
+          "del": 7,
+          "kinds": {
+            "tests": 22
+          },
+          "system": "repository-build",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 1,
+              "add": 15,
+              "del": 7,
+              "kinds": {
+                "tests": 22
+              },
+              "system": "repository-build",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 1,
+                  "add": 15,
+                  "del": 7,
+                  "kinds": {
+                    "tests": 22
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 1,
+                      "add": 15,
+                      "del": 7,
+                      "kinds": {
+                        "tests": 22
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/dashboard.html",
+          "add": 6517,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/dashboard.html",
+          "add": 263,
+          "del": 2650,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.js",
+          "add": 184,
+          "del": 2571,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.json",
+          "add": 184,
+          "del": 2571,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/dashboard.html",
+          "add": 1711,
+          "del": 487,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/plan.js",
+          "add": 1711,
+          "del": 487,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/plan.json",
+          "add": 1711,
+          "del": 487,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/plan.js",
+          "add": 888,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/plan.json",
+          "add": 885,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 226,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 226,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 226,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/plan.md",
+          "add": 173,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 54,
+          "del": 45,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/final-implementation.md",
+          "add": 70,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/consequences.md",
+          "add": 66,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+          "add": 15,
+          "del": 7,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 5,
+          "del": 5,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "gradle.properties",
+          "add": 9,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 6,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 4,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "continuous-integration",
@@ -1796,10 +2144,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-20T16:50:00Z",
-    "updated": "2026-12-20T17:15:15Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-20T18:43:22Z",
+    "updated": "2026-12-20T18:43:22Z",
+    "detail": "Landed in PR #43.",
     "steps": [
       "sizing",
       "interview",
@@ -1814,9 +2162,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -1828,9 +2174,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-20T17:15:15Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-20T18:43:22Z"
     },
     "history": {
       "sizing": [
@@ -1940,6 +2285,96 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-20T16:50:00Z",
+          "ended": "2026-12-20T18:09:24Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-20T17:15:15Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-20T16:50:00Z",
+                "finished": "2026-12-20T17:08:51Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "finished": "2026-12-20T17:08:51Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-20T17:08:51Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "finished": "2026-12-20T17:08:51Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-20T17:08:51Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-20T17:08:51Z",
+                "finished": "2026-12-20T17:12:28Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-20T17:12:28Z",
+                "finished": "2026-12-20T17:15:15Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-20T18:09:24Z",
+          "ended": "2026-12-20T18:09:54Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-20T18:09:24Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-20T18:09:54Z",
+          "ended": "2026-12-20T18:43:22Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-20T18:41:16Z"
+          },
+          "detail": "Landed in PR #43."
+        }
       ]
     },
     "next": null,
@@ -2040,6 +2475,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "label": "Plan accepted",
       "date": "2026-12-20",
       "ref": "plan.md"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-20",
+      "ref": "PR #43",
+      "note": "merged as 47d90bf"
     }
   ],
   "trail": [
@@ -2083,6 +2525,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-20",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "Landed in PR #43, merge 47d90bf",
+      "ref": "PR #43"
     }
   ],
   "rows": [
@@ -2104,9 +2562,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md §2",
         "link": "plan.md#2-root-cause"
-      },
-      "asBuilt": {
-        "state": "pending"
       },
       "options": [
         {
@@ -2184,6 +2639,44 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md §3 item 1, §5",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`gradle.properties` set `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as planned.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "`gradle.properties`. After the Dokka lines, a blank line, the six-line comment of `plan.md` section 3 item 1 and the two settings `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as the plan has them. The file has 38 lines, nine more than before. · `RootBuildFilesGatingTest`. The test of `plan.md` section 4 stands as written, after `gradle properties sets the build's switches` and with no new import; the class has 16 tests. The class KDoc's first sentence names Gradle's retries of a failing …",
+              "hash": "be8844c23104"
+            }
+          },
+          {
+            "text": "The plan's six-line comment stood above them, after the Dokka lines and a blank line; the file grew to 38 lines, nine more than before.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "`gradle.properties`. After the Dokka lines, a blank line, the six-line comment of `plan.md` section 3 item 1 and the two settings `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as the plan has them. The file has 38 lines, nine more than before. · `RootBuildFilesGatingTest`. The test of `plan.md` section 4 stands as written, after `gradle properties sets the build's switches` and with no new import; the class has 16 tests. The class KDoc's first sentence names Gradle's retries of a failing …",
+              "hash": "be8844c23104"
+            }
+          },
+          {
+            "text": "The settings reached the build: a run printed 5 tries and a first wait of 2000 ms, and a server that answered 503 got 5 requests 2, 4, 8 and 16 seconds apart, 30.1 seconds in all, where a 404 got one.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain, on a fresh Gradle daemon for each command. The first five runs are of the committed tree exported to a scratch directory; the first compiled `build-logic` and the others reused its output. The last two resolve a plugin from a local server that answers every request with one status, in a small project of their own, with the two settings copied from the committed file. The times are of the whole command.",
+              "hash": "c5abfb9b91f3"
+            }
+          }
+        ]
       }
     },
     {
@@ -2201,9 +2694,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md §4",
         "link": "plan.md#4-regression-test"
-      },
-      "asBuilt": {
-        "state": "pending"
       },
       "options": [
         {
@@ -2259,6 +2749,33 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md §3 item 2, §4",
         "link": "plan.md#4-regression-test"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The test was added as planned, after `gradle properties sets the build's switches` and with no new import; it failed on the file as it was before (`expected: <5> but was: <null>`) and passed on the committed one, 16 tests in the class.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain, on a fresh Gradle daemon for each command. The first five runs are of the committed tree exported to a scratch directory; the first compiled `build-logic` and the others reused its output. The last two resolve a plugin from a local server that answers every request with one status, in a small project of their own, with the two settings copied from the committed file. The times are of the whole command.",
+              "hash": "c5abfb9b91f3"
+            }
+          },
+          {
+            "text": "The class KDoc's first sentence named Gradle's retries of a failing repository, its paragraph wrapped at 120 columns.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "`gradle.properties`. After the Dokka lines, a blank line, the six-line comment of `plan.md` section 3 item 1 and the two settings `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as the plan has them. The file has 38 lines, nine more than before. · `RootBuildFilesGatingTest`. The test of `plan.md` section 4 stands as written, after `gradle properties sets the build's switches` and with no new import; the class has 16 tests. The class KDoc's first sentence names Gradle's retries of a failing …",
+              "hash": "be8844c23104"
+            }
+          }
+        ]
       }
     },
     {
@@ -2275,9 +2792,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md §1, requirement 5",
         "link": "plan.md#1-requirements"
-      },
-      "asBuilt": {
-        "state": "pending"
       },
       "options": [
         {
@@ -2326,6 +2840,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "risks": [],
         "source": "plan.md §3 item 3",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The planned bullet was added at the end of the list under Continuous integration.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "`gradle.properties`. After the Dokka lines, a blank line, the six-line comment of `plan.md` section 3 item 1 and the two settings `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as the plan has them. The file has 38 lines, nine more than before. · `RootBuildFilesGatingTest`. The test of `plan.md` section 4 stands as written, after `gradle properties sets the build's switches` and with no new import; the class has 16 tests. The class KDoc's first sentence names Gradle's retries of a failing …",
+              "hash": "be8844c23104"
+            }
+          }
+        ]
       }
     },
     {
@@ -2342,9 +2872,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md §1, requirement 5",
         "link": "plan.md#1-requirements"
-      },
-      "asBuilt": {
-        "state": "pending"
       },
       "options": [
         {
@@ -2384,6 +2911,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "risks": [],
         "source": "plan.md §3 item 4",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "A `### Fixed` heading was added after the `### Added` list under `## [Unreleased]`, with the planned entry.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "`gradle.properties`. After the Dokka lines, a blank line, the six-line comment of `plan.md` section 3 item 1 and the two settings `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as the plan has them. The file has 38 lines, nine more than before. · `RootBuildFilesGatingTest`. The test of `plan.md` section 4 stands as written, after `gradle properties sets the build's switches` and with no new import; the class has 16 tests. The class KDoc's first sentence names Gradle's retries of a failing …",
+              "hash": "be8844c23104"
+            }
+          }
+        ]
       }
     },
     {
@@ -2400,9 +2943,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md §3",
         "link": "plan.md#3-fix"
-      },
-      "asBuilt": {
-        "state": "pending"
       },
       "options": [
         {
@@ -2438,6 +2978,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "defense": "The retry belongs to the request that fails, not to the whole build.",
         "source": "plan.md §3",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "Left as planned: `ci.yml` and `WorkflowsGatingTest` were not changed.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "`gradle.properties`. After the Dokka lines, a blank line, the six-line comment of `plan.md` section 3 item 1 and the two settings `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as the plan has them. The file has 38 lines, nine more than before. · `RootBuildFilesGatingTest`. The test of `plan.md` section 4 stands as written, after `gradle properties sets the build's switches` and with no new import; the class has 16 tests. The class KDoc's first sentence names Gradle's retries of a failing …",
+              "hash": "be8844c23104"
+            }
+          }
+        ]
       }
     },
     {
@@ -2455,9 +3011,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md §2",
         "link": "plan.md#2-root-cause"
-      },
-      "asBuilt": {
-        "state": "pending"
       },
       "options": [
         {
@@ -2503,6 +3056,33 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "defense": "The runs show the cache was not the cause: the same entry was restored by an attempt that failed and one that passed.",
         "source": "plan.md §2, §3",
         "link": "plan.md#2-root-cause"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "Not adopted: the change touched no cache input.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "`gradle.properties`. After the Dokka lines, a blank line, the six-line comment of `plan.md` section 3 item 1 and the two settings `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as the plan has them. The file has 38 lines, nine more than before. · `RootBuildFilesGatingTest`. The test of `plan.md` section 4 stands as written, after `gradle properties sets the build's switches` and with no new import; the class has 16 tests. The class KDoc's first sentence names Gradle's retries of a failing …",
+              "hash": "be8844c23104"
+            }
+          },
+          {
+            "text": "Not changed: the cache inputs, the repositories and the Dokka version.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "`gradle.properties`. After the Dokka lines, a blank line, the six-line comment of `plan.md` section 3 item 1 and the two settings `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as the plan has them. The file has 38 lines, nine more than before. · `RootBuildFilesGatingTest`. The test of `plan.md` section 4 stands as written, after `gradle properties sets the build's switches` and with no new import; the class has 16 tests. The class KDoc's first sentence names Gradle's retries of a failing …",
+              "hash": "be8844c23104"
+            }
+          }
+        ]
       }
     },
     {
@@ -2520,9 +3100,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md §5, risk 1",
         "link": "plan.md#5-risks"
-      },
-      "asBuilt": {
-        "state": "pending"
       },
       "options": [
         {
@@ -2551,16 +3128,32 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "defense": "A message that comes again with the retries in place says the retries were not what was missing; only then is the answer worth a step of its own.",
         "source": "plan.md §5, consequences.md §2",
         "link": "plan.md#5-risks"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "Not recorded in this change: the step that would record Maven Central's answer stayed a follow-up, open, applying only if the message recurs.",
+            "state": "as-planned",
+            "ref": "consequences.md#2-follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#2-follow-ups",
+              "heading": "2. Follow-ups",
+              "paragraph": "Record the answer if the message comes again. If a hosted job fails again with `Plugin [id: ...] was not found` after this change, the retries are not what was missing, and the next change records what Maven Central answered: a step `- if: failure()` in the failing job that asks it for the marker from the same runner and prints the status line and the CDN's headers, for example `curl --silent --show-error --head --max-time 20 https://repo.maven.apache.org/maven2/org/jetbrains/dokka/org.jetbrains.dokka.gradle.plugin/maven-metadata.xml`. `WorkflowsGatingTest` allows one `if:` form, `- if: …",
+              "hash": "406f1e5d0330"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "No published artifact changes and no version moves. Every Gradle build of the repository retries a failing repository request for up to 30 seconds where it retried for 3: a build that finds what it needs is unaffected, and one whose repository keeps failing waits longer, once. Whether the change covers the two failures is not established, as what Maven Central answered is on no log.",
     "release": {
       "bump": "none",
       "nothingPublished": true,
-      "note": "a `build:` change; no module's output differs"
+      "note": "committed as `fix:`; no module's output differs and both version lines stay at `1.0.0-SNAPSHOT`"
     },
     "none": null,
     "downstream": [
@@ -2593,7 +3186,99 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "api": [],
     "conversion": [],
     "source": "consequences.md",
-    "link": "consequences.md"
+    "link": "consequences.md",
+    "dump": {
+      "computed": {
+        "base": "007976c",
+        "merge": "47d90bf",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": false,
+          "before": {
+            "lines": 43,
+            "classes": 7,
+            "members": 22
+          },
+          "after": {
+            "lines": 43,
+            "classes": 7,
+            "members": 22
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    },
+    "changes": [
+      {
+        "what": "The change was committed as `fix:`, where the plan named `build:`; no version line moved and no published artifact differs.",
+        "why": "The commit took the type a small fix takes; the tree is the planned one and the type is the only difference.",
+        "when": "At the landing, from the reconciled documents",
+        "ref": "final-implementation.md#deviations"
+      }
+    ]
   },
   "tests": {
     "updated": "2026-12-20T16:48:30Z",
@@ -2644,7 +3329,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 </script>
 <!-- The plan's forms of the Source Tab, rendered from plan.md at every embed (plan/scripts/sourceviews.js). Do not edit here: re-embed. -->
 <script type="application/json" id="plandoc">
-{"v":1,"doc":"plan.md","forms":[{"form":"plain","label":"Plan","html":"\u003cdiv class=\"pdv pdv-form pdv-plain\" id=\"pdv-plain\" role=\"tabpanel\" aria-labelledby=\"pdv-tab-plain\" tabindex=\"-1\" hidden>\u003cdiv class=\"paper pdv-doc\">\n\u003ch1 id=\"pdv-p-plan-the-api-docs-job-and-a-plugin-version-that-no-cache-holds\">\u003ca class=\"anchor\" href=\"#pdv-p-plan-the-api-docs-job-and-a-plugin-version-that-no-cache-holds\" aria-label=\"Link to this section\">#\u003c/a>Plan: the API docs job and a plugin version that no cache holds\u003c/h1>\n\u003cul>\u003cli>\u003cstrong>Covers:\u003c/strong> [SpartanLaboratories/SpartanLabsBuildFramework#42][i42], &quot;CI's API docs job fails to resolve the Dokka 2.3.1 plugin from Maven Central&quot;. The version came with [#8][i8] ([PR #41][pr41]); the job is [#5][i5]'s.\u003c/li>\u003cli>\u003cstrong>Architecture:\u003c/strong> none. This is a fix to the repository's build settings and belongs to no unit of a design.\u003c/li>\u003cli>\u003cstrong>Branch:\u003c/strong> \u003ccode>fix/issue-42-api-docs-dokka-plugin-resolution\u003c/code>, cut from \u003ccode>main\u003c/code>. This plan document is committed with the work it describes.\u003c/li>\u003cli>\u003cstrong>What this plans:\u003c/strong> two Gradle settings in \u003ccode>gradle.properties\u003c/code> that make Gradle keep asking a repository that answers with a failure worth a retry for 30 seconds instead of 3, the gating test that keeps them, and the two paragraphs of prose that say what they cover.\u003c/li>\u003cli>\u003cstrong>Status:\u003c/strong> planning only. \u003cstrong>Target version:\u003c/strong> none moves; a \u003ccode>build:\u003c/code> change moves no version (R-150).\u003c/li>\u003c/ul>\n\u003ch2 id=\"pdv-p-1-requirements\">\u003ca class=\"anchor\" href=\"#pdv-p-1-requirements\" aria-label=\"Link to this section\">#\u003c/a>1. Requirements\u003c/h2>\n\u003col>\u003cli>\u003cstrong>A plugin version no cache holds does not fail the job on a short fault.\u003c/strong> A hosted job that requests the marker of a plugin version for the first time, as the Dokka bump did, does not fail because Maven Central's first answers were a failure that Gradle retries (a server error, a request timeout, &quot;too many requests&quot;, a dropped connection) and that clears within 30 seconds.\u003c/li>\u003cli>\u003cstrong>The patience is the repository's.\u003c/strong> Gradle retries a failing repository request 5 times, the first wait being 2 seconds and each next wait twice the last (2, 4, 8 and 16 seconds, 30 in all), in every Gradle build of this repository: the three CI jobs and a developer's machine alike. The answers Gradle never retries (401, 403, 404, an unknown host, a TLS error) are not changed.\u003c/li>\u003cli>\u003cstrong>Nothing else moves.\u003c/strong> \u003ccode>ci.yml\u003c/code>, the cache inputs, the repositories (Maven Central alone) and the Dokka version stay as they are.\u003c/li>\u003cli>\u003cstrong>The settings are kept.\u003c/strong> A gating test fails when either setting is missing or has another value.\u003c/li>\u003cli>\u003cstrong>The prose is current.\u003c/strong> \u003ccode>CONTRIBUTING.md\u003c/code> says what \u003ccode>Plugin [id: ...] was not found\u003c/code> on a hosted run can mean, and \u003ccode>CHANGELOG.md\u003c/code> has the entry under \u003ccode>## [Unreleased]\u003c/code>.\u003c/li>\u003c/ol>\n\u003ch2 id=\"pdv-p-2-root-cause\">\u003ca class=\"anchor\" href=\"#pdv-p-2-root-cause\" aria-label=\"Link to this section\">#\u003c/a>2. Root cause\u003c/h2>\n\u003cp>\u003cstrong>Where it fails.\u003c/strong> \u003ccode>build.gradle.kts:5-11\u003c/code>, the root project's \u003ccode>plugins { ... alias(libs.plugins.dokka) }\u003c/code>. While it\nconfigures the build, before any task runs, Gradle requests the marker\n\u003ccode>org.jetbrains.dokka:org.jetbrains.dokka.gradle.plugin:2.3.1\u003c/code> from the one plugin repository that\n\u003ccode>settings.gradle.kts:5-8\u003c/code> names, \u003ccode>mavenCentral()\u003c/code>. A marker that a restored cache holds costs no request, so the request\nis made on the first build of a plugin version, as in a version bump.\u003c/p>\n\u003cp>\u003cstrong>What it is.\u003c/strong> One request, and a first answer that is not a success ends the build:\u003c/p>\n\u003cul>\u003cli>Gradle reports every failure of that request, of any status or kind, as \u003ccode>Plugin [id: ...] was not found ... (could not resolve plugin artifact ...)\u003c/code>, and keeps the cause out of the message. The check is true only when the lenient artifact view of the marker has no failure (\u003ccode>ArtifactRepositoriesPluginResolver.java:179-187\u003c/code>, the message at \u003ccode>:72\u003c/code>, Gradle 9.7.1). Measured against a local server that answered every request with one status, 404, 403 and 503 gave the same message and a stack trace with no cause; the failed CI jobs ran with \u003ccode>--stacktrace\u003c/code> and show none either.\u003c/li>\u003cli>Gradle retries a request only for the answers it holds to be transient (5xx, 408, 429, a dropped, reset or timed-out connection), 3 tries in all with waits of 1 and 2 seconds, and never for 401 and 403 (\u003ccode>ErrorHandlingModuleComponentRepository.java:130\u003c/code> and \u003ccode>:264-269\u003c/code>; \u003ccode>NetworkingIssueVerifier.java:42-67\u003c/code> and \u003ccode>:69-86\u003c/code>). A fault that outlasts those 3 seconds is final.\u003c/li>\u003cli>\u003ccode>gradle.properties:1-29\u003c/code> leaves both numbers at Gradle's defaults. What the repository controls is how long the request is retried, and that is 3 seconds.\u003c/li>\u003c/ul>\n\u003cp>\u003cstrong>What does not explain it.\u003c/strong> The docs job's three attempts on the commit that bumped Dokka restored the same cache\nentry, written on \u003ccode>main\u003c/code> on 2026-12-14 while Dokka was 2.3.0, and ended failed, passed, failed (table below). The two\nattempts of the pull request only read the cache (\u003ccode>cache-read-only\u003c/code>), and no run that could write to it had requested\n2.3.1 before the failed run on \u003ccode>main\u003c/code>, so no restored entry held anything about that version, neither the marker nor a\nrecord of its absence. The build and plugin-test jobs of the same runs restored equivalent entries and fetched the same\nmarker without trouble. The marker exists on Maven Central (\u003ccode>200\u003c/code> on 2026-12-20, \u003ccode>Last-Modified\u003c/code> 2026-12-08). A cache\nkey that follows \u003ccode>gradle/libs.versions.toml\u003c/code>, a cache cleanup or \u003ccode>--refresh-dependencies\u003c/code> would therefore have changed\nnothing in these runs, and a cold cache turns every dependency into a request, which is the thing that fails.\u003c/p>\n\u003cdiv class=\"tbl\">\u003ctable>\u003cthead>\u003ctr>\u003cth>Docs job\u003c/th>\u003cth>Runner (log header)\u003c/th>\u003cth>Cache\u003c/th>\u003cth>Result\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003ctd>[49109568214][run-13], 2026-12-13, \u003ccode>feat/issue-5-ci\u003c/code>\u003c/td>\u003ctd>AWS us-west-2\u003c/td>\u003ctd>none\u003c/td>\u003ctd>passed, all of it fetched\u003c/td>\u003c/tr>\u003ctr>\u003ctd>49227665005, 2026-12-14\u003c/td>\u003ctd>AWS us-west-2\u003c/td>\u003ctd>restored\u003c/td>\u003ctd>passed\u003c/td>\u003c/tr>\u003ctr>\u003ctd>[49538282225][run-pr], 2026-12-15, [PR #41][pr41], attempt 1\u003c/td>\u003ctd>AWS us-west-2\u003c/td>\u003ctd>restored, read only\u003c/td>\u003ctd>failed in 15 s\u003c/td>\u003c/tr>\u003ctr>\u003ctd>the same run, attempt 2\u003c/td>\u003ctd>Azure eastus2\u003c/td>\u003ctd>restored, read only\u003c/td>\u003ctd>passed\u003c/td>\u003c/tr>\u003ctr>\u003ctd>[49540466173][run-main], push to \u003ccode>main\u003c/code>, 2026-12-15\u003c/td>\u003ctd>AWS us-west-2\u003c/td>\u003ctd>restored, read and write\u003c/td>\u003ctd>failed in 17 s\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\n\u003cp>Both failures were on AWS us-west-2 runners and the other attempt, on Azure, passed, yet an AWS us-west-2 job with an\nempty cache fetched everything it needed two days earlier, so the region is not blocked as such: the fault was\nintermittent or tied to a path or an hour. The answer the failed requests got is on no log, so which kind of failure it\nwas is not known (Risks, 1).\u003c/p>\n\u003ch2 id=\"pdv-p-3-fix\">\u003ca class=\"anchor\" href=\"#pdv-p-3-fix\" aria-label=\"Link to this section\">#\u003c/a>3. Fix\u003c/h2>\n\u003col>\u003cli>\u003cp>\u003cstrong>\u003ccode>gradle.properties\u003c/code>.\u003c/strong> After the Dokka lines (line 29), a blank line and:\u003c/p>\u003cpre>\u003ccode class=\"lang-properties\"># How long Gradle keeps asking a repository that answers with a failure worth a retry: a server error (5xx), a\n# request timeout or &quot;too many requests&quot; (408, 429), a dropped connection. Gradle's defaults are 3 tries from 1 s,\n# doubled at each retry: 3 s in all. These are 5 tries from 2 s: 2, 4, 8 and 16 s. A build that needs a plugin\n# version no cache holds makes one such request, and Gradle reports its failure, of any kind, as &quot;Plugin [id: ...]\n# was not found&quot;. Gradle never retries 401, 403, 404, an unknown host or a TLS error, so these settings do not\n# change them. Both names are Gradle's internal ones: check that they still act when the wrapper moves.\nsystemProp.org.gradle.internal.repository.max.tentatives=5\nsystemProp.org.gradle.internal.repository.initial.backoff=2000\u003c/code>\u003c/pre>\u003c/li>\u003c/ol>\n\u003col start=\"2\">\u003cli>\u003cstrong>\u003ccode>build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt\u003c/code>.\u003c/strong> The class KDoc's first sentence (line 24) gains the new subject: &quot;\u003ccode>gradle.properties\u003c/code> declares the group, the two version lines, the build's switches and Gradle's retries of a failing repository;&quot;. In the region \u003ccode>gradle.properties and the wrapper\u003c/code>, after \u003ccode>gradle properties sets the build's switches\u003c/code>, the test of section 4. No import is added.\u003c/li>\u003cli>\u003cstrong>\u003ccode>CONTRIBUTING.md\u003c/code>.\u003c/strong> One bullet ends the list under &quot;Continuous integration&quot;: &quot;\u003cstrong>\u003ccode>Plugin [id: ...] was not found\u003c/code> on a hosted run is not always a missing plugin.\u003c/strong> Gradle reports any failed request for a plugin's marker that way and hides the cause, a 403 or a dropped connection among them. \u003ccode>gradle.properties\u003c/code> makes Gradle retry the answers worth a retry for up to 30 seconds. If the message still comes, check that the version is on Maven Central, then re-run the job once.&quot;\u003c/li>\u003cli>\u003cstrong>\u003ccode>CHANGELOG.md\u003c/code>.\u003c/strong> Under \u003ccode>## [Unreleased]\u003c/code>, after \u003ccode>### Added\u003c/code>, a \u003ccode>### Fixed\u003c/code> heading with the entry: &quot;The \u003ccode>API docs (Dokka)\u003c/code> job no longer fails on the first request for a plugin version that no cache holds when Maven Central answers it with a failure that clears within 30 seconds: \u003ccode>gradle.properties\u003c/code> sets Gradle's retries of a failing repository to 5 tries from 2 seconds, where they were 3 from 1.&quot;\u003c/li>\u003c/ol>\n\u003cp>Not changed, on purpose: \u003ccode>ci.yml\u003c/code> and \u003ccode>WorkflowsGatingTest\u003c/code> (a retry of the Gradle step would re-run a build that fails\nfor a real reason, and the test allows one \u003ccode>./gradlew\u003c/code> command per job and no \u003ccode>continue-on-error\u003c/code>); the cache inputs;\nthe Dokka version; the repositories (the Gradle Plugin Portal stays unnamed, as \u003ccode>RootBuildFilesGatingTest\u003c/code> requires);\nthe README (no command, module or build step changes).\u003c/p>\n\u003ch2 id=\"pdv-p-4-regression-test\">\u003ca class=\"anchor\" href=\"#pdv-p-4-regression-test\" aria-label=\"Link to this section\">#\u003c/a>4. Regression test\u003c/h2>\n\u003cul>\u003cli>\u003cp>\u003cstrong>Set, package, path:\u003c/strong> gating, \u003ccode>com.spartanlabs.testing.gating.buildlogic\u003c/code>,\u003c/p>\u003cp>\u003ccode>build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt\u003c/code>.\u003c/p>\n\u003cpre>\u003ccode class=\"lang-kotlin\">@JUnitTest\nfun `gradle properties widens Gradle's retries of a failing repository`() {\n  val properties = properties(&quot;gradle.properties&quot;)\n\n  assertEquals(&quot;5&quot;, properties.getProperty(&quot;systemProp.org.gradle.internal.repository.max.tentatives&quot;))\n  assertEquals(&quot;2000&quot;, properties.getProperty(&quot;systemProp.org.gradle.internal.repository.initial.backoff&quot;))\n}\u003c/code>\u003c/pre>\u003c/li>\u003c/ul>\n\u003cul>\u003cli>\u003cstrong>Fails today, passes after:\u003c/strong> the first assertion. \u003ccode>Properties.getProperty\u003c/code> returns \u003ccode>null\u003c/code> for a key the file does not hold, so the assertion fails now (\u003ccode>&quot;5&quot;\u003c/code> expected, \u003ccode>null\u003c/code> found) and holds once section 3 item 1 is in.\u003c/li>\u003cli>\u003cstrong>Run:\u003c/strong> \u003ccode>./gradlew :build-logic:gatingTest --tests &quot;com.spartanlabs.testing.gating.buildlogic.RootBuildFilesGatingTest&quot;\u003c/code>. The rest of the gating set and the other modules' tests do not exercise the change.\u003c/li>\u003cli>\u003cstrong>What it does not prove.\u003c/strong> A test cannot make Maven Central fail, so the effect of the two settings was measured instead: Gradle 9.7.1 resolving \u003ccode>plugins { id(&quot;org.jetbrains.dokka&quot;) version &quot;2.3.1&quot; }\u003c/code> from a local HTTP server that answers every request with one status. With the defaults a 503 got 3 \u003ccode>HEAD\u003c/code> requests, 1 and 2 seconds apart. With the two settings, tried with a first wait of 500 ms, a 503 got 5, 0.5, 1, 2 and 4 seconds apart, and a 429 got 5; the first wait only scales the others. A 403 and a 404 each got one request and were not retried. Whether the hosted runs pass is the only proof that the fault is covered, and one pass is not that (Risks, 2).\u003c/li>\u003c/ul>\n\u003ch2 id=\"pdv-p-5-risks\">\u003ca class=\"anchor\" href=\"#pdv-p-5-risks\" aria-label=\"Link to this section\">#\u003c/a>5. Risks\u003c/h2>\n\u003col>\u003cli>\u003cstrong>Coverage.\u003c/strong> The settings help only with answers Gradle retries. The kind of the two failed requests is on no log, so it is an assumption that they were of a kind it retries: had they been a 403, a 404, an unknown host or a TLS error, a job can still fail on its first try and the re-run is the recovery, as before. \u003ccode>consequences.md\u003c/code> holds the step that would record the kind.\u003c/li>\u003cli>\u003cstrong>A pass proves little.\u003c/strong> The fault is intermittent: the second attempt on the same commit passed without the settings. A pass of the pull request's own run does not show that the settings work; only the runs that follow it, over time, can.\u003c/li>\u003cli>\u003cstrong>Gradle's internals.\u003c/strong> The two names are Gradle-internal and undocumented, read at \u003ccode>ErrorHandlingModuleComponentRepository.java:130\u003c/code> in 9.7.1. A new wrapper can rename or drop them, and the gating test would still pass. \u003ccode>RootBuildFilesGatingTest\u003c/code> names the wrapper's version, so a wrapper change meets the same file: repeat the measurement of section 4 then.\u003c/li>\u003cli>\u003cstrong>Cost.\u003c/strong> A request that keeps failing now takes up to 30 seconds to fail instead of 3. After its last try Gradle treats the repository as unavailable for the rest of the build (\u003ccode>ErrorHandlingModuleComponentRepository.java:269\u003c/code>, \u003ccode>ConnectionFailureRepositoryDisabler.java:49-63\u003c/code>), so the wait is paid once per build. The settings reach every Gradle build of the repository, a developer's included; a build that finds what it needs is unaffected.\u003c/li>\u003cli>\u003cstrong>\u003ccode>main\u003c/code> may stay red for another reason.\u003c/strong> The failed run on \u003ccode>main\u003c/code> also failed its \u003ccode>Plugin tests (TestKit)\u003c/code> job: \u003ccode>BuildFeaturesIntegrationTest\u003c/code> &quot;a build that does not upload to Maven Central creates neither task of the upload()&quot; failed at \u003ccode>BuildFeaturesIntegrationTest.kt:101\u003c/code>, and passed on the same code in the pull request's run. The nested build had succeeded and resolved Dokka, so it is no resolution failure. It is out of this fix's reach and is recorded in \u003ccode>consequences.md\u003c/code>.\u003c/li>\u003c/ol>\n\u003ch2 id=\"pdv-p-6-version-control\">\u003ca class=\"anchor\" href=\"#pdv-p-6-version-control\" aria-label=\"Link to this section\">#\u003c/a>6. Version control\u003c/h2>\n\u003cul>\u003cli>\u003cstrong>Branch:\u003c/strong> \u003ccode>fix/issue-42-api-docs-dokka-plugin-resolution\u003c/code>, cut from \u003ccode>main\u003c/code>.\u003c/li>\u003cli>\u003cstrong>One \u003ccode>build:\u003c/code> change.\u003c/strong> \u003ccode>gradle.properties\u003c/code>, the gating test, \u003ccode>CONTRIBUTING.md\u003c/code> and \u003ccode>CHANGELOG.md\u003c/code> land together with this folder's \u003ccode>plan.md\u003c/code> and \u003ccode>consequences.md\u003c/code>. The type moves no version, because no published artifact differs (R-150); the branch's \u003ccode>fix/\u003c/code> prefix names the issue's kind, not the commit's type.\u003c/li>\u003cli>\u003cstrong>Kept out of it:\u003c/strong> the generated board files, \u003ccode>docs/plans/board.js\u003c/code>, \u003ccode>docs/plans/board.json\u003c/code>, \u003ccode>docs/plans/index.html\u003c/code> and this folder's \u003ccode>dashboard.html\u003c/code>, \u003ccode>plan.js\u003c/code> and \u003ccode>plan.json\u003c/code>, which the boards' own commits carry.\u003c/li>\u003c/ul>\n\u003cp>[i42]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/42\n[i8]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8\n[i5]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/5\n[pr41]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/pull/41\n[run-13]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/actions/runs/49109568214\n[run-pr]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/actions/runs/49538282225\n[run-main]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/actions/runs/49540466173\u003c/p>\n\u003c/div>\u003c/div>"}]}
+{"v":1,"doc":"plan.md","forms":[{"form":"plain","label":"Plan","html":"\u003cdiv class=\"pdv pdv-form pdv-plain\" id=\"pdv-plain\" role=\"tabpanel\" aria-labelledby=\"pdv-tab-plain\" tabindex=\"-1\" hidden>\u003cdiv class=\"paper pdv-doc\">\n\u003ch1 id=\"pdv-p-plan-the-api-docs-job-and-a-plugin-version-that-no-cache-holds\">\u003ca class=\"anchor\" href=\"#pdv-p-plan-the-api-docs-job-and-a-plugin-version-that-no-cache-holds\" aria-label=\"Link to this section\">#\u003c/a>Plan: the API docs job and a plugin version that no cache holds\u003c/h1>\n\u003cul>\u003cli>\u003cstrong>Covers:\u003c/strong> [SpartanLaboratories/SpartanLabsBuildFramework#42][i42], &quot;CI's API docs job fails to resolve the Dokka 2.3.1 plugin from Maven Central&quot;. The version came with [#8][i8] ([PR #41][pr41]); the job is [#5][i5]'s.\u003c/li>\u003cli>\u003cstrong>Architecture:\u003c/strong> none. This is a fix to the repository's build settings and belongs to no unit of a design.\u003c/li>\u003cli>\u003cstrong>Branch:\u003c/strong> \u003ccode>fix/issue-42-api-docs-dokka-plugin-resolution\u003c/code>, cut from \u003ccode>main\u003c/code>. This plan document is committed with the work it describes.\u003c/li>\u003cli>\u003cstrong>What this plans:\u003c/strong> two Gradle settings in \u003ccode>gradle.properties\u003c/code> that make Gradle keep asking a repository that answers with a failure worth a retry for 30 seconds instead of 3, the gating test that keeps them, and the two paragraphs of prose that say what they cover.\u003c/li>\u003cli>\u003cstrong>Status:\u003c/strong> planning only. \u003cstrong>Target version:\u003c/strong> none moves; a \u003ccode>build:\u003c/code> change moves no version (R-150).\u003c/li>\u003c/ul>\n\u003ch2 id=\"pdv-p-1-requirements\">\u003ca class=\"anchor\" href=\"#pdv-p-1-requirements\" aria-label=\"Link to this section\">#\u003c/a>1. Requirements\u003c/h2>\n\u003col>\u003cli>\u003cstrong>A plugin version no cache holds does not fail the job on a short fault.\u003c/strong> A hosted job that requests the marker of a plugin version for the first time, as the Dokka bump did, does not fail because Maven Central's first answers were a failure that Gradle retries (a server error, a request timeout, &quot;too many requests&quot;, a dropped connection) and that clears within 30 seconds.\u003c/li>\u003cli>\u003cstrong>The patience is the repository's.\u003c/strong> Gradle retries a failing repository request 5 times, the first wait being 2 seconds and each next wait twice the last (2, 4, 8 and 16 seconds, 30 in all), in every Gradle build of this repository: the three CI jobs and a developer's machine alike. The answers Gradle never retries (401, 403, 404, an unknown host, a TLS error) are not changed.\u003c/li>\u003cli>\u003cstrong>Nothing else moves.\u003c/strong> \u003ccode>ci.yml\u003c/code>, the cache inputs, the repositories (Maven Central alone) and the Dokka version stay as they are.\u003c/li>\u003cli>\u003cstrong>The settings are kept.\u003c/strong> A gating test fails when either setting is missing or has another value.\u003c/li>\u003cli>\u003cstrong>The prose is current.\u003c/strong> \u003ccode>CONTRIBUTING.md\u003c/code> says what \u003ccode>Plugin [id: ...] was not found\u003c/code> on a hosted run can mean, and \u003ccode>CHANGELOG.md\u003c/code> has the entry under \u003ccode>## [Unreleased]\u003c/code>.\u003c/li>\u003c/ol>\n\u003ch2 id=\"pdv-p-2-root-cause\">\u003ca class=\"anchor\" href=\"#pdv-p-2-root-cause\" aria-label=\"Link to this section\">#\u003c/a>2. Root cause\u003c/h2>\n\u003cp>\u003cstrong>Where it fails.\u003c/strong> \u003ccode>build.gradle.kts:5-11\u003c/code>, the root project's \u003ccode>plugins { ... alias(libs.plugins.dokka) }\u003c/code>. While it\nconfigures the build, before any task runs, Gradle requests the marker\n\u003ccode>org.jetbrains.dokka:org.jetbrains.dokka.gradle.plugin:2.3.1\u003c/code> from the one plugin repository that\n\u003ccode>settings.gradle.kts:5-8\u003c/code> names, \u003ccode>mavenCentral()\u003c/code>. A marker that a restored cache holds costs no request, so the request\nis made on the first build of a plugin version, as in a version bump.\u003c/p>\n\u003cp>\u003cstrong>What it is.\u003c/strong> One request, and a first answer that is not a success ends the build:\u003c/p>\n\u003cul>\u003cli>Gradle reports every failure of that request, of any status or kind, as \u003ccode>Plugin [id: ...] was not found ... (could not resolve plugin artifact ...)\u003c/code>, and keeps the cause out of the message. The check is true only when the lenient artifact view of the marker has no failure (\u003ccode>ArtifactRepositoriesPluginResolver.java:179-187\u003c/code>, the message at \u003ccode>:72\u003c/code>, Gradle 9.7.1). Measured against a local server that answered every request with one status, 404, 403 and 503 gave the same message and a stack trace with no cause; the failed CI jobs ran with \u003ccode>--stacktrace\u003c/code> and show none either.\u003c/li>\u003cli>Gradle retries a request only for the answers it holds to be transient (5xx, 408, 429, a dropped, reset or timed-out connection), 3 tries in all with waits of 1 and 2 seconds, and never for 401 and 403 (\u003ccode>ErrorHandlingModuleComponentRepository.java:130\u003c/code> and \u003ccode>:264-269\u003c/code>; \u003ccode>NetworkingIssueVerifier.java:42-67\u003c/code> and \u003ccode>:69-86\u003c/code>). A fault that outlasts those 3 seconds is final.\u003c/li>\u003cli>\u003ccode>gradle.properties:1-29\u003c/code> leaves both numbers at Gradle's defaults. What the repository controls is how long the request is retried, and that is 3 seconds.\u003c/li>\u003c/ul>\n\u003cp>\u003cstrong>What does not explain it.\u003c/strong> The docs job's three attempts on the commit that bumped Dokka restored the same cache\nentry, written on \u003ccode>main\u003c/code> on 2026-12-14 while Dokka was 2.3.0, and ended failed, passed, failed (table below). The two\nattempts of the pull request only read the cache (\u003ccode>cache-read-only\u003c/code>), and no run that could write to it had requested\n2.3.1 before the failed run on \u003ccode>main\u003c/code>, so no restored entry held anything about that version, neither the marker nor a\nrecord of its absence. The build and plugin-test jobs of the same runs restored equivalent entries and fetched the same\nmarker without trouble. The marker exists on Maven Central (\u003ccode>200\u003c/code> on 2026-12-20, \u003ccode>Last-Modified\u003c/code> 2026-12-08). A cache\nkey that follows \u003ccode>gradle/libs.versions.toml\u003c/code>, a cache cleanup or \u003ccode>--refresh-dependencies\u003c/code> would therefore have changed\nnothing in these runs, and a cold cache turns every dependency into a request, which is the thing that fails.\u003c/p>\n\u003cdiv class=\"tbl\">\u003ctable>\u003cthead>\u003ctr>\u003cth>Docs job\u003c/th>\u003cth>Runner (log header)\u003c/th>\u003cth>Cache\u003c/th>\u003cth>Result\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003ctd>[49109568214][run-13], 2026-12-13, \u003ccode>feat/issue-5-ci\u003c/code>\u003c/td>\u003ctd>AWS us-west-2\u003c/td>\u003ctd>none\u003c/td>\u003ctd>passed, all of it fetched\u003c/td>\u003c/tr>\u003ctr>\u003ctd>49227665005, 2026-12-14\u003c/td>\u003ctd>AWS us-west-2\u003c/td>\u003ctd>restored\u003c/td>\u003ctd>passed\u003c/td>\u003c/tr>\u003ctr>\u003ctd>[49538282225][run-pr], 2026-12-15, [PR #41][pr41], attempt 1\u003c/td>\u003ctd>AWS us-west-2\u003c/td>\u003ctd>restored, read only\u003c/td>\u003ctd>failed in 15 s\u003c/td>\u003c/tr>\u003ctr>\u003ctd>the same run, attempt 2\u003c/td>\u003ctd>Azure eastus2\u003c/td>\u003ctd>restored, read only\u003c/td>\u003ctd>passed\u003c/td>\u003c/tr>\u003ctr>\u003ctd>[49540466173][run-main], push to \u003ccode>main\u003c/code>, 2026-12-15\u003c/td>\u003ctd>AWS us-west-2\u003c/td>\u003ctd>restored, read and write\u003c/td>\u003ctd>failed in 17 s\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\n\u003cp>Both failures were on AWS us-west-2 runners and the other attempt, on Azure, passed, yet an AWS us-west-2 job with an\nempty cache fetched everything it needed two days earlier, so the region is not blocked as such: the fault was\nintermittent or tied to a path or an hour. The answer the failed requests got is on no log, so which kind of failure it\nwas is not known (Risks, 1).\u003c/p>\n\u003ch2 id=\"pdv-p-3-fix\">\u003ca class=\"anchor\" href=\"#pdv-p-3-fix\" aria-label=\"Link to this section\">#\u003c/a>3. Fix\u003c/h2>\n\u003col>\u003cli>\u003cp>\u003cstrong>\u003ccode>gradle.properties\u003c/code>.\u003c/strong> After the Dokka lines (line 29), a blank line and:\u003c/p>\u003cpre>\u003ccode class=\"lang-properties\"># How long Gradle keeps asking a repository that answers with a failure worth a retry: a server error (5xx), a\n# request timeout or &quot;too many requests&quot; (408, 429), a dropped connection. Gradle's defaults are 3 tries from 1 s,\n# doubled at each retry: 3 s in all. These are 5 tries from 2 s: 2, 4, 8 and 16 s. A build that needs a plugin\n# version no cache holds makes one such request, and Gradle reports its failure, of any kind, as &quot;Plugin [id: ...]\n# was not found&quot;. Gradle never retries 401, 403, 404, an unknown host or a TLS error, so these settings do not\n# change them. Both names are Gradle's internal ones: check that they still act when the wrapper moves.\nsystemProp.org.gradle.internal.repository.max.tentatives=5\nsystemProp.org.gradle.internal.repository.initial.backoff=2000\u003c/code>\u003c/pre>\u003c/li>\u003c/ol>\n\u003col start=\"2\">\u003cli>\u003cstrong>\u003ccode>build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt\u003c/code>.\u003c/strong> The class KDoc's first sentence (line 24) gains the new subject: &quot;\u003ccode>gradle.properties\u003c/code> declares the group, the two version lines, the build's switches and Gradle's retries of a failing repository;&quot;. In the region \u003ccode>gradle.properties and the wrapper\u003c/code>, after \u003ccode>gradle properties sets the build's switches\u003c/code>, the test of section 4. No import is added.\u003c/li>\u003cli>\u003cstrong>\u003ccode>CONTRIBUTING.md\u003c/code>.\u003c/strong> One bullet ends the list under &quot;Continuous integration&quot;: &quot;\u003cstrong>\u003ccode>Plugin [id: ...] was not found\u003c/code> on a hosted run is not always a missing plugin.\u003c/strong> Gradle reports any failed request for a plugin's marker that way and hides the cause, a 403 or a dropped connection among them. \u003ccode>gradle.properties\u003c/code> makes Gradle retry the answers worth a retry for up to 30 seconds. If the message still comes, check that the version is on Maven Central, then re-run the job once.&quot;\u003c/li>\u003cli>\u003cstrong>\u003ccode>CHANGELOG.md\u003c/code>.\u003c/strong> Under \u003ccode>## [Unreleased]\u003c/code>, after \u003ccode>### Added\u003c/code>, a \u003ccode>### Fixed\u003c/code> heading with the entry: &quot;The \u003ccode>API docs (Dokka)\u003c/code> job no longer fails on the first request for a plugin version that no cache holds when Maven Central answers it with a failure that clears within 30 seconds: \u003ccode>gradle.properties\u003c/code> sets Gradle's retries of a failing repository to 5 tries from 2 seconds, where they were 3 from 1.&quot;\u003c/li>\u003c/ol>\n\u003cp>Not changed, on purpose: \u003ccode>ci.yml\u003c/code> and \u003ccode>WorkflowsGatingTest\u003c/code> (a retry of the Gradle step would re-run a build that fails\nfor a real reason, and the test allows one \u003ccode>./gradlew\u003c/code> command per job and no \u003ccode>continue-on-error\u003c/code>); the cache inputs;\nthe Dokka version; the repositories (the Gradle Plugin Portal stays unnamed, as \u003ccode>RootBuildFilesGatingTest\u003c/code> requires);\nthe README (no command, module or build step changes).\u003c/p>\n\u003ch2 id=\"pdv-p-4-regression-test\">\u003ca class=\"anchor\" href=\"#pdv-p-4-regression-test\" aria-label=\"Link to this section\">#\u003c/a>4. Regression test\u003c/h2>\n\u003cul>\u003cli>\u003cp>\u003cstrong>Set, package, path:\u003c/strong> gating, \u003ccode>com.spartanlabs.testing.gating.buildlogic\u003c/code>,\u003c/p>\u003cp>\u003ccode>build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt\u003c/code>.\u003c/p>\n\u003cpre>\u003ccode class=\"lang-kotlin\">@JUnitTest\nfun `gradle properties widens Gradle's retries of a failing repository`() {\n  val properties = properties(&quot;gradle.properties&quot;)\n\n  assertEquals(&quot;5&quot;, properties.getProperty(&quot;systemProp.org.gradle.internal.repository.max.tentatives&quot;))\n  assertEquals(&quot;2000&quot;, properties.getProperty(&quot;systemProp.org.gradle.internal.repository.initial.backoff&quot;))\n}\u003c/code>\u003c/pre>\u003c/li>\u003c/ul>\n\u003cul>\u003cli>\u003cstrong>Fails today, passes after:\u003c/strong> the first assertion. \u003ccode>Properties.getProperty\u003c/code> returns \u003ccode>null\u003c/code> for a key the file does not hold, so the assertion fails now (\u003ccode>&quot;5&quot;\u003c/code> expected, \u003ccode>null\u003c/code> found) and holds once section 3 item 1 is in.\u003c/li>\u003cli>\u003cstrong>Run:\u003c/strong> \u003ccode>./gradlew :build-logic:gatingTest --tests &quot;com.spartanlabs.testing.gating.buildlogic.RootBuildFilesGatingTest&quot;\u003c/code>. The rest of the gating set and the other modules' tests do not exercise the change.\u003c/li>\u003cli>\u003cstrong>What it does not prove.\u003c/strong> A test cannot make Maven Central fail, so the effect of the two settings was measured instead: Gradle 9.7.1 resolving \u003ccode>plugins { id(&quot;org.jetbrains.dokka&quot;) version &quot;2.3.1&quot; }\u003c/code> from a local HTTP server that answers every request with one status. With the defaults a 503 got 3 \u003ccode>HEAD\u003c/code> requests, 1 and 2 seconds apart. With the two settings, tried with a first wait of 500 ms, a 503 got 5, 0.5, 1, 2 and 4 seconds apart, and a 429 got 5; the first wait only scales the others. A 403 and a 404 each got one request and were not retried. Whether the hosted runs pass is the only proof that the fault is covered, and one pass is not that (Risks, 2).\u003c/li>\u003c/ul>\n\u003ch2 id=\"pdv-p-5-risks\">\u003ca class=\"anchor\" href=\"#pdv-p-5-risks\" aria-label=\"Link to this section\">#\u003c/a>5. Risks\u003c/h2>\n\u003col>\u003cli>\u003cstrong>Coverage.\u003c/strong> The settings help only with answers Gradle retries. The kind of the two failed requests is on no log, so it is an assumption that they were of a kind it retries: had they been a 403, a 404, an unknown host or a TLS error, a job can still fail on its first try and the re-run is the recovery, as before. \u003ccode>consequences.md\u003c/code> holds the step that would record the kind.\u003c/li>\u003cli>\u003cstrong>A pass proves little.\u003c/strong> The fault is intermittent: the second attempt on the same commit passed without the settings. A pass of the pull request's own run does not show that the settings work; only the runs that follow it, over time, can.\u003c/li>\u003cli>\u003cstrong>Gradle's internals.\u003c/strong> The two names are Gradle-internal and undocumented, read at \u003ccode>ErrorHandlingModuleComponentRepository.java:130\u003c/code> in 9.7.1. A new wrapper can rename or drop them, and the gating test would still pass. \u003ccode>RootBuildFilesGatingTest\u003c/code> names the wrapper's version, so a wrapper change meets the same file: repeat the measurement of section 4 then.\u003c/li>\u003cli>\u003cstrong>Cost.\u003c/strong> A request that keeps failing now takes up to 30 seconds to fail instead of 3. After its last try Gradle treats the repository as unavailable for the rest of the build (\u003ccode>ErrorHandlingModuleComponentRepository.java:269\u003c/code>, \u003ccode>ConnectionFailureRepositoryDisabler.java:49-63\u003c/code>), so the wait is paid once per build. The settings reach every Gradle build of the repository, a developer's included; a build that finds what it needs is unaffected.\u003c/li>\u003cli>\u003cstrong>\u003ccode>main\u003c/code> may stay red for another reason.\u003c/strong> The failed run on \u003ccode>main\u003c/code> also failed its \u003ccode>Plugin tests (TestKit)\u003c/code> job: \u003ccode>BuildFeaturesIntegrationTest\u003c/code> &quot;a build that does not upload to Maven Central creates neither task of the upload()&quot; failed at \u003ccode>BuildFeaturesIntegrationTest.kt:101\u003c/code>, and passed on the same code in the pull request's run. The nested build had succeeded and resolved Dokka, so it is no resolution failure. It is out of this fix's reach and is recorded in \u003ccode>consequences.md\u003c/code>.\u003c/li>\u003c/ol>\n\u003ch2 id=\"pdv-p-6-version-control\">\u003ca class=\"anchor\" href=\"#pdv-p-6-version-control\" aria-label=\"Link to this section\">#\u003c/a>6. Version control\u003c/h2>\n\u003cul>\u003cli>\u003cstrong>Branch:\u003c/strong> \u003ccode>fix/issue-42-api-docs-dokka-plugin-resolution\u003c/code>, cut from \u003ccode>main\u003c/code>.\u003c/li>\u003cli>\u003cstrong>One \u003ccode>build:\u003c/code> change.\u003c/strong> \u003ccode>gradle.properties\u003c/code>, the gating test, \u003ccode>CONTRIBUTING.md\u003c/code> and \u003ccode>CHANGELOG.md\u003c/code> land together with this folder's \u003ccode>plan.md\u003c/code> and \u003ccode>consequences.md\u003c/code>. The type moves no version, because no published artifact differs (R-150); the branch's \u003ccode>fix/\u003c/code> prefix names the issue's kind, not the commit's type.\u003c/li>\u003cli>\u003cstrong>Kept out of it:\u003c/strong> the generated board files, \u003ccode>docs/plans/board.js\u003c/code>, \u003ccode>docs/plans/board.json\u003c/code>, \u003ccode>docs/plans/index.html\u003c/code> and this folder's \u003ccode>dashboard.html\u003c/code>, \u003ccode>plan.js\u003c/code> and \u003ccode>plan.json\u003c/code>, which the boards' own commits carry.\u003c/li>\u003c/ul>\n\u003cp>[i42]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/42\n[i8]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8\n[i5]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/5\n[pr41]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/pull/41\n[run-13]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/actions/runs/49109568214\n[run-pr]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/actions/runs/49538282225\n[run-main]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/actions/runs/49540466173\u003c/p>\n\u003c/div>\u003c/div>"},{"form":"annotated","label":"Annotated plan","html":"\u003cdiv class=\"pdv pdv-form pdv-annotated\" id=\"pdv-annotated\" role=\"tabpanel\" aria-labelledby=\"pdv-tab-annotated\" tabindex=\"-1\" hidden>\u003cdiv class=\"form-head\">\u003cp class=\"lede\">The plan as a document, with a margin Card beside the paragraph each decided statement of the board points at, saying what was built for it.\u003c/p>\u003cp class=\"summary\">\u003cb>11\u003c/b> decided statements: \u003cb>11\u003c/b> answered (\u003cb>11\u003c/b> built as planned, \u003cb>0\u003c/b> amended, \u003cb>0\u003c/b> changed course). Of the answered, \u003cb>11\u003c/b> stand at the paragraph the board quotes, \u003cb>0\u003c/b> at their section only. \u003cb>0\u003c/b> of \u003cb>0\u003c/b> recorded departures shown.\u003c/p>\u003cdiv class=\"legend\" role=\"note\" aria-label=\"Legend\">\u003cspan class=\"legend-entry\">\u003ci class=\"sw good\" aria-hidden=\"true\">✓\u003c/i> built as planned: one folded line, opened for what was built\u003c/span>\u003cspan class=\"legend-entry\">\u003ci class=\"sw warning\" aria-hidden=\"true\">+\u003c/i> amended: built as decided, with changes made in implementation or review\u003c/span>\u003cspan class=\"legend-entry\">\u003ci class=\"sw serious\" aria-hidden=\"true\">≠\u003c/i> changed course: the decision itself changed, with its departures\u003c/span>\u003cspan class=\"legend-entry\">\u003ci class=\"rule warning\" aria-hidden=\"true\">\u003c/i> a paragraph with an amended or changed-course margin Card\u003c/span>\u003cspan class=\"legend-entry\">\u003ci class=\"sw num\" aria-hidden=\"true\">2\u003c/i> in the contents Panel: how many of those stand under the entry\u003c/span>\u003c/div>\u003c/div>\u003cdiv class=\"desk\">\u003cnav class=\"contents-panel\" aria-labelledby=\"pdv-a-contents\">\u003ch2 id=\"pdv-a-contents\">Contents\u003c/h2>\u003col class=\"entries\">\u003cli class=\"contents-item\">\u003ca class=\"contents-link\" href=\"#pdv-a-plan-the-api-docs-job-and-a-plugin-version-that-no-cache-holds\" data-id=\"pdv-a-plan-the-api-docs-job-and-a-plugin-version-that-no-cache-holds\">\u003cspan class=\"chev none\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">Plan: the API docs job and a plugin version that no cache holds\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"contents-item\">\u003ca class=\"contents-link\" href=\"#pdv-a-1-requirements\" data-id=\"pdv-a-1-requirements\">\u003cspan class=\"chev none\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">1. Requirements\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"contents-item\">\u003cbutton type=\"button\" class=\"contents-disclosure\" aria-expanded=\"false\" aria-controls=\"pdv-a-sub-2\" data-target=\"pdv-a-2-root-cause\">\u003cspan class=\"chev\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">2. Root cause\u003c/span>\u003c/button>\u003col class=\"subcontents\" id=\"pdv-a-sub-2\" hidden>\u003cli>\u003ca href=\"#pdv-a-2-root-cause\" data-id=\"pdv-a-2-root-cause\">\u003cspan class=\"t\">Start of the section\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-lead-2\" data-id=\"pdv-a-lead-2\">\u003cspan class=\"t\">Where it fails\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-lead-3\" data-id=\"pdv-a-lead-3\">\u003cspan class=\"t\">What it is\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-lead-4\" data-id=\"pdv-a-lead-4\">\u003cspan class=\"t\">What does not explain it\u003c/span>\u003c/a>\u003c/li>\u003c/ol>\u003c/li>\u003cli class=\"contents-item\">\u003ca class=\"contents-link\" href=\"#pdv-a-3-fix\" data-id=\"pdv-a-3-fix\">\u003cspan class=\"chev none\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">3. Fix\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"contents-item\">\u003cbutton type=\"button\" class=\"contents-disclosure\" aria-expanded=\"false\" aria-controls=\"pdv-a-sub-4\" data-target=\"pdv-a-4-regression-test\">\u003cspan class=\"chev\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">4. Regression test\u003c/span>\u003c/button>\u003col class=\"subcontents\" id=\"pdv-a-sub-4\" hidden>\u003cli>\u003ca href=\"#pdv-a-4-regression-test\" data-id=\"pdv-a-4-regression-test\">\u003cspan class=\"t\">Start of the section\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-lead-5\" data-id=\"pdv-a-lead-5\">\u003cspan class=\"t\">Set, package, path\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-lead-6\" data-id=\"pdv-a-lead-6\">\u003cspan class=\"t\">Fails today, passes after\u003c/span>\u003c/a>\u003c/li>\u003c/ol>\u003c/li>\u003cli class=\"contents-item\">\u003ca class=\"contents-link\" href=\"#pdv-a-5-risks\" data-id=\"pdv-a-5-risks\">\u003cspan class=\"chev none\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">5. Risks\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"contents-item\">\u003cbutton type=\"button\" class=\"contents-disclosure\" aria-expanded=\"false\" aria-controls=\"pdv-a-sub-6\" data-target=\"pdv-a-6-version-control\">\u003cspan class=\"chev\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">6. Version control\u003c/span>\u003c/button>\u003col class=\"subcontents\" id=\"pdv-a-sub-6\" hidden>\u003cli>\u003ca href=\"#pdv-a-6-version-control\" data-id=\"pdv-a-6-version-control\">\u003cspan class=\"t\">Start of the section\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-lead-7\" data-id=\"pdv-a-lead-7\">\u003cspan class=\"t\">Branch\u003c/span>\u003c/a>\u003c/li>\u003c/ol>\u003c/li>\u003c/ol>\u003c/nav>\u003cdiv class=\"paper\">\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch1 id=\"pdv-a-plan-the-api-docs-job-and-a-plugin-version-that-no-cache-holds\">\u003ca class=\"anchor\" href=\"#pdv-a-plan-the-api-docs-job-and-a-plugin-version-that-no-cache-holds\" aria-label=\"Link to this section\">#\u003c/a>Plan: the API docs job and a plugin version that no cache holds\u003c/h1>\u003c/div>\u003c/div>\n\u003cdiv id=\"pdv-a-lead-1\" class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>\u003cstrong>Covers:\u003c/strong> [SpartanLaboratories/SpartanLabsBuildFramework#42][i42], &quot;CI's API docs job fails to resolve the Dokka 2.3.1 plugin from Maven Central&quot;. The version came with [#8][i8] ([PR #41][pr41]); the job is [#5][i5]'s.\u003c/li>\u003cli>\u003cstrong>Architecture:\u003c/strong> none. This is a fix to the repository's build settings and belongs to no unit of a design.\u003c/li>\u003cli>\u003cstrong>Branch:\u003c/strong> \u003ccode>fix/issue-42-api-docs-dokka-plugin-resolution\u003c/code>, cut from \u003ccode>main\u003c/code>. This plan document is committed with the work it describes.\u003c/li>\u003cli>\u003cstrong>What this plans:\u003c/strong> two Gradle settings in \u003ccode>gradle.properties\u003c/code> that make Gradle keep asking a repository that answers with a failure worth a retry for 30 seconds instead of 3, the gating test that keeps them, and the two paragraphs of prose that say what they cover.\u003c/li>\u003cli>\u003cstrong>Status:\u003c/strong> planning only. \u003cstrong>Target version:\u003c/strong> none moves; a \u003ccode>build:\u003c/code> change moves no version (R-150).\u003c/li>\u003c/ul>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-1-requirements\">\u003ca class=\"anchor\" href=\"#pdv-a-1-requirements\" aria-label=\"Link to this section\">#\u003c/a>1. Requirements\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003col>\u003cli>\u003cstrong>A plugin version no cache holds does not fail the job on a short fault.\u003c/strong> A hosted job that requests the marker of a plugin version for the first time, as the Dokka bump did, does not fail because Maven Central's first answers were a failure that Gradle retries (a server error, a request timeout, &quot;too many requests&quot;, a dropped connection) and that clears within 30 seconds.\u003c/li>\u003cli>\u003cstrong>The patience is the repository's.\u003c/strong> Gradle retries a failing repository request 5 times, the first wait being 2 seconds and each next wait twice the last (2, 4, 8 and 16 seconds, 30 in all), in every Gradle build of this repository: the three CI jobs and a developer's machine alike. The answers Gradle never retries (401, 403, 404, an unknown host, a TLS error) are not changed.\u003c/li>\u003cli>\u003cstrong>Nothing else moves.\u003c/strong> \u003ccode>ci.yml\u003c/code>, the cache inputs, the repositories (Maven Central alone) and the Dokka version stay as they are.\u003c/li>\u003cli>\u003cstrong>The settings are kept.\u003c/strong> A gating test fails when either setting is missing or has another value.\u003c/li>\u003cli>\u003cstrong>The prose is current.\u003c/strong> \u003ccode>CONTRIBUTING.md\u003c/code> says what \u003ccode>Plugin [id: ...] was not found\u003c/code> on a hosted run can mean, and \u003ccode>CHANGELOG.md\u003c/code> has the entry under \u003ccode>## [Unreleased]\u003c/code>.\u003c/li>\u003c/ol>\u003c/div>\u003caside class=\"side\" aria-label=\"What was built\">\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · Gradle's retries of a failing repository request · 3\u003c/summary>\u003cp class=\"built\">The settings reached the build: a run printed 5 tries and a first wait of 2000 ms, and a server that answered 503 got 5 requests 2, 4, 8 and 16 seconds apart, 30.1 seconds in all, where a 404 got one.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> They reach every Gradle build of the repository, the three CI jobs and a developer's machine alike.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The Gradle cache the jobs restore · 2\u003c/summary>\u003cp class=\"built\">Not changed: the cache inputs, the repositories and the Dokka version.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> Not changed: the cache inputs, the repositories (Maven Central alone) and the Dokka version.\u003c/p>\u003c/details>\u003c/aside>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-2-root-cause\">\u003ca class=\"anchor\" href=\"#pdv-a-2-root-cause\" aria-label=\"Link to this section\">#\u003c/a>2. Root cause\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv id=\"pdv-a-lead-2\" class=\"blk\">\u003cdiv class=\"txt\">\u003cp>\u003cstrong>Where it fails.\u003c/strong> \u003ccode>build.gradle.kts:5-11\u003c/code>, the root project's \u003ccode>plugins { ... alias(libs.plugins.dokka) }\u003c/code>. While it\nconfigures the build, before any task runs, Gradle requests the marker\n\u003ccode>org.jetbrains.dokka:org.jetbrains.dokka.gradle.plugin:2.3.1\u003c/code> from the one plugin repository that\n\u003ccode>settings.gradle.kts:5-8\u003c/code> names, \u003ccode>mavenCentral()\u003c/code>. A marker that a restored cache holds costs no request, so the request\nis made on the first build of a plugin version, as in a version bump.\u003c/p>\u003c/div>\u003caside class=\"side\" aria-label=\"What was built\">\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The Gradle cache the jobs restore · 1\u003c/summary>\u003cp class=\"built\">Not adopted: the change touched no cache input.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The stale-cache reading is not adopted: the entries the failed and passed attempts restored held nothing about 2.3.1.\u003c/p>\u003c/details>\u003c/aside>\u003c/div>\n\u003cdiv id=\"pdv-a-lead-3\" class=\"blk\">\u003cdiv class=\"txt\">\u003cp>\u003cstrong>What it is.\u003c/strong> One request, and a first answer that is not a success ends the build:\u003c/p>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>Gradle reports every failure of that request, of any status or kind, as \u003ccode>Plugin [id: ...] was not found ... (could not resolve plugin artifact ...)\u003c/code>, and keeps the cause out of the message. The check is true only when the lenient artifact view of the marker has no failure (\u003ccode>ArtifactRepositoriesPluginResolver.java:179-187\u003c/code>, the message at \u003ccode>:72\u003c/code>, Gradle 9.7.1). Measured against a local server that answered every request with one status, 404, 403 and 503 gave the same message and a stack trace with no cause; the failed CI jobs ran with \u003ccode>--stacktrace\u003c/code> and show none either.\u003c/li>\u003cli>Gradle retries a request only for the answers it holds to be transient (5xx, 408, 429, a dropped, reset or timed-out connection), 3 tries in all with waits of 1 and 2 seconds, and never for 401 and 403 (\u003ccode>ErrorHandlingModuleComponentRepository.java:130\u003c/code> and \u003ccode>:264-269\u003c/code>; \u003ccode>NetworkingIssueVerifier.java:42-67\u003c/code> and \u003ccode>:69-86\u003c/code>). A fault that outlasts those 3 seconds is final.\u003c/li>\u003cli>\u003ccode>gradle.properties:1-29\u003c/code> leaves both numbers at Gradle's defaults. What the repository controls is how long the request is retried, and that is 3 seconds.\u003c/li>\u003c/ul>\u003c/div>\u003c/div>\n\u003cdiv id=\"pdv-a-lead-4\" class=\"blk\">\u003cdiv class=\"txt\">\u003cp>\u003cstrong>What does not explain it.\u003c/strong> The docs job's three attempts on the commit that bumped Dokka restored the same cache\nentry, written on \u003ccode>main\u003c/code> on 2026-12-14 while Dokka was 2.3.0, and ended failed, passed, failed (table below). The two\nattempts of the pull request only read the cache (\u003ccode>cache-read-only\u003c/code>), and no run that could write to it had requested\n2.3.1 before the failed run on \u003ccode>main\u003c/code>, so no restored entry held anything about that version, neither the marker nor a\nrecord of its absence. The build and plugin-test jobs of the same runs restored equivalent entries and fetched the same\nmarker without trouble. The marker exists on Maven Central (\u003ccode>200\u003c/code> on 2026-12-20, \u003ccode>Last-Modified\u003c/code> 2026-12-08). A cache\nkey that follows \u003ccode>gradle/libs.versions.toml\u003c/code>, a cache cleanup or \u003ccode>--refresh-dependencies\u003c/code> would therefore have changed\nnothing in these runs, and a cold cache turns every dependency into a request, which is the thing that fails.\u003c/p>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cdiv class=\"tbl\">\u003ctable>\u003cthead>\u003ctr>\u003cth>Docs job\u003c/th>\u003cth>Runner (log header)\u003c/th>\u003cth>Cache\u003c/th>\u003cth>Result\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003ctd>[49109568214][run-13], 2026-12-13, \u003ccode>feat/issue-5-ci\u003c/code>\u003c/td>\u003ctd>AWS us-west-2\u003c/td>\u003ctd>none\u003c/td>\u003ctd>passed, all of it fetched\u003c/td>\u003c/tr>\u003ctr>\u003ctd>49227665005, 2026-12-14\u003c/td>\u003ctd>AWS us-west-2\u003c/td>\u003ctd>restored\u003c/td>\u003ctd>passed\u003c/td>\u003c/tr>\u003ctr>\u003ctd>[49538282225][run-pr], 2026-12-15, [PR #41][pr41], attempt 1\u003c/td>\u003ctd>AWS us-west-2\u003c/td>\u003ctd>restored, read only\u003c/td>\u003ctd>failed in 15 s\u003c/td>\u003c/tr>\u003ctr>\u003ctd>the same run, attempt 2\u003c/td>\u003ctd>Azure eastus2\u003c/td>\u003ctd>restored, read only\u003c/td>\u003ctd>passed\u003c/td>\u003c/tr>\u003ctr>\u003ctd>[49540466173][run-main], push to \u003ccode>main\u003c/code>, 2026-12-15\u003c/td>\u003ctd>AWS us-west-2\u003c/td>\u003ctd>restored, read and write\u003c/td>\u003ctd>failed in 17 s\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>Both failures were on AWS us-west-2 runners and the other attempt, on Azure, passed, yet an AWS us-west-2 job with an\nempty cache fetched everything it needed two days earlier, so the region is not blocked as such: the fault was\nintermittent or tied to a path or an hour. The answer the failed requests got is on no log, so which kind of failure it\nwas is not known (Risks, 1).\u003c/p>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-3-fix\">\u003ca class=\"anchor\" href=\"#pdv-a-3-fix\" aria-label=\"Link to this section\">#\u003c/a>3. Fix\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003col>\u003cli>\u003cstrong>\u003ccode>gradle.properties\u003c/code>.\u003c/strong> After the Dokka lines (line 29), a blank line and:\u003c/li>\u003c/ol>\u003c/div>\u003caside class=\"side\" aria-label=\"What was built\">\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · Gradle's retries of a failing repository request · 1\u003c/summary>\u003cp class=\"built\">\u003ccode>gradle.properties\u003c/code> set \u003ccode>systemProp.org.gradle.internal.repository.max.tentatives=5\u003c/code> and \u003ccode>systemProp.org.gradle.internal.repository.initial.backoff=2000\u003c/code>, word for word as planned.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> \u003ccode>gradle.properties\u003c/code> sets \u003ccode>systemProp.org.gradle.internal.repository.max.tentatives\u003c/code> to 5 and \u003ccode>systemProp.org.gradle.internal.repository.initial.backoff\u003c/code> to 2000: 5 tries, with waits of 2, 4, 8 and 16 seconds.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · Gradle's retries of a failing repository request · 2\u003c/summary>\u003cp class=\"built\">The plan's six-line comment stood above them, after the Dokka lines and a blank line; the file grew to 38 lines, nine more than before.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> A comment above them says which answers they cover, that 401, 403, 404, an unknown host and a TLS error are never retried, and that both names are Gradle's internal ones, to be checked when the wrapper moves.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · Gating test of the retry settings · 2\u003c/summary>\u003cp class=\"built\">The class KDoc's first sentence named Gradle's retries of a failing repository, its paragraph wrapped at 120 columns.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The class KDoc's first sentence names Gradle's retries of a failing repository among the subjects of \u003ccode>gradle.properties\u003c/code>.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The contributor guide's Continuous integration section · 1\u003c/summary>\u003cp class=\"built\">The planned bullet was added at the end of the list under Continuous integration.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> A bullet ends the Continuous integration list: \u003ccode>Plugin [id: ...] was not found\u003c/code> on a hosted run is not always a missing plugin, the settings retry for up to 30 seconds, and a message that still comes means checking Maven Central, then one re-run.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The changelog's entry for the fix · 1\u003c/summary>\u003cp class=\"built\">A \u003ccode>### Fixed\u003c/code> heading was added after the \u003ccode>### Added\u003c/code> list under \u003ccode>## [Unreleased]\u003c/code>, with the planned entry.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> A \u003ccode>### Fixed\u003c/code> heading follows \u003ccode>### Added\u003c/code> under \u003ccode>## [Unreleased]\u003c/code>, its entry saying that the docs job no longer fails on a short fault of Maven Central and what \u003ccode>gradle.properties\u003c/code> now sets.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · A retry of the workflow's Gradle step · 1\u003c/summary>\u003cp class=\"built\">Left as planned: \u003ccode>ci.yml\u003c/code> and \u003ccode>WorkflowsGatingTest\u003c/code> were not changed.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> Not changed: \u003ccode>ci.yml\u003c/code> and \u003ccode>WorkflowsGatingTest\u003c/code>; a job whose request still fails is re-run by hand, as before.\u003c/p>\u003c/details>\u003c/aside>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cpre>\u003ccode class=\"lang-properties\">   # How long Gradle keeps asking a repository that answers with a failure worth a retry: a server error (5xx), a\n   # request timeout or &quot;too many requests&quot; (408, 429), a dropped connection. Gradle's defaults are 3 tries from 1 s,\n   # doubled at each retry: 3 s in all. These are 5 tries from 2 s: 2, 4, 8 and 16 s. A build that needs a plugin\n   # version no cache holds makes one such request, and Gradle reports its failure, of any kind, as &quot;Plugin [id: ...]\n   # was not found&quot;. Gradle never retries 401, 403, 404, an unknown host or a TLS error, so these settings do not\n   # change them. Both names are Gradle's internal ones: check that they still act when the wrapper moves.\n   systemProp.org.gradle.internal.repository.max.tentatives=5\n   systemProp.org.gradle.internal.repository.initial.backoff=2000\u003c/code>\u003c/pre>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003col start=\"2\">\u003cli>\u003cstrong>\u003ccode>build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt\u003c/code>.\u003c/strong> The class KDoc's first sentence (line 24) gains the new subject: &quot;\u003ccode>gradle.properties\u003c/code> declares the group, the two version lines, the build's switches and Gradle's retries of a failing repository;&quot;. In the region \u003ccode>gradle.properties and the wrapper\u003c/code>, after \u003ccode>gradle properties sets the build's switches\u003c/code>, the test of section 4. No import is added.\u003c/li>\u003cli>\u003cstrong>\u003ccode>CONTRIBUTING.md\u003c/code>.\u003c/strong> One bullet ends the list under &quot;Continuous integration&quot;: &quot;\u003cstrong>\u003ccode>Plugin [id: ...] was not found\u003c/code> on a hosted run is not always a missing plugin.\u003c/strong> Gradle reports any failed request for a plugin's marker that way and hides the cause, a 403 or a dropped connection among them. \u003ccode>gradle.properties\u003c/code> makes Gradle retry the answers worth a retry for up to 30 seconds. If the message still comes, check that the version is on Maven Central, then re-run the job once.&quot;\u003c/li>\u003cli>\u003cstrong>\u003ccode>CHANGELOG.md\u003c/code>.\u003c/strong> Under \u003ccode>## [Unreleased]\u003c/code>, after \u003ccode>### Added\u003c/code>, a \u003ccode>### Fixed\u003c/code> heading with the entry: &quot;The \u003ccode>API docs (Dokka)\u003c/code> job no longer fails on the first request for a plugin version that no cache holds when Maven Central answers it with a failure that clears within 30 seconds: \u003ccode>gradle.properties\u003c/code> sets Gradle's retries of a failing repository to 5 tries from 2 seconds, where they were 3 from 1.&quot;\u003c/li>\u003c/ol>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>Not changed, on purpose: \u003ccode>ci.yml\u003c/code> and \u003ccode>WorkflowsGatingTest\u003c/code> (a retry of the Gradle step would re-run a build that fails\nfor a real reason, and the test allows one \u003ccode>./gradlew\u003c/code> command per job and no \u003ccode>continue-on-error\u003c/code>); the cache inputs;\nthe Dokka version; the repositories (the Gradle Plugin Portal stays unnamed, as \u003ccode>RootBuildFilesGatingTest\u003c/code> requires);\nthe README (no command, module or build step changes).\u003c/p>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-4-regression-test\">\u003ca class=\"anchor\" href=\"#pdv-a-4-regression-test\" aria-label=\"Link to this section\">#\u003c/a>4. Regression test\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv id=\"pdv-a-lead-5\" class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>\u003cstrong>Set, package, path:\u003c/strong> gating, \u003ccode>com.spartanlabs.testing.gating.buildlogic\u003c/code>, \u003ccode>build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt\u003c/code>.\u003c/li>\u003c/ul>\u003c/div>\u003caside class=\"side\" aria-label=\"What was built\">\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · Gating test of the retry settings · 1\u003c/summary>\u003cp class=\"built\">The test was added as planned, after \u003ccode>gradle properties sets the build's switches\u003c/code> and with no new import; it failed on the file as it was before (\u003ccode>expected: &lt;5&gt; but was: &lt;null&gt;\u003c/code>) and passed on the committed one, 16 tests in the class.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> \u003ccode>RootBuildFilesGatingTest\u003c/code> gains \u003ccode>gradle properties widens Gradle's retries of a failing repository\u003c/code>, which asserts both values.\u003c/p>\u003c/details>\u003c/aside>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cpre>\u003ccode class=\"lang-kotlin\">  @JUnitTest\n  fun `gradle properties widens Gradle's retries of a failing repository`() {\n      val properties = properties(&quot;gradle.properties&quot;)\n\n      assertEquals(&quot;5&quot;, properties.getProperty(&quot;systemProp.org.gradle.internal.repository.max.tentatives&quot;))\n      assertEquals(&quot;2000&quot;, properties.getProperty(&quot;systemProp.org.gradle.internal.repository.initial.backoff&quot;))\n  }\u003c/code>\u003c/pre>\u003c/div>\u003c/div>\n\u003cdiv id=\"pdv-a-lead-6\" class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>\u003cstrong>Fails today, passes after:\u003c/strong> the first assertion. \u003ccode>Properties.getProperty\u003c/code> returns \u003ccode>null\u003c/code> for a key the file does not hold, so the assertion fails now (\u003ccode>&quot;5&quot;\u003c/code> expected, \u003ccode>null\u003c/code> found) and holds once section 3 item 1 is in.\u003c/li>\u003cli>\u003cstrong>Run:\u003c/strong> \u003ccode>./gradlew :build-logic:gatingTest --tests &quot;com.spartanlabs.testing.gating.buildlogic.RootBuildFilesGatingTest&quot;\u003c/code>. The rest of the gating set and the other modules' tests do not exercise the change.\u003c/li>\u003cli>\u003cstrong>What it does not prove.\u003c/strong> A test cannot make Maven Central fail, so the effect of the two settings was measured instead: Gradle 9.7.1 resolving \u003ccode>plugins { id(&quot;org.jetbrains.dokka&quot;) version &quot;2.3.1&quot; }\u003c/code> from a local HTTP server that answers every request with one status. With the defaults a 503 got 3 \u003ccode>HEAD\u003c/code> requests, 1 and 2 seconds apart. With the two settings, tried with a first wait of 500 ms, a 503 got 5, 0.5, 1, 2 and 4 seconds apart, and a 429 got 5; the first wait only scales the others. A 403 and a 404 each got one request and were not retried. Whether the hosted runs pass is the only proof that the fault is covered, and one pass is not that (Risks, 2).\u003c/li>\u003c/ul>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-5-risks\">\u003ca class=\"anchor\" href=\"#pdv-a-5-risks\" aria-label=\"Link to this section\">#\u003c/a>5. Risks\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003col>\u003cli>\u003cstrong>Coverage.\u003c/strong> The settings help only with answers Gradle retries. The kind of the two failed requests is on no log, so it is an assumption that they were of a kind it retries: had they been a 403, a 404, an unknown host or a TLS error, a job can still fail on its first try and the re-run is the recovery, as before. \u003ccode>consequences.md\u003c/code> holds the step that would record the kind.\u003c/li>\u003cli>\u003cstrong>A pass proves little.\u003c/strong> The fault is intermittent: the second attempt on the same commit passed without the settings. A pass of the pull request's own run does not show that the settings work; only the runs that follow it, over time, can.\u003c/li>\u003cli>\u003cstrong>Gradle's internals.\u003c/strong> The two names are Gradle-internal and undocumented, read at \u003ccode>ErrorHandlingModuleComponentRepository.java:130\u003c/code> in 9.7.1. A new wrapper can rename or drop them, and the gating test would still pass. \u003ccode>RootBuildFilesGatingTest\u003c/code> names the wrapper's version, so a wrapper change meets the same file: repeat the measurement of section 4 then.\u003c/li>\u003cli>\u003cstrong>Cost.\u003c/strong> A request that keeps failing now takes up to 30 seconds to fail instead of 3. After its last try Gradle treats the repository as unavailable for the rest of the build (\u003ccode>ErrorHandlingModuleComponentRepository.java:269\u003c/code>, \u003ccode>ConnectionFailureRepositoryDisabler.java:49-63\u003c/code>), so the wait is paid once per build. The settings reach every Gradle build of the repository, a developer's included; a build that finds what it needs is unaffected.\u003c/li>\u003cli>\u003cstrong>\u003ccode>main\u003c/code> may stay red for another reason.\u003c/strong> The failed run on \u003ccode>main\u003c/code> also failed its \u003ccode>Plugin tests (TestKit)\u003c/code> job: \u003ccode>BuildFeaturesIntegrationTest\u003c/code> &quot;a build that does not upload to Maven Central creates neither task of the upload()&quot; failed at \u003ccode>BuildFeaturesIntegrationTest.kt:101\u003c/code>, and passed on the same code in the pull request's run. The nested build had succeeded and resolved Dokka, so it is no resolution failure. It is out of this fix's reach and is recorded in \u003ccode>consequences.md\u003c/code>.\u003c/li>\u003c/ol>\u003c/div>\u003caside class=\"side\" aria-label=\"What was built\">\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · Recording what Maven Central answered · 1\u003c/summary>\u003cp class=\"built\">Not recorded in this change: the step that would record Maven Central's answer stayed a follow-up, open, applying only if the message recurs.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> Not recorded in this change: should the message come again after it, the next change records what Maven Central answered.\u003c/p>\u003c/details>\u003c/aside>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-6-version-control\">\u003ca class=\"anchor\" href=\"#pdv-a-6-version-control\" aria-label=\"Link to this section\">#\u003c/a>6. Version control\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv id=\"pdv-a-lead-7\" class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>\u003cstrong>Branch:\u003c/strong> \u003ccode>fix/issue-42-api-docs-dokka-plugin-resolution\u003c/code>, cut from \u003ccode>main\u003c/code>.\u003c/li>\u003cli>\u003cstrong>One \u003ccode>build:\u003c/code> change.\u003c/strong> \u003ccode>gradle.properties\u003c/code>, the gating test, \u003ccode>CONTRIBUTING.md\u003c/code> and \u003ccode>CHANGELOG.md\u003c/code> land together with this folder's \u003ccode>plan.md\u003c/code> and \u003ccode>consequences.md\u003c/code>. The type moves no version, because no published artifact differs (R-150); the branch's \u003ccode>fix/\u003c/code> prefix names the issue's kind, not the commit's type.\u003c/li>\u003cli>\u003cstrong>Kept out of it:\u003c/strong> the generated board files, \u003ccode>docs/plans/board.js\u003c/code>, \u003ccode>docs/plans/board.json\u003c/code>, \u003ccode>docs/plans/index.html\u003c/code> and this folder's \u003ccode>dashboard.html\u003c/code>, \u003ccode>plan.js\u003c/code> and \u003ccode>plan.json\u003c/code>, which the boards' own commits carry.\u003c/li>\u003c/ul>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>[i42]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/42\n[i8]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8\n[i5]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/5\n[pr41]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/pull/41\n[run-13]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/actions/runs/49109568214\n[run-pr]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/actions/runs/49538282225\n[run-main]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/actions/runs/49540466173\u003c/p>\u003c/div>\u003c/div>\u003c/div>\u003c/div>\u003c/div>"}]}
 </script>
 
 <script>
@@ -3404,7 +4089,12 @@ function stageBody(R,x,o,keys){ const local=o.own||o.issue===PLAN.issue, rows=Ar
   if(fx.length) h+=`<div class="wip-facts">${fx.join("")}</div>`;
   return h; }
 /* a remediation's or a Document step's stage's detail: its report and its times, where they were recorded */
-function itemBody(x){ const fx=stampChips(x); return reportHtml(x)+(fx.length?`<div class="wip-facts">${fx.join("")}</div>`:""); }
+/* a stage reopened (plan/RULES.md §3, "Going back"): the reason its round was opened for (reopenHtml(), in the [plan-stages] block), and each
+   earlier round with its times and report */
+const roundsHtml=x=>(Array.isArray(x.rounds)?x.rounds.filter(r=>r&&typeof r==="object"):[]).map((r,j)=>{ const fx=[okStamp(r.started)?stgChip("started",`<span class="nw">${when(r.started)}</span>`):"",okStamp(r.finished)?stgChip("ended",`<span class="nw">${when(r.finished)}</span>`):""].filter(Boolean);
+  return `<div class="stg-h">Round ${j+1}</div>${typeof r.reopened==="string"&&r.reopened.trim()?`<p>Reopened: ${rich(r.reopened)}</p>`:""}${typeof r.report==="string"&&r.report.trim()?`<p>${rich(r.report)}</p>`:""}${fx.length?`<div class="wip-facts">${fx.join("")}</div>`:""}`; }).join("");
+const itemRound=x=>Array.isArray(x.rounds)&&x.rounds.length&&x.state!=="todo"?`, round ${x.rounds.length+1}`:"";
+function itemBody(x){ const fx=stampChips(x); return reopenHtml(x)+reportHtml(x)+(fx.length?`<div class="wip-facts">${fx.join("")}</div>`:"")+roundsHtml(x); }
 const discKey=(o,what,id)=>`${o.past?`past:${o.key||"own"}:${o.visit==null?"r":o.visit}`:`live:${o.issue}`}:${what}:${id}`;
 /* the stages of a run, as Disclosures: the live step Panel (o.past unset: the current stage open) and a finished Implementation view (o.past: every one closed) */
 function stageItems(R,sg,o,keys){ if(sg.length) keys.add(KEY_DISC);
@@ -3413,7 +4103,7 @@ function stageItems(R,sg,o,keys){ if(sg.length) keys.add(KEY_DISC);
 /* a remediation's stages or the Document step's stages, as Disclosures */
 function subItems(list,o,keys,what,noun){ if(list.length) keys.add(KEY_DISC);
   return discList(list.map((x,i)=>{ const kx=o.past&&x.state!=="done"; if(kx) keys.add(KEY_PAST_TODO);
-    return discItem({key:discKey(o,what,x.id||stepName(x)||i),cls:o.past?(x.state==="done"?"done":"todo"):stgCls(x),name:rich(stepName(x)||x.id||""),pill:kx?pill(STG_PILL.todo,"",pastPill(x.state)):stgPill(x,keys,noun),cur:!o.past&&x.state==="current",body:itemBody(x)}); })); }
+    return discItem({key:discKey(o,what,x.id||stepName(x)||i),cls:o.past?(x.state==="done"?"done":"todo"):stgCls(x),name:rich((stepName(x)||x.id||"")+itemRound(x)),pill:kx?pill(STG_PILL.todo,"",pastPill(x.state)):stgPill(x,keys,noun),cur:!o.past&&x.state==="current",body:itemBody(x)}); })); }
 const pastPill=st=>st==="current"?"in progress when the step ended":"not started";
 /* [plan-stages] ---------- The plan stages and the architecture stages (plan/RULES.md §3, "The plan stages", "Where it shows", "A multi-system run's architecture step") ----------
    At the plan step of a pass with stages (a sub-issue's re-pass from its parent, a writing pass), a halt or an escalation there included, the WIP
@@ -3427,6 +4117,9 @@ const pastPill=st=>st==="current"?"in progress when the step ended":"not started
    A tracking board's architecture stages (wip.architecture: write, check/accept, report, write consequences) are drawn the same way at its
    architecture step, with their own briefs: in the WIP strip, or in the tracking issue's own phase Card once it has units, and in its own step
    Panel; the kind "arch" below (SKIND). lib.js ARCH_STAGE_BRIEFS and archStagesFromTrail() are the same table and rule. */
+/* a stage reopened (plan/RULES.md §3, "Going back"): the reason a reopen gave for its latest round, first in its body; the plan and architecture
+   stages, the Document stages and a remediation's stages alike (itemBody()) */
+const reopenHtml=x=>typeof x.reopened==="string"&&x.reopened.trim()?`<div class="stg-h">Reopened</div><p>${rich(x.reopened)}</p>`:"";
 const PSTAGE_NAME={"re-pass":"re-pass",write:"write",check:"check/accept",consequences:"write consequences",report:"report"};
 const PSTAGE_BRIEF={"re-pass":"The parent's design re-validated against the code as it is now",write:"The plan drafted in full",
   check:"The plan checked, then accepted or sent back",consequences:"What the change does to its surroundings, written down",
@@ -3465,11 +4158,11 @@ function pstageStrip(R,step,keys,held,o,kind){ const K=skind(kind), sg=pstagesOf
     return `<li class="stg-row ${c}${x.state==="current"?(held?" held":" fullpulse"):""}" data-run="${esc(o.run)}" data-stage="${K.pre}${esc(x.id)}"><b class="id">${i+1}</b><button type="button" class="stg-open" aria-label="${i+1} ${esc(nm)}: open it in the step Panel">${esc(nm)}</button><span class="pst">${pstagePill(sg,i,keys,K)}${er?`<span class="ern">${esc(er)}</span>`:""}</span>${!o.compact&&K.brief[x.id]?`<span class="br">${esc(K.brief[x.id])}</span>`:""}</li>`; }).join("")}</ol></div>`; }
 /* a stage's detail, opened in the step Panel: its report, when it started and ended, and each earlier round */
 function pstageBody(x,keys,K){ K=K||SKIND.plan; const nr=`<span class="nw">not recorded</span>`, t=v=>okStamp(v)?`<span class="nw">${when(v)}</span>`:nr;
-  let h=x.state==="done"&&typeof x.report==="string"&&x.report.trim()?`<div class="stg-h">At its end</div><p>${rich(x.report)}</p>`:"";
+  let h=reopenHtml(x)+(x.state==="done"&&typeof x.report==="string"&&x.report.trim()?`<div class="stg-h">At its end</div><p>${rich(x.report)}</p>`:"");
   const fx=[x.state!=="todo"?stgChip("started",x.late?nr:t(x.started)):"",x.state==="done"?stgChip("ended",x.late?nr:t(x.finished)):""].filter(Boolean);
   if(fx.length) h+=`<div class="wip-facts">${fx.join("")}</div>`;
   (Array.isArray(x.rounds)?x.rounds.filter(r=>r&&typeof r==="object"):[]).forEach((r,j)=>{ const res=x.id==="check"&&PSTG_PILL[r.result]; if(res) keys.add(`<span>${pill(res)} ${pstgWord(r.result,K)}</span>`);
-    h+=`<div class="stg-h">Round ${j+1}${res?` ${pill(res)}`:""}</div>${typeof r.report==="string"&&r.report.trim()?`<p>${rich(r.report)}</p>`:""}<div class="wip-facts">${stgChip("started",r.late?nr:t(r.started))}${stgChip("ended",r.late?nr:t(r.finished))}</div>`; });
+    h+=`<div class="stg-h">Round ${j+1}${res?` ${pill(res)}`:""}</div>${typeof r.reopened==="string"&&r.reopened.trim()?`<p>Reopened: ${rich(r.reopened)}</p>`:""}${typeof r.report==="string"&&r.report.trim()?`<p>${rich(r.report)}</p>`:""}<div class="wip-facts">${stgChip("started",r.late?nr:t(r.started))}${stgChip("ended",r.late?nr:t(r.finished))}</div>`; });
   return h; }
 /* the stages in the step Panel, as Disclosures: the live Panel (the current one open) and a finished visit (o.past: none open, a stage not done dashed) */
 function pstageItems(P,o,keys,kind){ const K=skind(kind), sg=pstagesOf(P); if(!sg.length) return ""; keys.add(KEY_DISC);
@@ -3480,11 +4173,11 @@ const pstageGist=(P,kind)=>{ const sg=pstagesOf(P); return sg.length?`${sg.filte
 /* the stages read back from the trail lines that name them, with no time (lib.js planStagesFromTrail() and archStagesFromTrail(), the same rule):
    each line moves them as its event did; on a tracking board the sign-off's line closes report and opens write consequences; the step's last line
    ("Plan accepted", "Architecture final") closes them */
-const PSTAGE_LINE=/^plan stage: (re-pass|write consequences|write|check\/accept|report)(?:, round \d+)?(?: · (?:re-pass|write consequences|write|check\/accept|report): (?:done|accepted|sent back)(?: — (.*))?)?$/i;
-const ASTAGE_LINE=/^architecture stage: (write consequences|write|check\/accept|report)(?:, round \d+)?(?: · (?:write consequences|write|check\/accept|report): (?:done|accepted|sent back)(?: — (.*))?)?$/i;
+const PSTAGE_LINE=/^plan stage(?: reopened)?: (re-pass|write consequences|write|check\/accept|report)(?:, round \d+)?(?: · (?:re-pass|write consequences|write|check\/accept|report): (?:done|accepted|sent back)(?: — (.*))?)?$/i;
+const ASTAGE_LINE=/^architecture stage(?: reopened)?: (write consequences|write|check\/accept|report)(?:, round \d+)?(?: · (?:write consequences|write|check\/accept|report): (?:done|accepted|sent back)(?: — (.*))?)?$/i;
 const stageLabels=labels=>(Array.isArray(labels)?labels:[]).map(l=>String(l==null?"":l).replace(/`/g,"").replace(/\s+/g," ").trim());
 function reconStages(L,LINE,ids,closeRe,signRe){ if(!L.some(l=>LINE.test(l))) return null;
-  const ROUND=["started","finished","report","result","late"], ran=x=>x.state!=="todo"||ROUND.some(k=>x[k]!=null);
+  const ROUND=["started","finished","report","result","late","reopened"], ran=x=>x.state!=="todo"||ROUND.some(k=>x[k]!=null);
   const next=x=>{ if(ran(x)){ const r={}; ROUND.forEach(k=>{ if(x[k]!=null) r[k]=x[k]; }); x.rounds=[...(Array.isArray(x.rounds)?x.rounds:[]),r]; } ROUND.forEach(k=>delete x[k]); x.state="todo"; };
   const S=ids.map((id,i)=>i?{id,state:"todo"}:{id,state:"current"}), names=Object.keys(PSTAGE_NAME);
   const idOf=n=>names.find(id=>PSTAGE_NAME[id]===n.toLowerCase())||n.toLowerCase(), result=n=>["consequences","report"].includes(n)?"accepted":["write","re-pass"].includes(n)?"sent back":null;
@@ -3498,7 +4191,7 @@ function reconStages(L,LINE,ids,closeRe,signRe){ if(!L.some(l=>LINE.test(l))) re
     else if(closeRe.test(l)&&ci>=0){ const C=S[ci]; C.state="done"; delete C.late; delete C.finished; delete C.report; if(C.id==="check") C.result="accepted"; } });
   return S; }
 function reconPlanStages(labels,sub){ const L=stageLabels(labels), ids=Object.keys(PSTAGE_NAME);
-  return reconStages(L,PSTAGE_LINE,sub||L.some(l=>/^plan stage: re-pass\b/i.test(l))?ids:ids.slice(1),/^plan accepted\b/i,null); }
+  return reconStages(L,PSTAGE_LINE,sub||L.some(l=>/^plan stage(?: reopened)?: re-pass\b/i.test(l))?ids:ids.slice(1),/^plan accepted\b/i,null); }
 function reconArchStages(labels){ return reconStages(stageLabels(labels),ASTAGE_LINE,Object.keys(ASTAGE_BRIEF),/^architecture final\b/i,/^architecture signed off\b/i); }
 /* [/plan-stages] */
 /* a click on a stage of the WIP Panel opens it in the step Panel, back from a finished step where one was shown */

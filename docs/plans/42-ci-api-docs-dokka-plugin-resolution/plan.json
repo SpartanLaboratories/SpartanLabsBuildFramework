@@ -8,7 +8,7 @@
   "title": "Ci api docs dokka plugin resolution",
   "issueTitle": "CI's API docs job fails to resolve the Dokka 2.3.1 plugin from Maven Central",
   "function": "Since Dokka moved from 2.3.0 to 2.3.1 (#8, PR #41), the `API docs (Dokka)` job has failed twice on its first attempt with `Plugin [id: 'org.jetbrains.dokka', version: '2.3.1'] was not found`, on runs whose restored caches held nothing of the new version. Gradle requests a plugin version no cache holds from Maven Central once, retries a failing request for 3 seconds at most, and reports any failure as not found. This fix sets Gradle's retries of a failing repository request in `gradle.properties` to 5 tries from 2 seconds, 30 seconds in all, keeps them with a gating test, and says in `CONTRIBUTING.md` and `CHANGELOG.md` what they cover; the workflow, the cache, the repositories and the Dokka version stay as they are. A fix to the repository's build settings that moves no version.",
-  "status": "planned",
+  "status": "built",
   "sized": "2026-12-20T16:12:30Z",
   "parent": null,
   "fixOf": null,
@@ -18,7 +18,355 @@
     "sha": "007976ccfb86a6c3effb5449ce22853572623de4",
     "date": "2026-12-15"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "47d90bfd337eb1e34dcf0c88f0bc7da303ed9c6b",
+    "merge": "47d90bfd337eb1e34dcf0c88f0bc7da303ed9c6b",
+    "pr": 43,
+    "date": "2026-12-20",
+    "at": "2026-12-20T18:16:29Z",
+    "footprint": {
+      "computed": {
+        "base": "007976c",
+        "merge": "47d90bf",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 23,
+        "add": 15141,
+        "del": 9455,
+        "byKind": {
+          "tests": {
+            "files": 1,
+            "add": 15,
+            "del": 7
+          },
+          "build": {
+            "files": 1,
+            "add": 9,
+            "del": 0
+          },
+          "documents": {
+            "files": 5,
+            "add": 319,
+            "del": 0
+          },
+          "boards": {
+            "files": 16,
+            "add": 14798,
+            "del": 9448
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 19,
+          "add": 15107,
+          "del": 9448,
+          "kinds": {
+            "documents": 309,
+            "boards": 24246
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 15,
+              "add": 15041,
+              "del": 9391,
+              "kinds": {
+                "documents": 309,
+                "boards": 24123
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 6,
+                  "add": 5764,
+                  "del": 9253,
+                  "kinds": {
+                    "boards": 15017
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/",
+                      "files": 3,
+                      "add": 5133,
+                      "del": 1461,
+                      "kinds": {
+                        "boards": 6594
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/",
+                  "files": 6,
+                  "add": 8599,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 309,
+                    "boards": 8290
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 66,
+              "del": 57,
+              "kinds": {
+                "boards": 123
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 1,
+          "add": 15,
+          "del": 7,
+          "kinds": {
+            "tests": 22
+          },
+          "system": "repository-build",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 1,
+              "add": 15,
+              "del": 7,
+              "kinds": {
+                "tests": 22
+              },
+              "system": "repository-build",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 1,
+                  "add": 15,
+                  "del": 7,
+                  "kinds": {
+                    "tests": 22
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 1,
+                      "add": 15,
+                      "del": 7,
+                      "kinds": {
+                        "tests": 22
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/dashboard.html",
+          "add": 6517,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/dashboard.html",
+          "add": 263,
+          "del": 2650,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.js",
+          "add": 184,
+          "del": 2571,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.json",
+          "add": 184,
+          "del": 2571,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/dashboard.html",
+          "add": 1711,
+          "del": 487,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/plan.js",
+          "add": 1711,
+          "del": 487,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/plan.json",
+          "add": 1711,
+          "del": 487,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/plan.js",
+          "add": 888,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/plan.json",
+          "add": 885,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 226,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 226,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 226,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/plan.md",
+          "add": 173,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 54,
+          "del": 45,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/final-implementation.md",
+          "add": 70,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/consequences.md",
+          "add": 66,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+          "add": 15,
+          "del": 7,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 5,
+          "del": 5,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "gradle.properties",
+          "add": 9,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 6,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 4,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "continuous-integration",
@@ -38,10 +386,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-20T16:50:00Z",
-    "updated": "2026-12-20T17:15:15Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-20T18:43:22Z",
+    "updated": "2026-12-20T18:43:22Z",
+    "detail": "Landed in PR #43.",
     "steps": [
       "sizing",
       "interview",
@@ -56,9 +404,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -70,9 +416,8 @@
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-20T17:15:15Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-20T18:43:22Z"
     },
     "history": {
       "sizing": [
@@ -182,6 +527,96 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-20T16:50:00Z",
+          "ended": "2026-12-20T18:09:24Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-20T17:15:15Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-20T16:50:00Z",
+                "finished": "2026-12-20T17:08:51Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "finished": "2026-12-20T17:08:51Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-20T17:08:51Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "finished": "2026-12-20T17:08:51Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-20T17:08:51Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-20T17:08:51Z",
+                "finished": "2026-12-20T17:12:28Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-20T17:12:28Z",
+                "finished": "2026-12-20T17:15:15Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-20T18:09:24Z",
+          "ended": "2026-12-20T18:09:54Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-20T18:09:24Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-20T18:09:54Z",
+          "ended": "2026-12-20T18:43:22Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-20T18:41:16Z"
+          },
+          "detail": "Landed in PR #43."
+        }
       ]
     },
     "next": null,
@@ -282,6 +717,13 @@
       "label": "Plan accepted",
       "date": "2026-12-20",
       "ref": "plan.md"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-20",
+      "ref": "PR #43",
+      "note": "merged as 47d90bf"
     }
   ],
   "trail": [
@@ -325,6 +767,22 @@
       "date": "2026-12-20",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "Landed in PR #43, merge 47d90bf",
+      "ref": "PR #43"
     }
   ],
   "rows": [
@@ -346,9 +804,6 @@
         ],
         "source": "plan.md §2",
         "link": "plan.md#2-root-cause"
-      },
-      "asBuilt": {
-        "state": "pending"
       },
       "options": [
         {
@@ -426,6 +881,44 @@
         ],
         "source": "plan.md §3 item 1, §5",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`gradle.properties` set `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as planned.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "`gradle.properties`. After the Dokka lines, a blank line, the six-line comment of `plan.md` section 3 item 1 and the two settings `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as the plan has them. The file has 38 lines, nine more than before. · `RootBuildFilesGatingTest`. The test of `plan.md` section 4 stands as written, after `gradle properties sets the build's switches` and with no new import; the class has 16 tests. The class KDoc's first sentence names Gradle's retries of a failing …",
+              "hash": "be8844c23104"
+            }
+          },
+          {
+            "text": "The plan's six-line comment stood above them, after the Dokka lines and a blank line; the file grew to 38 lines, nine more than before.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "`gradle.properties`. After the Dokka lines, a blank line, the six-line comment of `plan.md` section 3 item 1 and the two settings `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as the plan has them. The file has 38 lines, nine more than before. · `RootBuildFilesGatingTest`. The test of `plan.md` section 4 stands as written, after `gradle properties sets the build's switches` and with no new import; the class has 16 tests. The class KDoc's first sentence names Gradle's retries of a failing …",
+              "hash": "be8844c23104"
+            }
+          },
+          {
+            "text": "The settings reached the build: a run printed 5 tries and a first wait of 2000 ms, and a server that answered 503 got 5 requests 2, 4, 8 and 16 seconds apart, 30.1 seconds in all, where a 404 got one.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain, on a fresh Gradle daemon for each command. The first five runs are of the committed tree exported to a scratch directory; the first compiled `build-logic` and the others reused its output. The last two resolve a plugin from a local server that answers every request with one status, in a small project of their own, with the two settings copied from the committed file. The times are of the whole command.",
+              "hash": "c5abfb9b91f3"
+            }
+          }
+        ]
       }
     },
     {
@@ -443,9 +936,6 @@
         ],
         "source": "plan.md §4",
         "link": "plan.md#4-regression-test"
-      },
-      "asBuilt": {
-        "state": "pending"
       },
       "options": [
         {
@@ -501,6 +991,33 @@
         ],
         "source": "plan.md §3 item 2, §4",
         "link": "plan.md#4-regression-test"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The test was added as planned, after `gradle properties sets the build's switches` and with no new import; it failed on the file as it was before (`expected: <5> but was: <null>`) and passed on the committed one, 16 tests in the class.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1, a JDK 23 starting Gradle and the JDK 21 toolchain, on a fresh Gradle daemon for each command. The first five runs are of the committed tree exported to a scratch directory; the first compiled `build-logic` and the others reused its output. The last two resolve a plugin from a local server that answers every request with one status, in a small project of their own, with the two settings copied from the committed file. The times are of the whole command.",
+              "hash": "c5abfb9b91f3"
+            }
+          },
+          {
+            "text": "The class KDoc's first sentence named Gradle's retries of a failing repository, its paragraph wrapped at 120 columns.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "`gradle.properties`. After the Dokka lines, a blank line, the six-line comment of `plan.md` section 3 item 1 and the two settings `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as the plan has them. The file has 38 lines, nine more than before. · `RootBuildFilesGatingTest`. The test of `plan.md` section 4 stands as written, after `gradle properties sets the build's switches` and with no new import; the class has 16 tests. The class KDoc's first sentence names Gradle's retries of a failing …",
+              "hash": "be8844c23104"
+            }
+          }
+        ]
       }
     },
     {
@@ -517,9 +1034,6 @@
         ],
         "source": "plan.md §1, requirement 5",
         "link": "plan.md#1-requirements"
-      },
-      "asBuilt": {
-        "state": "pending"
       },
       "options": [
         {
@@ -568,6 +1082,22 @@
         "risks": [],
         "source": "plan.md §3 item 3",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The planned bullet was added at the end of the list under Continuous integration.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "`gradle.properties`. After the Dokka lines, a blank line, the six-line comment of `plan.md` section 3 item 1 and the two settings `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as the plan has them. The file has 38 lines, nine more than before. · `RootBuildFilesGatingTest`. The test of `plan.md` section 4 stands as written, after `gradle properties sets the build's switches` and with no new import; the class has 16 tests. The class KDoc's first sentence names Gradle's retries of a failing …",
+              "hash": "be8844c23104"
+            }
+          }
+        ]
       }
     },
     {
@@ -584,9 +1114,6 @@
         ],
         "source": "plan.md §1, requirement 5",
         "link": "plan.md#1-requirements"
-      },
-      "asBuilt": {
-        "state": "pending"
       },
       "options": [
         {
@@ -626,6 +1153,22 @@
         "risks": [],
         "source": "plan.md §3 item 4",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "A `### Fixed` heading was added after the `### Added` list under `## [Unreleased]`, with the planned entry.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "`gradle.properties`. After the Dokka lines, a blank line, the six-line comment of `plan.md` section 3 item 1 and the two settings `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as the plan has them. The file has 38 lines, nine more than before. · `RootBuildFilesGatingTest`. The test of `plan.md` section 4 stands as written, after `gradle properties sets the build's switches` and with no new import; the class has 16 tests. The class KDoc's first sentence names Gradle's retries of a failing …",
+              "hash": "be8844c23104"
+            }
+          }
+        ]
       }
     },
     {
@@ -642,9 +1185,6 @@
         ],
         "source": "plan.md §3",
         "link": "plan.md#3-fix"
-      },
-      "asBuilt": {
-        "state": "pending"
       },
       "options": [
         {
@@ -680,6 +1220,22 @@
         "defense": "The retry belongs to the request that fails, not to the whole build.",
         "source": "plan.md §3",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "Left as planned: `ci.yml` and `WorkflowsGatingTest` were not changed.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "`gradle.properties`. After the Dokka lines, a blank line, the six-line comment of `plan.md` section 3 item 1 and the two settings `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as the plan has them. The file has 38 lines, nine more than before. · `RootBuildFilesGatingTest`. The test of `plan.md` section 4 stands as written, after `gradle properties sets the build's switches` and with no new import; the class has 16 tests. The class KDoc's first sentence names Gradle's retries of a failing …",
+              "hash": "be8844c23104"
+            }
+          }
+        ]
       }
     },
     {
@@ -697,9 +1253,6 @@
         ],
         "source": "plan.md §2",
         "link": "plan.md#2-root-cause"
-      },
-      "asBuilt": {
-        "state": "pending"
       },
       "options": [
         {
@@ -745,6 +1298,33 @@
         "defense": "The runs show the cache was not the cause: the same entry was restored by an attempt that failed and one that passed.",
         "source": "plan.md §2, §3",
         "link": "plan.md#2-root-cause"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "Not adopted: the change touched no cache input.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "`gradle.properties`. After the Dokka lines, a blank line, the six-line comment of `plan.md` section 3 item 1 and the two settings `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as the plan has them. The file has 38 lines, nine more than before. · `RootBuildFilesGatingTest`. The test of `plan.md` section 4 stands as written, after `gradle properties sets the build's switches` and with no new import; the class has 16 tests. The class KDoc's first sentence names Gradle's retries of a failing …",
+              "hash": "be8844c23104"
+            }
+          },
+          {
+            "text": "Not changed: the cache inputs, the repositories and the Dokka version.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "`gradle.properties`. After the Dokka lines, a blank line, the six-line comment of `plan.md` section 3 item 1 and the two settings `systemProp.org.gradle.internal.repository.max.tentatives=5` and `systemProp.org.gradle.internal.repository.initial.backoff=2000`, word for word as the plan has them. The file has 38 lines, nine more than before. · `RootBuildFilesGatingTest`. The test of `plan.md` section 4 stands as written, after `gradle properties sets the build's switches` and with no new import; the class has 16 tests. The class KDoc's first sentence names Gradle's retries of a failing …",
+              "hash": "be8844c23104"
+            }
+          }
+        ]
       }
     },
     {
@@ -762,9 +1342,6 @@
         ],
         "source": "plan.md §5, risk 1",
         "link": "plan.md#5-risks"
-      },
-      "asBuilt": {
-        "state": "pending"
       },
       "options": [
         {
@@ -793,16 +1370,32 @@
         "defense": "A message that comes again with the retries in place says the retries were not what was missing; only then is the answer worth a step of its own.",
         "source": "plan.md §5, consequences.md §2",
         "link": "plan.md#5-risks"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "Not recorded in this change: the step that would record Maven Central's answer stayed a follow-up, open, applying only if the message recurs.",
+            "state": "as-planned",
+            "ref": "consequences.md#2-follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#2-follow-ups",
+              "heading": "2. Follow-ups",
+              "paragraph": "Record the answer if the message comes again. If a hosted job fails again with `Plugin [id: ...] was not found` after this change, the retries are not what was missing, and the next change records what Maven Central answered: a step `- if: failure()` in the failing job that asks it for the marker from the same runner and prints the status line and the CDN's headers, for example `curl --silent --show-error --head --max-time 20 https://repo.maven.apache.org/maven2/org/jetbrains/dokka/org.jetbrains.dokka.gradle.plugin/maven-metadata.xml`. `WorkflowsGatingTest` allows one `if:` form, `- if: …",
+              "hash": "406f1e5d0330"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "No published artifact changes and no version moves. Every Gradle build of the repository retries a failing repository request for up to 30 seconds where it retried for 3: a build that finds what it needs is unaffected, and one whose repository keeps failing waits longer, once. Whether the change covers the two failures is not established, as what Maven Central answered is on no log.",
     "release": {
       "bump": "none",
       "nothingPublished": true,
-      "note": "a `build:` change; no module's output differs"
+      "note": "committed as `fix:`; no module's output differs and both version lines stay at `1.0.0-SNAPSHOT`"
     },
     "none": null,
     "downstream": [
@@ -835,7 +1428,99 @@
     "api": [],
     "conversion": [],
     "source": "consequences.md",
-    "link": "consequences.md"
+    "link": "consequences.md",
+    "dump": {
+      "computed": {
+        "base": "007976c",
+        "merge": "47d90bf",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": false,
+          "before": {
+            "lines": 43,
+            "classes": 7,
+            "members": 22
+          },
+          "after": {
+            "lines": 43,
+            "classes": 7,
+            "members": 22
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    },
+    "changes": [
+      {
+        "what": "The change was committed as `fix:`, where the plan named `build:`; no version line moved and no published artifact differs.",
+        "why": "The commit took the type a small fix takes; the tree is the planned one and the type is the only difference.",
+        "when": "At the landing, from the reconciled documents",
+        "ref": "final-implementation.md#deviations"
+      }
+    ]
   },
   "tests": {
     "updated": "2026-12-20T16:48:30Z",

@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-20T17:12:12Z",
+  "generated": "2026-12-20T20:29:45Z",
   "asOf": "2026-12-20",
   "tree": {
-    "ref": "fix/issue-42-api-docs-dokka-plugin-resolution",
-    "sha": "b71ed33"
+    "ref": "fix/issue-40-build-features-test-first-build-output",
+    "sha": "bf38485"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -100,12 +100,6 @@ window.dashboardLive&&window.dashboardLive("board",
       "top": "Project site",
       "status": "planned",
       "board": null
-    },
-    {
-      "slug": "ci",
-      "name": "ci",
-      "slot": 0,
-      "top": "ci"
     }
   ],
   "groups": [
@@ -2876,9 +2870,106 @@ window.dashboardLive&&window.dashboardLive("board",
       "order": 12
     },
     {
+      "issue": 40,
+      "title": "BuildFeaturesIntegrationTest's first build at times prints none of its scripts' lines",
+      "state": "OPEN",
+      "created": "2026-12-15",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": "40-build-features-test-first-build-output/dashboard.html",
+      "folder": "40-build-features-test-first-build-output/",
+      "branch": "fix/issue-40-build-features-test-first-build-output",
+      "system": "publishing-plugin",
+      "step": "document",
+      "detail": "Document: 5 of 7 stages done; State boards current.",
+      "since": "2026-12-20T19:50:10Z",
+      "updated": "2026-12-20T20:27:10Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "running",
+          "date": "2026-12-20",
+          "at": "2026-12-20T19:42:40Z",
+          "findings": {}
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "Publishing plugin",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-20T18:48:36Z",
+            "to": "2026-12-20T19:40:35Z",
+            "ms": 3119000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-20T19:40:35Z",
+            "to": "2026-12-20T19:40:35Z",
+            "ms": 0
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-20T19:40:35Z",
+            "to": "2026-12-20T19:42:40Z",
+            "ms": 125000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 50,
+            "from": "2026-12-20T19:42:40Z",
+            "to": "2026-12-20T19:50:10Z",
+            "ms": 450000
+          }
+        ],
+        "activeMs": 3694000,
+        "untimed": 1,
+        "rows": 4,
+        "asBuilt": {
+          "as-planned": 4
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "running",
+            "at": "2026-12-20T19:42:40Z",
+            "findings": {},
+            "route": null
+          }
+        ],
+        "sized": "2026-12-20T18:48:36Z",
+        "merged": null
+      },
+      "group": "other",
+      "order": 0
+    },
+    {
       "issue": 42,
       "title": "CI's API docs job fails to resolve the Dokka 2.3.1 plugin from Maven Central",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-15",
       "parent": null,
       "waitsOn": [],
@@ -2887,10 +2978,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "folder": "42-ci-api-docs-dokka-plugin-resolution/",
       "branch": null,
       "system": "continuous-integration",
-      "step": "document",
-      "detail": "Document: 5 of 7 stages done; State boards current.",
-      "since": "2026-12-20T16:50:00Z",
-      "updated": "2026-12-20T17:09:22Z",
+      "step": "landed",
+      "detail": "Landed in PR #43.",
+      "since": "2026-12-20T18:43:22Z",
+      "updated": "2026-12-20T18:43:22Z",
       "qa": [
         {
           "pass": 1,
@@ -2912,15 +3003,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "planning",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 43,
+        "merge": "47d90bfd337eb1e34dcf0c88f0bc7da303ed9c6b",
+        "version": null,
+        "date": "2026-12-20"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Continuous integration",
       "run": {
         "visits": [
@@ -2959,13 +3055,40 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-20T16:48:30Z",
             "to": "2026-12-20T16:50:00Z",
             "ms": 90000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-20T16:50:00Z",
+            "to": "2026-12-20T18:09:24Z",
+            "ms": 4764000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-20T18:09:24Z",
+            "to": "2026-12-20T18:09:54Z",
+            "ms": 30000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-20T18:09:54Z",
+            "to": "2026-12-20T18:16:29Z",
+            "ms": 395000
           }
         ],
-        "activeMs": 2250000,
+        "activeMs": 7439000,
         "untimed": 2,
         "rows": 7,
         "asBuilt": {
-          "pending": 7
+          "as-planned": 7
         },
         "qa": [
           {
@@ -2981,10 +3104,10 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-20T16:12:30Z",
-        "merged": null
+        "merged": "2026-12-20T18:16:29Z"
       },
       "group": "other",
-      "order": 0
+      "order": 1
     }
   ],
   "roadmap": [
@@ -3064,13 +3187,6 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "unscheduled": [
-    {
-      "issue": 42,
-      "title": "CI's API docs job fails to resolve the Dokka 2.3.1 plugin from Maven Central",
-      "labels": [],
-      "created": "2026-12-15",
-      "system": "ci"
-    },
     {
       "issue": 40,
       "title": "BuildFeaturesIntegrationTest's first build at times prints none of its scripts' lines",
