@@ -50,3 +50,9 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   declarations, read the sources at the library's Kotlin versions and link them to GitHub; has `check` generate the POM
   and the API reference; and fails on a module that is not a Kotlin/JVM library, on a `build-base` of another framework
   version, and on a build that could release the library otherwise.
+
+### Fixed
+
+- The `API docs (Dokka)` job no longer fails on the first request for a plugin version that no cache holds when Maven
+  Central answers it with a failure that clears within 30 seconds: `gradle.properties` sets Gradle's retries of a
+  failing repository to 5 tries from 2 seconds, where they were 3 from 1.
