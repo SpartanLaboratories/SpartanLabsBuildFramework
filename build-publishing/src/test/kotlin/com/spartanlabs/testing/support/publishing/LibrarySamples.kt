@@ -11,7 +11,10 @@ import com.spartanlabs.testing.support.build.SampleProject
 import java.nio.file.Files
 //endregion
 
-/** What the sample libraries of the integration tests are made of. No sample names a plugin's version. */
+/**
+ * What the sample libraries of the integration tests are made of. No sample names a plugin's version. The object also
+ * reads the records of created tasks that a workspace's builds leave: see [createdTasks].
+ */
 internal object LibrarySamples {
     /** A value for each required setting. */
     //language=kotlin
@@ -42,14 +45,14 @@ internal object LibrarySamples {
         |""".trimMargin()
 
     /**
-     * Lines of a library's build script that record that Gradle created the library's task that publishes to the
-     * repository `local`, or one of the Maven publish plugin's two tasks for Maven Central: the one that adds the
-     * library to the build's upload and the one that makes the upload a release. A task's record is a file in the
-     * build's directory `build/created`, named for the task's path, that holds the path; [createdTasks] reads them.
+     * Lines of a library's build script that make Gradle record the path of each of the library's tasks named here,
+     * when it creates one: the task that publishes to the repository `local`, and the Maven publish plugin's two tasks
+     * for Maven Central, the one that adds the library to the build's upload and the one that makes the upload a
+     * release. [createdTasks] returns the recorded paths.
      *
-     * The lines print nothing. While Gradle compiles a Kotlin script it replaces the process's standard output, and
-     * where two scripts compile at once it can leave it replaced: a line a script prints afterwards reaches no
-     * output.
+     * Each record is written when Gradle creates the task, during configuration, so a build that reuses the
+     * configuration cache writes none and the records of earlier builds remain. A record is named for the task's path
+     * with each `:` replaced by `_`, so two paths can share a record name: the later record then replaces the earlier.
      */
     //language=kotlin
     val CREATED: String = """
@@ -60,6 +63,9 @@ internal object LibrarySamples {
         |)
         |tasks.configureEach {
         |    if (name in created) {
+        |        // While Gradle compiles a Kotlin script it replaces the process's standard output, and where two
+        |        // scripts compile at once it can leave it replaced, so a printed line can be lost. A Windows file
+        |        // name cannot hold ':'.
         |        val record = layout.settingsDirectory.file("$RECORDS/" + path.replace(':', '_')).asFile
         |        record.parentFile.mkdirs()
         |        record.writeText(path)
@@ -68,11 +74,15 @@ internal object LibrarySamples {
         |""".trimMargin()
 
     /**
-     * The tasks that [CREATED]'s lines recorded in the builds that ran in a workspace.
+     * The tasks that [CREATED]'s lines recorded in the builds that ran in a workspace: those recorded as of the call,
+     * the records of earlier builds included. A task whose record shares its file name with another's is absent when
+     * the other's record came later and replaced it. The read blocks the calling thread.
      *
      * @param workspace the workspace of the builds.
      * @return the paths of the tasks that Gradle created in them, such as `:a:prepareMavenCentralPublishing`; none
      *   where no task of [CREATED]'s was created.
+     * @throws java.io.IOException when the directory of the records cannot be listed or a record cannot be read.
+     * @throws java.io.UncheckedIOException when listing the records or reading one fails while they are enumerated.
      */
     fun createdTasks(workspace: ProjectWorkspace): Set<String> {
         val records = workspace.resolve(RECORDS)

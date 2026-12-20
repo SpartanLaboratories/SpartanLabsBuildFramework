@@ -32,6 +32,7 @@ class CreationRecordIntegrationTest {
             val result = NestedBuild(workspace, PluginSource.Injected)
                 .build("publishMavenPublicationToLocalRepository", "--dry-run")
 
+            // The printed line did not reach the output, so the records below are checked with the output lost.
             assertFalse(PRINTED in result.output, result.output)
             val created = LibrarySamples.createdTasks(workspace)
             assertTrue(":publishMavenPublicationToLocalRepository" in created, result.output)
@@ -49,7 +50,8 @@ class CreationRecordIntegrationTest {
             |
             |""".trimMargin()
 
-        // Sends the script's own standard output nowhere, where Gradle's compiler of a Kotlin script can leave it.
+        // Replaces the script's standard output with a stream that discards everything. Gradle's compiler of Kotlin
+        // scripts can leave the standard output replaced in the same way.
         //language=kotlin
         val LOST_OUTPUT: String = """
             |System.setOut(PrintStream(OutputStream.nullOutputStream()))
