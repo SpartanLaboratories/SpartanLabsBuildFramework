@@ -2,7 +2,13 @@ package com.spartanlabs.testing.support.publishing
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.testing.support.build.ProjectWorkspace
 import com.spartanlabs.testing.support.build.SampleProject
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.nio.file.Files
 //endregion
 
 /** What the sample libraries of the integration tests are made of. No sample names a plugin's version. */
@@ -36,9 +42,14 @@ internal object LibrarySamples {
         |""".trimMargin()
 
     /**
-     * Lines of a library's build script that print `<path> created` when Gradle creates the library's task that
-     * publishes to the repository `local`, or one of the Maven publish plugin's two tasks for Maven Central: the one
-     * that adds the library to the build's upload and the one that makes the upload a release.
+     * Lines of a library's build script that record that Gradle created the library's task that publishes to the
+     * repository `local`, or one of the Maven publish plugin's two tasks for Maven Central: the one that adds the
+     * library to the build's upload and the one that makes the upload a release. A task's record is a file in the
+     * build's directory `build/created`, named for the task's path, that holds the path; [createdTasks] reads them.
+     *
+     * The lines print nothing. While Gradle compiles a Kotlin script it replaces the process's standard output, and
+     * where two scripts compile at once it can leave it replaced: a line a script prints afterwards reaches no
+     * output.
      */
     //language=kotlin
     val CREATED: String = """
@@ -47,8 +58,30 @@ internal object LibrarySamples {
         |    "prepareMavenCentralPublishing",
         |    "enableAutomaticMavenCentralPublishing",
         |)
-        |tasks.configureEach { if (name in created) println(path + " created") }
+        |tasks.configureEach {
+        |    if (name in created) {
+        |        val record = layout.settingsDirectory.file("$RECORDS/" + path.replace(':', '_')).asFile
+        |        record.parentFile.mkdirs()
+        |        record.writeText(path)
+        |    }
+        |}
         |""".trimMargin()
+
+    /**
+     * The tasks that [CREATED]'s lines recorded in the builds that ran in a workspace.
+     *
+     * @param workspace the workspace of the builds.
+     * @return the paths of the tasks that Gradle created in them, such as `:a:prepareMavenCentralPublishing`; none
+     *   where no task of [CREATED]'s was created.
+     */
+    fun createdTasks(workspace: ProjectWorkspace): Set<String> {
+        val records = workspace.resolve(RECORDS)
+        if (!Files.isDirectory(records)) return emptySet()
+        return Files.list(records).use { files -> files.map { Files.readString(it) }.toList().toSet() }
+    }
+
+    // Where the records are, below the build's directory.
+    private const val RECORDS = "build/created"
 
     /**
      * A library's build script.

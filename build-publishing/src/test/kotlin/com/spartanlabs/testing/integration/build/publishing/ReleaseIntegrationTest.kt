@@ -248,8 +248,9 @@ class ReleaseIntegrationTest {
 
     @JUnitTest
     fun `an upload without its release does not create the task of the release`() {
-        assertTrue(":prepareMavenCentralPublishing created" in alone.output, alone.output)
-        assertFalse(":enableAutomaticMavenCentralPublishing created" in alone.output, alone.output)
+        val created = LibrarySamples.createdTasks(single)
+        assertTrue(":prepareMavenCentralPublishing" in created, alone.output)
+        assertFalse(":enableAutomaticMavenCentralPublishing" in created, alone.output)
     }
 
     @JUnitTest
@@ -272,7 +273,7 @@ class ReleaseIntegrationTest {
         // feature is incubating.
         const val ISOLATED = "-Dorg.gradle.unsafe.isolated-projects=true"
 
-        // The library of the build of one library prints a line when Gradle creates its upload's task or its release's.
+        // The library of the build of one library records the creation of its upload's task and of its release's.
         val ONE_LIBRARY = LibrarySamples.script(LibrarySamples.SETTINGS + LibrarySamples.CREATED)
 
         // A library below the root prints, once the task graph is ready, the version of its project, of its publication
