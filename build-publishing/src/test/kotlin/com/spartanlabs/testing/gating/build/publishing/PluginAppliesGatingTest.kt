@@ -32,7 +32,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Gating tests - one in-memory Kotlin/JVM library with the plugin, and no nested build: it evaluates, and it has one
  * mark of each part of the plugin, its four blocks, the publication with the POM's description, Dokka's link to the
- * source and the API reference among the tasks of `check`.
+ * source, and the API reference and the floor, release-metadata and logging-backend checks among the tasks of
+ * `check`; and the five tasks of the published-output checks, by their names.
  */
 class PluginAppliesGatingTest {
 
@@ -51,6 +52,21 @@ class PluginAppliesGatingTest {
             listOf("https://github.com/SpartanLaboratories/Sample/blob/HEAD/src"),
             main.sourceLinks.map { it.remoteUrl.get().toString() },
         )
-        assertTrue("dokkaGeneratePublicationHtml" in project.dependenciesOf("check"))
+        val check = project.dependenciesOf("check")
+        listOf("dokkaGeneratePublicationHtml", "verifyJavaFloor", "verifyReleasableMetadata", "verifyNoLoggingBackend")
+            .forEach { assertTrue(it in check, it) }
+    }
+
+    @JUnitTest
+    fun `a Kotlin JVM library with the plugin has the five checks`() {
+        val tasks = inMemoryLibrary(directory).tasks.names
+
+        listOf(
+            "verifyJavaFloor",
+            "verifyNoLoggingBackend",
+            "verifyReleasableMetadata",
+            "verifyUmbrellaSourcesJar",
+            "verifyUmbrellaJavadocJar",
+        ).forEach { assertTrue(it in tasks, it) }
     }
 }

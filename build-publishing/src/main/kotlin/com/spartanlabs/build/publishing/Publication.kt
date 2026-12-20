@@ -24,7 +24,7 @@ import java.net.URI
 
 //region the publication
 /** The name the Maven publish plugin gives the library's publication. */
-private const val PUBLICATION = "maven"
+internal const val PUBLICATION = "maven"
 
 /** The module's Maven publications, the ones added later included. */
 internal val Project.mavenPublications: NamedDomainObjectCollection<MavenPublication>

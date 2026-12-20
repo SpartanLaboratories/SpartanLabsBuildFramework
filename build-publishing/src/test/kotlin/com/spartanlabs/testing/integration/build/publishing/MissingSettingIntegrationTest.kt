@@ -25,7 +25,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Integration tests - a library that states none of the required settings: a build that needs none of them passes, and
- * of `check` the two tasks that need one fail and name it, while everything else runs. A library without the address of
+ * of `check` the two tasks that need one fail and name it, while everything else runs, the published-output checks
+ * included. A library without the address of
  * its repository fails at its POM alone, and so does one whose address is not a GitHub repository's, whose API
  * reference is still made and whose configuration is still cached.
  */
@@ -56,6 +57,10 @@ class MissingSettingIntegrationTest {
             result.taskPaths(TaskOutcome.FAILED).toSet(),
         )
         assertTrue(":detektMain" in result.taskPaths(TaskOutcome.SUCCESS), result.output)
+        // The module metadata the floor and release-metadata checks read needs neither the POM nor the API reference.
+        listOf(":verifyNoLoggingBackend", ":verifyJavaFloor", ":verifyReleasableMetadata").forEach {
+            assertEquals(TaskOutcome.SUCCESS, result.task(it)?.outcome, result.output)
+        }
         listOf(
             "> spartanBuild.apiDocs.footer has no value. It takes the text at the foot of every page.",
             "> spartanBuild.pom.description has no value. It takes what the library does, in a sentence.",

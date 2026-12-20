@@ -52,7 +52,14 @@ class SettingsBlocksIntegrationTest {
             |        assets = files("own.svg")
             |        footer = "&copy; 2026 Sample"
             |    }
-            |    checks { }
+            |    checks {
+            |        loggingBackend {
+            |            enabled = false
+            |            additionalBarredModules.add("org.example:backend")
+            |        }
+            |        releaseMetadata { strictPins.put("org.example:core", "1.0.0") }
+            |        umbrellaJars { modules.add("core") }
+            |    }
             |}
             |println("the licence is " + spartanBuild.pom.license.name.get())
             |""".trimMargin()
@@ -87,6 +94,10 @@ class SettingsBlocksIntegrationTest {
             "pom { customize { license { } } }" to "license",
             //language=kotlin
             "pom { customize { developer { } } }" to "developer",
+            //language=kotlin
+            "checks { loggingBackend { releaseMetadata { } } }" to "releaseMetadata",
+            //language=kotlin
+            "checks { umbrellaJars { loggingBackend { } } }" to "loggingBackend",
         )
         val script = misplaced.keys.joinToString("\n") { "spartanBuild { $it }" }
 

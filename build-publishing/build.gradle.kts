@@ -113,4 +113,11 @@ listOf("gatingTest", "test").forEach { name ->
             .withPathSensitivity(PathSensitivity.RELATIVE).ignoreEmptyDirectories(false)
     }
 }
+
+// The integration set reads the catalog's versions, for the dependencies of its samples, so the catalog is an input of
+// the task that runs it, which finds the repository the same way.
+tasks.named<Test>("integrationTest") {
+    systemProperty("buildframework.repository.dir", repositoryDir)
+    inputs.files("../gradle/libs.versions.toml").withPropertyName("catalog").withPathSensitivity(PathSensitivity.RELATIVE)
+}
 //endregion

@@ -4,11 +4,15 @@ package com.spartanlabs.testing.component.build.publishing
 // 1.1 Spartan Laboratories
 import com.spartanlabs.build.publishing.ApiDocsSettings
 import com.spartanlabs.build.publishing.ChecksSettings
+import com.spartanlabs.build.publishing.LoggingBackendSettings
 import com.spartanlabs.build.publishing.PomSettings
+import com.spartanlabs.build.publishing.ReleaseMetadataSettings
 import com.spartanlabs.build.publishing.RepositorySettings
+import com.spartanlabs.build.publishing.UmbrellaJarsSettings
 import com.spartanlabs.testing.support.build.inMemoryProject
 import com.spartanlabs.testing.support.publishing.PluginIds
 import com.spartanlabs.testing.support.publishing.apiDocsSettings
+import com.spartanlabs.testing.support.publishing.checksSettings
 import com.spartanlabs.testing.support.publishing.pomSettings
 import com.spartanlabs.testing.support.publishing.repositorySettings
 import com.spartanlabs.testing.support.publishing.spartanBuild
@@ -38,7 +42,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Component tests - what applying the plugin does to an in-memory project: the plugins it brings and the Kotlin plugin
- * it leaves out, its four blocks of settings, and the settings nothing reads before the script has run.
+ * it leaves out, its four blocks of settings with the three blocks inside `checks`, and the settings nothing reads
+ * before the script has run.
  */
 class AppliedPluginsComponentTest {
 
@@ -62,7 +67,10 @@ class AppliedPluginsComponentTest {
         assertIs<RepositorySettings>(blocks.getByName("repository"))
         assertIs<PomSettings>(blocks.getByName("pom"))
         assertIs<ApiDocsSettings>(blocks.getByName("apiDocs"))
-        assertIs<ChecksSettings>(blocks.getByName("checks"))
+        val checks = assertIs<ChecksSettings>(blocks.getByName("checks"))
+        assertIs<LoggingBackendSettings>(checks.loggingBackend)
+        assertIs<ReleaseMetadataSettings>(checks.releaseMetadata)
+        assertIs<UmbrellaJarsSettings>(checks.umbrellaJars)
     }
 
     @JUnitTest
@@ -82,6 +90,12 @@ class AppliedPluginsComponentTest {
             footer.set(project.unread())
             styleSheets.setFrom(project.unread())
             assets.setFrom(project.unread())
+        }
+        with(project.checksSettings()) {
+            loggingBackend.enabled.set(project.provider<Boolean> { error("a setting was read") })
+            loggingBackend.additionalBarredModules.set(project.provider<Set<String>> { error("a setting was read") })
+            releaseMetadata.strictPins.set(project.provider<Map<String, String>> { error("a setting was read") })
+            umbrellaJars.modules.set(project.provider<Set<String>> { error("a setting was read") })
         }
 
         project.pluginManager.apply(PluginIds.KOTLIN_JVM)
