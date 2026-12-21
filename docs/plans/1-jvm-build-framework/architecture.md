@@ -298,6 +298,10 @@ file repository. The reasons:
 - Neither remaining module fits the plugins. The catalog has no Kotlin plugin, which the publishing plugin rejects. The
   markers are multiplatform, which no plugin of this design covers, and R-133 already requires an included `build-logic`
   for their configuration.
+  > **Corrected 2026-12-21 (#10 as built):** the catalog module applies the Kotlin JVM plugin, for its tests alone. The
+  > publishing plugin refuses it all the same, because it applies `version-catalog`, a kind of module that plugin does
+  > not publish. The catalog is still published through `build-logic`'s convention, as this section has it. See
+  > [`10-published-version-catalog/plan.md`](10-published-version-catalog/plan.md#2-current-state), section 2.
 - A markers release built by unreleased plugin code would tie the markers' version line to the framework line's state on
   the day of the release.
 - An included build's modules are not addressable as `:module:task` from the root, which the release needs.
@@ -358,6 +362,13 @@ for JavaScript.
     Kotlin module, signing, the organization's POM, and a file repository inside the build directory that the tests
     resolve from. It declares each module's `coordinates(...)` at its line's version, which is how the organization's
     release process recognises a published module and its version.
+    > **Corrected 2026-12-21 (#10 as built):** the convention applies Dokka, whose output is the javadoc jar, to a module
+    > with both `java-gradle-plugin` and the Kotlin JVM plugin, and to no other. The catalog module applies the Kotlin
+    > plugin for its tests, publishes neither jar and has no Dokka, so the root aggregate below is over the published
+    > modules that render an API reference. Whether a Kotlin/JVM module that is not a Gradle plugin gets a javadoc jar
+    > and a sources jar is #39's. See
+    > [`10-published-version-catalog/plan.md`](10-published-version-catalog/plan.md#55-dokka-only-where-a-javadoc-jar-renders),
+    > section 5.5.
   - The conventions for the markers: the multiplatform library with its JVM target, and the JavaScript compile check.
   - The conventions for tests: one task per test set that has tests, failing on an empty run, and the support for tasks
     that start nested builds (one TestKit home, one single-permit lock, the project directories).

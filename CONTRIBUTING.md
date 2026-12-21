@@ -26,6 +26,7 @@ download.
 | `./gradlew <set>Test` | one test set, for example `componentTest`, in each module that declares it |
 | `./gradlew integrationTest e2eTest nonfunctionalTest` | the sets that start nested builds, in each module that declares one; not on `check`; the first run downloads about 1.3 GB into `build/testkit/home`, needs the network, Maven Central and the Gradle Plugin Portal, and takes five and a half to eleven minutes on a fast connection |
 | `./gradlew :test-harness:test` | the harness's own gating, component and deterministic tests, which `build` also runs |
+| `./gradlew :build-catalog:check` | the catalog module's gating and deterministic tests, with the generation of the catalog, its POM and its module metadata they read |
 
 The root project has a task for each of the three sets that start nested builds. It runs nothing itself: it keeps the
 set's name valid while no module declares the set. It also takes no test filter, so a filtered run names the module's
@@ -69,11 +70,11 @@ separate concern, applied by id:
 
 | Id | Applied by | Adds |
 |---|---|---|
-| `buildframework.kotlin-jvm` | an unpublished Kotlin/JVM module | the Kotlin JVM plugin, the JDK 21 toolchain, the standard library on `implementation` |
+| `buildframework.kotlin-jvm` | an unpublished Kotlin/JVM module, and the catalog module for its tests alone | the Kotlin JVM plugin, the JDK 21 toolchain, the standard library on `implementation` |
 | `buildframework.plugin-module` | a Gradle plugin module | `java-gradle-plugin` and the Kotlin JVM plugin, language and API version 2.4, Java 17 bytecode, explicit API mode, the binary-compatibility validator, which leaves out what the framework's opt-in marker marks, detekt, the standard library as `compileOnly` |
 | `buildframework.test-sets` | any module with tests | the `testSets` extension, one `Test` task per declared set, `test`'s selection, the JUnit dependencies |
 | `buildframework.nested-build-tests` | a module with a set that starts nested builds | the single-permit lock, the two TestKit system properties and the timeout on `integrationTest`, `e2eTest` and `nonfunctionalTest` |
-| `buildframework.publication` | a published module | the publishing plugin with every choice explicit, signing, the POM, the Dokka theme, the `test` repository |
+| `buildframework.publication` | a published module | the publishing plugin with every choice explicit, signing, the POM, Dokka with the organization's theme on a Gradle plugin module, the `test` repository |
 
 A module applies each concern once: the conventions apply no one another, and no two of them add the same thing.
 
@@ -119,6 +120,19 @@ the name and the description of its POM. `build-base/build.gradle.kts`, `build-j
   same: `apiCheck` fails without it.
 - **detekt analyses its tests too**, at the default rule set's 120 characters a line.
 
+## A catalog module
+
+`build-catalog` publishes the framework's version catalog. It applies `version-catalog`, `buildframework.kotlin-jvm`,
+`buildframework.test-sets` and `buildframework.publication`, and no nested-build convention. The Kotlin plugin is there
+for its tests alone: the module has no main source and no API reference.
+
+- **Its `catalog` block** imports `gradle/libs.versions.toml` and adds the framework's three plugins at the build's
+  version, `build-base`, `build-jvm-library` and `build-publishing`.
+- **The plugin ids** are written there and in each plugin module's `gradlePlugin` block, and the module's tests compare
+  them.
+- **Its tests** read its own generated catalog, POM and module metadata, which its script makes inputs of `gatingTest`
+  and `test`, and start no nested build.
+
 ## The test harness
 
 `test-harness` is the repository's TestKit harness. It is never published, and its package is
@@ -155,10 +169,16 @@ the name and the description of its POM. `build-base/build.gradle.kts`, `build-j
 the framework's conventions use and nothing else. `gradle/build.versions.toml` holds what only this repository's build
 needs and is never published: the test harness's libraries and the versionless JUnit entries.
 
+- **The framework's three plugins** are added in code by `build-catalog` and are never written in
+  `gradle/libs.versions.toml`. Gradle lets an entry of the file replace the one added in code with only a warning, so a
+  test of the module fails the build on it.
+- **An alias added to, renamed in or removed from the file** changes a name of the published catalog, which is Stable
+  Core from `1.0.0`, and the module's pinned alias lists change with it.
+
 ## Commit scopes
 
-`build`, `ci` and `docs`, `build-base`, `build-jvm-library`, `build-publishing`, `test-harness` and `build-logic`, and
-the scopes the other modules add as they arrive.
+`build`, `ci` and `docs`, `build-base`, `build-catalog`, `build-jvm-library`, `build-publishing`, `test-harness` and
+`build-logic`, and the scopes the other modules add as they arrive.
 
 ## Versioning
 

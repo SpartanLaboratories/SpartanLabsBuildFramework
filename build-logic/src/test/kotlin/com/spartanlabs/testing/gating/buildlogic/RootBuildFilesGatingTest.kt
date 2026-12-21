@@ -25,9 +25,9 @@ import org.junit.jupiter.api.Test as JUnitTest
  * and Gradle's retries of a failing repository; the wrapper names Gradle 9.7.1 with a checksum; the root settings
  * include build-logic alone as a build and each module as a project, name the root project, never name the Gradle
  * Plugin Portal and resolve from Maven Central alone, failing on a project repository; the root script's `check` runs
- * build-logic's, its Dokka aggregate has each published Kotlin module, the repository's name, no module version,
- * `failOnWarning`, the organization's theme and footer, and it has a task for each test set that starts nested builds;
- * the root settings import `buildLibs`, and build-logic's both catalog files;
+ * build-logic's, its Dokka aggregate has each published module with an API reference, the repository's name, no module
+ * version, `failOnWarning`, the organization's theme and footer, and it has a task for each test set that starts nested
+ * builds; the root settings import `buildLibs`, and build-logic's both catalog files;
  * `.gitignore` keeps the `build` directories under `src/main` and `src/test`; `.gitattributes` keeps `gradlew` at LF,
  * batch files at CRLF and the jar binary.
  */
@@ -98,7 +98,7 @@ class RootBuildFilesGatingTest {
         val settings = readRepositoryFile("settings.gradle.kts")
 
         assertEquals(
-            listOf("build-base", "build-jvm-library", "build-publishing", "test-harness"),
+            listOf("build-base", "build-catalog", "build-jvm-library", "build-publishing", "test-harness"),
             // The parenthesis follows `include` at once, so an includeBuild(...) is not a match.
             //language=RegExp
             Regex("""include\("([^"]+)"\)""").findAll(settings).map { it.groupValues[1] }.toList(),
@@ -187,7 +187,7 @@ class RootBuildFilesGatingTest {
     }
 
     @JUnitTest
-    fun `the root Dokka aggregate has each published Kotlin module`() {
+    fun `the root Dokka aggregate has each published module with an API reference`() {
         assertEquals(
             listOf(":build-base", ":build-jvm-library", ":build-publishing"),
             //language=RegExp
