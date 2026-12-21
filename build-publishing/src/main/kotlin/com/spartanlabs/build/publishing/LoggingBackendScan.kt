@@ -9,7 +9,8 @@ import java.util.zip.ZipFile
 
 /**
  * The scans of the logging-backend check: they read a jar or a folder of class files and a module's coordinates, and
- * report what makes it a logging backend. They touch no Gradle type.
+ * report what makes it a logging backend. They touch no Gradle type. They run synchronously on the thread of the task
+ * that calls them and keep no state between calls.
  *
  * A backend is known by its content, when the file holds the entry slf4j looks for to find a backend, and by its name,
  * when its module is barred. The slf4j API, the bridges that route another logging API to slf4j, and kotlin-logging

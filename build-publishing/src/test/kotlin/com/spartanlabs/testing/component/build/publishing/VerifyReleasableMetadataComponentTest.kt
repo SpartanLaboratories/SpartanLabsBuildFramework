@@ -36,13 +36,14 @@ class VerifyReleasableMetadataComponentTest {
 
     private val project: Project by lazy { inMemoryProject(directory) }
 
+    // Names each task of a test apart; a test's first task is `verify0`, which a failure's expected text names.
     private var tasks = 0
 
     private fun metadata(version: String = "1.0.0", dependencies: String = "", variant: String = "library"): File =
         File(directory, "maven/module.json").apply {
             parentFile.mkdirs()
-            //language=JSON
             writeText(
+                //language=JSON
                 """{"formatVersion": "1.1", "component": {"group": "com.example", "module": "lib", "version": """ +
                     """"$version"}, "variants": [{"name": "apiElements", "attributes": {"org.gradle.category": """ +
                     """"$variant"}, "dependencies": [$dependencies]}]}""",

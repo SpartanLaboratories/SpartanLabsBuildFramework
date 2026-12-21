@@ -17,9 +17,11 @@ import java.util.jar.JarOutputStream
 /**
  * What the sample libraries of the published-output checks' integration tests are made of: the parts of their build
  * scripts, each after the `plugins` block that [LibrarySamples.script] writes, and the files a sample needs that a
- * build does not make. No sample names a plugin's version; a dependency's version is the catalog's.
+ * build does not make. No sample names a plugin's version. Only [logback] takes its version from the catalog; the
+ * modules the samples write or pin themselves, which no repository but the workspace's holds, carry literal versions.
  */
 internal object CheckSamples {
+    //region Java floor
     /** The Java floor of 17, which the JVM library plugin compiles to. */
     //language=kotlin
     const val FLOOR_17: String = "spartanBuild { javaFloor = 17 }\n"
@@ -53,7 +55,9 @@ internal object CheckSamples {
     val TOO_NEW_AT_RUNTIME: String = """
         |dependencies { runtimeOnly(files("$TOO_NEW_JAR")) }
         |""".trimMargin()
+    //endregion
 
+    //region logging backend
     /** The logging check off. */
     //language=kotlin
     const val LOGGING_OFF: String = "spartanBuild { checks { loggingBackend { enabled = false } } }\n"
@@ -78,7 +82,9 @@ internal object CheckSamples {
 
     /** The slf4j 2 provider file, by which a jar is a logging backend. */
     const val PROVIDER_FILE: String = "META-INF/services/org.slf4j.spi.SLF4JServiceProvider"
+    //endregion
 
+    //region release metadata
     /**
      * A module that the release-metadata samples pin, on their runtime classpath alone: no build of theirs resolves it.
      */
@@ -103,7 +109,9 @@ internal object CheckSamples {
     val SNAPSHOT_AT_RUNTIME: String = """
         |dependencies { runtimeOnly("com.example:other:2.0-SNAPSHOT") }
         |""".trimMargin()
+    //endregion
 
+    //region umbrella
     /** The modules with source that the umbrella of [UMBRELLA_BUILD] folds. */
     val UMBRELLA_MODULES: List<String> = listOf("alpha", "beta")
 
@@ -143,7 +151,9 @@ internal object CheckSamples {
         |    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
         |}
         |""".trimMargin()
+    //endregion
 
+    //region sample text
     /**
      * The `logback-classic` coordinates at the catalog's version.
      *
@@ -158,8 +168,8 @@ internal object CheckSamples {
      * @param notation the dependency's notation, as the script writes it.
      * @return the block.
      */
-    //language=kotlin
     fun dependency(configuration: String, notation: String): String =
+        //language=kotlin
         "dependencies { $configuration($notation) }\n"
 
     /**
@@ -169,11 +179,14 @@ internal object CheckSamples {
      */
     fun SampleProject.withFileRepository(): SampleProject {
         val settings = files.getValue(SampleProject.SETTINGS_FILE)
+        //language=kotlin
         val marker = "repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS\n    repositories {\n"
         check(marker in settings) { "The settings text has no repositories of its libraries: $settings" }
         return withFile(SampleProject.SETTINGS_FILE, settings.replace(marker, "$marker        $FILE_REPOSITORY\n"))
     }
+    //endregion
 
+    //region files written into a workspace
     /**
      * Writes a jar of one class entry whose header is the magic number, minor 0 and [major], all that the floor check
      * reads.
@@ -231,4 +244,5 @@ internal object CheckSamples {
             }
         }
     }
+    //endregion
 }

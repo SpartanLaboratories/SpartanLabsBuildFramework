@@ -24,8 +24,8 @@ import org.gradle.api.tasks.VerificationException
  * whatever it holds. The slf4j API, the bridges that route another logging API to slf4j, and kotlin-logging pass, and
  * so does an empty classpath. The module's own jar is not one of [files].
  *
- * It writes a line to [report] when it passes. Its result is cacheable: an unchanged classpath is not scanned again,
- * in this build or from Gradle's build cache.
+ * It deletes [report] at the start of each run, so a failing run leaves none, and writes a line to it when it passes.
+ * Its result is cacheable: an unchanged classpath is not scanned again, in this build or from Gradle's build cache.
  */
 @CacheableTask
 internal abstract class VerifyNoLoggingBackend : DefaultTask() {

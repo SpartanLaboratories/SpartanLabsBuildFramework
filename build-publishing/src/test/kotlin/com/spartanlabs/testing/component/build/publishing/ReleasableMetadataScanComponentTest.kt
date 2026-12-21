@@ -30,8 +30,8 @@ class ReleasableMetadataScanComponentTest {
     private fun metadata(component: String): File =
         File(directory, "build/publications/maven/module.json").apply {
             parentFile.mkdirs()
-            //language=JSON
             writeText(
+                //language=JSON
                 """{"formatVersion": "1.1", "component": $component, "variants": [{"name": "apiElements", """ +
                     """"attributes": {"org.gradle.category": "library"}}]}""",
             )
@@ -39,8 +39,10 @@ class ReleasableMetadataScanComponentTest {
 
     @JUnitTest
     fun `the third form of the tag takes the artifactId from component module`() {
-        //language=JSON
-        val file = metadata("""{"group": "com.example", "module": "sample", "version": "1.0.0"}""")
+        val file = metadata(
+            //language=JSON
+            """{"group": "com.example", "module": "sample", "version": "1.0.0"}""",
+        )
 
         assertEquals(
             Result.success(MetadataScan(emptyList(), 1)),
@@ -54,8 +56,10 @@ class ReleasableMetadataScanComponentTest {
 
     @JUnitTest
     fun `a file with no component module accepts the first two forms alone`() {
-        //language=JSON
-        val file = metadata("""{"group": "com.example", "version": "1.0.0"}""")
+        val file = metadata(
+            //language=JSON
+            """{"group": "com.example", "version": "1.0.0"}""",
+        )
 
         assertEquals(
             emptyList(),
@@ -70,8 +74,12 @@ class ReleasableMetadataScanComponentTest {
     @JUnitTest
     fun `a file that is missing, is not JSON or has no variants list fails`() {
         val notJson = File(directory, "a.json").apply { writeText("not json") }
-        //language=JSON
-        val noVariants = File(directory, "b.json").apply { writeText("""{"formatVersion": "1.1"}""") }
+        val noVariants = File(directory, "b.json").apply {
+            writeText(
+                //language=JSON
+                """{"formatVersion": "1.1"}""",
+            )
+        }
 
         listOf(File(directory, "missing.json"), notJson, noVariants).forEach {
             assertTrue(ReleasableMetadataScan.scan(it, "1.0.0", emptyMap(), null).isFailure, it.name)

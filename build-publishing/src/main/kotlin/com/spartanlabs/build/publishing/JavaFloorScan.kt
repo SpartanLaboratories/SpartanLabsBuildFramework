@@ -39,13 +39,18 @@ internal data class FloorScan(val classes: Int, val violations: List<String>) {
 
 /**
  * The scans of the Java-floor check: they read a jar, a folder of class files or a module metadata file, and report
- * what breaks the Java floor. They touch no Gradle type.
+ * what breaks the Java floor. They touch no Gradle type. They run synchronously on the thread of the task that calls
+ * them and keep no state between calls.
  *
  * Each scan returns a [Result]: a success holds the [FloorScan], with or without violations, and a failure the
  * exception of a file that could not be read.
  */
 internal object JavaFloorScan {
+    //region constants
     private const val MULTI_RELEASE_PREFIX = "META-INF/versions/"
+    // A class file's header, big-endian: the magic number, a u4 at bytes 0-3 read as two u2 halves at offsets 0 and 2;
+    // the minor version, a u2 at offset 4; the major version, a u2 at offset 6.
+    // The four bytes every class file starts with, read as one big-endian Int.
     private const val CLASS_MAGIC = 0xCAFEBABE.toInt()
     private const val HEADER_BYTES = 8
     private const val MAGIC_HIGH = 0
@@ -62,7 +67,9 @@ internal object JavaFloorScan {
     private const val CATEGORY = "org.gradle.category"
     private const val JVM_VERSION = "org.gradle.jvm.version"
     private val LIBRARY_USAGES = setOf("java-api", "java-runtime")
+    //endregion
 
+    //region the scans
     /**
      * The class-file major version of a Java release.
      *
@@ -117,7 +124,9 @@ internal object JavaFloorScan {
             },
         )
     }
+    //endregion
 
+    //region reading class files and variants
     // Gradle writes build/publications/<publication>/module.json, so the folder names the publication.
     private fun label(file: File): String = file.parentFile?.let { "${it.name}/${file.name}" } ?: file.name
 
@@ -170,6 +179,7 @@ internal object JavaFloorScan {
     // An unsigned big-endian 16-bit value, a u2 of the class-file format.
     private fun u2(bytes: ByteArray, offset: Int): Int =
         (bytes[offset].toInt() and BYTE_MASK shl BITS_IN_BYTE) or (bytes[offset + 1].toInt() and BYTE_MASK)
+    //endregion
 }
 
 /**

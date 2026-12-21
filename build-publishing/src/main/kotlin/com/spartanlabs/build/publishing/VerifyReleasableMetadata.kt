@@ -32,8 +32,8 @@ import java.io.File
  * neither the version, nor `v` and the version, nor the artifactId, `-` and the version; and when there is nothing to
  * check, no library variant in [moduleMetadata].
  *
- * It writes a line to [report] when it passes. Its result is cacheable: unchanged metadata is not read again, in
- * this build or from Gradle's build cache.
+ * It deletes [report] at the start of each run, so a failing run leaves none, and writes a line to it when it passes.
+ * Its result is cacheable: unchanged metadata is not read again, in this build or from Gradle's build cache.
  */
 @CacheableTask
 internal abstract class VerifyReleasableMetadata : DefaultTask() {

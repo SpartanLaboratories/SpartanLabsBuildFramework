@@ -47,6 +47,7 @@ import org.junit.jupiter.api.Test as JUnitTest
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class PublicationIntegrationTest {
 
+    //region the build
     private lateinit var workspace: ProjectWorkspace
     private lateinit var result: BuildResult
 
@@ -68,7 +69,9 @@ class PublicationIntegrationTest {
     fun closeTheWorkspace() {
         if (::workspace.isInitialized) workspace.close()
     }
+    //endregion
 
+    //region reading what was published
     /**
      * The files a library was published with, its checksums and repository metadata aside, by what follows the version:
      * `.jar`, `-sources.jar`.
@@ -87,7 +90,9 @@ class PublicationIntegrationTest {
         JarClasses.entries(published(library).getValue(suffix)).getOrThrow()
 
     private fun pom(library: String): PomFile = PomFile.parse(published(library).getValue(".pom")).getOrThrow()
+    //endregion
 
+    //region tests
     @JUnitTest
     fun `a library is published with its jar, sources, API reference, POM and module metadata`() {
         assertEquals(setOf(".jar", "-sources.jar", "-javadoc.jar", ".pom", ".module"), published("a").keys)
@@ -156,6 +161,7 @@ class PublicationIntegrationTest {
         }
         assertEquals(variants[0], variants[1])
     }
+    //endregion
 
     private companion object {
         val CHECKSUMS = listOf(".md5", ".sha1", ".sha256", ".sha512")

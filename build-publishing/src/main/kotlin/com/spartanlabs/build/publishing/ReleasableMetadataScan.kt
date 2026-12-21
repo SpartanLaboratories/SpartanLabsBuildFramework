@@ -19,19 +19,24 @@ internal data class MetadataScan(val findings: List<String>, val libraryVariants
 
 /**
  * The scan of the release-metadata check: it reads a module metadata file as a consumer receives it, and reports what
- * makes it unfit to publish. It touches no Gradle type.
+ * makes it unfit to publish. It touches no Gradle type. It runs synchronously on the thread of the task that calls it
+ * and keeps no state between calls.
  *
  * Only library variants are read, those whose `org.gradle.category` is `library`: the sources and javadoc variants
  * have another category.
  */
 internal object ReleasableMetadataScan {
+    //region constants
     private const val CATEGORY = "org.gradle.category"
     private const val SNAPSHOT_SUFFIX = "-SNAPSHOT"
     private const val DEPENDENCIES = "dependencies"
     private const val CONSTRAINTS = "dependencyConstraints"
     private const val STRICTLY = "strictly"
+    // The fields of a module-metadata version that name a version a consumer resolves; a snapshot in any is a finding.
     private val VERSION_FIELDS = listOf("requires", STRICTLY, "prefers")
+    //endregion
 
+    //region the scan and the tag
     /**
      * Checks a module metadata file against the version being published, the strict pins it must carry and the release
      * tag. A finding is reported when:
@@ -44,7 +49,10 @@ internal object ReleasableMetadataScan {
      * - [releaseTag] is given and is none of the forms [tagViolation] accepts, the artifactId being the file's
      *   `component.module`.
      *
-     * @param file the module metadata file.
+     * The version of a dependency is an object whose fields `requires`, `strictly` and `prefers` each may name a
+     * version; the entries of `dependencies` and of `dependencyConstraints` share that form.
+     *
+     * @param file the module metadata file Gradle writes for the publication.
      * @param publishedVersion the version the module is published at.
      * @param strictPins the pins the metadata must carry, `group:module` to the version it is pinned at; empty when the
      *   module pins nothing.
@@ -102,7 +110,9 @@ internal object ReleasableMetadataScan {
                 accepted.drop(1).joinToString(", nor ")
         }
     }
+    //endregion
 
+    //region reading the variants
     // A pinned module may be named by the dependency itself and by a constraint beside it: the pin holds when one of
     // them carries it and none carries another. A variant that does not name the module is not checked for it.
     private fun pinFindings(label: String, variant: Map<*, *>, strictPins: Map<String, String>): List<String> =
@@ -147,4 +157,5 @@ internal object ReleasableMetadataScan {
 
     private fun versionField(entry: Map<*, *>, field: String): String? =
         (entry["version"] as? Map<*, *>)?.get(field) as? String
+    //endregion
 }

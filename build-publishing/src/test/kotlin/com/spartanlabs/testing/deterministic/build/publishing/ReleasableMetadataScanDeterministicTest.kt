@@ -26,13 +26,14 @@ import org.junit.jupiter.api.Test as JUnitTest
  */
 class ReleasableMetadataScanDeterministicTest {
 
+    //region fixtures
     @TempDir lateinit var directory: File
 
     private fun metadata(version: String, vararg variants: String): File =
         File(directory, "maven/module.json").apply {
             parentFile.mkdirs()
-            //language=JSON
             writeText(
+                //language=JSON
                 """{"formatVersion": "1.1", "component": {"group": "com.example", "module": "lib", "version": """ +
                     """"$version"}, "variants": [${variants.joinToString(", ")}]}""",
             )
@@ -49,7 +50,9 @@ class ReleasableMetadataScanDeterministicTest {
 
     private fun scan(file: File, version: String = "1.0.0", pins: Map<String, String> = emptyMap()): MetadataScan =
         ReleasableMetadataScan.scan(file, version, pins, releaseTag = null).getOrThrow()
+    //endregion
 
+    //region versions and pins
     @JUnitTest
     fun `metadata at the published version with no snapshot passes`() {
         val file = metadata("1.0.0", library("apiElements", entry("core", "requires", "2.0.0")))
@@ -138,7 +141,9 @@ class ReleasableMetadataScanDeterministicTest {
         assertEquals(MetadataScan(emptyList(), 0), scan(metadata("1.0.0", documentation)))
         assertEquals(MetadataScan(emptyList(), 0), scan(metadata("1.0.0")))
     }
+    //endregion
 
+    //region the release tag
     @JUnitTest
     fun `no tag and a tag of the three forms are accepted`() {
         listOf(null, "1.0.0", "v1.0.0", "lib-1.0.0").forEach {
@@ -165,4 +170,5 @@ class ReleasableMetadataScanDeterministicTest {
             ReleasableMetadataScan.tagViolation("lib-1.0.0", "1.0.0", null),
         )
     }
+    //endregion
 }

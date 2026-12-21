@@ -38,10 +38,12 @@ import org.junit.jupiter.api.Test as JUnitTest
  */
 class VerifyJavaFloorComponentTest {
 
+    //region fixtures
     @TempDir lateinit var directory: File
 
     private val project: Project by lazy { inMemoryProject(directory) }
 
+    // A class-file header: the magic bytes CAFEBABE, minor version 0 and the major version, both big-endian.
     private fun header(major: Int): ByteArray =
         byteArrayOf(0xCA.toByte(), 0xFE.toByte(), 0xBA.toByte(), 0xBE.toByte(), 0, 0) +
             byteArrayOf((major shr 8).toByte(), major.toByte())
@@ -60,8 +62,8 @@ class VerifyJavaFloorComponentTest {
     private fun metadata(jvmVersion: Int, usage: String = "java-api"): File =
         File(directory, "maven/module.json").apply {
             parentFile.mkdirs()
-            //language=JSON
             writeText(
+                //language=JSON
                 """{"formatVersion": "1.1", "variants": [{"name": "apiElements", "attributes": """ +
                     """{"org.gradle.usage": "$usage", "org.gradle.category": "library", """ +
                     """"org.gradle.jvm.version": $jvmVersion}}]}""",
@@ -89,7 +91,9 @@ class VerifyJavaFloorComponentTest {
             it.sources.from(sources)
             it.report.set(project.layout.buildDirectory.file("reports/java-floor/verifyJavaFloor.txt"))
         }
+    //endregion
 
+    //region tests
     @JUnitTest
     fun `a module at its floor passes and writes its report`() {
         val task = task()
@@ -179,4 +183,5 @@ class VerifyJavaFloorComponentTest {
 
         assertFalse(report.exists())
     }
+    //endregion
 }

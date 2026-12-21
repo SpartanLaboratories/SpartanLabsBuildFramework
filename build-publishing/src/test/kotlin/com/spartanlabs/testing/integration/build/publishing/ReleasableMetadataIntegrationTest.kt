@@ -38,7 +38,7 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Integration tests - the release-metadata check of four libraries at the release 1.0.0: a pin the library states as
  * `strictly` passes, and as a required version fails; a snapshot on the runtime classpath fails, and stops a
  * publication to Maven Local before it uploads anything; and the release tag of a library is its version, the version
- * after a `v`, or its name and version when its check runs alone, and nothing else. A library with no tag passes.
+ * after a `v`, or its name and version, and nothing else. A library with no tag passes.
  *
  * The publication's Maven Local is a folder of the workspace, never the machine's. The libraries have a signing key
  * made for the test, so the signing, which also comes before the publication, does not fail first.
@@ -46,6 +46,7 @@ import org.junit.jupiter.api.Test as JUnitTest
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class ReleasableMetadataIntegrationTest {
 
+    //region the builds
     private lateinit var workspace: ProjectWorkspace
     private lateinit var all: BuildResult
     private lateinit var publication: BuildResult
@@ -83,7 +84,9 @@ class ReleasableMetadataIntegrationTest {
     }
 
     private fun outcome(module: String): TaskOutcome? = all.task(":$module:$TASK")?.outcome
+    //endregion
 
+    //region versions and pins
     @JUnitTest
     fun `a pin stated as strictly passes`() {
         assertEquals(TaskOutcome.SUCCESS, outcome(STRICT), all.output)
@@ -111,7 +114,9 @@ class ReleasableMetadataIntegrationTest {
         assertNull(publication.task(":$SNAPSHOT:publishMavenPublicationToMavenLocal"), publication.output)
         assertFalse(Files.exists(workspace.resolve("$M2/com/example")), "something was published to Maven Local")
     }
+    //endregion
 
+    //region the release tag
     @JUnitTest
     fun `a library with no tag passes`() {
         assertEquals(TaskOutcome.SUCCESS, outcome(LIBRARY), all.output)
@@ -137,6 +142,7 @@ class ReleasableMetadataIntegrationTest {
             )
         }
     }
+    //endregion
 
     private companion object {
         const val TASK = "verifyReleasableMetadata"

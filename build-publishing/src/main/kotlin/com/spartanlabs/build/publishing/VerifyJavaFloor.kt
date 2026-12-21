@@ -31,10 +31,11 @@ import java.io.File
  * version, `META-INF/versions/` left out; when a library variant of [moduleMetadata] declares an
  * `org.gradle.jvm.version` other than the floor; when a class of [runtimeClasspath] is above the floor; and when there
  * is nothing to check: no class in [jars] although [sources] holds a file, or no library variant in [moduleMetadata].
- * A module whose [sources] holds no file passes with a count of zero.
+ * Where [sources] holds no file, a jar with no class passes with a count of zero classes; the module metadata still
+ * needs a library variant.
  *
- * It writes a line to [report] when it passes. Its result is cacheable: an unchanged module is not scanned again,
- * in this build or from Gradle's build cache.
+ * It deletes [report] at the start of each run, so a failing run leaves none, and writes a line to it when it passes.
+ * Its result is cacheable: an unchanged module is not scanned again, in this build or from Gradle's build cache.
  */
 @CacheableTask
 internal abstract class VerifyJavaFloor : DefaultTask() {

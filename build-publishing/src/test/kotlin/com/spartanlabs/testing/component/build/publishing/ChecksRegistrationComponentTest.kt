@@ -28,8 +28,8 @@ import org.gradle.api.Task
 import org.gradle.api.internal.TaskInternal
 import org.gradle.api.internal.tasks.execution.DescribingAndSpec
 import org.gradle.api.provider.Provider
-import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.publish.PublishingExtension
+import org.gradle.api.tasks.CacheableTask
 //endregion
 
 //region 3. Utility / Catch-all
@@ -55,6 +55,7 @@ import org.junit.jupiter.api.Test as JUnitTest
  */
 class ChecksRegistrationComponentTest {
 
+    //region fixtures
     @TempDir lateinit var directory: File
 
     private val checks = listOf(
@@ -74,7 +75,9 @@ class ChecksRegistrationComponentTest {
         val onlyIf = (this as TaskInternal).onlyIf as DescribingAndSpec<TaskInternal>
         return onlyIf.findUnsatisfiedSpec(this)?.displayName
     }
+    //endregion
 
+    //region tests
     @JUnitTest
     fun `the five checks come with the Kotlin plugin, in the group verification`() {
         val project = inMemoryProject(directory, PluginIds.PUBLISHING)
@@ -208,7 +211,8 @@ class ChecksRegistrationComponentTest {
 
     @JUnitTest
     fun `the version checked is the one set after the plugins, in an afterEvaluate or through coordinates`() {
-        // Project.apply is Gradle's own, so the projects are configured with also.
+        // also, not apply { }: on a Project, apply resolves to Gradle's Project.apply, which applies plugins and
+        // scripts.
         val afterPlugins = inMemoryLibrary(directory.resolve("a")).also { it.version = "1.0.1" }
         val inAfterEvaluate =
             inMemoryLibrary(directory.resolve("b")).also { library -> library.afterEvaluate { it.version = "1.0.2" } }
@@ -239,7 +243,9 @@ class ChecksRegistrationComponentTest {
 
         assertTrue(checks.all { it in project.tasks.names })
     }
+    //endregion
 
+    //region helpers
     private fun Project.metadataCheck(): VerifyReleasableMetadata =
         tasks.getByName(VERIFY_RELEASABLE_METADATA) as VerifyReleasableMetadata
 
@@ -251,4 +257,5 @@ class ChecksRegistrationComponentTest {
             val make = project.tasks.register("makeDependency")
             project.dependencies.add("implementation", project.files("dependency.jar").builtBy(make))
         }
+    //endregion
 }

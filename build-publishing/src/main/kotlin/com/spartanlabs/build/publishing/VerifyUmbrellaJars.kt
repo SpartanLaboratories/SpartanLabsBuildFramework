@@ -26,12 +26,13 @@ import org.gradle.api.tasks.VerificationException
 import java.io.File
 //endregion
 
+//region the shared task
 /**
  * A check of one of an umbrella module's jars against the sources of the modules it brings in. What the jar must hold
  * is taken from the Kotlin files under each module's `src/main/kotlin`.
  *
- * It writes a line to [report] when it passes. Its result is cacheable: an unchanged jar is not read again,
- * in this build or from Gradle's build cache.
+ * It deletes [report] at the start of each run, so a failing run leaves none, and writes a line to it when it passes.
+ * Its result is cacheable: an unchanged jar is not read again, in this build or from Gradle's build cache.
  */
 @CacheableTask
 internal abstract class VerifyUmbrellaJar : DefaultTask() {
@@ -45,10 +46,7 @@ internal abstract class VerifyUmbrellaJar : DefaultTask() {
     @get:Input
     abstract val modules: SetProperty<String>
 
-    /**
-     * The folder the modules' folders are in. It only places the modules' files, which [sourceFiles] holds, so it is no
-     * input of its own.
-     */
+    /** The folder the modules' folders are in. */
     @get:Internal
     abstract val rootDirectory: DirectoryProperty
 
@@ -102,7 +100,9 @@ internal abstract class VerifyUmbrellaJar : DefaultTask() {
             "spartanBuild.checks.umbrellaJars.modules holds a module, and the module has no $jar to check.",
         )
 }
+//endregion
 
+//region the sources-jar task
 /** The task `verifyUmbrellaSourcesJar`: fails when the umbrella's sources jar does not hold its modules' sources. */
 @CacheableTask
 internal abstract class VerifyUmbrellaSourcesJar : VerifyUmbrellaJar() {
@@ -110,8 +110,8 @@ internal abstract class VerifyUmbrellaSourcesJar : VerifyUmbrellaJar() {
      * Runs the check.
      *
      * @throws InvalidUserDataException when the module has no sources jar.
-     * @throws VerificationException listing the sources the jar lacks, and the Kotlin files it holds that no module
-     *   has.
+     * @throws VerificationException listing the sources the jar lacks and the Kotlin files it holds that no module has,
+     *   or saying there is nothing to fold when no module has a Kotlin source file.
      * @throws GradleException when the jar cannot be read.
      */
     @TaskAction
@@ -121,7 +121,9 @@ internal abstract class VerifyUmbrellaSourcesJar : VerifyUmbrellaJar() {
         }
     }
 }
+//endregion
 
+//region the javadoc-jar task
 /** The task `verifyUmbrellaJavadocJar`: fails when the umbrella's javadoc jar does not hold its modules' pages. */
 @CacheableTask
 internal abstract class VerifyUmbrellaJavadocJar : VerifyUmbrellaJar() {
@@ -129,7 +131,9 @@ internal abstract class VerifyUmbrellaJavadocJar : VerifyUmbrellaJar() {
      * Runs the check.
      *
      * @throws InvalidUserDataException when the module has no javadoc jar.
-     * @throws VerificationException listing the modules whose pages the jar lacks.
+     * @throws VerificationException listing the modules whose index page, or any page beside it, the jar lacks, and
+     *   saying the jar holds no page beside `index.html` and `navigation.html`; or, when no module has a Kotlin source
+     *   file, saying only that there is nothing to document.
      * @throws GradleException when the jar cannot be read.
      */
     @TaskAction
@@ -139,3 +143,4 @@ internal abstract class VerifyUmbrellaJavadocJar : VerifyUmbrellaJar() {
         }
     }
 }
+//endregion

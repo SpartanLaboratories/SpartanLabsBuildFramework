@@ -34,8 +34,10 @@ import org.junit.jupiter.api.Test as JUnitTest
  */
 class JavaFloorScanDeterministicTest {
 
+    //region fixtures
     @TempDir lateinit var directory: File
 
+    // A class-file header: the magic bytes CAFEBABE, minor version 0 and the major version, both big-endian.
     private fun header(major: Int): ByteArray =
         byteArrayOf(0xCA.toByte(), 0xFE.toByte(), 0xBA.toByte(), 0xBE.toByte(), 0, 0) +
             byteArrayOf((major shr 8).toByte(), major.toByte())
@@ -58,14 +60,18 @@ class JavaFloorScanDeterministicTest {
         }
 
     private fun variants(vararg variants: String): File =
-        //language=JSON
-        metadata("""{"formatVersion": "1.1", "variants": [${variants.joinToString(", ")}]}""")
+        metadata(
+            //language=JSON
+            """{"formatVersion": "1.1", "variants": [${variants.joinToString(", ")}]}""",
+        )
 
     private fun variant(name: String, usage: String, category: String, jvmVersion: Int?): String =
         //language=JSON
         """{"name": "$name", "attributes": {"org.gradle.usage": "$usage", "org.gradle.category": "$category"""" +
             jvmVersion?.let { """, "org.gradle.jvm.version": $it""" }.orEmpty() + "}}"
+    //endregion
 
+    //region class files
     @JUnitTest
     fun `the class-file major of a floor is the floor plus 44`() {
         assertEquals(55, JavaFloorScan.classFileMajor(11))
@@ -113,7 +119,9 @@ class JavaFloorScanDeterministicTest {
             JavaFloorScan.classFiles(classes, maxMajor = 61).getOrThrow().violations,
         )
     }
+    //endregion
 
+    //region module metadata
     @JUnitTest
     fun `library variants at the floor pass and a documentation variant is left out`() {
         val file = variants(
@@ -143,8 +151,10 @@ class JavaFloorScanDeterministicTest {
 
     @JUnitTest
     fun `a metadata file with no variants has no library variant`() {
-        //language=JSON
-        val file = metadata("""{"formatVersion": "1.1", "variants": []}""")
+        val file = metadata(
+            //language=JSON
+            """{"formatVersion": "1.1", "variants": []}""",
+        )
 
         assertEquals(FloorScan.EMPTY, JavaFloorScan.moduleMetadata(file, 17).getOrThrow())
     }
@@ -153,7 +163,9 @@ class JavaFloorScanDeterministicTest {
     fun `a metadata file that is not a JSON object is a failure`() {
         assertTrue(JavaFloorScan.moduleMetadata(metadata("[]"), 17).isFailure)
     }
+    //endregion
 
+    //region the floor setting
     @JUnitTest
     fun `a floor with no value and a floor below 11 fail with the settings' messages`() {
         assertEquals(
@@ -173,4 +185,5 @@ class JavaFloorScanDeterministicTest {
     fun `a floor of 11 or newer passes`() {
         listOf(11, 17, 21).forEach { assertEquals(Result.success(it), requireJavaFloor(it)) }
     }
+    //endregion
 }

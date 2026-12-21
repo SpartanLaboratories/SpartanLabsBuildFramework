@@ -32,6 +32,7 @@ class JavaFloorScanComponentTest {
 
     @TempDir lateinit var directory: File
 
+    // A class-file header: the magic bytes CAFEBABE, minor version 0 and the major version, both big-endian.
     private fun header(major: Int): ByteArray =
         byteArrayOf(0xCA.toByte(), 0xFE.toByte(), 0xBA.toByte(), 0xBE.toByte(), 0, 0) +
             byteArrayOf((major shr 8).toByte(), major.toByte())

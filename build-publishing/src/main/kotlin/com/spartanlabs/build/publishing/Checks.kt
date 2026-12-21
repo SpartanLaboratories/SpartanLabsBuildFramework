@@ -12,6 +12,7 @@ import org.gradle.api.tasks.TaskProvider
 import org.gradle.language.base.plugins.LifecycleBasePlugin
 //endregion
 
+//region the names
 /** The Gradle property that holds the tag a release is made from. */
 internal const val RELEASE_TAG_PROPERTY = "spartanBuild.releaseTag"
 
@@ -29,7 +30,9 @@ internal const val VERIFY_UMBRELLA_SOURCES_JAR = "verifyUmbrellaSourcesJar"
 
 /** The task of the umbrella's javadoc-jar check. */
 internal const val VERIFY_UMBRELLA_JAVADOC_JAR = "verifyUmbrellaJavadocJar"
+//endregion
 
+//region registration
 /**
  * Registers the published-output checks of a Kotlin/JVM module once the Kotlin plugin is applied, before or after this
  * plugin. It reads no setting.
@@ -74,7 +77,9 @@ internal fun Project.registerChecks(settings: ChecksSettings, floor: Property<In
     tasks.withType(AbstractPublishToMaven::class.java).configureEach { it.dependsOn(metadata) }
     logger.info("spartanBuild: {} runs before every publication in {}", VERIFY_RELEASABLE_METADATA, path)
 }
+//endregion
 
+//region the five tasks
 /** How many tasks [registerChecks] registers. */
 private const val CHECKS = 5
 
@@ -173,7 +178,9 @@ private fun Project.umbrellaInputs(
     task.report.set(layout.buildDirectory.file("reports/umbrella-jars/${task.name}.txt"))
     task.onlyIf("spartanBuild.checks.umbrellaJars.modules holds a module") { on.get() }
 }
+//endregion
 
+//region helpers
 // The tasks, or none while the check is off; read when the task graph is built.
 private fun whenOn(on: Provider<Boolean>, vararg tasks: TaskProvider<*>): Provider<List<TaskProvider<*>>> =
     on.map { if (it) tasks.toList() else emptyList() }
@@ -186,3 +193,4 @@ private fun coordinatesOf(artifacts: ArtifactCollection): Provider<Map<String, S
                 ?.let { artifact.file.name to "${it.group}:${it.module}:${it.version}" }
         }.toMap()
     }
+//endregion

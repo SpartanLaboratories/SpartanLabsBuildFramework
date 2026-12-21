@@ -81,6 +81,8 @@ internal fun clearReport(report: File) {
  * @param noun the noun in the singular, whose last word is made plural.
  * @return the count and the noun, in the plural unless the count is 1.
  */
+// In order: one stays singular; a noun ending in s, x, ch or sh takes es; one ending in a consonant and y takes ies in
+// place of the y; any other takes s.
 internal fun counted(count: Int, noun: String): String = when {
     count == 1 -> "1 $noun"
     noun.endsWith("s") || noun.endsWith("x") || noun.endsWith("ch") || noun.endsWith("sh") -> "$count ${noun}es"

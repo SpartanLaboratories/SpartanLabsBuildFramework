@@ -19,7 +19,8 @@ internal data class JarScan(val missing: List<String>, val expected: Int)
 
 /**
  * The scans of the umbrella-jar checks: they compare the entries of an umbrella module's jar with the source files of
- * the modules it brings in. They touch no Gradle type.
+ * the modules it brings in. They touch no Gradle type. They run synchronously on the thread of the task that calls them
+ * and keep no state between calls.
  *
  * What a jar must hold is taken from the modules' own source files, the Kotlin files under each module's
  * `src/main/kotlin`. A module with no such file asks for nothing; where no module has one, there is nothing a jar could
@@ -90,8 +91,9 @@ internal object UmbrellaJarScan {
     /**
      * Checks that a javadoc jar holds the API reference of each module that has sources. Only the entries ending in
      * `.html` are read. A finding is reported when no module has a source file, so there is nothing to document; when
-     * a module with sources has no `<module>/index.html` in the jar, or that page and no other under `<module>/`; and
-     * when the jar holds no page beside the two Dokka writes at its root.
+     * a module with sources has no `<module>/index.html` in the jar, or that page and no other under `<module>/`; and,
+     * where some module has a source file, when the jar holds no page beside the two Dokka writes at its root. Where no
+     * module has one, the finding that there is nothing to document is the only one.
      *
      * @param entries the jar's entries, as [entries] returns them.
      * @param moduleSources each module's source files, as [moduleSources] returns them.
