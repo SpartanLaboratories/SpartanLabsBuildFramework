@@ -11,7 +11,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 // The framework's version catalog: gradle/libs.versions.toml, the versions the conventions use, published as a Gradle
 // version catalog with the framework's three plugins added at the build's version. The module has no main source. The
 // Kotlin plugin is applied for the module's tests alone, which read the catalog, the POM and the module metadata this
-// build generates; it publishes nothing of its own and renders no API reference.
+// build generates: the plugin adds no jar to the publication, and no API reference is rendered for the module.
 
 plugins {
     `version-catalog`
@@ -28,6 +28,7 @@ plugins {
 // builder version(...) is the builder's own function.
 catalog {
     versionCatalog {
+        // isolated.rootProject, here and below: Gradle's isolated projects let no module read the root project itself.
         from(files(isolated.rootProject.projectDirectory.file("gradle/libs.versions.toml")))
         plugin("build-base", "io.github.spartanlaboratories.build.base").version(project.version.toString())
         plugin("build-jvm-library", "io.github.spartanlaboratories.build.jvm-library").version(project.version.toString())

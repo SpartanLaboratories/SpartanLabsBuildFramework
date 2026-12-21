@@ -16,9 +16,9 @@ import com.vanniktech.maven.publish.VersionCatalog
 // The convention of a published module: the publishing plugin's base plugin with every choice explicit, so the result
 // does not depend on the order in which the module's kind plugin and this convention are applied; Maven Central with
 // signing; the organization's POM; the coordinates at the module's group, name and version; Dokka with the
-// organization's theme for a Gradle plugin module; and the `test` file repository the tests resolve from. Each module
-// sets its own POM name and description. A module on another version line sets `version` before applying this
-// convention.
+// organization's theme for a Gradle plugin module written in Kotlin; and the `test` file repository the tests resolve
+// from. Each module sets its own POM name and description. A module on another version line sets `version` before
+// applying this convention.
 // A release needs, never committed: the Central credentials and a signing key, as Gradle properties.
 
 plugins {

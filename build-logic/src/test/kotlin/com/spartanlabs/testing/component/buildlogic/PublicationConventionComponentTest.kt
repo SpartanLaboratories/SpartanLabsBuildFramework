@@ -181,6 +181,7 @@ class PublicationConventionComponentTest {
     fun `catalog - with the Kotlin JVM plugin, in any order, there is no Dokka and only the maven publication`() {
         val orders = permutations(listOf("version-catalog", "org.jetbrains.kotlin.jvm", "buildframework.publication"))
 
+        // Three ids give 3! = 6 orders, so every order is tested.
         assertEquals(6, orders.size)
         orders.forEachIndexed { index, order ->
             val project = projectApplying("catalog-$index", order)
@@ -336,6 +337,7 @@ class PublicationConventionComponentTest {
     fun `dokka - a Gradle plugin module in Kotlin has Dokka and its theme, in any order`() {
         val orders = permutations(listOf("java-gradle-plugin", "org.jetbrains.kotlin.jvm", "buildframework.publication"))
 
+        // Three ids give 3! = 6 orders, so every order is tested.
         assertEquals(6, orders.size)
         orders.forEachIndexed { index, order ->
             val directory = "plugin-$index"

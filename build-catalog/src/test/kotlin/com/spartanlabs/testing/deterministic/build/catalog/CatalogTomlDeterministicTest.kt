@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Deterministic tests - the catalog reader on literal text: the form Gradle generates read whole, its tables in order
  * and a plugin with a literal version read as its two fields; the source form, a library's `module` split and comments
  * skipped; the two forms read alike; aliases normalised, with a clash refused; the aliases of every table, a bundle's
- * among them; `\r\n` and `\n` read alike; and each form it does not know refused with its line and the reason.
+ * among them; `\r\n` and `\n` read alike; and each form it refuses, with its line and the reason.
  */
 class CatalogTomlDeterministicTest {
 
@@ -31,6 +31,7 @@ class CatalogTomlDeterministicTest {
         assertTrue(reason in failure.message.orEmpty(), failure.message)
     }
 
+    //region the generated form
     @JUnitTest
     fun `the generated form is read whole, its tables in order`() {
         val catalog = parsed(GENERATED)
@@ -64,7 +65,9 @@ class CatalogTomlDeterministicTest {
             parsed(GENERATED).libraries()["junit-bom"],
         )
     }
+    //endregion
 
+    //region the source form
     @JUnitTest
     fun `the source form splits a library's module, keeps version ref and skips comments and blank lines`() {
         val catalog = parsed(SOURCE)
@@ -88,8 +91,22 @@ class CatalogTomlDeterministicTest {
     }
 
     @JUnitTest
+    fun `CRLF and LF text read alike`() {
+        val crlf = parsed(SOURCE.replace("\n", "\r\n"))
+        val lf = parsed(SOURCE)
+
+        assertEquals(lf.tableNames, crlf.tableNames)
+        assertEquals(lf.versions(), crlf.versions())
+        assertEquals(lf.libraries(), crlf.libraries())
+        assertEquals(lf.plugins(), crlf.plugins())
+    }
+    //endregion
+
+    //region aliases
+    @JUnitTest
     fun `aliases are normalised`() {
         val catalog = parsed(
+            //language=TOML
             """
             [plugins]
             build_base = { id = "a", version = "1" }
@@ -105,6 +122,7 @@ class CatalogTomlDeterministicTest {
     @JUnitTest
     fun `two keys that normalise to one alias fail the parse`() {
         assertRefused(
+            //language=TOML
             """
             [plugins]
             build-base = { id = "a", version = "1" }
@@ -118,6 +136,7 @@ class CatalogTomlDeterministicTest {
     @JUnitTest
     fun `aliases span the tables, a bundle's among them`() {
         val catalog = parsed(
+            //language=TOML
             """
             [versions]
             kotlin = "2.5.0"
@@ -132,21 +151,13 @@ class CatalogTomlDeterministicTest {
 
         assertEquals(setOf("kotlin", "junit-bom", "test-tools", "kotlin-jvm"), catalog.aliases())
     }
+    //endregion
 
-    @JUnitTest
-    fun `CRLF and LF text read alike`() {
-        val crlf = parsed(SOURCE.replace("\n", "\r\n"))
-        val lf = parsed(SOURCE)
-
-        assertEquals(lf.tableNames, crlf.tableNames)
-        assertEquals(lf.versions(), crlf.versions())
-        assertEquals(lf.libraries(), crlf.libraries())
-        assertEquals(lf.plugins(), crlf.plugins())
-    }
-
+    //region refusals
     @JUnitTest
     fun `an entry before any table fails the parse`() {
         assertRefused(
+            //language=TOML
             "# a comment\nkotlin = \"2.5.0\"",
             line = 2,
             reason = "an entry before the first table",
@@ -156,6 +167,7 @@ class CatalogTomlDeterministicTest {
     @JUnitTest
     fun `an unknown table fails the parse`() {
         assertRefused(
+            //language=TOML
             "[versions]\nkotlin = \"2.5.0\"\n[tools]",
             line = 3,
             reason = "unknown table [tools]",
@@ -165,6 +177,7 @@ class CatalogTomlDeterministicTest {
     @JUnitTest
     fun `a line with no equals sign fails the parse`() {
         assertRefused(
+            //language=TOML
             "[versions]\nkotlin \"2.5.0\"",
             line = 2,
             reason = "no '=' in: kotlin",
@@ -174,6 +187,7 @@ class CatalogTomlDeterministicTest {
     @JUnitTest
     fun `an unquoted version fails the parse`() {
         assertRefused(
+            //language=TOML
             "[versions]\nkotlin = 2.5.0",
             line = 2,
             reason = "not a quoted string: 2.5.0",
@@ -183,6 +197,7 @@ class CatalogTomlDeterministicTest {
     @JUnitTest
     fun `a library that is not an inline table fails the parse`() {
         assertRefused(
+            //language=TOML
             "[libraries]\njunit-bom = \"org.junit:junit-bom:5.14.5\"",
             line = 2,
             reason = "not an inline table",
@@ -192,6 +207,7 @@ class CatalogTomlDeterministicTest {
     @JUnitTest
     fun `a plugin that is not an inline table fails the parse`() {
         assertRefused(
+            //language=TOML
             "[plugins]\nkotlin-jvm = \"org.jetbrains.kotlin.jvm:2.5.0\"",
             line = 2,
             reason = "not an inline table",
@@ -201,6 +217,7 @@ class CatalogTomlDeterministicTest {
     @JUnitTest
     fun `a field with no equals sign in an inline table fails the parse`() {
         assertRefused(
+            //language=TOML
             "[plugins]\nkotlin-jvm = { id \"org.jetbrains.kotlin.jvm\", version.ref = \"kotlin\" }",
             line = 2,
             reason = "no '=' in the field: id",
@@ -210,6 +227,7 @@ class CatalogTomlDeterministicTest {
     @JUnitTest
     fun `an unknown key in an inline table fails the parse`() {
         assertRefused(
+            //language=TOML
             "[plugins]\n\nkotlin-jvm = { id = \"org.jetbrains.kotlin.jvm\", ref = \"kotlin\" }",
             line = 3,
             reason = "unknown key ref",
@@ -219,6 +237,7 @@ class CatalogTomlDeterministicTest {
     @JUnitTest
     fun `a version written as a nested table fails the parse`() {
         assertRefused(
+            //language=TOML
             "[plugins]\nkotlin-jvm = { id = \"org.jetbrains.kotlin.jvm\", version = { ref = \"x\" } }",
             line = 2,
             reason = "not a quoted string: {",
@@ -228,6 +247,7 @@ class CatalogTomlDeterministicTest {
     @JUnitTest
     fun `a module with no colon fails the parse`() {
         assertRefused(
+            //language=TOML
             "[libraries]\njunit-bom = { module = \"org.junit.junit-bom\", version.ref = \"junit\" }",
             line = 2,
             reason = "module is not group:name",
@@ -237,6 +257,7 @@ class CatalogTomlDeterministicTest {
     @JUnitTest
     fun `a module with an empty part fails the parse`() {
         assertRefused(
+            //language=TOML
             "[libraries]\njunit-bom = { module = \"org.junit:\", version.ref = \"junit\" }",
             line = 2,
             reason = "module is not group:name",
@@ -246,14 +267,17 @@ class CatalogTomlDeterministicTest {
     @JUnitTest
     fun `a module with a second colon fails the parse`() {
         assertRefused(
+            //language=TOML
             "[libraries]\njunit-bom = { module = \"org.junit:junit-bom:5.14.5\" }",
             line = 2,
             reason = "module is not group:name",
         )
     }
+    //endregion
 
     private companion object {
         // The catalog Gradle generates from gradle/libs.versions.toml with the framework's three plugins added.
+        //language=TOML
         val GENERATED = """
             #
             # This file has been generated by Gradle and is intended to be consumed by Gradle
@@ -288,6 +312,7 @@ class CatalogTomlDeterministicTest {
         """.trimIndent()
 
         // A source catalog in the form of gradle/libs.versions.toml: a comment header, tables out of Gradle's order.
+        //language=TOML
         val SOURCE = """
             # The versions the framework's conventions use.
             # A second comment line.

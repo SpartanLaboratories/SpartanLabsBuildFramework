@@ -16,8 +16,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Gating tests - the framework's three plugins in the published catalog: each at the framework's version, with no
  * version reference; none of their aliases written in `gradle/libs.versions.toml`, in any table or spelling, where
- * Gradle would let the file's entry replace the one the module adds with only a warning; and their ids those the plugin
- * modules declare.
+ * Gradle would let the file's entry replace the one the module adds with only a warning; and their ids are those the
+ * plugin modules declare.
  */
 class CatalogPluginsGatingTest {
 

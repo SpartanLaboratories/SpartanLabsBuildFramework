@@ -28,6 +28,8 @@ internal object PublishedCatalog {
      * The source catalog, `gradle/libs.versions.toml`.
      *
      * @return the parsed catalog.
+     * @throws IllegalStateException if the test runs outside `gatingTest` and `test`.
+     * @throws java.io.IOException if the file is missing or cannot be read.
      * @throws IllegalArgumentException if the file holds a form the reader refuses, with the line.
      */
     internal fun source(): CatalogToml = catalog(repositoryDirectory.resolve("gradle/libs.versions.toml"))
@@ -36,6 +38,8 @@ internal object PublishedCatalog {
      * The catalog this build generates, `build-catalog/build/version-catalog/libs.versions.toml`.
      *
      * @return the parsed catalog.
+     * @throws IllegalStateException if the test runs outside `gatingTest` and `test`.
+     * @throws java.io.IOException if the file is missing or cannot be read.
      * @throws IllegalArgumentException if the file holds a form the reader refuses, with the line.
      */
     internal fun generated(): CatalogToml = catalog(module().resolve("build/version-catalog/libs.versions.toml"))
@@ -44,7 +48,9 @@ internal object PublishedCatalog {
      * The framework's version, the `version` line of `gradle.properties`.
      *
      * @return the version.
-     * @throws IllegalStateException if `gradle.properties` has no `version`.
+     * @throws IllegalStateException if `gradle.properties` has no `version`, or the test runs outside `gatingTest` and
+     *   `test`.
+     * @throws java.io.IOException if the file is missing or cannot be read.
      */
     internal fun frameworkVersion(): String {
         val properties = Properties().apply { repositoryDirectory.resolve("gradle.properties").reader().use(::load) }
@@ -55,6 +61,9 @@ internal object PublishedCatalog {
      * The POM of the `maven` publication, `build-catalog/build/publications/maven/pom-default.xml`.
      *
      * @return the parsed POM.
+     * @throws IllegalStateException if the test runs outside `gatingTest` and `test`.
+     * @throws java.io.IOException if the file is missing or cannot be read.
+     * @throws org.xml.sax.SAXException if the file is not well-formed XML or declares a DOCTYPE.
      */
     internal fun pom(): PomFile =
         PomFile.parse(module().resolve("build/publications/maven/pom-default.xml").toPath()).getOrThrow()
@@ -63,7 +72,11 @@ internal object PublishedCatalog {
      * The module metadata of the `maven` publication, `build-catalog/build/publications/maven/module.json`.
      *
      * @return the parsed module metadata.
-     * @throws IllegalArgumentException if the file lacks a value the module metadata specification makes mandatory.
+     * @throws IllegalStateException if the test runs outside `gatingTest` and `test`.
+     * @throws java.io.IOException if the file is missing or cannot be read.
+     * @throws IllegalArgumentException if the file is not JSON (a `SerializationException`, its subclass), its root is
+     *   not an object, it has no `variants` array, a variant is not an object, or an entry lacks a value the module
+     *   metadata specification makes mandatory.
      */
     internal fun moduleMetadata(): ModuleMetadata =
         ModuleMetadata.parse(module().resolve("build/publications/maven/module.json").toPath()).getOrThrow()
@@ -73,6 +86,8 @@ internal object PublishedCatalog {
      *
      * @param module the plugin module's directory name, for example `build-base`.
      * @return the declared id.
+     * @throws IllegalStateException if the test runs outside `gatingTest` and `test`.
+     * @throws java.io.IOException if the file is missing or cannot be read.
      * @throws IllegalArgumentException unless the script declares exactly one id there.
      */
     internal fun declaredPluginId(module: String): String {
