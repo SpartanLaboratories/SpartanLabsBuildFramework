@@ -40,12 +40,13 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Component tests - `buildframework.publication` applied by id to an in-memory project. For a version-catalog module,
  * without evaluation: the `maven` publication's coordinates and POM, signing by version, the `test` repository and its
- * deletion, and no Dokka. For a Gradle plugin module, evaluated, with the convention applied before and after the kind
- * plugin: `pluginMaven` and the marker publication, the javadoc and sources jars. For a Kotlin module: Dokka with the
- * organization's theme, read from the root project directory in a subproject too; undocumented declarations reported
- * in every source set; one source link on every source set from the module's `src` directory to its folder on `main`,
- * in a subproject too; language and API versions that follow the compiler options; the Maven Central task; and no
- * publication without a kind plugin.
+ * deletion, and no Dokka, with or without the Kotlin JVM plugin, in any order. For a Gradle plugin module, evaluated,
+ * with the convention applied before and after the kind plugin: `pluginMaven` and the marker publication, the javadoc
+ * and sources jars. For a Gradle plugin module in Kotlin, in any order: Dokka with the organization's theme, read from
+ * the root project directory in a subproject too; undocumented declarations reported in every source set; one source
+ * link on every source set from the module's `src` directory to its folder on `main`, in a subproject too; language and
+ * API versions that follow the compiler options; and the Maven Central task. No Dokka for a Gradle plugin module without
+ * Kotlin, and neither Dokka nor a publication for a Kotlin module with neither kind plugin.
  */
 class PublicationConventionComponentTest {
 
@@ -53,8 +54,8 @@ class PublicationConventionComponentTest {
 
     @TempDir lateinit var gradleUserHome: File
 
-    private fun project(version: String = "1.0.0-SNAPSHOT"): Project =
-        conventionProject(projectDir, gradleUserHome).also { project ->
+    private fun project(version: String = "1.0.0-SNAPSHOT", directory: File = projectDir): Project =
+        conventionProject(directory, gradleUserHome).also { project ->
             project.group = "io.github.spartanlaboratories"
             project.version = version
         }
@@ -83,6 +84,14 @@ class PublicationConventionComponentTest {
     private fun Project.publicationNames(): Set<String> = extensions.getByType(PublishingExtension::class.java).publications.names
 
     private fun Project.dokka(): DokkaExtension = extensions.getByType(DokkaExtension::class.java)
+
+    // Every order of [ids], so a test sees each order in which a module may apply them.
+    private fun permutations(ids: List<String>): List<List<String>> =
+        if (ids.size <= 1) listOf(ids) else ids.flatMap { id -> permutations(ids - id).map { listOf(id) + it } }
+
+    // A new project in its own directory under the test's, with [ids] applied in the order given.
+    private fun projectApplying(directory: String, ids: List<String>): Project =
+        project(directory = projectDir.resolve(directory)).applying(*ids.toTypedArray())
 
     private fun assertCoordinates(publication: MavenPublication) {
         assertEquals("io.github.spartanlaboratories", publication.groupId)
@@ -167,6 +176,23 @@ class PublicationConventionComponentTest {
             assertFalse(it in project.tasks.names, it)
         }
     }
+
+    @JUnitTest
+    fun `catalog - with the Kotlin JVM plugin, in any order, there is no Dokka and only the maven publication`() {
+        val orders = permutations(listOf("version-catalog", "org.jetbrains.kotlin.jvm", "buildframework.publication"))
+
+        assertEquals(6, orders.size)
+        orders.forEachIndexed { index, order ->
+            val project = projectApplying("catalog-$index", order)
+
+            assertFalse(project.pluginManager.hasPlugin("org.jetbrains.dokka"), order.toString())
+            assertFalse("dokkaGeneratePublicationHtml" in project.tasks.names, order.toString())
+            assertEquals(setOf("maven"), project.publicationNames(), order.toString())
+            listOf("sourcesJar", "javadocJar", "dokkaJavadocJar").forEach {
+                assertFalse(it in project.tasks.names, "$it, $order")
+            }
+        }
+    }
     //endregion
 
     //region plugin kind
@@ -196,21 +222,23 @@ class PublicationConventionComponentTest {
     }
 
     @JUnitTest
-    fun `plugin - the javadoc and sources jars exist`() {
-        val project = pluginModule(conventionFirst = false)
+    fun `plugin - the javadoc and sources jars exist, with the convention applied before or after the kind plugin`() {
+        listOf(true, false).forEach { conventionFirst ->
+            val project = pluginModule(conventionFirst)
 
-        assertTrue("dokkaJavadocJar" in project.tasks.names)
-        assertTrue("sourcesJar" in project.tasks.names)
+            assertTrue("dokkaJavadocJar" in project.tasks.names, "conventionFirst = $conventionFirst")
+            assertTrue("sourcesJar" in project.tasks.names, "conventionFirst = $conventionFirst")
+        }
     }
     //endregion
 
     //region Dokka
-    private fun kotlinModule(): Project =
+    private fun gradlePluginModuleInKotlin(): Project =
         project().applying("java-gradle-plugin", "org.jetbrains.kotlin.jvm", "buildframework.publication")
 
     @JUnitTest
-    fun `dokka - a Kotlin module has the publication task and Maven Central's`() {
-        val project = kotlinModule()
+    fun `dokka - a Gradle plugin module in Kotlin has the publication task and Maven Central's`() {
+        val project = gradlePluginModuleInKotlin()
 
         assertTrue("dokkaGeneratePublicationHtml" in project.tasks.names)
         assertTrue("publishToMavenCentral" in project.tasks.names)
@@ -218,12 +246,12 @@ class PublicationConventionComponentTest {
 
     @JUnitTest
     fun `dokka - a warning fails every publication`() {
-        kotlinModule().dokka().dokkaPublications.forEach { assertTrue(it.failOnWarning.get(), it.name) }
+        gradlePluginModuleInKotlin().dokka().dokkaPublications.forEach { assertTrue(it.failOnWarning.get(), it.name) }
     }
 
     @JUnitTest
     fun `dokka - the theme comes from the root project directory and the footer is the build's constant`() {
-        val html = kotlinModule().dokka().pluginsConfiguration.withType(DokkaHtmlPluginParameters::class.java).single()
+        val html = gradlePluginModuleInKotlin().dokka().pluginsConfiguration.withType(DokkaHtmlPluginParameters::class.java).single()
 
         assertEquals(setOf(projectDir.resolve("docs/dokka/styles/dokka-styles.css")), html.customStyleSheets.files)
         assertEquals(setOf(projectDir.resolve("docs/brand/spartan-laboratories-logo.png")), html.customAssets.files)
@@ -232,12 +260,12 @@ class PublicationConventionComponentTest {
 
     @JUnitTest
     fun `dokka - undocumented declarations are reported in the main source set`() {
-        assertTrue(kotlinModule().dokka().dokkaSourceSets.getByName("main").reportUndocumented.get())
+        assertTrue(gradlePluginModuleInKotlin().dokka().dokkaSourceSets.getByName("main").reportUndocumented.get())
     }
 
     @JUnitTest
     fun `dokka - undocumented declarations are reported in every source set`() {
-        val sourceSets = kotlinModule().dokka().dokkaSourceSets
+        val sourceSets = gradlePluginModuleInKotlin().dokka().dokkaSourceSets
 
         assertTrue(sourceSets.names.containsAll(listOf("main", "test")), sourceSets.names.toString())
         sourceSets.forEach { assertTrue(it.reportUndocumented.get(), it.name) }
@@ -245,7 +273,7 @@ class PublicationConventionComponentTest {
 
     @JUnitTest
     fun `dokka - every source set has one source link from the module's src directory to its folder on GitHub`() {
-        val sourceSets = kotlinModule().dokka().dokkaSourceSets
+        val sourceSets = gradlePluginModuleInKotlin().dokka().dokkaSourceSets
 
         assertTrue(sourceSets.names.containsAll(listOf("main", "test", "javaMain", "javaTest")), sourceSets.names.toString())
         sourceSets.forEach { sourceSet ->
@@ -261,7 +289,7 @@ class PublicationConventionComponentTest {
 
     @JUnitTest
     fun `dokka - each source set's language and API version follow the compiler options`() {
-        val project = kotlinModule()
+        val project = gradlePluginModuleInKotlin()
 
         project.extensions.getByType(KotlinJvmProjectExtension::class.java).compilerOptions.apply {
             languageVersion.set(KotlinVersion.KOTLIN_2_1)
@@ -274,8 +302,8 @@ class PublicationConventionComponentTest {
         }
     }
 
-    // A Kotlin plugin module named `module` in the subdirectory `module` of the root project.
-    private fun kotlinSubproject(): Project {
+    // A Gradle plugin module in Kotlin, named `module`, in the subdirectory `module` of the root project.
+    private fun gradlePluginSubprojectInKotlin(): Project {
         val root = conventionProject(projectDir, gradleUserHome, name = "root")
         val subproject = ProjectBuilder.builder().withName("module").withParent(root).withProjectDir(projectDir.resolve("module"))
             .build()
@@ -286,14 +314,14 @@ class PublicationConventionComponentTest {
 
     @JUnitTest
     fun `dokka - in a subproject the theme comes from the root project directory, not the module's`() {
-        val html = kotlinSubproject().dokka().pluginsConfiguration.withType(DokkaHtmlPluginParameters::class.java).single()
+        val html = gradlePluginSubprojectInKotlin().dokka().pluginsConfiguration.withType(DokkaHtmlPluginParameters::class.java).single()
         assertEquals(setOf(projectDir.resolve("docs/dokka/styles/dokka-styles.css")), html.customStyleSheets.files)
         assertEquals(setOf(projectDir.resolve("docs/brand/spartan-laboratories-logo.png")), html.customAssets.files)
     }
 
     @JUnitTest
     fun `dokka - in a subproject the source link is the module's src directory and its folder on GitHub`() {
-        kotlinSubproject().dokka().dokkaSourceSets.forEach { sourceSet ->
+        gradlePluginSubprojectInKotlin().dokka().dokkaSourceSets.forEach { sourceSet ->
             val link = sourceSet.sourceLinks.single()
             assertEquals(projectDir.resolve("module/src"), link.localDirectory.get().asFile, sourceSet.name)
             assertEquals(
@@ -305,11 +333,39 @@ class PublicationConventionComponentTest {
     }
 
     @JUnitTest
-    fun `a Kotlin module with neither kind plugin has Dokka and no publication`() {
+    fun `dokka - a Gradle plugin module in Kotlin has Dokka and its theme, in any order`() {
+        val orders = permutations(listOf("java-gradle-plugin", "org.jetbrains.kotlin.jvm", "buildframework.publication"))
+
+        assertEquals(6, orders.size)
+        orders.forEachIndexed { index, order ->
+            val directory = "plugin-$index"
+            val project = projectApplying(directory, order)
+
+            assertTrue(project.pluginManager.hasPlugin("org.jetbrains.dokka"), order.toString())
+            assertTrue("dokkaGeneratePublicationHtml" in project.tasks.names, order.toString())
+            val html = project.dokka().pluginsConfiguration.withType(DokkaHtmlPluginParameters::class.java).single()
+            assertEquals(
+                setOf(projectDir.resolve("$directory/docs/dokka/styles/dokka-styles.css")),
+                html.customStyleSheets.files,
+                order.toString(),
+            )
+        }
+    }
+
+    @JUnitTest
+    fun `dokka - a Gradle plugin module without the Kotlin JVM plugin has no Dokka`() {
+        val project = project().applying("java-gradle-plugin", "buildframework.publication")
+
+        assertFalse(project.pluginManager.hasPlugin("org.jetbrains.dokka"))
+        assertFalse("dokkaGeneratePublicationHtml" in project.tasks.names)
+    }
+
+    @JUnitTest
+    fun `a Kotlin module with neither kind plugin has neither Dokka nor a publication`() {
         val project = project().applying("org.jetbrains.kotlin.jvm", "buildframework.publication")
 
-        assertTrue(project.pluginManager.hasPlugin("org.jetbrains.dokka"))
-        assertTrue("dokkaGeneratePublicationHtml" in project.tasks.names)
+        assertFalse(project.pluginManager.hasPlugin("org.jetbrains.dokka"))
+        assertFalse("dokkaGeneratePublicationHtml" in project.tasks.names)
         assertEquals(emptySet(), project.publicationNames())
     }
     //endregion

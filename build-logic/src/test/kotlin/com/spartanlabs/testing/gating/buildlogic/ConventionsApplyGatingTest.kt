@@ -26,6 +26,7 @@ import java.io.File
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.io.TempDir
@@ -100,11 +101,16 @@ class ConventionsApplyGatingTest {
     }
 
     @JUnitTest
-    fun `a version catalog module applies its convention and evaluates`() {
-        val project = project().published().applying("version-catalog", "buildframework.publication")
+    fun `a version catalog module applies its conventions and evaluates`() {
+        val project = project().published().applying(
+            "version-catalog", "buildframework.kotlin-jvm", "buildframework.test-sets", "buildframework.publication",
+        )
+        project.extensions.getByType(TestSetsExtension::class.java).declare(TestSet.GATING, TestSet.DETERMINISTIC)
 
         project.evaluated()
 
         project.assertCoordinates("maven")
+        assertTrue(project.tasks.names.containsAll(listOf("gatingTest", "deterministicTest")), project.tasks.names.toString())
+        assertFalse("dokkaGeneratePublicationHtml" in project.tasks.names, project.tasks.names.toString())
     }
 }

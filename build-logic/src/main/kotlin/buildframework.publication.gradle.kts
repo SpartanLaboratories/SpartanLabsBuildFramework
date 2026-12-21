@@ -16,8 +16,9 @@ import com.vanniktech.maven.publish.VersionCatalog
 // The convention of a published module: the publishing plugin's base plugin with every choice explicit, so the result
 // does not depend on the order in which the module's kind plugin and this convention are applied; Maven Central with
 // signing; the organization's POM; the coordinates at the module's group, name and version; Dokka with the
-// organization's theme for a Kotlin module; and the `test` file repository the tests resolve from. Each module sets its
-// own POM name and description. A module on another version line sets `version` before applying this convention.
+// organization's theme for a Gradle plugin module; and the `test` file repository the tests resolve from. Each module
+// sets its own POM name and description. A module on another version line sets `version` before applying this
+// convention.
 // A release needs, never committed: the Central credentials and a signing key, as Gradle properties.
 
 plugins {
@@ -47,11 +48,15 @@ plugins.withId("version-catalog") {
 //endregion
 
 //region API documentation
-// A Kotlin module renders its own API reference, which is also its javadoc jar.
-plugins.withId("org.jetbrains.kotlin.jvm") {
-    pluginManager.apply("org.jetbrains.dokka")
-    themeDokka()
-    logger.info("buildframework: Dokka applied and themed in {}", path)
+// A Gradle plugin module renders its own API reference, which is also its javadoc jar. Dokka goes only to a module that
+// applies both java-gradle-plugin and the Kotlin JVM plugin, whichever is applied first: a module that publishes no
+// javadoc jar, such as a catalog module that applies the Kotlin plugin for its tests, renders nothing.
+plugins.withId("java-gradle-plugin") {
+    plugins.withId("org.jetbrains.kotlin.jvm") {
+        pluginManager.apply("org.jetbrains.dokka")
+        themeDokka()
+        logger.info("buildframework: Dokka applied and themed in {}", path)
+    }
 }
 //endregion
 
