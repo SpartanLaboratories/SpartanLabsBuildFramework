@@ -104,3 +104,53 @@ tasks?
   - Dokka 2.3.1's source or documentation on a module with no sources.
   - Comparable projects whose catalog module carries tests, or that test the content of a catalog they publish, and how.
 - **Findings:** [`catalog-module-tests.md`](catalog-module-tests.md)
+
+## Verification results
+
+The load-bearing claims at the end of the two findings files were re-checked against their sources on 2026-12-21: 36
+claims, 21 in [`catalog-generation.md`](catalog-generation.md#7-load-bearing-claims) and 15 in
+[`catalog-module-tests.md`](catalog-module-tests.md#8-load-bearing-claims). Each source file was read again at the tag the
+claim names (Gradle `v9.7.1`, `com.vanniktech.maven.publish` `0.37.0`, Dokka `v2.3.1`), each page of Gradle's manual at
+9.7.1, and the published catalogs on Maven Central were downloaded again. Every claim holds. None fails and none is
+unclear.
+
+### Holds, with a narrower reading
+
+- **[`catalog-generation.md`](catalog-generation.md), claims 4 and 6.** That an entry of the file replaces an entry added
+  in code under the same alias, with a warning and no failure, is read from the catalog builder at 9.7.1. Gradle's own
+  test of that order ("TOML file wins over settings") declares a library in a settings script, not a plugin in a
+  project's `catalog` block, and no build was run.
+- **[`catalog-generation.md`](catalog-generation.md), claim 7.** Gradle's test that a changed TOML file invalidates the
+  configuration cache uses the settings form as well. That a project's `from(files(...))` is tracked the same way follows
+  from claim 8, since a file opened while the build is configured is recorded as an input, but it was not observed.
+- **[`catalog-module-tests.md`](catalog-module-tests.md), claim 4.** The quoted sentence of the publishing plugin's
+  documentation goes on: "or when you want to configure the sources and javadoc jars that are being published." The
+  base plugin never calls `configureBasedOnAppliedPlugins()` itself; only the full plugin does, after the project is
+  evaluated.
+- **[`catalog-module-tests.md`](catalog-module-tests.md), claims 13 and 14.** Dokka 2.3.1 takes its "Nothing to
+  document" exit, a progress message, only when no source set reaches the generator at all. A source set that is not
+  suppressed becomes a module of the documentation model even when it has no source root, so a module whose `main`
+  source set is empty most likely renders an empty page instead. Whether that page brings a warning, and with
+  `failOnWarning` a failure, was not observed. The claims are true of Dokka's code; they do not show that Dokka would
+  pass silently in the catalog module.
+- Five quotes (generation 5, 7, 11, 12 and 19) join or compress lines of their source, and keep its meaning.
+
+### Later releases
+
+- Gradle 9.9.4 (2026-12-10) is the latest release; the build's wrapper is 9.7.1. The catalog's TOML writer, its
+  generation task and its model are unchanged in 9.9.4, so the generated file's form holds there too.
+- 9.9.4's catalog builder deprecates a plugin version declared with constraints other than a required version, and
+  refuses the sequences `*/` and `\u` in plugin ids and versions. Neither touches a required version given with
+  `version(String)`, and its warning on a duplicate plugin entry is unchanged.
+- `com.vanniktech.maven.publish` 0.37.0 and Dokka 2.3.1 are still the latest releases.
+
+### Claims about this repository
+
+The findings' statements about this repository hold against its code at `310b65f`:
+
+- `buildframework.test-sets` applies `java`.
+- The modules name the repository's root through `isolated.rootProject.projectDirectory` (`build-base`'s script and
+  `buildframework.plugin-module`).
+- `gradle.properties` sets `group` and `version` for every project, and no module's script sets a version of its own.
+  It does not turn isolated projects on.
+- `build-base`'s `gatingTest` and `test` declare the task that generates its POM as an input.
