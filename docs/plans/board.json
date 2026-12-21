@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-20T20:29:45Z",
-  "asOf": "2026-12-20",
+  "generated": "2026-12-21T00:58:10Z",
+  "asOf": "2026-12-21",
   "tree": {
-    "ref": "fix/issue-40-build-features-test-first-build-output",
-    "sha": "bf38485"
+    "ref": "feat/issue-9-published-output-checks",
+    "sha": "ac72455"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -64,7 +64,7 @@
       "name": "Published-output checks",
       "slot": 6,
       "top": "Published-output checks",
-      "status": "planned",
+      "status": "built",
       "board": null
     },
     {
@@ -128,9 +128,9 @@
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "6 of 12 units landed; #9 up next.",
+      "detail": "6 of 12 units landed; #9 complete, awaiting its landing; #10 up next.",
       "since": "2026-12-06T23:41:43Z",
-      "updated": "2026-12-15T12:44:10Z",
+      "updated": "2026-12-20T23:45:22Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -150,10 +150,16 @@
         "left": 0,
         "planned": false,
         "done": false,
-        "current": [],
+        "current": [
+          {
+            "issue": 9,
+            "slug": "publication-checks",
+            "step": "document"
+          }
+        ],
         "next": {
-          "issue": 9,
-          "slug": "publication-checks",
+          "issue": 10,
+          "slug": "version-catalog",
           "blockedBy": []
         },
         "units": [
@@ -197,7 +203,7 @@
             "n": 7,
             "issue": 9,
             "name": "The published-output checks",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 8,
@@ -2491,22 +2497,159 @@
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-jvm-build-framework/9-published-output-checks/dashboard.html",
+      "folder": "1-jvm-build-framework/9-published-output-checks/",
+      "branch": "feat/issue-9-published-output-checks",
       "system": "published-output-checks",
-      "step": null,
-      "detail": "Filed as #9; its run has not started. It starts once #8 has landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "step": "document",
+      "detail": "Document: 5 of 7 stages done; State boards current.",
+      "since": "2026-12-20T23:45:22Z",
+      "updated": "2026-12-21T00:52:49Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-20",
+          "at": "2026-12-20T23:30:08Z",
+          "findings": {
+            "test": 2,
+            "code": 1
+          },
+          "severity": {
+            "minor": 1,
+            "other": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/9-published-output-checks/ca070e8d/tests/index.html"
+        },
+        {
+          "pass": 2,
+          "verdict": "approved",
+          "date": "2026-12-20",
+          "at": "2026-12-20T23:45:22Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "startUnrecorded": true,
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/9-published-output-checks/949b5d33/tests/index.html"
+        }
+      ],
+      "qaMax": 3,
+      "status": "complete",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Published-output checks",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-20T21:08:58Z",
+            "to": "2026-12-20T21:29:17Z",
+            "ms": 1219000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-20T21:30:08Z",
+            "to": "2026-12-20T22:26:00Z",
+            "ms": 3352000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-20T22:26:00Z",
+            "to": "2026-12-20T22:26:30Z",
+            "ms": 30000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-20T22:26:30Z",
+            "to": "2026-12-20T23:20:53Z",
+            "ms": 3263000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-20T23:20:53Z",
+            "to": "2026-12-20T23:30:08Z",
+            "ms": 555000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-20T23:30:08Z",
+            "to": "2026-12-20T23:45:22Z",
+            "ms": 914000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-20T23:30:08Z",
+            "to": "2026-12-20T23:45:22Z",
+            "ms": 914000
+          }
+        ],
+        "activeMs": 10247000,
+        "untimed": 2,
+        "rows": 8,
+        "asBuilt": {
+          "amended": 7,
+          "pending": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-20T23:30:08Z",
+            "findings": {
+              "test": 2,
+              "code": 1
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "approved",
+            "at": "2026-12-20T23:45:22Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-20T21:08:58Z",
+        "merged": null
+      },
       "group": "1",
       "order": 7
     },
@@ -2546,10 +2689,12 @@
       "detail": "Filed as #10; its run has not started. It starts once #3 has landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [],
       "systemName": "Version catalog",
       "run": null,
       "group": "1",
@@ -2870,19 +3015,20 @@
     {
       "issue": 40,
       "title": "BuildFeaturesIntegrationTest's first build at times prints none of its scripts' lines",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-15",
       "parent": null,
       "waitsOn": [],
       "blocks": [],
       "board": "40-build-features-test-first-build-output/dashboard.html",
       "folder": "40-build-features-test-first-build-output/",
-      "branch": "fix/issue-40-build-features-test-first-build-output",
+      "branch": null,
       "system": "publishing-plugin",
-      "step": "document",
-      "detail": "Document: 5 of 7 stages done; State boards current.",
-      "since": "2026-12-20T19:50:10Z",
-      "updated": "2026-12-20T20:27:10Z",
+      "step": "landed",
+      "detail": "Landed in PR #44.",
+      "since": "2026-12-20T20:52:59Z",
+      "updated": "2026-12-20T20:52:59Z",
       "qa": [
         {
           "pass": 1,
@@ -2893,15 +3039,20 @@
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 44,
+        "merge": "87bc02887245ee62b37dff845c1598757165a072",
+        "version": null,
+        "date": "2026-12-20"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Publishing plugin",
       "run": {
         "visits": [
@@ -2940,9 +3091,36 @@
             "from": "2026-12-20T19:42:40Z",
             "to": "2026-12-20T19:50:10Z",
             "ms": 450000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-20T19:50:10Z",
+            "to": "2026-12-20T20:34:25Z",
+            "ms": 2655000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-20T20:34:25Z",
+            "to": "2026-12-20T20:34:55Z",
+            "ms": 30000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-20T20:34:55Z",
+            "to": "2026-12-20T20:44:14Z",
+            "ms": 559000
           }
         ],
-        "activeMs": 3694000,
+        "activeMs": 6938000,
         "untimed": 1,
         "rows": 4,
         "asBuilt": {
@@ -2958,7 +3136,7 @@
           }
         ],
         "sized": "2026-12-20T18:48:36Z",
-        "merged": null
+        "merged": "2026-12-20T20:44:14Z"
       },
       "group": "other",
       "order": 0
@@ -3186,11 +3364,11 @@
   ],
   "unscheduled": [
     {
-      "issue": 40,
-      "title": "BuildFeaturesIntegrationTest's first build at times prints none of its scripts' lines",
+      "issue": 46,
+      "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
       "labels": [],
-      "created": "2026-12-15",
-      "system": "publishing-plugin"
+      "created": "2026-12-20",
+      "system": null
     },
     {
       "issue": 39,

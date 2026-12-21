@@ -5,6 +5,12 @@ public abstract class com/spartanlabs/build/publishing/ApiDocsSettings {
 }
 
 public abstract class com/spartanlabs/build/publishing/ChecksSettings {
+	public abstract fun getLoggingBackend ()Lcom/spartanlabs/build/publishing/LoggingBackendSettings;
+	public abstract fun getReleaseMetadata ()Lcom/spartanlabs/build/publishing/ReleaseMetadataSettings;
+	public abstract fun getUmbrellaJars ()Lcom/spartanlabs/build/publishing/UmbrellaJarsSettings;
+	public final fun loggingBackend (Lorg/gradle/api/Action;)V
+	public final fun releaseMetadata (Lorg/gradle/api/Action;)V
+	public final fun umbrellaJars (Lorg/gradle/api/Action;)V
 }
 
 public abstract class com/spartanlabs/build/publishing/DeveloperSettings {
@@ -16,6 +22,11 @@ public abstract class com/spartanlabs/build/publishing/DeveloperSettings {
 public abstract class com/spartanlabs/build/publishing/LicenseSettings {
 	public abstract fun getName ()Lorg/gradle/api/provider/Property;
 	public abstract fun getUrl ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class com/spartanlabs/build/publishing/LoggingBackendSettings {
+	public abstract fun getAdditionalBarredModules ()Lorg/gradle/api/provider/SetProperty;
+	public abstract fun getEnabled ()Lorg/gradle/api/provider/Property;
 }
 
 public abstract class com/spartanlabs/build/publishing/OrganizationSettings {
@@ -36,8 +47,16 @@ public abstract class com/spartanlabs/build/publishing/PomSettings {
 	public final fun organization (Lorg/gradle/api/Action;)V
 }
 
+public abstract class com/spartanlabs/build/publishing/ReleaseMetadataSettings {
+	public abstract fun getStrictPins ()Lorg/gradle/api/provider/MapProperty;
+}
+
 public abstract class com/spartanlabs/build/publishing/RepositorySettings {
 	public abstract fun getDefaultBranch ()Lorg/gradle/api/provider/Property;
 	public abstract fun getUrl ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class com/spartanlabs/build/publishing/UmbrellaJarsSettings {
+	public abstract fun getModules ()Lorg/gradle/api/provider/SetProperty;
 }
 

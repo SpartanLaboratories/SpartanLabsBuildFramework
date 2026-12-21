@@ -8,13 +8,13 @@
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "The organization's build logic for JVM libraries: its own build, the catalog file, the test harness, continuous integration, the base plugin, the JVM library plugin and the publishing plugin are built; the published-output checks, the published version catalog and the organization's markers, published to Maven Central, are planned.",
+      "function": "The organization's build logic for JVM libraries: its own build, the catalog file, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks are built; the published version catalog and the organization's markers, published to Maven Central, are planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "fix/issue-40-build-features-test-first-build-output", "sha": "bf38485", "date": "2026-12-20T19:49:37Z"},
-      "lastAmended": {"issue": 40, "sha": "bf38485"},
+      "asIs": {"ref": "feat/issue-9-published-output-checks", "sha": "ac72455", "date": "2026-12-20T23:46:23Z"},
+      "lastAmended": {"issue": 9, "sha": "ac72455"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -113,7 +113,7 @@
       "parent": null,
       "status": "built",
       "visibility": "internal-org",
-      "function": "Publishes a Kotlin/JVM library module signed to Maven Central, with its sources, its POM and its API reference, from the blocks it adds to spartanBuild; on the base plugin, with Dokka and the Maven publish plugin.",
+      "function": "Publishes a Kotlin/JVM library module signed to Maven Central, with its sources, its POM and its API reference, from the blocks it adds to spartanBuild, and registers the published-output checks; on the base plugin, with Dokka and the Maven publish plugin.",
       "paths": [
         "build-publishing/"
       ],
@@ -125,24 +125,64 @@
       },
       "c4": {
         "workspace.dsl": "repo.pub"
-      }, "asIs": {"ref": "fix/issue-40-build-features-test-first-build-output", "sha": "bf38485", "date": "2026-12-20T19:49:37Z"}, "lastAmended": {"issue": 40, "sha": "bf38485"}
+      }, "asIs": {"ref": "feat/issue-9-published-output-checks", "sha": "ac72455", "date": "2026-12-20T23:46:23Z"}, "lastAmended": {"issue": 9, "sha": "ac72455"}
     },
     {
       "slug": "published-output-checks",
       "name": "Published-output checks",
       "kind": "system",
       "parent": null,
-      "status": "planned",
+      "status": "built",
       "visibility": "internal-org",
-      "function": "Fails a build whose published output breaks an organization rule; registered by the publishing plugin in its module.",
-      "paths": [],
+      "function": "Fails a build whose published output breaks an organization rule: four checks, each a scan with no Gradle type and a task around it (the Java floor, no logging backend, releasable metadata, and the umbrella jars, off by default), set in the block checks and joined to check; the release-metadata check also runs before every publication. Registered by the publishing plugin in its module.",
+      "paths": [
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/CheckResults.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Checks.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/JavaFloorScan.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/LoggingBackendScan.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PublishedOutputs.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ReleasableMetadataScan.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/UmbrellaJarScan.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyJavaFloor.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyNoLoggingBackend.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyReleasableMetadata.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyUmbrellaJars.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ChecksRegistrationComponentTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ChecksSettingsComponentTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/JavaFloorScanComponentTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/LoggingBackendScanComponentTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/PublishedOutputsComponentTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ReleasableMetadataScanComponentTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UmbrellaJarScanComponentTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyJavaFloorComponentTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyNoLoggingBackendComponentTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyReleasableMetadataComponentTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyUmbrellaJarsComponentTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/CheckResultsDeterministicTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/JavaFloorScanDeterministicTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/LoggingBackendScanDeterministicTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/ReleasableMetadataScanDeterministicTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/UmbrellaJarScanDeterministicTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/ChecksNamesGatingTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ChecksWiringIntegrationTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ConfigurationCacheReuseIntegrationTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/JavaFloorCheckIntegrationTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/LoggingBackendCheckIntegrationTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/LoggingBackendRegistrationIntegrationTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ReleasableMetadataIntegrationTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/UmbrellaJarsIntegrationTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/CheckSamples.kt"
+      ],
+      "published": null,
+      "unreleased": true,
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
       },
       "c4": {
         "workspace.dsl": "repo.chk"
-      }
+      }, "asIs": {"ref": "feat/issue-9-published-output-checks", "sha": "ac72455", "date": "2026-12-20T23:46:23Z"}, "lastAmended": {"issue": 9, "sha": "ac72455"}
     },
     {
       "slug": "markers",

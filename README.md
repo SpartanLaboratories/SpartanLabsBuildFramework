@@ -24,7 +24,7 @@ spartanBuild {
 
 | Setting | Default | What it says |
 |---|---|---|
-| `javaFloor` | `11` | the oldest Java release the library runs on |
+| `javaFloor` | `11` | the oldest Java release the library runs on; the publishing plugin's check refuses one below 11 and holds the library's class files and module metadata to it |
 | `javaToolchain` | `21` | the JDK release that compiles and tests the library |
 | `kotlinLanguageVersion` | `"2.5"` | the Kotlin language version the library compiles at |
 | `kotlinApiVersion` | none | the Kotlin API version the library compiles against; unset, it is the language version |
@@ -101,7 +101,8 @@ annotation has leaves nothing out of the dump and fails no build.
 - **What a script can still set.** A `languageVersion`, an `apiVersion` or a `jvmTarget` in the `compilerOptions` of
   Kotlin's own `kotlin { }` block, or of its `target`, wins over the settings, also when it is set before this plugin is
   applied. The limit on the Java API, the release of the Java compile tasks and the published `org.gradle.jvm.version`
-  follow that `jvmTarget`, and not `javaFloor`, so a script that sets it moves them together with the class files.
+  follow that `jvmTarget`, and not `javaFloor`, so a script that sets it moves them together with the class files. The
+  publishing plugin's Java-floor check then fails a library whose class files are above `javaFloor`.
 
   One source set can have a release of its own, with its own limit on the Java API, such as tests for a newer Java than
   the library's. A script sets it on both compile tasks of the source set, also when it has no Java source, because the
@@ -169,9 +170,26 @@ These three values are required. Every other setting has a default or is optiona
 | `apiDocs.styleSheets` | the `.css` files in `docs/dokka/styles` at the root, if there are any | the style sheets of the API reference |
 | `apiDocs.assets` | the files in `docs/brand` at the root, if there are any | the files the style sheets refer to, such as the logo |
 | `apiDocs.footer` | required | the text at the foot of every page, which may hold HTML |
+| `checks.loggingBackend.enabled` | `true` | whether `check` runs the logging-backend check |
+| `checks.loggingBackend.additionalBarredModules` | none | the modules, as `group:module`, that the logging-backend check bars beside the framework's own |
+| `checks.releaseMetadata.strictPins` | none | each module, as `group:module`, that the library pins with `strictly`, to the version it pins; a value may be a provider |
+| `checks.umbrellaJars.modules` | none | for an umbrella module, the folders under the settings directory of the modules its jars fold in |
 
-The fourth block, `checks`, has no setting yet. On `apiDocs.styleSheets` and `apiDocs.assets`, `from(…)` adds to the
-default, and `setFrom(…)` and `=` replace it.
+On `apiDocs.styleSheets` and `apiDocs.assets`, `from(…)` adds to the default, and `setFrom(…)` and `=` replace it. The
+fourth block, `checks`, holds the settings of the published-output checks:
+
+```kotlin
+spartanBuild {
+    checks {
+        loggingBackend {
+            enabled = false
+            additionalBarredModules.add("org.example:backend")
+        }
+        releaseMetadata { strictPins.put("org.example:core", "1.0.0") }
+        umbrellaJars { modules.addAll("core", "stats") }
+    }
+}
+```
 
 A required value that is missing, or an address of another form, fails only the builds that need it, with a message that
 names the setting: the POM needs the address and the description, and the API reference needs the footer. `check` makes
@@ -187,6 +205,42 @@ both; a build that compiles or runs the tests makes neither.
   build of more than one project. An upload at a `-SNAPSHOT` version goes to Central's repository of snapshots and is
   not part of the deployment, as long as the version is set before the script's `afterEvaluate` actions run: the Maven
   publish plugin chooses the repository by the version then, and a version set later is uploaded with the deployment.
+- **The published-output checks** look at what the library publishes. Each fails with a message that names what it
+  found, and writes a line under `build/reports/` when it passes. A check whose inputs have not changed does not run
+  again, and its result can come from Gradle's build cache:
+  - `verifyJavaFloor`: no class of the library's jar or of its runtime classpath is for a Java above `javaFloor`, and
+    every library variant of its module metadata declares `javaFloor` as `org.gradle.jvm.version`. A floor below 11
+    fails it.
+  - `verifyNoLoggingBackend`: the runtime classpath holds no logging backend, which the check knows by the framework's
+    list of modules, by `additionalBarredModules` and by the files of slf4j's providers. A library leaves the choice of
+    a backend to the application, and puts the one of its tests in `testRuntimeOnly`.
+  - `verifyReleasableMetadata`: the module metadata is at the version published, asks for no `-SNAPSHOT` version at a
+    release version, carries each pin of `strictPins` as `strictly`, and matches the release tag when there is one.
+  - `verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar`, for a module that folds others into one artifact: its
+    sources jar holds every Kotlin file of the modules of `umbrellaJars.modules`, and its javadoc jar the pages of
+    each. The module's own script folds them in.
+
+  `check` runs the Java-floor and release-metadata checks always, the logging-backend check while `enabled` is true, and
+  the two umbrella checks while `modules` holds a module. So `check` also builds the jar, the sources jar and the module
+  metadata, and the javadoc jar while the umbrella checks run. Every publication, to Maven Central, to Maven Local or to
+  a repository of the script, runs the release-metadata check first, and its failure stops the upload. A check that is
+  off is not part of `check`; run by its name, it is skipped and builds nothing it would read.
+- **The release tag** is the Gradle property `spartanBuild.releaseTag`, which a release passes, as in
+  `./gradlew publishAndReleaseToMavenCentral -PspartanBuild.releaseTag=v1.0.0`. The release-metadata check accepts the
+  version, `v` and the version, or the library's name, `-` and the version, such as `sample-1.0.0`. Any other tag, an
+  empty one included, fails it, and without the property it compares no tag. The third form is for a build that runs
+  one module's check alone, `./gradlew :sample:verifyReleasableMetadata -PspartanBuild.releaseTag=sample-1.0.0`: in a
+  build of several modules each module compares the tag with its own name. A build with another tag reuses the
+  configuration cache, and the check sees the new tag.
+- **A module with the Kotlin plugin alone**, without the JVM library plugin, has the checks too. Kotlin compiles it for
+  the toolchain's Java, 21 by default, so the Java-floor check fails it until its script compiles for `javaFloor`, 11
+  by default:
+
+  ```kotlin
+  kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11 } }
+  tasks.withType<JavaCompile>().configureEach { options.release = 11 }
+  ```
+
 - **The signing key and the account** are no settings. They are the Gradle properties `signingInMemoryKey` and
   `signingInMemoryKeyPassword`, and `mavenCentralUsername` and `mavenCentralPassword`, in the user's Gradle home or as
   `ORG_GRADLE_PROJECT_…` variables. Without a key a `-SNAPSHOT` version is published unsigned, and publishing any other

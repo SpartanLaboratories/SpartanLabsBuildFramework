@@ -35,7 +35,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Integration tests - Gradle's configuration cache and isolated projects, in a build that publishes two libraries with
  * a theme to a directory. The first build stores the cache with no problem, and creates neither of the Maven publish
  * plugin's tasks for an upload to Maven Central. The second reuses it and does not generate the API references again.
- * The third has one more style sheet, which reaches the pages.
+ * The third has one more style sheet, which reaches the pages. The release-metadata check runs in the first and is up
+ * to date in the second.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class BuildFeaturesIntegrationTest {
@@ -113,6 +114,12 @@ class BuildFeaturesIntegrationTest {
     fun `a second build finds the API reference up to date`() {
         assertEquals(MODULES.map { TaskOutcome.SUCCESS }, first.references(), first.output)
         assertEquals(MODULES.map { TaskOutcome.UP_TO_DATE }, second.references(), second.output)
+    }
+
+    @JUnitTest
+    fun `the release-metadata check runs in the first build and is up to date in the second`() {
+        assertEquals(TaskOutcome.SUCCESS, first.task(":a:verifyReleasableMetadata")?.outcome, first.output)
+        assertEquals(TaskOutcome.UP_TO_DATE, second.task(":a:verifyReleasableMetadata")?.outcome, second.output)
     }
 
     @JUnitTest

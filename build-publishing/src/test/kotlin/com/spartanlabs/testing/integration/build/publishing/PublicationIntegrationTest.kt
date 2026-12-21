@@ -14,6 +14,11 @@ import com.spartanlabs.testing.support.publishing.LibrarySamples.withGreeter
 import com.spartanlabs.testing.support.publishing.PluginIds
 //endregion
 
+//region 2. Intended Function
+import org.gradle.testkit.runner.BuildResult
+import org.gradle.testkit.runner.TaskOutcome
+//endregion
+
 //region 3. Utility / Catch-all
 // 3.1 Java Standard library
 import java.nio.file.Files
@@ -37,11 +42,14 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Integration tests - two libraries published to a directory by one build, `a` with the JVM library plugin before the
  * publishing plugin and `b` after it: the files of each, what is in them, and that the two differ in their name alone.
+ * Each library's release-metadata check runs before its publication.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class PublicationIntegrationTest {
 
+    //region the build
     private lateinit var workspace: ProjectWorkspace
+    private lateinit var result: BuildResult
 
     @BeforeAll
     fun publishTheLibraries() {
@@ -54,14 +62,16 @@ class PublicationIntegrationTest {
 
         workspace = ProjectWorkspace.create("pu").getOrThrow()
         workspace.write(sample.withGreeter("a").withGreeter("b")).getOrThrow()
-        NestedBuild(workspace, PluginSource.Injected).build("publishAllPublicationsToLocalRepository")
+        result = NestedBuild(workspace, PluginSource.Injected).build("publishAllPublicationsToLocalRepository")
     }
 
     @AfterAll
     fun closeTheWorkspace() {
         if (::workspace.isInitialized) workspace.close()
     }
+    //endregion
 
+    //region reading what was published
     /**
      * The files a library was published with, its checksums and repository metadata aside, by what follows the version:
      * `.jar`, `-sources.jar`.
@@ -80,13 +90,25 @@ class PublicationIntegrationTest {
         JarClasses.entries(published(library).getValue(suffix)).getOrThrow()
 
     private fun pom(library: String): PomFile = PomFile.parse(published(library).getValue(".pom")).getOrThrow()
+    //endregion
 
+    //region tests
     @JUnitTest
     fun `a library is published with its jar, sources, API reference, POM and module metadata`() {
         assertEquals(setOf(".jar", "-sources.jar", "-javadoc.jar", ".pom", ".module"), published("a").keys)
         assertTrue("sample/Greeter.class" in entries("a", ".jar"))
         assertTrue(entries("a", "-sources.jar").any { it.endsWith("sample/Greeter.kt") })
         assertTrue("index.html" in entries("a", "-javadoc.jar"))
+    }
+
+    @JUnitTest
+    fun `each library's release-metadata check runs before its publication`() {
+        val paths = result.tasks.map { it.path }
+        listOf("a", "b").forEach {
+            val check = paths.indexOf(":$it:verifyReleasableMetadata")
+            assertEquals(TaskOutcome.SUCCESS, result.task(":$it:verifyReleasableMetadata")?.outcome, result.output)
+            assertTrue(check < paths.indexOf(":$it:publishMavenPublicationToLocalRepository"), "$paths")
+        }
     }
 
     @JUnitTest
@@ -139,6 +161,7 @@ class PublicationIntegrationTest {
         }
         assertEquals(variants[0], variants[1])
     }
+    //endregion
 
     private companion object {
         val CHECKSUMS = listOf(".md5", ".sha1", ".sha256", ".sha512")

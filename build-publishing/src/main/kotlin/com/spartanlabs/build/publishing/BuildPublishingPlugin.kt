@@ -20,7 +20,8 @@ import org.gradle.api.plugins.ExtensionAware
  * Central, with its sources and its API reference. It applies the base plugin, Dokka and
  * `com.vanniktech.maven.publish.base`, adds the blocks `repository`, `pom`, `apiDocs` and `checks` to `spartanBuild`,
  * fills the POM and the API reference from them, signs every publication, and makes `check` generate the POM and the
- * API reference.
+ * API reference. It registers the published-output checks, which join `check` by the settings of `checks`, and runs
+ * the release-metadata check before every publication.
  *
  * It reads no setting while it is applied, and the Kotlin plugin may come before it or after it. A value that a script
  * sets on Dokka or on a publication's POM itself wins. The publication `maven` is the plugin's, and a script chooses
@@ -48,11 +49,13 @@ internal class BuildPublishingPlugin @Inject constructor(private val features: B
         val repository = blocks.create("repository", RepositorySettings::class.java)
         val pom = blocks.create("pom", PomSettings::class.java, target.mavenPublications)
         val apiDocs = blocks.create("apiDocs", ApiDocsSettings::class.java)
-        blocks.create("checks", ChecksSettings::class.java)
+        val checks = blocks.create("checks", ChecksSettings::class.java)
         repository.defaultBranch.convention(DEFAULT_BRANCH)
+        checks.loggingBackend.enabled.convention(true)
 
         target.configurePublication(pom, repository, features.isolatedProjects.active)
         target.configureApiDocs(apiDocs)
+        target.configureChecks(checks, settings.javaFloor)
         // One action, whose first step stops the others: Gradle runs each action even when an earlier one has failed,
         // and a module of another kind is to fail with one error.
         target.afterEvaluate { project ->

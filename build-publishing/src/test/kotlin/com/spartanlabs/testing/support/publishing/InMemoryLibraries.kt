@@ -4,6 +4,7 @@ package com.spartanlabs.testing.support.publishing
 // 1.1 Spartan Laboratories
 import com.spartanlabs.build.SpartanBuildExtension
 import com.spartanlabs.build.publishing.ApiDocsSettings
+import com.spartanlabs.build.publishing.ChecksSettings
 import com.spartanlabs.build.publishing.PomSettings
 import com.spartanlabs.build.publishing.RepositorySettings
 import com.spartanlabs.testing.support.build.PomFile
@@ -53,6 +54,14 @@ internal val Project.pomSettings: PomSettings
 /** The block `apiDocs`. */
 internal val Project.apiDocsSettings: ApiDocsSettings
     get() = (spartanBuild as ExtensionAware).extensions.getByType(ApiDocsSettings::class.java)
+
+/**
+ * The block `checks`.
+ *
+ * @return the block.
+ */
+internal fun Project.checksSettings(): ChecksSettings =
+    (spartanBuild as ExtensionAware).extensions.getByType(ChecksSettings::class.java)
 
 /**
  * Evaluates the project, as Gradle does once the script has run. The one place that reaches Gradle's evaluation, an

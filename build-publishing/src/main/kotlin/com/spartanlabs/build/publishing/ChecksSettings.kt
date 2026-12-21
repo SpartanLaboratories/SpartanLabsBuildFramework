@@ -5,14 +5,138 @@ package com.spartanlabs.build.publishing
 import com.spartanlabs.build.SpartanBuildDsl
 //endregion
 
+//region 2. Intended Function
+import org.gradle.api.Action
+import org.gradle.api.provider.MapProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.provider.SetProperty
+import org.gradle.api.tasks.Nested
+//endregion
+
 /**
- * The settings of the checks of a library's published output. There are none yet.
+ * The settings of the checks of a library's published output. The Java-floor check, the release-metadata check and the
+ * logging-backend check run by default; the two umbrella-jar checks run once [umbrellaJars] names a module. A library
+ * switches the logging-backend check off, bars more modules, states its strict pins and names an umbrella's modules
+ * here. The Java floor the checks hold the library to is `spartanBuild.javaFloor`.
  *
- * A script opens the block on the thread that evaluates it.
+ * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
+ * Gradle's providers.
  *
  * Not for subclassing: Gradle creates the instance.
  */
 // A library could implement an interface, and a setting added later would break it.
 @Suppress("AbstractClassCanBeInterface")
 @SpartanBuildDsl
-public abstract class ChecksSettings internal constructor()
+public abstract class ChecksSettings internal constructor() {
+    /** The settings of the check that the library's runtime classpath holds no logging backend. */
+    @get:Nested
+    public abstract val loggingBackend: LoggingBackendSettings
+
+    /**
+     * Configures [loggingBackend].
+     *
+     * @param action configures the logging-backend check's settings; it runs at once.
+     */
+    public fun loggingBackend(action: Action<in LoggingBackendSettings>) {
+        action.execute(loggingBackend)
+    }
+
+    /** The settings of the check that the library's module metadata is fit to publish. */
+    @get:Nested
+    public abstract val releaseMetadata: ReleaseMetadataSettings
+
+    /**
+     * Configures [releaseMetadata].
+     *
+     * @param action configures the release-metadata check's settings; it runs at once.
+     */
+    public fun releaseMetadata(action: Action<in ReleaseMetadataSettings>) {
+        action.execute(releaseMetadata)
+    }
+
+    /** The settings of the checks that an umbrella module's sources jar and javadoc jar hold its modules'. */
+    @get:Nested
+    public abstract val umbrellaJars: UmbrellaJarsSettings
+
+    /**
+     * Configures [umbrellaJars].
+     *
+     * @param action configures the umbrella-jar checks' settings; it runs at once.
+     */
+    public fun umbrellaJars(action: Action<in UmbrellaJarsSettings>) {
+        action.execute(umbrellaJars)
+    }
+}
+
+//region the blocks inside checks
+/**
+ * The settings of the logging-backend check, which fails when the library's runtime classpath holds a logging backend.
+ * A library ships no logging backend: the application chooses one.
+ *
+ * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
+ * Gradle's providers.
+ *
+ * Not for subclassing: Gradle creates the instance.
+ */
+// A library could implement an interface, and a setting added later would break it.
+@Suppress("AbstractClassCanBeInterface")
+@SpartanBuildDsl
+public abstract class LoggingBackendSettings internal constructor() {
+    /**
+     * Whether the check runs with `check`. Default: `true`. Off, the task `verifyNoLoggingBackend` is skipped and
+     * builds none of its inputs.
+     */
+    public abstract val enabled: Property<Boolean>
+
+    /**
+     * Modules barred beside the framework's own list of logging backends, each as `group:module`, such as
+     * `"org.example:backend"`. Default: empty. The framework's list always applies: an entry here adds to it.
+     */
+    public abstract val additionalBarredModules: SetProperty<String>
+}
+
+/**
+ * The settings of the release-metadata check, which fails when the library's module metadata is not fit to publish:
+ * when its version is not the published one, when a release depends on a snapshot, when a strict pin is missing, and
+ * when the release tag in the Gradle property `spartanBuild.releaseTag` is none of the published version, `v` and that
+ * version, and the library's name, `-` and that version.
+ *
+ * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
+ * Gradle's providers.
+ *
+ * Not for subclassing: Gradle creates the instance.
+ */
+// A library could implement an interface, and a setting added later would break it.
+@Suppress("AbstractClassCanBeInterface")
+@SpartanBuildDsl
+public abstract class ReleaseMetadataSettings internal constructor() {
+    /**
+     * The modules the library pins with `strictly`, each as `group:module` to the version it is pinned at, such as
+     * `strictPins.put("org.example:core", "1.0.0")`. Default: empty. A value may be a provider, so a pin can follow a
+     * module's version. The check fails where the metadata does not carry a pin as `strictly` at its version, and
+     * where no library variant depends on a pinned module.
+     */
+    public abstract val strictPins: MapProperty<String, String>
+}
+
+/**
+ * The settings of the two umbrella-jar checks, which fail when an umbrella module's sources jar or javadoc jar lacks
+ * what its modules hold. The umbrella's script builds both jars; the checks only check them.
+ *
+ * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
+ * Gradle's providers.
+ *
+ * Not for subclassing: Gradle creates the instance.
+ */
+// A library could implement an interface, and a setting added later would break it.
+@Suppress("AbstractClassCanBeInterface")
+@SpartanBuildDsl
+public abstract class UmbrellaJarsSettings internal constructor() {
+    /**
+     * The folder names, under the settings directory, of the modules whose sources and API reference the umbrella's
+     * jars must hold, such as `"core"`. Default: empty. While it is empty, both checks are off: their tasks are skipped
+     * and build none of their inputs.
+     */
+    public abstract val modules: SetProperty<String>
+}
+//endregion

@@ -24,7 +24,7 @@ import java.net.URI
 
 //region the publication
 /** The name the Maven publish plugin gives the library's publication. */
-private const val PUBLICATION = "maven"
+internal const val PUBLICATION = "maven"
 
 /** The module's Maven publications, the ones added later included. */
 internal val Project.mavenPublications: NamedDomainObjectCollection<MavenPublication>
@@ -32,9 +32,12 @@ internal val Project.mavenPublications: NamedDomainObjectCollection<MavenPublica
 
 /**
  * Makes Maven Central a repository the module publishes to, signs every publication, fills each one's POM from the
- * settings, and makes `check` generate the POMs. What a script sets on a POM itself wins. An upload to Maven Central
- * does not release the library; `publishAndReleaseToMavenCentral` does, and waits until Central has validated it. A
- * build that would release the library without that task fails before any of its tasks runs.
+ * settings, and makes `check` generate the POMs. The Maven publish plugin signs with the key of the Gradle properties
+ * `signingInMemoryKey` and `signingInMemoryKeyPassword`; this function reads no key. What a script sets on a POM itself
+ * wins. An upload to Maven Central does not release the library; `publishAndReleaseToMavenCentral` does, and waits
+ * until Central has validated it. A build that would release the library without that task, because another module's
+ * release releases the one deployment of the whole build, fails before any of its tasks runs, so the library is not
+ * made public by a release it was not part of.
  *
  * @param settings the block `pom`; it gets its defaults here.
  * @param repository the block `repository`.
@@ -147,7 +150,8 @@ private fun Project.refuseReleasingUpload(graph: TaskExecutionGraph, isolatedPro
  *   directory on this machine.
  * @param release the task of another module that releases the build's upload, or `null` where none is seen.
  * @param othersHidden whether the build has other projects whose tasks the module cannot see.
- * @return a failure with an [InvalidUserDataException] where the upload could release the module.
+ * @return `Result.success(Unit)` where the upload may pass; a failure with an [InvalidUserDataException] where the
+ *   upload could release the module.
  */
 internal fun checkUploadWithoutRelease(
     module: String,
@@ -195,6 +199,7 @@ private fun Project.setDefaults(settings: PomSettings) {
     }
     with(settings.developer) {
         id.convention(DEVELOPER)
+        // The default name is that of the default developer alone: with another id it would be a false statement.
         name.convention(id.map { if (it == DEVELOPER) DEVELOPER_NAME else null })
         url.convention(id.map { "https://github.com/$it" })
     }

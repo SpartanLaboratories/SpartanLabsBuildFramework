@@ -95,7 +95,8 @@ the name and the description of its POM. `build-base/build.gradle.kts`, `build-j
 - **The plugins it carries** come from their catalog entries: `implementation(libs.plugins.detekt.marker())`. A plugin
   it only reacts to is `compileOnly`, and one class of the module alone names that plugin's types: Gradle then loads the
   class only where the plugin is applied. A plugin that brings a Kotlin target carries the Kotlin plugin and the
-  validator the same way: `build-jvm-library` does.
+  validator the same way: `build-jvm-library` does. A plugin that reads JSON, such as Gradle's module metadata, reads it
+  with the Groovy `JsonSlurper` of Gradle's own API, and adds no JSON library to its POM.
 - **A plugin that builds on the base plugin** applies it by its id, since its class is internal, and compares
   `SpartanBuildFramework.version` with its own `BuildVersions.FRAMEWORK` before it calls anything else of `build-base`,
   failing with a message that names both versions. `checkFrameworkVersion` in `build-jvm-library` is the example. Each
