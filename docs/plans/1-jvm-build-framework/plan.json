@@ -89,7 +89,7 @@
       "name": "Published-output checks",
       "slot": 6,
       "top": "Published-output checks",
-      "status": "planned",
+      "status": "built",
       "board": null
     },
     {
@@ -112,8 +112,8 @@
   "wip": {
     "step": "implementation",
     "since": "2026-12-06T23:41:43Z",
-    "updated": "2026-12-15T12:44:10Z",
-    "detail": "6 of 12 units landed; #9 up next.",
+    "updated": "2026-12-20T23:45:22Z",
+    "detail": "6 of 12 units landed; #9 complete, awaiting its landing; #10 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -126,7 +126,9 @@
       "implementation",
       "landed"
     ],
-    "current": [],
+    "current": [
+      "publication-checks.built"
+    ],
     "questions": [],
     "research": null,
     "interview": [
@@ -1238,7 +1240,7 @@
         }
       ]
     },
-    "next": "publication-checks",
+    "next": "version-catalog",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -1781,6 +1783,16 @@
       "date": "2026-12-15",
       "column": "built",
       "label": "#8 landed"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "#9 started"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "#9 complete: the review approved"
     }
   ],
   "rows": [
@@ -6239,7 +6251,7 @@
         "issue": 8,
         "dates": {
           "created": "2026-12-06",
-          "landed": null
+          "landed": "2026-12-15"
         },
         "board": "8-publishing-plugin/dashboard.html",
         "folder": "8-publishing-plugin/",
@@ -7768,6 +7780,1517 @@
         "dates": {
           "created": "2026-12-06",
           "landed": null
+        },
+        "board": "9-published-output-checks/dashboard.html",
+        "folder": "9-published-output-checks/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-20T23:45:22Z",
+          "updated": "2026-12-21T01:01:21Z",
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-20",
+              "at": "2026-12-20T23:30:08Z",
+              "findings": {
+                "test": 2,
+                "code": 1
+              },
+              "severity": {
+                "minor": 1,
+                "other": 2
+              },
+              "route": "remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/9-published-output-checks/ca070e8d/tests/index.html"
+            },
+            {
+              "pass": 2,
+              "verdict": "approved",
+              "date": "2026-12-20",
+              "at": "2026-12-20T23:45:22Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "severity": {
+                "minor": 0,
+                "other": 0
+              },
+              "startUnrecorded": true,
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/9-published-output-checks/949b5d33/tests/index.html"
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-9-published-output-checks",
+          "event": {
+            "name": "document",
+            "at": "2026-12-21T01:01:21Z",
+            "note": "7 of 7 stages done"
+          },
+          "asked": [
+            {
+              "step": "plan",
+              "text": "How are the settings on the checks block shaped and named?",
+              "options": [
+                "one nested block per check that has settings",
+                "flat members on the checks type",
+                "a mix: flat pins and umbrella modules, a block for the logging check alone"
+              ],
+              "answer": null,
+              "asked": "2026-12-20T21:29:17Z",
+              "answered": "2026-12-20T21:30:08Z"
+            },
+            {
+              "step": "plan",
+              "text": "What is the release-tag Gradle property called?",
+              "options": [
+                "spartanBuild.releaseTag",
+                "releaseTag",
+                "spartanlabs.releaseTag",
+                "spartanBuildReleaseTag"
+              ],
+              "answer": null,
+              "asked": "2026-12-20T21:29:17Z",
+              "answered": "2026-12-20T21:30:08Z"
+            }
+          ],
+          "stages": [
+            {
+              "id": "settings",
+              "name": "The settings on checks",
+              "state": "done",
+              "rows": [
+                "checks-wiring",
+                "logging-backend",
+                "release-metadata",
+                "umbrella-jars",
+                "checks-tests"
+              ],
+              "brief": "The block `checks` holds the three settings blocks, with their defaults set in the plugin and the API dump regenerated",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "settings-types",
+                  "name": "the types and members of ChecksSettings",
+                  "state": "done",
+                  "finished": "2026-12-20T22:26:46Z"
+                },
+                {
+                  "id": "settings-conventions",
+                  "name": "the conventions in the plugin",
+                  "state": "done",
+                  "finished": "2026-12-20T22:27:01Z"
+                },
+                {
+                  "id": "settings-dump",
+                  "name": "the regenerated API dump",
+                  "state": "done",
+                  "finished": "2026-12-20T22:27:20Z"
+                },
+                {
+                  "id": "settings-tests",
+                  "name": "the settings and the gating tests",
+                  "state": "done",
+                  "finished": "2026-12-20T22:28:25Z"
+                }
+              ],
+              "started": "2026-12-20T22:26:30Z",
+              "finished": "2026-12-20T22:28:29Z",
+              "report": "The block checks holds loggingBackend, releaseMetadata and umbrellaJars, each with an Action method that runs at once; the plugin sets loggingBackend.enabled to true by convention, and the API dump holds the three new types and the six new members."
+            },
+            {
+              "id": "scans",
+              "name": "The four scans",
+              "state": "done",
+              "rows": [
+                "java-floor",
+                "logging-backend",
+                "release-metadata",
+                "umbrella-jars",
+                "checks-tests"
+              ],
+              "brief": "The Java-floor, logging-backend, release-metadata and umbrella-jar scans read their inputs and report findings as data, with their tests",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "scan-floor",
+                  "name": "the Java-floor scan and the floor's validation",
+                  "state": "done",
+                  "finished": "2026-12-20T22:29:28Z"
+                },
+                {
+                  "id": "scan-logging",
+                  "name": "the logging-backend scan",
+                  "state": "done",
+                  "finished": "2026-12-20T22:29:49Z"
+                },
+                {
+                  "id": "scan-metadata",
+                  "name": "the release-metadata scan and the release tag",
+                  "state": "done",
+                  "finished": "2026-12-20T22:30:37Z"
+                },
+                {
+                  "id": "scan-umbrella",
+                  "name": "the umbrella scan",
+                  "state": "done",
+                  "finished": "2026-12-20T22:31:10Z"
+                },
+                {
+                  "id": "scan-tests",
+                  "name": "the deterministic and component tests of the scans",
+                  "state": "done",
+                  "finished": "2026-12-20T22:34:12Z"
+                }
+              ],
+              "started": "2026-12-20T22:28:29Z",
+              "finished": "2026-12-20T22:34:16Z",
+              "report": "The Java-floor, logging-backend, release-metadata and umbrella-jar scans read jars, folders and module metadata files and return their findings as data, or a failed result for a file that cannot be read; the floor is refused below 11, and the release tag is accepted as the version, as v and the version, or as the artifactId and the version."
+            },
+            {
+              "id": "tasks",
+              "name": "The five tasks",
+              "state": "done",
+              "rows": [
+                "java-floor",
+                "logging-backend",
+                "release-metadata",
+                "umbrella-jars",
+                "checks-wiring",
+                "checks-tests"
+              ],
+              "brief": "Each check is a task that fails with a clear message, writes a report and logs through Gradle's logger",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "tasks-helpers",
+                  "name": "the shared failure and report helpers",
+                  "state": "done",
+                  "finished": "2026-12-20T22:35:05Z"
+                },
+                {
+                  "id": "tasks-classes",
+                  "name": "the five task classes",
+                  "state": "done",
+                  "finished": "2026-12-20T22:36:33Z"
+                },
+                {
+                  "id": "tasks-tests",
+                  "name": "the component tests of the tasks",
+                  "state": "done",
+                  "finished": "2026-12-20T22:38:48Z"
+                }
+              ],
+              "started": "2026-12-20T22:34:16Z",
+              "finished": "2026-12-20T22:38:52Z",
+              "report": "The five check tasks run their scans, fail with one verification failure that lists at most twenty findings and counts the rest, fail on a file they cannot read with its path, refuse a Java floor with no value or below 11, write a one-line report when they pass and log through Gradle's logger."
+            },
+            {
+              "id": "wiring",
+              "name": "Registration and wiring",
+              "state": "done",
+              "rows": [
+                "checks-wiring",
+                "java-floor",
+                "logging-backend",
+                "release-metadata",
+                "umbrella-jars",
+                "checks-tests"
+              ],
+              "brief": "The checks are registered for a Kotlin/JVM module, joined to check and run before every publication, with the version read lazily",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "wiring-outputs",
+                  "name": "the published outputs and the Kotlin/JVM kind",
+                  "state": "done",
+                  "finished": "2026-12-20T22:39:57Z"
+                },
+                {
+                  "id": "wiring-register",
+                  "name": "the registration and the joins",
+                  "state": "done",
+                  "finished": "2026-12-20T22:40:53Z"
+                },
+                {
+                  "id": "wiring-plugin",
+                  "name": "the call in the plugin",
+                  "state": "done",
+                  "finished": "2026-12-20T22:41:07Z"
+                },
+                {
+                  "id": "wiring-tests",
+                  "name": "the registration and gating tests",
+                  "state": "done",
+                  "finished": "2026-12-20T22:44:30Z"
+                }
+              ],
+              "started": "2026-12-20T22:38:52Z",
+              "finished": "2026-12-20T22:44:34Z",
+              "report": "The five checks are registered for every Kotlin/JVM module with the publishing plugin, the floor and release-metadata checks join check always, the logging and umbrella checks by their settings, the release-metadata check runs before every publication, and the version is read from the publication maven when the task graph is ready. Gradle's plugin validation asks each check's task class to say whether the build cache may store its result, which the plan leaves open, so validatePlugins fails until that is decided; the module's other checks pass."
+            },
+            {
+              "id": "nested-builds",
+              "name": "The nested-build tests",
+              "state": "done",
+              "rows": [
+                "checks-tests"
+              ],
+              "brief": "Real builds show each check passing and failing, the wiring, and a build reused from the configuration cache",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "nested-build-script",
+                  "name": "the build-script inputs of the integration set",
+                  "state": "done",
+                  "finished": "2026-12-20T22:44:56Z"
+                },
+                {
+                  "id": "nested-checks",
+                  "name": "the four check classes",
+                  "state": "done",
+                  "finished": "2026-12-20T23:02:50Z"
+                },
+                {
+                  "id": "nested-wiring",
+                  "name": "the wiring and the configuration-cache classes",
+                  "state": "done",
+                  "finished": "2026-12-20T23:02:54Z"
+                },
+                {
+                  "id": "nested-changed",
+                  "name": "the changed integration classes",
+                  "state": "done",
+                  "finished": "2026-12-20T23:02:58Z"
+                }
+              ],
+              "started": "2026-12-20T22:44:34Z",
+              "finished": "2026-12-20T23:03:02Z",
+              "report": "Real builds show each check passing and failing: the Java floor with the JVM library plugin and with the Kotlin plugin alone, a logging backend shipped, kept to the tests and barred by the library, the strict pins, a snapshot that stops a publication and the release tag in its three forms, and an umbrella's two jars. Further builds show the checks joining check and every publication, isolated projects, a check skipped by name without building its dependency, and the configuration cache reused with another tag that the check sees. The integration set now reads the catalog's versions. The floor and release-metadata checks turned out to run and pass where the API reference fails, since the module metadata does not wait for it."
+            },
+            {
+              "id": "prose",
+              "name": "The documents",
+              "state": "done",
+              "rows": [
+                "prose"
+              ],
+              "brief": "The README, the changelog and the contributor guide say what the checks do and how a library sets them",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "prose-readme",
+                  "name": "the README",
+                  "state": "done",
+                  "finished": "2026-12-20T23:03:21Z"
+                },
+                {
+                  "id": "prose-changelog",
+                  "name": "the CHANGELOG",
+                  "state": "done",
+                  "finished": "2026-12-20T23:03:25Z"
+                },
+                {
+                  "id": "prose-contributing",
+                  "name": "CONTRIBUTING",
+                  "state": "done",
+                  "finished": "2026-12-20T23:03:29Z"
+                },
+                {
+                  "id": "prose-kdoc",
+                  "name": "the KDoc of the public types",
+                  "state": "done",
+                  "finished": "2026-12-20T23:03:33Z"
+                }
+              ],
+              "started": "2026-12-20T23:03:02Z",
+              "finished": "2026-12-20T23:03:37Z",
+              "report": "The README describes the four checks, the three blocks of checks with their settings and a sample, what turns a check off, the release tag in its three forms and its reuse of the configuration cache, and the Kotlin plugin alone with the script that compiles it for the floor; the floor's row and the JVM library plugin's note on jvmTarget name the Java-floor check. The CHANGELOG has the checks under Unreleased, CONTRIBUTING says a plugin reads JSON with Gradle's JsonSlurper, and the KDoc of the release-metadata settings names the tag's three forms. The test time waits for the repository check."
+            },
+            {
+              "id": "verification",
+              "name": "The repository check",
+              "state": "done",
+              "rows": [
+                "checks-tests"
+              ],
+              "brief": "The whole build, the integration set and the API reference pass, and the run's numbers are recorded",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "verify-build",
+                  "name": "./gradlew build",
+                  "state": "done",
+                  "finished": "2026-12-20T23:10:23Z"
+                },
+                {
+                  "id": "verify-integration",
+                  "name": "./gradlew :build-publishing:integrationTest",
+                  "state": "done",
+                  "finished": "2026-12-20T23:10:28Z"
+                },
+                {
+                  "id": "verify-docs",
+                  "name": "./gradlew dokkaGeneratePublicationHtml and a search of the pages for the three types",
+                  "state": "done",
+                  "finished": "2026-12-20T23:10:32Z"
+                },
+                {
+                  "id": "verify-record",
+                  "name": "the outcomes and the measured time recorded",
+                  "state": "done",
+                  "finished": "2026-12-20T23:10:35Z"
+                }
+              ],
+              "started": "2026-12-20T23:03:37Z",
+              "finished": "2026-12-20T23:10:39Z",
+              "report": "The whole build fails at one task: Gradle's plugin validation asks each of the five task classes of the checks to say whether the build cache may store its result, with @CacheableTask or @DisableCachingByDefault, and the plan names neither, so that choice is open. Everything else passes: the API check, detekt and the module's 227 tests. The integration set passes, 63 tests in 4 minutes 49 seconds on a warm TestKit home, and the API reference holds the three new settings types with every member.",
+              "result": "passed"
+            }
+          ],
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-20T23:47:30Z",
+                "finished": "2026-12-21T00:23:30Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-21T00:23:30Z",
+                "finished": "2026-12-21T00:53:30Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-21T00:23:30Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "finished": "2026-12-21T00:53:30Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-21T00:53:30Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-21T00:53:30Z",
+                "finished": "2026-12-21T00:58:24Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-21T00:58:24Z",
+                "finished": "2026-12-21T01:01:21Z"
+              }
+            ]
+          },
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-20T21:08:58Z",
+                "endedBy": "sized",
+                "to": "plan"
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-20T21:08:58Z",
+                "ended": "2026-12-20T21:29:17Z",
+                "endedBy": "halted",
+                "to": "plan",
+                "event": {
+                  "name": "researched",
+                  "at": "2026-12-20T21:30:33Z"
+                },
+                "detail": "No decision of the checks needs evidence from outside the repository: the four scans are made generic from KotlinBottools' own sources, and the Gradle API they rely on is checked against Gradle 9.7.1 in the plan.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-20T21:08:58Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "current",
+                      "started": "2026-12-20T21:08:58Z"
+                    },
+                    {
+                      "id": "write",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "check",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "report",
+                      "state": "todo"
+                    }
+                  ]
+                },
+                "held": true,
+                "asked": [
+                  {
+                    "text": "How are the settings on the checks block shaped and named?",
+                    "options": [
+                      "one nested block per check that has settings",
+                      "flat members on the checks type",
+                      "a mix: flat pins and umbrella modules, a block for the logging check alone"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-20T21:29:17Z",
+                    "answered": "2026-12-20T21:30:08Z"
+                  },
+                  {
+                    "text": "What is the release-tag Gradle property called?",
+                    "options": [
+                      "spartanBuild.releaseTag",
+                      "releaseTag",
+                      "spartanlabs.releaseTag",
+                      "spartanBuildReleaseTag"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-20T21:29:17Z",
+                    "answered": "2026-12-20T21:30:08Z"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-20T21:30:08Z",
+                "ended": "2026-12-20T22:26:00Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-20T22:15:25Z"
+                },
+                "detail": "`consequences.md` records what a library meets, from the checks on `check` and before every publication to the Kotlin plugin alone failing at the default floor and the release tag's forms per invocation, with the blast radius, the three libraries that adopt the checks, the sibling units and the follow-ups.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-20T21:08:58Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-20T21:08:58Z",
+                      "finished": "2026-12-20T21:34:47Z",
+                      "report": "The slice holds against the code as built: the block `checks` is an empty shell, `check` already makes the POMs and the API reference, the publication `maven` is made after the script, and no cited line has moved."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-20T21:34:47Z",
+                      "finished": "2026-12-20T22:00:41Z",
+                      "report": "The plan holds the three blocks on `checks`, the four checks made generic from KotlinBottools', their wiring to `check` and before every publication, the lazy version read, the release tag `spartanBuild.releaseTag`, and the tests by set, in stages that end in a verification build."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-20T22:00:41Z",
+                      "finished": "2026-12-20T22:12:22Z",
+                      "report": "The check found that the plan covers the issue and meets the landed modules at every seam, corrected the reason a skipped check reports, the order one test assumed between the release-metadata check and the signing, and the place of the release tag in the framework's own release, and accepted the plan.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-20T22:12:22Z",
+                      "finished": "2026-12-20T22:15:25Z",
+                      "report": "`consequences.md` records what a library meets, from the checks on `check` and before every publication to the Kotlin plugin alone failing at the default floor and the release tag's forms per invocation, with the blast radius, the three libraries that adopt the checks, the sibling units and the follow-ups."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-20T22:15:25Z",
+                      "finished": "2026-12-20T22:26:00Z",
+                      "report": "The plan is drafted and checked against the landed units, with no open decision left."
+                    }
+                  ]
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-20T22:26:00Z",
+                "ended": "2026-12-20T22:26:30Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-20T22:26:00Z"
+                },
+                "detail": "The plan is drafted and checked against the landed units, with no open decision left.",
+                "branch": "feat/issue-9-published-output-checks"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-20T22:26:30Z",
+                "ended": "2026-12-20T23:20:53Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-20T23:20:44Z",
+                  "note": "verification reported done; Quality Review next"
+                },
+                "detail": "The whole build passes now that the five check task classes are cacheable: plugin validation, the API check, detekt and the module's 228 tests. The integration set passes, 63 tests in 4 minutes 30 seconds on a warm TestKit home, and the API reference holds the three new settings types with every member.",
+                "stages": [
+                  {
+                    "id": "settings",
+                    "name": "The settings on checks",
+                    "state": "done",
+                    "rows": [
+                      "checks-wiring",
+                      "logging-backend",
+                      "release-metadata",
+                      "umbrella-jars",
+                      "checks-tests"
+                    ],
+                    "brief": "The block `checks` holds the three settings blocks, with their defaults set in the plugin and the API dump regenerated",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "settings-types",
+                        "name": "the types and members of ChecksSettings",
+                        "state": "done",
+                        "finished": "2026-12-20T22:26:46Z"
+                      },
+                      {
+                        "id": "settings-conventions",
+                        "name": "the conventions in the plugin",
+                        "state": "done",
+                        "finished": "2026-12-20T22:27:01Z"
+                      },
+                      {
+                        "id": "settings-dump",
+                        "name": "the regenerated API dump",
+                        "state": "done",
+                        "finished": "2026-12-20T22:27:20Z"
+                      },
+                      {
+                        "id": "settings-tests",
+                        "name": "the settings and the gating tests",
+                        "state": "done",
+                        "finished": "2026-12-20T22:28:25Z"
+                      }
+                    ],
+                    "started": "2026-12-20T22:26:30Z",
+                    "finished": "2026-12-20T22:28:29Z",
+                    "report": "The block checks holds loggingBackend, releaseMetadata and umbrellaJars, each with an Action method that runs at once; the plugin sets loggingBackend.enabled to true by convention, and the API dump holds the three new types and the six new members."
+                  },
+                  {
+                    "id": "scans",
+                    "name": "The four scans",
+                    "state": "done",
+                    "rows": [
+                      "java-floor",
+                      "logging-backend",
+                      "release-metadata",
+                      "umbrella-jars",
+                      "checks-tests"
+                    ],
+                    "brief": "The Java-floor, logging-backend, release-metadata and umbrella-jar scans read their inputs and report findings as data, with their tests",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "scan-floor",
+                        "name": "the Java-floor scan and the floor's validation",
+                        "state": "done",
+                        "finished": "2026-12-20T22:29:28Z"
+                      },
+                      {
+                        "id": "scan-logging",
+                        "name": "the logging-backend scan",
+                        "state": "done",
+                        "finished": "2026-12-20T22:29:49Z"
+                      },
+                      {
+                        "id": "scan-metadata",
+                        "name": "the release-metadata scan and the release tag",
+                        "state": "done",
+                        "finished": "2026-12-20T22:30:37Z"
+                      },
+                      {
+                        "id": "scan-umbrella",
+                        "name": "the umbrella scan",
+                        "state": "done",
+                        "finished": "2026-12-20T22:31:10Z"
+                      },
+                      {
+                        "id": "scan-tests",
+                        "name": "the deterministic and component tests of the scans",
+                        "state": "done",
+                        "finished": "2026-12-20T22:34:12Z"
+                      }
+                    ],
+                    "started": "2026-12-20T22:28:29Z",
+                    "finished": "2026-12-20T22:34:16Z",
+                    "report": "The Java-floor, logging-backend, release-metadata and umbrella-jar scans read jars, folders and module metadata files and return their findings as data, or a failed result for a file that cannot be read; the floor is refused below 11, and the release tag is accepted as the version, as v and the version, or as the artifactId and the version."
+                  },
+                  {
+                    "id": "tasks",
+                    "name": "The five tasks",
+                    "state": "done",
+                    "rows": [
+                      "java-floor",
+                      "logging-backend",
+                      "release-metadata",
+                      "umbrella-jars",
+                      "checks-wiring",
+                      "checks-tests"
+                    ],
+                    "brief": "Each check is a task that fails with a clear message, writes a report and logs through Gradle's logger",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "tasks-helpers",
+                        "name": "the shared failure and report helpers",
+                        "state": "done",
+                        "finished": "2026-12-20T22:35:05Z"
+                      },
+                      {
+                        "id": "tasks-classes",
+                        "name": "the five task classes",
+                        "state": "done",
+                        "finished": "2026-12-20T22:36:33Z"
+                      },
+                      {
+                        "id": "tasks-tests",
+                        "name": "the component tests of the tasks",
+                        "state": "done",
+                        "finished": "2026-12-20T22:38:48Z"
+                      }
+                    ],
+                    "started": "2026-12-20T22:34:16Z",
+                    "finished": "2026-12-20T22:38:52Z",
+                    "report": "The five check tasks run their scans, fail with one verification failure that lists at most twenty findings and counts the rest, fail on a file they cannot read with its path, refuse a Java floor with no value or below 11, write a one-line report when they pass and log through Gradle's logger."
+                  },
+                  {
+                    "id": "wiring",
+                    "name": "Registration and wiring",
+                    "state": "done",
+                    "rows": [
+                      "checks-wiring",
+                      "java-floor",
+                      "logging-backend",
+                      "release-metadata",
+                      "umbrella-jars",
+                      "checks-tests"
+                    ],
+                    "brief": "The checks are registered for a Kotlin/JVM module, joined to check and run before every publication, with the version read lazily",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "wiring-outputs",
+                        "name": "the published outputs and the Kotlin/JVM kind",
+                        "state": "done",
+                        "finished": "2026-12-20T22:39:57Z"
+                      },
+                      {
+                        "id": "wiring-register",
+                        "name": "the registration and the joins",
+                        "state": "done",
+                        "finished": "2026-12-20T22:40:53Z"
+                      },
+                      {
+                        "id": "wiring-plugin",
+                        "name": "the call in the plugin",
+                        "state": "done",
+                        "finished": "2026-12-20T22:41:07Z"
+                      },
+                      {
+                        "id": "wiring-tests",
+                        "name": "the registration and gating tests",
+                        "state": "done",
+                        "finished": "2026-12-20T22:44:30Z"
+                      }
+                    ],
+                    "started": "2026-12-20T22:38:52Z",
+                    "finished": "2026-12-20T22:44:34Z",
+                    "report": "The five checks are registered for every Kotlin/JVM module with the publishing plugin, the floor and release-metadata checks join check always, the logging and umbrella checks by their settings, the release-metadata check runs before every publication, and the version is read from the publication maven when the task graph is ready. Gradle's plugin validation asks each check's task class to say whether the build cache may store its result, which the plan leaves open, so validatePlugins fails until that is decided; the module's other checks pass."
+                  },
+                  {
+                    "id": "nested-builds",
+                    "name": "The nested-build tests",
+                    "state": "done",
+                    "rows": [
+                      "checks-tests"
+                    ],
+                    "brief": "Real builds show each check passing and failing, the wiring, and a build reused from the configuration cache",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "nested-build-script",
+                        "name": "the build-script inputs of the integration set",
+                        "state": "done",
+                        "finished": "2026-12-20T22:44:56Z"
+                      },
+                      {
+                        "id": "nested-checks",
+                        "name": "the four check classes",
+                        "state": "done",
+                        "finished": "2026-12-20T23:02:50Z"
+                      },
+                      {
+                        "id": "nested-wiring",
+                        "name": "the wiring and the configuration-cache classes",
+                        "state": "done",
+                        "finished": "2026-12-20T23:02:54Z"
+                      },
+                      {
+                        "id": "nested-changed",
+                        "name": "the changed integration classes",
+                        "state": "done",
+                        "finished": "2026-12-20T23:02:58Z"
+                      }
+                    ],
+                    "started": "2026-12-20T22:44:34Z",
+                    "finished": "2026-12-20T23:03:02Z",
+                    "report": "Real builds show each check passing and failing: the Java floor with the JVM library plugin and with the Kotlin plugin alone, a logging backend shipped, kept to the tests and barred by the library, the strict pins, a snapshot that stops a publication and the release tag in its three forms, and an umbrella's two jars. Further builds show the checks joining check and every publication, isolated projects, a check skipped by name without building its dependency, and the configuration cache reused with another tag that the check sees. The integration set now reads the catalog's versions. The floor and release-metadata checks turned out to run and pass where the API reference fails, since the module metadata does not wait for it."
+                  },
+                  {
+                    "id": "prose",
+                    "name": "The documents",
+                    "state": "done",
+                    "rows": [
+                      "prose"
+                    ],
+                    "brief": "The README, the changelog and the contributor guide say what the checks do and how a library sets them",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "prose-readme",
+                        "name": "the README",
+                        "state": "done",
+                        "finished": "2026-12-20T23:03:21Z"
+                      },
+                      {
+                        "id": "prose-changelog",
+                        "name": "the CHANGELOG",
+                        "state": "done",
+                        "finished": "2026-12-20T23:03:25Z"
+                      },
+                      {
+                        "id": "prose-contributing",
+                        "name": "CONTRIBUTING",
+                        "state": "done",
+                        "finished": "2026-12-20T23:03:29Z"
+                      },
+                      {
+                        "id": "prose-kdoc",
+                        "name": "the KDoc of the public types",
+                        "state": "done",
+                        "finished": "2026-12-20T23:03:33Z"
+                      }
+                    ],
+                    "started": "2026-12-20T23:03:02Z",
+                    "finished": "2026-12-20T23:03:37Z",
+                    "report": "The README describes the four checks, the three blocks of checks with their settings and a sample, what turns a check off, the release tag in its three forms and its reuse of the configuration cache, and the Kotlin plugin alone with the script that compiles it for the floor; the floor's row and the JVM library plugin's note on jvmTarget name the Java-floor check. The CHANGELOG has the checks under Unreleased, CONTRIBUTING says a plugin reads JSON with Gradle's JsonSlurper, and the KDoc of the release-metadata settings names the tag's three forms. The test time waits for the repository check."
+                  },
+                  {
+                    "id": "verification",
+                    "name": "The repository check",
+                    "state": "done",
+                    "rows": [
+                      "checks-tests"
+                    ],
+                    "brief": "The whole build, the integration set and the API reference pass, and the run's numbers are recorded",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "verify-build",
+                        "name": "./gradlew build",
+                        "state": "done",
+                        "finished": "2026-12-20T23:10:23Z"
+                      },
+                      {
+                        "id": "verify-integration",
+                        "name": "./gradlew :build-publishing:integrationTest",
+                        "state": "done",
+                        "finished": "2026-12-20T23:10:28Z"
+                      },
+                      {
+                        "id": "verify-docs",
+                        "name": "./gradlew dokkaGeneratePublicationHtml and a search of the pages for the three types",
+                        "state": "done",
+                        "finished": "2026-12-20T23:10:32Z"
+                      },
+                      {
+                        "id": "verify-record",
+                        "name": "the outcomes and the measured time recorded",
+                        "state": "done",
+                        "finished": "2026-12-20T23:10:35Z"
+                      }
+                    ],
+                    "started": "2026-12-20T23:03:37Z",
+                    "finished": "2026-12-20T23:10:39Z",
+                    "report": "The whole build fails at one task: Gradle's plugin validation asks each of the five task classes of the checks to say whether the build cache may store its result, with @CacheableTask or @DisableCachingByDefault, and the plan names neither, so that choice is open. Everything else passes: the API check, detekt and the module's 227 tests. The integration set passes, 63 tests in 4 minutes 49 seconds on a warm TestKit home, and the API reference holds the three new settings types with every member.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-20T23:20:53Z",
+                "ended": "2026-12-20T23:30:08Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-20T23:20:53Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-20",
+                    "at": "2026-12-20T23:30:08Z",
+                    "findings": {
+                      "test": 2,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 2
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/9-published-output-checks/ca070e8d/tests/index.html"
+                  }
+                ]
+              },
+              {
+                "since": null,
+                "ended": "2026-12-20T23:45:22Z",
+                "endedBy": "qa-pass",
+                "to": "document",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-20T23:30:08Z",
+                  "note": "Quality Review 1: changes-requested"
+                },
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "approved",
+                    "date": "2026-12-20",
+                    "at": "2026-12-20T23:45:22Z",
+                    "findings": {
+                      "test": 0,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 0
+                    },
+                    "startUnrecorded": true,
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/9-published-output-checks/949b5d33/tests/index.html"
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-20T23:30:08Z",
+                "ended": "2026-12-20T23:45:22Z",
+                "endedBy": "qa-pass",
+                "to": "document",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-20T23:30:08Z",
+                  "note": "Quality Review 1: changes-requested"
+                },
+                "detail": "Quality Review 1: changes requested, 3 findings (1 minor, 2 other; 2 test, 1 code); a Correction, then the next review.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "remediation"
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-20",
+                    "at": "2026-12-20T23:30:08Z",
+                    "findings": {
+                      "test": 2,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 2
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/9-published-output-checks/ca070e8d/tests/index.html"
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "java-floor": "The Java-floor check",
+            "logging-backend": "The logging-backend check",
+            "release-metadata": "The release-metadata check and the release tag",
+            "umbrella-jars": "The umbrella-jar checks",
+            "checks-wiring": "The block `checks` and the checks' wiring",
+            "checks-tests": "The checks' tests",
+            "prose": "The README and the CHANGELOG"
+          },
+          "recon": {
+            "interview": {
+              "reconstructed": true,
+              "ended": null,
+              "trail": [],
+              "milestones": []
+            },
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-20",
+              "trail": [
+                {
+                  "date": "2026-12-20",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-20",
+                  "label": "Gap from the parent's research",
+                  "ref": "../architecture.md#66-the-published-output-checks-build-publishing",
+                  "note": "The parent's design of the published-output checks and its research on the libraries' copies of them, checked against the code at the baseline: the publishing plugin attaches the block `checks` as an empty shell, `check` generates only the POMs and the API reference, and no task of the framework runs before a publication. The landed publishing plugin hands this unit the library's publication, created after the script has run, and the order its `afterEvaluate` actions run in."
+                }
+              ]
+            }
+          }
+        },
+        "tests": {
+          "updated": "2026-12-20T23:45:22Z",
+          "added": [
+            {
+              "class": "ChecksSettingsComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ChecksSettingsComponentTest.kt",
+              "tests": 4,
+              "rows": [
+                "checks-wiring",
+                "logging-backend",
+                "checks-tests"
+              ],
+              "stage": "wiring"
+            },
+            {
+              "class": "JavaFloorScanDeterministicTest",
+              "module": "build-publishing",
+              "testSet": "deterministic",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/JavaFloorScanDeterministicTest.kt",
+              "tests": 10,
+              "rows": [
+                "java-floor",
+                "checks-tests"
+              ],
+              "stage": "scans"
+            },
+            {
+              "class": "LoggingBackendScanDeterministicTest",
+              "module": "build-publishing",
+              "testSet": "deterministic",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/LoggingBackendScanDeterministicTest.kt",
+              "tests": 6,
+              "rows": [
+                "logging-backend",
+                "checks-tests"
+              ],
+              "stage": "scans"
+            },
+            {
+              "class": "ReleasableMetadataScanDeterministicTest",
+              "module": "build-publishing",
+              "testSet": "deterministic",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/ReleasableMetadataScanDeterministicTest.kt",
+              "tests": 10,
+              "rows": [
+                "release-metadata",
+                "checks-tests"
+              ],
+              "stage": "scans"
+            },
+            {
+              "class": "UmbrellaJarScanDeterministicTest",
+              "module": "build-publishing",
+              "testSet": "deterministic",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/UmbrellaJarScanDeterministicTest.kt",
+              "tests": 7,
+              "rows": [
+                "umbrella-jars",
+                "checks-tests"
+              ],
+              "stage": "scans"
+            },
+            {
+              "class": "JavaFloorScanComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/JavaFloorScanComponentTest.kt",
+              "tests": 5,
+              "rows": [
+                "java-floor",
+                "checks-tests"
+              ],
+              "stage": "scans"
+            },
+            {
+              "class": "LoggingBackendScanComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/LoggingBackendScanComponentTest.kt",
+              "tests": 3,
+              "rows": [
+                "logging-backend",
+                "checks-tests"
+              ],
+              "stage": "scans"
+            },
+            {
+              "class": "ReleasableMetadataScanComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ReleasableMetadataScanComponentTest.kt",
+              "tests": 3,
+              "rows": [
+                "release-metadata",
+                "checks-tests"
+              ],
+              "stage": "scans"
+            },
+            {
+              "class": "UmbrellaJarScanComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UmbrellaJarScanComponentTest.kt",
+              "tests": 2,
+              "rows": [
+                "umbrella-jars",
+                "checks-tests"
+              ],
+              "stage": "scans"
+            },
+            {
+              "class": "CheckResultsDeterministicTest",
+              "module": "build-publishing",
+              "testSet": "deterministic",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/CheckResultsDeterministicTest.kt",
+              "tests": 4,
+              "rows": [],
+              "stage": "tasks"
+            },
+            {
+              "class": "VerifyJavaFloorComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyJavaFloorComponentTest.kt",
+              "tests": 8,
+              "rows": [],
+              "stage": "tasks"
+            },
+            {
+              "class": "VerifyNoLoggingBackendComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyNoLoggingBackendComponentTest.kt",
+              "tests": 5,
+              "rows": [],
+              "stage": "tasks"
+            },
+            {
+              "class": "VerifyReleasableMetadataComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyReleasableMetadataComponentTest.kt",
+              "tests": 4,
+              "rows": [],
+              "stage": "tasks"
+            },
+            {
+              "class": "VerifyUmbrellaJarsComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyUmbrellaJarsComponentTest.kt",
+              "tests": 4,
+              "rows": [],
+              "stage": "tasks"
+            },
+            {
+              "class": "ChecksRegistrationComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ChecksRegistrationComponentTest.kt",
+              "tests": 12,
+              "rows": [],
+              "stage": "verification"
+            },
+            {
+              "class": "PublishedOutputsComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/PublishedOutputsComponentTest.kt",
+              "tests": 3,
+              "rows": [],
+              "stage": "wiring"
+            },
+            {
+              "class": "ChecksNamesGatingTest",
+              "module": "build-publishing",
+              "testSet": "gating",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/ChecksNamesGatingTest.kt",
+              "tests": 2,
+              "rows": [],
+              "stage": "wiring"
+            },
+            {
+              "class": "JavaFloorCheckIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/JavaFloorCheckIntegrationTest.kt",
+              "tests": 5,
+              "rows": [],
+              "stage": "nested-builds"
+            },
+            {
+              "class": "LoggingBackendCheckIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/LoggingBackendCheckIntegrationTest.kt",
+              "tests": 4,
+              "rows": [],
+              "stage": "nested-builds"
+            },
+            {
+              "class": "LoggingBackendRegistrationIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/LoggingBackendRegistrationIntegrationTest.kt",
+              "tests": 3,
+              "rows": [],
+              "stage": "nested-builds"
+            },
+            {
+              "class": "ReleasableMetadataIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ReleasableMetadataIntegrationTest.kt",
+              "tests": 7,
+              "rows": [],
+              "stage": "nested-builds"
+            },
+            {
+              "class": "UmbrellaJarsIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/UmbrellaJarsIntegrationTest.kt",
+              "tests": 4,
+              "rows": [],
+              "stage": "nested-builds"
+            },
+            {
+              "class": "ChecksWiringIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ChecksWiringIntegrationTest.kt",
+              "tests": 4,
+              "rows": [],
+              "stage": "nested-builds"
+            },
+            {
+              "class": "ConfigurationCacheReuseIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ConfigurationCacheReuseIntegrationTest.kt",
+              "tests": 3,
+              "rows": [],
+              "stage": "nested-builds"
+            }
+          ],
+          "amended": [
+            {
+              "class": "AppliedPluginsComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/AppliedPluginsComponentTest.kt",
+              "tests": 3,
+              "rows": [
+                "checks-wiring",
+                "checks-tests"
+              ],
+              "stage": "settings"
+            },
+            {
+              "class": "SettingsBlocksGatingTest",
+              "module": "build-publishing",
+              "testSet": "gating",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/SettingsBlocksGatingTest.kt",
+              "tests": 2,
+              "rows": [
+                "checks-wiring",
+                "checks-tests"
+              ],
+              "stage": "settings"
+            },
+            {
+              "class": "PluginAppliesGatingTest",
+              "module": "build-publishing",
+              "testSet": "gating",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/PluginAppliesGatingTest.kt",
+              "tests": 1,
+              "rows": [],
+              "stage": "wiring"
+            },
+            {
+              "class": "MissingSettingIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/MissingSettingIntegrationTest.kt",
+              "tests": 4,
+              "rows": [],
+              "stage": "nested-builds"
+            },
+            {
+              "class": "PublicationIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/PublicationIntegrationTest.kt",
+              "tests": 4,
+              "rows": [],
+              "stage": "nested-builds"
+            },
+            {
+              "class": "BuildFeaturesIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/BuildFeaturesIntegrationTest.kt",
+              "tests": 5,
+              "rows": [],
+              "stage": "nested-builds"
+            },
+            {
+              "class": "SettingsBlocksIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/SettingsBlocksIntegrationTest.kt",
+              "tests": 2,
+              "rows": [],
+              "stage": "nested-builds"
+            }
+          ],
+          "relevant": [
+            {
+              "class": "gating",
+              "module": "build-publishing",
+              "testSet": "gating",
+              "tests": 20,
+              "result": {
+                "state": "passed",
+                "passed": 20,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-20T23:45:22Z"
+              }
+            },
+            {
+              "class": "component",
+              "module": "build-publishing",
+              "testSet": "component",
+              "tests": 112,
+              "result": {
+                "state": "passed",
+                "passed": 112,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-20T23:45:22Z"
+              }
+            },
+            {
+              "class": "deterministic",
+              "module": "build-publishing",
+              "testSet": "deterministic",
+              "tests": 99,
+              "result": {
+                "state": "passed",
+                "passed": 99,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-20T23:45:22Z"
+              }
+            },
+            {
+              "class": "integration",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "tests": 63,
+              "result": {
+                "state": "passed",
+                "passed": 63,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-20T23:45:22Z"
+              }
+            }
+          ],
+          "rowNames": {
+            "java-floor": "The Java-floor check",
+            "logging-backend": "The logging-backend check",
+            "release-metadata": "The release-metadata check and the release tag",
+            "umbrella-jars": "The umbrella-jar checks",
+            "checks-wiring": "The block `checks` and the checks' wiring",
+            "checks-tests": "The checks' tests"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "plan",
+              "label": "Plan · visit 1",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-20T21:08:58Z",
+              "to": "2026-12-20T21:29:17Z",
+              "ms": 1219000
+            },
+            {
+              "step": "plan",
+              "label": "Plan · visit 2",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-20T21:30:08Z",
+              "to": "2026-12-20T22:26:00Z",
+              "ms": 3352000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-20T22:26:00Z",
+              "to": "2026-12-20T22:26:30Z",
+              "ms": 30000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-20T22:26:30Z",
+              "to": "2026-12-20T23:20:53Z",
+              "ms": 3263000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-20T23:20:53Z",
+              "to": "2026-12-20T23:30:08Z",
+              "ms": 555000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-20T23:30:08Z",
+              "to": "2026-12-20T23:45:22Z",
+              "ms": 914000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-20T23:30:08Z",
+              "to": "2026-12-20T23:45:22Z",
+              "ms": 914000
+            }
+          ],
+          "activeMs": 10247000,
+          "untimed": 2,
+          "rows": 8,
+          "asBuilt": {
+            "amended": 7,
+            "pending": 1
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-20T23:30:08Z",
+              "findings": {
+                "test": 2,
+                "code": 1
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "approved",
+              "at": "2026-12-20T23:45:22Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "route": null
+            }
+          ],
+          "sized": "2026-12-20T21:08:58Z",
+          "merged": null
         }
       },
       "gap": {
@@ -7905,8 +9428,8 @@
         "link": "architecture.md#66-the-published-output-checks-build-publishing"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #9; its run has not started. It starts once #8 has landed."
+        "state": "complete",
+        "summary": "#9's run: the review approved; it is not merged yet."
       }
     },
     {
@@ -8988,6 +10511,18 @@
             "ref": "8-publishing-plugin/consequences.md#7-follow-ups-this-unit-leaves"
           }
         ]
+      },
+      {
+        "unit": "publication-checks",
+        "basis": "plan",
+        "summary": "Nothing is published: `build-publishing` gains the four published-output checks on `check`, the release-metadata check before every publication, three settings types on `checks` and the release-tag property `spartanBuild.releaseTag`, and both version lines stay at `1.0.0-SNAPSHOT`. A module with the Kotlin plugin alone fails `check` at the default floor until its script sets its target to the floor.",
+        "release": {
+          "bump": "none",
+          "version": null,
+          "unreleased": true
+        },
+        "source": "9-published-output-checks/consequences.md",
+        "link": "9-published-output-checks/consequences.md#1-published-artifacts"
       }
     ],
     "changes": [
@@ -9336,5 +10871,8 @@
   "links": {
     "workBoard": "../index.html",
     "repoBoard": "../../dashboards/index.html"
+  },
+  "issueBoards": {
+    "40": "../40-build-features-test-first-build-output/dashboard.html"
   }
 }

@@ -220,11 +220,11 @@ both; a build that compiles or runs the tests makes neither.
     sources jar holds every Kotlin file of the modules of `umbrellaJars.modules`, and its javadoc jar the pages of
     each. The module's own script folds them in.
 
-  `check` runs the Java-floor and release-metadata checks always, the logging-backend check while `enabled` is true,
-  and the two umbrella checks while `modules` holds a module, so `check` also builds the sources jar, the javadoc jar
-  and the module metadata. Every publication, to Maven Central, to Maven Local or to a repository of the script, runs
-  the release-metadata check first, and its failure stops the upload. A check that is off is not part of `check`; run
-  by its name, it is skipped and builds nothing it would read.
+  `check` runs the Java-floor and release-metadata checks always, the logging-backend check while `enabled` is true, and
+  the two umbrella checks while `modules` holds a module. So `check` also builds the jar, the sources jar and the module
+  metadata, and the javadoc jar while the umbrella checks run. Every publication, to Maven Central, to Maven Local or to
+  a repository of the script, runs the release-metadata check first, and its failure stops the upload. A check that is
+  off is not part of `check`; run by its name, it is skipped and builds nothing it would read.
 - **The release tag** is the Gradle property `spartanBuild.releaseTag`, which a release passes, as in
   `./gradlew publishAndReleaseToMavenCentral -PspartanBuild.releaseTag=v1.0.0`. The release-metadata check accepts the
   version, `v` and the version, or the library's name, `-` and the version, such as `sample-1.0.0`. Any other tag, an

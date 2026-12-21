@@ -143,6 +143,9 @@ Unit 5 `jvm-library-plugin`, as built:
 Unit 6 `publishing-plugin`, as built:
 [`8-publishing-plugin/consequences.md`](8-publishing-plugin/consequences.md#4-sibling-units), section 4.
 
+Unit 7 `publication-checks`, as built:
+[`9-published-output-checks/consequences.md`](9-published-output-checks/consequences.md#4-sibling-units), section 4.
+
 What each unit gives the units after it, beyond the scope and blockers
 [`architecture.md`](architecture.md#11-decomposition) section 11 lists:
 
@@ -222,7 +225,8 @@ The known gaps of what is built are in section 8 of each landed unit's own file:
 [`3-repository-build`](3-repository-build/consequences.md#8-known-gaps),
 [`4-test-harness`](4-test-harness/consequences.md#8-known-gaps), [`5-ci`](5-ci/consequences.md#8-known-gaps),
 [`6-base-plugin`](6-base-plugin/consequences.md#8-known-gaps),
-[`7-jvm-library-plugin`](7-jvm-library-plugin/consequences.md#8-known-gaps) and
-[`8-publishing-plugin`](8-publishing-plugin/consequences.md#8-known-gaps). What the design could not establish is in
-its assumptions ([`architecture.md`](architecture.md#3-assumptions) section 3), each proved or disproved by the tests of
-the unit the table names, with what changes if it is false.
+[`7-jvm-library-plugin`](7-jvm-library-plugin/consequences.md#8-known-gaps),
+[`8-publishing-plugin`](8-publishing-plugin/consequences.md#8-known-gaps) and
+[`9-published-output-checks`](9-published-output-checks/consequences.md#8-known-gaps). What the design could not
+establish is in its assumptions ([`architecture.md`](architecture.md#3-assumptions) section 3), each proved or disproved
+by the tests of the unit the table names, with what changes if it is false.

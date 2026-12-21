@@ -57,8 +57,9 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   the library's `strictly` pins and the release tag of the Gradle property `spartanBuild.releaseTag`; and
   `verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar` check that an umbrella's sources jar and javadoc jar hold
   what its modules have. Their settings are the blocks `loggingBackend`, `releaseMetadata` and `umbrellaJars` of
-  `spartanBuild.checks`. `check` runs the checks that are on, and every publication runs the release-metadata check
-  first.
+  `spartanBuild.checks`. `check` runs the Java-floor, release-metadata and logging-backend checks by default, and the
+  umbrella checks once `umbrellaJars.modules` names a module; every publication runs the release-metadata check first;
+  and a check whose inputs have not changed does not run again, and its result can come from Gradle's build cache.
 
 ### Fixed
 
