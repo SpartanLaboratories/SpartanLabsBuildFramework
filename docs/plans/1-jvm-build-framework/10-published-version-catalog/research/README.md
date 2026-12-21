@@ -146,7 +146,7 @@ unclear.
 
 ### Claims about this repository
 
-The findings' statements about this repository hold against its code at `310b65f`:
+The findings' statements about this repository hold against its code at `310b65f`, but for the last one listed here:
 
 - `buildframework.test-sets` applies `java`.
 - The modules name the repository's root through `isolated.rootProject.projectDirectory` (`build-base`'s script and
@@ -154,6 +154,12 @@ The findings' statements about this repository hold against its code at `310b65f
 - `gradle.properties` sets `group` and `version` for every project, and no module's script sets a version of its own.
   It does not turn isolated projects on.
 - `build-base`'s `gatingTest` and `test` declare the task that generates its POM as an input.
+- **Did not hold in the build: the test-set tasks on `check`.** [`catalog-module-tests.md`](catalog-module-tests.md),
+  sections 2 and 3.4, has `test`, `gatingTest`, `componentTest` and `deterministicTest` run on `check`. `check` runs
+  `test` alone, which selects each declared set that starts no nested build. A set's own task is not part of `check`,
+  and a module has one only for a set it declares, so `build-catalog` has `gatingTest` and `deterministicTest` and no
+  `componentTest`. Every test of the module runs on `check` all the same, through `test`, and nothing in the design
+  rests on the difference.
 
 ## Summary
 

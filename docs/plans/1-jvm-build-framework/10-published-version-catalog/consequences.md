@@ -6,8 +6,9 @@
   consequences are the parent's [`../consequences.md`](../consequences.md); this file adds what this unit fixes.
 - **Baseline:** `main` at `310b65f`.
 - **Related:** [`plan.md`](plan.md) (section 2 for the current state, section 3 for the assumptions, section 12 for the
-  seams with the other units, section 13 for the follow-ups), and the research behind it,
-  [`research/README.md`](research/README.md).
+  seams with the other units, section 13 for the follow-ups), the research behind it,
+  [`research/README.md`](research/README.md), and the as-built record,
+  [`final-implementation.md`](final-implementation.md), with the build's deviations from the plan and its runs.
 
 ## 1. Published artifacts
 
@@ -49,7 +50,7 @@ modules; this unit adds nothing to what a library sees beyond it.
 - **Changed at the root:** `settings.gradle.kts` includes `build-catalog`; the root `build.gradle.kts`'s comments on the
   API reference name the published modules that render one, and its three members stay; `README.md` (a section on the
   catalog, and the **Building** sentences), `CHANGELOG.md` (one entry under `## [Unreleased]`) and `CONTRIBUTING.md` (the
-  conventions table, a paragraph on a catalog module, the catalogs, a commit scope and a command)
+  conventions table, a section on a catalog module, the catalogs, a commit scope and a command)
   ([`plan.md`](plan.md#8-documentation-impact) section 8).
 - **Not changed:** `gradle/libs.versions.toml`, `gradle.properties`, the three plugin modules, `test-harness`,
   `RepositoryBuild.kt`, `themeDokka()`, `CatalogsGatingTest` and the workflows.
@@ -99,7 +100,8 @@ later unit takes from this one:
   `version-catalog`, in either order, or the publication is configured twice and the build fails
   ([`plan.md`](plan.md#10-risks-and-edge-cases) section 10). The parent design's
   [section 6.1](../architecture.md#61-the-repository-build-build-logic-root-scripts-the-two-catalog-files) gives the
-  javadoc jar and the sources jar "for a Kotlin module", which [#39][i39] settles.
+  javadoc jar and the sources jar "for a Kotlin module"; the dated correction beside it says which modules get them now,
+  and leaves the others to [#39][i39].
 - **[#15][i15] and [#16][i16]**, open: the multiplatform library plugin and an umbrella module. A new plugin of the
   framework line that a library applies by alias is a new alias of the catalog, a feature release: an entry in
   `build-catalog`'s `catalog` block, in `FrameworkPlugins.IDS` and in the alias-set test.
@@ -148,17 +150,61 @@ it:
 
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
-| The parent design's [section 5](../architecture.md#5-the-repositorys-layout) says "The catalog has no Kotlin plugin, which the publishing plugin rejects"; the catalog module applies the Kotlin plugin for its tests, and the publishing plugin refuses it for `version-catalog` (`build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/SupportedModule.kt:14`) | A dated correction beside that sentence, with this unit's as-built record | A design that gives the reason the code has for publishing the catalog through the repository's convention |
 | The catalog imported by its coordinates and its aliases applied in a library's `plugins {}` block, with Maven Central as the only other repository | [#12][i12] | The catalog under test as a library meets it |
 | The check of the framework's own files, with the catalog's `.toml`, POM and module metadata, and no jar for it | [#12][i12] | The framework line's files proved from the published form, the catalog's among them |
 | `CatalogToml` moved to `test-harness`, if the acceptance tests read the published catalog with it | [#12][i12] | One reader of the catalog's two forms |
 | The catalog published at `1.0.0`, and the README's account of how a library applies the framework, built on this unit's section | [#14][i14] | A catalog a library can import, and the names it keeps from then on |
 | A publication for a Kotlin/JVM module that is not a Gradle plugin leaves out a module that applies `version-catalog` | [#39][i39] | One publication per module, and the catalog module kept without Dokka |
-| `docs/dashboards/` draws `build-catalog` as planned | The state boards, brought to this unit's code | The module shown as built |
 
-Each follow-up of [`plan.md`](plan.md#13-sequencing-and-follow-ups) section 13 is a row above, but the tests that tie a
-plugin module to the file, which stay with each plugin's unit ([`plan.md`](plan.md#4-non-goals) section 4), and the open
-issues that section 5 takes up.
+Each follow-up of [`plan.md`](plan.md#13-sequencing-and-follow-ups) section 13 is a row above, but for four:
+
+- the tests that tie a plugin module to the file, which stay with each plugin's unit ([`plan.md`](plan.md#4-non-goals)
+  section 4);
+- the open issues, which section 5 takes up;
+- the parent design's sentence on the catalog and the Kotlin plugin, which has its dated correction
+  ([`../architecture.md`](../architecture.md#5-the-repositorys-layout) section 5);
+- the state boards, `docs/dashboards/`, which are brought to this unit's code with its documents.
+
+## 8. Known gaps
+
+What the build leaves open. What the design leaves out on purpose is in the plan's non-goals
+([`plan.md`](plan.md#4-non-goals) section 4).
+
+- **The tests' catalog reader takes a quoted key for another alias.** `CatalogToml` keeps the quotes of an entry's
+  quoted key in the alias, so to it `"build-base"` is not the alias `build-base`, and it checks no value of `[metadata]`
+  or `[bundles]`; its KDoc says both. Neither catalog file it reads has a quoted key or a `[bundles]` table. With a
+  quoted key in `gradle/libs.versions.toml`, `CatalogPluginsGatingTest`, `none of the three aliases is an alias of the
+  source file`, would not see a clash with one of the three. `CatalogContentGatingTest` would fail all the same, on a
+  clash or not: Gradle writes every alias bare, so the two files' tables differ in that key, and the message shows the
+  difference and names no line. This is read from the code, not tried. If the reader moves to `test-harness` (section
+  7), the gap moves with it.
+- **A Gradle plugin module without the Kotlin JVM plugin has a javadoc jar that cannot be built.**
+  `buildframework.publication` makes the javadoc jar of every module with `java-gradle-plugin` from the output of
+  `dokkaGeneratePublicationHtml`, and applies Dokka only beside the Kotlin JVM plugin
+  ([`plan.md`](plan.md#55-dokka-only-where-a-javadoc-jar-renders) section 5.5). Without that plugin the module has no
+  such task. The task of the jar looks it up by name and fails, so the module cannot be published (read from the Maven
+  publish plugin's source, not run). It was so before this unit. `PublicationConventionComponentTest`, `dokka - a Gradle
+  plugin module without the Kotlin JVM plugin has no Dokka`, pins that the module has neither Dokka nor its task, and no
+  test builds the jar. No module of this build is of that kind: the three plugin modules get both plugins from
+  `buildframework.plugin-module`.
+
+## 9. The plan's assumptions
+
+The eight assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and their outcome:
+
+| Assumption | Outcome |
+|---|---|
+| A1: Gradle replaces a plugin entry added in code with the file's entry of the same alias, with a warning and no failure | Not tried: no run puts one of the three aliases in the file. The comment in the module's script states it as Gradle's source has it. No test rests on it: `CatalogPluginsGatingTest`, `none of the three aliases is an alias of the source file`, fails on the clash whichever entry Gradle keeps |
+| A2: an edit of `gradle/libs.versions.toml` reruns `generateCatalogAsToml` with the configuration cache on | Holds, by the check by hand ([`final-implementation.md`](final-implementation.md#verification)), so the module's script declares no further input |
+| A3: `java` and the Kotlin JVM plugin beside `version-catalog` leave the publication as the catalog alone | Holds: `CatalogPublicationGatingTest` on the POM and the module metadata, and `PublicationConventionComponentTest`, `catalog - with the Kotlin JVM plugin, in any order, there is no Dokka and only the maven publication` |
+| A4: the path of the imported file, from the isolated view of the root project, is safe with isolated projects | Holds, by a run with isolated projects turned on ([`final-implementation.md`](final-implementation.md#verification)) |
+| A5: a module compiled for Java 21 uses the harness compiled for Java 17, and its tests compile at Kotlin API version 2.4 | Holds: the module's tests are compiled so and pass, and its script sets no `jvmTarget` |
+| A6: the generated file is the worked example derived from Gradle's writer | Holds, byte for byte ([`final-implementation.md`](final-implementation.md#verification)) |
+| A7: the module metadata lists the catalog's one file by a name that ends in `.toml` | Holds: the file is `build-catalog-1.0.0-SNAPSHOT.toml`. `CatalogPublicationGatingTest` asserts the count and the extension |
+| A8: Gradle 9.9.x writes the same form as 9.7.1 and keeps the file's entry over the code's | Not tried: every run is on the wrapper's 9.7.1. A move of the wrapper that changes the entries, the aliases or the order of the tables fails the module's tests at the move |
+
+The design's [A11](../architecture.md#3-assumptions), that Maven Central accepts the catalog under the namespace, is not
+shown here: a file repository takes it in [#12][i12]'s tests, and Maven Central in [#14][i14]'s release.
 
 [i3]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/3
 [i4]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/4

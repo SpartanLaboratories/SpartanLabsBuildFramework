@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-21T00:58:10Z",
+  "generated": "2026-12-21T15:38:44Z",
   "asOf": "2026-12-21",
   "tree": {
-    "ref": "feat/issue-9-published-output-checks",
-    "sha": "ac72455"
+    "ref": "feat/issue-10-published-version-catalog",
+    "sha": "68da37c"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -130,9 +130,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "6 of 12 units landed; #9 complete, awaiting its landing; #10 up next.",
+      "detail": "7 of 12 units landed; #10 in progress; #11 up next.",
       "since": "2026-12-06T23:41:43Z",
-      "updated": "2026-12-20T23:45:22Z",
+      "updated": "2026-12-21T03:06:19Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -140,13 +140,13 @@ window.dashboardLive&&window.dashboardLive("board",
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 6,
+        "landed": 7,
         "total": 12
       },
       "active": false,
       "chain": {
         "total": 12,
-        "landed": 6,
+        "landed": 7,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -154,14 +154,14 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 9,
-            "slug": "publication-checks",
+            "issue": 10,
+            "slug": "version-catalog",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 10,
-          "slug": "version-catalog",
+          "issue": 11,
+          "slug": "markers",
           "blockedBy": []
         },
         "units": [
@@ -205,13 +205,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 7,
             "issue": 9,
             "name": "The published-output checks",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 8,
             "issue": 10,
             "name": "The published version catalog",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 9,
@@ -1726,7 +1726,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 9,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-21T01:12:48Z",
           "hold": "enables"
         }
       ],
@@ -2474,10 +2476,27 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 9,
       "title": "The published-output checks",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 1,
       "waitsOn": [
+        {
+          "issue": 42,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-20T18:16:30Z",
+          "build": "clear",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 40,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-20T20:44:15Z",
+          "build": "clear",
+          "locality": "local-repository"
+        },
         {
           "issue": 8,
           "state": "CLOSED",
@@ -2491,22 +2510,22 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 14,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 12,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-jvm-build-framework/9-published-output-checks/dashboard.html",
       "folder": "1-jvm-build-framework/9-published-output-checks/",
-      "branch": "feat/issue-9-published-output-checks",
+      "branch": null,
       "system": "published-output-checks",
-      "step": "document",
-      "detail": "Document: 5 of 7 stages done; State boards current.",
-      "since": "2026-12-20T23:45:22Z",
-      "updated": "2026-12-21T00:52:49Z",
+      "step": "landed",
+      "detail": "Landed in PR #47.",
+      "since": "2026-12-21T01:23:34Z",
+      "updated": "2026-12-21T01:23:34Z",
       "qa": [
         {
           "pass": 1,
@@ -2544,15 +2563,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "complete",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 47,
+        "merge": "96a55d3c9665e9188c9a54f8d6405c0860ad66c0",
+        "version": null,
+        "date": "2026-12-21"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Published-output checks",
       "run": {
         "visits": [
@@ -2618,14 +2642,41 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-20T23:30:08Z",
             "to": "2026-12-20T23:45:22Z",
             "ms": 914000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-20T23:45:22Z",
+            "to": "2026-12-21T01:02:55Z",
+            "ms": 4653000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-21T01:02:55Z",
+            "to": "2026-12-21T01:03:32Z",
+            "ms": 37000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-21T01:03:32Z",
+            "to": "2026-12-21T01:12:47Z",
+            "ms": 555000
           }
         ],
-        "activeMs": 10247000,
+        "activeMs": 15492000,
         "untimed": 2,
         "rows": 8,
         "asBuilt": {
           "amended": 7,
-          "pending": 1
+          "as-planned": 1
         },
         "qa": [
           {
@@ -2650,7 +2701,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-20T21:08:58Z",
-        "merged": null
+        "merged": "2026-12-21T01:12:47Z"
       },
       "group": "1",
       "order": 7
@@ -2683,22 +2734,189 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-jvm-build-framework/10-published-version-catalog/dashboard.html",
+      "folder": "1-jvm-build-framework/10-published-version-catalog/",
+      "branch": "feat/issue-10-published-version-catalog",
       "system": "version-catalog",
-      "step": null,
-      "detail": "Filed as #10; its run has not started. It starts once #3 has landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-21T14:55:34Z",
+      "updated": "2026-12-21T15:37:59Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-21",
+          "at": "2026-12-21T14:42:52Z",
+          "findings": {
+            "documentation": 0,
+            "test": 2,
+            "code": 0
+          },
+          "severity": {
+            "minor": 1,
+            "other": 1
+          },
+          "route": "remediation",
+          "note": "The code review found nothing, and all 165 tests that ran pass. Two test findings, one minor: three refusals of the catalog reader had no test, and five gating tests of the catalog had names that state no outcome. Both touch the catalog's tests and go to the Correction."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-21",
+          "at": "2026-12-21T14:53:42Z",
+          "findings": {
+            "documentation": 0,
+            "test": 2,
+            "code": 0
+          },
+          "severity": {
+            "minor": 2,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "note": "The code check found nothing, and all 205 tests that ran pass. Two test findings, both minor: two refusal tests of the catalog reader did not pin the check they are named for, and one component test of the publication convention had a name the change made untrue. They touch the catalog's tests and the module's row, and go to the Correction, on the spot.",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Version catalog",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-21T03:06:19Z",
+            "to": "2026-12-21T03:19:03Z",
+            "ms": 764000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-12-21T03:19:03Z",
+            "to": "2026-12-21T03:41:13Z",
+            "ms": 1330000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-21T03:41:13Z",
+            "to": "2026-12-21T04:12:16Z",
+            "ms": 1863000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-21T04:12:16Z",
+            "to": "2026-12-21T04:12:30Z",
+            "ms": 14000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-21T04:12:30Z",
+            "to": "2026-12-21T04:29:30Z",
+            "ms": 1020000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1 · visit 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-21T04:29:30Z",
+            "to": "2026-12-21T04:33:59Z",
+            "ms": 269000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1 · visit 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-21T14:32:12Z",
+            "to": "2026-12-21T14:42:52Z",
+            "ms": 640000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-21T14:42:52Z",
+            "to": "2026-12-21T14:43:46Z",
+            "ms": 54000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-21T14:43:46Z",
+            "to": "2026-12-21T14:53:42Z",
+            "ms": 596000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-21T14:53:42Z",
+            "to": "2026-12-21T14:55:34Z",
+            "ms": 112000
+          }
+        ],
+        "activeMs": 6662000,
+        "untimed": 1,
+        "rows": 6,
+        "asBuilt": {
+          "amended": 2,
+          "as-planned": 4
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-21T14:42:52Z",
+            "findings": {
+              "documentation": 0,
+              "test": 2,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-21T14:53:42Z",
+            "findings": {
+              "documentation": 0,
+              "test": 2,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-21T03:06:19Z",
+        "merged": null
+      },
       "group": "1",
       "order": 8
     },
@@ -2741,10 +2959,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "detail": "Filed as #11; its run has not started. It starts once #3 and #4 have landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [],
       "systemName": "Markers",
       "run": null,
       "group": "1",
@@ -2773,8 +2993,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 9,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-21T01:12:48Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -2891,8 +3113,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 9,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-21T01:12:48Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -3022,7 +3246,15 @@ window.dashboardLive&&window.dashboardLive("board",
       "created": "2026-12-15",
       "parent": null,
       "waitsOn": [],
-      "blocks": [],
+      "blocks": [
+        {
+          "issue": 9,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-21T01:12:48Z",
+          "hold": "enables"
+        }
+      ],
       "board": "40-build-features-test-first-build-output/dashboard.html",
       "folder": "40-build-features-test-first-build-output/",
       "branch": null,
@@ -3151,7 +3383,15 @@ window.dashboardLive&&window.dashboardLive("board",
       "created": "2026-12-15",
       "parent": null,
       "waitsOn": [],
-      "blocks": [],
+      "blocks": [
+        {
+          "issue": 9,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-21T01:12:48Z",
+          "hold": "enables"
+        }
+      ],
       "board": "42-ci-api-docs-dokka-plugin-resolution/dashboard.html",
       "folder": "42-ci-api-docs-dokka-plugin-resolution/",
       "branch": null,
@@ -3334,7 +3574,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 9,
           "title": "The published-output checks",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 10,

@@ -1,6 +1,6 @@
 // SpartanLabsBuildFramework — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-9-published-output-checks ac72455 (2026-12-20). The repository build, the version catalog's file, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin and the published-output checks are built; every other system, and the catalog's module, is planned. Code is authoritative on any conflict.
-workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build, its test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks are built, the rest of the published framework planned." {
+// As-is at SpartanLabsBuildFramework feat/issue-10-published-version-catalog 68da37c (2026-12-21). The repository build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin and the published-output checks are built; every other system is planned. Code is authoritative on any conflict.
+workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks are built; the markers, the acceptance tests and the project site are planned." {
 
     !identifiers hierarchical
 
@@ -10,9 +10,9 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         github = softwareSystem "GitHub" "Runs the workflows and serves the project site." "External"
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
             rb = container "Repository build" "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with its five conventions, the task that generates a plugin module's version constants and the catalog helpers, and the root scripts." "Included build · Gradle Kotlin DSL"
-            cat = container "Version catalog" "The single source of every version the conventions use: the catalog file, read as libs; its publication as a Gradle version catalog is planned." "Gradle version catalog · framework line" {
+            cat = container "Version catalog" "The single source of every version the conventions use, and its publication: the catalog file, read as libs, and the module build-catalog, which publishes it as a Gradle version catalog with the framework's three plugins. Built, not yet published." "Gradle version catalog · framework line" {
                 file = component "Catalog file" "gradle/libs.versions.toml: the versions of the Kotlin JVM plugin, Dokka, detekt, the validator, the publishing plugin, the JUnit BOM, kotlin-test-junit5 and logback." "TOML" "Internal"
-                module = component "Catalog module" "build-catalog: publishes the file as a Gradle version catalog with the framework's three plugins at the release version." "Gradle version catalog · framework line" "Public,Planned"
+                module = component "Catalog module" "build-catalog: publishes the file as a Gradle version catalog, a .toml with no jar, with the framework's three plugins added at the framework's version under the aliases build-base, build-jvm-library and build-publishing; its tests pin the plugin entries and the alias set. Built, not yet published." "Gradle version catalog · framework line" "Public"
             }
             base = container "Base plugin" "build-base, the plugin io.github.spartanlaboratories.build.base: the settings spartanBuild, the Java toolchain's default and detekt for a Kotlin module; the target seam, behind its opt-in marker, gives the plugins that bring a Kotlin target the named test sets and the test dependencies. Built, not yet published." "Gradle plugin · framework line"
             jvm = container "JVM library plugin" "build-jvm-library, the plugin io.github.spartanlaboratories.build.jvm-library: applies the base plugin, java-library, the Kotlin JVM plugin and the binary-compatibility validator, hands the settings spartanBuild to the compilers and the validator, turns explicit API mode on and gives the test source set the named test sets through the base plugin's target seam. Built, not yet published." "Gradle plugin · framework line"
@@ -24,7 +24,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             ci = container "Continuous integration" "Runs the build, the API documentation job and the nested-build tests on every push and pull request to main." "GitHub Actions workflow"
             site = container "Project site" "Publishes the landing page and the aggregated API reference at /api/." "Static site · GitHub Pages" "Planned"
         }
-        user -> repo.cat.module "Pins the framework's version through (planned)"
+        user -> repo.cat.module "Pins the framework's version through"
         user -> repo.jvm "Applies"
         user -> repo.pub "Applies"
         user -> repo.mk "Annotates its seams with (planned)"
@@ -34,11 +34,13 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.base -> repo.cat.file "Takes its generated version constants from the catalog file"
         repo.rb -> repo.cat.file "Reads the catalog file as libs"
         repo.rb -> repo.th "Configures"
-        repo.cat.module -> repo.cat.file "Publishes the catalog file (planned)"
+        repo.cat.module -> repo.cat.file "Publishes the catalog file, with the three plugins added"
+        repo.rb -> repo.cat.module "Configures"
         repo.rb -> repo.base "Configures"
         repo.rb -> repo.jvm "Configures"
         repo.rb -> repo.pub "Configures"
         repo.rb -> repo.mk "Configures (planned)"
+        repo.cat.module -> repo.th "Tests use"
         repo.base -> repo.th "Tests use"
         repo.jvm -> repo.th "Tests use"
         repo.pub -> repo.th "Tests use"
@@ -48,6 +50,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.at -> repo.th "Uses (planned)"
         repo.ci -> repo.rb "Runs the build, the API reference and the root set tasks of"
         repo.ci -> repo.th "Runs the nested-build test sets of"
+        repo.ci -> repo.cat.module "Runs the build of"
         repo.ci -> repo.base "Runs the build, the API reference and the nested-build test sets of"
         repo.ci -> repo.jvm "Runs the build, the API reference and the nested-build test sets of"
         repo.ci -> repo.pub "Runs the build, the API reference and the nested-build test sets of"
@@ -67,11 +70,12 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             include *
             autoLayout lr
         }
-        component repo.cat "Catalog" "The version catalog: its file, built, and its module, planned." {
+        component repo.cat "Catalog" "The version catalog: its file, and the module that publishes it." {
             include *
             autoLayout lr
         }
-        dynamic repo "LibraryBuild" "A library's build with the framework: the JVM library plugin, the base plugin, the publishing plugin and its checks, built." {
+        dynamic repo "LibraryBuild" "A library's build with the framework: the version catalog, the JVM library plugin, the base plugin, the publishing plugin and its checks, built." {
+            user -> repo.cat "Pins the framework through the catalog"
             user -> repo.jvm "Applies the JVM library plugin"
             repo.jvm -> repo.base "Applies the base plugin"
             user -> repo.pub "Applies the publishing plugin"

@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "The published-output checks",
   "issueTitle": "The published-output checks",
   "function": "Fills the publishing plugin's `checks` block with the four checks that hold a library's published output to the organization's rules, made generic from KotlinBottools' own: the Java floor, the logging backend, the release metadata and an umbrella's sources and javadoc jars, each a pure scan with no Gradle type inside a task. The umbrella checks are off by default and the other three on; every enabled check joins `check`, and the release-metadata check runs before every publication to any repository. A release passes its tag in one Gradle property with a generic name, in any of the three forms the organization's tags take, and the version is read lazily. The framework's list of barred logging modules stays inside the check, so a library's setting only adds to it. The checks' tests are in their sets, and both version lines stay at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-20T21:08:58Z",
   "parent": {
     "issue": 1,
@@ -23,7 +23,614 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "a66ec8bbba9f3b35b99b3a1b3fd051e415d60879",
     "date": "2026-12-20"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "96a55d3c9665e9188c9a54f8d6405c0860ad66c0",
+    "merge": "96a55d3c9665e9188c9a54f8d6405c0860ad66c0",
+    "pr": 47,
+    "date": "2026-12-21",
+    "at": "2026-12-21T01:12:47Z",
+    "footprint": {
+      "computed": {
+        "base": "a66ec8b",
+        "merge": "96a55d3",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 69,
+        "add": 27322,
+        "del": 262,
+        "byKind": {
+          "code": {
+            "files": 14,
+            "add": 1601,
+            "del": 10
+          },
+          "tests": {
+            "files": 33,
+            "add": 3309,
+            "del": 9
+          },
+          "dump": {
+            "files": 1,
+            "add": 19,
+            "del": 0
+          },
+          "build": {
+            "files": 1,
+            "add": 7,
+            "del": 0
+          },
+          "documents": {
+            "files": 7,
+            "add": 1646,
+            "del": 9
+          },
+          "boards": {
+            "files": 13,
+            "add": 20740,
+            "del": 234
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 17,
+          "add": 22316,
+          "del": 238,
+          "kinds": {
+            "documents": 1580,
+            "boards": 20974
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 13,
+              "add": 22163,
+              "del": 169,
+              "kinds": {
+                "documents": 1580,
+                "boards": 20752
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 10,
+                  "add": 21506,
+                  "del": 46,
+                  "kinds": {
+                    "documents": 1580,
+                    "boards": 19972
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/",
+                      "files": 6,
+                      "add": 16827,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 1568,
+                        "boards": 15259
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 153,
+              "del": 69,
+              "kinds": {
+                "boards": 222
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "build-publishing/",
+          "files": 49,
+          "add": 4936,
+          "del": 19,
+          "kinds": {
+            "code": 1611,
+            "tests": 3318,
+            "dump": 19,
+            "build": 7
+          },
+          "system": null,
+          "systems": 2,
+          "children": [
+            {
+              "path": "build-publishing/src/",
+              "files": 47,
+              "add": 4910,
+              "del": 19,
+              "kinds": {
+                "code": 1611,
+                "tests": 3318
+              },
+              "system": null,
+              "systems": 2,
+              "children": [
+                {
+                  "path": "build-publishing/src/test/",
+                  "files": 33,
+                  "add": 3309,
+                  "del": 9,
+                  "kinds": {
+                    "tests": 3318
+                  },
+                  "system": null,
+                  "systems": 2,
+                  "children": [
+                    {
+                      "path": "build-publishing/src/test/kotlin/",
+                      "files": 33,
+                      "add": 3309,
+                      "del": 9,
+                      "kinds": {
+                        "tests": 3318
+                      },
+                      "system": null,
+                      "systems": 2
+                    }
+                  ]
+                },
+                {
+                  "path": "build-publishing/src/main/",
+                  "files": 14,
+                  "add": 1601,
+                  "del": 10,
+                  "kinds": {
+                    "code": 1611
+                  },
+                  "system": null,
+                  "systems": 2,
+                  "children": [
+                    {
+                      "path": "build-publishing/src/main/kotlin/",
+                      "files": 14,
+                      "add": 1601,
+                      "del": 10,
+                      "kinds": {
+                        "code": 1611
+                      },
+                      "system": null,
+                      "systems": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "build-publishing/api/",
+              "files": 1,
+              "add": 19,
+              "del": 0,
+              "kinds": {
+                "dump": 19
+              },
+              "system": "publishing-plugin"
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/dashboard.html",
+          "add": 8848,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/plan.js",
+          "add": 3207,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/plan.json",
+          "add": 3204,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/dashboard.html",
+          "add": 1579,
+          "del": 26,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.js",
+          "add": 1546,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.json",
+          "add": 1546,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/plan.md",
+          "add": 1106,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ChecksRegistrationComponentTest.kt",
+          "add": 261,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 219,
+          "del": 41,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 219,
+          "del": 41,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 219,
+          "del": 41,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/consequences.md",
+          "add": 257,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/CheckSamples.kt",
+          "add": 248,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/final-implementation.md",
+          "add": 205,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/JavaFloorScan.kt",
+          "add": 202,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Checks.kt",
+          "add": 196,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/JavaFloorScanDeterministicTest.kt",
+          "add": 189,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyJavaFloorComponentTest.kt",
+          "add": 187,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/ReleasableMetadataScanDeterministicTest.kt",
+          "add": 174,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ReleasableMetadataScan.kt",
+          "add": 161,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ReleasableMetadataIntegrationTest.kt",
+          "add": 160,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyUmbrellaJars.kt",
+          "add": 146,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyUmbrellaJarsComponentTest.kt",
+          "add": 140,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ChecksWiringIntegrationTest.kt",
+          "add": 137,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/JavaFloorCheckIntegrationTest.kt",
+          "add": 134,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/UmbrellaJarsIntegrationTest.kt",
+          "add": 134,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 88,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt",
+          "add": 127,
+          "del": 3,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyJavaFloor.kt",
+          "add": 129,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyNoLoggingBackendComponentTest.kt",
+          "add": 125,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/LoggingBackendScan.kt",
+          "add": 124,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/UmbrellaJarScan.kt",
+          "add": 124,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/UmbrellaJarScanDeterministicTest.kt",
+          "add": 123,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyReleasableMetadataComponentTest.kt",
+          "add": 120,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/LoggingBackendScanDeterministicTest.kt",
+          "add": 119,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ChecksSettingsComponentTest.kt",
+          "add": 116,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PublishedOutputs.kt",
+          "add": 110,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ConfigurationCacheReuseIntegrationTest.kt",
+          "add": 108,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/LoggingBackendCheckIntegrationTest.kt",
+          "add": 103,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/JavaFloorScanComponentTest.kt",
+          "add": 100,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/LoggingBackendRegistrationIntegrationTest.kt",
+          "add": 96,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyReleasableMetadata.kt",
+          "add": 95,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/CheckResults.kt",
+          "add": 92,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ReleasableMetadataScanComponentTest.kt",
+          "add": 88,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/LoggingBackendScanComponentTest.kt",
+          "add": 81,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyNoLoggingBackend.kt",
+          "add": 80,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/PublishedOutputsComponentTest.kt",
+          "add": 72,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/CheckResultsDeterministicTest.kt",
+          "add": 72,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "README.md",
+          "add": 58,
+          "del": 4,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 49,
+          "del": 9,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 19,
+        "add": 299,
+        "del": 35
+      }
+    }
+  },
   "systems": [
     {
       "slug": "published-output-checks",
@@ -35,10 +642,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-20T23:45:22Z",
-    "updated": "2026-12-21T01:01:21Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-21T01:23:34Z",
+    "updated": "2026-12-21T01:23:34Z",
+    "detail": "Landed in PR #47.",
     "steps": [
       "sizing",
       "interview",
@@ -53,9 +660,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -357,9 +962,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-21T01:01:21Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-21T01:23:34Z"
     },
     "history": {
       "sizing": [
@@ -912,6 +1516,97 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-20T23:45:22Z",
+          "ended": "2026-12-21T01:02:55Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-21T01:01:21Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-20T23:47:30Z",
+                "finished": "2026-12-21T00:23:30Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-21T00:23:30Z",
+                "finished": "2026-12-21T00:53:30Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-21T00:23:30Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "finished": "2026-12-21T00:53:30Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-21T00:53:30Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-21T00:53:30Z",
+                "finished": "2026-12-21T00:58:24Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-21T00:58:24Z",
+                "finished": "2026-12-21T01:01:21Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-21T01:02:55Z",
+          "ended": "2026-12-21T01:03:32Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-21T01:02:55Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-21T01:03:32Z",
+          "ended": "2026-12-21T01:23:34Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-21T01:13:34Z"
+          },
+          "detail": "Landed in PR #47."
+        }
       ]
     },
     "next": null,
@@ -1066,6 +1761,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-20",
       "ref": "plan.md",
       "note": "A plan in seven stages, the settings, the four scans, the five tasks, the registration and wiring, the nested-build tests, the documents and a verification, with no question open. The two questions put at the plan were answered, and the plan takes one nested block on `checks` for each check that has settings and the property `spartanBuild.releaseTag`. Its check corrected the reason a skipped check reports, the order one test assumed between the release-metadata check and the signing, and the place of the release tag in the framework's own release. No version moves."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-21",
+      "ref": "PR #47",
+      "note": "merged as 96a55d3"
     }
   ],
   "trail": [
@@ -1194,6 +1896,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-21",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-21",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-21",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-21",
+      "column": "built",
+      "label": "Landed in PR #47, merge 96a55d3",
+      "ref": "PR #47"
     }
   ],
   "rows": [
@@ -1235,51 +1953,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#66-the-published-output-checks-build-publishing"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "state": "amended",
-            "text": "`verifyJavaFloor` was registered on the module's jar, the module metadata of the publication `maven` and the resolved runtime classpath, and checks each against the Java floor; its task class is `@CacheableTask`, so its result can come from the build cache.",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The passing check's log line is asserted in a nested build, not in the task's component test. Section 9.2 has `VerifyJavaFloorComponentTest` assert that a pass \"writes the report and logs\". The component test asserts the report; an in-memory project gives the test no reading of Gradle's logger, so the info line `spartanBuild: … passed: …` is asserted by `JavaFloorCheckIntegrationTest`, from the output of a build run with `--info`. · The publishing plugin's KDoc names the checks. Section 6.2 changes `BuildPublishingPlugin.apply` and leaves its KDoc as it is; the KDoc, which lists what the …",
-              "hash": "8f1ae33e6e13"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The floor was wired from `spartanBuild.javaFloor` to the task's optional input."
-          },
-          {
-            "state": "as-planned",
-            "text": "The task's action refuses an unset floor and a floor below 11 before it checks anything."
-          },
-          {
-            "state": "as-planned",
-            "text": "A module with no source file passes with a count of zero: the task takes the module's Kotlin sources as an input and does not fail an empty jar when there are none."
-          },
-          {
-            "state": "as-planned",
-            "text": "The check joins `check` always, with no setting that takes it off."
-          },
-          {
-            "state": "as-planned",
-            "text": "The check is registered on a module with the Kotlin plugin alone as on a JVM library, and reads the class files that the script's `jvmTarget` and Java release produce."
-          }
-        ],
-        "changes": [
-          {
-            "what": "The check's task class is `@CacheableTask`, so Gradle's build cache may hold its result.",
-            "why": "Gradle's plugin validation asks each task class to say whether the build cache may store its result, and the plan gave the tasks' inputs and outputs without saying it.",
-            "when": "Stage verification",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1376,6 +2049,51 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.2, §5.12, §6.6",
         "link": "plan.md#52-the-java-floor-check"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "state": "amended",
+            "text": "`verifyJavaFloor` was registered on the module's jar, the module metadata of the publication `maven` and the resolved runtime classpath, and checks each against the Java floor; its task class is `@CacheableTask`, so its result can come from the build cache.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The module metadata does not wait on the API reference. Section 2 has `generateMetadataFileForMavenPublication` depend on every artifact of the publication, the javadoc jar and its Dokka task among them, and the graph of section 5.6 and the row of `MissingSettingIntegrationTest` in section 9.4 rest on it. Gradle's task that writes the module metadata takes as its inputs the files of the variants of the component `java`, which hold the jar and the sources jar. The Maven publish plugin adds the javadoc jar to the publication `maven` beside the component, so the module metadata lists no javadoc …",
+              "hash": "4f28623f2db5"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The floor was wired from `spartanBuild.javaFloor` to the task's optional input."
+          },
+          {
+            "state": "as-planned",
+            "text": "The task's action refuses an unset floor and a floor below 11 before it checks anything."
+          },
+          {
+            "state": "as-planned",
+            "text": "A module with no source file passes with a count of zero: the task takes the module's Kotlin sources as an input and does not fail an empty jar when there are none."
+          },
+          {
+            "state": "as-planned",
+            "text": "The check joins `check` always, with no setting that takes it off."
+          },
+          {
+            "state": "as-planned",
+            "text": "The check is registered on a module with the Kotlin plugin alone as on a JVM library, and reads the class files that the script's `jvmTarget` and Java release produce."
+          }
+        ],
+        "changes": [
+          {
+            "what": "The check's task class is `@CacheableTask`, so Gradle's build cache may hold its result.",
+            "why": "Gradle's plugin validation asks each task class to say whether the build cache may store its result, and the plan gave the tasks' inputs and outputs without saying it.",
+            "when": "Stage verification",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1416,47 +2134,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "state": "amended",
-            "text": "`verifyNoLoggingBackend` was registered on the jars of `runtimeClasspath` with the coordinates of the modules they come from, and fails on an slf4j provider or binder and on a barred module; its task class is `@CacheableTask`, so its result can come from the build cache.",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The passing check's log line is asserted in a nested build, not in the task's component test. Section 9.2 has `VerifyJavaFloorComponentTest` assert that a pass \"writes the report and logs\". The component test asserts the report; an in-memory project gives the test no reading of Gradle's logger, so the info line `spartanBuild: … passed: …` is asserted by `JavaFloorCheckIntegrationTest`, from the output of a build run with `--info`. · The publishing plugin's KDoc names the checks. Section 6.2 changes `BuildPublishingPlugin.apply` and leaves its KDoc as it is; the KDoc, which lists what the …",
-              "hash": "8f1ae33e6e13"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The framework's 16 barred modules stayed in the check's scan, and no setting defaults to them."
-          },
-          {
-            "state": "as-planned",
-            "text": "`checks.loggingBackend.additionalBarredModules` was wired to the task and is added to the framework's list, never replacing it."
-          },
-          {
-            "state": "as-planned",
-            "text": "`checks.loggingBackend.enabled`, `true` by the plugin's convention, keeps the check on `check`; at `false` the check leaves `check` and is skipped with its reason when run by name."
-          },
-          {
-            "state": "as-planned",
-            "text": "The check reads `runtimeClasspath` alone, never `testRuntimeClasspath`, so a backend in `testRuntimeOnly` passes."
-          }
-        ],
-        "changes": [
-          {
-            "what": "The check's task class is `@CacheableTask`, so Gradle's build cache may hold its result.",
-            "why": "Gradle's plugin validation asks each task class to say whether the build cache may store its result, and the plan gave the tasks' inputs and outputs without saying it.",
-            "when": "Stage verification",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1544,6 +2221,47 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.3, §5.8, §6.7",
         "link": "plan.md#53-the-logging-backend-check"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "state": "amended",
+            "text": "`verifyNoLoggingBackend` was registered on the jars of `runtimeClasspath` with the coordinates of the modules they come from, and fails on an slf4j provider or binder and on a barred module; its task class is `@CacheableTask`, so its result can come from the build cache.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The module metadata does not wait on the API reference. Section 2 has `generateMetadataFileForMavenPublication` depend on every artifact of the publication, the javadoc jar and its Dokka task among them, and the graph of section 5.6 and the row of `MissingSettingIntegrationTest` in section 9.4 rest on it. Gradle's task that writes the module metadata takes as its inputs the files of the variants of the component `java`, which hold the jar and the sources jar. The Maven publish plugin adds the javadoc jar to the publication `maven` beside the component, so the module metadata lists no javadoc …",
+              "hash": "4f28623f2db5"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The framework's 16 barred modules stayed in the check's scan, and no setting defaults to them."
+          },
+          {
+            "state": "as-planned",
+            "text": "`checks.loggingBackend.additionalBarredModules` was wired to the task and is added to the framework's list, never replacing it."
+          },
+          {
+            "state": "as-planned",
+            "text": "`checks.loggingBackend.enabled`, `true` by the plugin's convention, keeps the check on `check`; at `false` the check leaves `check` and is skipped with its reason when run by name."
+          },
+          {
+            "state": "as-planned",
+            "text": "The check reads `runtimeClasspath` alone, never `testRuntimeClasspath`, so a backend in `testRuntimeOnly` passes."
+          }
+        ],
+        "changes": [
+          {
+            "what": "The check's task class is `@CacheableTask`, so Gradle's build cache may hold its result.",
+            "why": "Gradle's plugin validation asks each task class to say whether the build cache may store its result, and the plan gave the tasks' inputs and outputs without saying it.",
+            "when": "Stage verification",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1584,55 +2302,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "state": "amended",
-            "text": "`verifyReleasableMetadata` was registered on the module metadata of the publication `maven` and its version, and checks the version, the strict pins and no snapshot at a release version; its task class is `@CacheableTask`, so its result can come from the build cache.",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The passing check's log line is asserted in a nested build, not in the task's component test. Section 9.2 has `VerifyJavaFloorComponentTest` assert that a pass \"writes the report and logs\". The component test asserts the report; an in-memory project gives the test no reading of Gradle's logger, so the info line `spartanBuild: … passed: …` is asserted by `JavaFloorCheckIntegrationTest`, from the output of a build run with `--info`. · The publishing plugin's KDoc names the checks. Section 6.2 changes `BuildPublishingPlugin.apply` and leaves its KDoc as it is; the KDoc, which lists what the …",
-              "hash": "8f1ae33e6e13"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "`checks.releaseMetadata.strictPins` was wired to the task's input, its values able to be providers."
-          },
-          {
-            "state": "as-planned",
-            "text": "The release tag is read from the Gradle property `spartanBuild.releaseTag`."
-          },
-          {
-            "state": "as-planned",
-            "text": "A tag passes as the version, as `v` and the version, or as `<artifactId>-<version>`."
-          },
-          {
-            "state": "as-planned",
-            "text": "An empty tag fails the check."
-          },
-          {
-            "state": "as-planned",
-            "text": "With the property unset, the task's optional tag stays empty and the metadata is checked without one."
-          },
-          {
-            "state": "as-planned",
-            "text": "The check joins `check` always, with no setting that takes it off."
-          }
-        ],
-        "changes": [
-          {
-            "what": "The check's task class is `@CacheableTask`, so Gradle's build cache may hold its result.",
-            "why": "Gradle's plugin validation asks each task class to say whether the build cache may store its result, and the plan gave the tasks' inputs and outputs without saying it.",
-            "when": "Stage verification",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1742,6 +2411,55 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.4, §5.7, §6.8",
         "link": "plan.md#54-the-release-metadata-check-and-the-release-tag"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "state": "amended",
+            "text": "`verifyReleasableMetadata` was registered on the module metadata of the publication `maven` and its version, and checks the version, the strict pins and no snapshot at a release version; its task class is `@CacheableTask`, so its result can come from the build cache.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The module metadata does not wait on the API reference. Section 2 has `generateMetadataFileForMavenPublication` depend on every artifact of the publication, the javadoc jar and its Dokka task among them, and the graph of section 5.6 and the row of `MissingSettingIntegrationTest` in section 9.4 rest on it. Gradle's task that writes the module metadata takes as its inputs the files of the variants of the component `java`, which hold the jar and the sources jar. The Maven publish plugin adds the javadoc jar to the publication `maven` beside the component, so the module metadata lists no javadoc …",
+              "hash": "4f28623f2db5"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "`checks.releaseMetadata.strictPins` was wired to the task's input, its values able to be providers."
+          },
+          {
+            "state": "as-planned",
+            "text": "The release tag is read from the Gradle property `spartanBuild.releaseTag`."
+          },
+          {
+            "state": "as-planned",
+            "text": "A tag passes as the version, as `v` and the version, or as `<artifactId>-<version>`."
+          },
+          {
+            "state": "as-planned",
+            "text": "An empty tag fails the check."
+          },
+          {
+            "state": "as-planned",
+            "text": "With the property unset, the task's optional tag stays empty and the metadata is checked without one."
+          },
+          {
+            "state": "as-planned",
+            "text": "The check joins `check` always, with no setting that takes it off."
+          }
+        ],
+        "changes": [
+          {
+            "what": "The check's task class is `@CacheableTask`, so Gradle's build cache may hold its result.",
+            "why": "Gradle's plugin validation asks each task class to say whether the build cache may store its result, and the plan gave the tasks' inputs and outputs without saying it.",
+            "when": "Stage verification",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1781,43 +2499,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#66-the-published-output-checks-build-publishing"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "state": "amended",
-            "text": "`verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar` were registered on the umbrella's sources jar and javadoc jar, each checking that its jar covers every named module; their task classes are `@CacheableTask`, the jar each reads a file input matched by its name alone, so a result from the build cache rests on the same inputs as one the task computes.",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The passing check's log line is asserted in a nested build, not in the task's component test. Section 9.2 has `VerifyJavaFloorComponentTest` assert that a pass \"writes the report and logs\". The component test asserts the report; an in-memory project gives the test no reading of Gradle's logger, so the info line `spartanBuild: … passed: …` is asserted by `JavaFloorCheckIntegrationTest`, from the output of a build run with `--info`. · The publishing plugin's KDoc names the checks. Section 6.2 changes `BuildPublishingPlugin.apply` and leaves its KDoc as it is; the KDoc, which lists what the …",
-              "hash": "8f1ae33e6e13"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The two checks join `check` exactly when `checks.umbrellaJars.modules` holds a module; otherwise they are skipped with their reason, build no jar and run no Dokka."
-          },
-          {
-            "state": "as-planned",
-            "text": "A module is named by its folder under the settings directory."
-          },
-          {
-            "state": "as-planned",
-            "text": "The checks read the Kotlin files under each named module's `src/main/kotlin`."
-          }
-        ],
-        "changes": [
-          {
-            "what": "The two checks' task classes are `@CacheableTask`, and the jar each reads is a file input matched by its name alone.",
-            "why": "Gradle's plugin validation asks each task class to say whether the build cache may store its result, and the plan gave the tasks' inputs and outputs without saying it; the jar was the one file input with no normalization, so a cached result rests on the same inputs as a computed one.",
-            "when": "Stage verification",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1895,6 +2576,55 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.5, §5.8, §6.9",
         "link": "plan.md#55-the-umbrella-jar-checks"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "state": "amended",
+            "text": "`verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar` were registered on the umbrella's sources jar and javadoc jar, each checking that its jar covers every named module; their task classes are `@CacheableTask`, the jar each reads a file input matched by its name alone, so a result from the build cache rests on the same inputs as one the task computes.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The module metadata does not wait on the API reference. Section 2 has `generateMetadataFileForMavenPublication` depend on every artifact of the publication, the javadoc jar and its Dokka task among them, and the graph of section 5.6 and the row of `MissingSettingIntegrationTest` in section 9.4 rest on it. Gradle's task that writes the module metadata takes as its inputs the files of the variants of the component `java`, which hold the jar and the sources jar. The Maven publish plugin adds the javadoc jar to the publication `maven` beside the component, so the module metadata lists no javadoc …",
+              "hash": "4f28623f2db5"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The two checks join `check` exactly when `checks.umbrellaJars.modules` holds a module; otherwise they are skipped with their reason, build no jar and run no Dokka."
+          },
+          {
+            "state": "as-planned",
+            "text": "A module is named by its folder under the settings directory."
+          },
+          {
+            "state": "amended",
+            "text": "The checks read the Kotlin files under each named module's `src/main/kotlin`, through one tree rooted at the settings directory that includes `<module>/src/main/kotlin/**/*.kt` for each named module and nothing while `modules` is empty, so each file's path names its module.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The module metadata does not wait on the API reference. Section 2 has `generateMetadataFileForMavenPublication` depend on every artifact of the publication, the javadoc jar and its Dokka task among them, and the graph of section 5.6 and the row of `MissingSettingIntegrationTest` in section 9.4 rest on it. Gradle's task that writes the module metadata takes as its inputs the files of the variants of the component `java`, which hold the jar and the sources jar. The Maven publish plugin adds the javadoc jar to the publication `maven` beside the component, so the module metadata lists no javadoc …",
+              "hash": "4f28623f2db5"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The two checks' task classes are `@CacheableTask`, and the jar each reads is a file input matched by its name alone.",
+            "why": "Gradle's plugin validation asks each task class to say whether the build cache may store its result, and the plan gave the tasks' inputs and outputs without saying it; the jar was the one file input with no normalization, so a cached result rests on the same inputs as a computed one.",
+            "when": "Stage verification",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The umbrella checks' source files are one tree rooted at the settings directory, including each named module's `src/main/kotlin`, so each file's path names its module.",
+            "why": "In a tree per module each file's path, read relative, is its path below `src/main/kotlin` alone, so a file moved from one module to another would leave the input as it was and the check up to date, or taken from the cache, with the result of before.",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1927,59 +2657,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#66-the-published-output-checks-build-publishing"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The block `checks` holds its three nested blocks, `loggingBackend`, `releaseMetadata` and `umbrellaJars`."
-          },
-          {
-            "state": "amended",
-            "text": "The checks are registered in every module once the Kotlin JVM plugin is applied, before or after the publishing plugin, with or without the JVM library plugin; the publishing plugin's KDoc also names the checks it registers and the release-metadata check it runs before every publication.",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The passing check's log line is asserted in a nested build, not in the task's component test. Section 9.2 has `VerifyJavaFloorComponentTest` assert that a pass \"writes the report and logs\". The component test asserts the report; an in-memory project gives the test no reading of Gradle's logger, so the info line `spartanBuild: … passed: …` is asserted by `JavaFloorCheckIntegrationTest`, from the output of a build run with `--info`. · The publishing plugin's KDoc names the checks. Section 6.2 changes `BuildPublishingPlugin.apply` and leaves its KDoc as it is; the KDoc, which lists what the …",
-              "hash": "8f1ae33e6e13"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The Java-floor and release-metadata checks join `check` always, beside the API reference's Dokka task, and the logging-backend and umbrella-jar checks join it while their settings turn them on."
-          },
-          {
-            "state": "as-planned",
-            "text": "Every task that publishes the library to a Maven repository, Maven Local included, depends on the release-metadata check."
-          },
-          {
-            "state": "as-planned",
-            "text": "The published version is read from the publication `maven` through a provider when the task graph is built, so a version a script sets in an `afterEvaluate` or through `coordinates(…)` is the one checked, and registration reads no setting and no version."
-          },
-          {
-            "state": "as-planned",
-            "text": "A check that is off is left out of `check` and, run by name, is skipped with the reason it waits on."
-          },
-          {
-            "state": "as-planned",
-            "text": "A skipped check builds none of its inputs: its files, its coordinates or its jar stay empty while it is off."
-          },
-          {
-            "state": "as-planned",
-            "text": "The checks read a module's outputs through the internal interface `PublishedOutputs`, whose one implementation is the Kotlin/JVM module's."
-          }
-        ],
-        "changes": [
-          {
-            "what": "The publishing plugin's KDoc also names the checks it registers and the release-metadata check it runs before every publication.",
-            "why": "The KDoc lists what the plugin does, so it now states all of it; the plan had left it as it was.",
-            "when": "Stage wiring",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2139,6 +2816,59 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.1, §5.6 to §5.8, §6.1 to §6.5",
         "link": "plan.md#56-the-inputs-by-module-kind-and-the-wiring-to-check-and-before-publication"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The block `checks` holds its three nested blocks, `loggingBackend`, `releaseMetadata` and `umbrellaJars`."
+          },
+          {
+            "state": "amended",
+            "text": "The checks are registered in every module once the Kotlin JVM plugin is applied, before or after the publishing plugin, with or without the JVM library plugin; the publishing plugin's KDoc also names the checks it registers and the release-metadata check it runs before every publication.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The module metadata does not wait on the API reference. Section 2 has `generateMetadataFileForMavenPublication` depend on every artifact of the publication, the javadoc jar and its Dokka task among them, and the graph of section 5.6 and the row of `MissingSettingIntegrationTest` in section 9.4 rest on it. Gradle's task that writes the module metadata takes as its inputs the files of the variants of the component `java`, which hold the jar and the sources jar. The Maven publish plugin adds the javadoc jar to the publication `maven` beside the component, so the module metadata lists no javadoc …",
+              "hash": "4f28623f2db5"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The Java-floor and release-metadata checks join `check` always, beside the API reference's Dokka task, and the logging-backend and umbrella-jar checks join it while their settings turn them on."
+          },
+          {
+            "state": "as-planned",
+            "text": "Every task that publishes the library to a Maven repository, Maven Local included, depends on the release-metadata check."
+          },
+          {
+            "state": "as-planned",
+            "text": "The published version is read from the publication `maven` through a provider when the task graph is built, so a version a script sets in an `afterEvaluate` or through `coordinates(…)` is the one checked, and registration reads no setting and no version."
+          },
+          {
+            "state": "as-planned",
+            "text": "A check that is off is left out of `check` and, run by name, is skipped with the reason it waits on."
+          },
+          {
+            "state": "as-planned",
+            "text": "A skipped check builds none of its inputs: its files, its coordinates or its jar stay empty while it is off."
+          },
+          {
+            "state": "as-planned",
+            "text": "The checks read a module's outputs through the internal interface `PublishedOutputs`, whose one implementation is the Kotlin/JVM module's."
+          }
+        ],
+        "changes": [
+          {
+            "what": "The publishing plugin's KDoc also names the checks it registers and the release-metadata check it runs before every publication.",
+            "why": "The KDoc lists what the plugin does, so it now states all of it; the plan had left it as it was.",
+            "when": "Stage wiring",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -2178,83 +2908,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "changes": [
-          {
-            "what": "The passing check's log line is asserted in a nested build run with `--info`, `JavaFloorCheckIntegrationTest`, and not in the task's component test, which asserts the report.",
-            "why": "An in-memory project gives the component test no reading of Gradle's logger.",
-            "when": "Stage tasks",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`MissingSettingIntegrationTest` asserts that the Java-floor, release-metadata and logging-backend checks run and pass in the build whose POM and API reference fail, where the plan had the checks that read the module metadata not run because the API reference failed.",
-            "why": "Gradle makes the module metadata without the javadoc jar, so the metadata does not wait on the API reference, and with `--continue` both checks run.",
-            "when": "Stage nested-builds",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The release-metadata samples pin a module `strictly` and as `require`, and ask for a snapshot, each as a `runtimeOnly` dependency on a module that no repository holds.",
-            "why": "The check asks for a library variant that depends on each pinned module, which a dependency constraint alone does not satisfy, and no build of the samples resolves the runtime classpath, so the modules need not exist.",
-            "when": "Stage nested-builds",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The Java-floor, logging-backend and release-metadata classes each build one sample of several modules, one module per case, and run the check with `--continue`; `UmbrellaJarsIntegrationTest` leaves a library's sources or pages out of the one umbrella sample through a Gradle property.",
-            "why": "The record gives no reason of its own; the plan already shares each class's samples because a nested build is the expensive part.",
-            "when": "Stage nested-builds",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`ChecksWiringIntegrationTest` asserts three checks in `check` by default, and the two umbrella checks in the library whose setting names a module, where the plan's test listed five by default.",
-            "why": "The two umbrella checks are off until `checks.umbrellaJars.modules` holds a module.",
-            "when": "Stage nested-builds",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`PublishedOutputsComponentTest` tells the runtime from the test runtime by the tasks that build their files: the artifacts' build dependencies hold the runtime file's task and not the test runtime's.",
-            "why": "The test runtime then resolves no file, so no file of the test's Gradle home is left open.",
-            "link": "final-implementation.md#deviations"
-          }
-        ],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The deterministic set locks down the four scans' rules and the checks' shared failure and count helpers on literal inputs, in five classes of 37 tests."
-          },
-          {
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "text": "The component set tests the scans on files on disk, the five tasks' actions, the settings, the registration (`ChecksRegistrationComponentTest`, 12 tests, among them that the five task classes are `@CacheableTask`) and the module's published outputs (`PublishedOutputsComponentTest`, which tells the runtime from the test runtime by the tasks that build their files); the passing check's log line is asserted in a nested build instead.",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The passing check's log line is asserted in a nested build, not in the task's component test. Section 9.2 has `VerifyJavaFloorComponentTest` assert that a pass \"writes the report and logs\". The component test asserts the report; an in-memory project gives the test no reading of Gradle's logger, so the info line `spartanBuild: … passed: …` is asserted by `JavaFloorCheckIntegrationTest`, from the output of a build run with `--info`. · The publishing plugin's KDoc names the checks. Section 6.2 changes `BuildPublishingPlugin.apply` and leaves its KDoc as it is; the KDoc, which lists what the …",
-              "hash": "8f1ae33e6e13"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The gating set locks the five task names and the release-tag property (`ChecksNamesGatingTest`, 2 tests), beside the amended settings and plugin gating tests."
-          },
-          {
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "text": "The integration set shows each check passing and failing in nested builds, five new classes that each share one sample of several modules, and `ChecksWiringIntegrationTest` and `ConfigurationCacheReuseIntegrationTest` show the wiring and a build reused from the configuration cache; the default `check` holds three checks, the release-metadata samples pin and ask for a snapshot through `runtimeOnly` dependencies, and `MissingSettingIntegrationTest` asserts that the floor, release-metadata and logging checks pass where the API reference fails.",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The passing check's log line is asserted in a nested build, not in the task's component test. Section 9.2 has `VerifyJavaFloorComponentTest` assert that a pass \"writes the report and logs\". The component test asserts the report; an in-memory project gives the test no reading of Gradle's logger, so the info line `spartanBuild: … passed: …` is asserted by `JavaFloorCheckIntegrationTest`, from the output of a build run with `--info`. · The publishing plugin's KDoc names the checks. Section 6.2 changes `BuildPublishingPlugin.apply` and leaves its KDoc as it is; the KDoc, which lists what the …",
-              "hash": "8f1ae33e6e13"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "Only this module's test sets ran: `./gradlew build` passes with the plugin validation, the API check, detekt and 228 tests in 36 classes, and the integration set passes, 63 tests in 16 classes in 4 minutes 30 seconds on a warm TestKit home."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2352,6 +3005,102 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §9, §10, §13",
         "link": "plan.md#9-test-plan"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "changes": [
+          {
+            "what": "The passing check's log line is asserted in a nested build run with `--info`, `JavaFloorCheckIntegrationTest`, and not in the task's component test, which asserts the report.",
+            "why": "An in-memory project gives the component test no reading of Gradle's logger.",
+            "when": "Stage tasks",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`MissingSettingIntegrationTest` asserts that the Java-floor, release-metadata and logging-backend checks run and pass in the build whose POM and API reference fail, where the plan had the checks that read the module metadata not run because the API reference failed.",
+            "why": "Gradle makes the module metadata without the javadoc jar, so the metadata does not wait on the API reference, and with `--continue` both checks run.",
+            "when": "Stage nested-builds",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The release-metadata samples pin a module `strictly` and as `require`, and ask for a snapshot, each as a `runtimeOnly` dependency on a module that no repository holds.",
+            "why": "The check asks for a library variant that depends on each pinned module, which a dependency constraint alone does not satisfy, and no build of the samples resolves the runtime classpath, so the modules need not exist.",
+            "when": "Stage nested-builds",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The Java-floor, logging-backend and release-metadata classes each build one sample of several modules, one module per case, and run the check with `--continue`; `UmbrellaJarsIntegrationTest` leaves a library's sources or pages out of the one umbrella sample through a Gradle property.",
+            "why": "The record gives no reason of its own; the plan already shares each class's samples because a nested build is the expensive part.",
+            "when": "Stage nested-builds",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`ChecksWiringIntegrationTest` asserts three checks in `check` by default, and the two umbrella checks in the library whose setting names a module, where the plan's test listed five by default.",
+            "why": "The two umbrella checks are off until `checks.umbrellaJars.modules` holds a module.",
+            "when": "Stage nested-builds",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`PublishedOutputsComponentTest` tells the runtime from the test runtime by the tasks that build their files: the artifacts' build dependencies hold the runtime file's task and not the test runtime's.",
+            "why": "The test runtime then resolves no file, so no file of the test's Gradle home is left open.",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`PluginAppliesGatingTest` also asserts the five tasks by name on its in-memory Kotlin/JVM library.",
+            "why": "The gating set then fails first where the checks are not registered at all.",
+            "link": "final-implementation.md#deviations"
+          }
+        ],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The deterministic set locks down the four scans' rules and the checks' shared failure and count helpers on literal inputs, in five classes of 38 tests."
+          },
+          {
+            "state": "amended",
+            "text": "The component set tests the scans on files on disk, the five tasks' actions, the settings, the registration (`ChecksRegistrationComponentTest`, 13 tests, among them that the five task classes are `@CacheableTask` and that the umbrella checks take each module's sources by a path that names the module) and the module's published outputs (`PublishedOutputsComponentTest`, which tells the runtime from the test runtime by the tasks that build their files); the passing check's log line is asserted in a nested build instead.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The module metadata does not wait on the API reference. Section 2 has `generateMetadataFileForMavenPublication` depend on every artifact of the publication, the javadoc jar and its Dokka task among them, and the graph of section 5.6 and the row of `MissingSettingIntegrationTest` in section 9.4 rest on it. Gradle's task that writes the module metadata takes as its inputs the files of the variants of the component `java`, which hold the jar and the sources jar. The Maven publish plugin adds the javadoc jar to the publication `maven` beside the component, so the module metadata lists no javadoc …",
+              "hash": "4f28623f2db5"
+            }
+          },
+          {
+            "state": "amended",
+            "text": "The gating set locks the five task names and the release-tag property (`ChecksNamesGatingTest`, 2 tests), beside the amended settings and plugin gating tests; `PluginAppliesGatingTest` also asserts that the five tasks exist, so the gating set fails first where the checks are not registered at all.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The module metadata does not wait on the API reference. Section 2 has `generateMetadataFileForMavenPublication` depend on every artifact of the publication, the javadoc jar and its Dokka task among them, and the graph of section 5.6 and the row of `MissingSettingIntegrationTest` in section 9.4 rest on it. Gradle's task that writes the module metadata takes as its inputs the files of the variants of the component `java`, which hold the jar and the sources jar. The Maven publish plugin adds the javadoc jar to the publication `maven` beside the component, so the module metadata lists no javadoc …",
+              "hash": "4f28623f2db5"
+            }
+          },
+          {
+            "state": "amended",
+            "text": "The integration set shows each check passing and failing in nested builds, five new classes that each share one sample of several modules, and `ChecksWiringIntegrationTest` and `ConfigurationCacheReuseIntegrationTest` show the wiring and a build reused from the configuration cache; the default `check` holds three checks, the release-metadata samples pin and ask for a snapshot through `runtimeOnly` dependencies, and `MissingSettingIntegrationTest` asserts that the floor, release-metadata and logging checks pass where the API reference fails.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The module metadata does not wait on the API reference. Section 2 has `generateMetadataFileForMavenPublication` depend on every artifact of the publication, the javadoc jar and its Dokka task among them, and the graph of section 5.6 and the row of `MissingSettingIntegrationTest` in section 9.4 rest on it. Gradle's task that writes the module metadata takes as its inputs the files of the variants of the component `java`, which hold the jar and the sources jar. The Maven publish plugin adds the javadoc jar to the publication `maven` beside the component, so the module metadata lists no javadoc …",
+              "hash": "4f28623f2db5"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "Only this module's test sets ran: `./gradlew build` passes with the plugin validation, the API check, detekt and 231 tests in 36 classes, and the integration set passes, 63 tests in 16 classes in 5 minutes 13 seconds with the TestKit home filled; on the pull request every job passed, the plugin tests in 8 minutes 15 seconds on the hosted runner.",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1 and the JDK 21 toolchain, with the Gradle caches and the TestKit home filled.",
+              "hash": "f4bbd4a61cd7"
+            }
+          }
+        ]
       }
     },
     {
@@ -2382,46 +3131,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "state": "amended",
-            "text": "The README's section on the publishing plugin describes the four checks, the settings of the block `checks` in its table with a sample, what a check that is off does, and the release tag `spartanBuild.releaseTag` in its three forms, a build with another tag reusing the configuration cache, and says that a check whose inputs have not changed does not run again and that its result can come from Gradle's build cache.",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The passing check's log line is asserted in a nested build, not in the task's component test. Section 9.2 has `VerifyJavaFloorComponentTest` assert that a pass \"writes the report and logs\". The component test asserts the report; an in-memory project gives the test no reading of Gradle's logger, so the info line `spartanBuild: … passed: …` is asserted by `JavaFloorCheckIntegrationTest`, from the output of a build run with `--info`. · The publishing plugin's KDoc names the checks. Section 6.2 changes `BuildPublishingPlugin.apply` and leaves its KDoc as it is; the KDoc, which lists what the …",
-              "hash": "8f1ae33e6e13"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The base plugin's row for `javaFloor` says the check refuses a floor below 11 and holds the class files and module metadata to it, and the JVM library plugin's note on `jvmTarget` says the Java-floor check fails class files above `javaFloor`."
-          },
-          {
-            "state": "as-planned",
-            "text": "The README shows a module with the Kotlin plugin alone setting Kotlin's `jvmTarget` and the Java compile's `release` to the floor."
-          },
-          {
-            "state": "as-planned",
-            "text": "The CHANGELOG has one bullet for the checks under `## [Unreleased]`, `### Added`."
-          },
-          {
-            "state": "as-planned",
-            "text": "CONTRIBUTING says that a plugin reads JSON with the Groovy `JsonSlurper` of Gradle's own API and adds no JSON library to its POM."
-          }
-        ],
-        "changes": [
-          {
-            "what": "The README says that a check's result can come from Gradle's build cache.",
-            "why": "The five task classes of the checks are `@CacheableTask`, which the plan does not state.",
-            "when": "Stage verification",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2521,6 +3230,46 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §8",
         "link": "plan.md#8-documentation-impact"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "state": "amended",
+            "text": "The README's section on the publishing plugin describes the four checks, the settings of the block `checks` in its table with a sample, what a check that is off does, and the release tag `spartanBuild.releaseTag` in its three forms, a build with another tag reusing the configuration cache, and says that a check whose inputs have not changed does not run again and that its result can come from Gradle's build cache.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The module metadata does not wait on the API reference. Section 2 has `generateMetadataFileForMavenPublication` depend on every artifact of the publication, the javadoc jar and its Dokka task among them, and the graph of section 5.6 and the row of `MissingSettingIntegrationTest` in section 9.4 rest on it. Gradle's task that writes the module metadata takes as its inputs the files of the variants of the component `java`, which hold the jar and the sources jar. The Maven publish plugin adds the javadoc jar to the publication `maven` beside the component, so the module metadata lists no javadoc …",
+              "hash": "4f28623f2db5"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The base plugin's row for `javaFloor` says the check refuses a floor below 11 and holds the class files and module metadata to it, and the JVM library plugin's note on `jvmTarget` says the Java-floor check fails class files above `javaFloor`."
+          },
+          {
+            "state": "as-planned",
+            "text": "The README shows a module with the Kotlin plugin alone setting Kotlin's `jvmTarget` and the Java compile's `release` to the floor."
+          },
+          {
+            "state": "as-planned",
+            "text": "The CHANGELOG has one bullet for the checks under `## [Unreleased]`, `### Added`."
+          },
+          {
+            "state": "as-planned",
+            "text": "CONTRIBUTING says that a plugin reads JSON with the Groovy `JsonSlurper` of Gradle's own API and adds no JSON library to its POM."
+          }
+        ],
+        "changes": [
+          {
+            "what": "The README says that a check's result can come from Gradle's build cache.",
+            "why": "The five task classes of the checks are `@CacheableTask`, which the plan does not state.",
+            "when": "Stage verification",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -2552,9 +3301,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#66-the-published-output-checks-build-publishing"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2582,11 +3328,38 @@ window.dashboardLive&&window.dashboardLive("plan",
         "defense": "The plugins configure one module each. A library's root, with its umbrella's construction and its root aggregate, is #17's, and the umbrella checks only check what the library's own script built.",
         "source": "plan.md §4",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "No umbrella's construction was built: an umbrella's own script still builds it, the umbrella checks only check what that script built, taking its modules by their folder names in `checks.umbrellaJars.modules`, and a library's root stays with #17, which is open.",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "[#3][i3] `repository-build`, [#4][i4] `test-harness`, [#5][i5] `ci`, [#6][i6] `base-plugin`, [#7][i7] `jvm-library-plugin` and [#8][i8] `publishing-plugin` have landed, and this unit's seams with them are pinned to their code as built in `plan.md` section 12. What each later unit takes from this one:",
+              "hash": "05c8158cb2d8"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "No check of a root aggregate was built: `verifyDocsAggregate` stays with #17, which is open, and a library's root gets no check of its own.",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "[#3][i3] `repository-build`, [#4][i4] `test-harness`, [#5][i5] `ci`, [#6][i6] `base-plugin`, [#7][i7] `jvm-library-plugin` and [#8][i8] `publishing-plugin` have landed, and this unit's seams with them are pinned to their code as built in `plan.md` section 12. What each later unit takes from this one:",
+              "hash": "05c8158cb2d8"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "Nothing is published: `build-publishing` gains the four published-output checks, and both version lines stay at `1.0.0-SNAPSHOT` until the first release. A library that applies the publishing plugin has its jars, its module metadata and its runtime classpath checked by `check`, and every publication waits on its metadata check; a module with the Kotlin plugin alone fails `check` at the default floor until its script sets its target to the floor. Three settings types, the five task names and the release-tag property are new Stable Core names.",
     "none": null,
     "release": {
@@ -2609,7 +3382,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "consumer",
         "system": "published-output-checks",
         "effect": "behaviour",
-        "summary": "`check` runs the Java-floor, logging-backend and release-metadata checks, and the two umbrella checks where the library names its modules, building the sources jar, the javadoc jar and the module metadata to do so. Every publication, to Maven Local, Maven Central or any other repository, waits on the release-metadata check, and a failure stops the upload to Maven Central with it.",
+        "summary": "`check` runs the Java-floor, logging-backend and release-metadata checks, and the two umbrella checks where the library names its modules, building the jar, the sources jar and the module metadata to do so, and the javadoc jar only where the umbrella checks run; a check whose inputs have not changed is up to date or taken from the build cache. Every publication, to Maven Local, Maven Central or any other repository, waits on the release-metadata check, and a failure stops the upload to Maven Central with it.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -2625,8 +3398,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "operator",
         "system": null,
         "effect": "additive",
-        "summary": "`./gradlew build` runs the module's new deterministic, component and gating tests, and `./gradlew :build-publishing:integrationTest` about 50 more tests in about 40 more nested builds, an estimate the verification measures. The framework's own modules are not held to the checks, so their `check` is unchanged.",
-        "link": "consequences.md#2-blast-radius-in-this-repository"
+        "summary": "`./gradlew build` runs the module's new deterministic, component and gating tests, and `./gradlew :build-publishing:integrationTest` 30 more tests in seven new classes, 63 in all, in 5 minutes 13 seconds with the TestKit home filled, where the set took 1 minute 15 seconds; on the hosted runner the plugin-test job took 8 minutes 15 seconds. The framework's own modules are not held to the checks, so their `check` is unchanged.",
+        "link": "final-implementation.md#verification"
       },
       {
         "who": "#12 to #15 and #17, the later units",
@@ -2728,7 +3501,153 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     ],
     "source": "consequences.md",
-    "link": "consequences.md#1-published-artifacts"
+    "link": "consequences.md#1-published-artifacts",
+    "dump": {
+      "computed": {
+        "base": "a66ec8b",
+        "merge": "96a55d3",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": true,
+          "before": {
+            "lines": 43,
+            "classes": 7,
+            "members": 22
+          },
+          "after": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "classes": {
+            "added": [
+              "LoggingBackendSettings",
+              "ReleaseMetadataSettings",
+              "UmbrellaJarsSettings"
+            ],
+            "removed": []
+          },
+          "members": {
+            "added": 10,
+            "removed": []
+          },
+          "addedKinds": {
+            "abstract": 3
+          },
+          "seams": [
+            {
+              "name": "LoggingBackendSettings",
+              "kind": "abstract",
+              "members": 2,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": [
+                "ChecksSettings.getLoggingBackend"
+              ]
+            },
+            {
+              "name": "ReleaseMetadataSettings",
+              "kind": "abstract",
+              "members": 1,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": [
+                "ChecksSettings.getReleaseMetadata"
+              ]
+            },
+            {
+              "name": "UmbrellaJarsSettings",
+              "kind": "abstract",
+              "members": 1,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": [
+                "ChecksSettings.getUmbrellaJars"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "changes": [
+      {
+        "entry": "downstream.1",
+        "system": "published-output-checks",
+        "what": "`check` builds the javadoc jar only in a module whose umbrella checks run, where the plan had the module metadata build it for every check; in a build whose API reference fails, `--continue` still runs the floor and release-metadata checks.",
+        "why": "Gradle's task that writes the module metadata takes the files of the component `java`'s variants, the jar and the sources jar; the javadoc jar joins the publication beside the component, so the metadata waits on neither it nor Dokka.",
+        "when": "At the landing, from the reconciled documents",
+        "link": "final-implementation.md#deviations"
+      },
+      {
+        "entry": "downstream.1",
+        "system": "published-output-checks",
+        "what": "A check whose inputs have not changed is up to date, and its result can come from Gradle's build cache.",
+        "why": "A check's result is a report computed from its declared inputs alone, so its five task classes are cacheable; the plan said nothing of the build cache.",
+        "when": "At the landing, from the reconciled documents",
+        "link": "final-implementation.md#deviations"
+      },
+      {
+        "entry": "downstream.3",
+        "what": "`integrationTest` runs 30 more tests in seven new classes, 63 in 16 classes, in 5 minutes 13 seconds with the TestKit home filled, where the plan estimated about 50 tests adding four to six minutes; the plugin-test job took 8 minutes 15 seconds on the hosted runner, and the first run from an empty TestKit home was not measured again.",
+        "why": "The new classes each share one build of several libraries, the way the plan's A7 gave to keep the set within its time; #12 measures the first run with every module's sets.",
+        "when": "At the landing, from the reconciled documents",
+        "link": "final-implementation.md#verification"
+      }
+    ]
   },
   "tests": {
     "updated": "2026-12-20T23:45:22Z",
@@ -2744,7 +3663,15 @@ window.dashboardLive&&window.dashboardLive("plan",
           "logging-backend",
           "checks-tests"
         ],
-        "stage": "wiring"
+        "stage": "wiring",
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "JavaFloorScanDeterministicTest",
@@ -2756,7 +3683,15 @@ window.dashboardLive&&window.dashboardLive("plan",
           "java-floor",
           "checks-tests"
         ],
-        "stage": "scans"
+        "stage": "scans",
+        "result": {
+          "state": "passed",
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "LoggingBackendScanDeterministicTest",
@@ -2768,7 +3703,15 @@ window.dashboardLive&&window.dashboardLive("plan",
           "logging-backend",
           "checks-tests"
         ],
-        "stage": "scans"
+        "stage": "scans",
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "ReleasableMetadataScanDeterministicTest",
@@ -2780,7 +3723,15 @@ window.dashboardLive&&window.dashboardLive("plan",
           "release-metadata",
           "checks-tests"
         ],
-        "stage": "scans"
+        "stage": "scans",
+        "result": {
+          "state": "passed",
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "UmbrellaJarScanDeterministicTest",
@@ -2792,7 +3743,15 @@ window.dashboardLive&&window.dashboardLive("plan",
           "umbrella-jars",
           "checks-tests"
         ],
-        "stage": "scans"
+        "stage": "scans",
+        "result": {
+          "state": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "JavaFloorScanComponentTest",
@@ -2804,7 +3763,15 @@ window.dashboardLive&&window.dashboardLive("plan",
           "java-floor",
           "checks-tests"
         ],
-        "stage": "scans"
+        "stage": "scans",
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "LoggingBackendScanComponentTest",
@@ -2816,7 +3783,15 @@ window.dashboardLive&&window.dashboardLive("plan",
           "logging-backend",
           "checks-tests"
         ],
-        "stage": "scans"
+        "stage": "scans",
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "ReleasableMetadataScanComponentTest",
@@ -2828,7 +3803,15 @@ window.dashboardLive&&window.dashboardLive("plan",
           "release-metadata",
           "checks-tests"
         ],
-        "stage": "scans"
+        "stage": "scans",
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "UmbrellaJarScanComponentTest",
@@ -2840,16 +3823,32 @@ window.dashboardLive&&window.dashboardLive("plan",
           "umbrella-jars",
           "checks-tests"
         ],
-        "stage": "scans"
+        "stage": "scans",
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "CheckResultsDeterministicTest",
         "module": "build-publishing",
         "testSet": "deterministic",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/CheckResultsDeterministicTest.kt",
-        "tests": 4,
+        "tests": 5,
         "rows": [],
-        "stage": "tasks"
+        "stage": "tasks",
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "VerifyJavaFloorComponentTest",
@@ -2858,7 +3857,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyJavaFloorComponentTest.kt",
         "tests": 8,
         "rows": [],
-        "stage": "tasks"
+        "stage": "tasks",
+        "result": {
+          "state": "passed",
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "VerifyNoLoggingBackendComponentTest",
@@ -2867,7 +3874,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyNoLoggingBackendComponentTest.kt",
         "tests": 5,
         "rows": [],
-        "stage": "tasks"
+        "stage": "tasks",
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "VerifyReleasableMetadataComponentTest",
@@ -2876,7 +3891,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyReleasableMetadataComponentTest.kt",
         "tests": 4,
         "rows": [],
-        "stage": "tasks"
+        "stage": "tasks",
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "VerifyUmbrellaJarsComponentTest",
@@ -2885,16 +3908,32 @@ window.dashboardLive&&window.dashboardLive("plan",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyUmbrellaJarsComponentTest.kt",
         "tests": 4,
         "rows": [],
-        "stage": "tasks"
+        "stage": "tasks",
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "ChecksRegistrationComponentTest",
         "module": "build-publishing",
         "testSet": "component",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ChecksRegistrationComponentTest.kt",
-        "tests": 12,
+        "tests": 13,
         "rows": [],
-        "stage": "verification"
+        "stage": "verification",
+        "result": {
+          "state": "passed",
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "PublishedOutputsComponentTest",
@@ -2903,7 +3942,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/PublishedOutputsComponentTest.kt",
         "tests": 3,
         "rows": [],
-        "stage": "wiring"
+        "stage": "wiring",
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "ChecksNamesGatingTest",
@@ -2912,7 +3959,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/ChecksNamesGatingTest.kt",
         "tests": 2,
         "rows": [],
-        "stage": "wiring"
+        "stage": "wiring",
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "JavaFloorCheckIntegrationTest",
@@ -2921,7 +3976,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/JavaFloorCheckIntegrationTest.kt",
         "tests": 5,
         "rows": [],
-        "stage": "nested-builds"
+        "stage": "nested-builds",
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "LoggingBackendCheckIntegrationTest",
@@ -2930,7 +3993,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/LoggingBackendCheckIntegrationTest.kt",
         "tests": 4,
         "rows": [],
-        "stage": "nested-builds"
+        "stage": "nested-builds",
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "LoggingBackendRegistrationIntegrationTest",
@@ -2939,7 +4010,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/LoggingBackendRegistrationIntegrationTest.kt",
         "tests": 3,
         "rows": [],
-        "stage": "nested-builds"
+        "stage": "nested-builds",
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "ReleasableMetadataIntegrationTest",
@@ -2948,7 +4027,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ReleasableMetadataIntegrationTest.kt",
         "tests": 7,
         "rows": [],
-        "stage": "nested-builds"
+        "stage": "nested-builds",
+        "result": {
+          "state": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "UmbrellaJarsIntegrationTest",
@@ -2957,7 +4044,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/UmbrellaJarsIntegrationTest.kt",
         "tests": 4,
         "rows": [],
-        "stage": "nested-builds"
+        "stage": "nested-builds",
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "ChecksWiringIntegrationTest",
@@ -2966,7 +4061,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ChecksWiringIntegrationTest.kt",
         "tests": 4,
         "rows": [],
-        "stage": "nested-builds"
+        "stage": "nested-builds",
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "ConfigurationCacheReuseIntegrationTest",
@@ -2975,7 +4078,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ConfigurationCacheReuseIntegrationTest.kt",
         "tests": 3,
         "rows": [],
-        "stage": "nested-builds"
+        "stage": "nested-builds",
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       }
     ],
     "amended": [
@@ -2989,7 +4100,15 @@ window.dashboardLive&&window.dashboardLive("plan",
           "checks-wiring",
           "checks-tests"
         ],
-        "stage": "settings"
+        "stage": "settings",
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "SettingsBlocksGatingTest",
@@ -3001,16 +4120,32 @@ window.dashboardLive&&window.dashboardLive("plan",
           "checks-wiring",
           "checks-tests"
         ],
-        "stage": "settings"
+        "stage": "settings",
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "PluginAppliesGatingTest",
         "module": "build-publishing",
         "testSet": "gating",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/PluginAppliesGatingTest.kt",
-        "tests": 1,
+        "tests": 2,
         "rows": [],
-        "stage": "wiring"
+        "stage": "wiring",
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "MissingSettingIntegrationTest",
@@ -3019,7 +4154,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/MissingSettingIntegrationTest.kt",
         "tests": 4,
         "rows": [],
-        "stage": "nested-builds"
+        "stage": "nested-builds",
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "PublicationIntegrationTest",
@@ -3028,7 +4171,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/PublicationIntegrationTest.kt",
         "tests": 4,
         "rows": [],
-        "stage": "nested-builds"
+        "stage": "nested-builds",
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "BuildFeaturesIntegrationTest",
@@ -3037,7 +4188,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/BuildFeaturesIntegrationTest.kt",
         "tests": 5,
         "rows": [],
-        "stage": "nested-builds"
+        "stage": "nested-builds",
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       },
       {
         "class": "SettingsBlocksIntegrationTest",
@@ -3046,7 +4205,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/SettingsBlocksIntegrationTest.kt",
         "tests": 2,
         "rows": [],
-        "stage": "nested-builds"
+        "stage": "nested-builds",
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 2,
+          "at": "2026-12-20T23:45:22Z"
+        }
       }
     ],
     "relevant": [
@@ -3188,6 +4355,10 @@ window.dashboardLive&&window.dashboardLive("plan",
       {
         "what": "The stage Registration and wiring now names the four check Rows it touches, the Java-floor, logging-backend, release-metadata and umbrella-jar checks, beside the wiring and the tests: in it each check's task is registered under its name and its settings and outputs are wired to its inputs (plan.md §6.3, and the stage table of §13), so their outcomes wait for that stage. The stage had named the wiring and tests Rows alone, which would have given the four checks their outcomes at the end of stage The five tasks while nothing registered them; checked against the worktree, where no code registers the five tasks yet.",
         "when": "2026-12-20"
+      },
+      {
+        "what": "The checks' tests Row's figures and the Tests Tab's counts of three classes were brought to the code at the merge: 38 deterministic tests in the five new classes, not 37; 13 tests in `ChecksRegistrationComponentTest`, not 12; 5 in `CheckResultsDeterministicTest`, not 4; 2 in `PluginAppliesGatingTest`, not 1; and `./gradlew build` with 231 tests and the integration set in 5 minutes 13 seconds, not 228 and 4 minutes 30 seconds. Established by counting each class's test annotations at the merge 96a55d3 with git, and from final-implementation.md's Verification as merged.",
+        "when": "2026-12-21"
       }
     ]
   },
