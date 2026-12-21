@@ -60,6 +60,11 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   `spartanBuild.checks`. `check` runs the Java-floor, release-metadata and logging-backend checks by default, and the
   umbrella checks once `umbrellaJars.modules` names a module; every publication runs the release-metadata check first;
   and a check whose inputs have not changed does not run again, and its result can come from Gradle's build cache.
+- `build-catalog`, the framework's version catalog (`io.github.spartanlaboratories:build-catalog`, `toml` packaging, no
+  jars): it publishes `gradle/libs.versions.toml`, the versions the conventions use, with the three plugins of the
+  framework added at the build's version under the aliases `build-base`, `build-jvm-library` and `build-publishing`, so
+  a library takes the carried tools' versions and the framework's plugins from one pin; its tests pin the plugin entries
+  and the alias set, every alias name being part of the framework's API from `1.0.0`.
 
 ### Fixed
 

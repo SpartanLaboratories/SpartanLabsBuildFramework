@@ -1,0 +1,195 @@
+# Issue #10 — The published version catalog (consequences)
+
+- **Covers:** [SpartanLaboratories/SpartanLabsBuildFramework#10][i10], unit `version-catalog` of
+  [`../architecture.md`](../architecture.md#11-decomposition).
+- **Scope:** what this unit's build does to the repository and what it leaves for the units after it. The whole design's
+  consequences are the parent's [`../consequences.md`](../consequences.md); this file adds what this unit fixes.
+- **Baseline:** `main` at `310b65f`.
+- **Related:** [`plan.md`](plan.md) (section 2 for the current state, section 3 for the assumptions, section 12 for the
+  seams with the other units, section 13 for the follow-ups), and the research behind it,
+  [`research/README.md`](research/README.md).
+
+## 1. Published artifacts
+
+This unit publishes nothing: both version lines stay at `1.0.0-SNAPSHOT`, and the first release is [#14][i14]'s. It adds
+one module to the framework line, `io.github.spartanlaboratories:build-catalog`:
+
+- **A version catalog, with no jar.** Its publication `maven` holds `build-catalog-<version>.toml`, a POM with `toml`
+  packaging and no dependency, and module metadata with one variant, `versionCatalogElements` (`org.gradle.category`
+  `platform`, `org.gradle.usage` `version-catalog`), whose one file is the `.toml`. It has no jar, sources jar or javadoc
+  jar, and no API reference ([`plan.md`](plan.md#53-what-gradle-publishes) section 5.3).
+- **What the catalog holds:** the seven versions, three libraries and five plugins of `gradle/libs.versions.toml`, and the
+  framework's three plugins under the aliases `build-base`, `build-jvm-library` and `build-publishing`, each at the
+  framework's version, written in the entry itself with no entry in `[versions]`
+  ([`plan.md`](plan.md#52-the-three-plugins-in-the-catalog) section 5.2). A library that imports the catalog as `spartan`
+  applies them as `spartan.plugins.build.base`, `spartan.plugins.build.jvm.library` and
+  `spartan.plugins.build.publishing`.
+- **What it promises:** the coordinates and the alias names are Stable Core from `1.0.0`. A removed or renamed alias
+  fails a library's script compile, so it is a major release, and a new alias is a feature release. The versions the
+  entries hold are not promised: they move with the carried tools
+  ([`../architecture.md`](../architecture.md#9-extension-and-stability) section 9).
+- **The plugin modules' output is the same.** `build-base`, `build-jvm-library` and `build-publishing` render the same API
+  pages and publish the same javadoc jars, POMs and module metadata. The publication convention now applies Dokka only to
+  a module with both `java-gradle-plugin` and the Kotlin JVM plugin, which each of them has
+  ([`plan.md`](plan.md#55-dokka-only-where-a-javadoc-jar-renders) section 5.5).
+
+The parent's [section 1](../consequences.md#1-published-artifacts) gives the catalog's row among the framework's
+modules; this unit adds nothing to what a library sees beyond it.
+
+## 2. Blast radius in this repository
+
+- **New:** the module `build-catalog/`: its script, which applies `version-catalog`, `buildframework.kotlin-jvm`,
+  `buildframework.test-sets` and `buildframework.publication` and imports `gradle/libs.versions.toml` with the three
+  plugins added; its test support (`CatalogToml`, `PublishedCatalog`, `FrameworkPlugins`); one deterministic test class
+  and five gating classes ([`plan.md`](plan.md#6-file-by-file-changes) section 6). It has no main source.
+- **Changed in `build-logic/`:** `buildframework.publication` applies Dokka and its theme only where both
+  `java-gradle-plugin` and the Kotlin JVM plugin are applied, in either order, so a catalog module that applies the
+  Kotlin plugin for its tests gets none. `PublicationConventionComponentTest`, `ConventionsApplyGatingTest` and
+  `RootBuildFilesGatingTest` change with it and with the new module.
+- **Changed at the root:** `settings.gradle.kts` includes `build-catalog`; the root `build.gradle.kts`'s comments on the
+  API reference name the published modules that render one, and its three members stay; `README.md` (a section on the
+  catalog, and the **Building** sentences), `CHANGELOG.md` (one entry under `## [Unreleased]`) and `CONTRIBUTING.md` (the
+  conventions table, a paragraph on a catalog module, the catalogs, a commit scope and a command)
+  ([`plan.md`](plan.md#8-documentation-impact) section 8).
+- **Not changed:** `gradle/libs.versions.toml`, `gradle.properties`, the three plugin modules, `test-harness`,
+  `RepositoryBuild.kt`, `themeDokka()`, `CatalogsGatingTest` and the workflows.
+- **What the builds do now:** `./gradlew build` also generates the catalog, its POM and its module metadata and runs the
+  module's gating and deterministic sets. The module starts no nested build, so all of it runs in the job
+  `Build (gradlew build)`; it has no Dokka task, so `API docs (Dokka)` is as it was, and `Plugin tests (TestKit)` gains
+  nothing. `publishAllPublicationsToTestRepository` publishes the catalog to `build-catalog/build/test-repo`, beside the
+  other modules' test repositories.
+
+## 3. Adoption
+
+Nothing in this repository moves onto the catalog: the framework's own modules keep taking their versions from
+`gradle/libs.versions.toml` as they do today, and no module applies a plugin by one of the catalog's aliases. No
+library imports the catalog before the first release ([#14][i14]) and its own move, as the parent's
+[section 3](../consequences.md#3-adoption) says. In its move, a library imports the catalog by its coordinates in its
+settings, applies the framework's plugins by alias, and keeps its own catalog for its own dependencies.
+
+## 4. Sibling units
+
+[#3][i3] `repository-build`, [#4][i4] `test-harness`, [#5][i5] `ci`, [#6][i6] `base-plugin`, [#7][i7]
+`jvm-library-plugin`, [#8][i8] `publishing-plugin` and [#9][i9] `publication-checks` have landed, and this unit's seams
+with them are pinned to their code as built in [`plan.md`](plan.md#12-interfaces-with-sibling-units) section 12. What each
+later unit takes from this one:
+
+- **[#11][i11] `markers`:** `buildframework.publication` gives Dokka only to a module with both `java-gradle-plugin` and
+  the Kotlin JVM plugin, so the markers' multiplatform module gets none from it, as before: its own convention applies
+  Dokka, and themes it for a multiplatform module, since `themeDokka()` reads the Kotlin JVM extension. The convention's
+  `VersionCatalog()` and `GradlePlugin(…)` platforms are unchanged. The markers are not in the catalog.
+- **[#12][i12] `acceptance`:** the coordinates `io.github.spartanlaboratories:build-catalog:<version>`, the `.toml` with
+  `toml` packaging in the module's file repository, the three aliases and their accessors, and the three framework plugin
+  ids at the build's version in `[plugins]`, beside the carried tools' five. Its check of the framework's own files finds
+  this module's `.toml`, POM and module metadata, and no jar of any kind. The reader `CatalogToml`, internal to this
+  module's tests, may move to `test-harness` there. The import by coordinates, with Maven Central as the only other
+  repository, is under test there and nowhere here.
+- **[#13][i13] `project-site`:** nothing in the API reference. The README's section on the catalog is the source for a
+  page on it, if the site has one.
+- **[#14][i14] `first-release`:** the catalog published at `1.0.0`, with the three plugins at `1.0.0`, signed, in the one
+  invocation over the framework line's modules; Maven Central meets a `toml` artifact under the namespace for the first
+  time there. The coordinates and the alias names freeze. The README's account of how a library applies the framework
+  builds on this unit's section and keeps its snippet's version.
+
+## 5. Neighbouring issues
+
+- **[#39][i39]**, open: whether the publication convention gives a Kotlin/JVM module that is not a Gradle plugin a
+  publication with Dokka's output as its javadoc jar and a sources jar. A branch of the convention that reacts to the
+  Kotlin plugin would reach `build-catalog`, which applies it for its tests; it leaves out a module that applies
+  `version-catalog`, in either order, or the publication is configured twice and the build fails
+  ([`plan.md`](plan.md#10-risks-and-edge-cases) section 10). The parent design's
+  [section 6.1](../architecture.md#61-the-repository-build-build-logic-root-scripts-the-two-catalog-files) gives the
+  javadoc jar and the sources jar "for a Kotlin module", which [#39][i39] settles.
+- **[#15][i15] and [#16][i16]**, open: the multiplatform library plugin and an umbrella module. A new plugin of the
+  framework line that a library applies by alias is a new alias of the catalog, a feature release: an entry in
+  `build-catalog`'s `catalog` block, in `FrameworkPlugins.IDS` and in the alias-set test.
+- **[#18][i18]**, open: a settings plugin, which would write a library's catalog block, the import of this catalog by its
+  coordinates. As its issue says, a settings plugin cannot be applied through a catalog alias, so it adds none.
+- **[#19][i19]**, open: the Kotlin Gradle plugin's own ABI validation. The catalog publishes the
+  `binary-compatibility-validator` version and plugin aliases, so they stay, unused, until `2.0.0` once the check moves
+  (the parent's [section 8](../consequences.md#8-follow-ups-this-work-leaves), F5).
+- **[#23][i23]**, open: `test-harness` and `acceptance-tests` built by the latest release. The catalog module stays on
+  `build-logic` after the first release, as every module but those two.
+- **[#29][i29]**, open: the system type of each system in `docs/dashboards/systems.json`. `version-catalog` is one of
+  its entries.
+- **[#32][i32], [#33][i33] and [#36][i36]**, open: the machine's signing key on a test publication, the POM's SCM address,
+  and an upload that a Gradle property makes a release. Each reaches this module's publication through the convention, as
+  it reaches the others', and is fixed there; the module's POM test reads neither the SCM entries nor the licence.
+- **[#35][i35]**, open: the gating sets of two plugin modules test no behaviour of their plugin. This module's gating set
+  tests what the module publishes.
+- **[#46][i46]**, open: the plugin-test job's nested builds get HTTP 429 from Maven Central. This module starts no nested
+  build and resolves nothing the other modules do not.
+- **[#17][i17], [#20][i20] to [#22][i22], [#26][i26], [#27][i27], [#34][i34], [#37][i37] and [#38][i38]**, open: none
+  changes what the catalog holds or how it is published.
+
+## 6. The landed units' follow-ups and known gaps
+
+What this unit does with the rows of [#3's file](../3-repository-build/consequences.md), [#4's
+file](../4-test-harness/consequences.md), [#5's file](../5-ci/consequences.md), [#6's
+file](../6-base-plugin/consequences.md), [#7's file](../7-jvm-library-plugin/consequences.md), [#8's
+file](../8-publishing-plugin/consequences.md) and [#9's file](../9-published-output-checks/consequences.md) that concern
+it:
+
+| Row | Here |
+|---|---|
+| #3, [section 4](../3-repository-build/consequences.md#4-sibling-units): the version-catalog platform of `buildframework.publication`; `gradle/libs.versions.toml` as the published catalog's source, the second catalog file never published | Met: the module applies `version-catalog`, which the convention publishes with `VersionCatalog()`; its `catalog` block imports `gradle/libs.versions.toml` alone, and `CatalogContentGatingTest` shows the generated catalog holds that file and the three plugins and nothing else ([`plan.md`](plan.md#54-the-modules-tests) section 5.4) |
+| #4, [section 4](../4-test-harness/consequences.md#4-sibling-units): the report readers, a sample that asks for a resolution report naming a configuration | Not needed: the tests read the module's own generated catalog, POM and module metadata, the last two with the harness's `PomFile` and `ModuleMetadata`, and start no sample |
+| #5, [section 4](../5-ci/consequences.md#4-sibling-units): its tests start no nested build, so they run in the first job | Met: the module declares the gating and deterministic sets alone |
+| #5, follow-up ([section 7](../5-ci/consequences.md#7-follow-ups-this-unit-leaves)): the plugin-test job's time with every module's sets | Not reached: the module adds no set to that job. [#12][i12] measures it |
+| #6, [section 4](../6-base-plugin/consequences.md#4-sibling-units): nothing; `gradle/libs.versions.toml` is unchanged | Holds: the file is unchanged |
+| #6, follow-up ([section 7](../6-base-plugin/consequences.md#7-follow-ups-this-unit-leaves)): R-30's sentence for Gradle's logger | Still open, in the organization's rules. The convention's Dokka line is logged through Gradle's logger, as before, now for a Gradle plugin module alone |
+| #7, [section 4](../7-jvm-library-plugin/consequences.md#4-sibling-units): the alias `build-jvm-library` names this plugin | Met: `CatalogPluginsGatingTest` ties the alias to the id that `build-jvm-library/build.gradle.kts` declares |
+| #8, [section 4](../8-publishing-plugin/consequences.md#4-sibling-units): the alias `build-publishing` names this plugin; the file it publishes names Dokka 2.3.1 | Met: the alias as above, and the generated `[versions]` holds the file's `dokka = "2.3.1"` |
+| #8, follow-up ([section 7](../8-publishing-plugin/consequences.md#7-follow-ups-this-unit-leaves)): whether the publication convention gives a Kotlin/JVM module that is not a Gradle plugin a publication with Dokka's javadoc jar and a sources jar | Still [#39][i39]'s. This unit gives such a module no Dokka, and its answer leaves out a module that applies `version-catalog` (section 5) |
+| #8, follow-up (section 7): whether a module that is not published belongs in the root API reference ([SpartanLaboratories/.github#32][g32]) | Still open, in the organization's rules. Not reached: `build-catalog` is published and renders no API reference, so it joins the aggregate on neither reading |
+| #9, [section 4](../9-published-output-checks/consequences.md#4-sibling-units): nothing; its tests read the catalog's `logback` version | Holds: `gradle/libs.versions.toml` is unchanged |
+
+## 7. Follow-ups this unit leaves
+
+| Follow-up | Where it lands | What it brings |
+|---|---|---|
+| The parent design's [section 5](../architecture.md#5-the-repositorys-layout) says "The catalog has no Kotlin plugin, which the publishing plugin rejects"; the catalog module applies the Kotlin plugin for its tests, and the publishing plugin refuses it for `version-catalog` (`build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/SupportedModule.kt:14`) | A dated correction beside that sentence, with this unit's as-built record | A design that gives the reason the code has for publishing the catalog through the repository's convention |
+| The catalog imported by its coordinates and its aliases applied in a library's `plugins {}` block, with Maven Central as the only other repository | [#12][i12] | The catalog under test as a library meets it |
+| The check of the framework's own files, with the catalog's `.toml`, POM and module metadata, and no jar for it | [#12][i12] | The framework line's files proved from the published form, the catalog's among them |
+| `CatalogToml` moved to `test-harness`, if the acceptance tests read the published catalog with it | [#12][i12] | One reader of the catalog's two forms |
+| The catalog published at `1.0.0`, and the README's account of how a library applies the framework, built on this unit's section | [#14][i14] | A catalog a library can import, and the names it keeps from then on |
+| A publication for a Kotlin/JVM module that is not a Gradle plugin leaves out a module that applies `version-catalog` | [#39][i39] | One publication per module, and the catalog module kept without Dokka |
+| `docs/dashboards/` draws `build-catalog` as planned | The state boards, brought to this unit's code | The module shown as built |
+
+Each follow-up of [`plan.md`](plan.md#13-sequencing-and-follow-ups) section 13 is a row above, but the tests that tie a
+plugin module to the file, which stay with each plugin's unit ([`plan.md`](plan.md#4-non-goals) section 4), and the open
+issues that section 5 takes up.
+
+[i3]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/3
+[i4]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/4
+[i5]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/5
+[i6]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/6
+[i7]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/7
+[i8]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8
+[i9]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/9
+[i10]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/10
+[i11]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/11
+[i12]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12
+[i13]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/13
+[i14]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14
+[i15]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/15
+[i16]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/16
+[i17]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/17
+[i18]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/18
+[i19]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/19
+[i20]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/20
+[i22]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/22
+[i23]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/23
+[i26]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/26
+[i27]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/27
+[i29]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/29
+[i32]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/32
+[i33]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/33
+[i34]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/34
+[i35]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/35
+[i36]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/36
+[i37]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/37
+[i38]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/38
+[i39]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/39
+[i46]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/46
+[g32]: https://github.com/SpartanLaboratories/.github/issues/32

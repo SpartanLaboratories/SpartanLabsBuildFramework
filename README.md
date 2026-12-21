@@ -290,6 +290,50 @@ both; a build that compiles or runs the tests makes neither.
 - **One framework version.** As with the JVM library plugin, a `build-base` of another version fails the build when the
   plugin is applied.
 
+## The version catalog
+
+`build-catalog` is the framework's Gradle version catalog: `io.github.spartanlaboratories:build-catalog:<version>`, a
+`.toml` file with `toml` packaging and no jar. Like the plugins, it is not published yet ([Status](#status)). It holds
+the versions the framework's conventions use, the plugins of the tools the framework carries and three libraries for a
+library's tests, and the framework's three plugins at the framework's own version, so a library takes all of them from
+one pin.
+
+A library imports it in its settings under a name of its own choosing and applies a plugin by its alias:
+
+```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    versionCatalogs {
+        create("spartan") { from("io.github.spartanlaboratories:build-catalog:1.0.0") }
+    }
+}
+
+// build.gradle.kts
+plugins { alias(spartan.plugins.build.jvm.library) }
+```
+
+`1.0.0` is the version of the first release. The repositories a library declares, the root block of a library of several
+modules and the rest of how a library applies the framework are the first release's account.
+
+| Alias | Accessor, for a catalog named `spartan` | What it is |
+|---|---|---|
+| `build-base` | `spartan.plugins.build.base` | [the base plugin](#the-base-plugin), at the framework's version |
+| `build-jvm-library` | `spartan.plugins.build.jvm.library` | [the JVM library plugin](#the-jvm-library-plugin), at the framework's version |
+| `build-publishing` | `spartan.plugins.build.publishing` | [the publishing plugin](#the-publishing-plugin), at the framework's version |
+| `kotlin-jvm` | `spartan.plugins.kotlin.jvm` | the Kotlin JVM plugin |
+| `dokka` | `spartan.plugins.dokka` | Dokka |
+| `detekt` | `spartan.plugins.detekt` | detekt |
+| `binary-compatibility-validator` | `spartan.plugins.binary.compatibility.validator` | the binary-compatibility validator |
+| `vanniktech-maven-publish` | `spartan.plugins.vanniktech.maven.publish` | the Maven publish plugin |
+| `junit-bom` | `spartan.junit.bom` | JUnit's BOM |
+| `kotlin-test-junit5` | `spartan.kotlin.test.junit5` | `kotlin-test` on JUnit 5 |
+| `logback-classic` | `spartan.logback.classic` | logback, for a library's tests |
+| each version's alias, such as `kotlin` | `spartan.versions.kotlin` | the version the conventions use |
+
+From `1.0.0` the coordinates and the alias names are part of the framework's API: an alias removed or renamed is a
+major release, and a new alias a feature release. The versions the entries hold are not promised: they move with the
+framework's releases.
+
 ## Building
 
 Gradle needs a JDK 21 on the machine: the build finds it with Gradle's toolchain detection and never downloads one.
@@ -297,12 +341,13 @@ Gradle needs a JDK 21 on the machine: the build finds it with Gradle's toolchain
     ./gradlew build
 
 builds the repository, runs the gating, component and deterministic tests of `build-base`, `build-jvm-library`,
-`build-publishing` and `test-harness`, and also runs `build-logic`'s tests.
+`build-publishing` and `test-harness` and the gating and deterministic tests of `build-catalog`, and also runs
+`build-logic`'s tests.
 
     ./gradlew dokkaGeneratePublicationHtml
 
 renders the API reference of the published modules into `build/dokka/html`. It has pages for `build-base` and
-`build-publishing`: `build-jvm-library` has no public API.
+`build-publishing`: `build-jvm-library` has no public API, and `build-catalog` has no code to document.
 [`CONTRIBUTING.md`](CONTRIBUTING.md) lists the other commands and how the build is laid out.
 
 ## Testing
