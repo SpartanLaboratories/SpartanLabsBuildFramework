@@ -22,11 +22,13 @@ download.
 | `./gradlew build` | builds every module and runs its checks; the root `check` also runs `build-logic`'s tests |
 | `./gradlew :build-logic:check` | `build-logic`'s own tests: its gating, component and deterministic sets |
 | `./gradlew dokkaGeneratePublicationHtml` | the API reference, aggregated at the root; not part of `check` |
-| `./gradlew apiDump` | writes each plugin module's public API into its `api/` directory; a change to the API comes with its new dump |
+| `./gradlew apiDump` | writes the public API of each plugin module and of `markers-core` into its `api/` directory; a change to the API comes with its new dump |
 | `./gradlew <set>Test` | one test set, for example `componentTest`, in each module that declares it |
-| `./gradlew integrationTest e2eTest nonfunctionalTest` | the sets that start nested builds, in each module that declares one; not on `check`; the first run downloads about 1.3 GB into `build/testkit/home`, needs the network, Maven Central and the Gradle Plugin Portal, and takes five and a half to eleven minutes on a fast connection |
+| `./gradlew integrationTest e2eTest nonfunctionalTest` | the sets that start nested builds, in each module that declares one; not on `check`; the first run downloads about 1.5 GB into `build/testkit/home`, needs the network, Maven Central and the Gradle Plugin Portal, and takes about eleven minutes on a fast connection |
 | `./gradlew :test-harness:test` | the harness's own gating, component and deterministic tests, which `build` also runs |
 | `./gradlew :build-catalog:check` | the catalog module's gating and deterministic tests, with the generation of the catalog, its POM and its module metadata they read |
+| `./gradlew :markers-core:check` | the markers' API check, detekt and their gating and component tests, with the generation of the POMs and module metadata they read |
+| `./gradlew :markers-core-commoncheck:check` | compiles the markers' shared sources for JavaScript, after checking that the directory holds Kotlin sources; `build` runs it too |
 
 The root project has a task for each of the three sets that start nested builds. It runs nothing itself: it keeps the
 set's name valid while no module declares the set. It also takes no test filter, so a filtered run names the module's
@@ -72,9 +74,12 @@ separate concern, applied by id:
 |---|---|---|
 | `buildframework.kotlin-jvm` | an unpublished Kotlin/JVM module, and the catalog module for its tests alone | the Kotlin JVM plugin, the JDK 21 toolchain, the standard library on `implementation` |
 | `buildframework.plugin-module` | a Gradle plugin module | `java-gradle-plugin` and the Kotlin JVM plugin, language and API version 2.4, Java 17 bytecode, explicit API mode, the binary-compatibility validator, which leaves out what the framework's opt-in marker marks, detekt, the standard library as `compileOnly` |
-| `buildframework.test-sets` | any module with tests | the `testSets` extension, one `Test` task per declared set, `test`'s selection, the JUnit dependencies |
+| `buildframework.multiplatform-library` | a Kotlin Multiplatform library | the Kotlin Multiplatform plugin with the JVM target, the JDK 21 toolchain, explicit API mode, language and API version 2.3, Java 11 bytecode and `org.gradle.jvm.version` 11 on the published variants, the markers' standard library 2.3.0 as `api`, the binary-compatibility validator, detekt |
+| `buildframework.markers-line` | a module on the markers line, before `buildframework.publication` | `markersVersion` as the module's version; applied after the publication convention, it fails the build |
+| `buildframework.common-check` | a `<library>-commoncheck` module | the Kotlin Multiplatform plugin with a JavaScript target that compiles `<library>/src/commonMain/kotlin` and runs nothing, the guard `verifySharedSources` before the compilation, the compilation on `check` |
+| `buildframework.test-sets` | any module with tests, after the convention or plugin of its kind | the `testSets` extension, one `Test` task per declared set over the kind's test source set (`test` with `java`, `jvmTest` on a multiplatform module, which also gets a `test` task that runs `jvmTest`), the selection on that source set's test task, the JUnit dependencies; it applies neither `java` nor a Kotlin plugin |
 | `buildframework.nested-build-tests` | a module with a set that starts nested builds | the single-permit lock, the two TestKit system properties and the timeout on `integrationTest`, `e2eTest` and `nonfunctionalTest` |
-| `buildframework.publication` | a published module | the publishing plugin with every choice explicit, signing, the POM, Dokka with the organization's theme on a Gradle plugin module, the `test` repository |
+| `buildframework.publication` | a published module | the publishing plugin with every choice explicit, signing, the POM, Dokka with the organization's theme on a Gradle plugin module and on a multiplatform library, whose root POM depends on its JVM artifact, the `test` repository; a build that publishes only to the `test` repository signs nothing, at any version, whatever key the machine holds (#32) |
 
 A module applies each concern once: the conventions apply no one another, and no two of them add the same thing.
 
@@ -133,6 +138,26 @@ for its tests alone: the module has no main source and no API reference.
 - **Its tests** read its own generated catalog, POM and module metadata, which its script makes inputs of `gatingTest`
   and `test`, and start no nested build.
 
+## A multiplatform library
+
+`markers-core` is the repository's Kotlin Multiplatform library. It applies, in this order,
+`buildframework.markers-line`, `buildframework.multiplatform-library`, `buildframework.test-sets`,
+`buildframework.nested-build-tests` and `buildframework.publication`, and sets the name and the description of its POM.
+
+- **Its version** is `markersVersion` of the root `gradle.properties`, which `buildframework.markers-line` sets before
+  `buildframework.publication` reads the version once.
+- **Its sources** are shared ones, `src/commonMain/kotlin`, compiled for the one target, the JVM.
+- **Its tests** are the JVM target's, in `src/jvmTest/kotlin`, and run on `jvmTest`, which carries the selection of the
+  sets that start no nested build; `./gradlew test` runs them as in every module. A test that uses the harness has it
+  through `kotlin { sourceSets { jvmTest.dependencies { implementation(project(":test-harness")) } } }`.
+- **Its JavaScript check** is the module `markers-core-commoncheck`, which applies `buildframework.common-check` alone
+  and has no sources of its own: it compiles `markers-core/src/commonMain/kotlin` for JavaScript, so the shared sources
+  stay free of JVM-only API while the JVM is the library's one target.
+- **A change to its public API** comes with a new dump, `./gradlew :markers-core:apiDump`, in `markers-core/api/`.
+- **Its two floors** are promises: the classes are Java 11, and a Kotlin 2.2.0 compiler reads them. The test
+  compilation targets the toolchain's Java 21, since the harness's variants are Java 17; the floors hold for the main
+  compilation. Raising either is a major release of the markers line ([Versioning](#versioning)).
+
 ## The test harness
 
 `test-harness` is the repository's TestKit harness. It is never published, and its package is
@@ -144,7 +169,8 @@ for its tests alone: the module has no main source and no API reference.
   repositories at a version).
 - The harness holds no expected value, so a test writes the ids, task names and versions out. A gating test that
   compares a value with this repository's files reads them through `repositoryDirectory` and `catalogVersion`. Both
-  need the system property `buildframework.repository.dir`, which the module's script sets on `gatingTest` and `test`.
+  need the system property `buildframework.repository.dir`, which the module's script sets on `gatingTest` and on the
+  module's test task: `test`, or `jvmTest` in a Kotlin Multiplatform module such as `markers-core`.
 - `inMemoryProject` gives a component test a project with a Gradle user home of the test's own. It does not run in a
   module whose tests bind slf4j to logback, so the harness's test of it is in `build-base`.
 - A module whose tests depend on the harness compiles those tests at Kotlin API version 2.4 or lower: Gradle's own
@@ -167,7 +193,8 @@ for its tests alone: the module has no main source and no API reference.
 
 `gradle/libs.versions.toml` is published: it is the source of the framework's version catalog, so it holds the versions
 the framework's conventions use and nothing else. `gradle/build.versions.toml` holds what only this repository's build
-needs and is never published: the test harness's libraries and the versionless JUnit entries.
+needs and is never published: the test harness's libraries, the versionless JUnit entries and the markers' standard
+library, `markers-kotlin`, which reaches a consumer only as the dependency of the markers' POM and module metadata.
 
 - **The framework's three plugins** are added in code by `build-catalog` and are never written in
   `gradle/libs.versions.toml`. Gradle lets an entry of the file replace the one added in code with only a warning, so a
@@ -177,15 +204,16 @@ needs and is never published: the test harness's libraries and the versionless J
 
 ## Commit scopes
 
-`build`, `ci` and `docs`, `build-base`, `build-catalog`, `build-jvm-library`, `build-publishing`, `test-harness` and
-`build-logic`, and the scopes the other modules add as they arrive.
+`build`, `ci` and `docs`, `build-base`, `build-catalog`, `build-jvm-library`, `build-publishing`, `markers-core`,
+`markers-core-commoncheck`, `test-harness` and `build-logic`, and the scopes the other modules add as they arrive.
 
 ## Versioning
 
 - The framework line is set by `version` in the root `gradle.properties` and is shared by `build-base`,
   `build-jvm-library`, `build-publishing` and `build-catalog`. Its changes are recorded in the root `CHANGELOG.md`.
 - The markers line is set by `markersVersion` in the same file and is shared by `markers-core` alone. Its changes are
-  recorded in `markers-core/CHANGELOG.md`, which arrives with the markers module, and the root `CHANGELOG.md` names each
-  markers release in one line.
+  recorded in `markers-core/CHANGELOG.md`, and the root `CHANGELOG.md` names each markers release in one line.
+- Raising either of the markers' floors, the Java 11 classes or their reading by a Kotlin 2.2.0 compiler, is a major
+  release of the markers line.
 - Every build is `1.0.0-SNAPSHOT` until the framework's first release, which moves both entries to `1.0.0`.
 - A `build:` or `ci:` change moves no version.

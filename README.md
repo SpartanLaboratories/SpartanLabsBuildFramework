@@ -334,6 +334,39 @@ From `1.0.0` the coordinates and the alias names are part of the framework's API
 major release, and a new alias a feature release. The versions the entries hold are not promised: they move with the
 framework's releases.
 
+## The markers
+
+`markers-core` holds the organization's markers: the annotations a library puts on its seams to state their stability
+tier. Its one annotation so far, `@SupportedExtension` in the package `com.spartanlabs.annotation`, marks a seam of the
+Supported Extension tier: an extension point for a likely but non-core need, which consumers may implement or call. A
+declaration that carries it changes incompatibly only in a major release, as Stable Core does, and it needs no opt-in.
+
+The coordinates are `io.github.spartanlaboratories:markers-core:<version>`. It is a Kotlin Multiplatform library with
+one target, the JVM, whose classes are `io.github.spartanlaboratories:markers-core-jvm`: a Gradle build that depends on
+`markers-core` is sent to them by the module metadata, and a Maven build, or any build that reads only the POM, gets them
+through the root POM's one dependency. Like the plugins, it is not published yet ([Status](#status)).
+
+```kotlin
+dependencies {
+    api("io.github.spartanlaboratories:markers-core:1.0.0")
+}
+```
+
+`1.0.0` is the version of the first release. The dependency is `api` because the annotation appears on the library's
+own public API, which its consumers compile against. More targets, JavaScript and Wasm among them, are
+[#20](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/20).
+
+The markers have their own version line, `markersVersion` in `gradle.properties`, and their own changelog,
+[`markers-core/CHANGELOG.md`](markers-core/CHANGELOG.md). What they promise:
+
+- The annotation's name, package, targets and retention, and the coordinates `markers-core` and `markers-core-jvm`, are
+  Stable Core: a change to any of them is a major release of the markers line.
+- The classes run on Java 11: they are Java 11 bytecode, and the JVM variants declare Java 11.
+- A Kotlin 2.2.0 compiler reads them: they are compiled at language and API version 2.3 and depend on `kotlin-stdlib`
+  2.3.0.
+- Raising either floor, the Java release or the oldest Kotlin compiler that reads them, is a major release of the markers
+  line.
+
 ## Building
 
 Gradle needs a JDK 21 on the machine: the build finds it with Gradle's toolchain detection and never downloads one.
@@ -341,13 +374,15 @@ Gradle needs a JDK 21 on the machine: the build finds it with Gradle's toolchain
     ./gradlew build
 
 builds the repository, runs the gating, component and deterministic tests of `build-base`, `build-jvm-library`,
-`build-publishing` and `test-harness` and the gating and deterministic tests of `build-catalog`, and also runs
-`build-logic`'s tests.
+`build-publishing` and `test-harness`, the gating and deterministic tests of `build-catalog` and the gating and
+component tests of `markers-core`, compiles the markers' shared sources for JavaScript in `markers-core-commoncheck`,
+and also runs `build-logic`'s tests.
 
     ./gradlew dokkaGeneratePublicationHtml
 
-renders the API reference of the published modules into `build/dokka/html`. It has pages for `build-base` and
-`build-publishing`: `build-jvm-library` has no public API, and `build-catalog` has no code to document.
+renders the API reference of the published modules into `build/dokka/html`. It has pages for `build-base`,
+`build-publishing` and `markers-core`: `build-jvm-library` has no public API, and `build-catalog` has no code to
+document.
 [`CONTRIBUTING.md`](CONTRIBUTING.md) lists the other commands and how the build is laid out.
 
 ## Testing
@@ -358,8 +393,8 @@ build and read what it produced. It is never published. The tests that start nes
 
     ./gradlew integrationTest e2eTest nonfunctionalTest
 
-runs them. The first run downloads what the nested builds need, about 1.3 GB, into `build/testkit/home`, so it needs the
-network; on a fast connection it takes five and a half to eleven minutes. A nested build runs on the JVM that runs the
+runs them. The first run downloads what the nested builds need, about 1.5 GB, into `build/testkit/home`, so it needs the
+network; on a fast connection it takes about eleven minutes. A nested build runs on the JVM that runs the
 test, which Gradle starts on the JDK 21 toolchain; started from an IDE on another JDK, the test fails with Gradle's "no
 matching toolchains" message.
 
