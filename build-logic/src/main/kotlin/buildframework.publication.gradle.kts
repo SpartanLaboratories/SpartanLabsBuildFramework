@@ -2,6 +2,7 @@
 // 1.1 Spartan Laboratories
 import com.spartanlabs.buildlogic.RepositoryBuild
 import com.spartanlabs.buildlogic.addTestRepository
+import com.spartanlabs.buildlogic.leaveTestPublicationsUnsigned
 import com.spartanlabs.buildlogic.organizationDefaults
 import com.spartanlabs.buildlogic.themeDokka
 //endregion
@@ -17,8 +18,8 @@ import com.vanniktech.maven.publish.VersionCatalog
 // does not depend on the order in which the module's kind plugin and this convention are applied; Maven Central with
 // signing; the organization's POM; the coordinates at the module's group, name and version; Dokka with the
 // organization's theme for a Gradle plugin module written in Kotlin; and the `test` file repository the tests resolve
-// from. Each module sets its own POM name and description. A module on another version line sets `version` before
-// applying this convention.
+// from, whose publications are left unsigned in a build that publishes nowhere else. Each module sets its own POM name
+// and description. A module on another version line sets `version` before applying this convention.
 // A release needs, never committed: the Central credentials and a signing key, as Gradle properties.
 
 plugins {
@@ -62,4 +63,7 @@ plugins.withId("java-gradle-plugin") {
 
 //region test repository
 addTestRepository()
+// After the signing above and the test repository: the rule skips the Sign tasks signAllPublications() made in a build
+// whose publish tasks all end in the test repository's name.
+leaveTestPublicationsUnsigned()
 //endregion

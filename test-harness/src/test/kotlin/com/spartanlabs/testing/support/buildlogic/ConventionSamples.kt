@@ -6,7 +6,7 @@ import com.spartanlabs.testing.support.build.SampleProject
 //endregion
 
 /**
- * The two sample builds that put `build-logic`'s conventions under nested-build test, each the smallest module that has
+ * The five sample builds that put `build-logic`'s conventions under nested-build test, each the smallest module that has
  * the behaviour it shows. A sample is written beside a copy of `build-logic` ([BuildLogicSource]) and includes it, as
  * the repository's own settings do; it holds every file it needs and nothing of the JDK.
  */
@@ -88,6 +88,81 @@ internal object ConventionSamples {
             // Dokka copies both theme files without reading them, so a text placeholder is enough.
             .withFile("docs/dokka/styles/dokka-styles.css", "/* placeholder */\n")
             .withFile("docs/brand/spartan-laboratories-logo.png", "placeholder\n")
+
+    /**
+     * Sample three, a Kotlin Multiplatform library named `sample-library` in the group `sample.conventions`, with the
+     * framework line at `1.0.0-SNAPSHOT` and the markers line at `2.0.0-SNAPSHOT`, which differ so that a publication at
+     * the wrong one shows: it applies `buildframework.markers-line`, `buildframework.multiplatform-library` and
+     * `buildframework.publication`, in that order, and sets its POM's name and description. It holds one documented
+     * interface in its shared sources, `sample.conventions.Greeter`, and the two files the publication's Dokka theme
+     * copies from the root project directory, as placeholders. It has no JavaScript target, so its Gradle properties
+     * need no switch for one.
+     *
+     * @return the sample.
+     */
+    fun multiplatformLibrary(): SampleProject =
+        SampleProject.EMPTY
+            .withFile(SampleProject.SETTINGS_FILE, settings("sample-library"))
+            // The publication convention reads the group and the version once, when it is applied.
+            .withFile(
+                SampleProject.GRADLE_PROPERTIES_FILE,
+                GRADLE_PROPERTIES + "group=sample.conventions\nversion=1.0.0-SNAPSHOT\nmarkersVersion=2.0.0-SNAPSHOT\n",
+            )
+            .withFile(SampleProject.BUILD_SCRIPT_FILE, MULTIPLATFORM_LIBRARY_SCRIPT)
+            .withFile("src/commonMain/kotlin/sample/conventions/Greeter.kt", GREETER_API)
+            // Dokka copies both theme files without reading them, so a text placeholder is enough.
+            .withFile("docs/dokka/styles/dokka-styles.css", "/* placeholder */\n")
+            .withFile("docs/brand/spartan-laboratories-logo.png", "placeholder\n")
+
+    /**
+     * Sample four, two Gradle plugin modules `a` and `b` under a root project `sample-modules`, in the group
+     * `sample.conventions` at `1.0.0-SNAPSHOT`: each applies `buildframework.plugin-module` and
+     * `buildframework.publication` and registers one plugin, `sample.conventions.a` and `sample.conventions.b`, so that
+     * one build can publish each module to a repository of its own. The root project applies no plugin. It holds each
+     * plugin's documented class and, at the root, the two files the publication's Dokka theme copies from the root
+     * project directory, as placeholders.
+     *
+     * @return the sample.
+     */
+    fun publishingModules(): SampleProject =
+        listOf("a", "b").fold(
+            SampleProject.EMPTY
+                .withFile(SampleProject.SETTINGS_FILE, settings("sample-modules") + "include(\"a\", \"b\")\n")
+                // The publication convention reads the group and the version once, when it is applied.
+                .withFile(SampleProject.GRADLE_PROPERTIES_FILE, GRADLE_PROPERTIES + "group=sample.conventions\nversion=1.0.0-SNAPSHOT\n")
+                // Dokka copies both theme files without reading them, so a text placeholder is enough.
+                .withFile("docs/dokka/styles/dokka-styles.css", "/* placeholder */\n")
+                .withFile("docs/brand/spartan-laboratories-logo.png", "placeholder\n"),
+        ) { sample, module ->
+            sample
+                .withFile("$module/${SampleProject.BUILD_SCRIPT_FILE}", publishingModuleScript(module))
+                .withFile("$module/src/main/kotlin/sample/conventions/$module/Plugin${module.uppercase()}.kt", modulePlugin(module))
+        }
+
+    /**
+     * Sample five, the multiplatform library `sample-library` and its check module `sample-library-commoncheck` under a
+     * root project `sample-check`: the library applies `buildframework.markers-line` and
+     * `buildframework.multiplatform-library` and holds one documented interface in its shared sources,
+     * `sample.conventions.Greeter`; the check module applies `buildframework.common-check` alone and has no source of
+     * its own. The root project applies no plugin. Its Gradle properties switch the Kotlin plugin's warning for a
+     * JavaScript target with no environment off, as the repository's do.
+     *
+     * @return the sample.
+     */
+    fun commonCheck(): SampleProject =
+        SampleProject.EMPTY
+            .withFile(
+                SampleProject.SETTINGS_FILE,
+                settings("sample-check") + "include(\"sample-library\", \"sample-library-commoncheck\")\n",
+            )
+            .withFile(
+                SampleProject.GRADLE_PROPERTIES_FILE,
+                GRADLE_PROPERTIES + "group=sample.conventions\nversion=1.0.0-SNAPSHOT\nmarkersVersion=2.0.0-SNAPSHOT\n" +
+                    "kotlin.suppressGradlePluginWarnings=JsEnvironmentNotChosenExplicitly\n",
+            )
+            .withFile("sample-library/${SampleProject.BUILD_SCRIPT_FILE}", CHECKED_LIBRARY_SCRIPT)
+            .withFile("sample-library/src/commonMain/kotlin/sample/conventions/Greeter.kt", GREETER_API)
+            .withFile("sample-library-commoncheck/${SampleProject.BUILD_SCRIPT_FILE}", CHECK_MODULE_SCRIPT)
 
     // The default properties of a sample and the entries of the repository's root gradle.properties that the
     // conventions read.
@@ -203,6 +278,92 @@ internal object ConventionSamples {
             /** Does nothing. */
             override fun apply(target: Project) {
             }
+        }
+        """.trimIndent() + "\n"
+
+    //language=kotlin
+    private val MULTIPLATFORM_LIBRARY_SCRIPT: String = """
+        plugins {
+            id("buildframework.markers-line")
+            id("buildframework.multiplatform-library")
+            id("buildframework.publication")
+        }
+
+        mavenPublishing {
+            pom {
+                name.set("Sample library")
+                description.set("The multiplatform library of the conventions' integration test.")
+            }
+        }
+        """.trimIndent() + "\n"
+
+    // A module of the publishing-modules sample: its one plugin, `sample.conventions.<module>`, and its POM.
+    private fun publishingModuleScript(module: String): String =
+        //language=kotlin
+        """
+        plugins {
+            id("buildframework.plugin-module")
+            id("buildframework.publication")
+        }
+
+        gradlePlugin {
+            plugins {
+                register("$module") {
+                    id = "sample.conventions.$module"
+                    implementationClass = "sample.conventions.$module.Plugin${module.uppercase()}"
+                }
+            }
+        }
+
+        mavenPublishing {
+            pom {
+                name.set("Sample module $module")
+                description.set("A module of the publishing-modules sample.")
+            }
+        }
+        """.trimIndent() + "\n"
+
+    // The plugin class of a module of the publishing-modules sample; applying it does nothing.
+    private fun modulePlugin(module: String): String =
+        //language=kotlin
+        """
+        package sample.conventions.$module
+
+        import org.gradle.api.Plugin
+        import org.gradle.api.Project
+
+        /** A plugin of the publishing-modules sample; applying it does nothing. */
+        public class Plugin${module.uppercase()} : Plugin<Project> {
+            /** Does nothing. */
+            override fun apply(target: Project) {
+            }
+        }
+        """.trimIndent() + "\n"
+
+    //language=kotlin
+    private val CHECKED_LIBRARY_SCRIPT: String = """
+        plugins {
+            id("buildframework.markers-line")
+            id("buildframework.multiplatform-library")
+        }
+        """.trimIndent() + "\n"
+
+    //language=kotlin
+    private val CHECK_MODULE_SCRIPT: String = """
+        plugins {
+            id("buildframework.common-check")
+        }
+        """.trimIndent() + "\n"
+
+    // Explicit API mode is on, and Dokka reports every undocumented declaration and fails on a warning.
+    //language=kotlin
+    private val GREETER_API: String = """
+        package sample.conventions
+
+        /** Greets by name: the shared API of the conventions' multiplatform sample. */
+        public interface Greeter {
+            /** Returns a greeting for [name]. */
+            public fun greet(name: String): String
         }
         """.trimIndent() + "\n"
 }

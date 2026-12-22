@@ -53,6 +53,61 @@ class ConventionSamplesDeterministicTest {
     }
 
     @JUnitTest
+    fun `the multiplatform library sample holds exactly its files`() {
+        assertEquals(
+            setOf(
+                "settings.gradle.kts",
+                "gradle.properties",
+                "build.gradle.kts",
+                "src/commonMain/kotlin/sample/conventions/Greeter.kt",
+                "docs/dokka/styles/dokka-styles.css",
+                "docs/brand/spartan-laboratories-logo.png",
+            ),
+            ConventionSamples.multiplatformLibrary().files.keys,
+        )
+    }
+
+    @JUnitTest
+    fun `the publishing modules sample holds exactly its files and includes both modules`() {
+        val sample = ConventionSamples.publishingModules()
+
+        assertEquals(
+            setOf(
+                "settings.gradle.kts",
+                "gradle.properties",
+                "a/build.gradle.kts",
+                "a/src/main/kotlin/sample/conventions/a/PluginA.kt",
+                "b/build.gradle.kts",
+                "b/src/main/kotlin/sample/conventions/b/PluginB.kt",
+                "docs/dokka/styles/dokka-styles.css",
+                "docs/brand/spartan-laboratories-logo.png",
+            ),
+            sample.files.keys,
+        )
+        assertTrue("include(\"a\", \"b\")\n" in sample.files.getValue("settings.gradle.kts"))
+    }
+
+    @JUnitTest
+    fun `the common-check sample holds exactly its files, includes both modules and switches the warning off`() {
+        val sample = ConventionSamples.commonCheck()
+
+        assertEquals(
+            setOf(
+                "settings.gradle.kts",
+                "gradle.properties",
+                "sample-library/build.gradle.kts",
+                "sample-library/src/commonMain/kotlin/sample/conventions/Greeter.kt",
+                "sample-library-commoncheck/build.gradle.kts",
+            ),
+            sample.files.keys,
+        )
+        assertTrue("include(\"sample-library\", \"sample-library-commoncheck\")\n" in sample.files.getValue("settings.gradle.kts"))
+        assertTrue(
+            "kotlin.suppressGradlePluginWarnings=JsEnvironmentNotChosenExplicitly\n" in sample.files.getValue("gradle.properties"),
+        )
+    }
+
+    @JUnitTest
     fun `the settings name the root project given`() {
         val settings = ConventionSamples.settings("x")
 
@@ -74,7 +129,14 @@ class ConventionSamplesDeterministicTest {
 
     @JUnitTest
     fun `no sample's Gradle properties name a JDK`() {
-        listOf(ConventionSamples.kotlinModule(), ConventionSamples.pluginModule()).forEach { sample ->
+        val samples = listOf(
+            ConventionSamples.kotlinModule(),
+            ConventionSamples.pluginModule(),
+            ConventionSamples.multiplatformLibrary(),
+            ConventionSamples.publishingModules(),
+            ConventionSamples.commonCheck(),
+        )
+        samples.forEach { sample ->
             val properties = sample.files.getValue("gradle.properties")
             listOf("java.home", "toolchain", "installations").forEach { word -> assertFalse(word in properties, properties) }
         }

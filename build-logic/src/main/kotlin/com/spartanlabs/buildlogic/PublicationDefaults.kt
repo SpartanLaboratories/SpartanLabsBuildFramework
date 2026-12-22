@@ -4,8 +4,11 @@ package com.spartanlabs.buildlogic
 import org.gradle.api.Project
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPom
+import org.gradle.api.publish.maven.tasks.AbstractPublishToMaven
 import org.gradle.api.tasks.Delete
+import org.gradle.kotlin.dsl.property
 import org.gradle.kotlin.dsl.register
+import org.gradle.plugins.signing.Sign
 //endregion
 
 //region 3. Utility / Catch-all
@@ -100,10 +103,53 @@ fun Project.addTestRepository() {
         delete(repositoryDirectory)
     }
     // Gradle names these tasks publish<Publication>PublicationToTestRepository and
-    // publishAllPublicationsToTestRepository, after TEST_REPOSITORY_NAME. Matched by name inside configureEach, which
-    // realises no task.
+    // publishAllPublicationsToTestRepository, after TEST_REPOSITORY_NAME, so they end in TEST_REPOSITORY_TASK_SUFFIX.
+    // Matched by name inside configureEach, which realises no task.
     tasks.configureEach {
-        if (name.startsWith("publish") && name.endsWith("ToTestRepository")) dependsOn(deleteTestRepository)
+        if (name.startsWith("publish") && name.endsWith(TEST_REPOSITORY_TASK_SUFFIX)) dependsOn(deleteTestRepository)
     }
     logger.info("buildframework: test repository at {} in {}", repositoryDirectory.get().asFile, path)
 }
+
+/**
+ * Leaves every publication of this module unsigned in a build that publishes it only to the test repository
+ * [RepositoryBuild.TEST_REPOSITORY_NAME], at any version and whatever signing key the machine holds: a test publication
+ * is read back by the tests and never released, so a signature there would only sign it with a key that is not the
+ * test's. A build that publishes the module anywhere else, Maven local or Maven Central, signs every publication as
+ * before, its copies in the test repository included when both are in one build; a build that schedules no publish task
+ * of the module leaves signing as the publishing plugin set it.
+ *
+ * The decision is made once per build, when the task graph is ready, from this module's own publish tasks only, by
+ * [signsFor]: the graph's other projects are not read, which isolated projects forbid. Every `Sign` task of the module
+ * then runs only if the decision is to sign, so a skipped one is reported as skipped and its missing key is never
+ * asked for. Logs at info when signing is left off.
+ *
+ * Applied after the module's signing is configured and its test repository added ([addTestRepository]).
+ */
+fun Project.leaveTestPublicationsUnsigned() {
+    val signs = objects.property<Boolean>().convention(true)
+    val publishTasks = tasks.withType(AbstractPublishToMaven::class.java)
+    gradle.taskGraph.whenReady {
+        signs.set(signsFor(publishTasks.names.filter { hasTask(absoluteProjectPath(it)) }))
+        if (!signs.get()) logger.info("buildframework: signing left off in {}: only the test repository is published to", path)
+    }
+    tasks.withType(Sign::class.java).configureEach {
+        onlyIf("a publication goes to another repository than the test repository") { signs.get() }
+    }
+}
+
+/**
+ * Whether a build that schedules [scheduledPublishTasks] of a module signs its publications: when it schedules none, or
+ * one that publishes elsewhere than the test repository [RepositoryBuild.TEST_REPOSITORY_NAME]. A build that publishes
+ * only to the test repository signs nothing. Reads the names alone.
+ *
+ * @param scheduledPublishTasks the names of the module's publish tasks the build runs.
+ * @return `false` when every name is that of a task publishing to the test repository and there is at least one.
+ */
+internal fun signsFor(scheduledPublishTasks: Collection<String>): Boolean =
+    scheduledPublishTasks.isEmpty() || scheduledPublishTasks.any { !it.endsWith(TEST_REPOSITORY_TASK_SUFFIX) }
+
+// The end of the name of every task that publishes to the test repository, after RepositoryBuild.TEST_REPOSITORY_NAME:
+// publishAllPublicationsToTestRepository and publish<Publication>PublicationToTestRepository.
+private val TEST_REPOSITORY_TASK_SUFFIX: String =
+    "To" + RepositoryBuild.TEST_REPOSITORY_NAME.replaceFirstChar(Char::uppercaseChar) + "Repository"

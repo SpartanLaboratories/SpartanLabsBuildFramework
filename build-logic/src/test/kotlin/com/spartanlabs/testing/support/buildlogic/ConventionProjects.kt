@@ -1,15 +1,14 @@
 package com.spartanlabs.testing.support.buildlogic
 
 //region 2. Intended Function
+import org.gradle.api.Describable
 import org.gradle.api.Project
 import org.gradle.api.Task
 import org.gradle.api.internal.TaskInternal
 import org.gradle.api.internal.project.ProjectInternal
 import org.gradle.api.provider.Provider
-import org.gradle.api.publish.PublishingExtension
-import org.gradle.api.publish.maven.MavenPublication
-import org.gradle.api.publish.maven.internal.publication.MavenPomInternal
 import org.gradle.api.services.BuildService
+import org.gradle.api.specs.CompositeSpec
 //endregion
 
 //region 3. Utility / Catch-all
@@ -69,16 +68,17 @@ internal fun Task.requiresService(service: Provider<out BuildService<*>>): Boole
 internal fun Task.satisfiesOnlyIf(): Boolean = (this as TaskInternal).onlyIf.isSatisfiedBy(this)
 
 /**
- * The POM of this project's Maven publication [publication], readable in full. The one place that reads a POM's
- * licences, developers and SCM, an internal API.
+ * Each of this task's `onlyIf` conditions by its reason, with whether it holds now. The one place that reads a task's
+ * `onlyIf` conditions one by one, an internal API.
  *
- * @param publication the publication's name, for example `pluginMaven`.
- * @return the publication's POM.
- * @throws org.gradle.api.UnknownDomainObjectException if there is no such publication.
+ * @return the reason given with each `onlyIf` condition of the task, mapped to whether that condition holds.
  */
-internal fun Project.pomOf(publication: String): MavenPomInternal =
-    (extensions.getByType(PublishingExtension::class.java).publications.getByName(publication) as MavenPublication).pom
-        as MavenPomInternal
+internal fun Task.onlyIfConditions(): Map<String, Boolean> {
+    val task = this as TaskInternal
+    @Suppress("UNCHECKED_CAST")
+    val specs = (task.onlyIf as CompositeSpec<TaskInternal>).specs
+    return specs.associate { (it as Describable).displayName to it.isSatisfiedBy(task) }
+}
 
 /**
  * The type a task or extension was declared with: Gradle instantiates a generated `_Decorated` subclass, whose superclass
