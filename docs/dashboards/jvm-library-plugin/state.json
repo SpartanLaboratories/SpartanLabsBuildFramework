@@ -1,0 +1,10 @@
+{
+  "slug": "jvm-library-plugin",
+  "version": null,
+  "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"},
+  "lastAmended": {"issue": 8, "title": "The publishing plugin: publication and API documentation", "sha": "0f1217c"},
+  "written": {"sha": "aa4fb16"},
+  "consumers": {"computed": {"sha": "aa4fb16", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-22T19:22:13Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}, {"slug": "version-catalog", "element": "repo.cat", "status": "built", "rel": "Names, at the framework's version"}], "artifact": {"module": "build-jvm-library", "coordinates": "io.github.spartanlaboratories:build-jvm-library", "version": null, "unreleased": true, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "9618110", "found": []}, {"repo": "KotlinBottools", "sha": "3a97b4a", "found": []}, {"repo": "SpartanGraphics", "sha": "d90f9e4", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "3596ad2", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Applies"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "figures": {"computed": {"sha": "aa4fb16", "from": "git"}, "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}},
+  "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}}]
+}
