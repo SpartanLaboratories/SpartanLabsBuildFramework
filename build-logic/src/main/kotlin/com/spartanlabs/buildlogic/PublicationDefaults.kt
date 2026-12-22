@@ -4,6 +4,7 @@ package com.spartanlabs.buildlogic
 import org.gradle.api.Project
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPom
+import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.publish.maven.tasks.AbstractPublishToMaven
 import org.gradle.api.tasks.Delete
 import org.gradle.kotlin.dsl.property
@@ -13,9 +14,12 @@ import org.gradle.plugins.signing.Sign
 
 //region 3. Utility / Catch-all
 // 3.3 Third party
+import groovy.namespace.QName
+import groovy.util.Node
 import org.jetbrains.dokka.gradle.DokkaExtension
 import org.jetbrains.dokka.gradle.engine.plugins.DokkaHtmlPluginParameters
-import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
+import org.jetbrains.kotlin.gradle.dsl.HasConfigurableKotlinCompilerOptions
+import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 //endregion
 
 /**
@@ -53,14 +57,16 @@ fun MavenPom.organizationDefaults() {
  * every source set; every source set links the module's `src` directory to `<repository>/blob/main/<module name>/src`
  * on GitHub; and each source set's language and API version follow the Kotlin compiler options.
  *
- * Requires the Kotlin JVM plugin and Dokka to be applied, and the module's directory to sit directly under the root
- * project directory under the module's name: the source link's address is built from that name.
+ * Requires the Kotlin JVM or multiplatform plugin and Dokka to be applied, and the module's directory to sit directly
+ * under the root project directory under the module's name: the source link's address is built from that name.
  *
- * @throws org.gradle.api.UnknownDomainObjectException if either plugin's extension is missing.
+ * @throws org.gradle.api.UnknownDomainObjectException if the Kotlin plugin's extension or Dokka's is missing.
  */
 fun Project.themeDokka() {
     val root = isolated.rootProject.projectDirectory
-    val compilerOptions = extensions.getByType(KotlinJvmProjectExtension::class.java).compilerOptions
+    // Both Kotlin plugins' extensions have compiler options of their own; the shared supertype has none.
+    val compilerOptions =
+        (extensions.getByType(KotlinProjectExtension::class.java) as HasConfigurableKotlinCompilerOptions<*>).compilerOptions
     val moduleName = name
     val moduleDirectory = layout.projectDirectory
     extensions.getByType(DokkaExtension::class.java).apply {
@@ -80,6 +86,50 @@ fun Project.themeDokka() {
             }
         }
     }
+}
+
+/**
+ * Makes the root POM of a Kotlin Multiplatform library depend on its JVM target's artifact. Kotlin writes the root
+ * publication's POM with the shared sources' `api` dependencies alone, such as the standard library, and none on the
+ * JVM artifact, so a consumer that reads only the POM, a Maven build or a Gradle build that ignores Gradle's module
+ * metadata, would resolve none of the library's classes. After evaluation, when the `jvm` publication has its
+ * coordinates, the `kotlinMultiplatform` publication's POM has every `dependencies` element removed and one dependency
+ * appended: the `jvm` publication's group, artifact and version at scope `compile`. The shared sources' dependencies,
+ * the `api`, `implementation` and `runtimeOnly` ones, reach the consumer through the JVM artifact's own POM. The root
+ * module metadata is left as it is: it already sends a Gradle consumer to the JVM variants. Only the coordinates'
+ * strings are captured, so the POM's generation is safe for the configuration cache. Logs the dependency at info.
+ *
+ * Requires the Kotlin Multiplatform plugin with a JVM target and the Maven publish plugin's base, configured for a
+ * multiplatform library.
+ *
+ * @throws org.gradle.api.UnknownDomainObjectException after evaluation if the `publishing` extension, the `jvm`
+ *   publication or the `kotlinMultiplatform` publication is missing.
+ */
+fun Project.dependOnJvmPublication() {
+    afterEvaluate {
+        val publications = extensions.getByType(PublishingExtension::class.java).publications
+        val jvm = publications.getByName("jvm") as MavenPublication
+        val jvmGroup = jvm.groupId
+        val jvmArtifact = jvm.artifactId
+        val jvmVersion = jvm.version
+        (publications.getByName("kotlinMultiplatform") as MavenPublication).pom.withXml {
+            val root = asNode()
+            root.children().filterIsInstance<Node>().filter { it.localName() == "dependencies" }.forEach { root.remove(it) }
+            root.appendNode("dependencies").appendNode("dependency").apply {
+                appendNode("groupId", jvmGroup)
+                appendNode("artifactId", jvmArtifact)
+                appendNode("version", jvmVersion)
+                appendNode("scope", "compile")
+            }
+        }
+        logger.info("buildframework: root POM of {} depends on {}", path, jvmArtifact)
+    }
+}
+
+// An element's name without its namespace: the POM's elements carry Maven's.
+private fun Node.localName(): String = when (val name = name()) {
+    is QName -> name.localPart
+    else -> name.toString()
 }
 
 /**

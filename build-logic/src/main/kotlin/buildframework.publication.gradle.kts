@@ -2,6 +2,7 @@
 // 1.1 Spartan Laboratories
 import com.spartanlabs.buildlogic.RepositoryBuild
 import com.spartanlabs.buildlogic.addTestRepository
+import com.spartanlabs.buildlogic.dependOnJvmPublication
 import com.spartanlabs.buildlogic.leaveTestPublicationsUnsigned
 import com.spartanlabs.buildlogic.organizationDefaults
 import com.spartanlabs.buildlogic.themeDokka
@@ -10,6 +11,7 @@ import com.spartanlabs.buildlogic.themeDokka
 //region 2. Intended Function
 import com.vanniktech.maven.publish.GradlePlugin
 import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.KotlinMultiplatform
 import com.vanniktech.maven.publish.SourcesJar
 import com.vanniktech.maven.publish.VersionCatalog
 //endregion
@@ -17,9 +19,10 @@ import com.vanniktech.maven.publish.VersionCatalog
 // The convention of a published module: the publishing plugin's base plugin with every choice explicit, so the result
 // does not depend on the order in which the module's kind plugin and this convention are applied; Maven Central with
 // signing; the organization's POM; the coordinates at the module's group, name and version; Dokka with the
-// organization's theme for a Gradle plugin module written in Kotlin; and the `test` file repository the tests resolve
-// from, whose publications are left unsigned in a build that publishes nowhere else. Each module sets its own POM name
-// and description. A module on another version line sets `version` before applying this convention.
+// organization's theme for a Gradle plugin module written in Kotlin and for a Kotlin Multiplatform library, whose root
+// POM depends on its JVM artifact; and the `test` file repository the tests resolve from, whose publications are left
+// unsigned in a build that publishes nowhere else. Each module sets its own POM name and description. A module on
+// another version line sets `version` before applying this convention, as `buildframework.markers-line` does.
 // A release needs, never committed: the Central credentials and a signing key, as Gradle properties.
 
 plugins {
@@ -36,8 +39,8 @@ mavenPublishing {
     pom { organizationDefaults() }
 }
 
-// The platform follows the module's kind plugin, whenever it is applied. A module with neither plugin has no
-// publication.
+// The platform follows the module's kind plugin, whenever it is applied. A module with none of these plugins has
+// no publication.
 plugins.withId("java-gradle-plugin") {
     mavenPublishing.configure(GradlePlugin(JavadocJar.Dokka(RepositoryBuild.DOKKA_PUBLICATION_TASK), SourcesJar.Sources()))
     logger.info("buildframework: publication platform GradlePlugin in {}", path)
@@ -46,12 +49,22 @@ plugins.withId("version-catalog") {
     mavenPublishing.configure(VersionCatalog())
     logger.info("buildframework: publication platform VersionCatalog in {}", path)
 }
+// A multiplatform library renders its own API reference, which is its javadoc jar, so Dokka is applied with the kind.
+// Its root POM is rewritten to depend on the JVM artifact, for a consumer that reads only POMs.
+plugins.withId("org.jetbrains.kotlin.multiplatform") {
+    pluginManager.apply("org.jetbrains.dokka")
+    themeDokka()
+    mavenPublishing.configure(KotlinMultiplatform(JavadocJar.Dokka(RepositoryBuild.DOKKA_PUBLICATION_TASK), SourcesJar.Sources()))
+    dependOnJvmPublication()
+    logger.info("buildframework: publication platform KotlinMultiplatform in {}", path)
+}
 //endregion
 
 //region API documentation
-// A Gradle plugin module renders its own API reference, which is also its javadoc jar. Dokka goes only to a module that
-// applies both java-gradle-plugin and the Kotlin JVM plugin, whichever is applied first: a module that publishes no
-// javadoc jar, such as a catalog module that applies the Kotlin plugin for its tests, renders nothing.
+// A Gradle plugin module renders its own API reference, which is also its javadoc jar. Among the modules with the Kotlin
+// JVM plugin, Dokka goes only to one that applies java-gradle-plugin too, whichever is applied first: a module that
+// publishes no javadoc jar, such as a catalog module that applies the Kotlin plugin for its tests, renders nothing. A
+// multiplatform library gets Dokka with its kind, above.
 plugins.withId("java-gradle-plugin") {
     plugins.withId("org.jetbrains.kotlin.jvm") {
         pluginManager.apply("org.jetbrains.dokka")

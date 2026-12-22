@@ -6,6 +6,9 @@ kotlin-logging = "8.0.7"
 slf4j = "2.0.20"
 kotlinx-serialization = "1.13.0"
 bouncycastle = "1.87"
+# The standard library the markers promise to a consumer: their floor, which moves only in a major release of the
+# markers line.
+markers-kotlin = "2.3.0"
 
 [libraries]
 # Versionless: the JUnit BOM of libs.versions.toml manages both.
@@ -16,3 +19,5 @@ kotlin-logging = { module = "io.github.oshai:kotlin-logging-jvm", version.ref = 
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 bouncycastle-bcpg = { module = "org.bouncycastle:bcpg-jdk18on", version.ref = "bouncycastle" }
+# The markers' standard library, an `api` dependency of their shared sources.
+markers-kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "markers-kotlin" }

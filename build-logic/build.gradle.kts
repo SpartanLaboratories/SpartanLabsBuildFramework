@@ -17,6 +17,8 @@ fun Provider<PluginDependency>.marker(): Provider<String> =
     map { plugin -> "${plugin.pluginId}:${plugin.pluginId}.gradle.plugin:${plugin.version.requiredVersion}" }
 
 dependencies {
+    // The Kotlin plugin's artifact declares both ids, so this marker also puts org.jetbrains.kotlin.multiplatform on
+    // the classpath.
     implementation(libs.plugins.kotlin.jvm.marker())
     implementation(libs.plugins.dokka.marker())
     implementation(libs.plugins.detekt.marker())
@@ -90,6 +92,7 @@ val generateBuildVersions = tasks.register<GenerateBuildVersions>("generateBuild
     constants.put("JUNIT_JUPITER", buildLibs.junit.jupiter.notation())
     constants.put("KOTLIN_TEST_JUNIT5", libs.kotlin.test.junit5.notation())
     constants.put("JUNIT_PLATFORM_LAUNCHER", buildLibs.junit.platform.launcher.notation())
+    constants.put("MARKERS_KOTLIN_STDLIB", buildLibs.markers.kotlin.stdlib.notation())
     outputDirectory = layout.buildDirectory.dir("generated/buildVersions/kotlin")
 }
 
@@ -118,6 +121,7 @@ fun Test.readsRepositoryFiles() {
     inputs.files(
         "../gradle/libs.versions.toml", "../gradle/build.versions.toml", "../gradle.properties",
         "../settings.gradle.kts", "../build.gradle.kts", "settings.gradle.kts", "build.gradle.kts",
+        "../markers-core-commoncheck/build.gradle.kts",
         "../gradle/wrapper/gradle-wrapper.properties", "../.gitignore", "../.gitattributes",
         fileTree("src/main/kotlin") { include("*.gradle.kts") },
         fileTree("../docs/brand"),
@@ -151,7 +155,8 @@ registerBuildLogicTestSetTask(
 )
 registerBuildLogicTestSetTask(
     "deterministic",
-    "Deterministic - pure checks of the test sets, their selection and the catalog helpers.",
+    "Deterministic - pure checks of the test sets, their selection, the catalog helpers and the publication " +
+        "convention's signing decision.",
 )
 
 // `test` runs the three sets and is on `check`. It fails on an empty run too.
