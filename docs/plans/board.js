@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-22T17:00:57Z",
+  "generated": "2026-12-22T19:23:05Z",
   "asOf": "2026-12-22",
   "tree": {
-    "ref": "feat/issue-11-markers",
-    "sha": "787c617"
+    "ref": "main",
+    "sha": "aa4fb16"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -19,7 +19,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "slot": 1,
       "top": "Repository build",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/repository-build/index.html"
     },
     {
       "slug": "test-harness",
@@ -27,7 +27,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "slot": 8,
       "top": "Test harness",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/test-harness/index.html"
     },
     {
       "slug": "continuous-integration",
@@ -35,7 +35,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "slot": 10,
       "top": "Continuous integration",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/continuous-integration/index.html"
     },
     {
       "slug": "base-plugin",
@@ -43,7 +43,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "slot": 3,
       "top": "Base plugin",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/base-plugin/index.html"
     },
     {
       "slug": "jvm-library-plugin",
@@ -51,7 +51,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "slot": 4,
       "top": "JVM library plugin",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/jvm-library-plugin/index.html"
     },
     {
       "slug": "publishing-plugin",
@@ -59,7 +59,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "slot": 5,
       "top": "Publishing plugin",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/publishing-plugin/index.html"
     },
     {
       "slug": "published-output-checks",
@@ -67,7 +67,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "slot": 6,
       "top": "Published-output checks",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/published-output-checks/index.html"
     },
     {
       "slug": "version-catalog",
@@ -75,7 +75,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "slot": 2,
       "top": "Version catalog",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/version-catalog/index.html"
     },
     {
       "slug": "markers",
@@ -83,7 +83,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "slot": 7,
       "top": "Markers",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/markers/index.html"
     },
     {
       "slug": "acceptance-tests",
@@ -260,7 +260,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 11,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T18:58:44Z",
           "hold": "enables"
         },
         {
@@ -558,7 +560,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 11,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T18:58:44Z",
           "hold": "enables"
         },
         {
@@ -2958,7 +2962,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 11,
       "title": "The markers module",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 1,
       "waitsOn": [
@@ -2983,7 +2988,7 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 14,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-jvm-build-framework/11-markers/dashboard.html",
@@ -2991,9 +2996,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": "feat/issue-11-markers",
       "system": "markers",
       "step": "document",
-      "detail": "Document: 5 of 7 stages done; State boards current.",
+      "detail": "Document: 7 of 7 stages done; every stage done.",
       "since": "2026-12-22T15:31:13Z",
-      "updated": "2026-12-22T16:53:52Z",
+      "updated": "2026-12-22T17:09:12Z",
       "qa": [
         {
           "pass": 1,
@@ -3501,8 +3506,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 11,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T18:58:44Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -3988,7 +3995,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 11,
           "title": "The markers module",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 12,
@@ -4014,7 +4022,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
       "labels": [],
       "created": "2026-12-20",
-      "system": null
+      "system": "continuous-integration"
     },
     {
       "issue": 39,
@@ -4049,7 +4057,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "title": "The gating sets of build-base and build-jvm-library test no behaviour of their plugin",
       "labels": [],
       "created": "2026-12-15",
-      "system": null
+      "system": "base-plugin"
     },
     {
       "issue": 34,
@@ -4066,18 +4074,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "system": "repository-build"
     },
     {
-      "issue": 32,
-      "title": "A test publication is signed with the machine's own signing key",
-      "labels": [],
-      "created": "2026-12-14",
-      "system": "repository-build"
-    },
-    {
       "issue": 29,
       "title": "Record the system type and adoption state of each system",
       "labels": [],
       "created": "2026-12-13",
-      "system": null
+      "system": null,
+      "unassigned": true
     },
     {
       "issue": 27,
@@ -4098,63 +4100,66 @@ window.dashboardLive&&window.dashboardLive("board",
       "title": "test-harness and acceptance-tests built by the latest release",
       "labels": [],
       "created": "2026-12-07",
-      "system": null
+      "system": "test-harness"
     },
     {
       "issue": 22,
       "title": "The organization's Dokka theme shipped with the framework",
       "labels": [],
       "created": "2026-12-07",
-      "system": null
+      "system": "publishing-plugin"
     },
     {
       "issue": 21,
       "title": "Values shared by a library's modules",
       "labels": [],
       "created": "2026-12-07",
-      "system": null
+      "system": "base-plugin"
     },
     {
       "issue": 20,
       "title": "JavaScript and Wasm targets for the markers",
       "labels": [],
       "created": "2026-12-07",
-      "system": null
+      "system": "markers"
     },
     {
       "issue": 19,
       "title": "The Kotlin Gradle plugin's own ABI validation",
       "labels": [],
       "created": "2026-12-07",
-      "system": null
+      "system": "jvm-library-plugin"
     },
     {
       "issue": 18,
       "title": "A settings plugin",
       "labels": [],
       "created": "2026-12-07",
-      "system": null
+      "system": null,
+      "unassigned": true
     },
     {
       "issue": 17,
       "title": "The root of a multi-module library",
       "labels": [],
       "created": "2026-12-07",
-      "system": null
+      "system": null,
+      "unassigned": true
     },
     {
       "issue": 16,
       "title": "An umbrella module that bundles the plugins",
       "labels": [],
       "created": "2026-12-07",
-      "system": null
+      "system": null,
+      "unassigned": true
     },
     {
       "issue": 15,
       "title": "The multiplatform library plugin",
       "labels": [],
       "created": "2026-12-07",
-      "system": null
+      "system": "base-plugin"
     }
   ]
 }
