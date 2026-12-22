@@ -27,7 +27,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Plugin Portal and resolve from Maven Central alone, failing on a project repository; the root script's `check` runs
  * build-logic's, its Dokka aggregate has each published module with an API reference, the repository's name, no module
  * version, `failOnWarning`, the organization's theme and footer, and it has a task for each test set that starts nested
- * builds; the root settings import `buildLibs`, and build-logic's both catalog files;
+ * builds; the root settings import `buildLibs`, and build-logic's both catalog files; the script of
+ * `markers-core-commoncheck` applies `buildframework.common-check`, which is all that compiles the markers for JavaScript;
  * `.gitignore` keeps the `build` directories under `src/main` and `src/test`; `.gitattributes` keeps `gradlew` at LF,
  * batch files at CRLF and the jar binary.
  */
@@ -52,6 +53,13 @@ class RootBuildFilesGatingTest {
     }
 
     @JUnitTest
+    fun `both version lines are 1_0_0-SNAPSHOT until the first release`() {
+        val properties = properties("gradle.properties")
+
+        listOf("version", "markersVersion").forEach { key -> assertEquals("1.0.0-SNAPSHOT", properties.getProperty(key), key) }
+    }
+
+    @JUnitTest
     fun `gradle properties sets the build's switches`() {
         val properties = properties("gradle.properties")
 
@@ -60,6 +68,7 @@ class RootBuildFilesGatingTest {
         assertEquals("false", properties.getProperty("org.gradle.java.installations.auto-download"))
         assertEquals("V2Enabled", properties.getProperty("org.jetbrains.dokka.experimental.gradle.pluginMode"))
         assertEquals("true", properties.getProperty("org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn"))
+        assertEquals("JsEnvironmentNotChosenExplicitly", properties.getProperty("kotlin.suppressGradlePluginWarnings"))
     }
 
     @JUnitTest
@@ -98,7 +107,10 @@ class RootBuildFilesGatingTest {
         val settings = readRepositoryFile("settings.gradle.kts")
 
         assertEquals(
-            listOf("build-base", "build-catalog", "build-jvm-library", "build-publishing", "test-harness"),
+            listOf(
+                "build-base", "build-catalog", "build-jvm-library", "build-publishing", "markers-core", "markers-core-commoncheck",
+                "test-harness",
+            ),
             // The parenthesis follows `include` at once, so an includeBuild(...) is not a match.
             //language=RegExp
             Regex("""include\("([^"]+)"\)""").findAll(settings).map { it.groupValues[1] }.toList(),
@@ -189,11 +201,23 @@ class RootBuildFilesGatingTest {
     @JUnitTest
     fun `the root Dokka aggregate has each published module with an API reference`() {
         assertEquals(
-            listOf(":build-base", ":build-jvm-library", ":build-publishing"),
+            listOf(":build-base", ":build-jvm-library", ":build-publishing", ":markers-core"),
             //language=RegExp
             Regex("""dokka\(project\("([^"]+)"\)\)""").findAll(readRepositoryFile("build.gradle.kts"))
                 .map { it.groupValues[1] }.toList(),
         )
+    }
+    //endregion
+
+    //region the markers' check module
+    @JUnitTest
+    fun `markers-core-commoncheck applies buildframework common-check alone`() {
+        val script = readRepositoryFile("markers-core-commoncheck/build.gradle.kts").lines().map(String::trim)
+        // The lines of the plugins block, up to its closing brace, without the blank ones and the comments.
+        val applied = script.dropWhile { it != "plugins {" }.drop(1).takeWhile { it != "}" }
+            .filterNot { it.isEmpty() || it.startsWith("//") }
+
+        assertEquals(listOf("""id("buildframework.common-check")"""), applied)
     }
     //endregion
 
