@@ -26,10 +26,9 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Non-functional tests - Gradle's isolated projects over `build-logic`'s conventions, each build run with
  * `-Dorg.gradle.unsafe.isolated-projects=true`: the Gradle plugin module and the multiplatform library publish to their
- * `test` repository; the check module of the multiplatform library with its check module runs `check`; and of the two
- * publishing modules, which hold a signing key, `:a` is published to its `test` repository and `:b` to Maven local in
- * one build, which signs nothing of `:a` and all of `:b`. Every build succeeds and reports no configuration-cache
- * problem.
+ * `test` repository; the JavaScript check module, built beside its library, runs `check`; and of the two publishing
+ * modules, which hold a signing key, `:a` is published to its `test` repository and `:b` to Maven local in one build,
+ * which signs nothing of `:a` and all of `:b`. Every build succeeds and reports no configuration-cache problem.
  *
  * Each sample reaches the conventions through an included copy of `build-logic`, in a workspace of its own. All four
  * runs happen before the methods.
@@ -55,6 +54,7 @@ class IsolatedProjectsNonFunctionalTest {
             .withGradleProperty("signingInMemoryKey", ThrowawayPgpKey.asPropertyValue(key))
             .withGradleProperty("signingInMemoryKeyPassword", PASSPHRASE)
         publishingModules = buildSample("is", modules, ":a:publishAllPublicationsToTestRepository", ":b:publishToMavenLocal", "-Pversion=2.0.0") {
+            // Makes publishToMavenLocal write to a directory of the workspace, never to the user's own ~/.m2/repository.
             "-Dmaven.repo.local=${it.resolve("m2")}"
         }
     }

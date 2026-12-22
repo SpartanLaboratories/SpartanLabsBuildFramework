@@ -66,6 +66,7 @@ class MarkersPublicationGatingTest {
     @JUnitTest
     fun `the JVM module's API, runtime and sources variants declare Java 11`() {
         val metadata = PublishedMarkers.moduleMetadata(PublishedMarkers.JVM)
+        // Kotlin publishes a copy of each of the target's variants, named after it with the suffix -published.
         val variants = listOf("jvmApiElements", "jvmRuntimeElements", "jvmSourcesElements").map { "$it-published" }
 
         variants.forEach { variant ->
@@ -77,6 +78,7 @@ class MarkersPublicationGatingTest {
     fun `the JVM module depends on nothing but the standard library 2_3_0`() {
         val metadata = PublishedMarkers.moduleMetadata(PublishedMarkers.JVM)
 
+        // The published copies of the variants, which Kotlin names with the suffix -published.
         listOf("jvmApiElements-published", "jvmRuntimeElements-published").forEach { variant ->
             assertEquals(
                 listOf("org.jetbrains.kotlin:kotlin-stdlib:2.3.0"),
@@ -98,6 +100,7 @@ class MarkersPublicationGatingTest {
         val jvm = "$group:markers-core-jvm:${PublishedMarkers.markersVersion()}"
 
         assertEquals(
+            // The published copies of the variants, which Kotlin names with the suffix -published.
             listOf("jvmApiElements", "jvmRuntimeElements", "jvmSourcesElements").associate { "$it-published" to jvm },
             availableAt,
         )

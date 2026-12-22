@@ -76,7 +76,9 @@ class ResolutionReportNonFunctionalTest {
             "report",
             "",
             mapOf(
+                //language=kotlin
                 "api" to "plugins {\n    `java-library`\n}\n",
+                //language=kotlin
                 "app" to "plugins {\n    java\n}\n\ndependencies {\n    implementation(project(\":api\"))\n}\n",
             ),
         ).withResolutionReport(listOf("runtimeClasspath"), buildScript = "app/build.gradle.kts")

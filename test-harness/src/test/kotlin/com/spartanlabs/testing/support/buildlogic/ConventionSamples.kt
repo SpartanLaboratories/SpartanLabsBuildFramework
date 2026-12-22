@@ -12,11 +12,11 @@ import com.spartanlabs.testing.support.build.SampleProject
  */
 internal object ConventionSamples {
 
+    //region settings
     /**
      * The settings of a sample: the repository's root settings in small, with the copy of `build-logic` included, Maven
      * Central alone for plugins and dependencies, a build that fails on a project repository, and the catalog
-     * `buildLibs`. It is written out here, not rendered from a plugin source: the conventions come from an included
-     * build, and a settings text that mirrors the root's is the point of the sample.
+     * `buildLibs`.
      *
      * @param rootProjectName the root project's name, written into the text as it is given.
      * @return the settings text.
@@ -39,7 +39,9 @@ internal object ConventionSamples {
 
         rootProject.name = "$rootProjectName"
         """.trimIndent() + "\n"
+    //endregion
 
+    //region samples
     /**
      * Sample one, an unpublished Kotlin module named `kotlin-module`: it applies `buildframework.kotlin-jvm`,
      * `buildframework.test-sets` and `buildframework.nested-build-tests` and declares the integration and nonfunctional
@@ -82,6 +84,7 @@ internal object ConventionSamples {
         SampleProject.EMPTY
             .withFile(SampleProject.SETTINGS_FILE, settings("sample-plugin"))
             // The publication convention reads the group and the version once, when it is applied.
+            //language=Properties
             .withFile(SampleProject.GRADLE_PROPERTIES_FILE, GRADLE_PROPERTIES + "group=sample.conventions\nversion=1.0.0-SNAPSHOT\n")
             .withFile(SampleProject.BUILD_SCRIPT_FILE, PLUGIN_MODULE_SCRIPT)
             .withFile("src/main/kotlin/sample/conventions/GreeterPlugin.kt", GREETER_PLUGIN)
@@ -106,6 +109,7 @@ internal object ConventionSamples {
             // The publication convention reads the group and the version once, when it is applied.
             .withFile(
                 SampleProject.GRADLE_PROPERTIES_FILE,
+                //language=Properties
                 GRADLE_PROPERTIES + "group=sample.conventions\nversion=1.0.0-SNAPSHOT\nmarkersVersion=2.0.0-SNAPSHOT\n",
             )
             .withFile(SampleProject.BUILD_SCRIPT_FILE, MULTIPLATFORM_LIBRARY_SCRIPT)
@@ -127,8 +131,10 @@ internal object ConventionSamples {
     fun publishingModules(): SampleProject =
         listOf("a", "b").fold(
             SampleProject.EMPTY
+                //language=kotlin
                 .withFile(SampleProject.SETTINGS_FILE, settings("sample-modules") + "include(\"a\", \"b\")\n")
                 // The publication convention reads the group and the version once, when it is applied.
+                //language=Properties
                 .withFile(SampleProject.GRADLE_PROPERTIES_FILE, GRADLE_PROPERTIES + "group=sample.conventions\nversion=1.0.0-SNAPSHOT\n")
                 // Dokka copies both theme files without reading them, so a text placeholder is enough.
                 .withFile("docs/dokka/styles/dokka-styles.css", "/* placeholder */\n")
@@ -153,17 +159,21 @@ internal object ConventionSamples {
         SampleProject.EMPTY
             .withFile(
                 SampleProject.SETTINGS_FILE,
+                //language=kotlin
                 settings("sample-check") + "include(\"sample-library\", \"sample-library-commoncheck\")\n",
             )
             .withFile(
                 SampleProject.GRADLE_PROPERTIES_FILE,
+                //language=Properties
                 GRADLE_PROPERTIES + "group=sample.conventions\nversion=1.0.0-SNAPSHOT\nmarkersVersion=2.0.0-SNAPSHOT\n" +
                     "kotlin.suppressGradlePluginWarnings=JsEnvironmentNotChosenExplicitly\n",
             )
             .withFile("sample-library/${SampleProject.BUILD_SCRIPT_FILE}", CHECKED_LIBRARY_SCRIPT)
             .withFile("sample-library/src/commonMain/kotlin/sample/conventions/Greeter.kt", GREETER_API)
             .withFile("sample-library-commoncheck/${SampleProject.BUILD_SCRIPT_FILE}", CHECK_MODULE_SCRIPT)
+    //endregion
 
+    //region Gradle properties, scripts and sources
     // The default properties of a sample and the entries of the repository's root gradle.properties that the
     // conventions read.
     private const val GRADLE_PROPERTIES: String =
@@ -366,4 +376,5 @@ internal object ConventionSamples {
             public fun greet(name: String): String
         }
         """.trimIndent() + "\n"
+    //endregion
 }

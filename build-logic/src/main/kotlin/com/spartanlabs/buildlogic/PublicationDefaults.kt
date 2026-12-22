@@ -22,6 +22,7 @@ import org.jetbrains.kotlin.gradle.dsl.HasConfigurableKotlinCompilerOptions
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 //endregion
 
+//region the organization's POM entries
 /**
  * Sets the organization's POM entries on this POM: the repository's URL, the inception year 2026, the Apache 2.0
  * licence, the developer `SpaSinghOut` and the SCM entries. Each module sets its own `name` and `description`.
@@ -49,7 +50,9 @@ fun MavenPom.organizationDefaults() {
         developerConnection.set("scm:git:ssh://git@github.com/SpartanLaboratories/SpartanLabsBuildFramework.git")
     }
 }
+//endregion
 
+//region the API reference
 /**
  * Configures this Kotlin module's Dokka extension: the organization's stylesheet and logo, read from the root project
  * directory, and its footer, [RepositoryBuild.DOKKA_FOOTER] (each module renders its own pages, so the theme is applied
@@ -87,7 +90,9 @@ fun Project.themeDokka() {
         }
     }
 }
+//endregion
 
+//region the root POM of a multiplatform library
 /**
  * Makes the root POM of a Kotlin Multiplatform library depend on its JVM target's artifact. Kotlin writes the root
  * publication's POM with the shared sources' `api` dependencies alone, such as the standard library, and none on the
@@ -96,8 +101,8 @@ fun Project.themeDokka() {
  * coordinates, the `kotlinMultiplatform` publication's POM has every `dependencies` element removed and one dependency
  * appended: the `jvm` publication's group, artifact and version at scope `compile`. The shared sources' dependencies,
  * the `api`, `implementation` and `runtimeOnly` ones, reach the consumer through the JVM artifact's own POM. The root
- * module metadata is left as it is: it already sends a Gradle consumer to the JVM variants. Only the coordinates'
- * strings are captured, so the POM's generation is safe for the configuration cache. Logs the dependency at info.
+ * module metadata is left as it is: it already sends a Gradle consumer to the JVM variants. Safe for the
+ * configuration cache. Logs the dependency at info.
  *
  * Requires the Kotlin Multiplatform plugin with a JVM target and the Maven publish plugin's base, configured for a
  * multiplatform library.
@@ -109,6 +114,7 @@ fun Project.dependOnJvmPublication() {
     afterEvaluate {
         val publications = extensions.getByType(PublishingExtension::class.java).publications
         val jvm = publications.getByName("jvm") as MavenPublication
+        // The POM's action captures only these strings, never the publication, which the configuration cache cannot store.
         val jvmGroup = jvm.groupId
         val jvmArtifact = jvm.artifactId
         val jvmVersion = jvm.version
@@ -131,7 +137,9 @@ private fun Node.localName(): String = when (val name = name()) {
     is QName -> name.localPart
     else -> name.toString()
 }
+//endregion
 
+//region the test repository
 /**
  * Adds the file repository [RepositoryBuild.TEST_REPOSITORY_NAME] at this module's `build/test-repo`, which makes Gradle
  * register `publishAllPublicationsToTestRepository`, and a `Delete` task `deleteTestRepository` that every publish task
@@ -160,7 +168,9 @@ fun Project.addTestRepository() {
     }
     logger.info("buildframework: test repository at {} in {}", repositoryDirectory.get().asFile, path)
 }
+//endregion
 
+//region signing
 /**
  * Leaves every publication of this module unsigned in a build that publishes it only to the test repository
  * [RepositoryBuild.TEST_REPOSITORY_NAME], at any version and whatever signing key the machine holds: a test publication
@@ -169,10 +179,11 @@ fun Project.addTestRepository() {
  * before, its copies in the test repository included when both are in one build; a build that schedules no publish task
  * of the module leaves signing as the publishing plugin set it.
  *
- * The decision is made once per build, when the task graph is ready, from this module's own publish tasks only, by
- * [signsFor]: the graph's other projects are not read, which isolated projects forbid. Every `Sign` task of the module
- * then runs only if the decision is to sign, so a skipped one is reported as skipped and its missing key is never
- * asked for. Logs at info when signing is left off.
+ * Only this module's own publish tasks count. A `Sign` task left out for this reason is reported as skipped, and a key it
+ * misses is never asked for. Logs at info when signing is left off.
+ *
+ * Security-sensitive: this decides whether an artifact is signed. Only a build that publishes the
+ * module to the test repository alone leaves signing off; every other case falls to signing.
  *
  * Applied after the module's signing is configured and its test repository added ([addTestRepository]).
  */
@@ -180,6 +191,8 @@ fun Project.leaveTestPublicationsUnsigned() {
     val signs = objects.property<Boolean>().convention(true)
     val publishTasks = tasks.withType(AbstractPublishToMaven::class.java)
     gradle.taskGraph.whenReady {
+        // Once per build, when the graph is ready. The names are this module's own: the graph's tasks of other projects
+        // are not read, which isolated projects forbid.
         signs.set(signsFor(publishTasks.names.filter { hasTask(absoluteProjectPath(it)) }))
         if (!signs.get()) logger.info("buildframework: signing left off in {}: only the test repository is published to", path)
     }
@@ -193,6 +206,9 @@ fun Project.leaveTestPublicationsUnsigned() {
  * one that publishes elsewhere than the test repository [RepositoryBuild.TEST_REPOSITORY_NAME]. A build that publishes
  * only to the test repository signs nothing. Reads the names alone.
  *
+ * Security-sensitive: this is the decision whether an artifact is signed, and every case but the test repository alone
+ * falls to signing.
+ *
  * @param scheduledPublishTasks the names of the module's publish tasks the build runs.
  * @return `false` when every name is that of a task publishing to the test repository and there is at least one.
  */
@@ -203,3 +219,4 @@ internal fun signsFor(scheduledPublishTasks: Collection<String>): Boolean =
 // publishAllPublicationsToTestRepository and publish<Publication>PublicationToTestRepository.
 private val TEST_REPOSITORY_TASK_SUFFIX: String =
     "To" + RepositoryBuild.TEST_REPOSITORY_NAME.replaceFirstChar(Char::uppercaseChar) + "Repository"
+//endregion

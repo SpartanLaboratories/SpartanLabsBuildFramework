@@ -50,6 +50,7 @@ class ConventionsApplyGatingTest {
 
     private fun project(): Project {
         gradleUserHome.resolve("gradle.properties").writeText(
+            //language=Properties
             "markersVersion=2.0.0-SNAPSHOT\nkotlin.suppressGradlePluginWarnings=JsEnvironmentNotChosenExplicitly\n",
         )
         return conventionProject(projectDir, gradleUserHome)

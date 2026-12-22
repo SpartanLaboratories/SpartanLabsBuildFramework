@@ -62,6 +62,7 @@ class TestSetsMultiplatformConventionComponentTest {
 
     private fun Project.jvmTestSourceSet() = extensions.getByType(SourceSetContainer::class.java).getByName("jvmTest")
 
+    //region declaring a set
     @JUnitTest
     fun `a declared set's task runs the JVM target's test classes, with the convention first or last`() {
         listOf(true, false).forEach { conventionFirst ->
@@ -76,7 +77,9 @@ class TestSetsMultiplatformConventionComponentTest {
             assertEquals(setOf("com.spartanlabs.testing.component.*"), task.filter.includePatterns, "conventionFirst = $conventionFirst")
         }
     }
+    //endregion
 
+    //region the selection of jvmTest
     @JUnitTest
     fun `jvmTest carries the selection of the declared sets that start no nested build`() {
         listOf(true, false).forEach { conventionFirst ->
@@ -114,7 +117,9 @@ class TestSetsMultiplatformConventionComponentTest {
             }
         }
     }
+    //endregion
 
+    //region dependencies, test and check
     @JUnitTest
     fun `the JVM target's test configurations get the JUnit dependencies`() {
         listOf(true, false).forEach { conventionFirst ->
@@ -175,7 +180,9 @@ class TestSetsMultiplatformConventionComponentTest {
             assertTrue(dependencies.none { it in setTaskNames }, "conventionFirst = $conventionFirst: $dependencies")
         }
     }
+    //endregion
 
+    //region failed declarations
     // A subproject `:module` with `buildframework.test-sets` alone, so the failure names a path of its own.
     private fun moduleWithoutKind(): Project {
         val root = conventionProject(projectDir, gradleUserHome, name = "root")
@@ -205,4 +212,5 @@ class TestSetsMultiplatformConventionComponentTest {
 
         assertEquals("Test set 'component' is declared more than once.", failure.message)
     }
+    //endregion
 }

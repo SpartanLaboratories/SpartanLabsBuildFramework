@@ -51,19 +51,21 @@ internal object MarkersConsumers {
             .withConsumer(POM_ONLY, script(repository, version, POM_ONLY_SOURCES))
 
     /**
-     * Whether the class [className] of [jar] names [type], searched in the class file's text: an annotation of binary
-     * retention is in the class file's constant pool, though reflection does not show it.
+     * Whether the class file [className] of [jar] names [type], as it does when the class carries an annotation of that
+     * type, even one that reflection does not show.
      *
      * @param jar the consumer's jar.
      * @param className the class's entry name, for example `sample/Echo.class`.
      * @param type the type's internal name, for example `com/spartanlabs/annotation/SupportedExtension`.
-     * @return whether the class file's text holds [type].
+     * @return whether the class file names [type].
      * @throws java.io.IOException if the jar cannot be read.
      * @throws IllegalStateException if the jar holds no entry [className].
      */
     fun classFileNames(jar: Path, className: String, type: String): Boolean =
         ZipFile(jar.toFile()).use { zip ->
             val entry = checkNotNull(zip.getEntry(className)) { "$jar holds no $className" }
+            // An annotation of binary retention is in the class file's constant pool. ISO-8859-1 maps each byte to one
+            // character, so any class file reads as text, its ASCII names unchanged.
             type in zip.getInputStream(entry).use { String(it.readBytes(), Charsets.ISO_8859_1) }
         }
 
@@ -86,6 +88,7 @@ internal object MarkersConsumers {
         """plugins { id("org.jetbrains.kotlin.jvm") version "$KOTLIN" apply false }""" + "\n"
 
     // What the POM-only consumer reads of the file repository: the POM and the artifact, never a module metadata file.
+    //language=kotlin
     private const val POM_ONLY_SOURCES: String =
         "metadataSources { mavenPom(); artifact(); ignoreGradleMetadataRedirection() }"
 

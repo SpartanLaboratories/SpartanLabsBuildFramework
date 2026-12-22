@@ -64,6 +64,7 @@ class VerifySharedSourcesComponentTest {
     @JUnitTest
     fun `a directory with one Kotlin file passes`() {
         shared.resolve("sample").mkdirs()
+        //language=kotlin
         shared.resolve("sample/A.kt").writeText("package sample\n\nclass A\n")
 
         guard().verify()
@@ -71,6 +72,7 @@ class VerifySharedSourcesComponentTest {
 
     @JUnitTest
     fun `a Java file alone does not count`() {
+        //language=JAVA
         shared.resolve("A.java").writeText("class A {}\n")
 
         val failure = assertFailsWith<GradleException> { guard().verify() }

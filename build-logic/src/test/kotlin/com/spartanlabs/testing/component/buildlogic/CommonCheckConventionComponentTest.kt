@@ -44,6 +44,7 @@ class CommonCheckConventionComponentTest {
     @TempDir lateinit var gradleUserHome: File
 
     private fun checkModule(name: String = "sample-commoncheck"): Project {
+        //language=Properties
         gradleUserHome.resolve("gradle.properties").writeText("kotlin.suppressGradlePluginWarnings=JsEnvironmentNotChosenExplicitly\n")
         val root = conventionProject(projectDir, gradleUserHome, name = "root")
         return ProjectBuilder.builder().withName(name).withParent(root).withProjectDir(projectDir.resolve(name)).build()
@@ -111,6 +112,7 @@ class CommonCheckConventionComponentTest {
     fun `a project not named library-commoncheck fails with the named message`() {
         val failure = assertFailsWith<Exception> { checkModule(name = "sample") }
 
+        // Gradle wraps a plugin's exception in its own, so the message is looked for along the causes.
         val messages = generateSequence<Throwable>(failure) { it.cause }.mapNotNull { it.message }.toList()
         assertTrue("buildframework.common-check: 'sample' is not named <library>-commoncheck" in messages, messages.toString())
     }

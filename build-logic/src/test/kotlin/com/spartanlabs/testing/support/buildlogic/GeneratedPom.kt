@@ -20,11 +20,8 @@ import kotlin.test.assertEquals
 
 /**
  * The POM file of this project's Maven publication [publication] as its task generates it, every `withXml` action
- * included. Runs the task's action on the calling thread, at each call.
- *
- * Writing the dependencies resolves them, and an in-memory build keeps the results in open files under its directory,
- * which Windows then cannot delete with the test's `@TempDir`: they are closed here. The one place that closes them, an
- * internal API.
+ * included. Runs the task's action on the calling thread, at each call: it writes the file at the task's destination,
+ * under the build directory, and closes the store of the build's resolution results.
  *
  * @param publication the publication's name, for example `pluginMaven`.
  * @return the generated file's `project` element.
@@ -36,6 +33,9 @@ internal fun Project.generatedPom(publication: String): Element {
     try {
         task.doGenerate()
     } finally {
+        // Writing the dependencies resolves them, and an in-memory build keeps the results in open files under its
+        // directory, which Windows then cannot delete with the test's @TempDir. The one place that closes them, through
+        // an internal API.
         (this as ProjectInternal).services.get(ResolutionResultsStoreFactory::class.java).close()
     }
     return DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(task.destination).documentElement

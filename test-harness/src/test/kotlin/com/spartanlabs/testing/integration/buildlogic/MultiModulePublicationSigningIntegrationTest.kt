@@ -64,6 +64,8 @@ class MultiModulePublicationSigningIntegrationTest {
 
         aAlone = build.build(":a:publishAllPublicationsToTestRepository", "-Pversion=$RELEASE")
         aAloneFiles = aDirectories().associateWith { it.fileNames() }
+        // maven.repo.local makes publishToMavenLocal write to a directory of the workspace, never to the user's own
+        // ~/.m2/repository.
         aAndB = build.build(
             ":a:publishAllPublicationsToTestRepository", ":b:publishToMavenLocal", "-Pversion=$RELEASE",
             "-Dmaven.repo.local=${mavenLocal()}",
@@ -119,6 +121,7 @@ class MultiModulePublicationSigningIntegrationTest {
         assertSigningOutcomes(TaskOutcome.SUCCESS, aAndB, "b")
         mavenLocal().publicationDirectories("b").forEach { directory ->
             val names = directory.fileNames()
+            // maven-metadata is the index of the repository, not an artifact of the publication, so it is never signed.
             val published = names.withoutChecksums().filterNot { it.endsWith(".asc") || it.startsWith("maven-metadata") }
             assertTrue(published.any { it.endsWith(".pom") }, "$directory: $names")
             published.forEach { assertTrue("$it.asc" in names, "$directory: $names") }

@@ -17,12 +17,11 @@ import org.gradle.work.DisableCachingByDefault
  * The guard of `buildframework.common-check`: fails the build when the shared source directory a check module compiles
  * holds no Kotlin source, so that a wrong path cannot pass as a compilation with no source. Its compilation depends on
  * it. Not cached: it lists one directory.
- *
- * @property directory the shared source directory, `<library>/src/commonMain/kotlin`.
  */
 @DisableCachingByDefault(because = "It lists one directory")
 abstract class VerifySharedSources : DefaultTask() {
 
+    /** The shared source directory to check, `<library>/src/commonMain/kotlin`. */
     @get:Internal
     abstract val directory: DirectoryProperty
 

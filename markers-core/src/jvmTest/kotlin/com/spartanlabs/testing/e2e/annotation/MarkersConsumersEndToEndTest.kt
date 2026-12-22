@@ -103,6 +103,7 @@ class MarkersConsumersEndToEndTest {
         val report = report(MarkersConsumers.METADATA)
         val jvm = report.variants.filter { it.module == "io.github.spartanlaboratories:markers-core-jvm:$version" }
 
+        // The published copy of the JVM API variant, which Kotlin names with the suffix -published.
         assertEquals(listOf("jvmApiElements-published"), jvm.map { it.name }, report.variants.toString())
         val jars = jarsOf("markers-core-jvm", report.files)
         assertEquals(listOf("markers-core-jvm-$version.jar"), jars, report.files.toString())

@@ -55,6 +55,7 @@ import org.junit.jupiter.api.Test as JUnitTest
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class PluginModuleConventionsIntegrationTest {
 
+    //region the workspace and its builds
     private lateinit var workspace: ProjectWorkspace
     private lateinit var first: BuildResult
     private lateinit var second: BuildResult
@@ -82,6 +83,8 @@ class PluginModuleConventionsIntegrationTest {
         second = build.build("publishAllPublicationsToTestRepository")
         // Without the deletion, so the snapshot files of the second publication stay beside the release's.
         releaseToTest = build.build("publishAllPublicationsToTestRepository", "-Pversion=$RELEASE", "-x", "deleteTestRepository")
+        // maven.repo.local makes publishToMavenLocal write to a directory of the workspace, never to the user's own
+        // ~/.m2/repository.
         releaseToMavenLocal = build.build("publishToMavenLocal", "-Pversion=$RELEASE", "-Dmaven.repo.local=${mavenLocal()}")
         releaseToBoth = build.build(
             "publishAllPublicationsToTestRepository", "publishToMavenLocal", "-Pversion=$BOTH_RELEASE",
@@ -93,7 +96,9 @@ class PluginModuleConventionsIntegrationTest {
     fun closeTheWorkspace() {
         if (::workspace.isInitialized) workspace.close()
     }
+    //endregion
 
+    //region reading what was published
     private fun repository(): Path = workspace.resolve("build/test-repo")
 
     private fun strayFile(): Path = repository().resolve("stray/stale.txt")
@@ -123,7 +128,9 @@ class PluginModuleConventionsIntegrationTest {
 
     // The one published file of the directory whose name ends with the suffix, checksum files apart.
     private fun Path.published(suffix: String): Path = resolve(fileNames().withoutChecksums().single { it.endsWith(suffix) })
+    //endregion
 
+    //region what was published
     @JUnitTest
     fun `the implementation is published with its jars, POM and module metadata and no signature`() {
         val names = implementationDirectory().fileNames().withoutChecksums()
@@ -153,6 +160,7 @@ class PluginModuleConventionsIntegrationTest {
 
     @JUnitTest
     fun `the implementation's classes are Java 17 and its published variants declare 17`() {
+        // The main jar has no classifier, so its name ends at the build number of the snapshot, 1.
         val jar = implementationDirectory().published("-1.jar")
         val majors = JarClasses.majors(jar).getOrThrow()
         val metadata = ModuleMetadata.parse(implementationDirectory().published(".module")).getOrThrow()
@@ -180,7 +188,9 @@ class PluginModuleConventionsIntegrationTest {
         assertEquals("java-runtime", metadata.variantAttributes.getValue("runtimeElements")["org.gradle.usage"])
         assertTrue(files.any { it.endsWith(".jar") }, files.toString())
     }
+    //endregion
 
+    //region the emptied repository, detekt and the configuration cache
     @JUnitTest
     fun `the second publication emptied the repository first`() {
         assertEquals(TaskOutcome.SUCCESS, second.task(":deleteTestRepository")?.outcome)
@@ -206,7 +216,9 @@ class PluginModuleConventionsIntegrationTest {
             assertEquals(emptyList(), result.output.configurationCacheProblems(), result.output)
         }
     }
+    //endregion
 
+    //region signing
     @JUnitTest
     fun `with a key, neither snapshot publication to the test repository is signed`() {
         listOf(first, second).forEach { assertSigningOutcomes(TaskOutcome.SKIPPED, it) }
@@ -235,6 +247,7 @@ class PluginModuleConventionsIntegrationTest {
         assertSigningOutcomes(TaskOutcome.SUCCESS, releaseToMavenLocal)
         mavenLocal().publicationDirectories(RELEASE).forEach { directory ->
             val names = directory.fileNames()
+            // maven-metadata is the index of the repository, not an artifact of the publication, so it is never signed.
             val published = names.filterNot { it.endsWith(".asc") || it.startsWith("maven-metadata") }
             assertTrue(published.any { it.endsWith(".pom") }, "$directory: $names")
             published.forEach { assertTrue("$it.asc" in names, "$directory: $names") }
@@ -247,11 +260,13 @@ class PluginModuleConventionsIntegrationTest {
         (repository().publicationDirectories(BOTH_RELEASE) + bothMavenLocal().publicationDirectories(BOTH_RELEASE)).forEach {
                 directory ->
             val names = directory.fileNames()
+            // maven-metadata is the index of the repository, not an artifact of the publication, so it is never signed.
             val published = names.withoutChecksums().filterNot { it.endsWith(".asc") || it.startsWith("maven-metadata") }
             assertTrue(published.any { it.endsWith(".pom") }, "$directory: $names")
             published.forEach { assertTrue("$it.asc" in names, "$directory: $names") }
         }
     }
+    //endregion
 
     private companion object {
         const val PASSPHRASE = "throwaway"

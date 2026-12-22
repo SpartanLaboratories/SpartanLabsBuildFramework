@@ -93,6 +93,7 @@ class SupportedExtensionComponentTest {
 
     @Test
     fun `its class file is Java 11 bytecode`() {
+        // ISO-8859-1 maps each byte to one character and back, so these are the class file's own bytes.
         val bytes = classFileText(marker).toByteArray(Charsets.ISO_8859_1)
         // Bytes 6 and 7 of a class file hold its major version, big-endian; 55 is Java 11's.
         val major = (bytes[6].toInt() and 0xFF shl 8) or (bytes[7].toInt() and 0xFF)
@@ -109,6 +110,7 @@ class SupportedExtensionComponentTest {
 
     private companion object {
         // The class file's bytes as text, so its constant pool can be searched for names that reflection does not show.
+        // ISO-8859-1 maps each byte to one character, so no byte is lost.
         fun classFileText(type: Class<*>): String =
             assertNotNull(type.getResourceAsStream("${type.simpleName}.class"))
                 .use { String(it.readBytes(), Charsets.ISO_8859_1) }

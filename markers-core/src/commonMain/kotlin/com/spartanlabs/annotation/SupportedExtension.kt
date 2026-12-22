@@ -6,7 +6,7 @@ package com.spartanlabs.annotation
  *
  * A declaration that carries it has the same semantic-versioning guarantee as Stable Core: it changes
  * incompatibly only in a major release. Its shipped implementations double as worked examples of the seam.
- * It needs no opt-in.
+ * It needs no opt-in. The annotation is written to the class file, and reflection cannot read it at run time.
  */
 @MustBeDocumented
 @Retention(AnnotationRetention.BINARY)

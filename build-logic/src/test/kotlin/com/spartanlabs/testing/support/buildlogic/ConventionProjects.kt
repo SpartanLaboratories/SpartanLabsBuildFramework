@@ -41,17 +41,17 @@ internal fun conventionProject(projectDir: File, gradleUserHome: File, name: Str
  */
 internal fun Project.applying(vararg ids: String): Project = also { project -> ids.forEach(project.pluginManager::apply) }
 
+// The one place that reaches Gradle's evaluation lifecycle, an internal API.
 /**
- * Runs this project's evaluation, so its `afterEvaluate` actions run. The one place that reaches Gradle's evaluation
- * lifecycle, an internal API.
+ * Runs this project's evaluation, so its `afterEvaluate` actions run.
  *
  * @return this project.
  */
 internal fun Project.evaluated(): Project = also { (it as ProjectInternal).evaluate() }
 
+// The one place that reads a task's required services, an internal API.
 /**
- * Whether this task declared, with `usesService`, that it uses the build service [service]. The one place that reads a
- * task's required services, an internal API.
+ * Whether this task declared, with `usesService`, that it uses the build service [service].
  *
  * @param service the build service's provider.
  * @return whether the task declared the service.
@@ -59,22 +59,24 @@ internal fun Project.evaluated(): Project = also { (it as ProjectInternal).evalu
 internal fun Task.requiresService(service: Provider<out BuildService<*>>): Boolean =
     (this as TaskInternal).requiredServices.isServiceRequired(service)
 
+// The one place that reads a task's `onlyIf` conditions as a whole, an internal API.
 /**
- * Whether this task's `onlyIf` conditions hold now, so Gradle would run it. The one place that reads a task's `onlyIf`
- * conditions, an internal API.
+ * Whether this task's `onlyIf` conditions hold now, so Gradle would run it.
  *
  * @return whether every `onlyIf` condition of the task holds.
  */
 internal fun Task.satisfiesOnlyIf(): Boolean = (this as TaskInternal).onlyIf.isSatisfiedBy(this)
 
 /**
- * Each of this task's `onlyIf` conditions by its reason, with whether it holds now. The one place that reads a task's
- * `onlyIf` conditions one by one, an internal API.
+ * Each of this task's `onlyIf` conditions by its reason, with whether it holds now.
  *
  * @return the reason given with each `onlyIf` condition of the task, mapped to whether that condition holds.
  */
 internal fun Task.onlyIfConditions(): Map<String, Boolean> {
+    // The one place that reads a task's `onlyIf` conditions one by one, an internal API.
     val task = this as TaskInternal
+    // `onlyIf` is declared as a plain Spec, which only answers for all the conditions at once; the object is Gradle's
+    // composite spec, which holds each of them.
     @Suppress("UNCHECKED_CAST")
     val specs = (task.onlyIf as CompositeSpec<TaskInternal>).specs
     return specs.associate { (it as Describable).displayName to it.isSatisfiedBy(task) }

@@ -133,6 +133,7 @@ class CatalogsGatingTest {
     fun `the markers' standard library is 2_3_0, on the multiplatform library's Kotlin version`() {
         val markersKotlin = buildLibs.strings("versions").getValue("markers-kotlin")
         // The language and API version with a patch number.
+        //language=RegExp
         val onTheKotlinVersion = Regex(Regex.escape(RepositoryBuild.MULTIPLATFORM_LIBRARY_KOTLIN) + "\\.\\d+")
 
         assertEquals("org.jetbrains.kotlin:kotlin-stdlib:2.3.0", BuildVersions.MARKERS_KOTLIN_STDLIB)

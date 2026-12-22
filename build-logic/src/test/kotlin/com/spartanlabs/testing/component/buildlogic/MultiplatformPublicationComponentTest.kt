@@ -75,6 +75,7 @@ class MultiplatformPublicationComponentTest {
     // Each order of the two conventions, with the project built for it.
     private fun eachOrder(check: (Project, List<String>) -> Unit) = orders.indices.forEach { check(module(it), orders[it]) }
 
+    //region publications and their jars
     @JUnitTest
     fun `the publications are kotlinMultiplatform and jvm, in either order`() {
         eachOrder { project, order ->
@@ -122,7 +123,9 @@ class MultiplatformPublicationComponentTest {
             }
         }
     }
+    //endregion
 
+    //region the generated POMs
     @JUnitTest
     fun `the generated root POM holds one dependency, the JVM artifact at compile`() {
         eachOrder { project, order ->
@@ -178,11 +181,14 @@ class MultiplatformPublicationComponentTest {
 
         val failure = assertFailsWith<Exception> { project.evaluated() }
 
+        // Gradle wraps the exception of an afterEvaluate action in its own, so the failure is looked for along the causes.
         val causes = generateSequence<Throwable>(failure) { it.cause }.toList()
         val unknown = causes.filterIsInstance<UnknownDomainObjectException>().firstOrNull()
         assertTrue(unknown != null && "'jvm'" in unknown.message.orEmpty(), causes.map { "${it.javaClass.name}: ${it.message}" }.toString())
     }
+    //endregion
 
+    //region Dokka
     @JUnitTest
     fun `Dokka fails a publication on a warning and reports undocumented declarations`() {
         eachOrder { project, order ->
@@ -249,7 +255,9 @@ class MultiplatformPublicationComponentTest {
             }
         }
     }
+    //endregion
 
+    //region signing rule wiring
     @JUnitTest
     fun `every Sign task carries the test repository's signing condition`() {
         val reason = "a publication goes to another repository than the test repository"
@@ -273,4 +281,5 @@ class MultiplatformPublicationComponentTest {
             signTasks.forEach { assertEquals(true, it.onlyIfConditions()[reason], "${it.name}, $order") }
         }
     }
+    //endregion
 }

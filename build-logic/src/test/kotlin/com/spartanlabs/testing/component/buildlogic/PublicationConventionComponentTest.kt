@@ -40,16 +40,16 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Component tests - `buildframework.publication` applied by id to an in-memory project. For a version-catalog module,
- * without evaluation: the `maven` publication's coordinates and generated POM, signing by version, the `test` repository and its
- * deletion, and no Dokka, with or without the Kotlin JVM plugin, in any order. For a Gradle plugin module, evaluated,
- * with the convention applied before and after the kind plugin: `pluginMaven` and the marker publication, the javadoc
- * and sources jars. For a Gradle plugin module in Kotlin, in any order: Dokka with the organization's theme, read from
- * the root project directory in a subproject too; undocumented declarations reported in every source set; one source
- * link on every source set from the module's `src` directory to its folder on `main`, in a subproject too; language and
- * API versions that follow the compiler options; and the Maven Central task. No Dokka for a Gradle plugin module without
- * Kotlin, and neither Dokka nor a publication for a Kotlin module with no kind plugin. For these two kinds, the wiring of
- * the rule that leaves test publications unsigned: every `Sign` task carries its condition, which holds while no task
- * graph has decided otherwise.
+ * without evaluation: the `maven` publication's coordinates and generated POM, signing by version, the `test`
+ * repository and its deletion, and no Dokka, with or without the Kotlin JVM plugin, in any order. For a Gradle plugin
+ * module, evaluated, with the convention applied before and after the kind plugin: `pluginMaven` and the marker
+ * publication, the javadoc and sources jars. For a Gradle plugin module in Kotlin, in any order: Dokka with the
+ * organization's theme, read from the root project directory in a subproject too; undocumented declarations reported in
+ * every source set; one source link on every source set from the module's `src` directory to its folder on `main`, in a
+ * subproject too; language and API versions that follow the compiler options; and the Maven Central task. No Dokka for
+ * a Gradle plugin module without Kotlin, and neither Dokka nor a publication for a Kotlin module with no kind plugin.
+ * For these two kinds, the wiring of the rule that leaves test publications unsigned: every `Sign` task carries its
+ * condition, which holds while no task graph has decided otherwise.
  */
 class PublicationConventionComponentTest {
 

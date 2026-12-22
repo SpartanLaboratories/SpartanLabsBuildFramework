@@ -49,6 +49,7 @@ import org.junit.jupiter.api.Test as JUnitTest
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class MultiplatformLibraryConventionsIntegrationTest {
 
+    //region the workspaces and their builds
     private lateinit var workspace: ProjectWorkspace
     private lateinit var first: BuildResult
     private lateinit var second: BuildResult
@@ -84,7 +85,9 @@ class MultiplatformLibraryConventionsIntegrationTest {
         if (::workspace.isInitialized) workspace.close()
         if (::keylessWorkspace.isInitialized) keylessWorkspace.close()
     }
+    //endregion
 
+    //region reading what was published
     // The markers line's version, which the sample sets apart from the framework line's 1.0.0-SNAPSHOT.
     private fun directory(module: String): Path =
         workspace.resolve("build/test-repo").moduleDirectory("sample.conventions", module, "2.0.0-SNAPSHOT")
@@ -101,7 +104,9 @@ class MultiplatformLibraryConventionsIntegrationTest {
             .map { name -> timestamped.matchEntire(name)?.groupValues?.get(1) ?: name }
             .sorted()
     }
+    //endregion
 
+    //region what was published
     @JUnitTest
     fun `the root module is published at the markers version with its jars, metadata and tooling metadata`() {
         assertEquals(
@@ -156,9 +161,11 @@ class MultiplatformLibraryConventionsIntegrationTest {
     @JUnitTest
     fun `the JVM module's variants declare Java 11 and its classes are Java 11`() {
         val metadata = ModuleMetadata.parse(directory("sample-library-jvm").published(".module")).getOrThrow()
+        // The main jar has no classifier, so its name ends at the build number of the snapshot, 1.
         val jar = directory("sample-library-jvm").published("-1.jar")
         val majors = JarClasses.majors(jar).getOrThrow()
 
+        // The published copies of the variants, which Kotlin names with the suffix -published.
         listOf("jvmApiElements-published", "jvmRuntimeElements-published", "jvmSourcesElements-published").forEach { variant ->
             assertEquals(11, metadata.jvmVersion(variant).getOrThrow(), variant)
         }
@@ -166,7 +173,9 @@ class MultiplatformLibraryConventionsIntegrationTest {
         // 55 is the class-file major version of Java 11.
         majors.forEach { (entry, major) -> assertEquals(55, major, entry) }
     }
+    //endregion
 
+    //region signing
     // One signing task for each publication, kotlinMultiplatform and jvm, both skipped.
     private fun assertNothingSigned(result: BuildResult) {
         assertEquals(
@@ -201,6 +210,7 @@ class MultiplatformLibraryConventionsIntegrationTest {
             assertPublishedUnsigned(repository.moduleDirectory("sample.conventions", module, RELEASE))
         }
     }
+    //endregion
 
     private companion object {
         const val PASSPHRASE = "throwaway"

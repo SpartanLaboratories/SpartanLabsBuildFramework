@@ -19,8 +19,13 @@ import com.spartanlabs.buildlogic.TestSetsExtension
 val testSources = objects.property<SourceSet>()
 extensions.create<TestSetsExtension>("testSets", tasks, testSources, logger, path)
 
-// The kind's test source set: the set tasks run its classes, its test task carries the selection, and its
-// configurations get the JUnit dependencies.
+/**
+ * Makes [sourceSet] this module's test sources: the set tasks run its classes; its test task, the `Test` task of the same
+ * name, carries the selection and runs only once a gating, component or deterministic set is declared; and its
+ * configurations get the JUnit dependencies.
+ *
+ * @param sourceSet the test source set of the module's kind.
+ */
 fun Project.testsAre(sourceSet: SourceSet) {
     testSources.set(sourceSet)
     // A module that declares no gating, component or deterministic set runs nothing under its test task: an unfiltered

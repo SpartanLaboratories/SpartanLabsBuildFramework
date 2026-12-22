@@ -234,6 +234,7 @@ class TestSetsConventionComponentTest {
         assertEquals(
             setOf(
                 "org.junit:junit-bom:5.14.5",
+                // No version of its own, which prints as null: the BOM gives it.
                 "org.junit.jupiter:junit-jupiter:null",
                 "org.jetbrains.kotlin:kotlin-test-junit5:2.5.0",
             ),
