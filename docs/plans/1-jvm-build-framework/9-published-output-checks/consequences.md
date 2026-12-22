@@ -144,6 +144,9 @@ one:
   one of its entries.
 - **[#32][i32]**, open: the machine's signing key in the framework's own test publication. Still [#12][i12]'s;
   `SigningIntegrationTest` is unchanged.
+  > **Corrected 2026-12-22 (#11 as built):** fixed by [#11][i11]: a build that publishes a module only to its `test`
+  > repository signs nothing of it. See [`../11-markers/plan.md`](../11-markers/plan.md#54-the-signing-rule),
+  > section 5.4.
 - **[#37][i37]**, open: with isolated projects, the JVM library plugin fails in a root project with any project below it.
   No sample of this unit has that shape: a sample of several modules has a root with no plugin.
 - **[#38][i38]**, open: the in-memory project helper is tested in `build-base`, because the harness's test JVMs bind
@@ -171,7 +174,7 @@ that concern it:
 | #6, follow-up ([section 7](../6-base-plugin/consequences.md#7-follow-ups-this-unit-leaves)): R-30's sentence for Gradle's logger | Still open, in the organization's rules. The checks log through Gradle's logger too |
 | #7, [section 4](../7-jvm-library-plugin/consequences.md#4-sibling-units): `spartanBuild.javaFloor` holds whatever the script set, and the class files follow Kotlin's `jvmTarget`, so the Java-floor check is what finds a library whose script moved them | Met ([`plan.md`](plan.md#52-the-java-floor-check) sections 5.2 and 5.12), with a note in the README's section on the JVM library plugin |
 | #7, follow-up ([section 7](../7-jvm-library-plugin/consequences.md#7-follow-ups-this-unit-leaves)): where the checks of the settings' values live | Still [#15][i15]'s. The floor's minimum is now refused in two places: by the JVM library plugin on the way to the compilers, and by `verifyJavaFloor`, which a module with the Kotlin plugin alone reaches |
-| #7, follow-up (section 7): the machine's signing key kept out of the framework's own test publication | Still [#12][i12]'s ([#32][i32]) |
+| #7, follow-up (section 7): the machine's signing key kept out of the framework's own test publication | Still [#12][i12]'s ([#32][i32]). **Closed** by [#11][i11], which fixes [#32][i32] ([`../11-markers/plan.md`](../11-markers/plan.md#54-the-signing-rule), section 5.4) |
 | #8, [section 4](../8-publishing-plugin/consequences.md#4-sibling-units): the block `checks`, `mavenPublications`, the publication `maven` made after the script, `required` and `missingSetting`, and tasks that join `check` where the POM and the API reference do | Met: `checks` is kept and filled; the version checked is the publication `maven`'s, read when the task graph is built; an unset floor takes `missingSetting`'s message; the tasks join `check` inside the same `withPlugin` |
 | #8, section 4: the four facts for later plugins | Met: the floor is checked in the task's action, not in a stored provider; no step is added after the script; the framework's barred modules are inside the check, so no setting has a default that `set` or `=` could drop; the three blocks hand the script settings types, each with the marker |
 | #8, follow-up ([section 7](../8-publishing-plugin/consequences.md#7-follow-ups-this-unit-leaves)): the names of the settings, looked at once more before they freeze, the block `checks` once it is filled | Carried on to [#14][i14], with the names this unit adds (section 7) |

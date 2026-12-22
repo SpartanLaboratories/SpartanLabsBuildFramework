@@ -189,6 +189,9 @@ What each unit meets:
   plugin's own check of the Kotlin plugin fails at the same point where it alone is on the root's class loader: "Make
   sure the Kotlin version 2.2.0 or newer is applied." A test of the refusal takes the root script that names Dokka
   alone.
+  > **Corrected 2026-12-22 (#11 as built):** the machine's key is kept out of the framework's own test publication
+  > already ([#32][i32] is fixed by [#11][i11]). See
+  > [`../11-markers/plan.md`](../11-markers/plan.md#54-the-signing-rule), section 5.4.
 - **[#13][i13] `project-site`:** the index of the root API reference names `build-base` and `build-publishing`.
 - **[#14][i14] `first-release`:** the plugin id, the four blocks with their settings and defaults, what the plugin's
   marker hands on at compile time, what `check` generates, that an upload does not release and that a build that
@@ -241,6 +244,9 @@ The issues that bear on this unit:
 - **[#32][i32]**, open: the framework's own test publication signed with the machine's key. This unit changes nothing
   there. Its own tests cannot sign with that key: a nested build has a Gradle user home of its own, and the module's
   test JVMs get none of the variables that set a Gradle property.
+  > **Corrected 2026-12-22 (#11 as built):** fixed by [#11][i11]: a build that publishes a module only to its `test`
+  > repository signs nothing of it. See [`../11-markers/plan.md`](../11-markers/plan.md#54-the-signing-rule),
+  > section 5.4.
 - **[#33][i33]**, open: the framework's own POMs. `PublicationDefaults.kt` gives them an SCM connection over `git://`,
   which GitHub has not served since 2022, and the licence's long name with an `http` address. The issue asks for the
   forms this plugin gives a library, in `build-logic`. This unit changes nothing there.
@@ -291,7 +297,7 @@ file](../6-base-plugin/consequences.md) and [#7's file](../7-jvm-library-plugin/
 | #6, known gap ([section 8](../6-base-plugin/consequences.md#8-known-gaps)): a root script that names the base plugin and not the Kotlin plugin fails with detekt's message | Stays, and reaches this plugin: a root script that names it alone fails with the same message (section 8) |
 | #7, [section 4](../7-jvm-library-plugin/consequences.md#4-sibling-units): where the version a library compiles at is held, and that a value set before the plugin is applied stays | Both taken: Dokka's versions come from the options of Kotlin's target, and every value is handed on as a convention |
 | #7, follow-up ([section 7](../7-jvm-library-plugin/consequences.md#7-follow-ups-this-unit-leaves)): one home for the helpers `RepositoryFiles.kt` and `inMemoryProject` | Closed: both are in `test-harness`, and no plugin module has a copy. The tests of `inMemoryProject` stay in `build-base` until the harness can run them (section 7) |
-| #7, follow-up (section 7): the machine's signing key kept out of the framework's own test publication | Still [#12][i12]'s ([#32][i32]) |
+| #7, follow-up (section 7): the machine's signing key kept out of the framework's own test publication | Still [#12][i12]'s ([#32][i32]). **Closed** by [#11][i11], which fixes [#32][i32] ([`../11-markers/plan.md`](../11-markers/plan.md#54-the-signing-rule), section 5.4) |
 | #7, follow-up (section 7): four rules in the README's account of how a library applies the framework | Still [#14][i14]'s, with the three of section 7 here |
 
 ## 7. Follow-ups this unit leaves

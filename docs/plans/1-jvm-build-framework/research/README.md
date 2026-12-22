@@ -467,6 +467,13 @@ rest on this organization's own repositories and rules were checked against thos
   > convention adds to the convention, and `setFrom(…)` and `=` replace it. The note under F3 names the other passages
   > of that file it corrects. See
   > [`8-publishing-plugin/plan.md`](../8-publishing-plugin/plan.md#511-the-theme-and-the-footer), section 5.11.
+- **[`version-catalog-publication.md`](version-catalog-publication.md), section 5, and the summary's
+  [version catalog](#the-version-catalog).**
+  > **Did not hold in the build, 2026-12-22 (#11 as built):** the markers' multiplatform plugin needs no entry in the
+  > second catalog file, or in either. `build-logic` puts the Kotlin JVM plugin's marker on its classpath, and that
+  > artifact brings `org.jetbrains.kotlin.multiplatform`, which the markers' conventions apply by id with no version: the
+  > route that file left unverified. Of the markers' entries, the second file holds the standard library alone. See
+  > [`11-markers/plan.md`](../11-markers/plan.md#23-outside-world-facts-this-unit-rests-on), section 2.3.
 
 ### Holds, with a correction that matters
 

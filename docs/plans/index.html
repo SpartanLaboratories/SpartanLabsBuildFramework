@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-21T15:38:44Z",
-  "asOf": "2026-12-21",
+  "generated": "2026-12-22T17:00:57Z",
+  "asOf": "2026-12-22",
   "tree": {
-    "ref": "feat/issue-10-published-version-catalog",
-    "sha": "68da37c"
+    "ref": "feat/issue-11-markers",
+    "sha": "787c617"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -710,7 +710,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "name": "Markers",
       "slot": 7,
       "top": "Markers",
-      "status": "planned",
+      "status": "built",
       "board": null
     },
     {
@@ -758,9 +758,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "7 of 12 units landed; #10 in progress; #11 up next.",
+      "detail": "8 of 12 units landed; #11 in progress; #12 up next.",
       "since": "2026-12-06T23:41:43Z",
-      "updated": "2026-12-21T03:06:19Z",
+      "updated": "2026-12-21T17:24:44Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -768,13 +768,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 7,
+        "landed": 8,
         "total": 12
       },
       "active": false,
       "chain": {
         "total": 12,
-        "landed": 7,
+        "landed": 8,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -782,14 +782,14 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "done": false,
         "current": [
           {
-            "issue": 10,
-            "slug": "version-catalog",
+            "issue": 11,
+            "slug": "markers",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 11,
-          "slug": "markers",
+          "issue": 12,
+          "slug": "acceptance",
           "blockedBy": []
         },
         "units": [
@@ -839,13 +839,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "n": 8,
             "issue": 10,
             "name": "The published version catalog",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 9,
             "issue": 11,
             "name": "The markers module",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 10,
@@ -893,7 +893,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 10,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-21T15:53:46Z",
           "hold": "enables"
         },
         {
@@ -3337,7 +3339,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     {
       "issue": 10,
       "title": "The published version catalog",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 1,
       "waitsOn": [
@@ -3354,22 +3357,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 14,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 12,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-jvm-build-framework/10-published-version-catalog/dashboard.html",
       "folder": "1-jvm-build-framework/10-published-version-catalog/",
-      "branch": "feat/issue-10-published-version-catalog",
+      "branch": null,
       "system": "version-catalog",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-21T14:55:34Z",
-      "updated": "2026-12-21T15:37:59Z",
+      "step": "landed",
+      "detail": "Landed in PR #49.",
+      "since": "2026-12-21T15:59:16Z",
+      "updated": "2026-12-21T15:59:16Z",
       "qa": [
         {
           "pass": 1,
@@ -3408,15 +3411,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 49,
+        "merge": "3571fa9982ef0487e03462c95b307f92a817abed",
+        "version": null,
+        "date": "2026-12-21"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Version catalog",
       "run": {
         "visits": [
@@ -3509,9 +3517,36 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "from": "2026-12-21T14:53:42Z",
             "to": "2026-12-21T14:55:34Z",
             "ms": 112000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-21T14:55:34Z",
+            "to": "2026-12-21T15:43:43Z",
+            "ms": 2889000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-21T15:43:43Z",
+            "to": "2026-12-21T15:44:21Z",
+            "ms": 38000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-21T15:44:21Z",
+            "to": "2026-12-21T15:53:45Z",
+            "ms": 564000
           }
         ],
-        "activeMs": 6662000,
+        "activeMs": 10153000,
         "untimed": 1,
         "rows": 6,
         "asBuilt": {
@@ -3543,7 +3578,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-21T03:06:19Z",
-        "merged": null
+        "merged": "2026-12-21T15:53:45Z"
       },
       "group": "1",
       "order": 8
@@ -3579,22 +3614,383 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-jvm-build-framework/11-markers/dashboard.html",
+      "folder": "1-jvm-build-framework/11-markers/",
+      "branch": "feat/issue-11-markers",
       "system": "markers",
-      "step": null,
-      "detail": "Filed as #11; its run has not started. It starts once #3 and #4 have landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "step": "document",
+      "detail": "Document: 5 of 7 stages done; State boards current.",
+      "since": "2026-12-22T15:31:13Z",
+      "updated": "2026-12-22T16:53:52Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T00:59:00Z",
+          "findings": {
+            "test": 8,
+            "code": 0
+          },
+          "severity": {
+            "minor": 1,
+            "other": 7
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/11-markers/ca070e8d/tests/index.html",
+          "note": "Changes requested: 8 findings, all on the tests (1 minor, 7 other), none on the code. They touch four Rows: test publications left unsigned, the markers' conventions, the JavaScript compile check and the annotation's and conventions' own tests. Every test the review ran passed, 490 of 490 in 68 classes, before the Correction."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T01:55:26Z",
+          "findings": {
+            "test": 4,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 4
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/11-markers/949b5d33/tests/index.html",
+          "note": "Changes requested: 4 findings, all on the tests (4 other), none on the code. They touch three Rows: test publications left unsigned, the root POM's dependency on `markers-core-jvm` and the JavaScript compile check. Every test the review ran passed, 506 of 506 in 70 classes, before the Correction."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T03:29:57Z",
+          "findings": {
+            "test": 4,
+            "code": 0
+          },
+          "severity": {
+            "minor": 1,
+            "other": 3
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/11-markers/dda89436/tests/index.html",
+          "note": "Changes requested: 4 findings, all on the tests (1 minor, 3 other), none on the code. They touch three Rows: the module `markers-core` and `@SupportedExtension`, the JavaScript compile check and the annotation's and the conventions' own tests. Every test the review ran passed, 523 of 523 in 72 classes, before the Correction; the integration tests ran a second time after a JVM crash in one nested build stopped the first run."
+        },
+        {
+          "pass": 4,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T04:17:32Z",
+          "findings": {
+            "test": 6,
+            "code": 1
+          },
+          "severity": {
+            "minor": 5,
+            "other": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/11-markers/f2745465/tests/index.html",
+          "note": "Changes requested: 7 findings, 6 on the tests and 1 on the code (5 minor, 2 other). They touch three Rows: the annotation's and the conventions' own tests, test publications left unsigned and the root POM's dependency on `markers-core-jvm`. Every test the review ran passed, 528 of 528 in 72 classes, before the Correction."
+        },
+        {
+          "pass": 5,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T06:21:04Z",
+          "findings": {
+            "test": 4,
+            "code": 0
+          },
+          "severity": {
+            "minor": 3,
+            "other": 1
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/11-markers/1279cb9b/tests/index.html",
+          "note": "Changes requested: 4 findings, all on the tests (3 minor, 1 other), none on the code. They touch two Rows: the annotation's and the conventions' own tests and the JavaScript compile check. Every test the review ran passed, 534 of 534 in 73 classes, before the Correction."
+        },
+        {
+          "pass": 6,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T15:17:36Z",
+          "findings": {
+            "test": 2,
+            "code": 2
+          },
+          "severity": {
+            "minor": 4,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/11-markers/800cefaa/tests/index.html",
+          "note": "Changes requested: 4 findings, 2 on the tests and 2 on the code (4 minor). They touch three Rows: the annotation's and the conventions' own tests, the JavaScript compile check and the markers' CHANGELOG, the README and CONTRIBUTING. Every test the review ran passed, 537 of 537 in 73 classes, before the Correction, whose minor fixes are made on the spot with no further review.",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Markers",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-21T17:24:44Z",
+            "to": "2026-12-21T18:16:31Z",
+            "ms": 3107000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-21T21:47:31Z",
+            "to": "2026-12-21T23:18:12Z",
+            "ms": 5441000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 3",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-21T23:36:09Z",
+            "to": "2026-12-21T23:36:20Z",
+            "ms": 11000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-21T23:36:20Z",
+            "to": "2026-12-21T23:37:35Z",
+            "ms": 75000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-21T23:37:35Z",
+            "to": "2026-12-22T00:42:10Z",
+            "ms": 3875000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T00:42:10Z",
+            "to": "2026-12-22T00:59:00Z",
+            "ms": 1010000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T00:59:00Z",
+            "to": "2026-12-22T01:38:35Z",
+            "ms": 2375000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T01:38:35Z",
+            "to": "2026-12-22T01:55:26Z",
+            "ms": 1011000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2 · visit 1",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T01:55:26Z",
+            "to": "2026-12-22T02:16:08Z",
+            "ms": 1242000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2 · visit 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T02:22:05Z",
+            "to": "2026-12-22T02:54:36Z",
+            "ms": 1951000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T02:54:36Z",
+            "to": "2026-12-22T03:29:57Z",
+            "ms": 2121000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T03:29:57Z",
+            "to": "2026-12-22T03:45:15Z",
+            "ms": 918000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 4",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T03:45:15Z",
+            "to": "2026-12-22T04:17:32Z",
+            "ms": 1937000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 4",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T04:17:32Z",
+            "to": "2026-12-22T05:30:54Z",
+            "ms": 4402000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 5",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T05:30:54Z",
+            "to": "2026-12-22T06:21:04Z",
+            "ms": 3010000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 5 · visit 1",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T06:21:04Z",
+            "to": "2026-12-22T06:25:32Z",
+            "ms": 268000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 5 · visit 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T14:36:03Z",
+            "to": "2026-12-22T14:56:29Z",
+            "ms": 1226000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 6",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T14:56:29Z",
+            "to": "2026-12-22T15:17:36Z",
+            "ms": 1267000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 6",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T15:17:36Z",
+            "to": "2026-12-22T15:31:13Z",
+            "ms": 817000
+          }
+        ],
+        "activeMs": 36064000,
+        "untimed": 2,
+        "rows": 12,
+        "asBuilt": {
+          "amended": 6,
+          "as-planned": 3,
+          "pending": 3
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T00:59:00Z",
+            "findings": {
+              "test": 8,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T01:55:26Z",
+            "findings": {
+              "test": 4,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T03:29:57Z",
+            "findings": {
+              "test": 4,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 4,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T04:17:32Z",
+            "findings": {
+              "test": 6,
+              "code": 1
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 5,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T06:21:04Z",
+            "findings": {
+              "test": 4,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 6,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T15:17:36Z",
+            "findings": {
+              "test": 2,
+              "code": 2
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-21T17:24:44Z",
+        "merged": null
+      },
       "group": "1",
       "order": 9
     },
@@ -3615,8 +4011,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 10,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-21T15:53:46Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -3651,10 +4049,12 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "detail": "Filed as #12; its run has not started. It starts once #7, #9, #10 and #4 have landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [],
       "systemName": "Acceptance tests",
       "run": null,
       "group": "1",
@@ -3735,8 +4135,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 10,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-21T15:53:46Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -4208,7 +4610,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 10,
           "title": "The published version catalog",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 11,

@@ -8,7 +8,7 @@
   "title": "The published version catalog",
   "issueTitle": "The published version catalog",
   "function": "Adds the module `build-catalog`, the framework's published version catalog: Gradle's `version-catalog` plugin over `gradle/libs.versions.toml`, the one source of every version the conventions use, with the framework's three plugins added at the build's version under the aliases `build-base`, `build-jvm-library` and `build-publishing`, so a library takes the carried tools' versions and the framework's plugins from one pin. It publishes as a catalog, with `toml` packaging and no jars, on the framework line. Tests pin the catalog's plugin entries and its alias set, every alias name being Stable Core; the README and the CHANGELOG get the unit's part, and both version lines stay at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-21T03:06:19Z",
   "parent": {
     "issue": 1,
@@ -21,7 +21,609 @@
     "sha": "310b65f9115b9df109676643df5a3ac312a5df5b",
     "date": "2026-12-20"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "3571fa9982ef0487e03462c95b307f92a817abed",
+    "merge": "3571fa9982ef0487e03462c95b307f92a817abed",
+    "pr": 49,
+    "date": "2026-12-21",
+    "at": "2026-12-21T15:53:45Z",
+    "commits": [
+      {
+        "sha": "7c5d402",
+        "at": "2026-12-21T03:20:32Z",
+        "step": "research"
+      },
+      {
+        "sha": "479cf55",
+        "at": "2026-12-21T03:33:12Z",
+        "step": "research"
+      },
+      {
+        "sha": "9ca5e34",
+        "at": "2026-12-21T03:40:37Z",
+        "step": "research"
+      },
+      {
+        "sha": "32778fd",
+        "at": "2026-12-21T03:41:59Z",
+        "step": "research"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "310b65f",
+        "merge": "3571fa9",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 43,
+        "add": 28870,
+        "del": 5091,
+        "byKind": {
+          "tests": {
+            "files": 12,
+            "add": 1005,
+            "del": 35
+          },
+          "build": {
+            "files": 4,
+            "add": 101,
+            "del": 10
+          },
+          "documents": {
+            "files": 11,
+            "add": 2686,
+            "del": 8
+          },
+          "boards": {
+            "files": 16,
+            "add": 25078,
+            "del": 5038
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 24,
+          "add": 27688,
+          "del": 5040,
+          "kinds": {
+            "documents": 2612,
+            "boards": 30116
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 20,
+              "add": 27608,
+              "del": 4977,
+              "kinds": {
+                "documents": 2612,
+                "boards": 29973
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 17,
+                  "add": 26735,
+                  "del": 4827,
+                  "kinds": {
+                    "documents": 2612,
+                    "boards": 28950
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/10-published-version-catalog/",
+                      "files": 9,
+                      "add": 16147,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 2592,
+                        "boards": 13555
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/",
+                      "files": 3,
+                      "add": 4834,
+                      "del": 1321,
+                      "kinds": {
+                        "boards": 6155
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 80,
+              "del": 63,
+              "kinds": {
+                "boards": 143
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "build-catalog/",
+          "files": 10,
+          "add": 990,
+          "del": 0,
+          "kinds": {
+            "tests": 906,
+            "build": 84
+          },
+          "system": "version-catalog",
+          "children": [
+            {
+              "path": "build-catalog/src/",
+              "files": 9,
+              "add": 906,
+              "del": 0,
+              "kinds": {
+                "tests": 906
+              },
+              "system": "version-catalog",
+              "children": [
+                {
+                  "path": "build-catalog/src/test/",
+                  "files": 9,
+                  "add": 906,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 906
+                  },
+                  "system": "version-catalog",
+                  "children": [
+                    {
+                      "path": "build-catalog/src/test/kotlin/",
+                      "files": 9,
+                      "add": 906,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 906
+                      },
+                      "system": "version-catalog"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 4,
+          "add": 111,
+          "del": 42,
+          "kinds": {
+            "tests": 134,
+            "build": 19
+          },
+          "system": "repository-build",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 4,
+              "add": 111,
+              "del": 42,
+              "kinds": {
+                "tests": 134,
+                "build": 19
+              },
+              "system": "repository-build",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 3,
+                  "add": 99,
+                  "del": 35,
+                  "kinds": {
+                    "tests": 134
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 3,
+                      "add": 99,
+                      "del": 35,
+                      "kinds": {
+                        "tests": 134
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-logic/src/main/",
+                  "files": 1,
+                  "add": 12,
+                  "del": 7,
+                  "kinds": {
+                    "build": 19
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/main/kotlin/",
+                      "files": 1,
+                      "add": 12,
+                      "del": 7,
+                      "kinds": {
+                        "build": 19
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/10-published-version-catalog/dashboard.html",
+          "add": 8280,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/dashboard.html",
+          "add": 1912,
+          "del": 1168,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.js",
+          "add": 1912,
+          "del": 1168,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.json",
+          "add": 1912,
+          "del": 1168,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/10-published-version-catalog/plan.js",
+          "add": 2639,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/10-published-version-catalog/plan.json",
+          "add": 2636,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/dashboard.html",
+          "add": 1612,
+          "del": 441,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/plan.js",
+          "add": 1611,
+          "del": 440,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/plan.json",
+          "add": 1611,
+          "del": 440,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/10-published-version-catalog/plan.md",
+          "add": 1115,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/10-published-version-catalog/research/catalog-generation.md",
+          "add": 432,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/10-published-version-catalog/research/catalog-module-tests.md",
+          "add": 365,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 291,
+          "del": 50,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 291,
+          "del": 50,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 291,
+          "del": 50,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-catalog/src/test/kotlin/com/spartanlabs/testing/deterministic/build/catalog/CatalogTomlDeterministicTest.kt",
+          "add": 332,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "version-catalog"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/10-published-version-catalog/research/README.md",
+          "add": 291,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/10-published-version-catalog/consequences.md",
+          "add": 241,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-catalog/src/test/kotlin/com/spartanlabs/testing/support/catalog/CatalogToml.kt",
+          "add": 175,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "version-catalog"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/10-published-version-catalog/final-implementation.md",
+          "add": 148,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PublicationConventionComponentTest.kt",
+          "add": 86,
+          "del": 28,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-catalog/src/test/kotlin/com/spartanlabs/testing/support/catalog/PublishedCatalog.kt",
+          "add": 106,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "version-catalog"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 52,
+          "del": 42,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-catalog/build.gradle.kts",
+          "add": 84,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "version-catalog"
+        },
+        {
+          "path": "build-catalog/src/test/kotlin/com/spartanlabs/testing/gating/build/catalog/CatalogAliasesGatingTest.kt",
+          "add": 79,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "version-catalog"
+        },
+        {
+          "path": "build-catalog/src/test/kotlin/com/spartanlabs/testing/gating/build/catalog/CatalogPublicationGatingTest.kt",
+          "add": 70,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "version-catalog"
+        },
+        {
+          "path": "build-catalog/src/test/kotlin/com/spartanlabs/testing/gating/build/catalog/CatalogPluginsGatingTest.kt",
+          "add": 51,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "version-catalog"
+        },
+        {
+          "path": "README.md",
+          "add": 47,
+          "del": 2,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-catalog/src/test/kotlin/com/spartanlabs/testing/gating/build/catalog/TestSetsGatingTest.kt",
+          "add": 40,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "version-catalog"
+        },
+        {
+          "path": "build-catalog/src/test/kotlin/com/spartanlabs/testing/gating/build/catalog/CatalogContentGatingTest.kt",
+          "add": 38,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "version-catalog"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 24,
+          "del": 4,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 12,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/main/kotlin/buildframework.publication.gradle.kts",
+          "add": 12,
+          "del": 7,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 10,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-catalog/src/test/kotlin/com/spartanlabs/testing/support/catalog/FrameworkPlugins.kt",
+          "add": 15,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "version-catalog"
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/architecture.md",
+          "add": 11,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionsApplyGatingTest.kt",
+          "add": 8,
+          "del": 2,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+          "add": 5,
+          "del": 5,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/consequences.md",
+          "add": 7,
+          "del": 2,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build.gradle.kts",
+          "add": 4,
+          "del": 3,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 5,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "settings.gradle.kts",
+          "add": 1,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "version-catalog",
@@ -41,10 +643,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-21T14:55:34Z",
-    "updated": "2026-12-21T15:41:14Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-21T15:59:16Z",
+    "updated": "2026-12-21T15:59:16Z",
+    "detail": "Landed in PR #49.",
     "steps": [
       "sizing",
       "interview",
@@ -59,9 +661,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -353,9 +953,8 @@
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-21T15:41:14Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-21T15:59:16Z"
     },
     "history": {
       "sizing": [
@@ -990,6 +1589,104 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-21T14:55:34Z",
+          "ended": "2026-12-21T15:43:43Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-21T15:41:14Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-21T14:55:34Z",
+                "finished": "2026-12-21T15:08:46Z",
+                "report": "The review found eleven points: ten of wording and layout, being applied, and one that would change when a module gets its API reference, which the plan settled and which stays."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-21T15:08:46Z",
+                "finished": "2026-12-21T15:24:30Z",
+                "report": "The comments and KDoc are corrected with the code unchanged; the API reference builds with no warning, and the tests of both changed modules pass."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-21T15:24:30Z",
+                "report": "The comments and KDoc are corrected with the code unchanged; the API reference builds with no warning, and the tests of both changed modules pass."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-21T15:24:30Z",
+                "finished": "2026-12-21T15:33:53Z",
+                "report": "The as-built record, the known gaps and the outcome of each assumption are written, the design has two dated corrections, and the README and CHANGELOG already say what was built."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-21T15:33:53Z",
+                "report": "The as-built record, the known gaps and the outcome of each assumption are written, the design has two dated corrections, and the README and CHANGELOG already say what was built."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-21T15:34:38Z",
+                "finished": "2026-12-21T15:37:59Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-21T15:37:59Z",
+                "finished": "2026-12-21T15:41:14Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-21T15:43:43Z",
+          "ended": "2026-12-21T15:44:21Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-21T15:43:43Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-21T15:44:21Z",
+          "ended": "2026-12-21T15:59:16Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-21T15:44:21Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
+        }
       ]
     },
     "next": null,
@@ -1130,6 +1827,13 @@
       "date": "2026-12-21",
       "ref": "plan.md",
       "note": "A plan in six stages: the publication convention's Dokka narrowed to a Gradle plugin module, the module and its publication, the reader of the catalog file, the module's gating tests, the documents and a verification. Its re-pass held the unit's slice against the code with one difference: the catalog module applies the Kotlin plugin for its tests, so the convention gives Dokka only to a module whose javadoc jar Dokka renders. Its check put the record of the API reference pages ahead of the convention change. No version moves."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-21",
+      "ref": "PR #49",
+      "note": "merged as 3571fa9"
     }
   ],
   "trail": [
@@ -1296,6 +2000,22 @@
       "date": "2026-12-21",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-21",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-21",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-21",
+      "column": "built",
+      "label": "Landed in PR #49, merge 3571fa9",
+      "ref": "PR #49"
     }
   ],
   "rows": [
@@ -1368,59 +2088,6 @@
           "link": "plan.md#55-dokka-only-where-a-javadoc-jar-renders"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "files": [
-          "build-catalog/build.gradle.kts",
-          "settings.gradle.kts",
-          "build-logic/src/main/kotlin/buildframework.publication.gradle.kts",
-          "build.gradle.kts"
-        ],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`build-catalog` was included in the settings between `build-base` and `build-jvm-library`; its script applies `version-catalog` and the repository's Kotlin JVM, test-set and publication conventions, and the module holds no main source."
-          },
-          {
-            "state": "as-planned",
-            "text": "The `catalog` block imports `gradle/libs.versions.toml` as it is, with `from(files(...))`; the generated catalog carries the file's versions, libraries and plugins unchanged."
-          },
-          {
-            "state": "as-planned",
-            "text": "The publication `maven` was generated with the `.toml`, a POM with `toml` packaging and no dependencies, and module metadata whose one variant, `versionCatalogElements`, holds the one `.toml` file; no jar is in it."
-          },
-          {
-            "state": "amended",
-            "text": "The publication convention's Dokka hook was nested inside the `java-gradle-plugin` hook, so Dokka and its theme reach only a module with both plugins, in either order; the plugin modules render the same API pages as before. Two cases of `PublicationConventionComponentTest` were renamed: the one on a plugin module's javadoc and sources jars, which now checks the convention before and after the kind plugin, and the one on Dokka's publication tasks, whose name now says its module is a Gradle plugin module in Kotlin.",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "Twelve gating tests have fuller names than the plan's list. Section 9.2 heads the tests of `CatalogAliasesGatingTest`, `CatalogPublicationGatingTest` and `TestSetsGatingTest` with short phrases, six of which name only what is looked at, such as \"the versions\" and \"the POM's coordinates\". In the code each test is named by the outcome it asserts, so a failing one says what no longer holds. Those six are `the tables are metadata, versions, libraries and plugins, in that order`, `the versions table has exactly the listed aliases` and the same for the libraries and the plugins tables, `the …",
-              "hash": "af774b088a3d"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "`gradle.properties` was left unchanged: both version lines are still `1.0.0-SNAPSHOT`."
-          }
-        ],
-        "changes": [
-          {
-            "what": "The case of `PublicationConventionComponentTest` that checks a plugin module's javadoc and sources jars is renamed: it checks the convention applied before or after the kind plugin, and its name says so.",
-            "why": "The plan had the case gain the convention-first order under its old name; the name now states both orders it checks. What it asserts for the kind-plugin-first order is unchanged.",
-            "when": "Reported at stage verification",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The Dokka case of `PublicationConventionComponentTest` that checks the publication task and Maven Central's is renamed for the module it tests, a Gradle plugin module in Kotlin, and so are the class's two helpers that make such a module.",
-            "why": "Its module applies `java-gradle-plugin` beside the Kotlin JVM plugin, and a Kotlin module alone now gets no Dokka, so the old name was no longer true. Its assertions are unchanged.",
-            "when": "Correction of Quality Review 2",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1520,6 +2187,59 @@
         ],
         "source": "plan.md §5.1, §5.3, §5.5, §6.1 to §6.4",
         "link": "plan.md#51-the-module-and-its-publication"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "files": [
+          "build-catalog/build.gradle.kts",
+          "settings.gradle.kts",
+          "build-logic/src/main/kotlin/buildframework.publication.gradle.kts",
+          "build.gradle.kts"
+        ],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`build-catalog` was included in the settings between `build-base` and `build-jvm-library`; its script applies `version-catalog` and the repository's Kotlin JVM, test-set and publication conventions, and the module holds no main source."
+          },
+          {
+            "state": "as-planned",
+            "text": "The `catalog` block imports `gradle/libs.versions.toml` as it is, with `from(files(...))`; the generated catalog carries the file's versions, libraries and plugins unchanged."
+          },
+          {
+            "state": "as-planned",
+            "text": "The publication `maven` was generated with the `.toml`, a POM with `toml` packaging and no dependencies, and module metadata whose one variant, `versionCatalogElements`, holds the one `.toml` file; no jar is in it."
+          },
+          {
+            "state": "amended",
+            "text": "The publication convention's Dokka hook was nested inside the `java-gradle-plugin` hook, so Dokka and its theme reach only a module with both plugins, in either order; the plugin modules render the same API pages as before. Two cases of `PublicationConventionComponentTest` were renamed: the one on a plugin module's javadoc and sources jars, which now checks the convention before and after the kind plugin, and the one on Dokka's publication tasks, whose name now says its module is a Gradle plugin module in Kotlin.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "Twelve gating tests have fuller names than the plan's list. Section 9.2 heads the tests of `CatalogAliasesGatingTest`, `CatalogPublicationGatingTest` and `TestSetsGatingTest` with short phrases, six of which name only what is looked at, such as \"the versions\" and \"the POM's coordinates\". In the code each test is named by the outcome it asserts, so a failing one says what no longer holds. Those six are `the tables are metadata, versions, libraries and plugins, in that order`, `the versions table has exactly the listed aliases` and the same for the libraries and the plugins tables, `the …",
+              "hash": "af774b088a3d"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "`gradle.properties` was left unchanged: both version lines are still `1.0.0-SNAPSHOT`."
+          }
+        ],
+        "changes": [
+          {
+            "what": "The case of `PublicationConventionComponentTest` that checks a plugin module's javadoc and sources jars is renamed: it checks the convention applied before or after the kind plugin, and its name says so.",
+            "why": "The plan had the case gain the convention-first order under its old name; the name now states both orders it checks. What it asserts for the kind-plugin-first order is unchanged.",
+            "when": "Reported at stage verification",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The Dokka case of `PublicationConventionComponentTest` that checks the publication task and Maven Central's is renamed for the module it tests, a Gradle plugin module in Kotlin, and so are the class's two helpers that make such a module.",
+            "why": "Its module applies `java-gradle-plugin` beside the Kotlin JVM plugin, and a Kotlin module alone now gets no Dokka, so the old name was no longer true. Its assertions are unchanged.",
+            "when": "Correction of Quality Review 2",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1580,31 +2300,6 @@
           "link": "plan.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "build-catalog/build.gradle.kts"
-        ],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The aliases `build-base`, `build-jvm-library` and `build-publishing` were added at the plugin ids the three plugin modules declare in their `gradlePlugin` blocks."
-          },
-          {
-            "state": "as-planned",
-            "text": "The three entries were added in the module's `catalog` block after the file's import, each at `project.version` written on the entry; the published `[versions]` table holds the file's seven entries and no framework version."
-          },
-          {
-            "state": "as-planned",
-            "text": "The alias names and the coordinates `io.github.spartanlaboratories:build-catalog` were published as the plan names them; the module adds no Experimental seam."
-          },
-          {
-            "state": "as-planned",
-            "text": "Nothing in the module pins the entries' versions: they are the file's, as it stands, and the three plugins' are the build's."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1671,6 +2366,31 @@
         ],
         "source": "plan.md §5.2, §5.7",
         "link": "plan.md#52-the-three-plugins-in-the-catalog"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "build-catalog/build.gradle.kts"
+        ],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The aliases `build-base`, `build-jvm-library` and `build-publishing` were added at the plugin ids the three plugin modules declare in their `gradlePlugin` blocks."
+          },
+          {
+            "state": "as-planned",
+            "text": "The three entries were added in the module's `catalog` block after the file's import, each at `project.version` written on the entry; the published `[versions]` table holds the file's seven entries and no framework version."
+          },
+          {
+            "state": "as-planned",
+            "text": "The alias names and the coordinates `io.github.spartanlaboratories:build-catalog` were published as the plan names them; the module adds no Experimental seam."
+          },
+          {
+            "state": "as-planned",
+            "text": "Nothing in the module pins the entries' versions: they are the file's, as it stands, and the three plugins' are the build's."
+          }
+        ]
       }
     },
     {
@@ -1723,89 +2443,6 @@
           "link": "plan.md#54-the-modules-tests"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "files": [
-          "build-catalog/build.gradle.kts",
-          "build-catalog/src/test/kotlin/com/spartanlabs/testing/support/catalog/CatalogToml.kt",
-          "build-catalog/src/test/kotlin/com/spartanlabs/testing/support/catalog/PublishedCatalog.kt",
-          "build-catalog/src/test/kotlin/com/spartanlabs/testing/support/catalog/FrameworkPlugins.kt",
-          "build-catalog/src/test/kotlin/com/spartanlabs/testing/deterministic/build/catalog/CatalogTomlDeterministicTest.kt",
-          "build-catalog/src/test/kotlin/com/spartanlabs/testing/gating/build/catalog/"
-        ],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`CatalogPluginsGatingTest` was written to read each of `build-base`, `build-jvm-library` and `build-publishing` in the generated catalog as exactly its id and the build's version, with no version reference."
-          },
-          {
-            "state": "as-planned",
-            "text": "A test of `CatalogPluginsGatingTest` compares each of the three ids with the id its plugin module's script declares and with the generated entry's id."
-          },
-          {
-            "state": "amended",
-            "text": "`CatalogAliasesGatingTest` was written to pin the tables `metadata`, `versions`, `libraries` and `plugins` in that order, no bundles, each table's aliases as a literal list, and every version reference resolved, the libraries' and the plugins' each on its own. Its three alias tests are named for the outcome they assert, not by the plan's names.",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "Twelve gating tests have fuller names than the plan's list. Section 9.2 heads the tests of `CatalogAliasesGatingTest`, `CatalogPublicationGatingTest` and `TestSetsGatingTest` with short phrases, six of which name only what is looked at, such as \"the versions\" and \"the POM's coordinates\". In the code each test is named by the outcome it asserts, so a failing one says what no longer holds. Those six are `the tables are metadata, versions, libraries and plugins, in that order`, `the versions table has exactly the listed aliases` and the same for the libraries and the plugins tables, `the …",
-              "hash": "af774b088a3d"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "A test of `CatalogPluginsGatingTest` fails when one of the three aliases, normalised, is an alias of any table of `gradle/libs.versions.toml`, where Gradle itself only warns."
-          },
-          {
-            "state": "as-planned",
-            "text": "`CatalogContentGatingTest` was written: the generated versions and libraries equal the file's, and the generated plugins less the three equal the file's."
-          },
-          {
-            "state": "amended",
-            "text": "`CatalogPublicationGatingTest` was written to pin the POM's name, description, coordinates, `toml` packaging and empty dependencies, and the module metadata's one variant, `versionCatalogElements`, with one `.toml` file and no dependency or constraint. Its two tests of the POM's name, description and coordinates are named for the outcome they assert, not by the plan's names.",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "Twelve gating tests have fuller names than the plan's list. Section 9.2 heads the tests of `CatalogAliasesGatingTest`, `CatalogPublicationGatingTest` and `TestSetsGatingTest` with short phrases, six of which name only what is looked at, such as \"the versions\" and \"the POM's coordinates\". In the code each test is named by the outcome it asserts, so a failing one says what no longer holds. Those six are `the tables are metadata, versions, libraries and plugins, in that order`, `the versions table has exactly the listed aliases` and the same for the libraries and the plugins tables, `the …",
-              "hash": "af774b088a3d"
-            }
-          },
-          {
-            "state": "amended",
-            "text": "`CatalogToml`, the reader of both forms of the file in the module's test support, was written with `CatalogTomlDeterministicTest`, 22 tests in the deterministic set. It refuses each form the plan lists, with its line, but takes an entry's quoted key, its quotes kept in the alias, and does not check the values of `[metadata]`; the tests cover five refusals more than the plan lists, each refusal checked by its line and its reason.",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "Twelve gating tests have fuller names than the plan's list. Section 9.2 heads the tests of `CatalogAliasesGatingTest`, `CatalogPublicationGatingTest` and `TestSetsGatingTest` with short phrases, six of which name only what is looked at, such as \"the versions\" and \"the POM's coordinates\". In the code each test is named by the outcome it asserts, so a failing one says what no longer holds. Those six are `the tables are metadata, versions, libraries and plugins, in that order`, `the versions table has exactly the listed aliases` and the same for the libraries and the plugins tables, `the …",
-              "hash": "af774b088a3d"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "`CatalogTomlDeterministicTest` has five refusal cases more than the plan lists: a library and a plugin that are not inline tables, a field of an inline table with no `=`, a `module` with an empty part and a `module` with a second colon.",
-            "why": "The reader refuses these forms too, and no test covered those refusals.",
-            "when": "Correction of Quality Review 1",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "Five gating tests are named for the outcome they assert, where the plan names them by a noun phrase: three in `CatalogAliasesGatingTest` and two in `CatalogPublicationGatingTest`.",
-            "why": "A failing test now says what no longer holds. They assert what the plan lists.",
-            "when": "Correction of Quality Review 1",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "Every refusal case of `CatalogTomlDeterministicTest` also asserts the reason in the message, beside the line the plan asks for.",
-            "why": "By its line alone, a case could pass when another check refused its text.",
-            "when": "Correction of Quality Review 2",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1937,6 +2574,103 @@
         ],
         "source": "plan.md §5.4, §9",
         "link": "plan.md#54-the-modules-tests"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "files": [
+          "build-catalog/build.gradle.kts",
+          "build-catalog/src/test/kotlin/com/spartanlabs/testing/support/catalog/CatalogToml.kt",
+          "build-catalog/src/test/kotlin/com/spartanlabs/testing/support/catalog/PublishedCatalog.kt",
+          "build-catalog/src/test/kotlin/com/spartanlabs/testing/support/catalog/FrameworkPlugins.kt",
+          "build-catalog/src/test/kotlin/com/spartanlabs/testing/deterministic/build/catalog/CatalogTomlDeterministicTest.kt",
+          "build-catalog/src/test/kotlin/com/spartanlabs/testing/gating/build/catalog/"
+        ],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`CatalogPluginsGatingTest` was written to read each of `build-base`, `build-jvm-library` and `build-publishing` in the generated catalog as exactly its id and the build's version, with no version reference."
+          },
+          {
+            "state": "as-planned",
+            "text": "A test of `CatalogPluginsGatingTest` compares each of the three ids with the id its plugin module's script declares and with the generated entry's id."
+          },
+          {
+            "state": "amended",
+            "text": "`CatalogAliasesGatingTest` was written to pin the tables `metadata`, `versions`, `libraries` and `plugins` in that order, no bundles, each table's aliases as a literal list, and every version reference resolved, the libraries' and the plugins' each on its own. Its three alias tests are named for the outcome they assert, not by the plan's names.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "Twelve gating tests have fuller names than the plan's list. Section 9.2 heads the tests of `CatalogAliasesGatingTest`, `CatalogPublicationGatingTest` and `TestSetsGatingTest` with short phrases, six of which name only what is looked at, such as \"the versions\" and \"the POM's coordinates\". In the code each test is named by the outcome it asserts, so a failing one says what no longer holds. Those six are `the tables are metadata, versions, libraries and plugins, in that order`, `the versions table has exactly the listed aliases` and the same for the libraries and the plugins tables, `the …",
+              "hash": "af774b088a3d"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "A test of `CatalogPluginsGatingTest` fails when one of the three aliases, normalised, is an alias of any table of `gradle/libs.versions.toml`, where Gradle itself only warns."
+          },
+          {
+            "state": "as-planned",
+            "text": "`CatalogContentGatingTest` was written: the generated versions and libraries equal the file's, and the generated plugins less the three equal the file's."
+          },
+          {
+            "state": "amended",
+            "text": "`CatalogPublicationGatingTest` was written to pin the POM's name, description, coordinates, `toml` packaging and empty dependencies, and the module metadata's one variant, `versionCatalogElements`, with one `.toml` file and no dependency or constraint. Its two tests of the POM's name, description and coordinates are named for the outcome they assert, not by the plan's names.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "Twelve gating tests have fuller names than the plan's list. Section 9.2 heads the tests of `CatalogAliasesGatingTest`, `CatalogPublicationGatingTest` and `TestSetsGatingTest` with short phrases, six of which name only what is looked at, such as \"the versions\" and \"the POM's coordinates\". In the code each test is named by the outcome it asserts, so a failing one says what no longer holds. Those six are `the tables are metadata, versions, libraries and plugins, in that order`, `the versions table has exactly the listed aliases` and the same for the libraries and the plugins tables, `the …",
+              "hash": "af774b088a3d"
+            }
+          },
+          {
+            "state": "amended",
+            "text": "`CatalogToml`, the reader of both forms of the file in the module's test support, was written with `CatalogTomlDeterministicTest`, 22 tests in the deterministic set. It refuses each form the plan lists, with its line, but takes an entry's quoted key, its quotes kept in the alias, and does not check the values of `[metadata]`; the tests cover five refusals more than the plan lists, each refusal checked by its line and its reason.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "Twelve gating tests have fuller names than the plan's list. Section 9.2 heads the tests of `CatalogAliasesGatingTest`, `CatalogPublicationGatingTest` and `TestSetsGatingTest` with short phrases, six of which name only what is looked at, such as \"the versions\" and \"the POM's coordinates\". In the code each test is named by the outcome it asserts, so a failing one says what no longer holds. Those six are `the tables are metadata, versions, libraries and plugins, in that order`, `the versions table has exactly the listed aliases` and the same for the libraries and the plugins tables, `the …",
+              "hash": "af774b088a3d"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "`CatalogTomlDeterministicTest` has five refusal cases more than the plan lists: a library and a plugin that are not inline tables, a field of an inline table with no `=`, a `module` with an empty part and a `module` with a second colon.",
+            "why": "The reader refuses these forms too, and no test covered those refusals.",
+            "when": "Correction of Quality Review 1",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "Every refusal case of `CatalogTomlDeterministicTest` also asserts the reason in the message, beside the line the plan asks for.",
+            "why": "By its line alone, a case could pass when another check refused its text.",
+            "when": "Correction of Quality Review 2",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "Twelve gating tests, those of `CatalogAliasesGatingTest`, `CatalogPublicationGatingTest` and `TestSetsGatingTest`, have fuller names than the plan's list: each is named for the outcome it asserts.",
+            "why": "The plan heads them with short phrases, six of which name only what is looked at; a failing test now says what no longer holds. They assert what the plan lists. Five of them took these names in the Correction of Quality Review 1.",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`CatalogToml` takes an entry's quoted key, its quotes kept in the alias, and does not check the values of `[metadata]`.",
+            "why": "The plan has a form the reader does not know fail the parse, and its list does not name a quoted key. Neither catalog file has one, the one value of `[metadata]` is Gradle's own `format.version`, and the reader's KDoc says what it does not check.",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`PublishedCatalog.pom` throws an `org.xml.sax.SAXException` for a POM that is not well-formed XML or declares a DOCTYPE, where the plan has an `IllegalArgumentException`.",
+            "why": "It is the exception of the harness's own reader, `PomFile.parse`, which the design has the harness own; the test fails with the reader's message either way.",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The comments go further than the plan lists: the reader and its test have regions by topic, the TOML texts and the regular expressions carry the editor's language hints, and line comments give the reasons behind the reader's splits and the six orders of the plugins.",
+            "why": "The code they stand beside is the plan's; the plan's list of comments names none of them.",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1968,33 +2702,6 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "README.md",
-          "CHANGELOG.md",
-          "CONTRIBUTING.md"
-        ],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The README's section \"The version catalog\" was written between the publishing plugin and Building: the coordinates, what the catalog holds, the import snippet, a table of every alias with its accessor, and the promise that the coordinates and alias names are API from `1.0.0`; Building names `build-catalog`."
-          },
-          {
-            "state": "as-planned",
-            "text": "One `build-catalog` entry was added under `## [Unreleased]`, `### Added`, beside the other modules' entries."
-          },
-          {
-            "state": "as-planned",
-            "text": "CONTRIBUTING's section \"A catalog module\" was written, with the module's `catalog` block, its plugin ids and its tests; the catalogs, the commit scopes and the commands name the module too."
-          },
-          {
-            "state": "as-planned",
-            "text": "CONTRIBUTING's conventions table now says the publication convention gives Dokka with the organization's theme to a Gradle plugin module, and that the catalog module applies the Kotlin JVM convention for its tests alone."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2073,6 +2780,33 @@
         "risks": [],
         "source": "plan.md §8",
         "link": "plan.md#8-documentation-impact"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "README.md",
+          "CHANGELOG.md",
+          "CONTRIBUTING.md"
+        ],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The README's section \"The version catalog\" was written between the publishing plugin and Building: the coordinates, what the catalog holds, the import snippet, a table of every alias with its accessor, and the promise that the coordinates and alias names are API from `1.0.0`; Building names `build-catalog`."
+          },
+          {
+            "state": "as-planned",
+            "text": "One `build-catalog` entry was added under `## [Unreleased]`, `### Added`, beside the other modules' entries."
+          },
+          {
+            "state": "as-planned",
+            "text": "CONTRIBUTING's section \"A catalog module\" was written, with the module's `catalog` block, its plugin ids and its tests; the catalogs, the commit scopes and the commands name the module too."
+          },
+          {
+            "state": "as-planned",
+            "text": "CONTRIBUTING's conventions table now says the publication convention gives Dokka with the organization's theme to a Gradle plugin module, and that the catalog module applies the Kotlin JVM convention for its tests alone."
+          }
+        ]
       }
     },
     {
@@ -2103,22 +2837,6 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "No test tying a plugin module to the file was added: `build-base`, `build-jvm-library` and `build-publishing` keep their own `PublishedPluginGatingTest` and `BuildVersionsGatingTest` unchanged, and the catalog module reads their scripts for their plugin ids alone.",
-            "ref": "consequences.md#7-follow-ups-this-unit-leaves",
-            "excerpt": {
-              "ref": "consequences.md#7-follow-ups-this-unit-leaves",
-              "heading": "7. Follow-ups this unit leaves",
-              "paragraph": "Each follow-up of `plan.md` section 13 is a row above, but for four:",
-              "hash": "81f956105a08"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2136,6 +2854,22 @@
         "defense": "The tie of a plugin module to the file is a fact of that module, and each plugin's unit already carries its tests. The catalog module reads the plugin modules' scripts for one fact only, their plugin ids.",
         "source": "plan.md §4",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "No test tying a plugin module to the file was added: `build-base`, `build-jvm-library` and `build-publishing` keep their own `PublishedPluginGatingTest` and `BuildVersionsGatingTest` unchanged, and the catalog module reads their scripts for their plugin ids alone.",
+            "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+              "heading": "7. Follow-ups this unit leaves",
+              "paragraph": "Each follow-up of `plan.md` section 13 is a row above, but for four:",
+              "hash": "81f956105a08"
+            }
+          }
+        ]
       }
     },
     {
@@ -2167,33 +2901,6 @@
           "link": "../architecture.md#69-the-acceptance-tests-acceptance-tests"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "No test imports the catalog by its coordinates: that import, with Maven Central as the only other repository, and the check of the framework's own files with the catalog's `.toml`, POM and module metadata, are left to #12, which is open.",
-            "ref": "consequences.md#4-sibling-units",
-            "excerpt": {
-              "ref": "consequences.md#4-sibling-units",
-              "heading": "4. Sibling units",
-              "paragraph": "[#3][i3] `repository-build`, [#4][i4] `test-harness`, [#5][i5] `ci`, [#6][i6] `base-plugin`, [#7][i7] `jvm-library-plugin`, [#8][i8] `publishing-plugin` and [#9][i9] `publication-checks` have landed, and this unit's seams with them are pinned to their code as built in `plan.md` section 12. What each later unit takes from this one:",
-              "hash": "022e6ef86ec4"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "Nothing was uploaded: both version lines stay at `1.0.0-SNAPSHOT`, and the catalog reaches Maven Central at the first release, #14, which is open.",
-            "ref": "consequences.md#4-sibling-units",
-            "excerpt": {
-              "ref": "consequences.md#4-sibling-units",
-              "heading": "4. Sibling units",
-              "paragraph": "[#3][i3] `repository-build`, [#4][i4] `test-harness`, [#5][i5] `ci`, [#6][i6] `base-plugin`, [#7][i7] `jvm-library-plugin`, [#8][i8] `publishing-plugin` and [#9][i9] `publication-checks` have landed, and this unit's seams with them are pinned to their code as built in `plan.md` section 12. What each later unit takes from this one:",
-              "hash": "022e6ef86ec4"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2221,11 +2928,38 @@
         "defense": "A library's import needs the whole framework line published, which the acceptance tests set up, and Maven Central takes no snapshot, so nothing here uploads. Nothing in this repository resolves the published catalog.",
         "source": "plan.md §4",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "No test imports the catalog by its coordinates: that import, with Maven Central as the only other repository, and the check of the framework's own files with the catalog's `.toml`, POM and module metadata, are left to #12, which is open.",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "[#3][i3] `repository-build`, [#4][i4] `test-harness`, [#5][i5] `ci`, [#6][i6] `base-plugin`, [#7][i7] `jvm-library-plugin`, [#8][i8] `publishing-plugin` and [#9][i9] `publication-checks` have landed, and this unit's seams with them are pinned to their code as built in `plan.md` section 12. What each later unit takes from this one:",
+              "hash": "022e6ef86ec4"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "Nothing was uploaded: both version lines stay at `1.0.0-SNAPSHOT`, and the catalog reaches Maven Central at the first release, #14, which is open.",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "[#3][i3] `repository-build`, [#4][i4] `test-harness`, [#5][i5] `ci`, [#6][i6] `base-plugin`, [#7][i7] `jvm-library-plugin`, [#8][i8] `publishing-plugin` and [#9][i9] `publication-checks` have landed, and this unit's seams with them are pinned to their code as built in `plan.md` section 12. What each later unit takes from this one:",
+              "hash": "022e6ef86ec4"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "Nothing is published: the framework line gains `build-catalog`, a version catalog with no jar, holding the file's versions, libraries and plugins and the framework's three plugins at the framework's version, and both version lines stay at `1.0.0-SNAPSHOT` until the first release. The catalog's coordinates and alias names are Stable Core from `1.0.0`. The plugin modules publish what they did: the publication convention now gives Dokka only to a Gradle plugin module.",
     "none": null,
     "release": {
@@ -2248,7 +2982,7 @@
         "kind": "artifact",
         "system": null,
         "effect": "none",
-        "summary": "They render the same API pages and publish the same javadoc jars, POMs and module metadata: as Gradle plugin modules they keep Dokka from the convention.",
+        "summary": "They render the same API pages, the list of pages each renders equal to the one recorded before the change, and publish the same javadoc jars, POMs and module metadata: as Gradle plugin modules they keep Dokka from the convention.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -2272,7 +3006,7 @@
         "kind": "system",
         "system": null,
         "effect": "additive",
-        "summary": "The markers configure their own Dokka; the acceptance tests import the catalog by its coordinates, find its `.toml`, POM and module metadata and no jar, and may move its reader to the harness; the project site has no API pages for it; the first release publishes it at `1.0.0` and freezes its names.",
+        "summary": "The markers configure their own Dokka; the acceptance tests import the catalog by its coordinates, find its `.toml`, POM and module metadata and no jar, and may move its reader to the harness, with what the reader does not check; the project site has no API pages for it; the first release publishes it at `1.0.0` and freezes its names.",
         "link": "consequences.md#4-sibling-units"
       }
     ],
@@ -2314,7 +3048,101 @@
     ],
     "conversion": [],
     "source": "consequences.md",
-    "link": "consequences.md#1-published-artifacts"
+    "link": "consequences.md#1-published-artifacts",
+    "changes": [
+      {
+        "entry": "downstream.4",
+        "system": "version-catalog",
+        "what": "The reader the acceptance tests may move to the harness takes an entry's quoted key for another alias and does not check the values of `[metadata]`, so what it does not check moves with it.",
+        "why": "The plan had every form the reader does not know fail the parse. Neither catalog file has a quoted key, and the reader's KDoc says what it does not check.",
+        "when": "At the landing, from the reconciled documents",
+        "link": "consequences.md#8-known-gaps"
+      }
+    ],
+    "dump": {
+      "computed": {
+        "base": "310b65f",
+        "merge": "3571fa9",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": false,
+          "before": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "after": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-21T14:53:42Z",
@@ -2617,6 +3445,10 @@
           "from": "2026-12-21T04:21:13Z",
           "to": "2026-12-21T04:20:32Z"
         }
+      },
+      {
+        "what": "The catalog tests' change on test names read five gating tests, three in `CatalogAliasesGatingTest` and two in `CatalogPublicationGatingTest`; it reads twelve, in those two classes and `TestSetsGatingTest`, as the as-built record at the merge lists them and the code at `3571fa9` has them.",
+        "when": "2026-12-21"
       }
     ]
   },
