@@ -76,8 +76,15 @@ named as its project, where [the parent's layout](../architecture.md#5-the-repos
   which the JavaScript target's Node and Yarn repository runs into; `kotlin.stdlib.default.dependency=false`, so the
   markers pin their standard library at 2.3.0 themselves; the markers' conventions and the multiplatform kind, which that
   unit adds to `build-logic`.
+  > **Corrected 2026-12-22 (#11 as built):** the JavaScript target, with no environment chosen, declares no Node or Yarn
+  > repository, so the markers build under `FAIL_ON_PROJECT_REPOS` with the settings unchanged. See
+  > [`../11-markers/consequences.md`](../11-markers/consequences.md#6-the-landed-units-follow-ups-and-known-gaps),
+  > section 6.
 - **[#12][i12] `acceptance`:** the framework modules' `test` repositories, each emptied before a publication; a test
   publication unsigned at a snapshot version and signed with the harness's throwaway key at a release version.
+  > **Corrected 2026-12-22 (#11 as built):** a test publication is unsigned at a release version too, and needs no key: a
+  > build that publishes a module only to its `test` repository signs nothing of it, at any version. See
+  > [`../11-markers/plan.md`](../11-markers/plan.md#54-the-signing-rule), section 5.4.
 - **[#13][i13] `project-site`:** the aggregate's output under the root's `build/dokka/html`, and the branding files.
 - **[#14][i14] `first-release`:** the two version entries it moves to `1.0.0`, which the gating test of the root files
   accepts.
@@ -94,9 +101,9 @@ named as its project, where [the parent's layout](../architecture.md#5-the-repos
 
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
-| The markers' conventions and the multiplatform kind of `buildframework.publication` | [#11][i11] | The multiplatform library with its JVM target, and the JavaScript compile check, in `build-logic`; the repositories mode relaxed, or the Node and Yarn repository declared in the settings, if the JavaScript target needs it |
+| The markers' conventions and the multiplatform kind of `buildframework.publication` | [#11][i11] | The multiplatform library with its JVM target, and the JavaScript compile check, in `build-logic`; the repositories mode relaxed, or the Node and Yarn repository declared in the settings, if the JavaScript target needs it. **Closed** by [#11][i11]: the three conventions and the kind are in `build-logic`, and the settings need neither change ([`../11-markers/consequences.md`](../11-markers/consequences.md#6-the-landed-units-follow-ups-and-known-gaps), section 6) |
 | A lifecycle task at the root for a set's task name, and the API documentation job's command | [#5][i5] | A CI job that can name a set before every module declares it |
-| The signing of a test publication at a release version | The units that publish at a release version, with the key from [#4][i4] | Test publications that pass unchanged on the release commit |
+| The signing of a test publication at a release version | The units that publish at a release version, with the key from [#4][i4] | Test publications that pass unchanged on the release commit. **Closed** by [#11][i11], with no key: a build that publishes a module only to its `test` repository signs nothing of it, at any version ([`../11-markers/plan.md`](../11-markers/plan.md#54-the-signing-rule), section 5.4) |
 | What the in-memory tests cannot show: configuration-cache store and reuse, task execution, dependency resolution, the published plugin markers, and the deletion of the test repository before a publication | The nested-build tests, from [#4][i4] on | Those behaviours under test |
 | The pinned release in `gradle/build.versions.toml`, and the two test modules on the JVM library plugin | [#23][i23] | The test modules built by a release |
 | `build-base`'s opt-in marker in `buildframework.plugin-module` | [#6][i6] | Declarations behind the marker kept out of the API dumps |

@@ -21,9 +21,22 @@ object RepositoryBuild {
     const val PLUGIN_MODULE_JAVA_FLOOR: Int = 17
 
     /**
-     * The detekt configuration file every plugin module builds upon, relative to the root project directory: the
-     * framework's baseline, shipped in `build-base`'s resources. detekt fails a run on a listed file that does not
-     * exist.
+     * The Java release a multiplatform library's bytecode targets and its published JVM variants declare: a Java 11
+     * consumer reads them.
+     */
+    const val MULTIPLATFORM_LIBRARY_JAVA_FLOOR: Int = 11
+
+    /**
+     * The language and API version a multiplatform library compiles at: its class metadata, 2.3.0, is read by a Kotlin
+     * 2.2.0 compiler, the oldest the markers promise to; the standard library they publish is `markers-kotlin` of
+     * `gradle/build.versions.toml`.
+     */
+    const val MULTIPLATFORM_LIBRARY_KOTLIN: String = "2.3"
+
+    /**
+     * The detekt configuration file every plugin module and multiplatform library builds upon, relative to the root
+     * project directory: the framework's baseline, shipped in `build-base`'s resources. detekt fails a run on a listed
+     * file that does not exist.
      */
     const val DETEKT_BASELINE_PATH: String = "build-base/src/main/resources/META-INF/spartanlabs/detekt-baseline.yml"
 

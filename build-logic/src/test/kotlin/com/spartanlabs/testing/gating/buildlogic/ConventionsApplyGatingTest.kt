@@ -16,6 +16,7 @@ import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.tasks.testing.Test
 import org.gradle.plugin.devel.GradlePluginDevelopmentExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 //endregion
 
 //region 3. Utility / Catch-all
@@ -29,14 +30,17 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
+import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.io.TempDir
 import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
  * Gating tests - the conventions applied together, in each module shape this repository's modules take: an unpublished
- * Kotlin module, a Gradle plugin module and a version catalog module each apply their conventions and evaluate without
- * failure, with one mark of each convention present.
+ * Kotlin module, a Gradle plugin module, a version catalog module, a multiplatform library module and its JavaScript
+ * check module each apply their conventions and evaluate without failure, with one mark of each convention present. The
+ * test's Gradle user home gives `markersVersion` and switches the warning for a JavaScript target with no environment
+ * off, as the repository's `gradle.properties` does.
  */
 class ConventionsApplyGatingTest {
 
@@ -44,7 +48,13 @@ class ConventionsApplyGatingTest {
 
     @TempDir lateinit var gradleUserHome: File
 
-    private fun project(): Project = conventionProject(projectDir, gradleUserHome)
+    private fun project(): Project {
+        gradleUserHome.resolve("gradle.properties").writeText(
+            //language=Properties
+            "markersVersion=2.0.0-SNAPSHOT\nkotlin.suppressGradlePluginWarnings=JsEnvironmentNotChosenExplicitly\n",
+        )
+        return conventionProject(projectDir, gradleUserHome)
+    }
 
     private fun Project.published(): Project = also { project ->
         project.group = "io.github.spartanlaboratories"
@@ -112,5 +122,44 @@ class ConventionsApplyGatingTest {
         project.assertCoordinates("maven")
         assertTrue(project.tasks.names.containsAll(listOf("gatingTest", "deterministicTest")), project.tasks.names.toString())
         assertFalse("dokkaGeneratePublicationHtml" in project.tasks.names, project.tasks.names.toString())
+    }
+
+    @JUnitTest
+    fun `a multiplatform library module applies its conventions and evaluates`() {
+        val project = project().also { it.group = "io.github.spartanlaboratories" }.applying(
+            "buildframework.markers-line",
+            "buildframework.multiplatform-library",
+            "buildframework.test-sets",
+            "buildframework.nested-build-tests",
+            "buildframework.publication",
+        )
+        project.declareComponentAndIntegration()
+
+        project.evaluated()
+
+        assertNotNull(project.extensions.findByType(KotlinMultiplatformExtension::class.java))
+        assertTrue(
+            project.tasks.names.containsAll(listOf("apiCheck", "dokkaGeneratePublicationHtml", "test")),
+            project.tasks.names.toString(),
+        )
+        project.assertTestSetTasks()
+        val root = project.extensions.getByType(PublishingExtension::class.java).publications.getByName("kotlinMultiplatform")
+            as MavenPublication
+        assertEquals(
+            listOf("io.github.spartanlaboratories", "module", "2.0.0-SNAPSHOT"),
+            listOf(root.groupId, root.artifactId, root.version),
+        )
+    }
+
+    @JUnitTest
+    fun `a JavaScript check module applies its convention and evaluates`() {
+        val root = project()
+        val module = ProjectBuilder.builder().withName("sample-commoncheck").withParent(root)
+            .withProjectDir(projectDir.resolve("sample-commoncheck")).build()
+            .applying("buildframework.common-check")
+
+        module.evaluated()
+
+        assertTrue(module.tasks.names.containsAll(listOf("verifySharedSources", "compileKotlinJs")), module.tasks.names.toString())
     }
 }

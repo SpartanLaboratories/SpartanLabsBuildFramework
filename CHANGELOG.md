@@ -75,3 +75,7 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   `BuildFeaturesIntegrationTest` and `ReleaseIntegrationTest`, no longer fail at times: they read a file that the
   sample's script writes when Gradle creates a task, where they read a line the script printed, which Gradle's compiler
   of Kotlin scripts can keep out of the build's output.
+- A publication to a module's `test` repository alone is no longer signed, at any version, whatever signing key the
+  machine holds (#32): the tests' publications were signed with the developer's own key at a snapshot version and failed
+  without one at a release version. A publication anywhere else, to Maven local or Maven Central, is signed as before,
+  its copies in the `test` repository included when both are in one build.

@@ -1,0 +1,3 @@
+public abstract interface annotation class com/spartanlabs/annotation/SupportedExtension : java/lang/annotation/Annotation {
+}
+

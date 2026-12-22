@@ -74,11 +74,18 @@ What each unit meets:
   sets add to the plugin-test job's time, which A9 bounds (section 9).
 - **[#10][i10] `version-catalog`:** its tests start no nested build, so they run in the first job.
 - **[#11][i11] `markers`:** the consumer proof on Java 11 is the first test that may need a second JDK on the runner.
+  > **Corrected 2026-12-22 (#11 as built):** it needs none: the consumers compile for Java 11 on the JDK 21 toolchain,
+  > and `ci.yml` is unchanged. See
+  > [`../11-markers/consequences.md`](../11-markers/consequences.md#6-the-landed-units-follow-ups-and-known-gaps),
+  > section 6.
 - **[#12][i12] `acceptance`:** the first module that declares `e2e`; the root's task of that name then has a module's
   beside it. It measures A9 again. The patch that splits the plugin-test job
   ([`plan.md`](plan.md#64-the-split-applied-only-if-c1-is-false) section 6.4) is written against this unit's files as
   built and holds all that a split changes: the workflow, `WorkflowsGatingTest` with its comments, and
   `CONTRIBUTING.md`. Where a later unit has changed one of the three, the same edits are made by hand.
+  > **Corrected 2026-12-22 (#11 as built):** `markers-core` is the first module that declares `e2e`, and the plugin-test
+  > job runs its task with no change to the workflow. See
+  > [`../11-markers/consequences.md`](../11-markers/consequences.md#4-sibling-units), section 4.
 - **[#13][i13] `project-site`:** the actions of `pages.yml` are under the pin test from the day it exists, and the
   workflow states its own permissions.
 - **[#14][i14] `first-release`:** nothing to change here; the version lines are not in the workflow.

@@ -17,6 +17,7 @@ dependencies {
     dokka(project(":build-base"))
     dokka(project(":build-jvm-library"))
     dokka(project(":build-publishing"))
+    dokka(project(":markers-core"))
 }
 
 dokka {

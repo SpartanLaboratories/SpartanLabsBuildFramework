@@ -7,16 +7,24 @@ plugins {
     `kotlin-dsl`
 }
 
+// The JDK that compiles and tests this build: a build script cannot read its own RepositoryBuild.JDK_TOOLCHAIN.
 kotlin { jvmToolchain(21) }
 
 //region the carried plugins and the test dependencies
-// A plugin's marker coordinates, <id>:<id>.gradle.plugin:<version>, built from its catalog entry. On the implementation
-// classpath, the marker lets a convention apply the plugin by id with no version, so every carried version is the
-// catalog's.
+// A plugin's marker on the implementation classpath lets a convention apply the plugin by id with no version, so every
+// carried version is the catalog's.
+
+/**
+ * The coordinates of the marker artifact of this plugin's catalog entry, `<id>:<id>.gradle.plugin:<version>`.
+ *
+ * @return the coordinates, as a dependency notation.
+ */
 fun Provider<PluginDependency>.marker(): Provider<String> =
     map { plugin -> "${plugin.pluginId}:${plugin.pluginId}.gradle.plugin:${plugin.version.requiredVersion}" }
 
 dependencies {
+    // The Kotlin plugin's artifact declares both ids, so this marker also puts org.jetbrains.kotlin.multiplatform on
+    // the classpath.
     implementation(libs.plugins.kotlin.jvm.marker())
     implementation(libs.plugins.dokka.marker())
     implementation(libs.plugins.detekt.marker())
@@ -34,19 +42,28 @@ dependencies {
 //endregion
 
 //region the generated BuildVersions
-// The versions the conventions add to a module at run time, as constants of a generated object: a convention applied to a
-// project has no version catalog to read, so this build reads the catalog files and hands the values over. Each constant
-// holds the full notation of its catalog entry, so no coordinate is written twice. A build cannot use its own main
-// classes in its build script, so the task type is declared here.
+// A convention applied to a project has no version catalog to read, so this build reads the catalog files and hands the
+// values over, each as the full notation, so no coordinate is written twice. A build cannot use its own main classes in
+// its build script, so the task type is declared here.
+
+/**
+ * Generates the Kotlin object `BuildVersions`: the versions the conventions add to a module at run time, one constant for
+ * each, which holds the full dependency notation of its catalog entry.
+ */
 @CacheableTask
 abstract class GenerateBuildVersions : DefaultTask() {
-    // Each constant's name and dependency notation, in the order they are written.
+    /** Each constant's name and dependency notation, in the order they are written. */
     @get:Input
     abstract val constants: MapProperty<String, String>
 
+    /** The source directory the object is generated into, under the directories of its package. */
     @get:OutputDirectory
     abstract val outputDirectory: DirectoryProperty
 
+    /**
+     * Writes `com/spartanlabs/buildlogic/BuildVersions.kt` under [outputDirectory], with one documented constant for each
+     * entry of [constants], replacing the file of an earlier run. Logs the number of constants at info.
+     */
     @TaskAction
     fun generate() {
         val values = constants.get()
@@ -76,7 +93,12 @@ abstract class GenerateBuildVersions : DefaultTask() {
     }
 }
 
-// A library's dependency notation, group:name[:version], from its catalog entry; a versionless entry has no version.
+/**
+ * The dependency notation of this library's catalog entry, `<group>:<name>:<version>`; a versionless entry has no
+ * version, so its notation is `<group>:<name>`.
+ *
+ * @return the notation.
+ */
 fun Provider<MinimalExternalModuleDependency>.notation(): Provider<String> =
     map { library ->
         listOf(library.module.group, library.module.name, library.versionConstraint.requiredVersion)
@@ -90,6 +112,7 @@ val generateBuildVersions = tasks.register<GenerateBuildVersions>("generateBuild
     constants.put("JUNIT_JUPITER", buildLibs.junit.jupiter.notation())
     constants.put("KOTLIN_TEST_JUNIT5", libs.kotlin.test.junit5.notation())
     constants.put("JUNIT_PLATFORM_LAUNCHER", buildLibs.junit.platform.launcher.notation())
+    constants.put("MARKERS_KOTLIN_STDLIB", buildLibs.markers.kotlin.stdlib.notation())
     outputDirectory = layout.buildDirectory.dir("generated/buildVersions/kotlin")
 }
 
@@ -109,15 +132,20 @@ kotlin {
 // and .gitignore, branding files and Dokka styles they read.
 val repositoryDir: String = layout.projectDirectory.asFile.parentFile.absolutePath
 
-// The gating tests read the repository's files, so the files named here are inputs of the tasks that run them. A
-// directory is declared as a fileTree (inputs.dir fails the task when the directory is missing). The set folders under
-// src/test/kotlin, which one test lists, are not declared: a test class added to one changes the test classpath, which
-// is an input already.
+/**
+ * Prepares this task to run the gating tests: gives it the repository root as the system property
+ * `buildframework.repository.dir`, and declares the repository's files those tests read as its inputs, so a change to
+ * one reruns it.
+ */
 fun Test.readsRepositoryFiles() {
     systemProperty("buildframework.repository.dir", repositoryDir)
+    // A directory is declared as a fileTree (inputs.dir fails the task when the directory is missing). The set folders
+    // under src/test/kotlin, which one test lists, are not declared: a test class added to one changes the test
+    // classpath, which is an input already.
     inputs.files(
         "../gradle/libs.versions.toml", "../gradle/build.versions.toml", "../gradle.properties",
         "../settings.gradle.kts", "../build.gradle.kts", "settings.gradle.kts", "build.gradle.kts",
+        "../markers-core-commoncheck/build.gradle.kts",
         "../gradle/wrapper/gradle-wrapper.properties", "../.gitignore", "../.gitattributes",
         fileTree("src/main/kotlin") { include("*.gradle.kts") },
         fileTree("../docs/brand"),
@@ -126,6 +154,14 @@ fun Test.readsRepositoryFiles() {
     ).withPropertyName("repositoryFiles").withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
+/**
+ * Registers the task of one of build-logic's test sets, `<set>Test` in the `verification` group: it runs the tests of the
+ * package `com.spartanlabs.testing.<set>.buildlogic` on the JUnit Platform and fails when there are none.
+ *
+ * @param set the set's name in its package, for example `gating`.
+ * @param summary the task's description.
+ * @return the registered task.
+ */
 fun registerBuildLogicTestSetTask(set: String, summary: String): TaskProvider<Test> =
     tasks.register<Test>("${set}Test") {
         group = "verification"
@@ -151,7 +187,8 @@ registerBuildLogicTestSetTask(
 )
 registerBuildLogicTestSetTask(
     "deterministic",
-    "Deterministic - pure checks of the test sets, their selection and the catalog helpers.",
+    "Deterministic - pure checks of the test sets, their selection, the catalog helpers and the publication " +
+        "convention's signing decision.",
 )
 
 // `test` runs the three sets and is on `check`. It fails on an empty run too.
@@ -167,7 +204,8 @@ tasks.named<Test>("test") {
 }
 
 // No ORG_GRADLE_PROJECT_* variable reaches a test JVM: Gradle properties set that way reach every in-memory test project,
-// so a release job's signing key or Central credentials would change what the publishing plugin does there. The copy is
+// so a release job's signing key or Central credentials would change what the publishing plugin does there.
+// Security-sensitive: it also keeps those secrets out of the test JVMs, their reports and their logs. The copy is
 // made at execution, so the build script never reads the environment and the environment is no configuration-cache
 // input. The canary ORG_GRADLE_PROJECT_buildframeworkCanary, added before the copy, must not survive it, and the marker
 // BUILDFRAMEWORK_TEST_ENVIRONMENT, added after it, shows the filter ran; TestEnvironmentGatingTest and

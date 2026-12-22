@@ -137,7 +137,7 @@ What this unit does with the rows of [#3's file](../3-repository-build/consequen
 | Known gap ([section 8](../3-repository-build/consequences.md#8-known-gaps)): `componentTest`'s description leaves out the environment check | Closed ([`plan.md`](plan.md#611-build-logics-wording-fixes) section 6.11) |
 | Known gap (section 8): a test name in `PublicationConventionComponentTest` misstates where the footer comes from | Closed, in the same change |
 | Follow-up (section 6): the root aggregate's first member and the README's **Building** sentence | Still [#6][i6]'s. The sentence reads "No published module is in the build yet, so it writes no page for now.", which stays true with `test-harness` in the build until `build-base` joins the aggregate |
-| Follow-up (section 6): the signing of a test publication at a release version | Still with the units that publish at a release version; the key they sign with is the harness's `ThrowawayPgpKey` |
+| Follow-up (section 6): the signing of a test publication at a release version | Still with the units that publish at a release version; the key they sign with is the harness's `ThrowawayPgpKey`. **Closed** by [#11][i11], with no key: a build that publishes a module only to its `test` repository signs nothing of it, at any version ([`../11-markers/plan.md`](../11-markers/plan.md#54-the-signing-rule), section 5.4) |
 | Follow-up (section 6): a lifecycle task at the root for a set's task name | Still [#5][i5]'s, for the sets no module declares (section 4) |
 
 ## 7. Follow-ups this unit leaves
@@ -145,7 +145,7 @@ What this unit does with the rows of [#3's file](../3-repository-build/consequen
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
 | The first nested build with `PluginSource.Injected`, and the plugin modules' `integration` sets | [#6][i6] to [#8][i8] | The injected classpath run in a real nested build, and assumption A1 shown by [#6][i6]'s test compilation, with its one-line remedy if it fails (section 4) |
-| The consumer tests, the publication's wiring into `PluginSource.Published`, and a test publication signed at a release version | [#12][i12] | `Published` over the framework's own modules, and the throwaway key's first use |
+| The consumer tests, the publication's wiring into `PluginSource.Published`, and a test publication signed at a release version | [#12][i12] | `Published` over the framework's own modules, and the throwaway key's first use. The signing of the framework's own test publication is **closed** by [#11][i11]: it is unsigned at a release version too, and needs no key ([`../11-markers/plan.md`](../11-markers/plan.md#54-the-signing-rule), section 5.4) |
 | The plugin-test job | [#5][i5] | The nested-build sets on every push and pull request, on a JDK 21 runner |
 | Whether the plugin-test job splits the two sets across jobs or caches the TestKit home's downloads | [#5][i5], with the run times of [`final-implementation.md`](final-implementation.md#nested-build-run-times) | A job that fits the runner's time and bandwidth |
 | `test-harness` on the framework's JVM library plugin | [#23][i23] | The module built by a release, with the overrides of [`plan.md`](plan.md#12-interfaces-with-sibling-units) section 12 |

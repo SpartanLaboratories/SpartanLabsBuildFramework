@@ -94,7 +94,7 @@ class NestedBuildTestsConventionComponentTest {
     @JUnitTest
     fun `the tasks of declared sets are configured and componentTest and test are not`() {
         val project = conventionProject(projectDir, gradleUserHome)
-            .applying("buildframework.test-sets", "buildframework.nested-build-tests")
+            .applying("java", "buildframework.test-sets", "buildframework.nested-build-tests")
         project.extensions.getByType(TestSetsExtension::class.java).declare(*TestSet.entries.toTypedArray())
 
         nestedBuildTasks.forEach { assertConfigured(project, project.tasks.getByName(it) as Test, projectDir.resolve("build/testkit/projects")) }

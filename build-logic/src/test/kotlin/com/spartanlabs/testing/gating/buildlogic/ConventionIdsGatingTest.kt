@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Gating tests - build-logic's convention ids: its script plugins are exactly the five `buildframework.*` ids, none
+ * Gating tests - build-logic's convention ids: its script plugins are exactly the eight `buildframework.*` ids, none
  * carries the framework's own id prefix, build-logic sets no group, every test set folder has its task and is selected
  * by `test`, and no script reads a version catalog, which an in-memory project does not have.
  */
@@ -33,10 +33,13 @@ class ConventionIdsGatingTest {
     private fun File.pluginId(): String = name.removeSuffix(".gradle.kts")
 
     @JUnitTest
-    fun `the script plugins are exactly the five conventions`() {
+    fun `the script plugins are exactly the eight conventions`() {
         assertEquals(
             listOf(
+                "buildframework.common-check",
                 "buildframework.kotlin-jvm",
+                "buildframework.markers-line",
+                "buildframework.multiplatform-library",
                 "buildframework.nested-build-tests",
                 "buildframework.plugin-module",
                 "buildframework.publication",
@@ -48,7 +51,10 @@ class ConventionIdsGatingTest {
 
     @JUnitTest
     fun `every id starts buildframework and none the framework's own prefix`() {
-        scripts().map { it.pluginId() }.forEach { id ->
+        val ids = scripts().map { it.pluginId() }
+
+        assertTrue(ids.isNotEmpty())
+        ids.forEach { id ->
             assertTrue(id.startsWith("buildframework."), id)
             assertFalse(id.startsWith("io.github.spartanlaboratories"), id)
         }
@@ -81,7 +87,10 @@ class ConventionIdsGatingTest {
 
     @JUnitTest
     fun `no script reads a version catalog`() {
-        scripts().forEach { script ->
+        val scripts = scripts()
+
+        assertTrue(scripts.isNotEmpty())
+        scripts.forEach { script ->
             val text = script.readText()
             listOf("libs.", "buildLibs.", "versionCatalogs").forEach { reference ->
                 assertFalse(reference in text, "${script.name} mentions $reference")

@@ -221,6 +221,14 @@ and the settings surface freezes at the release unit, not when a unit lands, so 
 > framework carries 2.3.1, and `failOnWarning` stays on. See
 > [`8-publishing-plugin/plan.md`](8-publishing-plugin/plan.md#3-assumptions), section 3.
 
+> **Corrected 2026-12-22 (#11 as built):** A5 and A6 hold. A multiplatform library on the markers' conventions, the
+> root-POM rewrite included, stores the configuration cache on its first publication and reuses it on the second, and
+> publishes with isolated projects on and no configuration-cache problem. Two Kotlin 2.2.0 consumers compiled for
+> Java 11 against the published markers, one that reads the Gradle module metadata
+> and one that reads only the POM, resolve `markers-core-jvm` and the standard library 2.3.0 alone and compile against
+> the annotation. The markers stay at language and API version 2.3, with the standard library at 2.3.0. See
+> [`11-markers/final-implementation.md`](11-markers/final-implementation.md#acceptance), criteria 2, 4 and 6.
+
 ## 4. Non-goals
 
 Left out of this work, each a named follow-up:
@@ -403,6 +411,10 @@ for JavaScript.
 - **Does not own.** An entry only this repository's build needs (the multiplatform plugin, the markers' standard-library
   pin, test tooling): those live in the second catalog file, because publishing from the file publishes every entry. A
   plugin never reads a library's own catalog.
+  > **Corrected 2026-12-22 (#11 as built):** the multiplatform plugin needs no entry in either file: the Kotlin JVM
+  > plugin's marker on `build-logic`'s classpath brings `org.jetbrains.kotlin.multiplatform` with it, at the same
+  > version. The second catalog file holds the markers' standard-library pin. See
+  > [`11-markers/plan.md`](11-markers/plan.md#23-outside-world-facts-this-unit-rests-on), section 2.3.
 
 ### 6.3 The base plugin (`build-base`)
 
@@ -736,6 +748,13 @@ user-acceptance set. Every nested-build task shares one TestKit home behind one 
 never signed with a real key: at a snapshot version it is unsigned, and at a release version the harness supplies a
 throwaway key, so the tests pass unchanged on the release commit.
 
+> **Corrected 2026-12-22 (#11 as built):** a test publication is unsigned at every version and needs no key. Each module
+> decides from its own publish tasks: a build that publishes it only to its `test` repository signs nothing of it,
+> whatever key the machine holds, and one that also publishes it elsewhere signs every file, its copies in the `test`
+> repository included. The tests pass unchanged on the release commit with no key, and the harness's throwaway key
+> serves the tests that sign on purpose, or that hold a key so that an unsigned result can fail. See
+> [`11-markers/plan.md`](11-markers/plan.md#54-the-signing-rule), section 5.4.
+
 ## 8. Integration with existing systems
 
 No library moves in this work, so no existing file changes now. Each row below is a follow-up under F7, in the library's
@@ -890,6 +909,12 @@ every value a library might reasonably disagree with is a setting whose default 
 | `com.spartanlabs.annotation.SupportedExtension`: its name, package, targets and retention; `markers-core`'s coordinates | Closed: an annotation | Stable Core, on the markers' version line |
 | The supported Gradle range | — | A documented statement: built and tested on 9.7.1; later 9.x is expected to work; a Gradle release that breaks the carried Kotlin plugin is answered by a framework release that carries a newer one. The plugins do not refuse a newer Gradle |
 
+> **Corrected 2026-12-22 (#11 as built):** the markers' Stable Core surface also holds two floors: the classes run on
+> Java 11, and a Kotlin 2.2.0 compiler reads them. Raising either is a major release of the markers line, and the README
+> and `markers-core/CHANGELOG.md` say so. `SupportedExtensionComponentTest`, `MarkersPublicationGatingTest` and
+> `MarkersConsumersEndToEndTest` hold both. See [`11-markers/plan.md`](11-markers/plan.md#52-the-two-floors),
+> section 5.2.
+
 - **No Supported Extension surface at `1.0.0`.** Every seam a library reaches is a setting, and the settings are Stable
   Core. The plugin modules therefore do not depend on `markers-core`, and the two version lines share no dependency. If a
   Supported Extension seam is added later, `build-base` gains a dependency on a released `markers-core`.
@@ -1003,6 +1028,10 @@ other. `project-site` may land any time after its two blockers.
 > default. The footer is required: it has no default. The POM's inception year has no default either, and the POM leaves
 > it out while it is unset. Dokka issue 4620 is settled by Dokka 2.3.1 (section 3's note on A8). See
 > [`8-publishing-plugin/plan.md`](8-publishing-plugin/plan.md#55-the-four-blocks), section 5.5.
+
+> **Corrected 2026-12-22 (#11 as built):** signing in the tests at a release version is settled with no key: a test
+> publication is unsigned at every version (section 7.3's note). See
+> [`11-markers/plan.md`](11-markers/plan.md#54-the-signing-rule), section 5.4.
 
 ## 12. Risks at the systems level
 

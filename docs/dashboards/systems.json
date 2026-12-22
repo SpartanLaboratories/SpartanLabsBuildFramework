@@ -1,6 +1,6 @@
 {
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "systems": [
     {
       "slug": "spartanlabsbuildframework",
@@ -8,13 +8,13 @@
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "The organization's build logic for JVM libraries: its own build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks are built, none published yet; the organization's markers, the acceptance tests and the project site are planned.",
+      "function": "The organization's build logic for JVM libraries: its own build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks, and the organization's markers are built, none published yet; the acceptance tests and the project site are planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-10-published-version-catalog", "sha": "68da37c", "date": "2026-12-21T14:55:02Z"},
-      "lastAmended": {"issue": 10, "sha": "68da37c"},
+      "asIs": {"ref": "feat/issue-11-markers", "sha": "787c617", "date": "2026-12-22T15:33:33Z"},
+      "lastAmended": {"issue": 11, "sha": "787c617"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -30,7 +30,7 @@
       "parent": null,
       "status": "built",
       "visibility": "internal-repo",
-      "function": "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with its five conventions, the task that generates a plugin module's version constants and the catalog helpers, and the root scripts.",
+      "function": "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with its eight conventions, the task that generates a plugin module's version constants, the guard of a check module's shared sources and the catalog helpers, and the root scripts.",
       "paths": [
         "build-logic/",
         "settings.gradle.kts",
@@ -43,7 +43,7 @@
       },
       "c4": {
         "workspace.dsl": "repo.rb"
-      }, "asIs": {"ref": "feat/issue-10-published-version-catalog", "sha": "68da37c", "date": "2026-12-21T14:55:02Z"}, "lastAmended": {"issue": 10, "sha": "68da37c"}
+      }, "asIs": {"ref": "feat/issue-11-markers", "sha": "787c617", "date": "2026-12-22T15:33:33Z"}, "lastAmended": {"issue": 11, "sha": "787c617"}
     },
     {
       "slug": "version-catalog",
@@ -192,20 +192,22 @@
       "name": "Markers",
       "kind": "system",
       "parent": null,
-      "status": "planned",
+      "status": "built",
       "visibility": "internal-org",
-      "function": "Gives every library one @SupportedExtension, on a version line of its own.",
+      "function": "Gives every library one @SupportedExtension, on a version line of its own: markers-core, a Kotlin Multiplatform library with one target, the JVM, whose classes are Java 11 bytecode that a Kotlin 2.2.0 compiler reads; and markers-core-commoncheck, unpublished, which compiles its shared sources for JavaScript.",
       "paths": [
         "markers-core/",
         "markers-core-commoncheck/"
       ],
+      "published": null,
+      "unreleased": true,
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
       },
       "c4": {
         "workspace.dsl": "repo.mk"
-      }
+      }, "asIs": {"ref": "feat/issue-11-markers", "sha": "787c617", "date": "2026-12-22T15:33:33Z"}, "lastAmended": {"issue": 11, "sha": "787c617"}
     },
     {
       "slug": "test-harness",
@@ -224,7 +226,7 @@
       },
       "c4": {
         "workspace.dsl": "repo.th"
-      }, "asIs": {"ref": "feat/issue-8-publishing-plugin", "sha": "0f1217c", "date": "2026-12-15T10:33:49Z"}, "lastAmended": {"issue": 8, "sha": "0f1217c"}
+      }, "asIs": {"ref": "feat/issue-11-markers", "sha": "787c617", "date": "2026-12-22T15:33:33Z"}, "lastAmended": {"issue": 11, "sha": "787c617"}
     },
     {
       "slug": "acceptance-tests",

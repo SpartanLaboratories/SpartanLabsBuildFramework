@@ -6,12 +6,12 @@ import com.spartanlabs.testing.support.build.NestedBuild
 import com.spartanlabs.testing.support.build.PluginSource
 import com.spartanlabs.testing.support.build.ProjectWorkspace
 import com.spartanlabs.testing.support.build.SampleProject
+import com.spartanlabs.testing.support.harness.configurationCacheProblems
 //endregion
 
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.gradle.testkit.runner.BuildResult
 import org.gradle.testkit.runner.TaskOutcome
@@ -62,7 +62,7 @@ class ResolutionReportNonFunctionalTest {
 
     @JUnitTest
     fun `neither run reports a configuration-cache problem`() {
-        listOf(first, second).forEach { result -> assertFalse("problems were found" in result.output, result.output) }
+        listOf(first, second).forEach { result -> assertEquals(emptyList(), result.output.configurationCacheProblems(), result.output) }
     }
 
     @JUnitTest
@@ -76,7 +76,9 @@ class ResolutionReportNonFunctionalTest {
             "report",
             "",
             mapOf(
+                //language=kotlin
                 "api" to "plugins {\n    `java-library`\n}\n",
+                //language=kotlin
                 "app" to "plugins {\n    java\n}\n\ndependencies {\n    implementation(project(\":api\"))\n}\n",
             ),
         ).withResolutionReport(listOf("runtimeClasspath"), buildScript = "app/build.gradle.kts")

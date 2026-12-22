@@ -79,6 +79,10 @@ later unit takes from this one:
   the Kotlin JVM plugin, so the markers' multiplatform module gets none from it, as before: its own convention applies
   Dokka, and themes it for a multiplatform module, since `themeDokka()` reads the Kotlin JVM extension. The convention's
   `VersionCatalog()` and `GradlePlugin(…)` platforms are unchanged. The markers are not in the catalog.
+  > **Corrected 2026-12-22 (#11 as built):** `buildframework.publication` applies Dokka to a multiplatform module with
+  > its multiplatform kind, and `themeDokka()` reads either Kotlin plugin's extension, so it themes the markers' pages
+  > itself. Dokka for a Gradle plugin module, and the other kinds, are unchanged. See
+  > [`../11-markers/plan.md`](../11-markers/plan.md#64-publicationdefaultskt-changed), section 6.4.
 - **[#12][i12] `acceptance`:** the coordinates `io.github.spartanlaboratories:build-catalog:<version>`, the `.toml` with
   `toml` packaging in the module's file repository, the three aliases and their accessors, and the three framework plugin
   ids at the build's version in `[plugins]`, beside the carried tools' five. Its check of the framework's own files finds
@@ -117,6 +121,9 @@ later unit takes from this one:
 - **[#32][i32], [#33][i33] and [#36][i36]**, open: the machine's signing key on a test publication, the POM's SCM address,
   and an upload that a Gradle property makes a release. Each reaches this module's publication through the convention, as
   it reaches the others', and is fixed there; the module's POM test reads neither the SCM entries nor the licence.
+  > **Corrected 2026-12-22 (#11 as built):** [#32][i32] is fixed by [#11][i11], in the convention: a build that
+  > publishes a module only to its `test` repository signs nothing of it. See
+  > [`../11-markers/plan.md`](../11-markers/plan.md#54-the-signing-rule), section 5.4.
 - **[#35][i35]**, open: the gating sets of two plugin modules test no behaviour of their plugin. This module's gating set
   tests what the module publishes.
 - **[#46][i46]**, open: the plugin-test job's nested builds get HTTP 429 from Maven Central. This module starts no nested
