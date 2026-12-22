@@ -32,17 +32,19 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.io.TempDir
 import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Component tests - `buildframework.test-sets` applied by id to an in-memory project: a set's task exists only once the
- * set is declared, with its type, group, description, classes, platform and filter; the declared sets in declaration
- * order; `test` and any other `Test` task run on the JUnit Platform; `test` selects the declared sets that start no
- * nested build, across calls, and runs nothing otherwise; a set declared twice fails and registers nothing; a set
- * whose task name is already taken fails with Gradle's exception; the JUnit dependencies; and no set task on `check`.
+ * Component tests - `buildframework.test-sets` applied by id to an in-memory project: a set's task exists only once
+ * the set is declared, with its type, group, description, classes, classpath, platform and filter; the declared sets
+ * in declaration order; `test` and any other `Test` task run on the JUnit Platform; `test` selects the declared sets
+ * that start no nested build, across calls, and runs nothing otherwise; a set declared twice fails and registers
+ * nothing; a set whose task name is already taken fails with Gradle's exception; the JUnit dependencies; and no set
+ * task on `check`.
  */
 class TestSetsConventionComponentTest {
 
@@ -54,7 +56,8 @@ class TestSetsConventionComponentTest {
         "gatingTest", "componentTest", "integrationTest", "deterministicTest", "e2eTest", "nonfunctionalTest",
     )
 
-    private fun project(): Project = conventionProject(projectDir, gradleUserHome).applying("buildframework.test-sets")
+    // `java` first, as the plugin of a module's kind: the convention serves the kind's test source set, `test` here.
+    private fun project(): Project = conventionProject(projectDir, gradleUserHome).applying("java", "buildframework.test-sets")
 
     private fun Project.testSets(): TestSetsExtension = extensions.getByType(TestSetsExtension::class.java)
 
@@ -88,6 +91,8 @@ class TestSetsConventionComponentTest {
             project.extensions.getByType(SourceSetContainer::class.java).getByName("test").output.classesDirs.files,
             task.testClassesDirs.files,
         )
+        // The same object: its files would have to be resolved, and the project has no repository.
+        assertSame(project.extensions.getByType(SourceSetContainer::class.java).getByName("test").runtimeClasspath, task.classpath)
         assertTrue(task.options is JUnitPlatformOptions, task.options.javaClass.name)
         assertEquals(setOf("com.spartanlabs.testing.component.*"), task.filter.includePatterns)
         assertTrue(task.filter.isFailOnNoMatchingTests)
@@ -102,6 +107,21 @@ class TestSetsConventionComponentTest {
         val test = project.testTask("test")
         assertEquals(setOf("com.spartanlabs.testing.component.*"), test.filter.includePatterns)
         assertTrue(test.filter.isFailOnNoMatchingTests)
+        assertTrue(test.satisfiesOnlyIf())
+    }
+
+    @JUnitTest
+    fun `applied before java, the convention serves test once java arrives`() {
+        val project = conventionProject(projectDir, gradleUserHome).applying("buildframework.test-sets", "java")
+
+        project.testSets().declare(TestSet.COMPONENT)
+
+        assertEquals(
+            project.extensions.getByType(SourceSetContainer::class.java).getByName("test").output.classesDirs.files,
+            project.testTask("componentTest").testClassesDirs.files,
+        )
+        val test = project.testTask("test")
+        assertEquals(setOf("com.spartanlabs.testing.component.*"), test.filter.includePatterns)
         assertTrue(test.satisfiesOnlyIf())
     }
 
