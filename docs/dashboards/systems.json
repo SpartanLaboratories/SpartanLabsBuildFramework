@@ -8,13 +8,13 @@
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "The organization's build logic for JVM libraries: its own build, the version catalog, the test harness, continuous integration, the acceptance tests, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks, and the organization's markers are built, none published yet; the project site is built and not deployed yet.",
+      "function": "The organization's build logic for JVM libraries: its own build, the version catalog, the test harness, continuous integration, the acceptance tests, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks, and the organization's markers are built, none published yet; the project site is built and live on GitHub Pages.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-13-project-site", "sha": "c53cc63", "date": "2026-12-23T13:42:08Z"},
-      "lastAmended": {"issue": 13, "sha": "c53cc63"},
+      "asIs": {"ref": "fix/issue-33-pom-scm-and-licence", "sha": "cb440fb", "date": "2026-12-23T17:18:46Z"},
+      "lastAmended": {"issue": 33, "sha": "cb440fb"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -46,7 +46,7 @@
       "c4": {
         "workspace.dsl": "repo.rb",
         "repository-build/workspace.dsl": "repo.rb"
-      }, "asIs": {"ref": "feat/issue-13-project-site", "sha": "c53cc63", "date": "2026-12-23T13:42:08Z"}, "lastAmended": {"issue": 13, "sha": "c53cc63"}
+      }, "asIs": {"ref": "fix/issue-33-pom-scm-and-licence", "sha": "cb440fb", "date": "2026-12-23T17:18:46Z"}, "lastAmended": {"issue": 33, "sha": "cb440fb"}
     },
     {
       "slug": "version-catalog",

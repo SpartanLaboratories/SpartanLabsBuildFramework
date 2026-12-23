@@ -24,3 +24,9 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 - Two floors: the classes are Java 11 bytecode and the JVM variants declare Java 11; and a Kotlin 2.2.0 compiler reads
   them (language and API version 2.3, with `kotlin-stdlib` 2.3.0 as their one dependency). Raising either floor is a
   major release of the markers line.
+
+### Fixed
+
+- The POMs of `markers-core` and `markers-core-jvm` state an SCM connection over `https`, where they stated a `git://`
+  address that GitHub no longer serves, and the licence as `Apache-2.0`, with the `https` address of its text and `repo`
+  as its distribution (#33).

@@ -41,6 +41,12 @@ files are copied from its `main` at
 [`84ed6ea`](https://github.com/SpartanLaboratories/KotlinBottools/tree/84ed6ea1e5c3ff4eb3df1c9ddaf31769cc0955ac), and
 KotlinBottools is not changed.
 
+> **Corrected 2026-12-23 (#33 as built):** `organizationDefaults()` no longer writes KotlinBottools' POM form, which
+> section 5.2 of [`plan.md`](plan.md#52-the-five-conventions) and [`final-implementation.md`](final-implementation.md#helpers)
+> say it does: the licence is `Apache-2.0`, at its `https` address, with the distribution `repo`; the SCM `url` has no
+> slash at its end; and the SCM connection reads over `https`. See
+> [`33-pom-scm-and-licence/final-implementation.md`](33-pom-scm-and-licence/final-implementation.md).
+
 ## 4. Sibling units
 
 No sibling unit has landed. What each later unit takes from this one is the parent's
@@ -112,6 +118,7 @@ named as its project, where [the parent's layout](../architecture.md#5-the-repos
 | R-135's sentence: a repository with a second version line keeps that line's CHANGELOG in the line's module, and the root file names each of its releases with a link | The organization's rules, before the first release, [#14][i14] ([parent section 5](../consequences.md#5-the-organizations-rules-and-documents)) | The rule behind the markers line's `markers-core/CHANGELOG.md`, which `CONTRIBUTING.md` already describes |
 | The first walkthrough of `CONTRIBUTING.md`'s test-set instructions: a module's `testSets { declare(...) }` and `./gradlew <set>Test` | [#6][i6], with `build-base`, the first module that declares a set ([`plan.md`](plan.md#9-test-plan) section 9) | The instructions followed as written on a real module |
 | The root aggregate's first member: its rendered index, which shows no module version (assumption U7, section 7), and the README's **Building** sentence "No module is in the build yet, so it writes no page for now.", which stops being true then ([`final-implementation.md`](final-implementation.md#deviations), deviation 8) | [#6][i6], when `build-base` joins the aggregate | U7 seen on the page, and a README that says what `dokkaGeneratePublicationHtml` writes once a module is in the build; if a version shows, [#13][i13] settles how the aggregate names the two version lines |
+| The `git://` SCM connection in the publishing conventions of four libraries, the fault that [#33][i33] corrects in this repository ([`33-pom-scm-and-licence/final-implementation.md`](33-pom-scm-and-licence/final-implementation.md)) | [KotlinBottools#79][kb79], [WebTools#122][wt122], [MyGameTools#157][mgt157] and [GeneralTools#40][gt40] | Published POMs of those libraries that name a source anyone can read |
 
 ## 7. The plan's assumptions
 
@@ -150,6 +157,13 @@ Every assumption of [`plan.md`](plan.md#3-assumptions) section 3 holds. Two hold
   theme and the footer come from the root project directory" asserts that the stylesheet and the logo are read from the
   root project directory and that the footer is the constant `RepositoryBuild.DOKKA_FOOTER`, read from no file, as
   `themeDokka()`'s KDoc says. The name is corrected in the same change as `componentTest`'s description.
+- **No test compares the entries of a plugin marker's POM** ([#33][i33],
+  [`33-pom-scm-and-licence/final-implementation.md`](33-pom-scm-and-licence/final-implementation.md)).
+  `assertOrganizationPom` holds the generated POMs of the catalog, of `pluginMaven` and of the two multiplatform
+  publications to the exact entries. Of a marker's publication the component tests compare the group alone, and the
+  acceptance tests ask that the entries Maven Central asks for are there and not blank. One `pom { }` action covers every
+  publication, so a marker's entries come to differ only if that changes, and no test would then fail. Comparing the
+  POM of the sample's `samplePluginMarkerMaven` in `PublicationConventionComponentTest` would close it.
 
 [i3]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/3
 [i4]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/4
@@ -165,3 +179,8 @@ Every assumption of [`plan.md`](plan.md#3-assumptions) section 3 holds. Two hold
 [i14]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14
 [i22]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/22
 [i23]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/23
+[i33]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/33
+[kb79]: https://github.com/SpartanLaboratories/KotlinBottools/issues/79
+[wt122]: https://github.com/SpartanLaboratories/WebTools/issues/122
+[mgt157]: https://github.com/SpartanLabsGaming/MyGameTools/issues/157
+[gt40]: https://github.com/SpartanLaboratories/GeneralTools/issues/40

@@ -1,5 +1,5 @@
 // SpartanLabsBuildFramework — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-13-project-site c53cc63 (2026-12-23). The repository build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin, the published-output checks, the markers, the acceptance tests and the project site are built. Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework fix/issue-33-pom-scm-and-licence cb440fb (2026-12-23). The repository build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin, the published-output checks, the markers, the acceptance tests and the project site are built. Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks, the markers, the acceptance tests and the project site are built." {
 
     !identifiers hierarchical
@@ -22,7 +22,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             th = container "Test harness" "Lets a test describe a sample build, run it as a nested build through Gradle TestKit and read what it produced, the catalogs and published files among it; unpublished. Its tests also put build-logic's conventions under nested builds." "Kotlin/JVM test module · unpublished"
             at = container "Acceptance tests" "Proves the framework as a library consumes it, from the files its modules publish: nested builds of sample libraries that import the catalog and apply the plugins from file repositories, and tests that read the published files themselves; unpublished." "Kotlin/JVM test module · unpublished"
             ci = container "Continuous integration" "Runs the build, the API documentation job and the nested-build tests on every push and pull request to main." "GitHub Actions workflow"
-            site = container "Project site" "Publishes the framework's landing page, with the aggregated API reference at /api/, on each push to main: the hand-written pages, and the workflow that renders, assembles and deploys them. Built, not yet deployed." "Static site · GitHub Actions workflow"
+            site = container "Project site" "Publishes the framework's landing page, with the aggregated API reference at /api/, on each push to main: the hand-written pages, and the workflow that renders, assembles and deploys them. Built, and live on GitHub Pages." "Static site · GitHub Actions workflow"
         }
         user -> repo.cat.module "Pins the framework's version through"
         user -> repo.jvm "Applies"

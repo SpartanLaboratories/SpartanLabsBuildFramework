@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "The project site",
   "issueTitle": "The project site",
   "function": "Gives the repository its project site: a hand-written landing page in `website/`, and a workflow, `pages.yml`, that publishes it on GitHub Pages with the aggregated API reference at `/api/`. The reference is already rendered and checked on every push, but the pages are served nowhere. Only the job that deploys holds the permission to deploy, and the site's checks fail when the rendered reference is missing. The repository's Pages source is set by hand, outside the tree. The README and the CHANGELOG get the unit's part, and both version lines stay at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-23T03:14:15Z",
   "parent": {
     "issue": 1,
@@ -23,7 +23,650 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "07b46808d2ce695a83cfb13ab1562cac5f0e38b8",
     "date": "2026-12-22"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "fe0c1e2985430c55d510eed66e459789cec75e05",
+    "merge": "fe0c1e2985430c55d510eed66e459789cec75e05",
+    "pr": 53,
+    "date": "2026-12-23",
+    "at": "2026-12-23T15:47:08Z",
+    "footprint": {
+      "computed": {
+        "base": "07b4680",
+        "merge": "fe0c1e2",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 56,
+        "add": 44421,
+        "del": 10909,
+        "byKind": {
+          "tests": {
+            "files": 10,
+            "add": 1202,
+            "del": 13
+          },
+          "build": {
+            "files": 3,
+            "add": 152,
+            "del": 18
+          },
+          "documents": {
+            "files": 18,
+            "add": 5836,
+            "del": 15
+          },
+          "boards": {
+            "files": 25,
+            "add": 37231,
+            "del": 10863
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 32,
+          "add": 42025,
+          "del": 10866,
+          "kinds": {
+            "documents": 4797,
+            "boards": 48094
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 19,
+              "add": 39358,
+              "del": 10747,
+              "kinds": {
+                "documents": 4797,
+                "boards": 45308
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 16,
+                  "add": 38137,
+                  "del": 10594,
+                  "kinds": {
+                    "documents": 4797,
+                    "boards": 43934
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/13-project-site/",
+                      "files": 7,
+                      "add": 21789,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 4764,
+                        "boards": 17025
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/",
+                      "files": 4,
+                      "add": 5168,
+                      "del": 1499,
+                      "kinds": {
+                        "documents": 2,
+                        "boards": 6665
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 13,
+              "add": 2667,
+              "del": 119,
+              "kinds": {
+                "boards": 2786
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/project-site/",
+                  "files": 3,
+                  "add": 2516,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 2516
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/repository-build/",
+                  "files": 3,
+                  "add": 37,
+                  "del": 27,
+                  "kinds": {
+                    "boards": 64
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/continuous-integration/",
+                  "files": 3,
+                  "add": 31,
+                  "del": 22,
+                  "kinds": {
+                    "boards": 53
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 11,
+          "add": 1236,
+          "del": 27,
+          "kinds": {
+            "tests": 1215,
+            "build": 48
+          },
+          "system": "repository-build",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 10,
+              "add": 1202,
+              "del": 13,
+              "kinds": {
+                "tests": 1215
+              },
+              "system": "repository-build",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 10,
+                  "add": 1202,
+                  "del": 13,
+                  "kinds": {
+                    "tests": 1215
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 10,
+                      "add": 1202,
+                      "del": 13,
+                      "kinds": {
+                        "tests": 1215
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "website/",
+          "files": 8,
+          "add": 931,
+          "del": 0,
+          "kinds": {
+            "documents": 931
+          },
+          "system": "project-site",
+          "children": [
+            {
+              "path": "website/assets/",
+              "files": 3,
+              "add": 690,
+              "del": 0,
+              "kinds": {
+                "documents": 690
+              },
+              "system": "project-site"
+            }
+          ]
+        },
+        {
+          "path": ".github/",
+          "files": 1,
+          "add": 98,
+          "del": 0,
+          "kinds": {
+            "build": 98
+          },
+          "system": "project-site",
+          "children": [
+            {
+              "path": ".github/workflows/",
+              "files": 1,
+              "add": 98,
+              "del": 0,
+              "kinds": {
+                "build": 98
+              },
+              "system": "project-site"
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/13-project-site/dashboard.html",
+          "add": 9444,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/dashboard.html",
+          "add": 3717,
+          "del": 3031,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.js",
+          "add": 3717,
+          "del": 3031,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.json",
+          "add": 3717,
+          "del": 3031,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/13-project-site/plan.js",
+          "add": 3792,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/13-project-site/plan.json",
+          "add": 3789,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/13-project-site/plan.md",
+          "add": 2468,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/project-site/index.html",
+          "add": 2413,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/dashboard.html",
+          "add": 1723,
+          "del": 500,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/plan.js",
+          "add": 1722,
+          "del": 499,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/plan.json",
+          "add": 1722,
+          "del": 499,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/13-project-site/superseded/plan-2026-12-23.md",
+          "add": 1832,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 407,
+          "del": 51,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 407,
+          "del": 51,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 407,
+          "del": 51,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "website/assets/styles.css",
+          "add": 414,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "project-site"
+        },
+        {
+          "path": "website/assets/site.js",
+          "add": 265,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "project-site"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/13-project-site/consequences.md",
+          "add": 261,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ProjectSiteGatingTest.kt",
+          "add": 236,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/13-project-site/final-implementation.md",
+          "add": 203,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/PagesAssemblyIntegrationTest.kt",
+          "add": 173,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/PagesWorkflowGatingTest.kt",
+          "add": 170,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/buildlogic/ProjectSiteAccessibilityNonFunctionalTest.kt",
+          "add": 169,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/ProjectSitePages.kt",
+          "add": 155,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/ProjectSitePagesDeterministicTest.kt",
+          "add": 145,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "website/index.html",
+          "add": 129,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "project-site"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/buildlogic/ProjectSiteSecurityNonFunctionalTest.kt",
+          "add": 108,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 57,
+          "del": 49,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": ".github/workflows/pages.yml",
+          "add": 98,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "project-site"
+        },
+        {
+          "path": "docs/dashboards/project-site/workspace.dsl",
+          "add": 95,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 64,
+          "del": 9,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "website/README.md",
+          "add": 64,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "project-site"
+        },
+        {
+          "path": "docs/dashboards/repository-build/index.html",
+          "add": 28,
+          "del": 21,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/build.gradle.kts",
+          "add": 34,
+          "del": 14,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "README.md",
+          "add": 35,
+          "del": 3,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/continuous-integration/index.html",
+          "add": 22,
+          "del": 16,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+          "add": 29,
+          "del": 4,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "website/404.html",
+          "add": 31,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "project-site"
+        },
+        {
+          "path": "build.gradle.kts",
+          "add": 20,
+          "del": 4,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/architecture.md",
+          "add": 23,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 12,
+          "del": 9,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionIdsGatingTest.kt",
+          "add": 11,
+          "del": 5,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 8,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "website/sitemap.xml",
+          "add": 13,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "project-site"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 12,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "website/assets/favicon.svg",
+          "add": 11,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "project-site"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/RepositoryFiles.kt",
+          "add": 6,
+          "del": 4,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/dashboards/continuous-integration/state.json",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/project-site/state.json",
+          "add": 8,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 6,
+        "add": 25,
+        "del": 11
+      }
+    }
+  },
   "systems": [
     {
       "slug": "project-site",
@@ -51,10 +694,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-23T13:40:48Z",
-    "updated": "2026-12-23T15:26:12Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-23T15:54:20Z",
+    "updated": "2026-12-23T15:54:20Z",
+    "detail": "Landed in PR #53.",
     "steps": [
       "sizing",
       "interview",
@@ -69,9 +712,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -366,9 +1007,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-23T15:26:12Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-23T15:54:20Z"
     },
     "history": {
       "sizing": [
@@ -1235,6 +1875,99 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-23T13:40:48Z",
+          "ended": "2026-12-23T15:31:31Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-23T15:26:12Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-23T13:42:37Z",
+                "finished": "2026-12-23T13:59:27Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-23T13:59:27Z",
+                "finished": "2026-12-23T14:19:30Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-23T14:19:30Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-23T14:19:30Z",
+                "finished": "2026-12-23T14:41:16Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-23T14:41:16Z",
+                "finished": "2026-12-23T14:42:19Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-23T14:42:19Z",
+                "finished": "2026-12-23T15:01:14Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-23T15:01:14Z",
+                "finished": "2026-12-23T15:26:12Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-23T15:31:31Z",
+          "ended": "2026-12-23T15:32:11Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-23T15:31:31Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-23T15:32:11Z",
+          "ended": "2026-12-23T15:54:20Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-23T15:48:03Z"
+          },
+          "detail": "Landed in PR #53."
+        }
       ]
     },
     "next": null,
@@ -1425,6 +2158,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-23",
       "ref": "plan.md",
       "note": "A plan in four stages and a verification: the site's files, the Pages workflow with its test, the site's checks and their wiring, and the documents. Before it was accepted, its account of the other project sites and the README's wording on the Pages source were corrected, and so was the text on the root's test tasks; the risk of reading the API dumps across two builds was added. No version moves."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-23",
+      "ref": "PR #53",
+      "note": "merged as fe0c1e2"
     }
   ],
   "trail": [
@@ -1653,6 +2393,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-23",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Landed in PR #53, merge fe0c1e2",
+      "ref": "PR #53"
     }
   ],
   "rows": [
@@ -1710,77 +2466,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "files": [
-          "website/index.html",
-          "website/404.html",
-          "website/robots.txt",
-          "website/sitemap.xml",
-          "website/assets/styles.css",
-          "website/assets/site.js",
-          "website/assets/favicon.svg",
-          "website/README.md"
-        ],
-        "statements": [
-          {
-            "text": "Wrote `website/index.html` by hand on the organization's site template, with the framework's purpose and the sentence that nothing is published yet.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Named no version number on the page and gave no install instructions.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Put the CI badge of `ci.yml` in a strip of its own, linked to the workflow's runs.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Listed the five modules in a table, each with its planned plugin id or coordinates and a sentence on what it holds.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Linked the API reference of `build-base`, `build-publishing` and `markers-core`. The other two rows hold a dash, and a line under the table says why.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Linked the whole API reference from the navigation, the hero, a section of its own and the footer, and the repository and its README beside it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Closed the page with \"© 2026 Spartan Laboratories\" and a link to the Apache 2.0 licence.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Kept the pre-release status to the five elements the plan names; `website/README.md` lists the same five for the first release.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Added the not-found page with absolute paths, the two crawler files, and the unpublished notes. The stylesheet and the script are KotlinBottools' with this repository's name on their first line, and the favicon is an exact copy. The stylesheet also has one rule for narrow screens, which keeps the menu button on screen.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The stylesheet has a rule for narrow screens (section 6.1, where `website/assets/styles.css` differs from KotlinBottools' copy in its first line alone). It ends its header region with a `@media (max-width: 520px)` rule: the brand may shrink (`min-width: 0`), its name wraps, its mark is 40px and the menu button does not shrink. Without it, the repository's name, longer than the sibling sites', cannot shrink at a phone's width, the page lays out 411px wide at 375px, and the menu button is pushed off screen. With it the 40px button stays wholly on screen at 375px and at 320px. …",
-              "hash": "d4dc0ba8f96f"
-            }
-          },
-          {
-            "text": "Left the logo out of `website/`: the page names it under `assets/brand/`, the folder the workflow fills from `docs/brand/`.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`website/assets/styles.css` has a rule of its own for screens up to 520px wide: the project's name wraps beside a smaller logo, and the menu button does not shrink.",
-            "why": "This repository's name is longer than the sibling sites'. Without the rule the page lays out 411px wide on a 375px screen, and the menu button is pushed off it.",
-            "when": "After the verification, before Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#61-website"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1939,6 +2624,77 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.1, §6.1",
         "link": "plan.md#51-the-landing-page"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          "website/index.html",
+          "website/404.html",
+          "website/robots.txt",
+          "website/sitemap.xml",
+          "website/assets/styles.css",
+          "website/assets/site.js",
+          "website/assets/favicon.svg",
+          "website/README.md"
+        ],
+        "statements": [
+          {
+            "text": "Wrote `website/index.html` by hand on the organization's site template, with the framework's purpose and the sentence that nothing is published yet.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Named no version number on the page and gave no install instructions.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Put the CI badge of `ci.yml` in a strip of its own, linked to the workflow's runs.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Listed the five modules in a table, each with its planned plugin id or coordinates and a sentence on what it holds.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Linked the API reference of `build-base`, `build-publishing` and `markers-core`. The other two rows hold a dash, and a line under the table says why.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Linked the whole API reference from the navigation, the hero, a section of its own and the footer, and the repository and its README beside it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Closed the page with \"© 2026 Spartan Laboratories\" and a link to the Apache 2.0 licence.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Kept the pre-release status to the five elements the plan names; `website/README.md` lists the same five for the first release.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Added the not-found page with absolute paths, the two crawler files, and the unpublished notes. The stylesheet and the script are KotlinBottools' with this repository's name on their first line, and the favicon is an exact copy. The stylesheet also has one rule for narrow screens, which keeps the menu button on screen.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The stylesheet has a rule for narrow screens (section 6.1, where `website/assets/styles.css` differs from KotlinBottools' copy in its first line alone). It ends its header region with a `@media (max-width: 520px)` rule: the brand may shrink (`min-width: 0`), its name wraps, its mark is 40px and the menu button does not shrink. Without it, the repository's name, longer than the sibling sites', cannot shrink at a phone's width, the page lays out 411px wide at 375px, and the menu button is pushed off screen. With it the 40px button stays wholly on screen at 375px and at 320px. …",
+              "hash": "d4dc0ba8f96f"
+            }
+          },
+          {
+            "text": "Left the logo out of `website/`: the page names it under `assets/brand/`, the folder the workflow fills from `docs/brand/`.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`website/assets/styles.css` has a rule of its own for screens up to 520px wide: the project's name wraps beside a smaller logo, and the menu button does not shrink.",
+            "why": "This repository's name is longer than the sibling sites'. Without the rule the page lays out 411px wide on a 375px screen, and the menu button is pushed off it.",
+            "when": "After the verification, before Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#61-website"
+          }
+        ]
       }
     },
     {
@@ -1995,58 +2751,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#52-the-pages-workflow"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "files": [
-          ".github/workflows/pages.yml",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/PagesWorkflowGatingTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "Set `pages.yml` to run on each push to `main` and on demand, and on nothing else.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Gave the workflow `contents: read`, and its deploy job alone `pages: write` and `id-token: write`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Put the deployments in the group `pages`, where a later one waits for the one in flight and cancels nothing.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Rendered the aggregate in the build job with `./gradlew dokkaGeneratePublicationHtml` on JDK 21, from a checkout that keeps no credentials.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Wrote the assembly as one step: `website/` without its README at the root, `docs/brand/` under `assets/brand/`, `build/dokka/html` as `api/`, and `.nojekyll`. Before it copies the reference, the step also checks that each module with public API has its pages there.",
-            "state": "amended",
-            "ref": "plan.md#52-the-pages-workflow",
-            "excerpt": {
-              "ref": "plan.md#52-the-pages-workflow",
-              "heading": "5.2 The Pages workflow",
-              "paragraph": "`pages.yml` is the whole workflow, in R-104's shape. Two jobs:",
-              "hash": "6f382b0ff9af"
-            }
-          },
-          {
-            "text": "Uploaded the site with its hidden files included, so `.nojekyll` is part of it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Pinned the five actions to release commits: the three `ci.yml` uses, and the upload and deploy actions at v5.0.1. The test that reads every workflow's pins passes with the new file.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The assembly step has a second check: it also fails, naming the module, when a module of the API reference whose API dump lists a declaration has no pages in the rendered output.",
-            "why": "The step looked for the reference's index page alone, so a reference without a module's pages would have been published, and the landing page's link to that module would have been dead.",
-            "when": "Quality Review 1 fixes",
-            "ref": "plan.md#52-the-pages-workflow"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2153,6 +2857,58 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.2, §6.2, §6.4",
         "link": "plan.md#52-the-pages-workflow"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          ".github/workflows/pages.yml",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/PagesWorkflowGatingTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "Set `pages.yml` to run on each push to `main` and on demand, and on nothing else.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Gave the workflow `contents: read`, and its deploy job alone `pages: write` and `id-token: write`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Put the deployments in the group `pages`, where a later one waits for the one in flight and cancels nothing.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Rendered the aggregate in the build job with `./gradlew dokkaGeneratePublicationHtml` on JDK 21, from a checkout that keeps no credentials.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Wrote the assembly as one step: `website/` without its README at the root, `docs/brand/` under `assets/brand/`, `build/dokka/html` as `api/`, and `.nojekyll`. Before it copies the reference, the step also checks that each module with public API has its pages there.",
+            "state": "amended",
+            "ref": "plan.md#52-the-pages-workflow",
+            "excerpt": {
+              "ref": "plan.md#52-the-pages-workflow",
+              "heading": "5.2 The Pages workflow",
+              "paragraph": "`pages.yml` is the whole workflow, in R-104's shape. Two jobs:",
+              "hash": "6f382b0ff9af"
+            }
+          },
+          {
+            "text": "Uploaded the site with its hidden files included, so `.nojekyll` is part of it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Pinned the five actions to release commits: the three `ci.yml` uses, and the upload and deploy actions at v5.0.1. The test that reads every workflow's pins passes with the new file.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The assembly step has a second check: it also fails, naming the module, when a module of the API reference whose API dump lists a declaration has no pages in the rendered output.",
+            "why": "The step looked for the reference's index page alone, so a reference without a module's pages would have been published, and the landing page's link to that module would have been dead.",
+            "when": "Quality Review 1 fixes",
+            "ref": "plan.md#52-the-pages-workflow"
+          }
+        ]
       }
     },
     {
@@ -2184,31 +2940,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#611-the-project-site-website-docsbrand-docsdokkastyles-githubworkflowspagesyml"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          ".github/workflows/pages.yml"
-        ],
-        "statements": [
-          {
-            "text": "Copied `build/dokka/html` whole to `api/` in the assembly step. The step, run in a scratch copy on the rendered reference, made the site with the reference in place.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Rendered pages for `build-base`, `build-publishing` and `markers-core`, each in its own folder with an index.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Left the folder of `build-jvm-library` empty, as Dokka writes it; no page links it, and the links test refuses such a link.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Changed nothing in the root script's Dokka block, in `docs/dokka/styles/` or in `docs/brand/`.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2275,6 +3006,31 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.3",
         "link": "plan.md#53-the-api-reference-at-api"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          ".github/workflows/pages.yml"
+        ],
+        "statements": [
+          {
+            "text": "Copied `build/dokka/html` whole to `api/` in the assembly step. The step, run in a scratch copy on the rendered reference, made the site with the reference in place.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Rendered pages for `build-base`, `build-publishing` and `markers-core`, each in its own folder with an index.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Left the folder of `build-jvm-library` empty, as Dokka writes it; no page links it, and the links test refuses such a link.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Changed nothing in the root script's Dokka block, in `docs/dokka/styles/` or in `docs/brand/`.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2330,6 +3086,186 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#54-the-sites-checks"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The assembly step fails with an error annotation when `build/dokka/html/index.html` is missing, with no fallback search.",
+            "ref": "plan.md#54-the-sites-checks",
+            "excerpt": {
+              "ref": "plan.md#54-the-sites-checks",
+              "heading": "5.4 The site's checks",
+              "paragraph": "The site has six checks. The first is the workflow's own; the other five are tests of `build-logic`, none of which starts a build. Four read the repository's files through `readRepositoryFile`, and the integration test also runs the workflow's assembly script; the deterministic test reads nothing.",
+              "hash": "7c7a75a229e2"
+            }
+          },
+          {
+            "text": "`PagesWorkflowGatingTest` holds the workflow's triggers, permissions, concurrency, command, JDK, assembly, upload and deploy job.",
+            "ref": "plan.md#64-the-pages-workflow-test",
+            "excerpt": {
+              "ref": "plan.md#64-the-pages-workflow-test",
+              "heading": "6.4 The Pages workflow test",
+              "paragraph": "`build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/PagesWorkflowGatingTest.kt` (new), a class of its own: `WorkflowsGatingTest` reads `ci.yml` as its `ci` and its KDoc is about that file; its pin and `setup-gradle` tests already read `pages.yml`, so its KDoc stays true (\"in every workflow file\").",
+              "hash": "4f3cb6b427a3"
+            }
+          },
+          {
+            "text": "`ProjectSiteGatingTest` holds that every link and source of the pages names something the published site holds.",
+            "ref": "plan.md#67-the-links-test",
+            "excerpt": {
+              "ref": "plan.md#67-the-links-test",
+              "heading": "6.7 The links test",
+              "paragraph": "`build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ProjectSiteGatingTest.kt` (new).",
+              "hash": "5523cd1a51d4"
+            }
+          },
+          {
+            "text": "`ProjectSiteGatingTest` holds that the landing page links the API reference of exactly the modules that render pages.",
+            "ref": "plan.md#67-the-links-test",
+            "excerpt": {
+              "ref": "plan.md#67-the-links-test",
+              "heading": "6.7 The links test",
+              "paragraph": "`build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ProjectSiteGatingTest.kt` (new).",
+              "hash": "5523cd1a51d4"
+            }
+          },
+          {
+            "text": "`ProjectSiteGatingTest` holds that the landing page names no version.",
+            "ref": "plan.md#67-the-links-test",
+            "excerpt": {
+              "ref": "plan.md#67-the-links-test",
+              "heading": "6.7 The links test",
+              "paragraph": "`build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ProjectSiteGatingTest.kt` (new).",
+              "hash": "5523cd1a51d4"
+            }
+          },
+          {
+            "text": "`website/` and the four API dumps are inputs of `build-logic`'s test tasks.",
+            "ref": "plan.md#65-build-logicbuildgradlekts-and-the-root-script",
+            "excerpt": {
+              "ref": "plan.md#65-build-logicbuildgradlekts-and-the-root-script",
+              "heading": "6.5 `build-logic/build.gradle.kts` and the root script",
+              "paragraph": "One patch each, against the baseline; the hunk headers are indicative, and the implementer applies each hunk by hand.",
+              "hash": "30a014012388"
+            }
+          },
+          {
+            "text": "`ProjectSiteAccessibilityNonFunctionalTest` holds each page's language, one `<main>`, a heading, image `alt` texts, button names and `aria-controls` targets.",
+            "ref": "plan.md#68-the-accessibility-test",
+            "excerpt": {
+              "ref": "plan.md#68-the-accessibility-test",
+              "heading": "6.8 The accessibility test",
+              "paragraph": "`build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/buildlogic/ProjectSiteAccessibilityNonFunctionalTest.kt` (new), modelled on KotlinBottools' test of that name without its link checks, which are the gating test above.",
+              "hash": "507e3b1bec35"
+            }
+          },
+          {
+            "text": "`build-logic` gains a nonfunctional set with its `nonfunctionalTest` task, off `check` and not selected by `test`.",
+            "ref": "plan.md#65-build-logicbuildgradlekts-and-the-root-script",
+            "excerpt": {
+              "ref": "plan.md#65-build-logicbuildgradlekts-and-the-root-script",
+              "heading": "6.5 `build-logic/build.gradle.kts` and the root script",
+              "paragraph": "One patch each, against the baseline; the hunk headers are indicative, and the implementer applies each hunk by hand.",
+              "hash": "30a014012388"
+            }
+          },
+          {
+            "text": "The root `nonfunctionalTest` depends on `build-logic`'s, so the CI job of that set runs the accessibility test.",
+            "ref": "plan.md#65-build-logicbuildgradlekts-and-the-root-script",
+            "excerpt": {
+              "ref": "plan.md#65-build-logicbuildgradlekts-and-the-root-script",
+              "heading": "6.5 `build-logic/build.gradle.kts` and the root script",
+              "paragraph": "One patch each, against the baseline; the hunk headers are indicative, and the implementer applies each hunk by hand.",
+              "hash": "30a014012388"
+            }
+          },
+          {
+            "text": "`ci.yml` is not changed.",
+            "ref": "plan.md#54-the-sites-checks",
+            "excerpt": {
+              "ref": "plan.md#54-the-sites-checks",
+              "heading": "5.4 The site's checks",
+              "paragraph": "The site has six checks. The first is the workflow's own; the other five are tests of `build-logic`, none of which starts a build. Four read the repository's files through `readRepositoryFile`, and the integration test also runs the workflow's assembly script; the deterministic test reads nothing.",
+              "hash": "7c7a75a229e2"
+            }
+          }
+        ],
+        "defense": "The parent's design names one check, that the rendered reference exists. Three tests join it, because a wrong permission, a dead link or an unnamed button would otherwise be found only on the live site. All three read files and start no build, so they cost seconds. The accessibility test runs in the CI job that already exists for its set, so `ci.yml` stays as it is.",
+        "steps": [
+          {
+            "id": "checks-support",
+            "what": "Write the support file through which both page tests read the pages.",
+            "files": [
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/ProjectSitePages.kt"
+            ],
+            "check": "both page tests compile against it",
+            "link": "plan.md#63-build-logic-test-support"
+          },
+          {
+            "id": "checks-wiring",
+            "what": "Register the nonfunctional set, declare the site and the API dumps as inputs, and add the root's dependency.",
+            "files": [
+              "build-logic/build.gradle.kts",
+              "build.gradle.kts"
+            ],
+            "check": "a dry run of the root `nonfunctionalTest` lists `build-logic`'s",
+            "link": "plan.md#65-build-logicbuildgradlekts-and-the-root-script"
+          },
+          {
+            "id": "checks-links",
+            "what": "Write the test of the pages' links, version and address.",
+            "files": [
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ProjectSiteGatingTest.kt"
+            ],
+            "check": "`./gradlew :build-logic:gatingTest` passes",
+            "link": "plan.md#67-the-links-test"
+          },
+          {
+            "id": "checks-accessibility",
+            "what": "Write the test of the pages' accessibility basics.",
+            "files": [
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/buildlogic/ProjectSiteAccessibilityNonFunctionalTest.kt"
+            ],
+            "check": "`./gradlew :build-logic:nonfunctionalTest` passes",
+            "link": "plan.md#68-the-accessibility-test"
+          },
+          {
+            "id": "checks-existing",
+            "what": "Change the two tests that read the set folders and the root script, and the support file's text on which tasks set its property.",
+            "files": [
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionIdsGatingTest.kt",
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/RepositoryFiles.kt"
+            ],
+            "check": "`./gradlew :build-logic:check` passes",
+            "link": "plan.md#66-the-two-existing-tests-that-change"
+          },
+          {
+            "id": "verify-failure",
+            "what": "Run the assembly without the rendered reference, in a scratch copy.",
+            "files": [
+              ".github/workflows/pages.yml"
+            ],
+            "check": "it stops with the error line and exit code 1, and writes no `api/`",
+            "link": "plan.md#92-runs-r-1025"
+          }
+        ],
+        "tests": [
+          "gating — `PagesWorkflowGatingTest`, new: nine tests",
+          "gating — `ProjectSiteGatingTest`, new: seven tests",
+          "gating — `ConventionIdsGatingTest`, changed: a fourth set folder, which `test` leaves out",
+          "gating — `RootBuildFilesGatingTest`, changed: the root `nonfunctionalTest` depends on `build-logic`'s",
+          "nonfunctional — `ProjectSiteAccessibilityNonFunctionalTest`, new: five tests"
+        ],
+        "risks": [
+          "The links test takes a module to have API pages exactly when its API dump lists something; a module that breaks that rule would pass with a dead link.",
+          "`apiDump` and these tests in one run read the dumps in no set order. Gradle 9.8 reports such a run, and Gradle 10 fails it.",
+          "`test-harness`'s samples copy the edited script to a place with no site and no dumps; the verification shows whether they still build.",
+          "The accessibility test holds the basics only: not contrast, focus order or what a screen reader reads."
+        ],
+        "source": "plan.md §5.4, §6.3–§6.8",
+        "link": "plan.md#54-the-sites-checks"
+      },
       "asBuilt": {
         "state": "amended",
         "summary": null,
@@ -2552,186 +3488,6 @@ window.dashboardLive&&window.dashboardLive("plan",
             "state": "as-planned"
           }
         ]
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "The assembly step fails with an error annotation when `build/dokka/html/index.html` is missing, with no fallback search.",
-            "ref": "plan.md#54-the-sites-checks",
-            "excerpt": {
-              "ref": "plan.md#54-the-sites-checks",
-              "heading": "5.4 The site's checks",
-              "paragraph": "The site has six checks. The first is the workflow's own; the other five are tests of `build-logic`, none of which starts a build. Four read the repository's files through `readRepositoryFile`, and the integration test also runs the workflow's assembly script; the deterministic test reads nothing.",
-              "hash": "7c7a75a229e2"
-            }
-          },
-          {
-            "text": "`PagesWorkflowGatingTest` holds the workflow's triggers, permissions, concurrency, command, JDK, assembly, upload and deploy job.",
-            "ref": "plan.md#64-the-pages-workflow-test",
-            "excerpt": {
-              "ref": "plan.md#64-the-pages-workflow-test",
-              "heading": "6.4 The Pages workflow test",
-              "paragraph": "`build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/PagesWorkflowGatingTest.kt` (new), a class of its own: `WorkflowsGatingTest` reads `ci.yml` as its `ci` and its KDoc is about that file; its pin and `setup-gradle` tests already read `pages.yml`, so its KDoc stays true (\"in every workflow file\").",
-              "hash": "4f3cb6b427a3"
-            }
-          },
-          {
-            "text": "`ProjectSiteGatingTest` holds that every link and source of the pages names something the published site holds.",
-            "ref": "plan.md#67-the-links-test",
-            "excerpt": {
-              "ref": "plan.md#67-the-links-test",
-              "heading": "6.7 The links test",
-              "paragraph": "`build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ProjectSiteGatingTest.kt` (new).",
-              "hash": "5523cd1a51d4"
-            }
-          },
-          {
-            "text": "`ProjectSiteGatingTest` holds that the landing page links the API reference of exactly the modules that render pages.",
-            "ref": "plan.md#67-the-links-test",
-            "excerpt": {
-              "ref": "plan.md#67-the-links-test",
-              "heading": "6.7 The links test",
-              "paragraph": "`build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ProjectSiteGatingTest.kt` (new).",
-              "hash": "5523cd1a51d4"
-            }
-          },
-          {
-            "text": "`ProjectSiteGatingTest` holds that the landing page names no version.",
-            "ref": "plan.md#67-the-links-test",
-            "excerpt": {
-              "ref": "plan.md#67-the-links-test",
-              "heading": "6.7 The links test",
-              "paragraph": "`build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ProjectSiteGatingTest.kt` (new).",
-              "hash": "5523cd1a51d4"
-            }
-          },
-          {
-            "text": "`website/` and the four API dumps are inputs of `build-logic`'s test tasks.",
-            "ref": "plan.md#65-build-logicbuildgradlekts-and-the-root-script",
-            "excerpt": {
-              "ref": "plan.md#65-build-logicbuildgradlekts-and-the-root-script",
-              "heading": "6.5 `build-logic/build.gradle.kts` and the root script",
-              "paragraph": "One patch each, against the baseline; the hunk headers are indicative, and the implementer applies each hunk by hand.",
-              "hash": "30a014012388"
-            }
-          },
-          {
-            "text": "`ProjectSiteAccessibilityNonFunctionalTest` holds each page's language, one `<main>`, a heading, image `alt` texts, button names and `aria-controls` targets.",
-            "ref": "plan.md#68-the-accessibility-test",
-            "excerpt": {
-              "ref": "plan.md#68-the-accessibility-test",
-              "heading": "6.8 The accessibility test",
-              "paragraph": "`build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/buildlogic/ProjectSiteAccessibilityNonFunctionalTest.kt` (new), modelled on KotlinBottools' test of that name without its link checks, which are the gating test above.",
-              "hash": "507e3b1bec35"
-            }
-          },
-          {
-            "text": "`build-logic` gains a nonfunctional set with its `nonfunctionalTest` task, off `check` and not selected by `test`.",
-            "ref": "plan.md#65-build-logicbuildgradlekts-and-the-root-script",
-            "excerpt": {
-              "ref": "plan.md#65-build-logicbuildgradlekts-and-the-root-script",
-              "heading": "6.5 `build-logic/build.gradle.kts` and the root script",
-              "paragraph": "One patch each, against the baseline; the hunk headers are indicative, and the implementer applies each hunk by hand.",
-              "hash": "30a014012388"
-            }
-          },
-          {
-            "text": "The root `nonfunctionalTest` depends on `build-logic`'s, so the CI job of that set runs the accessibility test.",
-            "ref": "plan.md#65-build-logicbuildgradlekts-and-the-root-script",
-            "excerpt": {
-              "ref": "plan.md#65-build-logicbuildgradlekts-and-the-root-script",
-              "heading": "6.5 `build-logic/build.gradle.kts` and the root script",
-              "paragraph": "One patch each, against the baseline; the hunk headers are indicative, and the implementer applies each hunk by hand.",
-              "hash": "30a014012388"
-            }
-          },
-          {
-            "text": "`ci.yml` is not changed.",
-            "ref": "plan.md#54-the-sites-checks",
-            "excerpt": {
-              "ref": "plan.md#54-the-sites-checks",
-              "heading": "5.4 The site's checks",
-              "paragraph": "The site has six checks. The first is the workflow's own; the other five are tests of `build-logic`, none of which starts a build. Four read the repository's files through `readRepositoryFile`, and the integration test also runs the workflow's assembly script; the deterministic test reads nothing.",
-              "hash": "7c7a75a229e2"
-            }
-          }
-        ],
-        "defense": "The parent's design names one check, that the rendered reference exists. Three tests join it, because a wrong permission, a dead link or an unnamed button would otherwise be found only on the live site. All three read files and start no build, so they cost seconds. The accessibility test runs in the CI job that already exists for its set, so `ci.yml` stays as it is.",
-        "steps": [
-          {
-            "id": "checks-support",
-            "what": "Write the support file through which both page tests read the pages.",
-            "files": [
-              "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/ProjectSitePages.kt"
-            ],
-            "check": "both page tests compile against it",
-            "link": "plan.md#63-build-logic-test-support"
-          },
-          {
-            "id": "checks-wiring",
-            "what": "Register the nonfunctional set, declare the site and the API dumps as inputs, and add the root's dependency.",
-            "files": [
-              "build-logic/build.gradle.kts",
-              "build.gradle.kts"
-            ],
-            "check": "a dry run of the root `nonfunctionalTest` lists `build-logic`'s",
-            "link": "plan.md#65-build-logicbuildgradlekts-and-the-root-script"
-          },
-          {
-            "id": "checks-links",
-            "what": "Write the test of the pages' links, version and address.",
-            "files": [
-              "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ProjectSiteGatingTest.kt"
-            ],
-            "check": "`./gradlew :build-logic:gatingTest` passes",
-            "link": "plan.md#67-the-links-test"
-          },
-          {
-            "id": "checks-accessibility",
-            "what": "Write the test of the pages' accessibility basics.",
-            "files": [
-              "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/buildlogic/ProjectSiteAccessibilityNonFunctionalTest.kt"
-            ],
-            "check": "`./gradlew :build-logic:nonfunctionalTest` passes",
-            "link": "plan.md#68-the-accessibility-test"
-          },
-          {
-            "id": "checks-existing",
-            "what": "Change the two tests that read the set folders and the root script, and the support file's text on which tasks set its property.",
-            "files": [
-              "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionIdsGatingTest.kt",
-              "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
-              "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/RepositoryFiles.kt"
-            ],
-            "check": "`./gradlew :build-logic:check` passes",
-            "link": "plan.md#66-the-two-existing-tests-that-change"
-          },
-          {
-            "id": "verify-failure",
-            "what": "Run the assembly without the rendered reference, in a scratch copy.",
-            "files": [
-              ".github/workflows/pages.yml"
-            ],
-            "check": "it stops with the error line and exit code 1, and writes no `api/`",
-            "link": "plan.md#92-runs-r-1025"
-          }
-        ],
-        "tests": [
-          "gating — `PagesWorkflowGatingTest`, new: nine tests",
-          "gating — `ProjectSiteGatingTest`, new: seven tests",
-          "gating — `ConventionIdsGatingTest`, changed: a fourth set folder, which `test` leaves out",
-          "gating — `RootBuildFilesGatingTest`, changed: the root `nonfunctionalTest` depends on `build-logic`'s",
-          "nonfunctional — `ProjectSiteAccessibilityNonFunctionalTest`, new: five tests"
-        ],
-        "risks": [
-          "The links test takes a module to have API pages exactly when its API dump lists something; a module that breaks that rule would pass with a dead link.",
-          "`apiDump` and these tests in one run read the dumps in no set order. Gradle 9.8 reports such a run, and Gradle 10 fails it.",
-          "`test-harness`'s samples copy the edited script to a place with no site and no dumps; the verification shows whether they still build.",
-          "The accessibility test holds the basics only: not contrast, focus order or what a screen reader reads."
-        ],
-        "source": "plan.md §5.4, §6.3–§6.8",
-        "link": "plan.md#54-the-sites-checks"
       }
     },
     {
@@ -2763,99 +3519,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "files": [
-          "README.md",
-          "CONTRIBUTING.md",
-          "CHANGELOG.md",
-          "docs/plans/1-jvm-build-framework/12-acceptance-tests/consequences.md"
-        ],
-        "statements": [
-          {
-            "text": "Added \"The project site\" to the README, between Continuous integration and Documentation: what `website/` holds, how `pages.yml` publishes it, and the command that sets the Pages source.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Added to the README's Building section that the site serves the API reference at `/api/`, to Testing that `./gradlew integrationTest` and `./gradlew nonfunctionalTest` also run `build-logic`'s sets of those names, and to Continuous integration the second workflow.",
-            "state": "amended",
-            "ref": "plan.md#69-prose",
-            "excerpt": {
-              "ref": "plan.md#69-prose",
-              "heading": "6.9 Prose",
-              "paragraph": "`README.md`.",
-              "hash": "6e4f29871728"
-            }
-          },
-          {
-            "text": "Added `./gradlew :build-logic:integrationTest` and `./gradlew :build-logic:nonfunctionalTest` to CONTRIBUTING's commands table, after `:build-logic:check`.",
-            "state": "amended",
-            "ref": "plan.md#69-prose",
-            "excerpt": {
-              "ref": "plan.md#69-prose",
-              "heading": "6.9 Prose",
-              "paragraph": "`README.md`.",
-              "hash": "6e4f29871728"
-            }
-          },
-          {
-            "text": "Rewrote CONTRIBUTING's paragraph on the root's set tasks: they run no test of their own, and the root `integrationTest` and `nonfunctionalTest` depend on `build-logic`'s.",
-            "state": "amended",
-            "ref": "plan.md#69-prose",
-            "excerpt": {
-              "ref": "plan.md#69-prose",
-              "heading": "6.9 Prose",
-              "paragraph": "`README.md`.",
-              "hash": "6e4f29871728"
-            }
-          },
-          {
-            "text": "Added the Pages source, with its command, to CONTRIBUTING's Continuous integration section, after the contract names the ruleset requires.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Added \"The project site\" to CONTRIBUTING: the assets, the page without a version number, a module that joins the API reference, the workflow's contract, the site's tests, the page script that is checked by hand, a local assembly and the Pages source.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The stylesheet has a rule for narrow screens (section 6.1, where `website/assets/styles.css` differs from KotlinBottools' copy in its first line alone). It ends its header region with a `@media (max-width: 520px)` rule: the brand may shrink (`min-width: 0`), its name wraps, its mark is 40px and the menu button does not shrink. Without it, the repository's name, longer than the sibling sites', cannot shrink at a phone's width, the page lays out 411px wide at 375px, and the menu button is pushed off screen. With it the 40px button stays wholly on screen at 375px and at 320px. …",
-              "hash": "d4dc0ba8f96f"
-            }
-          },
-          {
-            "text": "Added one entry on the project site to the root CHANGELOG, last under Unreleased, Added. It names `build-logic`'s two new test sets and the security test.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The stylesheet has a rule for narrow screens (section 6.1, where `website/assets/styles.css` differs from KotlinBottools' copy in its first line alone). It ends its header region with a `@media (max-width: 520px)` rule: the brand may shrink (`min-width: 0`), its name wraps, its mark is 40px and the menu button does not shrink. Without it, the repository's name, longer than the sibling sites', cannot shrink at a phone's width, the page lays out 411px wide at 375px, and the menu button is pushed off screen. With it the 40px button stays wholly on screen at 375px and at 320px. …",
-              "hash": "d4dc0ba8f96f"
-            }
-          },
-          {
-            "text": "Removed the stray \"a\" from section 9 of the acceptance tests' `consequences.md`, and changed nothing else there.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The README, CONTRIBUTING and the CHANGELOG also describe `build-logic`'s integration set, the test that runs the assembly script and the tables of the site's helpers.",
-            "why": "The plan's further tests added them after the documents were written.",
-            "when": "Quality Review 1 fixes",
-            "ref": "plan.md#69-prose"
-          },
-          {
-            "what": "CONTRIBUTING, the CHANGELOG and `website/README.md` name `ProjectSiteSecurityNonFunctionalTest` beside the other tests of the site.",
-            "why": "The plan's text for these documents leaves it out.",
-            "when": "Quality Review 1 fixes",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#69-prose"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2983,6 +3646,99 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §5.5, §6.9, §8",
         "link": "plan.md#69-prose"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          "README.md",
+          "CONTRIBUTING.md",
+          "CHANGELOG.md",
+          "docs/plans/1-jvm-build-framework/12-acceptance-tests/consequences.md"
+        ],
+        "statements": [
+          {
+            "text": "Added \"The project site\" to the README, between Continuous integration and Documentation: what `website/` holds, how `pages.yml` publishes it, and the command that sets the Pages source.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Added to the README's Building section that the site serves the API reference at `/api/`, to Testing that `./gradlew integrationTest` and `./gradlew nonfunctionalTest` also run `build-logic`'s sets of those names, and to Continuous integration the second workflow.",
+            "state": "amended",
+            "ref": "plan.md#69-prose",
+            "excerpt": {
+              "ref": "plan.md#69-prose",
+              "heading": "6.9 Prose",
+              "paragraph": "`README.md`.",
+              "hash": "6e4f29871728"
+            }
+          },
+          {
+            "text": "Added `./gradlew :build-logic:integrationTest` and `./gradlew :build-logic:nonfunctionalTest` to CONTRIBUTING's commands table, after `:build-logic:check`.",
+            "state": "amended",
+            "ref": "plan.md#69-prose",
+            "excerpt": {
+              "ref": "plan.md#69-prose",
+              "heading": "6.9 Prose",
+              "paragraph": "`README.md`.",
+              "hash": "6e4f29871728"
+            }
+          },
+          {
+            "text": "Rewrote CONTRIBUTING's paragraph on the root's set tasks: they run no test of their own, and the root `integrationTest` and `nonfunctionalTest` depend on `build-logic`'s.",
+            "state": "amended",
+            "ref": "plan.md#69-prose",
+            "excerpt": {
+              "ref": "plan.md#69-prose",
+              "heading": "6.9 Prose",
+              "paragraph": "`README.md`.",
+              "hash": "6e4f29871728"
+            }
+          },
+          {
+            "text": "Added the Pages source, with its command, to CONTRIBUTING's Continuous integration section, after the contract names the ruleset requires.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Added \"The project site\" to CONTRIBUTING: the assets, the page without a version number, a module that joins the API reference, the workflow's contract, the site's tests, the page script that is checked by hand, a local assembly and the Pages source.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The stylesheet has a rule for narrow screens (section 6.1, where `website/assets/styles.css` differs from KotlinBottools' copy in its first line alone). It ends its header region with a `@media (max-width: 520px)` rule: the brand may shrink (`min-width: 0`), its name wraps, its mark is 40px and the menu button does not shrink. Without it, the repository's name, longer than the sibling sites', cannot shrink at a phone's width, the page lays out 411px wide at 375px, and the menu button is pushed off screen. With it the 40px button stays wholly on screen at 375px and at 320px. …",
+              "hash": "d4dc0ba8f96f"
+            }
+          },
+          {
+            "text": "Added one entry on the project site to the root CHANGELOG, last under Unreleased, Added. It names `build-logic`'s two new test sets and the security test.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The stylesheet has a rule for narrow screens (section 6.1, where `website/assets/styles.css` differs from KotlinBottools' copy in its first line alone). It ends its header region with a `@media (max-width: 520px)` rule: the brand may shrink (`min-width: 0`), its name wraps, its mark is 40px and the menu button does not shrink. Without it, the repository's name, longer than the sibling sites', cannot shrink at a phone's width, the page lays out 411px wide at 375px, and the menu button is pushed off screen. With it the 40px button stays wholly on screen at 375px and at 320px. …",
+              "hash": "d4dc0ba8f96f"
+            }
+          },
+          {
+            "text": "Removed the stray \"a\" from section 9 of the acceptance tests' `consequences.md`, and changed nothing else there.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The README, CONTRIBUTING and the CHANGELOG also describe `build-logic`'s integration set, the test that runs the assembly script and the tables of the site's helpers.",
+            "why": "The plan's further tests added them after the documents were written.",
+            "when": "Quality Review 1 fixes",
+            "ref": "plan.md#69-prose"
+          },
+          {
+            "what": "CONTRIBUTING, the CHANGELOG and `website/README.md` name `ProjectSiteSecurityNonFunctionalTest` beside the other tests of the site.",
+            "why": "The plan's text for these documents leaves it out.",
+            "when": "Quality Review 1 fixes",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#69-prose"
+          }
+        ]
       }
     },
     {
@@ -3020,9 +3776,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#56-the-pages-source"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3058,11 +3811,38 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §4, §5.6",
         "link": "plan.md#56-the-pages-source"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The change set no repository setting. The Pages source was not set at the merge, so the merge's own run built the site and its deploy job failed: nothing is published until the setting is applied by hand.",
+            "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+              "heading": "7. Follow-ups this unit leaves",
+              "paragraph": "Each follow-up of `plan.md` section 13 is a row above, but the action pins, which stay a known gap (section 8).",
+              "hash": "07a9adb04eaf"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "Named the setting with its command in the header of `pages.yml`, which `PagesWorkflowGatingTest` holds, and in the README, CONTRIBUTING and `website/README.md`; the read-back command is in CONTRIBUTING.",
+            "ref": "final-implementation.md#acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "The acceptance criteria of [#13][i13], in their order.",
+              "hash": "71a17977faa5"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "The repository gets a public website and publishes no artifact: a landing page at `/` and the API reference at `/api/`, live from the first deployment after the Pages source is set by hand. A library that uses the framework sees no difference. In the repository, `build-logic` gains an integration and a nonfunctional test set and each push to `main` runs a second workflow. The first release replaces the page's pre-release status, in five elements.",
     "none": null,
     "release": {
@@ -3125,7 +3905,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "who": "The repository's owner",
         "system": "project-site",
         "need": "required",
-        "summary": "The Pages source has to be set to GitHub Actions once, by hand, before or after the merge. The site is not published until it is.",
+        "summary": "The Pages source has to be set to GitHub Actions once, by hand. It was not set at the merge, so the merge's own deployment failed and the site is not published; once it is set, the next push to `main` or a run on demand deploys the site.",
         "link": "consequences.md#7-follow-ups-this-unit-leaves"
       },
       {
@@ -3155,6 +3935,13 @@ window.dashboardLive&&window.dashboardLive("plan",
         "need": "required",
         "summary": "`apiDump` and `build-logic`'s tests have to stay in separate runs, or the links test has to learn in another way which modules have pages: Gradle 9.8 reports one run of both, and Gradle 10 fails it.",
         "link": "consequences.md#7-follow-ups-this-unit-leaves"
+      },
+      {
+        "who": "A change to the organization's shared site template",
+        "system": "project-site",
+        "need": "required",
+        "summary": "It reaches this site's copy of the assets by hand, and keeps the stylesheet's rule for narrow screens and the script's comments, which are this copy's own.",
+        "link": "consequences.md#3-adoption"
       }
     ],
     "api": [
@@ -3185,10 +3972,127 @@ window.dashboardLive&&window.dashboardLive("plan",
         "ref": "consequences.md#2-blast-radius-in-this-repository",
         "entry": "downstream.3",
         "system": "repository-build"
+      },
+      {
+        "entry": "adaptation.6",
+        "system": "project-site",
+        "what": "The site's copy of the shared assets has a rule and comments of its own, which a later change to the template has to keep.",
+        "why": "The plan had the copies differ from the template in their first line alone. The repository's long name pushed the menu button off a phone's screen, and the script's comments document it.",
+        "when": "#13 landing",
+        "ref": "final-implementation.md#deviations"
       }
     ],
     "source": "consequences.md",
-    "link": "consequences.md#1-published-artifacts"
+    "link": "consequences.md#1-published-artifacts",
+    "dump": {
+      "computed": {
+        "base": "07b4680",
+        "merge": "fe0c1e2",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": false,
+          "before": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "after": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "markers-core/api/markers-core.api",
+          "module": "markers-core",
+          "changed": false,
+          "before": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "after": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-23T13:40:48Z",
