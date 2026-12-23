@@ -271,6 +271,13 @@ which stay in KotlinBottools. There is no release workflow: a release goes throu
 > sets that start nested builds (`integrationTest`, `e2eTest`, `nonfunctionalTest`), so a command at the root can name a
 > set before any module declares it. See [`5-ci/final-implementation.md`](5-ci/final-implementation.md#as-built).
 
+> **Corrected 2026-12-23 (#13 as built):** the root `integrationTest` and `nonfunctionalTest` also depend on
+> `build-logic`'s tasks of those names (`dependsOn(gradle.includedBuild("build-logic").task(":integrationTest"))`, and
+> the same for `:nonfunctionalTest`), because a task name given at the root selects no task of an included build. A
+> command at the root, and CI's job of each of the two sets, so also runs `build-logic`'s integration and nonfunctional
+> sets, which are the project site's checks (section 6.11) and start no nested build. See
+> [`13-project-site/final-implementation.md`](13-project-site/final-implementation.md#as-built).
+
 ```
 SpartanLabsBuildFramework/
   settings.gradle.kts        includes build-logic and the modules; Maven Central only
@@ -629,6 +636,16 @@ target.
 - **Owns.** The landing page, the Pages workflow with the deploy permissions on the deploy job only, and the check that
   the aggregated Dokka output exists. The branding files are added by the repository build, because every module's Dokka
   configuration reads them.
+  > **Corrected 2026-12-23 (#13 as built):** the workflow's build job also checks each module's pages: it fails when the
+  > aggregated output has no `index.html`, and when a module of the aggregate whose API dump lists a declaration has no
+  > `index.html` of its own there. The site's other checks are tests of `build-logic`: the workflow and the pages' links
+  > in its gating set, the readers and link rules those tests share in its deterministic set, and two sets new to
+  > `build-logic`, both off `check` and neither starting a nested build: an integration set that runs the workflow's
+  > assembly script with bash, on Linux alone, and a nonfunctional set that checks the pages' accessibility basics and
+  > that the site loads no code or style from another origin. The root's tasks of those two sets reach them (section 5),
+  > so CI's jobs of the two sets run them with `ci.yml` unchanged. The site commits no logo: the workflow copies
+  > `docs/brand/` into it at publish time. See
+  > [`13-project-site/final-implementation.md`](13-project-site/final-implementation.md#as-built).
 - **Does not own.** The Dokka aggregate, which is the root project's. The repository's Pages source, a repository setting.
 
 ## 7. Interactions
@@ -1066,6 +1083,12 @@ other. `project-site` may land any time after its two blockers.
 - **Performance shape.** Every integration, end-to-end and nonfunctional test starts a nested Gradle build, and the
   published-repository tests first publish the framework line's modules, three of them with Dokka jars. The time is
   unmeasured (assumption A9). One nested run per test class, many assertions on it, keeps the count low.
+  > **Corrected 2026-12-23 (#12 and #13 as built):** `build-logic`'s integration and nonfunctional tests, the project
+  > site's checks, start no nested build (section 6.11). The time is measured: A9 is false on a hosted runner, so CI
+  > runs each set that starts nested builds in a job of its own, and the required plugin-test check passes only when
+  > each of those jobs passes. See
+  > [`12-acceptance-tests/final-implementation.md`](12-acceptance-tests/final-implementation.md#acceptance),
+  > criterion 4, and [`13-project-site/final-implementation.md`](13-project-site/final-implementation.md#verification).
 - **The first release is one event with five modules and three marker artifacts.** Central's validation of the marker
   artifacts and the catalog is first met then (assumption A11). A failed validation publishes nothing, so both lines stay
   unreleased together.

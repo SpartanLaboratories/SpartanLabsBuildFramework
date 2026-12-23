@@ -8,7 +8,7 @@
   "title": "The acceptance tests",
   "issueTitle": "The acceptance tests",
   "function": "Adds `acceptance-tests`, an unpublished module that proves the framework the way a library consumes it: from published files alone, by catalog alias, with the library's own settings. Its end-to-end and nonfunctional sets run over the file repository that every module of the framework line publishes to first, so they reach what an injected class path cannot: the root `apply false` rule, a library's own Kotlin plugin version, the catalog imported by coordinates, and two framework versions in one build. A test turns the second acceptance criterion of #1 into a check, and assertions on the framework's own published files stand in for the checks its modules cannot apply to themselves. The cases the earlier units tried by hand and left to this one are built here. It measures the plugin-test job again, the README and the CHANGELOG get the unit's part, and both version lines stay at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-22T19:23:08Z",
   "parent": {
     "issue": 1,
@@ -21,7 +21,922 @@
     "sha": "aa4fb16d2b85e2536aa51ff72bb2a10949e93a42",
     "date": "2026-12-22"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "07b46808d2ce695a83cfb13ab1562cac5f0e38b8",
+    "merge": "07b46808d2ce695a83cfb13ab1562cac5f0e38b8",
+    "pr": 52,
+    "date": "2026-12-23",
+    "at": "2026-12-23T02:53:08Z",
+    "footprint": {
+      "computed": {
+        "base": "5d69a9e",
+        "merge": "07b4680",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 127,
+        "add": 57852,
+        "del": 10124,
+        "byKind": {
+          "code": {
+            "files": 5,
+            "add": 424,
+            "del": 14
+          },
+          "tests": {
+            "files": 41,
+            "add": 3307,
+            "del": 747
+          },
+          "build": {
+            "files": 4,
+            "add": 112,
+            "del": 11
+          },
+          "documents": {
+            "files": 16,
+            "add": 2967,
+            "del": 31
+          },
+          "boards": {
+            "files": 61,
+            "add": 51042,
+            "del": 9321
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 74,
+          "add": 53947,
+          "del": 9339,
+          "kinds": {
+            "documents": 2923,
+            "boards": 60363
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 55,
+              "add": 51133,
+              "del": 9114,
+              "kinds": {
+                "documents": 2923,
+                "boards": 57324
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 46,
+                  "add": 50254,
+                  "del": 8973,
+                  "kinds": {
+                    "documents": 2923,
+                    "boards": 56304
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/",
+                      "files": 7,
+                      "add": 29357,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 2861,
+                        "boards": 26496
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/11-markers/",
+                      "files": 3,
+                      "add": 4680,
+                      "del": 1247,
+                      "kinds": {
+                        "boards": 5927
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/6-base-plugin/",
+                      "files": 4,
+                      "add": 68,
+                      "del": 23,
+                      "kinds": {
+                        "documents": 4,
+                        "boards": 87
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/",
+                      "files": 4,
+                      "add": 51,
+                      "del": 24,
+                      "kinds": {
+                        "documents": 9,
+                        "boards": 66
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/10-published-version-catalog/",
+                      "files": 4,
+                      "add": 32,
+                      "del": 12,
+                      "kinds": {
+                        "documents": 14,
+                        "boards": 30
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/",
+                      "files": 4,
+                      "add": 29,
+                      "del": 14,
+                      "kinds": {
+                        "documents": 4,
+                        "boards": 39
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/4-test-harness/",
+                      "files": 4,
+                      "add": 22,
+                      "del": 10,
+                      "kinds": {
+                        "documents": 2,
+                        "boards": 30
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/5-ci/",
+                      "files": 4,
+                      "add": 22,
+                      "del": 10,
+                      "kinds": {
+                        "documents": 2,
+                        "boards": 30
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/",
+                      "files": 4,
+                      "add": 21,
+                      "del": 10,
+                      "kinds": {
+                        "documents": 10,
+                        "boards": 21
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/3-repository-build/",
+                      "files": 3,
+                      "add": 15,
+                      "del": 6,
+                      "kinds": {
+                        "boards": 21
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/",
+                  "files": 3,
+                  "add": 21,
+                  "del": 9,
+                  "kinds": {
+                    "boards": 30
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/plans/40-build-features-test-first-build-output/",
+                  "files": 3,
+                  "add": 15,
+                  "del": 6,
+                  "kinds": {
+                    "boards": 21
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 19,
+              "add": 2814,
+              "del": 225,
+              "kinds": {
+                "boards": 3039
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/acceptance-tests/",
+                  "files": 3,
+                  "add": 2521,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 2521
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/continuous-integration/",
+                  "files": 3,
+                  "add": 87,
+                  "del": 68,
+                  "kinds": {
+                    "boards": 155
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/test-harness/",
+                  "files": 3,
+                  "add": 46,
+                  "del": 32,
+                  "kinds": {
+                    "boards": 78
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/version-catalog/",
+                  "files": 3,
+                  "add": 32,
+                  "del": 27,
+                  "kinds": {
+                    "boards": 59
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/repository-build/",
+                  "files": 3,
+                  "add": 27,
+                  "del": 15,
+                  "kinds": {
+                    "boards": 42
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "acceptance-tests/",
+          "files": 16,
+          "add": 2503,
+          "del": 0,
+          "kinds": {
+            "tests": 2418,
+            "build": 85
+          },
+          "system": "acceptance-tests",
+          "children": [
+            {
+              "path": "acceptance-tests/src/",
+              "files": 15,
+              "add": 2418,
+              "del": 0,
+              "kinds": {
+                "tests": 2418
+              },
+              "system": "acceptance-tests",
+              "children": [
+                {
+                  "path": "acceptance-tests/src/test/",
+                  "files": 15,
+                  "add": 2418,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 2418
+                  },
+                  "system": "acceptance-tests",
+                  "children": [
+                    {
+                      "path": "acceptance-tests/src/test/kotlin/",
+                      "files": 15,
+                      "add": 2418,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 2418
+                      },
+                      "system": "acceptance-tests"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "test-harness/",
+          "files": 24,
+          "add": 1232,
+          "del": 230,
+          "kinds": {
+            "code": 438,
+            "tests": 1024
+          },
+          "system": "test-harness",
+          "children": [
+            {
+              "path": "test-harness/src/",
+              "files": 24,
+              "add": 1232,
+              "del": 230,
+              "kinds": {
+                "code": 438,
+                "tests": 1024
+              },
+              "system": "test-harness",
+              "children": [
+                {
+                  "path": "test-harness/src/test/",
+                  "files": 19,
+                  "add": 808,
+                  "del": 216,
+                  "kinds": {
+                    "tests": 1024
+                  },
+                  "system": "test-harness",
+                  "children": [
+                    {
+                      "path": "test-harness/src/test/kotlin/",
+                      "files": 19,
+                      "add": 808,
+                      "del": 216,
+                      "kinds": {
+                        "tests": 1024
+                      },
+                      "system": "test-harness"
+                    }
+                  ]
+                },
+                {
+                  "path": "test-harness/src/main/",
+                  "files": 5,
+                  "add": 424,
+                  "del": 14,
+                  "kinds": {
+                    "code": 438
+                  },
+                  "system": "test-harness",
+                  "children": [
+                    {
+                      "path": "test-harness/src/main/kotlin/",
+                      "files": 5,
+                      "add": 424,
+                      "del": 14,
+                      "kinds": {
+                        "code": 438
+                      },
+                      "system": "test-harness"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-catalog/",
+          "files": 6,
+          "add": 4,
+          "del": 510,
+          "kinds": {
+            "tests": 512,
+            "build": 2
+          },
+          "system": "version-catalog",
+          "children": [
+            {
+              "path": "build-catalog/src/",
+              "files": 5,
+              "add": 3,
+              "del": 509,
+              "kinds": {
+                "tests": 512
+              },
+              "system": "version-catalog",
+              "children": [
+                {
+                  "path": "build-catalog/src/test/",
+                  "files": 5,
+                  "add": 3,
+                  "del": 509,
+                  "kinds": {
+                    "tests": 512
+                  },
+                  "system": "version-catalog",
+                  "children": [
+                    {
+                      "path": "build-catalog/src/test/kotlin/",
+                      "files": 5,
+                      "add": 3,
+                      "del": 509,
+                      "kinds": {
+                        "tests": 512
+                      },
+                      "system": "version-catalog"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 2,
+          "add": 78,
+          "del": 22,
+          "kinds": {
+            "tests": 100
+          },
+          "system": "repository-build",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 2,
+              "add": 78,
+              "del": 22,
+              "kinds": {
+                "tests": 100
+              },
+              "system": "repository-build",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 2,
+                  "add": 78,
+                  "del": 22,
+                  "kinds": {
+                    "tests": 100
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 2,
+                      "add": 78,
+                      "del": 22,
+                      "kinds": {
+                        "tests": 100
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/",
+          "files": 1,
+          "add": 25,
+          "del": 10,
+          "kinds": {
+            "build": 35
+          },
+          "system": "continuous-integration",
+          "children": [
+            {
+              "path": ".github/workflows/",
+              "files": 1,
+              "add": 25,
+              "del": 10,
+              "kinds": {
+                "build": 35
+              },
+              "system": "continuous-integration"
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/dashboard.html",
+          "add": 12601,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/dashboard.html",
+          "add": 5338,
+          "del": 2555,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.js",
+          "add": 5302,
+          "del": 2530,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.json",
+          "add": 5302,
+          "del": 2530,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/plan.js",
+          "add": 6949,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/plan.json",
+          "add": 6946,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/acceptance-tests/index.html",
+          "add": 2417,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/11-markers/dashboard.html",
+          "add": 1574,
+          "del": 427,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/11-markers/plan.js",
+          "add": 1553,
+          "del": 410,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/11-markers/plan.json",
+          "add": 1553,
+          "del": 410,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/plan.md",
+          "add": 1184,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/superseded/plan-2026-12-22.md",
+          "add": 1176,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/support/acceptance/LibrarySample.kt",
+          "add": 343,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "build-catalog/src/test/kotlin/com/spartanlabs/testing/deterministic/build/catalog/CatalogTomlDeterministicTest.kt",
+          "add": 0,
+          "del": 332,
+          "bin": false,
+          "kind": "tests",
+          "system": "version-catalog"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/CatalogTomlDeterministicTest.kt",
+          "add": 332,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 281,
+          "del": 42,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 281,
+          "del": 42,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 281,
+          "del": 42,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/PluginModuleFilesEndToEndTest.kt",
+          "add": 298,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/consequences.md",
+          "add": 297,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/RootScriptsEndToEndTest.kt",
+          "add": 277,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/LibraryConventionsEndToEndTest.kt",
+          "add": 227,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/final-implementation.md",
+          "add": 204,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/JarClassesComponentTest.kt",
+          "add": 187,
+          "del": 1,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/CatalogToml.kt",
+          "add": 177,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "test-harness"
+        },
+        {
+          "path": "build-catalog/src/test/kotlin/com/spartanlabs/testing/support/catalog/CatalogToml.kt",
+          "add": 0,
+          "del": 175,
+          "bin": false,
+          "kind": "tests",
+          "system": "version-catalog"
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/LibraryReleaseEndToEndTest.kt",
+          "add": 174,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/JarClasses.kt",
+          "add": 160,
+          "del": 3,
+          "bin": false,
+          "kind": "code",
+          "system": "test-harness"
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/FrameworkVersionsEndToEndTest.kt",
+          "add": 157,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/LibraryConventionEndToEndTest.kt",
+          "add": 141,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/BasePluginEndToEndTest.kt",
+          "add": 140,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/acceptance/ConfigurationCacheAndIsolatedProjectsNonFunctionalTest.kt",
+          "add": 134,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 67,
+          "del": 58,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/PublishedCatalogEndToEndTest.kt",
+          "add": 120,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "docs/dashboards/continuous-integration/index.html",
+          "add": 66,
+          "del": 51,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/MarkerArtifactsEndToEndTest.kt",
+          "add": 110,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/support/acceptance/FrameworkFilesFixture.kt",
+          "add": 100,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "docs/dashboards/acceptance-tests/workspace.dsl",
+          "add": 94,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/WorkflowsGatingTest.kt",
+          "add": 68,
+          "del": 20,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "acceptance-tests/build.gradle.kts",
+          "add": 85,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/build/BuildSupportGatingTest.kt",
+          "add": 80,
+          "del": 4,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/AcceptanceModuleGatingTest.kt",
+          "add": 82,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/support/acceptance/AcceptanceRepositories.kt",
+          "add": 74,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/SampleProjectDeterministicTest.kt",
+          "add": 56,
+          "del": 2,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "docs/dashboards/test-harness/index.html",
+          "add": 33,
+          "del": 24,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 39,
+          "del": 11,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/PublishedFiles.kt",
+          "add": 48,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/support/harness/PublishedFiles.kt",
+          "add": 0,
+          "del": 48,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/PublishedFilesComponentTest.kt",
+          "add": 45,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/harness/PublishedFilesComponentTest.kt",
+          "add": 0,
+          "del": 45,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        }
+      ],
+      "rest": {
+        "files": 77,
+        "add": 699,
+        "del": 362
+      }
+    }
+  },
   "systems": [
     {
       "slug": "acceptance-tests",
@@ -49,10 +964,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-23T00:23:30Z",
-    "updated": "2026-12-23T02:41:54Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-23T02:57:34Z",
+    "updated": "2026-12-23T02:57:34Z",
+    "detail": "Landed in PR #52.",
     "steps": [
       "sizing",
       "interview",
@@ -67,9 +982,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -414,9 +1327,8 @@
       }
     ],
     "event": {
-      "name": "document",
-      "at": "2026-12-23T02:41:54Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-23T02:57:34Z"
     },
     "history": {
       "sizing": [
@@ -1411,6 +2323,98 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-23T00:23:30Z",
+          "ended": "2026-12-23T02:43:49Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-23T02:41:54Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-23T00:23:40Z",
+                "finished": "2026-12-23T00:43:40Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-23T00:43:40Z",
+                "finished": "2026-12-23T01:01:55Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-23T01:01:55Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-23T01:01:55Z",
+                "finished": "2026-12-23T01:41:42Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-23T01:41:42Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-23T01:41:42Z",
+                "finished": "2026-12-23T02:40:42Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-23T02:40:42Z",
+                "finished": "2026-12-23T02:41:54Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-23T02:43:49Z",
+          "ended": "2026-12-23T02:54:02Z",
+          "endedBy": "landed",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-23T02:43:49Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-23T02:54:02Z",
+          "ended": "2026-12-23T02:57:34Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-23T02:54:02Z"
+          },
+          "detail": "Landed in PR #52."
+        }
       ]
     },
     "next": null,
@@ -1571,6 +2575,13 @@
       "date": "2026-12-22",
       "ref": "plan.md",
       "note": "A plan in seven stages and a verification: the harness's moves and additions, the module and its wiring, the framework's own files, the library's acceptance, the root scripts, the cache and isolated projects, and the documents. Every test case the landed units left to this one is built, with thirty nested builds in all. Before it was accepted, its tests were made to hold at a release version as at a snapshot, and the module's move onto the latest release was named among its non-goals. No version moves."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-23",
+      "ref": "PR #52",
+      "note": "merged as 07b4680"
     }
   ],
   "trail": [
@@ -1792,6 +2803,17 @@
       "date": "2026-12-23",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Landed in PR #52, merge 07b4680",
+      "ref": "PR #52"
     }
   ],
   "rows": [
@@ -1832,56 +2854,6 @@
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "changes": [
-          {
-            "what": "`gatingTest` and `test` also take the root `settings.gradle.kts` as an input, where the plan names only the module's own script and the set folders.",
-            "why": "`AcceptanceModuleGatingTest` reads the root settings for the module's include, so a change to the includes has to rerun it.",
-            "when": "Stage 2, the module and its wiring",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#61-acceptance-testsbuildgradlekts"
-          }
-        ],
-        "statements": [
-          {
-            "text": "Wrote the module with the organization's gating, end-to-end and nonfunctional sets: two gating classes, nine end-to-end classes and one nonfunctional class.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Included `acceptance-tests` first in the root settings. Its gating test reads them for the include, so `gatingTest` and `test` also take `settings.gradle.kts` as an input.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it has: a class entry that ends after its header; an interface with the annotation; a class with the annotation and no `mv`; class files built byte by byte, one read …",
-              "hash": "3f733f2a2679"
-            }
-          },
-          {
-            "text": "Applied only the Kotlin/JVM, test-set and nested-build conventions; a gating test asserts these three in order and no publication convention.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Left the module out of the Dokka aggregate.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Tied `e2eTest` and `nonfunctionalTest` by task path to the four framework modules' publication to their `test` repositories, and made each of the four folders an input of both.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Ran every nested build with the framework taken from file repositories and no injected class path.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Passed the build's version to both sets as the system property `buildframework.acceptance.version`, from which the tests and the sample libraries take the framework's version.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2008,6 +2980,56 @@
         ],
         "source": "plan.md §5.1, §6.1–§6.3",
         "link": "plan.md#51-the-module-and-what-reaches-its-tests"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "changes": [
+          {
+            "what": "`gatingTest` and `test` also take the root `settings.gradle.kts` as an input, where the plan names only the module's own script and the set folders.",
+            "why": "`AcceptanceModuleGatingTest` reads the root settings for the module's include, so a change to the includes has to rerun it.",
+            "when": "Stage 2, the module and its wiring",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#61-acceptance-testsbuildgradlekts"
+          }
+        ],
+        "statements": [
+          {
+            "text": "Wrote the module with the organization's gating, end-to-end and nonfunctional sets: two gating classes, nine end-to-end classes and one nonfunctional class.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Included `acceptance-tests` first in the root settings. Its gating test reads them for the include, so `gatingTest` and `test` also take `settings.gradle.kts` as an input.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. The section takes the reader's form from the harness's readers, which return an operational failure in their `Result` (`../4-test-harness/plan.md` section 6.5). · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it …",
+              "hash": "549a25c81ec7"
+            }
+          },
+          {
+            "text": "Applied only the Kotlin/JVM, test-set and nested-build conventions; a gating test asserts these three in order and no publication convention.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Left the module out of the Dokka aggregate.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Tied `e2eTest` and `nonfunctionalTest` by task path to the four framework modules' publication to their `test` repositories, and made each of the four folders an input of both.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Ran every nested build with the framework taken from file repositories and no injected class path.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Passed the build's version to both sets as the system property `buildframework.acceptance.version`, from which the tests and the sample libraries take the framework's version.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2185,8 +3207,8 @@
             "excerpt": {
               "ref": "final-implementation.md#deviations",
               "heading": "Deviations",
-              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it has: a class entry that ends after its header; an interface with the annotation; a class with the annotation and no `mv`; class files built byte by byte, one read …",
-              "hash": "3f733f2a2679"
+              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. The section takes the reader's form from the harness's readers, which return an operational failure in their `Result` (`../4-test-harness/plan.md` section 6.5). · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it …",
+              "hash": "549a25c81ec7"
             }
           },
           {
@@ -2279,80 +3301,6 @@
           "link": "plan.md#54-the-library-that-applies-the-framework-by-alias"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Wrote the sample library, one module that applies the JVM library and publishing plugins by catalog alias with settings of its own. It has three more than planned: a gating class in another package, a dependency on its own barred module and a strict pin whose version a Gradle property can change.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it has: a class entry that ends after its header; an interface with the annotation; a class with the annotation and no `mv`; class files built byte by byte, one read …",
-              "hash": "3f733f2a2679"
-            }
-          },
-          {
-            "text": "Showed each convention taking the library's value: Java 17 classes, Kotlin 2.4, explicit API mode, an API dump without the marked declaration, detekt under the library's own file, its gating set, its POM, its API reference's footer and style sheet, and the five checks. Detekt fails without that file, the gating set leaves out the class in the other package, and the barred module and another pin each fail their check.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it has: a class entry that ends after its header; an interface with the annotation; a class with the annotation and no `mv`; class files built byte by byte, one read …",
-              "hash": "3f733f2a2679"
-            }
-          },
-          {
-            "text": "Read that evidence from the jar, the module metadata, the API dump, the POM, the rendered page, the gating set's result files, a file the sample's own task writes, and task outcomes. Where a build is meant to fail, the test also reads the reason from the build's output.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it has: a class entry that ends after its header; an interface with the annotation; a class with the annotation and no `mv`; class files built byte by byte, one read …",
-              "hash": "3f733f2a2679"
-            }
-          },
-          {
-            "text": "Showed both umbrella checks skipped in the build where their setting is off.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Showed both umbrella checks failing once the setting names the folder `core`, which no project owns, each with its own line in the build's output.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Built a module with a convention plugin of the library's own, whose one dependency is the publishing plugin's marker, and asserted that the module's POM carries the description and the repository address the convention sets, and its rendered API reference the footer.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it has: a class entry that ends after its header; an interface with the annotation; a class with the annotation and no `mv`; class files built byte by byte, one read …",
-              "hash": "3f733f2a2679"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The sample library has three settings the plan's does not use, and `LibraryConventionsEndToEndTest` builds it four times, where the plan builds it three. The failing build also runs the logging-backend and release-metadata checks, and the fourth build runs detekt without the library's own file. The test also asserts the library's style sheet.",
-            "why": "Each of the library's check settings now changes a check's outcome, the class in another package shows that the gating set runs its own package alone, and the fourth build shows that the framework's own detekt configuration is applied.",
-            "when": "Correction of Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#54-the-library-that-applies-the-framework-by-alias"
-          },
-          {
-            "what": "`LibraryConventionEndToEndTest` also renders the API reference, where the plan builds the POM alone; its module holds one documented declaration.",
-            "why": "The convention also sets the reference's footer, which only a rendered page shows, and a reference has no page without a declaration.",
-            "when": "Correction of Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#57-root-scripts-and-the-builds-around-them"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2467,6 +3415,80 @@
         ],
         "source": "plan.md §5.4, §5.7",
         "link": "plan.md#54-the-library-that-applies-the-framework-by-alias"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Wrote the sample library, one module that applies the JVM library and publishing plugins by catalog alias with settings of its own. It has three more than planned: a gating class in another package, a dependency on its own barred module and a strict pin whose version a Gradle property can change.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. The section takes the reader's form from the harness's readers, which return an operational failure in their `Result` (`../4-test-harness/plan.md` section 6.5). · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it …",
+              "hash": "549a25c81ec7"
+            }
+          },
+          {
+            "text": "Showed each convention taking the library's value: Java 17 classes, Kotlin 2.4, explicit API mode, an API dump without the marked declaration, detekt under the library's own file, its gating set, its POM, its API reference's footer and style sheet, and the five checks. Detekt fails without that file, the gating set leaves out the class in the other package, and the barred module and another pin each fail their check.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. The section takes the reader's form from the harness's readers, which return an operational failure in their `Result` (`../4-test-harness/plan.md` section 6.5). · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it …",
+              "hash": "549a25c81ec7"
+            }
+          },
+          {
+            "text": "Read that evidence from the jar, the module metadata, the API dump, the POM, the rendered page, the gating set's result files, a file the sample's own task writes, and task outcomes. Where a build is meant to fail, the test also reads the reason from the build's output.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. The section takes the reader's form from the harness's readers, which return an operational failure in their `Result` (`../4-test-harness/plan.md` section 6.5). · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it …",
+              "hash": "549a25c81ec7"
+            }
+          },
+          {
+            "text": "Showed both umbrella checks skipped in the build where their setting is off.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Showed both umbrella checks failing once the setting names the folder `core`, which no project owns, each with its own line in the build's output.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Built a module with a convention plugin of the library's own, whose one dependency is the publishing plugin's marker, and asserted that the module's POM carries the description and the repository address the convention sets, and its rendered API reference the footer.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. The section takes the reader's form from the harness's readers, which return an operational failure in their `Result` (`../4-test-harness/plan.md` section 6.5). · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it …",
+              "hash": "549a25c81ec7"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The sample library has three settings the plan's does not use, and `LibraryConventionsEndToEndTest` builds it four times, where the plan builds it three. The failing build also runs the logging-backend and release-metadata checks, and the fourth build runs detekt without the library's own file. The test also asserts the library's style sheet.",
+            "why": "Each of the library's check settings now changes a check's outcome, the class in another package shows that the gating set runs its own package alone, and the fourth build shows that the framework's own detekt configuration is applied.",
+            "when": "Correction of Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#54-the-library-that-applies-the-framework-by-alias"
+          },
+          {
+            "what": "`LibraryConventionEndToEndTest` also renders the API reference, where the plan builds the POM alone; its module holds one documented declaration.",
+            "why": "The convention also sets the reference's footer, which only a rendered page shows, and a reference has no page without a declaration.",
+            "when": "Correction of Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#57-root-scripts-and-the-builds-around-them"
+          }
+        ]
       }
     },
     {
@@ -2497,39 +3519,6 @@
           "link": "../architecture.md#69-the-acceptance-tests-acceptance-tests"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "Imported `io.github.spartanlaboratories:build-catalog` as `spartan` in the sample's settings, by its coordinates and at the build's version, through the harness's new settings parameter.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Declared the four modules' `test` repositories in the sample's settings, exclusive for the framework's group, and Maven Central. The settings also declare a repository in the workspace, exclusive for the group of the library's barred module, which serves nothing else.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it has: a class entry that ends after its header; an interface with the annotation; a class with the annotation and no `mv`; class files built byte by byte, one read …",
-              "hash": "3f733f2a2679"
-            }
-          },
-          {
-            "text": "Applied the JVM library and publishing plugins in the sample's plugins block as `spartan.plugins.build.jvm.library` and `spartan.plugins.build.publishing`; every build of the library resolved both through these aliases.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The library's settings declare one repository more than the plan's: a folder of the workspace, exclusive for the group of the library's barred module.",
-            "why": "The library depends on that module in the build that shows its logging-backend check failing, and the test writes the module into the workspace.",
-            "when": "Correction of Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#51-the-module-and-what-reaches-its-tests"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2585,6 +3574,39 @@
         ],
         "source": "plan.md §5.1, §5.4",
         "link": "plan.md#54-the-library-that-applies-the-framework-by-alias"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "Imported `io.github.spartanlaboratories:build-catalog` as `spartan` in the sample's settings, by its coordinates and at the build's version, through the harness's new settings parameter.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Declared the four modules' `test` repositories in the sample's settings, exclusive for the framework's group, and Maven Central. The settings also declare a repository in the workspace, exclusive for the group of the library's barred module, which serves nothing else.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. The section takes the reader's form from the harness's readers, which return an operational failure in their `Result` (`../4-test-harness/plan.md` section 6.5). · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it …",
+              "hash": "549a25c81ec7"
+            }
+          },
+          {
+            "text": "Applied the JVM library and publishing plugins in the sample's plugins block as `spartan.plugins.build.jvm.library` and `spartan.plugins.build.publishing`; every build of the library resolved both through these aliases.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The library's settings declare one repository more than the plan's: a folder of the workspace, exclusive for the group of the library's barred module.",
+            "why": "The library depends on that module in the build that shows its logging-backend check failing, and the test writes the module into the workspace.",
+            "when": "Correction of Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#51-the-module-and-what-reaches-its-tests"
+          }
+        ]
       }
     },
     {
@@ -2616,97 +3638,6 @@
           "link": "../architecture.md#69-the-acceptance-tests-acceptance-tests"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "Built the library of two modules thirteen times in one workspace, the root script rewritten for each case: cases a to h pass and i to m fail. Each passing case runs with `--rerun-tasks`, and its tasks are asserted `SUCCESS` in both modules.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it has: a class entry that ends after its header; an interface with the annotation; a class with the annotation and no `mv`; class files built byte by byte, one read …",
-              "hash": "3f733f2a2679"
-            }
-          },
-          {
-            "text": "Showed the root script with both framework plugins `apply false` beside Dokka passing, with the root's `dokkaGeneratePublicationHtml` successful and the `index.html` of the aggregate and of each module written, read right after that build.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it has: a class entry that ends after its header; an interface with the annotation; a class with the annotation and no `mv`; class files built byte by byte, one read …",
-              "hash": "3f733f2a2679"
-            }
-          },
-          {
-            "text": "Showed the root script that names Dokka alone failing with the publishing plugin's own refusal, asserted by its full text, after the root script itself ran.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it has: a class entry that ends after its header; an interface with the annotation; a class with the annotation and no `mv`; class files built byte by byte, one read …",
-              "hash": "3f733f2a2679"
-            }
-          },
-          {
-            "text": "Showed the publishing plugin, the base plugin and the Kotlin plugin 2.2.0, each alone at the root, failing the build. The test asserts that the root script ran, so its plugins resolved, and that neither of the framework's two refusals is in the output.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it has: a class entry that ends after its header; an interface with the annotation; a class with the annotation and no `mv`; class files built byte by byte, one read …",
-              "hash": "3f733f2a2679"
-            }
-          },
-          {
-            "text": "Showed a `java-library` module with the publishing plugin, in a build with no Kotlin plugin, failing with the refusal of a module that is not a Kotlin/JVM library and with no missing class named.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Named every framework plugin at the root with `apply false`, so no case applies one there.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Ran `check` on two modules that take the base plugin by alias, with an empty root script and with one that names both plugins: both pass, and detekt analyses both modules in each build under the library's own file. The second build runs with `--rerun-tasks`. A third build, without that file, fails detekt on the violation in `a`.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it has: a class entry that ends after its header; an interface with the annotation; a class with the annotation and no `mv`; class files built byte by byte, one read …",
-              "hash": "3f733f2a2679"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "`BasePluginEndToEndTest` runs its second `check` with `--rerun-tasks`, which the plan does not name.",
-            "why": "The second build has the plugins and sources of the first, so without the option detekt is up to date in both modules and the build does not show it analysing them under the root script that names the plugins.",
-            "when": "Stage 5, root scripts and the builds around them",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#57-root-scripts-and-the-builds-around-them"
-          },
-          {
-            "what": "`RootScriptsEndToEndTest` runs each passing case with `--rerun-tasks`, and the root script of each failing case from i to l writes a file, neither of which the plan names.",
-            "why": "Without the option a passing case takes the tasks of the case before as up to date. The file shows that the root's plugins resolved, so the failure is the modules'.",
-            "when": "Correction of Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#57-root-scripts-and-the-builds-around-them"
-          },
-          {
-            "what": "`BasePluginEndToEndTest` builds the library three times, where the plan builds it twice: the third build deletes the library's own detekt file, and `:a:detektMain` fails on the violation.",
-            "why": "The two passing builds would also pass if detekt applied no such rule. The failure shows that the framework's configuration applies it and that the library's own file is what lifts it.",
-            "when": "Correction of Quality Review 2",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#57-root-scripts-and-the-builds-around-them"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2812,6 +3743,97 @@
         ],
         "source": "plan.md §5.7",
         "link": "plan.md#57-root-scripts-and-the-builds-around-them"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "Built the library of two modules thirteen times in one workspace, the root script rewritten for each case: cases a to h pass and i to m fail. Each passing case runs with `--rerun-tasks`, and its tasks are asserted `SUCCESS` in both modules.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. The section takes the reader's form from the harness's readers, which return an operational failure in their `Result` (`../4-test-harness/plan.md` section 6.5). · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it …",
+              "hash": "549a25c81ec7"
+            }
+          },
+          {
+            "text": "Showed the root script with both framework plugins `apply false` beside Dokka passing, with the root's `dokkaGeneratePublicationHtml` successful and the `index.html` of the aggregate and of each module written, read right after that build.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. The section takes the reader's form from the harness's readers, which return an operational failure in their `Result` (`../4-test-harness/plan.md` section 6.5). · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it …",
+              "hash": "549a25c81ec7"
+            }
+          },
+          {
+            "text": "Showed the root script that names Dokka alone failing with the publishing plugin's own refusal, asserted by its full text, after the root script itself ran.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. The section takes the reader's form from the harness's readers, which return an operational failure in their `Result` (`../4-test-harness/plan.md` section 6.5). · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it …",
+              "hash": "549a25c81ec7"
+            }
+          },
+          {
+            "text": "Showed the publishing plugin, the base plugin and the Kotlin plugin 2.2.0, each alone at the root, failing the build. The test asserts that the root script ran, so its plugins resolved, and that neither of the framework's two refusals is in the output.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. The section takes the reader's form from the harness's readers, which return an operational failure in their `Result` (`../4-test-harness/plan.md` section 6.5). · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it …",
+              "hash": "549a25c81ec7"
+            }
+          },
+          {
+            "text": "Showed a `java-library` module with the publishing plugin, in a build with no Kotlin plugin, failing with the refusal of a module that is not a Kotlin/JVM library and with no missing class named.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Named every framework plugin at the root with `apply false`, so no case applies one there.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Ran `check` on two modules that take the base plugin by alias, with an empty root script and with one that names both plugins: both pass, and detekt analyses both modules in each build under the library's own file. The second build runs with `--rerun-tasks`. A third build, without that file, fails detekt on the violation in `a`.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. The section takes the reader's form from the harness's readers, which return an operational failure in their `Result` (`../4-test-harness/plan.md` section 6.5). · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it …",
+              "hash": "549a25c81ec7"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "`BasePluginEndToEndTest` runs its second `check` with `--rerun-tasks`, which the plan does not name.",
+            "why": "The second build has the plugins and sources of the first, so without the option detekt is up to date in both modules and the build does not show it analysing them under the root script that names the plugins.",
+            "when": "Stage 5, root scripts and the builds around them",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#57-root-scripts-and-the-builds-around-them"
+          },
+          {
+            "what": "`RootScriptsEndToEndTest` runs each passing case with `--rerun-tasks`, and the root script of each failing case from i to l writes a file, neither of which the plan names.",
+            "why": "Without the option a passing case takes the tasks of the case before as up to date. The file shows that the root's plugins resolved, so the failure is the modules'.",
+            "when": "Correction of Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#57-root-scripts-and-the-builds-around-them"
+          },
+          {
+            "what": "`BasePluginEndToEndTest` builds the library three times, where the plan builds it twice: the third build deletes the library's own detekt file, and `:a:detektMain` fails on the violation.",
+            "why": "The two passing builds would also pass if detekt applied no such rule. The failure shows that the framework's configuration applies it and that the library's own file is what lifts it.",
+            "when": "Correction of Quality Review 2",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#57-root-scripts-and-the-builds-around-them"
+          }
+        ]
       }
     },
     {
@@ -2851,23 +3873,6 @@
           "link": "../research/README.md#testing-the-plugins"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "Showed the root script that names the Kotlin plugin 2.2.0 beside the JVM library plugin passing, while the same plugin alone at the root fails. The case asserts that the build passes and does not read which Kotlin version ran.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Asked for a `build-base` one patch above the build's version beside the JVM library plugin, and asserted the framework's whole message, which names both versions.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Took the Kotlin plugin 2.2.0 from Maven Central, and made the newer `build-base` in the workspace from the published jar, POM and marker, served as a fifth file repository. It needed no module metadata.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2932,6 +3937,23 @@
         ],
         "source": "plan.md §5.7",
         "link": "plan.md#57-root-scripts-and-the-builds-around-them"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "Showed the root script that names the Kotlin plugin 2.2.0 beside the JVM library plugin passing, while the same plugin alone at the root fails. The case asserts that the build passes and does not read which Kotlin version ran.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Asked for a `build-base` one patch above the build's version beside the JVM library plugin, and asserted the framework's whole message, which names both versions.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Took the Kotlin plugin 2.2.0 from Maven Central, and made the newer `build-base` in the workspace from the published jar, POM and marker, served as a fifth file repository. It needed no module metadata.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2963,43 +3985,6 @@
           "link": "../architecture.md#69-the-acceptance-tests-acceptance-tests"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "Published the library at `1.0.0-SNAPSHOT` to its own file repository with no key, and asserted that no published file has a signature.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Published the release at `1.0.0` with a key generated for the test, and asserted that it holds exactly the jar, sources jar, javadoc jar, module metadata and POM, each with its `.asc`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Gave the key to the release build only as a Gradle property of the sample's own `gradle.properties`; the nested builds run without the machine's signing environment, and the snapshot published before the key was added is unsigned.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Asserted from the snapshot build's task order that `verifyReleasableMetadata` runs, and passes, before the publication.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Showed the check passing with the release tag as `v1.0.0`, on the way to the publication, and as `1.0.0` and `library-1.0.0`, each in a build of its own.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Showed the check refusing the tag `v2.0.0`, which its output names, in a build that reuses the configuration-cache entry the tag `1.0.0` stored.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Showed the check refusing the release with its own message once the library has a run-time dependency at `2.0-SNAPSHOT`, which it reads from the module metadata with the plugin taken from a repository.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Resolved the release in a second workspace, and asserted that its variant comes from the module metadata, declares `org.gradle.jvm.version` 17 and brings the Kotlin standard library.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3114,6 +4099,43 @@
         ],
         "source": "plan.md §5.6",
         "link": "plan.md#56-the-library-published-signed-and-resolved"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "Published the library at `1.0.0-SNAPSHOT` to its own file repository with no key, and asserted that no published file has a signature.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Published the release at `1.0.0` with a key generated for the test, and asserted that it holds exactly the jar, sources jar, javadoc jar, module metadata and POM, each with its `.asc`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Gave the key to the release build only as a Gradle property of the sample's own `gradle.properties`; the nested builds run without the machine's signing environment, and the snapshot published before the key was added is unsigned.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Asserted from the snapshot build's task order that `verifyReleasableMetadata` runs, and passes, before the publication.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Showed the check passing with the release tag as `v1.0.0`, on the way to the publication, and as `1.0.0` and `library-1.0.0`, each in a build of its own.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Showed the check refusing the tag `v2.0.0`, which its output names, in a build that reuses the configuration-cache entry the tag `1.0.0` stored.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Showed the check refusing the release with its own message once the library has a run-time dependency at `2.0-SNAPSHOT`, which it reads from the module metadata with the plugin taken from a repository.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Resolved the release in a second workspace, and asserted that its variant comes from the module metadata, declares `org.gradle.jvm.version` 17 and brings the Kotlin standard library.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -3145,32 +4167,6 @@
           "link": "../architecture.md#69-the-acceptance-tests-acceptance-tests"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Built a library of two modules, with both framework plugins and the Dokka aggregate at its root, and asserted that the first build stores a configuration cache entry with no problem.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Ran the same build again, and asserted that it reuses the entry with no problem.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Published both modules to their own repositories under isolated projects, and asserted no problem and a jar and a POM in each.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Left the upload to Maven Central out of that run: it publishes to the modules' own repositories alone.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Ran the module's own end-to-end and nonfunctional sets once with isolated projects on, in the verification; both passed.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3261,6 +4257,32 @@
         ],
         "source": "plan.md §5.8, §9.5",
         "link": "plan.md#58-the-nonfunctional-set"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Built a library of two modules, with both framework plugins and the Dokka aggregate at its root, and asserted that the first build stores a configuration cache entry with no problem.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Ran the same build again, and asserted that it reuses the entry with no problem.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Published both modules to their own repositories under isolated projects, and asserted no problem and a jar and a POM in each.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Left the upload to Maven Central out of that run: it publishes to the modules' own repositories alone.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Ran the module's own end-to-end and nonfunctional sets once with isolated projects on, in the verification; both passed.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -3301,78 +4323,6 @@
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "Asserted that the version folder of `build-base`, `build-jvm-library` and `build-publishing` holds exactly the jar, sources jar, javadoc jar, POM and module metadata, each with its four checksum files, and no signature; at a snapshot version it also holds the `maven-metadata.xml` that names the timestamped files. The javadoc jars of `build-base` and `build-publishing`, the two with public API, are held to Dokka's own files.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it has: a class entry that ends after its header; an interface with the annotation; a class with the annotation and no `mv`; class files built byte by byte, one read …",
-              "hash": "3f733f2a2679"
-            }
-          },
-          {
-            "text": "Asserted that every class of the three plugin jars has the class-file major version 61, and that each jar holds its plugin's class and descriptor.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Asserted, with the harness's `JarClasses.kotlinMetadataVersions`, that every class with Kotlin metadata carries 2.4.0 and that each jar has at least one such class.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Asserted that the API and the runtime variant of each plugin module's metadata both declare `org.gradle.jvm.version` 17, with the dependencies of both and a sources variant that names the sources jar. The API variant of `build-jvm-library` is held to nothing beside `build-base`.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it has: a class entry that ends after its header; an interface with the annotation; a class with the annotation and no `mv`; class files built byte by byte, one read …",
-              "hash": "3f733f2a2679"
-            }
-          },
-          {
-            "text": "Asserted each POM's dependencies by group, artifact, version and scope, with `build-base` in `build-jvm-library`'s held to its group, artifact and version alone; also that none is a logging library and that only the framework's own dependency may be a snapshot.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Asserted that the ten entries Maven Central asks for (name, description, address, licence, developer and SCM) are present and not blank in every POM, their wording left unpinned.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Asserted that each of the three markers is a POM of `pom` packaging whose one dependency is its implementation at the same version, with no jar, module metadata or signature beside it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Asserted that the group of every POM in the four test repositories is `io.github.spartanlaboratories` or one of its subgroups.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Asserted that the catalog's version folder holds its `.toml`, POM and module metadata, with checksums, and no jar or signature; the POM has `toml` packaging and the module metadata one variant.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Asserted that the published catalog holds exactly the three framework plugins at the build's version and the five carried tools at the versions of `gradle/libs.versions.toml`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Wrote every expected name from the build's version: `FrameworkFilesFixture` replaces the timestamp only at a snapshot version, and the snapshot's `maven-metadata.xml` is expected only there. The tests have run at `1.0.0-SNAPSHOT`, the version the build has today.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`PluginModuleFilesEndToEndTest` also asserts the dependencies of each module metadata's API and runtime variants and its sources variant, and holds the javadoc jars of the two modules with public API to Dokka's own files.",
-            "why": "A library's build reads its dependencies from the module metadata, not the POM. In `build-jvm-library`'s API variant the test accepts `build-base` or nothing, since its place there is #34's.",
-            "when": "Correction of Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#53-the-frameworks-own-files"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3530,6 +4480,78 @@
         ],
         "source": "plan.md §5.3, §5.5",
         "link": "plan.md#53-the-frameworks-own-files"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "Asserted that the version folder of `build-base`, `build-jvm-library` and `build-publishing` holds exactly the jar, sources jar, javadoc jar, POM and module metadata, each with its four checksum files, and no signature; at a snapshot version it also holds the `maven-metadata.xml` that names the timestamped files. The javadoc jars of `build-base` and `build-publishing`, the two with public API, are held to Dokka's own files.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. The section takes the reader's form from the harness's readers, which return an operational failure in their `Result` (`../4-test-harness/plan.md` section 6.5). · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it …",
+              "hash": "549a25c81ec7"
+            }
+          },
+          {
+            "text": "Asserted that every class of the three plugin jars has the class-file major version 61, and that each jar holds its plugin's class and descriptor.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Asserted, with the harness's `JarClasses.kotlinMetadataVersions`, that every class with Kotlin metadata carries 2.4.0 and that each jar has at least one such class.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Asserted that the API and the runtime variant of each plugin module's metadata both declare `org.gradle.jvm.version` 17, with the dependencies of both and a sources variant that names the sources jar. The API variant of `build-jvm-library` is held to nothing beside `build-base`.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. The section takes the reader's form from the harness's readers, which return an operational failure in their `Result` (`../4-test-harness/plan.md` section 6.5). · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it …",
+              "hash": "549a25c81ec7"
+            }
+          },
+          {
+            "text": "Asserted each POM's dependencies by group, artifact, version and scope, with `build-base` in `build-jvm-library`'s held to its group, artifact and version alone; also that none is a logging library and that only the framework's own dependency may be a snapshot.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Asserted that the ten entries Maven Central asks for (name, description, address, licence, developer and SCM) are present and not blank in every POM, their wording left unpinned.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Asserted that each of the three markers is a POM of `pom` packaging whose one dependency is its implementation at the same version, with no jar, module metadata or signature beside it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Asserted that the group of every POM in the four test repositories is `io.github.spartanlaboratories` or one of its subgroups.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Asserted that the catalog's version folder holds its `.toml`, POM and module metadata, with checksums, and no jar or signature; the POM has `toml` packaging and the module metadata one variant.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Asserted that the published catalog holds exactly the three framework plugins at the build's version and the five carried tools at the versions of `gradle/libs.versions.toml`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Wrote every expected name from the build's version: `FrameworkFilesFixture` replaces the timestamp only at a snapshot version, and the snapshot's `maven-metadata.xml` is expected only there. The tests have run at `1.0.0-SNAPSHOT`, the version the build has today.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`PluginModuleFilesEndToEndTest` also asserts the dependencies of each module metadata's API and runtime variants and its sources variant, and holds the javadoc jars of the two modules with public API to Dokka's own files.",
+            "why": "A library's build reads its dependencies from the module metadata, not the POM. In `build-jvm-library`'s API variant the test accepts `build-base` or nothing, since its place there is #34's.",
+            "when": "Correction of Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#53-the-frameworks-own-files"
+          }
+        ]
       }
     },
     {
@@ -3570,18 +4592,6 @@
           "link": "../architecture.md#3-assumptions"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": "From an empty TestKit home on the work machine, the three nested-build sets took 12 min 52 s and left a home of 1.5 GB. In that run three tests failed when the machine's test JVM crashed with an access violation; all three passed on a rerun. The run came before the last nested builds were added, so it covers fewer than the thirty-two the module starts now. The README and `CONTRIBUTING.md` now say about thirteen minutes, where they said eleven; the size they give stays. On the pull request's first hosted run the plugin-test job took 19 min 51 s, over the 15 minutes, so the job is split with the plan's patch: `ci.yml` runs each nested-build set in a job of its own, and `Plugin tests (TestKit)`, the required check, starts no build and passes only when every set did.",
-        "changes": [
-          {
-            "what": "`WorkflowsGatingTest` holds more than the split's patch: the three Gradle commands whole, the set job's `strategy` block and the whole of the job that sums up the sets, and no `run` line may carry on to the next.",
-            "why": "Matching single lines let an appended `|| true`, a matrix `exclude` or a moved `if: always()` pass.",
-            "when": "The split, after the pull request's first hosted run",
-            "ref": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3669,6 +4679,55 @@
         ],
         "source": "plan.md §5.9",
         "link": "plan.md#59-assumption-a9-and-the-split"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "changes": [
+          {
+            "what": "`WorkflowsGatingTest` holds more than the split's patch: the three Gradle commands whole, the set job's `strategy` block and the whole of the job that sums up the sets, and no `run` line may carry on to the next.",
+            "why": "Matching single lines let an appended `|| true`, a matrix `exclude` or a moved `if: always()` pass.",
+            "when": "The split, after the pull request's first hosted run",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#59-assumption-a9-and-the-split"
+          }
+        ],
+        "statements": [
+          {
+            "text": "Measured the three nested-build sets from an empty TestKit home on the work machine: 12 min 52 s, and a home of 1.5 GB. The run came before the last nested builds were added. Three tests failed in it when the machine's test JVM crashed, and each passed when run again.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1 and the JDK 21 toolchain.",
+              "hash": "d9444523886a"
+            }
+          },
+          {
+            "text": "Moved the README's and `CONTRIBUTING.md`'s figure from about eleven minutes to about thirteen; the size they give, about 1.5 GB, stays.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Read the job's time on the pull request's first hosted run, before the merge: 19 min 51 s, over the 15 minutes, so assumption A9 is false.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Split the job on the branch with the plan's patch: each nested-build set has a job of its own, and `Plugin tests (TestKit)`, the required check, starts no build and passes only when every set did. `WorkflowsGatingTest` holds more of the workflow than the patch had it hold. On the pull request's last run the three jobs took 5 min 27 s to 7 min 49 s, and all passed.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`JarClasses.kotlinMetadataVersions` has no `@throws` tag (section 6.4). Every failure of the reader is the returned `Result`'s, as with `majors` and `entries` beside it, so its KDoc names the failures under `@return` and has no `@throws` line. The section takes the reader's form from the harness's readers, which return an operational failure in their `Result` (`../4-test-harness/plan.md` section 6.5). · `JarClassesComponentTest` covers the reader further than section 6.5 lists (section 6.5). Beside the annotated and plain classes, the entry that is not a class file and the missing file, it …",
+              "hash": "549a25c81ec7"
+            }
+          },
+          {
+            "text": "Did not arise: the job took more than 15 minutes, so the workflow does not keep it as one job.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -3700,40 +4759,6 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Wrote the README's Testing paragraph: the module, its three sets, the publication its nested builds take the framework from, what a file repository proves, and that the signature of the framework's own files and Maven Central's acceptance wait for the first release.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Added the gating tests of `acceptance-tests` to the README's list of what `./gradlew build` runs.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Added a row for `./gradlew :acceptance-tests:gatingTest` to the commands table of `CONTRIBUTING.md`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Wrote the section \"The acceptance tests\" in `CONTRIBUTING.md`: the wiring to the four framework modules, and the two lists a new framework module joins. The harness's section gained its moved readers and the settings parameter.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Added `acceptance-tests` to the commit scopes in `CONTRIBUTING.md`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Wrote one entry under `### Added` in the root `CHANGELOG.md`, for the module and what its tests check, with the harness's additions in the same entry.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Left `markers-core/CHANGELOG.md` as it was.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3842,6 +4867,40 @@
         "risks": [],
         "source": "plan.md §8",
         "link": "plan.md#8-documentation-impact"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Wrote the README's Testing paragraph: the module, its three sets, the publication its nested builds take the framework from, what a file repository proves, and that the signature of the framework's own files and Maven Central's acceptance wait for the first release.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Added the gating tests of `acceptance-tests` to the README's list of what `./gradlew build` runs.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Added a row for `./gradlew :acceptance-tests:gatingTest` to the commands table of `CONTRIBUTING.md`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Wrote the section \"The acceptance tests\" in `CONTRIBUTING.md`: the wiring to the four framework modules, and the two lists a new framework module joins. The harness's section gained its moved readers and the settings parameter.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Added `acceptance-tests` to the commit scopes in `CONTRIBUTING.md`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Wrote one entry under `### Added` in the root `CHANGELOG.md`, for the module and what its tests check, with the harness's additions in the same entry.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Left `markers-core/CHANGELOG.md` as it was.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -3873,9 +4932,6 @@
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3908,6 +4964,33 @@
         ],
         "source": "plan.md §4, §5.5",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No snippet test was added: the README's account of how a library applies the framework, and the test that compiles its snippets, stay with #14, which is open. The module's end-to-end set and its sample library are there for it.",
+            "state": "as-planned",
+            "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+              "heading": "7. Follow-ups this unit leaves",
+              "paragraph": "Each follow-up of `plan.md` section 13 is a row above, and the first row is section 5.9's.",
+              "hash": "e0055a2a04aa"
+            }
+          },
+          {
+            "text": "Nothing was uploaded: both version lines stay at `1.0.0-SNAPSHOT`, and Maven Central's validation of the framework's own signed files, the three markers and the catalog among them, stays with #14.",
+            "state": "as-planned",
+            "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+              "heading": "7. Follow-ups this unit leaves",
+              "paragraph": "Each follow-up of `plan.md` section 13 is a row above, and the first row is section 5.9's.",
+              "hash": "e0055a2a04aa"
+            }
+          }
+        ]
       }
     },
     {
@@ -3938,9 +5021,6 @@
           "link": "../architecture.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3971,12 +5051,39 @@
         "risks": [],
         "source": "plan.md §4",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "Built the module with the conventions of `build-logic` that `test-harness` takes: Kotlin/JVM, the test sets and the nested-build tests.",
+            "state": "as-planned",
+            "ref": "consequences.md#5-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#5-neighbouring-issues",
+              "heading": "5. Neighbouring issues",
+              "paragraph": "[#46][i46], open: the plugin-test job's nested builds get HTTP 429 from Maven Central. This unit adds 32 nested builds to that job (`final-implementation.md`). They take only versions that other sets already fetch, make one build per case and carry no retry property (`plan.md` section 9.1), and the repository's retries do not reach them. A failure on a 429 is that issue's; the remedy it settles applies to these builds as to the others. A split job (section 2) fills three cold TestKit homes, where the issue bites hardest. · [#33][i33], open: the POMs' `git://` address. The assertions on the …",
+              "hash": "b6be2d07af00"
+            }
+          },
+          {
+            "text": "Neither test module moved onto a release: none exists yet, and the move of both stays with #23, which is open.",
+            "state": "as-planned",
+            "ref": "consequences.md#5-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#5-neighbouring-issues",
+              "heading": "5. Neighbouring issues",
+              "paragraph": "[#46][i46], open: the plugin-test job's nested builds get HTTP 429 from Maven Central. This unit adds 32 nested builds to that job (`final-implementation.md`). They take only versions that other sets already fetch, make one build per case and carry no retry property (`plan.md` section 9.1), and the repository's retries do not reach them. A failure on a 429 is that issue's; the remedy it settles applies to these builds as to the others. A split job (section 2) fills three cold TestKit homes, where the issue bites hardest. · [#33][i33], open: the POMs' `git://` address. The assertions on the …",
+              "hash": "b6be2d07af00"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "Nothing is published, and a library that uses the framework sees no difference. The repository gains the unpublished module `acceptance-tests`, and `test-harness` gains the readers and the settings parameter its tests need. The nested-build sets first publish the four framework modules to their `test` repositories and then start thirty-two builds more, and the plugin-test job is split by test set if it reaches 15 minutes. The first release gets the module as the home of its snippet test.",
+    "basis": "as-built",
+    "summary": "Nothing is published, and a library that uses the framework sees no difference. The repository gains the unpublished module `acceptance-tests`, and `test-harness` gains the readers and the settings parameter its tests need. The nested-build sets first publish the four framework modules to their `test` repositories and then start thirty-two builds more, and the plugin-test job, too slow as one, is split by test set. The first release gets the module as the home of its snippet test.",
     "none": null,
     "release": {
       "bump": "none",
@@ -3990,7 +5097,7 @@
         "kind": "operator",
         "system": "acceptance-tests",
         "effect": "additive",
-        "summary": "`./gradlew build` also runs the module's gating tests. `e2eTest` and `nonfunctionalTest`, run at the root, first publish the four framework modules to their `test` repositories, unsigned, and then start thirty-two nested builds more from the shared TestKit home.",
+        "summary": "`./gradlew build` also runs the module's gating tests. `e2eTest` and `nonfunctionalTest`, run at the root, first publish the four framework modules to their `test` repositories, unsigned, and then start thirty-two nested builds more from the shared TestKit home. The three nested-build sets take about thirteen minutes and 1.5 GB from an empty home on the work machine.",
         "link": "consequences.md#2-blast-radius-in-this-repository"
       },
       {
@@ -3998,7 +5105,7 @@
         "kind": "operator",
         "system": "acceptance-tests",
         "effect": "additive",
-        "summary": "It runs the new sets with no edit to the workflow. Only if the branch's first hosted run takes 15 minutes or more is it split before the merge, one job for each set, with one job more that keeps the required check's name.",
+        "summary": "It is three jobs now, one for each nested-build set, and one job more that starts no build, keeps the required check's name `Plugin tests (TestKit)` and passes only when every set did. As one job it took 19 min 51 s on the pull request's first hosted run, over the 15 minutes set as acceptable. A later module still joins by declaring its sets.",
         "link": "consequences.md#2-blast-radius-in-this-repository"
       },
       {
@@ -4099,10 +5206,126 @@
         "why": "The job took 19 min 51 s on the pull request's first hosted run, over the 15 minutes.",
         "when": "The split, after the pull request's first hosted run",
         "ref": "final-implementation.md#as-built"
+      },
+      {
+        "entry": "downstream.0",
+        "what": "The nested-build sets take about thirteen minutes from an empty TestKit home on the work machine, where the README and `CONTRIBUTING.md` said about eleven; the home's size stays at about 1.5 GB.",
+        "why": "Measured with this unit's nested builds, all but the last few added: 12 min 52 s.",
+        "when": "The verification",
+        "ref": "final-implementation.md#verification"
       }
     ],
     "source": "consequences.md",
-    "link": "consequences.md#1-published-artifacts"
+    "link": "consequences.md#1-published-artifacts",
+    "dump": {
+      "computed": {
+        "base": "5d69a9e",
+        "merge": "07b4680",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": false,
+          "before": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "after": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "markers-core/api/markers-core.api",
+          "module": "markers-core",
+          "changed": false,
+          "before": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "after": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-22T22:56:56Z",

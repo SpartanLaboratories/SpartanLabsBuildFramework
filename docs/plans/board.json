@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-23T02:40:49Z",
+  "generated": "2026-12-23T15:01:23Z",
   "asOf": "2026-12-23",
   "tree": {
     "ref": "main",
-    "sha": "a59318c"
+    "sha": "c53cc63"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -96,8 +96,8 @@
       "name": "Project site",
       "slot": 11,
       "top": "Project site",
-      "status": "planned",
-      "board": null
+      "status": "built",
+      "board": "docs/dashboards/project-site/index.html"
     }
   ],
   "groups": [
@@ -128,9 +128,9 @@
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "9 of 12 units landed; #12 complete, awaiting its landing; #13 up next.",
+      "detail": "10 of 12 units landed; #13 complete, awaiting its landing; #14 up next.",
       "since": "2026-12-06T23:41:43Z",
-      "updated": "2026-12-23T00:23:30Z",
+      "updated": "2026-12-23T13:40:48Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -138,13 +138,13 @@
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 9,
+        "landed": 10,
         "total": 12
       },
       "active": false,
       "chain": {
         "total": 12,
-        "landed": 9,
+        "landed": 10,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -152,15 +152,19 @@
         "done": false,
         "current": [
           {
-            "issue": 12,
-            "slug": "acceptance",
+            "issue": 13,
+            "slug": "project-site",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 13,
-          "slug": "project-site",
-          "blockedBy": []
+          "issue": 14,
+          "slug": "first-release",
+          "blockedBy": [
+            {
+              "issue": 13
+            }
+          ]
         },
         "units": [
           {
@@ -221,13 +225,13 @@
             "n": 10,
             "issue": 12,
             "name": "The acceptance tests",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 11,
             "issue": 13,
             "name": "The project site",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 12,
@@ -553,7 +557,9 @@
         },
         {
           "issue": 12,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-23T02:53:10Z",
           "hold": "enables"
         },
         {
@@ -1409,7 +1415,9 @@
         },
         {
           "issue": 12,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-23T02:53:10Z",
           "hold": "enables"
         }
       ],
@@ -2518,7 +2526,9 @@
         },
         {
           "issue": 12,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-23T02:53:10Z",
           "hold": "enables"
         }
       ],
@@ -2735,7 +2745,9 @@
         },
         {
           "issue": 12,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-23T02:53:10Z",
           "hold": "enables"
         }
       ],
@@ -3403,7 +3415,8 @@
     {
       "issue": 12,
       "title": "The acceptance tests",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 1,
       "waitsOn": [
@@ -3444,17 +3457,17 @@
         {
           "issue": 14,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-jvm-build-framework/12-acceptance-tests/dashboard.html",
       "folder": "1-jvm-build-framework/12-acceptance-tests/",
-      "branch": "feat/issue-12-acceptance-tests",
+      "branch": null,
       "system": "acceptance-tests",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-23T00:23:30Z",
-      "updated": "2026-12-23T02:40:42Z",
+      "step": "landed",
+      "detail": "Landed in PR #52.",
+      "since": "2026-12-23T02:57:34Z",
+      "updated": "2026-12-23T02:57:34Z",
       "qa": [
         {
           "pass": 1,
@@ -3505,15 +3518,20 @@
         }
       ],
       "qaMax": 3,
-      "status": "complete",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 52,
+        "merge": "07b46808d2ce695a83cfb13ab1562cac5f0e38b8",
+        "version": null,
+        "date": "2026-12-23"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Acceptance tests",
       "run": {
         "visits": [
@@ -3624,15 +3642,41 @@
             "from": "2026-12-22T23:42:30Z",
             "to": "2026-12-23T00:23:30Z",
             "ms": 2460000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-23T00:23:30Z",
+            "to": "2026-12-23T02:43:49Z",
+            "ms": 8419000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-23T02:43:49Z",
+            "to": "2026-12-23T02:54:02Z",
+            "ms": 613000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-23T02:54:02Z",
+            "to": "2026-12-23T02:57:34Z",
+            "ms": 212000
           }
         ],
-        "activeMs": 17808000,
+        "activeMs": 27052000,
         "untimed": 1,
         "rows": 13,
         "asBuilt": {
           "amended": 7,
-          "as-planned": 4,
-          "pending": 2
+          "as-planned": 6
         },
         "qa": [
           {
@@ -3667,7 +3711,7 @@
           }
         ],
         "sized": "2026-12-22T19:23:08Z",
-        "merged": null
+        "merged": "2026-12-23T02:53:08Z"
       },
       "group": "1",
       "order": 10
@@ -3703,22 +3747,325 @@
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-jvm-build-framework/13-project-site/dashboard.html",
+      "folder": "1-jvm-build-framework/13-project-site/",
+      "branch": "feat/issue-13-project-site",
       "system": "project-site",
-      "step": null,
-      "detail": "Filed as #13; its run has not started. It starts once #5 and #6 have landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-23T13:40:48Z",
+      "updated": "2026-12-23T15:01:14Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-23",
+          "at": "2026-12-23T05:04:27Z",
+          "findings": {
+            "documentation": 0,
+            "test": 10,
+            "code": 0
+          },
+          "severity": {
+            "minor": 2,
+            "other": 8
+          },
+          "route": "re-plan-then-remediation",
+          "note": "Changes requested: 10 findings, all on the tests (2 minor, 8 other), none on the code or the documentation. They touch one Row, the site's checks: several of them would let a broken page or workflow through. The 58 tests of the six classes that cover this change passed before the Correction, which closes the gaps and decides three further tests in the plan."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-23",
+          "at": "2026-12-23T13:24:22Z",
+          "findings": {
+            "test": 2,
+            "code": 0
+          },
+          "severity": {
+            "minor": 2,
+            "other": 0
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/13-project-site/949b5d33/tests/index.html",
+          "note": "Changes requested: 2 minor findings, both on the tests, none on the code. They touch one Row, the site's checks: small gaps in the site's accessibility and security tests. The review ran 229 tests of `build-logic`: 225 passed, none failed, and the four of `PagesAssemblyIntegrationTest`, which run on Linux alone, were skipped. The Correction closes the two gaps, and Quality Review 3 follows."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-23",
+          "at": "2026-12-23T13:32:56Z",
+          "findings": {
+            "test": 1,
+            "code": 1
+          },
+          "severity": {
+            "minor": 2,
+            "other": 0
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/13-project-site/dda89436/tests/index.html",
+          "note": "Changes requested: 2 minor findings, one on the tests and one on the code. They touch one Row, the site's checks. The gap the run names is in the security test: a style import written with no space after `@import` passed its origin check. The review ran the two nonfunctional classes, and all 11 tests passed. The Correction closes the gap, and Quality Review 4 follows."
+        },
+        {
+          "pass": 4,
+          "verdict": "changes-requested",
+          "date": "2026-12-23",
+          "at": "2026-12-23T13:36:47Z",
+          "findings": {
+            "test": 0,
+            "code": 1
+          },
+          "severity": {
+            "minor": 1,
+            "other": 0
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/13-project-site/f2745465/tests/index.html",
+          "note": "Changes requested: 1 minor finding, on the code. It touches one Row, the site's checks: the security test's origin check did not read a style import whose quoted address starts with a space. The review's test report holds 231 tests of `build-logic`: 227 passed, none failed, and the four of `PagesAssemblyIntegrationTest`, which run on Linux alone, were skipped. The Correction closes the case and records the forms the check does not read, and Quality Review 5 follows."
+        },
+        {
+          "pass": 5,
+          "verdict": "approved",
+          "date": "2026-12-23",
+          "at": "2026-12-23T13:40:48Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/13-project-site/1279cb9b/tests/index.html"
+        }
+      ],
+      "qaMax": 3,
+      "status": "complete",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Project site",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-23T03:14:15Z",
+            "to": "2026-12-23T03:38:45Z",
+            "ms": 1470000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-23T03:41:18Z",
+            "to": "2026-12-23T03:42:20Z",
+            "ms": 62000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-23T03:42:20Z",
+            "to": "2026-12-23T03:42:20Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-23T03:42:20Z",
+            "to": "2026-12-23T04:27:10Z",
+            "ms": 2690000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-23T04:27:10Z",
+            "to": "2026-12-23T04:28:01Z",
+            "ms": 51000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-23T04:28:01Z",
+            "to": "2026-12-23T04:57:27Z",
+            "ms": 1766000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-23T04:57:27Z",
+            "to": "2026-12-23T05:04:27Z",
+            "ms": 420000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution · visit 1",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-23T05:04:27Z",
+            "to": "2026-12-23T06:21:24Z",
+            "ms": 4617000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution · visit 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-23T12:54:43Z",
+            "to": "2026-12-23T13:17:47Z",
+            "ms": 1384000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-23T13:17:47Z",
+            "to": "2026-12-23T13:24:22Z",
+            "ms": 395000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-23T13:24:22Z",
+            "to": "2026-12-23T13:28:59Z",
+            "ms": 277000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-23T13:28:59Z",
+            "to": "2026-12-23T13:32:56Z",
+            "ms": 237000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-23T13:32:56Z",
+            "to": "2026-12-23T13:33:53Z",
+            "ms": 57000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 4",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-23T13:33:53Z",
+            "to": "2026-12-23T13:36:47Z",
+            "ms": 174000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 4",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-23T13:36:47Z",
+            "to": "2026-12-23T13:37:49Z",
+            "ms": 62000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 5",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-23T13:37:49Z",
+            "to": "2026-12-23T13:40:48Z",
+            "ms": 179000
+          }
+        ],
+        "activeMs": 13841000,
+        "untimed": 1,
+        "rows": 6,
+        "asBuilt": {
+          "amended": 4,
+          "as-planned": 1,
+          "pending": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-23T05:04:27Z",
+            "findings": {
+              "documentation": 0,
+              "test": 10,
+              "code": 0
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-23T13:24:22Z",
+            "findings": {
+              "test": 2,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-23T13:32:56Z",
+            "findings": {
+              "test": 1,
+              "code": 1
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 4,
+            "verdict": "changes-requested",
+            "at": "2026-12-23T13:36:47Z",
+            "findings": {
+              "test": 0,
+              "code": 1
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 5,
+            "verdict": "approved",
+            "at": "2026-12-23T13:40:48Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-23T03:14:15Z",
+        "merged": null
+      },
       "group": "1",
       "order": 11
     },
@@ -3737,8 +4084,10 @@
         },
         {
           "issue": 12,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-23T02:53:10Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -3875,10 +4224,16 @@
       "detail": "Filed as #14; its run has not started. It starts once #3, #4, #5, #6, #7, #8, #9, #10, #11, #12 and #13 have landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 13
+        }
+      ],
       "systemName": "Repository build",
       "run": null,
       "group": "1",
@@ -4238,7 +4593,8 @@
         {
           "issue": 12,
           "title": "The acceptance tests",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 13,

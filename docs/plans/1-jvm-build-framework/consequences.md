@@ -155,6 +155,9 @@ Unit 9 `markers`, as built: [`11-markers/consequences.md`](11-markers/consequenc
 Unit 10 `acceptance`, as built:
 [`12-acceptance-tests/consequences.md`](12-acceptance-tests/consequences.md#4-sibling-units), section 4.
 
+Unit 11 `project-site`, as built:
+[`13-project-site/consequences.md`](13-project-site/consequences.md#4-sibling-units), section 4.
+
 What each unit gives the units after it, beyond the scope and blockers
 [`architecture.md`](architecture.md#11-decomposition) section 11 lists:
 
@@ -238,7 +241,8 @@ The known gaps of what is built are in section 8 of each landed unit's own file:
 [`8-publishing-plugin`](8-publishing-plugin/consequences.md#8-known-gaps),
 [`9-published-output-checks`](9-published-output-checks/consequences.md#8-known-gaps),
 [`10-published-version-catalog`](10-published-version-catalog/consequences.md#8-known-gaps),
-[`11-markers`](11-markers/consequences.md#8-known-gaps) and
-[`12-acceptance-tests`](12-acceptance-tests/consequences.md#8-known-gaps). What the design could not
+[`11-markers`](11-markers/consequences.md#8-known-gaps),
+[`12-acceptance-tests`](12-acceptance-tests/consequences.md#8-known-gaps) and
+[`13-project-site`](13-project-site/consequences.md#8-known-gaps). What the design could not
 establish is in its assumptions ([`architecture.md`](architecture.md#3-assumptions) section 3), each proved or disproved
 by the tests of the unit the table names, with what changes if it is false.

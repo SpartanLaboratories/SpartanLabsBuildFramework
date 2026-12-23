@@ -59,8 +59,8 @@ window.dashboardLive&&window.dashboardLive("plan",
       "name": "Project site",
       "slot": 11,
       "top": "Project site",
-      "status": "planned",
-      "board": null
+      "status": "built",
+      "board": "docs/dashboards/project-site/index.html"
     },
     {
       "slug": "base-plugin",
@@ -114,8 +114,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "implementation",
     "since": "2026-12-06T23:41:43Z",
-    "updated": "2026-12-23T00:23:30Z",
-    "detail": "9 of 12 units landed; #12 complete, awaiting its landing; #13 up next.",
+    "updated": "2026-12-23T13:40:48Z",
+    "detail": "10 of 12 units landed; #13 complete, awaiting its landing; #14 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -129,7 +129,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "landed"
     ],
     "current": [
-      "acceptance.built"
+      "project-site.built"
     ],
     "questions": [],
     "research": null,
@@ -1242,7 +1242,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ]
     },
-    "next": "project-site",
+    "next": "first-release",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -1830,6 +1830,21 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-23",
       "column": "built",
       "label": "#12 complete: the review approved"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "#12 landed"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "#13 started"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "#13 complete: the review approved"
     }
   ],
   "rows": [
@@ -2443,7 +2458,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#5-the-repositorys-layout",
               "heading": "5. The repository's layout",
               "paragraph": "Corrected 2026-12-06 (#3 as built): the root `build.gradle.kts` holds more than the aggregate and the plugin classpath. It also applies `base`, and its `check` depends on `build-logic`'s `check` (`tasks.named(\"check\") { dependsOn(gradle.includedBuild(\"build-logic\").task(\":check\")) }`), so the root `check` runs `build-logic`'s tests. See `3-repository-build/final-implementation.md`.",
-              "hash": "7842a2d31ac9"
+              "hash": "633bcab5b901"
             }
           }
         ],
@@ -10904,1520 +10919,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 12,
         "dates": {
           "created": "2026-12-06",
-          "landed": null
+          "landed": "2026-12-23"
         },
         "board": "12-acceptance-tests/dashboard.html",
         "folder": "12-acceptance-tests/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-23T00:23:30Z",
-          "updated": "2026-12-23T02:41:54Z",
-          "detail": "Document: 7 of 7 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-22",
-              "at": "2026-12-22T22:43:30Z",
-              "findings": {
-                "test": 12,
-                "code": 2
-              },
-              "severity": {
-                "minor": 4,
-                "other": 10
-              },
-              "route": "remediation",
-              "note": "Changes requested: 14 findings, 12 on the tests and 2 on the code (4 minor, 10 other). They touch six Rows: the module `acceptance-tests`, the harness's readers and its settings parameter, a JVM library with both plugins, the catalog imported by its coordinates, a library of several modules and the framework's own published files. Every test the review ran passed in the end, 1110 of 1110 in 176 classes, before the Correction; three classes each failed once when a JVM crashed in the first run, and passed when run again."
-            },
-            {
-              "pass": 2,
-              "verdict": "changes-requested",
-              "date": "2026-12-22",
-              "at": "2026-12-22T23:22:40Z",
-              "findings": {
-                "test": 0,
-                "code": 4
-              },
-              "severity": {
-                "minor": 1,
-                "other": 3
-              },
-              "route": "remediation",
-              "note": "Changes requested: 4 findings, all on the code (1 minor, 3 other), and none on the tests. They touch three Rows: the module `acceptance-tests`, a JVM library with both plugins, and the harness's readers and its settings parameter. Every test the review ran passed, 1125 of 1125 in 176 classes, in one run."
-            },
-            {
-              "pass": 3,
-              "verdict": "approved",
-              "date": "2026-12-23",
-              "at": "2026-12-23T00:23:30Z",
-              "findings": {
-                "test": 0,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 0
-              },
-              "note": "Approved with no findings. Every test the review ran passed, 1127 of 1127 in 176 classes, in one run."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-12-acceptance-tests",
-          "event": {
-            "name": "document",
-            "at": "2026-12-23T02:41:54Z",
-            "note": "7 of 7 stages done"
-          },
-          "interview": [
-            {
-              "text": "Which of the test cases that earlier units' notes name for this work are built here?",
-              "options": [
-                "All of them",
-                "Only what the issue and section 6.9 of the design list"
-              ],
-              "answer": "All of them: every test case the earlier units' notes name for this work is built here.",
-              "asked": "2026-12-22T19:23:20Z",
-              "answered": "2026-12-22T19:25:00Z"
-            }
-          ],
-          "asked": [
-            {
-              "step": "implementation",
-              "text": "The plan moves the catalog module's only deterministic test into the harness but leaves the module declaring a deterministic set, so one of its gating tests fails. How is the gap closed?",
-              "options": [
-                "Revise the plan to settle it, then finish the build",
-                "Leave the branch as it stands"
-              ],
-              "answer": null,
-              "asked": "2026-12-22T22:07:06Z",
-              "answered": "2026-12-22T22:09:00Z"
-            }
-          ],
-          "stages": [
-            {
-              "id": "harness",
-              "name": "The harness's moves and additions",
-              "state": "done",
-              "rows": [
-                "harness-support"
-              ],
-              "brief": "The harness holds the catalog reader, the published-file helpers, a Kotlin metadata reader and a settings parameter, tested there.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "harness-toml",
-                  "name": "Move the catalog reader",
-                  "state": "done",
-                  "finished": "2026-12-22T21:10:27Z"
-                },
-                {
-                  "id": "harness-files",
-                  "name": "Move the published-file helpers and the problem reader",
-                  "state": "done",
-                  "finished": "2026-12-22T21:11:32Z"
-                },
-                {
-                  "id": "harness-metadata",
-                  "name": "Read Kotlin metadata versions",
-                  "state": "done",
-                  "finished": "2026-12-22T21:16:36Z"
-                },
-                {
-                  "id": "harness-settings",
-                  "name": "Add the settings parameter",
-                  "state": "done",
-                  "finished": "2026-12-22T21:16:43Z"
-                }
-              ],
-              "started": "2026-12-22T21:09:30Z",
-              "finished": "2026-12-22T21:17:03Z",
-              "report": "The harness now holds the catalog reader, the published-file helpers and the configuration-cache problem reader as public API, reads the Kotlin metadata version of a jar's classes and takes statements for the settings' dependencyResolutionManagement; its tests pass. build-catalog's TestSetsGatingTest fails: with the catalog reader's deterministic test moved out, the module still declares a deterministic set that has no test."
-            },
-            {
-              "id": "module",
-              "name": "The module and its wiring",
-              "state": "done",
-              "rows": [
-                "module"
-              ],
-              "brief": "The module `acceptance-tests` is included, declares its three sets, reaches the four modules' test repositories and is listed in the root settings test.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "module-script",
-                  "name": "Write the build script",
-                  "state": "done",
-                  "finished": "2026-12-22T21:17:51Z"
-                },
-                {
-                  "id": "module-include",
-                  "name": "Include the module",
-                  "state": "done",
-                  "finished": "2026-12-22T21:17:58Z"
-                },
-                {
-                  "id": "module-gating",
-                  "name": "Write its gating tests and the includes' list",
-                  "state": "done",
-                  "finished": "2026-12-22T21:18:52Z"
-                }
-              ],
-              "started": "2026-12-22T21:17:03Z",
-              "finished": "2026-12-22T21:19:01Z",
-              "report": "The module acceptance-tests is included first in the root settings, applies the Kotlin/JVM, test-set and nested-build conventions, declares the gating, end-to-end and nonfunctional sets, and its two nested-build sets publish the four framework-line modules to their test repositories first; a dry run with isolated projects on configures that wiring. Its gating tests and the root settings test pass."
-            },
-            {
-              "id": "own-files",
-              "name": "The framework's own files",
-              "state": "done",
-              "rows": [
-                "framework-files"
-              ],
-              "brief": "The tests read the four modules' published files and check them.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "own-files-fixture",
-                  "name": "Write the fixture",
-                  "state": "done",
-                  "finished": "2026-12-22T21:22:15Z"
-                },
-                {
-                  "id": "own-files-plugins",
-                  "name": "Check the plugin modules and the markers",
-                  "state": "done",
-                  "finished": "2026-12-22T21:22:21Z"
-                },
-                {
-                  "id": "own-files-catalog",
-                  "name": "Check the catalog",
-                  "state": "done",
-                  "finished": "2026-12-22T21:22:28Z"
-                }
-              ],
-              "started": "2026-12-22T21:19:01Z",
-              "finished": "2026-12-22T21:22:34Z",
-              "report": "The tests read the four modules' test publications and pass: each plugin module publishes exactly its jar, sources jar, javadoc jar, POM and module metadata with checksums and no signature, its classes are Java 17 with Kotlin metadata 2.4.0, and its POM carries its dependencies and the entries Maven Central asks for; each marker is a POM of pom packaging depending on its implementation; the catalog is a toml with its POM and module metadata, holding the three plugins at the build's version and the five tools at the repository's versions."
-            },
-            {
-              "id": "library",
-              "name": "The library's acceptance",
-              "state": "done",
-              "rows": [
-                "library-acceptance",
-                "catalog-import",
-                "publication-consumer",
-                "module"
-              ],
-              "brief": "A library that applies the plugins by alias gets the conventions with its own settings, publishes signed and unsigned, and is resolved.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "library-sample",
-                  "name": "Write the sample",
-                  "state": "done",
-                  "finished": "2026-12-22T21:26:45Z"
-                },
-                {
-                  "id": "library-conventions",
-                  "name": "Show each convention",
-                  "state": "done",
-                  "finished": "2026-12-22T21:26:51Z"
-                },
-                {
-                  "id": "library-release",
-                  "name": "Publish, sign and resolve",
-                  "state": "done",
-                  "finished": "2026-12-22T21:28:59Z"
-                },
-                {
-                  "id": "library-checks",
-                  "name": "Show the checks and the release tag",
-                  "state": "done",
-                  "finished": "2026-12-22T21:29:05Z"
-                }
-              ],
-              "started": "2026-12-22T21:22:34Z",
-              "finished": "2026-12-22T21:29:23Z",
-              "report": "A library that imports the published catalog and applies the JVM library and publishing plugins by alias, from the framework's test publication, gets every convention with its own settings: Java 17 classes with Kotlin metadata 2.4.0 in explicit API mode, an API dump without its marked declaration, detekt under its own configuration, its gating set, its own POM and API reference footer, three checks passing in check and the two umbrella checks skipped, then failing on a folder no project owns. Its snapshot publishes unsigned and its release signed with a throwaway key; the release tag passes in three forms and a wrong one fails while the configuration cache is reused; a snapshot dependency fails the release-metadata check; a consumer resolves the release. One nested Gradle daemon crashed with an access violation in a GC thread during the first run of the release test; the rerun passed."
-            },
-            {
-              "id": "roots",
-              "name": "Root scripts and the builds around them",
-              "state": "done",
-              "rows": [
-                "multi-module-library",
-                "plugin-versions",
-                "library-acceptance"
-              ],
-              "brief": "The root scripts a library can and cannot have, the base plugin, two versions and a library's own convention are tested from the repositories.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "roots-scripts",
-                  "name": "The thirteen root cases",
-                  "state": "done",
-                  "finished": "2026-12-22T21:33:07Z"
-                },
-                {
-                  "id": "roots-base",
-                  "name": "The base plugin in two modules",
-                  "state": "done",
-                  "finished": "2026-12-22T21:35:00Z"
-                },
-                {
-                  "id": "roots-versions",
-                  "name": "Two framework versions",
-                  "state": "done",
-                  "finished": "2026-12-22T21:35:51Z"
-                },
-                {
-                  "id": "roots-convention",
-                  "name": "A library's own convention",
-                  "state": "done",
-                  "finished": "2026-12-22T21:36:53Z"
-                }
-              ],
-              "started": "2026-12-22T21:29:23Z",
-              "finished": "2026-12-22T21:36:59Z",
-              "report": "With the framework taken from its test publication, the thirteen root scripts of a two-module library behave as the trial tables said: eight pass, Dokka alone fails with the publishing plugin's refusal, the publishing plugin, the base plugin or Kotlin 2.2.0 alone fails without either refusal, and a module in a build without a Kotlin plugin fails with the refusal of its kind and no missing class. The base plugin by alias in two modules passes check with and without its root lines, detekt reading the library's own file; a newer build-base made from the published files fails the JVM library plugin with a message naming both versions; and a library's own convention plugin, taking the publishing plugin's marker, sets the POM its module publishes. One nested Gradle daemon crashed with an access violation in a GC thread; the rerun passed."
-            },
-            {
-              "id": "nonfunctional",
-              "name": "The cache and isolated projects",
-              "state": "done",
-              "rows": [
-                "cache-and-isolation",
-                "module"
-              ],
-              "brief": "A published library builds with the configuration cache stored, reused and under isolated projects.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "nonfunctional-cache",
-                  "name": "The cache",
-                  "state": "done",
-                  "finished": "2026-12-22T21:38:17Z"
-                },
-                {
-                  "id": "nonfunctional-isolated",
-                  "name": "Isolated projects",
-                  "state": "done",
-                  "finished": "2026-12-22T21:38:23Z"
-                }
-              ],
-              "started": "2026-12-22T21:36:59Z",
-              "finished": "2026-12-22T21:38:30Z",
-              "report": "A two-module library with both framework plugins and Dokka at its root, taken from the test publication, stores a configuration cache entry with no problem, reuses it, and publishes both modules to their own repositories under isolated projects with no problem."
-            },
-            {
-              "id": "prose",
-              "name": "The prose",
-              "state": "done",
-              "rows": [
-                "prose"
-              ],
-              "brief": "The README, `CONTRIBUTING.md` and the changelog describe the module and its sets.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "prose-readme",
-                  "name": "Write the README's Testing paragraph and its Building list",
-                  "state": "done",
-                  "finished": "2026-12-22T21:39:13Z"
-                },
-                {
-                  "id": "prose-contributing",
-                  "name": "Write CONTRIBUTING's rows and the module's section",
-                  "state": "done",
-                  "finished": "2026-12-22T21:39:39Z"
-                },
-                {
-                  "id": "prose-changelog",
-                  "name": "Write the changelog entry",
-                  "state": "done",
-                  "finished": "2026-12-22T21:39:49Z"
-                }
-              ],
-              "started": "2026-12-22T21:38:30Z",
-              "finished": "2026-12-22T21:39:55Z",
-              "report": "The README's Testing section describes acceptance-tests, its sets, the publication its nested-build sets take the framework from, and what a file repository proves and what waits for the first release; its Building list names the module's gating tests. CONTRIBUTING gains the module's gating-test command, a section on the module and its wiring, the harness's moved readers and new parameter, and the acceptance-tests commit scope. The root CHANGELOG has one Added entry for the module and the harness's additions. The nested-build figures wait for the measurement."
-            },
-            {
-              "id": "verification",
-              "name": "The verification",
-              "state": "done",
-              "rows": [
-                "job-time",
-                "cache-and-isolation"
-              ],
-              "brief": "The repository builds with its tests green, the new sets pass from an empty TestKit home, the time and the home's size are measured, and both version lines are unchanged.",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "verify-build",
-                  "name": "./gradlew build",
-                  "state": "done",
-                  "finished": "2026-12-22T21:40:50Z"
-                },
-                {
-                  "id": "verify-logic",
-                  "name": "./gradlew :build-logic:check",
-                  "state": "done",
-                  "finished": "2026-12-22T21:41:02Z"
-                },
-                {
-                  "id": "verify-sets",
-                  "name": "The three nested-build sets from an empty TestKit home",
-                  "state": "done",
-                  "finished": "2026-12-22T22:00:12Z"
-                },
-                {
-                  "id": "verify-isolated",
-                  "name": "The module's two sets with isolated projects on",
-                  "state": "done",
-                  "finished": "2026-12-22T22:06:05Z"
-                },
-                {
-                  "id": "verify-versions",
-                  "name": "Both version lines",
-                  "state": "done",
-                  "finished": "2026-12-22T22:06:12Z"
-                }
-              ],
-              "started": "2026-12-22T21:39:55Z",
-              "finished": "2026-12-22T22:06:18Z",
-              "report": "./gradlew build fails at :build-catalog:test alone: with its only deterministic test moved to the harness, build-catalog still declares the deterministic set, so TestSetsGatingTest finds no deterministic folder (18 tests, 1 failed); every other module builds. ./gradlew :build-logic:check passes. From an empty TestKit home in a copy without build folders, ./gradlew integrationTest e2eTest nonfunctionalTest --continue took 12 min 52 s and left build/testkit/home at 1.5 GB (1,563,362,462 bytes); three tests failed when a nested Gradle daemon or worker crashed with an access violation, and all three pass on a rerun. The README and CONTRIBUTING now say about thirteen minutes; the size stays about 1.5 GB. The module's e2e and nonfunctional sets pass with isolated projects on, and both version lines are still 1.0.0-SNAPSHOT.",
-              "result": "passed"
-            }
-          ],
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-23T00:23:40Z",
-                "finished": "2026-12-23T00:43:40Z"
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-23T00:43:40Z",
-                "finished": "2026-12-23T01:01:55Z"
-              },
-              {
-                "id": "dokka-check",
-                "name": "Dokka check",
-                "state": "done",
-                "finished": "2026-12-23T01:01:55Z"
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-23T01:01:55Z",
-                "finished": "2026-12-23T01:41:42Z"
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "finished": "2026-12-23T01:41:42Z"
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-23T01:41:42Z",
-                "finished": "2026-12-23T02:40:42Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-23T02:40:42Z",
-                "finished": "2026-12-23T02:41:54Z"
-              }
-            ]
-          },
-          "open": [
-            {
-              "text": "The tests of the framework's own files and of two framework versions hold only at a snapshot version, and would fail on the first release's commit.",
-              "raised": "reopen",
-              "ref": "plan.md#53-the-frameworks-own-files",
-              "shownOpen": "2026-12-22T20:54:19Z",
-              "resolved": "2026-12-22T20:55:09Z"
-            },
-            {
-              "text": "The plan's non-goals do not name the module's move onto the latest release, which the board's Row built-by-release leaves for later.",
-              "raised": "reopen",
-              "ref": "plan.md#4-non-goals",
-              "shownOpen": "2026-12-22T20:59:57Z",
-              "resolved": "2026-12-22T21:00:13Z"
-            },
-            {
-              "text": "Moving the catalog reader's deterministic test out of build-catalog leaves that module declaring a deterministic set with no test in it: its deterministicTest task finds no matching test and its TestSetsGatingTest still expects a deterministic folder. The plan keeps build-catalog's build script unchanged, so how the module's sets follow the move is left open.",
-              "raised": "step-complete",
-              "ref": "plan.md section 6.8",
-              "shownOpen": "2026-12-22T21:17:03Z",
-              "resolved": "2026-12-22T22:18:35Z"
-            },
-            {
-              "text": "build-catalog still declares the deterministic test set after its only deterministic test moved to the harness, so its TestSetsGatingTest fails and ./gradlew build is red.",
-              "raised": "implementation-stage verification",
-              "shownOpen": "2026-12-22T22:06:18Z",
-              "resolved": "2026-12-22T22:18:35Z"
-            }
-          ],
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-22T19:23:08Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-22T19:23:08Z",
-                "ended": "2026-12-22T19:23:20Z",
-                "endedBy": "halted",
-                "to": "interview",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-22T19:23:08Z"
-                },
-                "detail": "A new unpublished module of tests over the published files; one system, no published API.",
-                "interview": [
-                  {
-                    "text": "Which of the test cases that earlier units' notes name for this work are built here?",
-                    "options": [
-                      "All of them",
-                      "Only what the issue and section 6.9 of the design list"
-                    ],
-                    "answer": "All of them: every test case the earlier units' notes name for this work is built here.",
-                    "asked": "2026-12-22T19:23:20Z",
-                    "answered": "2026-12-22T19:25:00Z"
-                  }
-                ],
-                "held": true
-              },
-              {
-                "since": "2026-12-22T19:25:00Z",
-                "ended": "2026-12-22T19:48:36Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-22T19:25:00Z"
-                },
-                "detail": "Every test case the earlier units' notes name for this work is built here.",
-                "interview": [
-                  {
-                    "text": "Which of the test cases that earlier units' notes name for this work are built here?",
-                    "options": [
-                      "All of them",
-                      "Only what the issue and section 6.9 of the design list"
-                    ],
-                    "answer": "All of them: every test case the earlier units' notes name for this work is built here.",
-                    "asked": "2026-12-22T19:23:20Z",
-                    "answered": "2026-12-22T19:25:00Z"
-                  }
-                ]
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-22T19:48:36Z",
-                "ended": "2026-12-22T21:09:00Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-22T21:02:43Z"
-                },
-                "detail": "The consequences record no published artifact, the harness's moved and added members with their importers, 30 more nested builds in the plugin-test job and the split a 15-minute job takes before the merge, every case the landed units assigned with where it is met, and a dated note due on the architecture's section 6.9.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-22T19:48:36Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-22T19:48:36Z",
-                      "finished": "2026-12-22T19:52:54Z",
-                      "report": "The acceptance tests' slice holds against the code as built, its scope, seams and stability tier unchanged: the catalog publishes no jar, a test publication is unsigned at every version, and the plugin-test job takes about ten and a half minutes on a hosted runner before this work."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-22T19:52:54Z",
-                      "finished": "2026-12-22T20:13:53Z",
-                      "report": "The draft plans the module acceptance-tests with 25 nested builds in eight workspaces, the checks of the framework's own published files, the catalog reader and three file helpers moved into the harness, and the split of the plugin-test job written out for a hosted time of 15 minutes or more."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "rounds": [
-                        {
-                          "started": "2026-12-22T20:13:53Z",
-                          "finished": "2026-12-22T20:49:23Z",
-                          "report": "The check corrected the plan against the code as built: the root-script test now covers every root script of the two plugins' trial builds in thirteen cases, the base-plugin test is a library of two modules, the umbrella, release-tag and cache builds follow the checks as built, the POM assertion leaves the scope of build-base to #34, and the hosted job's time is read before the merge rather than in a stage, so the plan holds 30 nested builds with nothing left for a decision.",
-                          "result": "accepted"
-                        },
-                        {
-                          "started": "2026-12-22T20:54:19Z",
-                          "finished": "2026-12-22T20:55:09Z",
-                          "report": "The second check made every test read the build's version, so the files' test expects a version folder's maven-metadata.xml only at a snapshot and the two-versions test makes a build-base one patch above the build's, and the plan holds at the first release's version too.",
-                          "result": "accepted",
-                          "reopened": "Writing the consequences showed that the test of the framework's own files and the test of two framework versions hold only while the build's version is a snapshot, so the plan is corrected to hold at any version, the first release's included."
-                        }
-                      ],
-                      "started": "2026-12-22T20:59:57Z",
-                      "reopened": "The board's Row for building the module by the latest release has no non-goal in the plan to rest on, so the check runs again to add it.",
-                      "finished": "2026-12-22T21:00:13Z",
-                      "report": "The check added the non-goal that leaves the module's move onto the latest release to #23, so every Row of the board rests on a section of the plan.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "rounds": [
-                        {
-                          "started": "2026-12-22T20:49:23Z",
-                          "finished": "2026-12-22T20:54:19Z"
-                        },
-                        {
-                          "started": "2026-12-22T20:55:09Z",
-                          "finished": "2026-12-22T20:59:57Z",
-                          "report": "The consequences record no published artifact, the harness's moved and added members with their importers, 30 more nested builds in the plugin-test job, the split that a 15-minute job takes before the merge, and every case the landed units assigned, each mapped to where it is met."
-                        }
-                      ],
-                      "started": "2026-12-22T21:00:13Z",
-                      "finished": "2026-12-22T21:02:43Z",
-                      "report": "The consequences record no published artifact, the harness's moved and added members with their importers, 30 more nested builds in the plugin-test job and the split a 15-minute job takes before the merge, every case the landed units assigned with where it is met, and a dated note due on the architecture's section 6.9."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-22T21:02:43Z",
-                      "finished": "2026-12-22T21:09:00Z",
-                      "report": "The plan was accepted with no open decision: a new unpublished module tests the framework from its published files."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-22T21:09:00Z",
-                "ended": "2026-12-22T21:09:30Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-22T21:09:00Z"
-                },
-                "detail": "The plan was accepted with no open decision: a new unpublished module tests the framework from its published files.",
-                "branch": "feat/issue-12-acceptance-tests"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-22T21:09:30Z",
-                "ended": "2026-12-22T22:07:06Z",
-                "endedBy": "halted",
-                "to": "implementation",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-22T22:06:18Z",
-                  "note": "verification reported done; Quality Review next"
-                },
-                "detail": "./gradlew build fails at :build-catalog:test alone: with its only deterministic test moved to the harness, build-catalog still declares the deterministic set, so TestSetsGatingTest finds no deterministic folder (18 tests, 1 failed); every other module builds. ./gradlew :build-logic:check passes. From an empty TestKit home in a copy without build folders, ./gradlew integrationTest e2eTest nonfunctionalTest --continue took 12 min 52 s and left build/testkit/home at 1.5 GB (1,563,362,462 bytes); three tests failed when a nested Gradle daemon or worker crashed with an access violation, and all three pass on a rerun. The README and CONTRIBUTING now say about thirteen minutes; the size stays about 1.5 GB. The module's e2e and nonfunctional sets pass with isolated projects on, and both version lines are still 1.0.0-SNAPSHOT.",
-                "open": [
-                  {
-                    "text": "Moving the catalog reader's deterministic test out of build-catalog leaves that module declaring a deterministic set with no test in it: its deterministicTest task finds no matching test and its TestSetsGatingTest still expects a deterministic folder. The plan keeps build-catalog's build script unchanged, so how the module's sets follow the move is left open.",
-                    "raised": "step-complete",
-                    "ref": "plan.md section 6.8",
-                    "shownOpen": "2026-12-22T21:17:03Z"
-                  },
-                  {
-                    "text": "build-catalog still declares the deterministic test set after its only deterministic test moved to the harness, so its TestSetsGatingTest fails and ./gradlew build is red.",
-                    "raised": "implementation-stage verification",
-                    "shownOpen": "2026-12-22T22:06:18Z"
-                  }
-                ],
-                "stages": [
-                  {
-                    "id": "harness",
-                    "name": "The harness's moves and additions",
-                    "state": "done",
-                    "rows": [
-                      "harness-support"
-                    ],
-                    "brief": "The harness holds the catalog reader, the published-file helpers, a Kotlin metadata reader and a settings parameter, tested there.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "harness-toml",
-                        "name": "Move the catalog reader",
-                        "state": "done",
-                        "finished": "2026-12-22T21:10:27Z"
-                      },
-                      {
-                        "id": "harness-files",
-                        "name": "Move the published-file helpers and the problem reader",
-                        "state": "done",
-                        "finished": "2026-12-22T21:11:32Z"
-                      },
-                      {
-                        "id": "harness-metadata",
-                        "name": "Read Kotlin metadata versions",
-                        "state": "done",
-                        "finished": "2026-12-22T21:16:36Z"
-                      },
-                      {
-                        "id": "harness-settings",
-                        "name": "Add the settings parameter",
-                        "state": "done",
-                        "finished": "2026-12-22T21:16:43Z"
-                      }
-                    ],
-                    "started": "2026-12-22T21:09:30Z",
-                    "finished": "2026-12-22T21:17:03Z",
-                    "report": "The harness now holds the catalog reader, the published-file helpers and the configuration-cache problem reader as public API, reads the Kotlin metadata version of a jar's classes and takes statements for the settings' dependencyResolutionManagement; its tests pass. build-catalog's TestSetsGatingTest fails: with the catalog reader's deterministic test moved out, the module still declares a deterministic set that has no test."
-                  },
-                  {
-                    "id": "module",
-                    "name": "The module and its wiring",
-                    "state": "done",
-                    "rows": [
-                      "module"
-                    ],
-                    "brief": "The module `acceptance-tests` is included, declares its three sets, reaches the four modules' test repositories and is listed in the root settings test.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "module-script",
-                        "name": "Write the build script",
-                        "state": "done",
-                        "finished": "2026-12-22T21:17:51Z"
-                      },
-                      {
-                        "id": "module-include",
-                        "name": "Include the module",
-                        "state": "done",
-                        "finished": "2026-12-22T21:17:58Z"
-                      },
-                      {
-                        "id": "module-gating",
-                        "name": "Write its gating tests and the includes' list",
-                        "state": "done",
-                        "finished": "2026-12-22T21:18:52Z"
-                      }
-                    ],
-                    "started": "2026-12-22T21:17:03Z",
-                    "finished": "2026-12-22T21:19:01Z",
-                    "report": "The module acceptance-tests is included first in the root settings, applies the Kotlin/JVM, test-set and nested-build conventions, declares the gating, end-to-end and nonfunctional sets, and its two nested-build sets publish the four framework-line modules to their test repositories first; a dry run with isolated projects on configures that wiring. Its gating tests and the root settings test pass."
-                  },
-                  {
-                    "id": "own-files",
-                    "name": "The framework's own files",
-                    "state": "done",
-                    "rows": [
-                      "framework-files"
-                    ],
-                    "brief": "The tests read the four modules' published files and check them.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "own-files-fixture",
-                        "name": "Write the fixture",
-                        "state": "done",
-                        "finished": "2026-12-22T21:22:15Z"
-                      },
-                      {
-                        "id": "own-files-plugins",
-                        "name": "Check the plugin modules and the markers",
-                        "state": "done",
-                        "finished": "2026-12-22T21:22:21Z"
-                      },
-                      {
-                        "id": "own-files-catalog",
-                        "name": "Check the catalog",
-                        "state": "done",
-                        "finished": "2026-12-22T21:22:28Z"
-                      }
-                    ],
-                    "started": "2026-12-22T21:19:01Z",
-                    "finished": "2026-12-22T21:22:34Z",
-                    "report": "The tests read the four modules' test publications and pass: each plugin module publishes exactly its jar, sources jar, javadoc jar, POM and module metadata with checksums and no signature, its classes are Java 17 with Kotlin metadata 2.4.0, and its POM carries its dependencies and the entries Maven Central asks for; each marker is a POM of pom packaging depending on its implementation; the catalog is a toml with its POM and module metadata, holding the three plugins at the build's version and the five tools at the repository's versions."
-                  },
-                  {
-                    "id": "library",
-                    "name": "The library's acceptance",
-                    "state": "done",
-                    "rows": [
-                      "library-acceptance",
-                      "catalog-import",
-                      "publication-consumer",
-                      "module"
-                    ],
-                    "brief": "A library that applies the plugins by alias gets the conventions with its own settings, publishes signed and unsigned, and is resolved.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "library-sample",
-                        "name": "Write the sample",
-                        "state": "done",
-                        "finished": "2026-12-22T21:26:45Z"
-                      },
-                      {
-                        "id": "library-conventions",
-                        "name": "Show each convention",
-                        "state": "done",
-                        "finished": "2026-12-22T21:26:51Z"
-                      },
-                      {
-                        "id": "library-release",
-                        "name": "Publish, sign and resolve",
-                        "state": "done",
-                        "finished": "2026-12-22T21:28:59Z"
-                      },
-                      {
-                        "id": "library-checks",
-                        "name": "Show the checks and the release tag",
-                        "state": "done",
-                        "finished": "2026-12-22T21:29:05Z"
-                      }
-                    ],
-                    "started": "2026-12-22T21:22:34Z",
-                    "finished": "2026-12-22T21:29:23Z",
-                    "report": "A library that imports the published catalog and applies the JVM library and publishing plugins by alias, from the framework's test publication, gets every convention with its own settings: Java 17 classes with Kotlin metadata 2.4.0 in explicit API mode, an API dump without its marked declaration, detekt under its own configuration, its gating set, its own POM and API reference footer, three checks passing in check and the two umbrella checks skipped, then failing on a folder no project owns. Its snapshot publishes unsigned and its release signed with a throwaway key; the release tag passes in three forms and a wrong one fails while the configuration cache is reused; a snapshot dependency fails the release-metadata check; a consumer resolves the release. One nested Gradle daemon crashed with an access violation in a GC thread during the first run of the release test; the rerun passed."
-                  },
-                  {
-                    "id": "roots",
-                    "name": "Root scripts and the builds around them",
-                    "state": "done",
-                    "rows": [
-                      "multi-module-library",
-                      "plugin-versions",
-                      "library-acceptance"
-                    ],
-                    "brief": "The root scripts a library can and cannot have, the base plugin, two versions and a library's own convention are tested from the repositories.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "roots-scripts",
-                        "name": "The thirteen root cases",
-                        "state": "done",
-                        "finished": "2026-12-22T21:33:07Z"
-                      },
-                      {
-                        "id": "roots-base",
-                        "name": "The base plugin in two modules",
-                        "state": "done",
-                        "finished": "2026-12-22T21:35:00Z"
-                      },
-                      {
-                        "id": "roots-versions",
-                        "name": "Two framework versions",
-                        "state": "done",
-                        "finished": "2026-12-22T21:35:51Z"
-                      },
-                      {
-                        "id": "roots-convention",
-                        "name": "A library's own convention",
-                        "state": "done",
-                        "finished": "2026-12-22T21:36:53Z"
-                      }
-                    ],
-                    "started": "2026-12-22T21:29:23Z",
-                    "finished": "2026-12-22T21:36:59Z",
-                    "report": "With the framework taken from its test publication, the thirteen root scripts of a two-module library behave as the trial tables said: eight pass, Dokka alone fails with the publishing plugin's refusal, the publishing plugin, the base plugin or Kotlin 2.2.0 alone fails without either refusal, and a module in a build without a Kotlin plugin fails with the refusal of its kind and no missing class. The base plugin by alias in two modules passes check with and without its root lines, detekt reading the library's own file; a newer build-base made from the published files fails the JVM library plugin with a message naming both versions; and a library's own convention plugin, taking the publishing plugin's marker, sets the POM its module publishes. One nested Gradle daemon crashed with an access violation in a GC thread; the rerun passed."
-                  },
-                  {
-                    "id": "nonfunctional",
-                    "name": "The cache and isolated projects",
-                    "state": "done",
-                    "rows": [
-                      "cache-and-isolation",
-                      "module"
-                    ],
-                    "brief": "A published library builds with the configuration cache stored, reused and under isolated projects.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "nonfunctional-cache",
-                        "name": "The cache",
-                        "state": "done",
-                        "finished": "2026-12-22T21:38:17Z"
-                      },
-                      {
-                        "id": "nonfunctional-isolated",
-                        "name": "Isolated projects",
-                        "state": "done",
-                        "finished": "2026-12-22T21:38:23Z"
-                      }
-                    ],
-                    "started": "2026-12-22T21:36:59Z",
-                    "finished": "2026-12-22T21:38:30Z",
-                    "report": "A two-module library with both framework plugins and Dokka at its root, taken from the test publication, stores a configuration cache entry with no problem, reuses it, and publishes both modules to their own repositories under isolated projects with no problem."
-                  },
-                  {
-                    "id": "prose",
-                    "name": "The prose",
-                    "state": "done",
-                    "rows": [
-                      "prose"
-                    ],
-                    "brief": "The README, `CONTRIBUTING.md` and the changelog describe the module and its sets.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "prose-readme",
-                        "name": "Write the README's Testing paragraph and its Building list",
-                        "state": "done",
-                        "finished": "2026-12-22T21:39:13Z"
-                      },
-                      {
-                        "id": "prose-contributing",
-                        "name": "Write CONTRIBUTING's rows and the module's section",
-                        "state": "done",
-                        "finished": "2026-12-22T21:39:39Z"
-                      },
-                      {
-                        "id": "prose-changelog",
-                        "name": "Write the changelog entry",
-                        "state": "done",
-                        "finished": "2026-12-22T21:39:49Z"
-                      }
-                    ],
-                    "started": "2026-12-22T21:38:30Z",
-                    "finished": "2026-12-22T21:39:55Z",
-                    "report": "The README's Testing section describes acceptance-tests, its sets, the publication its nested-build sets take the framework from, and what a file repository proves and what waits for the first release; its Building list names the module's gating tests. CONTRIBUTING gains the module's gating-test command, a section on the module and its wiring, the harness's moved readers and new parameter, and the acceptance-tests commit scope. The root CHANGELOG has one Added entry for the module and the harness's additions. The nested-build figures wait for the measurement."
-                  },
-                  {
-                    "id": "verification",
-                    "name": "The verification",
-                    "state": "done",
-                    "rows": [
-                      "job-time",
-                      "cache-and-isolation"
-                    ],
-                    "brief": "The repository builds with its tests green, the new sets pass from an empty TestKit home, the time and the home's size are measured, and both version lines are unchanged.",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "verify-build",
-                        "name": "./gradlew build",
-                        "state": "done",
-                        "finished": "2026-12-22T21:40:50Z"
-                      },
-                      {
-                        "id": "verify-logic",
-                        "name": "./gradlew :build-logic:check",
-                        "state": "done",
-                        "finished": "2026-12-22T21:41:02Z"
-                      },
-                      {
-                        "id": "verify-sets",
-                        "name": "The three nested-build sets from an empty TestKit home",
-                        "state": "done",
-                        "finished": "2026-12-22T22:00:12Z"
-                      },
-                      {
-                        "id": "verify-isolated",
-                        "name": "The module's two sets with isolated projects on",
-                        "state": "done",
-                        "finished": "2026-12-22T22:06:05Z"
-                      },
-                      {
-                        "id": "verify-versions",
-                        "name": "Both version lines",
-                        "state": "done",
-                        "finished": "2026-12-22T22:06:12Z"
-                      }
-                    ],
-                    "started": "2026-12-22T21:39:55Z",
-                    "finished": "2026-12-22T22:06:18Z",
-                    "report": "./gradlew build fails at :build-catalog:test alone: with its only deterministic test moved to the harness, build-catalog still declares the deterministic set, so TestSetsGatingTest finds no deterministic folder (18 tests, 1 failed); every other module builds. ./gradlew :build-logic:check passes. From an empty TestKit home in a copy without build folders, ./gradlew integrationTest e2eTest nonfunctionalTest --continue took 12 min 52 s and left build/testkit/home at 1.5 GB (1,563,362,462 bytes); three tests failed when a nested Gradle daemon or worker crashed with an access violation, and all three pass on a rerun. The README and CONTRIBUTING now say about thirteen minutes; the size stays about 1.5 GB. The module's e2e and nonfunctional sets pass with isolated projects on, and both version lines are still 1.0.0-SNAPSHOT.",
-                    "result": "failed"
-                  }
-                ],
-                "held": true,
-                "asked": [
-                  {
-                    "text": "The plan moves the catalog module's only deterministic test into the harness but leaves the module declaring a deterministic set, so one of its gating tests fails. How is the gap closed?",
-                    "options": [
-                      "Revise the plan to settle it, then finish the build",
-                      "Leave the branch as it stands"
-                    ],
-                    "answer": null,
-                    "asked": "2026-12-22T22:07:06Z",
-                    "answered": "2026-12-22T22:09:00Z"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-22T22:09:00Z",
-                "ended": "2026-12-22T22:19:00Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-22T22:18:35Z",
-                  "note": "verification reported done; Quality Review next"
-                },
-                "detail": "With the catalog module declaring its gating set alone, its check and ./gradlew build pass.",
-                "stages": [
-                  {
-                    "id": "harness",
-                    "name": "The harness's moves and additions",
-                    "state": "done",
-                    "rows": [
-                      "harness-support"
-                    ],
-                    "brief": "The harness holds the catalog reader, the published-file helpers, a Kotlin metadata reader and a settings parameter, tested there.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "harness-toml",
-                        "name": "Move the catalog reader",
-                        "state": "done",
-                        "finished": "2026-12-22T21:10:27Z"
-                      },
-                      {
-                        "id": "harness-files",
-                        "name": "Move the published-file helpers and the problem reader",
-                        "state": "done",
-                        "finished": "2026-12-22T21:11:32Z"
-                      },
-                      {
-                        "id": "harness-metadata",
-                        "name": "Read Kotlin metadata versions",
-                        "state": "done",
-                        "finished": "2026-12-22T21:16:36Z"
-                      },
-                      {
-                        "id": "harness-settings",
-                        "name": "Add the settings parameter",
-                        "state": "done",
-                        "finished": "2026-12-22T21:16:43Z"
-                      }
-                    ],
-                    "started": "2026-12-22T21:09:30Z",
-                    "finished": "2026-12-22T21:17:03Z",
-                    "report": "The harness now holds the catalog reader, the published-file helpers and the configuration-cache problem reader as public API, reads the Kotlin metadata version of a jar's classes and takes statements for the settings' dependencyResolutionManagement; its tests pass. build-catalog's TestSetsGatingTest fails: with the catalog reader's deterministic test moved out, the module still declares a deterministic set that has no test."
-                  },
-                  {
-                    "id": "module",
-                    "name": "The module and its wiring",
-                    "state": "done",
-                    "rows": [
-                      "module"
-                    ],
-                    "brief": "The module `acceptance-tests` is included, declares its three sets, reaches the four modules' test repositories and is listed in the root settings test.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "module-script",
-                        "name": "Write the build script",
-                        "state": "done",
-                        "finished": "2026-12-22T21:17:51Z"
-                      },
-                      {
-                        "id": "module-include",
-                        "name": "Include the module",
-                        "state": "done",
-                        "finished": "2026-12-22T21:17:58Z"
-                      },
-                      {
-                        "id": "module-gating",
-                        "name": "Write its gating tests and the includes' list",
-                        "state": "done",
-                        "finished": "2026-12-22T21:18:52Z"
-                      }
-                    ],
-                    "started": "2026-12-22T21:17:03Z",
-                    "finished": "2026-12-22T21:19:01Z",
-                    "report": "The module acceptance-tests is included first in the root settings, applies the Kotlin/JVM, test-set and nested-build conventions, declares the gating, end-to-end and nonfunctional sets, and its two nested-build sets publish the four framework-line modules to their test repositories first; a dry run with isolated projects on configures that wiring. Its gating tests and the root settings test pass."
-                  },
-                  {
-                    "id": "own-files",
-                    "name": "The framework's own files",
-                    "state": "done",
-                    "rows": [
-                      "framework-files"
-                    ],
-                    "brief": "The tests read the four modules' published files and check them.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "own-files-fixture",
-                        "name": "Write the fixture",
-                        "state": "done",
-                        "finished": "2026-12-22T21:22:15Z"
-                      },
-                      {
-                        "id": "own-files-plugins",
-                        "name": "Check the plugin modules and the markers",
-                        "state": "done",
-                        "finished": "2026-12-22T21:22:21Z"
-                      },
-                      {
-                        "id": "own-files-catalog",
-                        "name": "Check the catalog",
-                        "state": "done",
-                        "finished": "2026-12-22T21:22:28Z"
-                      }
-                    ],
-                    "started": "2026-12-22T21:19:01Z",
-                    "finished": "2026-12-22T21:22:34Z",
-                    "report": "The tests read the four modules' test publications and pass: each plugin module publishes exactly its jar, sources jar, javadoc jar, POM and module metadata with checksums and no signature, its classes are Java 17 with Kotlin metadata 2.4.0, and its POM carries its dependencies and the entries Maven Central asks for; each marker is a POM of pom packaging depending on its implementation; the catalog is a toml with its POM and module metadata, holding the three plugins at the build's version and the five tools at the repository's versions."
-                  },
-                  {
-                    "id": "library",
-                    "name": "The library's acceptance",
-                    "state": "done",
-                    "rows": [
-                      "library-acceptance",
-                      "catalog-import",
-                      "publication-consumer",
-                      "module"
-                    ],
-                    "brief": "A library that applies the plugins by alias gets the conventions with its own settings, publishes signed and unsigned, and is resolved.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "library-sample",
-                        "name": "Write the sample",
-                        "state": "done",
-                        "finished": "2026-12-22T21:26:45Z"
-                      },
-                      {
-                        "id": "library-conventions",
-                        "name": "Show each convention",
-                        "state": "done",
-                        "finished": "2026-12-22T21:26:51Z"
-                      },
-                      {
-                        "id": "library-release",
-                        "name": "Publish, sign and resolve",
-                        "state": "done",
-                        "finished": "2026-12-22T21:28:59Z"
-                      },
-                      {
-                        "id": "library-checks",
-                        "name": "Show the checks and the release tag",
-                        "state": "done",
-                        "finished": "2026-12-22T21:29:05Z"
-                      }
-                    ],
-                    "started": "2026-12-22T21:22:34Z",
-                    "finished": "2026-12-22T21:29:23Z",
-                    "report": "A library that imports the published catalog and applies the JVM library and publishing plugins by alias, from the framework's test publication, gets every convention with its own settings: Java 17 classes with Kotlin metadata 2.4.0 in explicit API mode, an API dump without its marked declaration, detekt under its own configuration, its gating set, its own POM and API reference footer, three checks passing in check and the two umbrella checks skipped, then failing on a folder no project owns. Its snapshot publishes unsigned and its release signed with a throwaway key; the release tag passes in three forms and a wrong one fails while the configuration cache is reused; a snapshot dependency fails the release-metadata check; a consumer resolves the release. One nested Gradle daemon crashed with an access violation in a GC thread during the first run of the release test; the rerun passed."
-                  },
-                  {
-                    "id": "roots",
-                    "name": "Root scripts and the builds around them",
-                    "state": "done",
-                    "rows": [
-                      "multi-module-library",
-                      "plugin-versions",
-                      "library-acceptance"
-                    ],
-                    "brief": "The root scripts a library can and cannot have, the base plugin, two versions and a library's own convention are tested from the repositories.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "roots-scripts",
-                        "name": "The thirteen root cases",
-                        "state": "done",
-                        "finished": "2026-12-22T21:33:07Z"
-                      },
-                      {
-                        "id": "roots-base",
-                        "name": "The base plugin in two modules",
-                        "state": "done",
-                        "finished": "2026-12-22T21:35:00Z"
-                      },
-                      {
-                        "id": "roots-versions",
-                        "name": "Two framework versions",
-                        "state": "done",
-                        "finished": "2026-12-22T21:35:51Z"
-                      },
-                      {
-                        "id": "roots-convention",
-                        "name": "A library's own convention",
-                        "state": "done",
-                        "finished": "2026-12-22T21:36:53Z"
-                      }
-                    ],
-                    "started": "2026-12-22T21:29:23Z",
-                    "finished": "2026-12-22T21:36:59Z",
-                    "report": "With the framework taken from its test publication, the thirteen root scripts of a two-module library behave as the trial tables said: eight pass, Dokka alone fails with the publishing plugin's refusal, the publishing plugin, the base plugin or Kotlin 2.2.0 alone fails without either refusal, and a module in a build without a Kotlin plugin fails with the refusal of its kind and no missing class. The base plugin by alias in two modules passes check with and without its root lines, detekt reading the library's own file; a newer build-base made from the published files fails the JVM library plugin with a message naming both versions; and a library's own convention plugin, taking the publishing plugin's marker, sets the POM its module publishes. One nested Gradle daemon crashed with an access violation in a GC thread; the rerun passed."
-                  },
-                  {
-                    "id": "nonfunctional",
-                    "name": "The cache and isolated projects",
-                    "state": "done",
-                    "rows": [
-                      "cache-and-isolation",
-                      "module"
-                    ],
-                    "brief": "A published library builds with the configuration cache stored, reused and under isolated projects.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "nonfunctional-cache",
-                        "name": "The cache",
-                        "state": "done",
-                        "finished": "2026-12-22T21:38:17Z"
-                      },
-                      {
-                        "id": "nonfunctional-isolated",
-                        "name": "Isolated projects",
-                        "state": "done",
-                        "finished": "2026-12-22T21:38:23Z"
-                      }
-                    ],
-                    "started": "2026-12-22T21:36:59Z",
-                    "finished": "2026-12-22T21:38:30Z",
-                    "report": "A two-module library with both framework plugins and Dokka at its root, taken from the test publication, stores a configuration cache entry with no problem, reuses it, and publishes both modules to their own repositories under isolated projects with no problem."
-                  },
-                  {
-                    "id": "prose",
-                    "name": "The prose",
-                    "state": "done",
-                    "rows": [
-                      "prose"
-                    ],
-                    "brief": "The README, `CONTRIBUTING.md` and the changelog describe the module and its sets.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "prose-readme",
-                        "name": "Write the README's Testing paragraph and its Building list",
-                        "state": "done",
-                        "finished": "2026-12-22T21:39:13Z"
-                      },
-                      {
-                        "id": "prose-contributing",
-                        "name": "Write CONTRIBUTING's rows and the module's section",
-                        "state": "done",
-                        "finished": "2026-12-22T21:39:39Z"
-                      },
-                      {
-                        "id": "prose-changelog",
-                        "name": "Write the changelog entry",
-                        "state": "done",
-                        "finished": "2026-12-22T21:39:49Z"
-                      }
-                    ],
-                    "started": "2026-12-22T21:38:30Z",
-                    "finished": "2026-12-22T21:39:55Z",
-                    "report": "The README's Testing section describes acceptance-tests, its sets, the publication its nested-build sets take the framework from, and what a file repository proves and what waits for the first release; its Building list names the module's gating tests. CONTRIBUTING gains the module's gating-test command, a section on the module and its wiring, the harness's moved readers and new parameter, and the acceptance-tests commit scope. The root CHANGELOG has one Added entry for the module and the harness's additions. The nested-build figures wait for the measurement."
-                  },
-                  {
-                    "id": "verification",
-                    "name": "The verification",
-                    "state": "done",
-                    "rows": [
-                      "job-time",
-                      "cache-and-isolation"
-                    ],
-                    "brief": "The repository builds with its tests green, the new sets pass from an empty TestKit home, the time and the home's size are measured, and both version lines are unchanged.",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "verify-build",
-                        "name": "./gradlew build",
-                        "state": "done",
-                        "finished": "2026-12-22T21:40:50Z"
-                      },
-                      {
-                        "id": "verify-logic",
-                        "name": "./gradlew :build-logic:check",
-                        "state": "done",
-                        "finished": "2026-12-22T21:41:02Z"
-                      },
-                      {
-                        "id": "verify-sets",
-                        "name": "The three nested-build sets from an empty TestKit home",
-                        "state": "done",
-                        "finished": "2026-12-22T22:00:12Z"
-                      },
-                      {
-                        "id": "verify-isolated",
-                        "name": "The module's two sets with isolated projects on",
-                        "state": "done",
-                        "finished": "2026-12-22T22:06:05Z"
-                      },
-                      {
-                        "id": "verify-versions",
-                        "name": "Both version lines",
-                        "state": "done",
-                        "finished": "2026-12-22T22:06:12Z"
-                      }
-                    ],
-                    "started": "2026-12-22T21:39:55Z",
-                    "finished": "2026-12-22T22:06:18Z",
-                    "report": "./gradlew build fails at :build-catalog:test alone: with its only deterministic test moved to the harness, build-catalog still declares the deterministic set, so TestSetsGatingTest finds no deterministic folder (18 tests, 1 failed); every other module builds. ./gradlew :build-logic:check passes. From an empty TestKit home in a copy without build folders, ./gradlew integrationTest e2eTest nonfunctionalTest --continue took 12 min 52 s and left build/testkit/home at 1.5 GB (1,563,362,462 bytes); three tests failed when a nested Gradle daemon or worker crashed with an access violation, and all three pass on a rerun. The README and CONTRIBUTING now say about thirteen minutes; the size stays about 1.5 GB. The module's e2e and nonfunctional sets pass with isolated projects on, and both version lines are still 1.0.0-SNAPSHOT.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-22T22:19:00Z",
-                "ended": "2026-12-22T22:43:30Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-22T22:19:00Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T22:43:30Z",
-                    "findings": {
-                      "test": 12,
-                      "code": 2
-                    },
-                    "severity": {
-                      "minor": 4,
-                      "other": 10
-                    },
-                    "route": "remediation",
-                    "note": "Changes requested: 14 findings, 12 on the tests and 2 on the code (4 minor, 10 other). They touch six Rows: the module `acceptance-tests`, the harness's readers and its settings parameter, a JVM library with both plugins, the catalog imported by its coordinates, a library of several modules and the framework's own published files. Every test the review ran passed in the end, 1110 of 1110 in 176 classes, before the Correction; three classes each failed once when a JVM crashed in the first run, and passed when run again."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-22T22:57:46Z",
-                "ended": "2026-12-22T23:22:40Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-22T22:57:46Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T23:22:40Z",
-                    "findings": {
-                      "test": 0,
-                      "code": 4
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 3
-                    },
-                    "route": "remediation",
-                    "note": "Changes requested: 4 findings, all on the code (1 minor, 3 other), and none on the tests. They touch three Rows: the module `acceptance-tests`, a JVM library with both plugins, and the harness's readers and its settings parameter. Every test the review ran passed, 1125 of 1125 in 176 classes, in one run."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-22T23:42:30Z",
-                "ended": "2026-12-23T00:23:30Z",
-                "endedBy": "qa-pass",
-                "to": "document",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-22T23:42:30Z",
-                  "note": "Quality Review 3: running"
-                },
-                "detail": "Quality Review 3 running.",
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "approved",
-                    "date": "2026-12-23",
-                    "at": "2026-12-23T00:23:30Z",
-                    "findings": {
-                      "test": 0,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 0
-                    },
-                    "note": "Approved with no findings. Every test the review ran passed, 1127 of 1127 in 176 classes, in one run."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-22T22:43:30Z",
-                "ended": "2026-12-22T22:57:46Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-22T22:56:56Z",
-                  "note": "fixes"
-                },
-                "detail": "The acceptance tests now show each of the library's settings at work. Without its own detekt file the library fails detekt on its violation; a gating class outside its package is not run; its style sheet is in the rendered reference; its barred module fails the logging-backend check, and a pin at another version fails the release-metadata check. The plugin modules' module metadata is held to its API and runtime dependencies and its sources variant, and their javadoc jars to Dokka's own files. The catalog's five tools are written out alias by alias. Every passing root case runs its tasks again and its aggregate pages are read at once, and each failing root case shows that its root script ran. The convention's footer is read from a rendered reference. The harness's gating test checks the metadata reader, the settings statements and the repository-file helpers; the module's gating test checks the inputs, the system properties and the module list; and the class-file reader is tested on every element kind, interfaces, absent versions, unknown tags and kinds, non-zip files and its logs. ./gradlew build passes, and so do the changed e2e classes and the harness's tests; one nested daemon crash with an access violation passed on its rerun.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 1's findings",
-                      "state": "done",
-                      "finished": "2026-12-22T22:56:56Z",
-                      "report": "The acceptance tests now show each of the library's settings at work. Without its own detekt file the library fails detekt on its violation; a gating class outside its package is not run; its style sheet is in the rendered reference; its barred module fails the logging-backend check, and a pin at another version fails the release-metadata check. The plugin modules' module metadata is held to its API and runtime dependencies and its sources variant, and their javadoc jars to Dokka's own files. The catalog's five tools are written out alias by alias. Every passing root case runs its tasks again and its aggregate pages are read at once, and each failing root case shows that its root script ran. The convention's footer is read from a rendered reference. The harness's gating test checks the metadata reader, the settings statements and the repository-file helpers; the module's gating test checks the inputs, the system properties and the module list; and the class-file reader is tested on every element kind, interfaces, absent versions, unknown tags and kinds, non-zip files and its logs. ./gradlew build passes, and so do the changed e2e classes and the harness's tests; one nested daemon crash with an access violation passed on its rerun."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 2",
-                      "state": "current",
-                      "started": "2026-12-22T22:56:56Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T22:43:30Z",
-                    "findings": {
-                      "test": 12,
-                      "code": 2
-                    },
-                    "severity": {
-                      "minor": 4,
-                      "other": 10
-                    },
-                    "route": "remediation",
-                    "note": "Changes requested: 14 findings, 12 on the tests and 2 on the code (4 minor, 10 other). They touch six Rows: the module `acceptance-tests`, the harness's readers and its settings parameter, a JVM library with both plugins, the catalog imported by its coordinates, a library of several modules and the framework's own published files. Every test the review ran passed in the end, 1110 of 1110 in 176 classes, before the Correction; three classes each failed once when a JVM crashed in the first run, and passed when run again."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-22T23:22:40Z",
-                "ended": "2026-12-22T23:42:30Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-22T23:41:09Z",
-                  "note": "1 of 2 stages done; the next current"
-                },
-                "detail": "Correction of Quality Review 2: Quality Review 3.",
-                "remediation": {
-                  "pass": 2,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 2's findings",
-                      "state": "done",
-                      "started": "2026-12-22T23:23:00Z",
-                      "finished": "2026-12-22T23:41:09Z"
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 3",
-                      "state": "current",
-                      "started": "2026-12-22T23:41:09Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T23:22:40Z",
-                    "findings": {
-                      "test": 0,
-                      "code": 4
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 3
-                    },
-                    "route": "remediation",
-                    "note": "Changes requested: 4 findings, all on the code (1 minor, 3 other), and none on the tests. They touch three Rows: the module `acceptance-tests`, a JVM library with both plugins, and the harness's readers and its settings parameter. Every test the review ran passed, 1125 of 1125 in 176 classes, in one run."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "module": "The module `acceptance-tests`",
-            "harness-support": "The harness's readers and its settings parameter",
-            "library-acceptance": "A JVM library with both plugins, by catalog alias",
-            "catalog-import": "The catalog imported by its coordinates",
-            "multi-module-library": "A library of several modules, with and without its root lines",
-            "plugin-versions": "A library's own Kotlin plugin, and two framework versions in one build",
-            "publication-consumer": "A library's publication, unsigned and signed, and its consumer",
-            "cache-and-isolation": "The configuration cache and isolated projects",
-            "framework-files": "The framework's own published files",
-            "job-time": "The plugin-test job's time, and its split if it is too slow",
-            "prose": "The README, the CHANGELOG and CONTRIBUTING"
-          },
-          "recon": {
-            "research": {
-              "reconstructed": true,
-              "ended": "2026-12-22",
-              "trail": [
-                {
-                  "date": "2026-12-22",
-                  "label": "Nothing to research; the plan next"
-                }
-              ],
-              "milestones": [
-                {
-                  "date": "2026-12-22",
-                  "label": "Gap from the parent's research",
-                  "ref": "../research/README.md#testing-the-plugins",
-                  "note": "The parent's research on testing the plugins and its design of the acceptance tests, checked against the code at the baseline: no project of the build is `acceptance-tests`, no test takes the framework's plugins from a file repository, and the cases the landed units left to this one have no test yet."
-                }
-              ]
-            }
-          }
-        },
         "tests": {
           "updated": "2026-12-22T22:56:56Z",
           "added": [
@@ -15278,15 +13783,41 @@ window.dashboardLive&&window.dashboardLive("plan",
               "from": "2026-12-22T23:42:30Z",
               "to": "2026-12-23T00:23:30Z",
               "ms": 2460000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-23T00:23:30Z",
+              "to": "2026-12-23T02:43:49Z",
+              "ms": 8419000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-23T02:43:49Z",
+              "to": "2026-12-23T02:54:02Z",
+              "ms": 613000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-23T02:54:02Z",
+              "to": "2026-12-23T02:57:34Z",
+              "ms": 212000
             }
           ],
-          "activeMs": 17808000,
+          "activeMs": 27052000,
           "untimed": 1,
           "rows": 13,
           "asBuilt": {
             "amended": 7,
-            "as-planned": 4,
-            "pending": 2
+            "as-planned": 6
           },
           "qa": [
             {
@@ -15321,7 +13852,36 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ],
           "sized": "2026-12-22T19:23:08Z",
-          "merged": null
+          "merged": "2026-12-23T02:53:08Z"
+        },
+        "dump": {
+          "merge": "07b4680",
+          "dumps": 4,
+          "changed": false,
+          "lines": [
+            92,
+            92
+          ],
+          "classes": [
+            16,
+            16
+          ],
+          "members": [
+            44,
+            44
+          ],
+          "added": {
+            "classes": 0,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 52,
+          "merge": "07b46808d2ce695a83cfb13ab1562cac5f0e38b8"
         }
       },
       "gap": {
@@ -15363,7 +13923,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#69-the-acceptance-tests-acceptance-tests",
               "heading": "6.9 The acceptance tests (`acceptance-tests`)",
               "paragraph": "Responsibility: prove the framework as a library consumes it, from published files alone.",
-              "hash": "71c72d9fa266"
+              "hash": "0a61ded5d049"
             }
           },
           {
@@ -15373,7 +13933,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#69-the-acceptance-tests-acceptance-tests",
               "heading": "6.9 The acceptance tests (`acceptance-tests`)",
               "paragraph": "Responsibility: prove the framework as a library consumes it, from published files alone.",
-              "hash": "71c72d9fa266"
+              "hash": "0a61ded5d049"
             }
           },
           {
@@ -15383,7 +13943,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#69-the-acceptance-tests-acceptance-tests",
               "heading": "6.9 The acceptance tests (`acceptance-tests`)",
               "paragraph": "Responsibility: prove the framework as a library consumes it, from published files alone.",
-              "hash": "71c72d9fa266"
+              "hash": "0a61ded5d049"
             }
           },
           {
@@ -15393,7 +13953,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#69-the-acceptance-tests-acceptance-tests",
               "heading": "6.9 The acceptance tests (`acceptance-tests`)",
               "paragraph": "Responsibility: prove the framework as a library consumes it, from published files alone.",
-              "hash": "71c72d9fa266"
+              "hash": "0a61ded5d049"
             }
           },
           {
@@ -15403,7 +13963,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#69-the-acceptance-tests-acceptance-tests",
               "heading": "6.9 The acceptance tests (`acceptance-tests`)",
               "paragraph": "Responsibility: prove the framework as a library consumes it, from published files alone.",
-              "hash": "71c72d9fa266"
+              "hash": "0a61ded5d049"
             }
           }
         ],
@@ -15424,8 +13984,22 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#69-the-acceptance-tests-acceptance-tests"
       },
       "asBuilt": {
-        "state": "complete",
-        "summary": "#12's run: the review approved; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #52 as `07b4680`: the unpublished module `acceptance-tests`, with nothing published, which proves the framework from its published files alone, taken from file repositories. A JVM library that applies both library plugins by catalog alias gets every convention with its own settings, thirteen root scripts pass or fail as designed, a signed release is published and resolved, the configuration cache and isolated projects hold, and the framework's own files are asserted. Its two gating, nine end-to-end and one nonfunctional classes start thirty-two nested builds, and `test-harness` gains the catalog and published-file readers. The plugin-test job took 19 minutes 51 seconds as one, so it is split by test set (A9 is false). The README's snippet test and Maven Central's own validation are left to #14, and building the module with a release to #23.",
+        "changes": [
+          {
+            "what": "The catalog is held to its `.toml`, its POM and its module metadata, with no jar, where the design gives every module of the framework line a jar, a sources jar and a javadoc jar.",
+            "why": "A version catalog publishes no jar of any kind; the design's section carries a dated correction.",
+            "when": "#12 landing",
+            "link": "architecture.md#69-the-acceptance-tests-acceptance-tests"
+          },
+          {
+            "what": "The plugin tests run as one job for each nested-build set, with one job more that keeps the required check's name, where the design has one job for them all.",
+            "why": "The design's assumption A9 is false: as one job they took 19 minutes 51 seconds on the pull request's first hosted run, over the 15 minutes set as acceptable.",
+            "when": "#12 landing",
+            "link": "architecture.md#3-assumptions"
+          }
+        ]
       }
     },
     {
@@ -15445,6 +14019,2077 @@ window.dashboardLive&&window.dashboardLive("plan",
         "dates": {
           "created": "2026-12-06",
           "landed": null
+        },
+        "board": "13-project-site/dashboard.html",
+        "folder": "13-project-site/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-23T13:40:48Z",
+          "updated": "2026-12-23T15:26:12Z",
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-23",
+              "at": "2026-12-23T05:04:27Z",
+              "findings": {
+                "documentation": 0,
+                "test": 10,
+                "code": 0
+              },
+              "severity": {
+                "minor": 2,
+                "other": 8
+              },
+              "route": "re-plan-then-remediation",
+              "note": "Changes requested: 10 findings, all on the tests (2 minor, 8 other), none on the code or the documentation. They touch one Row, the site's checks: several of them would let a broken page or workflow through. The 58 tests of the six classes that cover this change passed before the Correction, which closes the gaps and decides three further tests in the plan."
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-23",
+              "at": "2026-12-23T13:24:22Z",
+              "findings": {
+                "test": 2,
+                "code": 0
+              },
+              "severity": {
+                "minor": 2,
+                "other": 0
+              },
+              "route": "remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/13-project-site/949b5d33/tests/index.html",
+              "note": "Changes requested: 2 minor findings, both on the tests, none on the code. They touch one Row, the site's checks: small gaps in the site's accessibility and security tests. The review ran 229 tests of `build-logic`: 225 passed, none failed, and the four of `PagesAssemblyIntegrationTest`, which run on Linux alone, were skipped. The Correction closes the two gaps, and Quality Review 3 follows."
+            },
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "date": "2026-12-23",
+              "at": "2026-12-23T13:32:56Z",
+              "findings": {
+                "test": 1,
+                "code": 1
+              },
+              "severity": {
+                "minor": 2,
+                "other": 0
+              },
+              "route": "remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/13-project-site/dda89436/tests/index.html",
+              "note": "Changes requested: 2 minor findings, one on the tests and one on the code. They touch one Row, the site's checks. The gap the run names is in the security test: a style import written with no space after `@import` passed its origin check. The review ran the two nonfunctional classes, and all 11 tests passed. The Correction closes the gap, and Quality Review 4 follows."
+            },
+            {
+              "pass": 4,
+              "verdict": "changes-requested",
+              "date": "2026-12-23",
+              "at": "2026-12-23T13:36:47Z",
+              "findings": {
+                "test": 0,
+                "code": 1
+              },
+              "severity": {
+                "minor": 1,
+                "other": 0
+              },
+              "route": "remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/13-project-site/f2745465/tests/index.html",
+              "note": "Changes requested: 1 minor finding, on the code. It touches one Row, the site's checks: the security test's origin check did not read a style import whose quoted address starts with a space. The review's test report holds 231 tests of `build-logic`: 227 passed, none failed, and the four of `PagesAssemblyIntegrationTest`, which run on Linux alone, were skipped. The Correction closes the case and records the forms the check does not read, and Quality Review 5 follows."
+            },
+            {
+              "pass": 5,
+              "verdict": "approved",
+              "date": "2026-12-23",
+              "at": "2026-12-23T13:40:48Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "severity": {
+                "minor": 0,
+                "other": 0
+              },
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/13-project-site/1279cb9b/tests/index.html"
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-13-project-site",
+          "event": {
+            "name": "document",
+            "at": "2026-12-23T15:26:12Z",
+            "note": "7 of 7 stages done"
+          },
+          "interview": [
+            {
+              "text": "How far should the site's automated checks go?",
+              "options": [
+                "The workflow's existence check and the existing pin tests",
+                "Add a gating test of the Pages workflow",
+                "Also a gating test of the site's links",
+                "Also a nonfunctional accessibility test"
+              ],
+              "answer": "Gating tests of the Pages workflow and of the site's links, and a nonfunctional accessibility test.",
+              "asked": "2026-12-23T03:38:45Z",
+              "answered": "2026-12-23T03:41:18Z"
+            },
+            {
+              "text": "How much of the organization's site template should website/ carry?",
+              "options": [
+                "The full shared template",
+                "The index page with the shared stylesheet, script and favicon",
+                "One index page with inline styles"
+              ],
+              "answer": "The full shared template.",
+              "asked": "2026-12-23T03:38:45Z",
+              "answered": "2026-12-23T03:41:18Z"
+            },
+            {
+              "text": "When should the Pages workflow run?",
+              "options": [
+                "On push to main and by hand",
+                "Also on pull requests, building only",
+                "On push to main alone"
+              ],
+              "answer": "On a push to main and by hand.",
+              "asked": "2026-12-23T03:38:45Z",
+              "answered": "2026-12-23T03:41:18Z"
+            }
+          ],
+          "plan": {
+            "state": "re-pass",
+            "from": "qa",
+            "pass": 1,
+            "since": "2026-12-23T05:04:27Z"
+          },
+          "stages": [
+            {
+              "id": "site",
+              "name": "The site's files",
+              "state": "done",
+              "rows": [
+                "landing-page"
+              ],
+              "brief": "`website/` holds the landing page, the not-found page, the crawler files, the three assets and the maintainers' README.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "site-assets",
+                  "name": "Copy the stylesheet, script and favicon",
+                  "state": "done",
+                  "finished": "2026-12-23T04:29:03Z"
+                },
+                {
+                  "id": "site-pages",
+                  "name": "Write the landing page and the not-found page",
+                  "state": "done",
+                  "finished": "2026-12-23T04:29:42Z"
+                },
+                {
+                  "id": "site-crawlers",
+                  "name": "Write robots.txt and sitemap.xml",
+                  "state": "done",
+                  "finished": "2026-12-23T04:29:42Z"
+                },
+                {
+                  "id": "site-readme",
+                  "name": "Write website/README.md",
+                  "state": "done",
+                  "finished": "2026-12-23T04:29:42Z"
+                }
+              ],
+              "started": "2026-12-23T04:28:01Z",
+              "finished": "2026-12-23T04:29:59Z",
+              "report": "website/ holds the landing page, the not-found page, robots.txt and sitemap.xml, the stylesheet, script and favicon copied from the organization's shared site template with this project's name on their first line, and the maintainers' README. Nothing runs at this stage."
+            },
+            {
+              "id": "workflow",
+              "name": "The Pages workflow",
+              "state": "done",
+              "rows": [
+                "pages-workflow",
+                "api-reference",
+                "site-checks"
+              ],
+              "brief": "`pages.yml` builds the site and deploys it, failing when the reference or a module's pages are missing, and a gating test holds its permissions, concurrency, command, assembly script line for line and deploy job.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "workflow-yml",
+                  "name": "Write pages.yml",
+                  "state": "done",
+                  "finished": "2026-12-23T04:30:31Z"
+                },
+                {
+                  "id": "workflow-guard",
+                  "name": "Check each module's pages in the assembly",
+                  "state": "done",
+                  "finished": "2026-12-23T13:22:32Z"
+                },
+                {
+                  "id": "workflow-test",
+                  "name": "Write PagesWorkflowGatingTest",
+                  "state": "done",
+                  "finished": "2026-12-23T04:30:48Z"
+                },
+                {
+                  "id": "workflow-pin",
+                  "name": "Hold the assembly script line for line",
+                  "state": "done",
+                  "finished": "2026-12-23T13:22:32Z"
+                }
+              ],
+              "started": "2026-12-23T04:29:59Z",
+              "finished": "2026-12-23T04:31:05Z",
+              "report": ".github/workflows/pages.yml builds the aggregated API reference, assembles the site with the reference at /api/ and fails when the rendered reference is missing, and deploys it from a second job that alone holds the Pages permissions. PagesWorkflowGatingTest (9 tests) and WorkflowsGatingTest (13 tests) pass."
+            },
+            {
+              "id": "checks",
+              "name": "The site's checks and their wiring",
+              "state": "done",
+              "rows": [
+                "site-checks"
+              ],
+              "brief": "`build-logic` has an integration and a nonfunctional set off `check`, the root's tasks of those names reach them, the pages' links and accessibility are tested, the assembly script is run with bash, and the shared readers and link rules have their tables.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "checks-support",
+                  "name": "Write the support file",
+                  "state": "done",
+                  "finished": "2026-12-23T04:31:16Z"
+                },
+                {
+                  "id": "checks-wiring",
+                  "name": "Register the set, declare the inputs, add the root dependency",
+                  "state": "done",
+                  "finished": "2026-12-23T04:31:49Z"
+                },
+                {
+                  "id": "checks-links",
+                  "name": "Write ProjectSiteGatingTest",
+                  "state": "done",
+                  "finished": "2026-12-23T04:31:59Z"
+                },
+                {
+                  "id": "checks-accessibility",
+                  "name": "Write ProjectSiteAccessibilityNonFunctionalTest",
+                  "state": "done",
+                  "finished": "2026-12-23T04:32:00Z"
+                },
+                {
+                  "id": "checks-existing",
+                  "name": "Change the two existing tests and the support KDoc",
+                  "state": "done",
+                  "finished": "2026-12-23T04:32:42Z"
+                },
+                {
+                  "id": "checks-tables",
+                  "name": "Move the link rules into the support file and write ProjectSitePagesDeterministicTest",
+                  "state": "done",
+                  "finished": "2026-12-23T13:22:32Z"
+                },
+                {
+                  "id": "checks-assembly",
+                  "name": "Register the integration set, add its root dependency and write PagesAssemblyIntegrationTest",
+                  "state": "done",
+                  "finished": "2026-12-23T13:22:32Z"
+                }
+              ],
+              "started": "2026-12-23T04:31:05Z",
+              "finished": "2026-12-23T04:34:16Z",
+              "report": "build-logic has a nonfunctional test set, off check and not selected by test, that the root nonfunctionalTest reaches by a dependency; its inputs now include website/ and the four aggregate members' API dumps. The pages' links and accessibility are tested. build-logic's gating set (72 tests) and nonfunctional set (5 tests) pass."
+            },
+            {
+              "id": "prose",
+              "name": "The prose",
+              "state": "done",
+              "rows": [
+                "prose"
+              ],
+              "brief": "The README, CONTRIBUTING and the CHANGELOG describe the site and its checks, and the one-word correction is made.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "readme",
+                  "name": "Write the README's part",
+                  "state": "done",
+                  "finished": "2026-12-23T04:34:54Z"
+                },
+                {
+                  "id": "contributing",
+                  "name": "Write CONTRIBUTING's part",
+                  "state": "done",
+                  "finished": "2026-12-23T04:35:49Z"
+                },
+                {
+                  "id": "changelog",
+                  "name": "Write the CHANGELOG entry",
+                  "state": "done",
+                  "finished": "2026-12-23T04:36:17Z"
+                },
+                {
+                  "id": "correction",
+                  "name": "Correct the word in the acceptance-tests records",
+                  "state": "done",
+                  "finished": "2026-12-23T04:36:32Z"
+                }
+              ],
+              "started": "2026-12-23T04:34:16Z",
+              "finished": "2026-12-23T04:36:42Z",
+              "report": "The README has a section on the project site and notes in Building, Testing and Continuous integration; CONTRIBUTING names the Pages source with its command, accounts for build-logic's nonfunctional set and has a section on what a change to the site keeps; the root CHANGELOG has the entry under Unreleased, Added; the acceptance-tests records drop one stray word. Nothing runs at this stage."
+            },
+            {
+              "id": "verification",
+              "name": "Verification",
+              "state": "done",
+              "rows": [
+                "api-reference",
+                "site-checks"
+              ],
+              "brief": "The checks pass, the assembly makes the site from the rendered reference, its failure cases fail and a blank dump passes in a scratch copy, the integration set runs on Linux in the pull request, and no setting was touched.",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "verify-gating",
+                  "name": "Run the gating and nonfunctional tests of build-logic",
+                  "state": "done",
+                  "finished": "2026-12-23T04:37:22Z"
+                },
+                {
+                  "id": "verify-check",
+                  "name": "Run build-logic's check",
+                  "state": "done",
+                  "finished": "2026-12-23T04:37:59Z"
+                },
+                {
+                  "id": "verify-dry-run",
+                  "name": "Show the root nonfunctionalTest reaching build-logic's",
+                  "state": "done",
+                  "finished": "2026-12-23T04:38:13Z"
+                },
+                {
+                  "id": "verify-assembly",
+                  "name": "Render the reference and run the assembly in a scratch copy",
+                  "state": "done",
+                  "finished": "2026-12-23T04:38:36Z"
+                },
+                {
+                  "id": "verify-failure",
+                  "name": "Run the missing-output case in a scratch copy",
+                  "state": "done",
+                  "finished": "2026-12-23T04:38:47Z"
+                },
+                {
+                  "id": "verify-guard",
+                  "name": "Run the module-pages and blank-dump cases in a scratch copy",
+                  "state": "done",
+                  "finished": "2026-12-23T13:22:32Z"
+                },
+                {
+                  "id": "verify-integration",
+                  "name": "Run the integration set, skipped off Linux, and see it pass in the pull request"
+                },
+                {
+                  "id": "verify-harness",
+                  "name": "Run the harness's tests that copy the build script",
+                  "state": "done",
+                  "finished": "2026-12-23T04:54:33Z"
+                },
+                {
+                  "id": "verify-unchanged",
+                  "name": "Show the unchanged files and both version lines",
+                  "state": "done",
+                  "finished": "2026-12-23T04:54:43Z"
+                }
+              ],
+              "started": "2026-12-23T04:36:42Z",
+              "finished": "2026-12-23T04:54:54Z",
+              "report": "build-logic's gating and nonfunctional sets pass (77 tests) and its check passes (204 tests); a dry run of the root nonfunctionalTest selects build-logic's beside the modules'; the aggregated reference renders and the workflow's assembly step, run in a scratch copy, builds the site with the reference under api/, and fails with its error and exit 1 when the rendered index is missing; test-harness's tests of the conventions that copy build-logic's script pass (31 integration, 11 nonfunctional); ci.yml, docs/brand, docs/dokka/styles and gradle.properties are unchanged and both version lines stay at 1.0.0-SNAPSHOT.",
+              "result": "passed"
+            }
+          ],
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-23T13:42:37Z",
+                "finished": "2026-12-23T13:59:27Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-23T13:59:27Z",
+                "finished": "2026-12-23T14:19:30Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-23T14:19:30Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-23T14:19:30Z",
+                "finished": "2026-12-23T14:41:16Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-23T14:41:16Z",
+                "finished": "2026-12-23T14:42:19Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-23T14:42:19Z",
+                "finished": "2026-12-23T15:01:14Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-23T15:01:14Z",
+                "finished": "2026-12-23T15:26:12Z"
+              }
+            ]
+          },
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-23T03:14:15Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-23T03:14:15Z",
+                "ended": "2026-12-23T03:38:45Z",
+                "endedBy": "halted",
+                "to": "interview",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-23T03:14:15Z"
+                },
+                "detail": "Sized; the interview starts.",
+                "interview": [
+                  {
+                    "text": "How far should the site's automated checks go?",
+                    "options": [
+                      "The workflow's existence check and the existing pin tests",
+                      "Add a gating test of the Pages workflow",
+                      "Also a gating test of the site's links",
+                      "Also a nonfunctional accessibility test"
+                    ],
+                    "answer": "Gating tests of the Pages workflow and of the site's links, and a nonfunctional accessibility test.",
+                    "asked": "2026-12-23T03:38:45Z",
+                    "answered": "2026-12-23T03:41:18Z"
+                  },
+                  {
+                    "text": "How much of the organization's site template should website/ carry?",
+                    "options": [
+                      "The full shared template",
+                      "The index page with the shared stylesheet, script and favicon",
+                      "One index page with inline styles"
+                    ],
+                    "answer": "The full shared template.",
+                    "asked": "2026-12-23T03:38:45Z",
+                    "answered": "2026-12-23T03:41:18Z"
+                  },
+                  {
+                    "text": "When should the Pages workflow run?",
+                    "options": [
+                      "On push to main and by hand",
+                      "Also on pull requests, building only",
+                      "On push to main alone"
+                    ],
+                    "answer": "On a push to main and by hand.",
+                    "asked": "2026-12-23T03:38:45Z",
+                    "answered": "2026-12-23T03:41:18Z"
+                  }
+                ],
+                "held": true
+              },
+              {
+                "since": "2026-12-23T03:41:18Z",
+                "ended": "2026-12-23T03:42:20Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-23T03:41:18Z"
+                },
+                "detail": "Checks: gating tests of the Pages workflow and the site's links, and a nonfunctional accessibility test. The site carries the full shared template. The workflow runs on a push to main and by hand.",
+                "interview": [
+                  {
+                    "text": "How far should the site's automated checks go?",
+                    "options": [
+                      "The workflow's existence check and the existing pin tests",
+                      "Add a gating test of the Pages workflow",
+                      "Also a gating test of the site's links",
+                      "Also a nonfunctional accessibility test"
+                    ],
+                    "answer": "Gating tests of the Pages workflow and of the site's links, and a nonfunctional accessibility test.",
+                    "asked": "2026-12-23T03:38:45Z",
+                    "answered": "2026-12-23T03:41:18Z"
+                  },
+                  {
+                    "text": "How much of the organization's site template should website/ carry?",
+                    "options": [
+                      "The full shared template",
+                      "The index page with the shared stylesheet, script and favicon",
+                      "One index page with inline styles"
+                    ],
+                    "answer": "The full shared template.",
+                    "asked": "2026-12-23T03:38:45Z",
+                    "answered": "2026-12-23T03:41:18Z"
+                  },
+                  {
+                    "text": "When should the Pages workflow run?",
+                    "options": [
+                      "On push to main and by hand",
+                      "Also on pull requests, building only",
+                      "On push to main alone"
+                    ],
+                    "answer": "On a push to main and by hand.",
+                    "asked": "2026-12-23T03:38:45Z",
+                    "answered": "2026-12-23T03:41:18Z"
+                  }
+                ]
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-23T03:42:20Z",
+                "ended": "2026-12-23T04:27:10Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-23T04:25:25Z"
+                },
+                "detail": "consequences.md records the site as the unit's one publication, its reach into build-logic, the root script and the documents, the five status elements the first release replaces, the neighbouring issues, the Pages source and the look at the live site as follow-ups, and the gaps the build leaves, the deployment tested only by deploying among them.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-23T03:42:20Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-23T03:42:20Z",
+                      "finished": "2026-12-23T03:45:50Z",
+                      "report": "The design's part for the project site holds against the main branch as it is now: no part of the site exists yet, the API reference renders pages for three of its four modules, and the workflow tests already hold every new workflow's actions to pinned releases."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-23T03:45:50Z",
+                      "finished": "2026-12-23T04:03:36Z",
+                      "report": "The draft plans the landing page from the organization's site template, a two-job Pages workflow with the deploy permissions on its deploy job, the API reference at /api/, two gating tests and one accessibility test of the site, and the README, CHANGELOG and CONTRIBUTING text."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "rounds": [
+                        {
+                          "started": "2026-12-23T04:03:36Z",
+                          "finished": "2026-12-23T04:17:23Z",
+                          "report": "The check held the plan against the code and accepted it once its account of the other project sites, the README's wording on the Pages source and the contributing note on the root test tasks were corrected, and the risk of reading the API dumps across two builds was added.",
+                          "result": "accepted"
+                        }
+                      ],
+                      "started": "2026-12-23T04:19:48Z",
+                      "reopened": "The root nonfunctionalTest's description would not name the build-logic set it comes to run, so the plan's root script change is corrected before the consequences are written.",
+                      "finished": "2026-12-23T04:20:20Z",
+                      "report": "The check accepted the plan once the root nonfunctionalTest's description was made to name the build-logic set it runs, on top of the earlier corrections to the account of the other project sites, the README's Pages-source wording and the contributing note on the root test tasks.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "rounds": [
+                        {
+                          "started": "2026-12-23T04:17:23Z",
+                          "finished": "2026-12-23T04:19:48Z"
+                        }
+                      ],
+                      "started": "2026-12-23T04:20:20Z",
+                      "finished": "2026-12-23T04:25:25Z",
+                      "report": "consequences.md records the site as the unit's one publication, its reach into build-logic, the root script and the documents, the five status elements the first release replaces, the neighbouring issues, the Pages source and the look at the live site as follow-ups, and the gaps the build leaves, the deployment tested only by deploying among them."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-23T04:25:25Z",
+                      "finished": "2026-12-23T04:27:10Z",
+                      "report": "The plan was accepted and the consequences for the first release are written down."
+                    }
+                  ]
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-23T04:27:10Z",
+                "ended": "2026-12-23T04:28:01Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-23T04:27:10Z"
+                },
+                "detail": "The plan was accepted and the consequences for the first release are written down.",
+                "branch": "feat/issue-13-project-site"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-23T04:28:01Z",
+                "ended": "2026-12-23T04:57:27Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-23T04:54:54Z",
+                  "note": "verification reported done; Quality Review next"
+                },
+                "detail": "build-logic's gating and nonfunctional sets pass (77 tests) and its check passes (204 tests); a dry run of the root nonfunctionalTest selects build-logic's beside the modules'; the aggregated reference renders and the workflow's assembly step, run in a scratch copy, builds the site with the reference under api/, and fails with its error and exit 1 when the rendered index is missing; test-harness's tests of the conventions that copy build-logic's script pass (31 integration, 11 nonfunctional); ci.yml, docs/brand, docs/dokka/styles and gradle.properties are unchanged and both version lines stay at 1.0.0-SNAPSHOT.",
+                "stages": [
+                  {
+                    "id": "site",
+                    "name": "The site's files",
+                    "state": "done",
+                    "rows": [
+                      "landing-page"
+                    ],
+                    "brief": "`website/` holds the landing page, the not-found page, the crawler files, the three assets and the maintainers' README.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "site-assets",
+                        "name": "Copy the stylesheet, script and favicon",
+                        "state": "done",
+                        "finished": "2026-12-23T04:29:03Z"
+                      },
+                      {
+                        "id": "site-pages",
+                        "name": "Write the landing page and the not-found page",
+                        "state": "done",
+                        "finished": "2026-12-23T04:29:42Z"
+                      },
+                      {
+                        "id": "site-crawlers",
+                        "name": "Write robots.txt and sitemap.xml",
+                        "state": "done",
+                        "finished": "2026-12-23T04:29:42Z"
+                      },
+                      {
+                        "id": "site-readme",
+                        "name": "Write website/README.md",
+                        "state": "done",
+                        "finished": "2026-12-23T04:29:42Z"
+                      }
+                    ],
+                    "started": "2026-12-23T04:28:01Z",
+                    "finished": "2026-12-23T04:29:59Z",
+                    "report": "website/ holds the landing page, the not-found page, robots.txt and sitemap.xml, the stylesheet, script and favicon copied from the organization's shared site template with this project's name on their first line, and the maintainers' README. Nothing runs at this stage."
+                  },
+                  {
+                    "id": "workflow",
+                    "name": "The Pages workflow",
+                    "state": "done",
+                    "rows": [
+                      "pages-workflow",
+                      "api-reference",
+                      "site-checks"
+                    ],
+                    "brief": "`pages.yml` builds the site and deploys it, and a gating test holds its permissions, concurrency, command, assembly and deploy job.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "workflow-yml",
+                        "name": "Write pages.yml",
+                        "state": "done",
+                        "finished": "2026-12-23T04:30:31Z"
+                      },
+                      {
+                        "id": "workflow-test",
+                        "name": "Write PagesWorkflowGatingTest",
+                        "state": "done",
+                        "finished": "2026-12-23T04:30:48Z"
+                      }
+                    ],
+                    "started": "2026-12-23T04:29:59Z",
+                    "finished": "2026-12-23T04:31:05Z",
+                    "report": ".github/workflows/pages.yml builds the aggregated API reference, assembles the site with the reference at /api/ and fails when the rendered reference is missing, and deploys it from a second job that alone holds the Pages permissions. PagesWorkflowGatingTest (9 tests) and WorkflowsGatingTest (13 tests) pass."
+                  },
+                  {
+                    "id": "checks",
+                    "name": "The site's checks and their wiring",
+                    "state": "done",
+                    "rows": [
+                      "site-checks"
+                    ],
+                    "brief": "`build-logic` has a nonfunctional set off `check`, the root's `nonfunctionalTest` reaches it, and the pages' links and accessibility are tested.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "checks-support",
+                        "name": "Write the support file",
+                        "state": "done",
+                        "finished": "2026-12-23T04:31:16Z"
+                      },
+                      {
+                        "id": "checks-wiring",
+                        "name": "Register the set, declare the inputs, add the root dependency",
+                        "state": "done",
+                        "finished": "2026-12-23T04:31:49Z"
+                      },
+                      {
+                        "id": "checks-links",
+                        "name": "Write ProjectSiteGatingTest",
+                        "state": "done",
+                        "finished": "2026-12-23T04:31:59Z"
+                      },
+                      {
+                        "id": "checks-accessibility",
+                        "name": "Write ProjectSiteAccessibilityNonFunctionalTest",
+                        "state": "done",
+                        "finished": "2026-12-23T04:32:00Z"
+                      },
+                      {
+                        "id": "checks-existing",
+                        "name": "Change the two existing tests and the support KDoc",
+                        "state": "done",
+                        "finished": "2026-12-23T04:32:42Z"
+                      }
+                    ],
+                    "started": "2026-12-23T04:31:05Z",
+                    "finished": "2026-12-23T04:34:16Z",
+                    "report": "build-logic has a nonfunctional test set, off check and not selected by test, that the root nonfunctionalTest reaches by a dependency; its inputs now include website/ and the four aggregate members' API dumps. The pages' links and accessibility are tested. build-logic's gating set (72 tests) and nonfunctional set (5 tests) pass."
+                  },
+                  {
+                    "id": "prose",
+                    "name": "The prose",
+                    "state": "done",
+                    "rows": [
+                      "prose"
+                    ],
+                    "brief": "The README, CONTRIBUTING and the CHANGELOG describe the site and its checks, and the one-word correction is made.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "readme",
+                        "name": "Write the README's part",
+                        "state": "done",
+                        "finished": "2026-12-23T04:34:54Z"
+                      },
+                      {
+                        "id": "contributing",
+                        "name": "Write CONTRIBUTING's part",
+                        "state": "done",
+                        "finished": "2026-12-23T04:35:49Z"
+                      },
+                      {
+                        "id": "changelog",
+                        "name": "Write the CHANGELOG entry",
+                        "state": "done",
+                        "finished": "2026-12-23T04:36:17Z"
+                      },
+                      {
+                        "id": "correction",
+                        "name": "Correct the word in the acceptance-tests records",
+                        "state": "done",
+                        "finished": "2026-12-23T04:36:32Z"
+                      }
+                    ],
+                    "started": "2026-12-23T04:34:16Z",
+                    "finished": "2026-12-23T04:36:42Z",
+                    "report": "The README has a section on the project site and notes in Building, Testing and Continuous integration; CONTRIBUTING names the Pages source with its command, accounts for build-logic's nonfunctional set and has a section on what a change to the site keeps; the root CHANGELOG has the entry under Unreleased, Added; the acceptance-tests records drop one stray word. Nothing runs at this stage."
+                  },
+                  {
+                    "id": "verification",
+                    "name": "Verification",
+                    "state": "done",
+                    "rows": [
+                      "api-reference",
+                      "site-checks"
+                    ],
+                    "brief": "The checks pass, the assembly makes the site from the rendered reference, the missing-output case fails in a scratch copy, and no setting was touched.",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "verify-gating",
+                        "name": "Run the gating and nonfunctional tests of build-logic",
+                        "state": "done",
+                        "finished": "2026-12-23T04:37:22Z"
+                      },
+                      {
+                        "id": "verify-check",
+                        "name": "Run build-logic's check",
+                        "state": "done",
+                        "finished": "2026-12-23T04:37:59Z"
+                      },
+                      {
+                        "id": "verify-dry-run",
+                        "name": "Show the root nonfunctionalTest reaching build-logic's",
+                        "state": "done",
+                        "finished": "2026-12-23T04:38:13Z"
+                      },
+                      {
+                        "id": "verify-assembly",
+                        "name": "Render the reference and run the assembly in a scratch copy",
+                        "state": "done",
+                        "finished": "2026-12-23T04:38:36Z"
+                      },
+                      {
+                        "id": "verify-failure",
+                        "name": "Run the missing-output case in a scratch copy",
+                        "state": "done",
+                        "finished": "2026-12-23T04:38:47Z"
+                      },
+                      {
+                        "id": "verify-harness",
+                        "name": "Run the harness's tests that copy the build script",
+                        "state": "done",
+                        "finished": "2026-12-23T04:54:33Z"
+                      },
+                      {
+                        "id": "verify-unchanged",
+                        "name": "Show the unchanged files and both version lines",
+                        "state": "done",
+                        "finished": "2026-12-23T04:54:43Z"
+                      }
+                    ],
+                    "started": "2026-12-23T04:36:42Z",
+                    "finished": "2026-12-23T04:54:54Z",
+                    "report": "build-logic's gating and nonfunctional sets pass (77 tests) and its check passes (204 tests); a dry run of the root nonfunctionalTest selects build-logic's beside the modules'; the aggregated reference renders and the workflow's assembly step, run in a scratch copy, builds the site with the reference under api/, and fails with its error and exit 1 when the rendered index is missing; test-harness's tests of the conventions that copy build-logic's script pass (31 integration, 11 nonfunctional); ci.yml, docs/brand, docs/dokka/styles and gradle.properties are unchanged and both version lines stay at 1.0.0-SNAPSHOT.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-23T04:57:27Z",
+                "ended": "2026-12-23T05:04:27Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-23T04:57:27Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-23",
+                    "at": "2026-12-23T05:04:27Z",
+                    "findings": {
+                      "documentation": 0,
+                      "test": 10,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 2,
+                      "other": 8
+                    },
+                    "route": "re-plan-then-remediation",
+                    "note": "Changes requested: 10 findings, all on the tests (2 minor, 8 other), none on the code or the documentation. They touch one Row, the site's checks: several of them would let a broken page or workflow through. The 58 tests of the six classes that cover this change passed before the Correction, which closes the gaps and decides three further tests in the plan."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-23T13:17:47Z",
+                "ended": "2026-12-23T13:24:22Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "step-complete",
+                  "at": "2026-12-23T13:22:32Z"
+                },
+                "detail": "Quality Review 2 running.",
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-23",
+                    "at": "2026-12-23T13:24:22Z",
+                    "findings": {
+                      "test": 2,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 2,
+                      "other": 0
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/13-project-site/949b5d33/tests/index.html",
+                    "note": "Changes requested: 2 minor findings, both on the tests, none on the code. They touch one Row, the site's checks: small gaps in the site's accessibility and security tests. The review ran 229 tests of `build-logic`: 225 passed, none failed, and the four of `PagesAssemblyIntegrationTest`, which run on Linux alone, were skipped. The Correction closes the two gaps, and Quality Review 3 follows."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-23T13:28:59Z",
+                "ended": "2026-12-23T13:32:56Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-23T13:28:59Z",
+                  "note": "Quality Review 3: running"
+                },
+                "detail": "Quality Review 3 running.",
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-23",
+                    "at": "2026-12-23T13:32:56Z",
+                    "findings": {
+                      "test": 1,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 2,
+                      "other": 0
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/13-project-site/dda89436/tests/index.html",
+                    "note": "Changes requested: 2 minor findings, one on the tests and one on the code. They touch one Row, the site's checks. The gap the run names is in the security test: a style import written with no space after `@import` passed its origin check. The review ran the two nonfunctional classes, and all 11 tests passed. The Correction closes the gap, and Quality Review 4 follows."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-23T13:33:53Z",
+                "ended": "2026-12-23T13:36:47Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-23T13:33:53Z",
+                  "note": "Quality Review 4: running"
+                },
+                "detail": "Quality Review 4 running.",
+                "qa": [
+                  {
+                    "pass": 4,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-23",
+                    "at": "2026-12-23T13:36:47Z",
+                    "findings": {
+                      "test": 0,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 0
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/13-project-site/f2745465/tests/index.html",
+                    "note": "Changes requested: 1 minor finding, on the code. It touches one Row, the site's checks: the security test's origin check did not read a style import whose quoted address starts with a space. The review's test report holds 231 tests of `build-logic`: 227 passed, none failed, and the four of `PagesAssemblyIntegrationTest`, which run on Linux alone, were skipped. The Correction closes the case and records the forms the check does not read, and Quality Review 5 follows."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-23T13:37:49Z",
+                "ended": "2026-12-23T13:40:48Z",
+                "endedBy": "qa-pass",
+                "to": "document",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-23T13:37:49Z",
+                  "note": "Quality Review 5: running"
+                },
+                "detail": "Quality Review 5 running.",
+                "qa": [
+                  {
+                    "pass": 5,
+                    "verdict": "approved",
+                    "date": "2026-12-23",
+                    "at": "2026-12-23T13:40:48Z",
+                    "findings": {
+                      "test": 0,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 0
+                    },
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/13-project-site/1279cb9b/tests/index.html"
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-23T05:04:27Z",
+                "ended": "2026-12-23T06:21:24Z",
+                "endedBy": "run-restarted",
+                "to": "remediation",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-23T06:15:45Z",
+                  "note": "1 of 3 stages done; the next current"
+                },
+                "detail": "The plan now adds a test that runs the assembly script, table tests for the site's readers and a check in the assembly that every module with a public API has its pages. A test of the page script and a crawl of the reference are left out, with the reasons recorded.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "re-plan-then-remediation",
+                  "steps": [
+                    {
+                      "id": "re-pass",
+                      "name": "Decide the further tests",
+                      "state": "done",
+                      "started": "2026-12-23T05:04:27Z",
+                      "finished": "2026-12-23T06:15:45Z",
+                      "report": "The plan now adds a test that runs the assembly script, table tests for the site's readers and a check in the assembly that every module with a public API has its pages. A test of the page script and a crawl of the reference are left out, with the reasons recorded."
+                    },
+                    {
+                      "id": "fixes",
+                      "name": "Close the gaps in the checks",
+                      "state": "current",
+                      "started": "2026-12-23T06:15:45Z",
+                      "rounds": [
+                        {
+                          "started": "2026-12-23T05:04:27Z",
+                          "finished": "2026-12-23T05:15:53Z",
+                          "report": "The gaps in the link, workflow, accessibility and security checks are closed, and each new assertion was shown to fail on the breakage it targets. The build logic's tests pass."
+                        }
+                      ],
+                      "reopened": "The plan now adds further tests of the site."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 2",
+                      "state": "todo"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-23",
+                    "at": "2026-12-23T05:04:27Z",
+                    "findings": {
+                      "documentation": 0,
+                      "test": 10,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 2,
+                      "other": 8
+                    },
+                    "route": "re-plan-then-remediation",
+                    "note": "Changes requested: 10 findings, all on the tests (2 minor, 8 other), none on the code or the documentation. They touch one Row, the site's checks: several of them would let a broken page or workflow through. The 58 tests of the six classes that cover this change passed before the Correction, which closes the gaps and decides three further tests in the plan."
+                  }
+                ],
+                "outage": "The session was closed while the added tests were being built."
+              },
+              {
+                "since": "2026-12-23T12:54:43Z",
+                "ended": "2026-12-23T13:17:47Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-23T13:17:47Z",
+                  "note": "2 of 3 stages done; the next current"
+                },
+                "detail": "The further tests and the assembly's per-module check are built, and the build logic's checks pass. The test that runs the assembly script is skipped on Windows and first runs on the Linux CI job.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "re-plan-then-remediation",
+                  "steps": [
+                    {
+                      "id": "re-pass",
+                      "name": "Decide the further tests",
+                      "state": "done",
+                      "started": "2026-12-23T05:04:27Z",
+                      "finished": "2026-12-23T06:15:45Z",
+                      "report": "The plan now adds a test that runs the assembly script, table tests for the site's readers and a check in the assembly that every module with a public API has its pages. A test of the page script and a crawl of the reference are left out, with the reasons recorded."
+                    },
+                    {
+                      "id": "fixes",
+                      "name": "Close the gaps in the checks",
+                      "state": "done",
+                      "started": "2026-12-23T06:15:45Z",
+                      "rounds": [
+                        {
+                          "started": "2026-12-23T05:04:27Z",
+                          "finished": "2026-12-23T05:15:53Z",
+                          "report": "The gaps in the link, workflow, accessibility and security checks are closed, and each new assertion was shown to fail on the breakage it targets. The build logic's tests pass."
+                        }
+                      ],
+                      "reopened": "The plan now adds further tests of the site.",
+                      "finished": "2026-12-23T13:17:47Z",
+                      "report": "The further tests and the assembly's per-module check are built, and the build logic's checks pass. The test that runs the assembly script is skipped on Windows and first runs on the Linux CI job."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 2",
+                      "state": "current",
+                      "started": "2026-12-23T13:17:47Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-23",
+                    "at": "2026-12-23T05:04:27Z",
+                    "findings": {
+                      "documentation": 0,
+                      "test": 10,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 2,
+                      "other": 8
+                    },
+                    "route": "re-plan-then-remediation",
+                    "note": "Changes requested: 10 findings, all on the tests (2 minor, 8 other), none on the code or the documentation. They touch one Row, the site's checks: several of them would let a broken page or workflow through. The 58 tests of the six classes that cover this change passed before the Correction, which closes the gaps and decides three further tests in the plan."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-23T13:24:22Z",
+                "ended": "2026-12-23T13:28:59Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-23T13:28:59Z",
+                  "note": "1 of 2 stages done; the next current"
+                },
+                "detail": "The language check now matches the lang attribute alone, and the origin check also covers frames, embedded objects, a base address and addresses in styles. The build logic's checks pass.",
+                "remediation": {
+                  "pass": 2,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Tighten the two site checks",
+                      "state": "done",
+                      "started": "2026-12-23T13:24:22Z",
+                      "finished": "2026-12-23T13:28:59Z",
+                      "report": "The language check now matches the lang attribute alone, and the origin check also covers frames, embedded objects, a base address and addresses in styles. The build logic's checks pass."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 3",
+                      "state": "current",
+                      "started": "2026-12-23T13:28:59Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-23",
+                    "at": "2026-12-23T13:24:22Z",
+                    "findings": {
+                      "test": 2,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 2,
+                      "other": 0
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/13-project-site/949b5d33/tests/index.html",
+                    "note": "Changes requested: 2 minor findings, both on the tests, none on the code. They touch one Row, the site's checks: small gaps in the site's accessibility and security tests. The review ran 229 tests of `build-logic`: 225 passed, none failed, and the four of `PagesAssemblyIntegrationTest`, which run on Linux alone, were skipped. The Correction closes the two gaps, and Quality Review 3 follows."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-23T13:32:56Z",
+                "ended": "2026-12-23T13:33:53Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-23T13:33:53Z",
+                  "note": "1 of 2 stages done; the next current"
+                },
+                "detail": "A style import written with no space is now caught by the origin check.",
+                "remediation": {
+                  "pass": 3,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Close the import gap",
+                      "state": "done",
+                      "started": "2026-12-23T13:32:56Z",
+                      "finished": "2026-12-23T13:33:53Z",
+                      "report": "A style import written with no space is now caught by the origin check."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 4",
+                      "state": "current",
+                      "started": "2026-12-23T13:33:53Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-23",
+                    "at": "2026-12-23T13:32:56Z",
+                    "findings": {
+                      "test": 1,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 2,
+                      "other": 0
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/13-project-site/dda89436/tests/index.html",
+                    "note": "Changes requested: 2 minor findings, one on the tests and one on the code. They touch one Row, the site's checks. The gap the run names is in the security test: a style import written with no space after `@import` passed its origin check. The review ran the two nonfunctional classes, and all 11 tests passed. The Correction closes the gap, and Quality Review 4 follows."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-23T13:36:47Z",
+                "ended": "2026-12-23T13:37:49Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-23T13:37:49Z",
+                  "note": "1 of 2 stages done; the next current"
+                },
+                "detail": "An import address starting with a space is now caught, and the forms the check does not read are recorded as a known limit.",
+                "remediation": {
+                  "pass": 4,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Close the last import case",
+                      "state": "done",
+                      "started": "2026-12-23T13:36:47Z",
+                      "finished": "2026-12-23T13:37:49Z",
+                      "report": "An import address starting with a space is now caught, and the forms the check does not read are recorded as a known limit."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 5",
+                      "state": "current",
+                      "started": "2026-12-23T13:37:49Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 4,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-23",
+                    "at": "2026-12-23T13:36:47Z",
+                    "findings": {
+                      "test": 0,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 0
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-jvm-build-framework/13-project-site/f2745465/tests/index.html",
+                    "note": "Changes requested: 1 minor finding, on the code. It touches one Row, the site's checks: the security test's origin check did not read a style import whose quoted address starts with a space. The review's test report holds 231 tests of `build-logic`: 227 passed, none failed, and the four of `PagesAssemblyIntegrationTest`, which run on Linux alone, were skipped. The Correction closes the case and records the forms the check does not read, and Quality Review 5 follows."
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "landing-page": "The landing page",
+            "pages-workflow": "The Pages workflow",
+            "api-reference": "The API reference at `/api/`",
+            "site-checks": "The site's checks",
+            "prose": "The README, the CHANGELOG and CONTRIBUTING"
+          },
+          "recon": {
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-23",
+              "trail": [
+                {
+                  "date": "2026-12-23",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-23",
+                  "label": "Gap from the parent's research",
+                  "ref": "../research/README.md",
+                  "note": "The parent's research on the sibling libraries' sites and workflows and its design of the site, checked against the code at the baseline: there is no `website/` and no `pages.yml`, the CI job that renders the API reference keeps nothing of it, and GitHub has no Pages site for the repository."
+                }
+              ]
+            }
+          }
+        },
+        "tests": {
+          "updated": "2026-12-23T13:40:48Z",
+          "added": [
+            {
+              "class": "PagesWorkflowGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/PagesWorkflowGatingTest.kt",
+              "tests": 9,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "pages-workflow",
+                "api-reference",
+                "site-checks",
+                "pages-source"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "ProjectSiteGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ProjectSiteGatingTest.kt",
+              "tests": 11,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "site-checks",
+                "landing-page"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "ProjectSiteAccessibilityNonFunctionalTest",
+              "module": "build-logic",
+              "testSet": "nonfunctional",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/buildlogic/ProjectSiteAccessibilityNonFunctionalTest.kt",
+              "tests": 7,
+              "stage": "Quality Review 2 fixes",
+              "rows": [
+                "site-checks",
+                "landing-page"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 5,
+                "at": "2026-12-23T13:40:48Z"
+              }
+            },
+            {
+              "class": "ProjectSiteSecurityNonFunctionalTest",
+              "module": "build-logic",
+              "testSet": "nonfunctional",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/buildlogic/ProjectSiteSecurityNonFunctionalTest.kt",
+              "tests": 4,
+              "rows": [
+                "site-checks"
+              ],
+              "stage": "Quality Review 4 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 5,
+                "at": "2026-12-23T13:40:48Z"
+              }
+            },
+            {
+              "class": "PagesAssemblyIntegrationTest",
+              "module": "build-logic",
+              "testSet": "integration",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/PagesAssemblyIntegrationTest.kt",
+              "tests": 4,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "site-checks",
+                "pages-workflow",
+                "api-reference"
+              ],
+              "result": {
+                "state": "skipped",
+                "passed": 0,
+                "failed": 0,
+                "skipped": 4,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "ProjectSitePagesDeterministicTest",
+              "module": "build-logic",
+              "testSet": "deterministic",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/ProjectSitePagesDeterministicTest.kt",
+              "tests": 7,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "site-checks"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            }
+          ],
+          "amended": [
+            {
+              "class": "ConventionIdsGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionIdsGatingTest.kt",
+              "tests": 5,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "site-checks"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "RootBuildFilesGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+              "tests": 20,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "site-checks"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 20,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            }
+          ],
+          "relevant": [
+            {
+              "class": "WorkflowsGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "tests": 13,
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "BrandingGatingTest",
+              "module": "build-logic",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "CatalogsGatingTest",
+              "module": "build-logic",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "ConventionsApplyGatingTest",
+              "module": "build-logic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "TestEnvironmentGatingTest",
+              "module": "build-logic",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "CommonCheckConventionComponentTest",
+              "module": "build-logic",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "GenerateBuildVersionsComponentTest",
+              "module": "build-logic",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "KotlinJvmConventionComponentTest",
+              "module": "build-logic",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "MarkersLineConventionComponentTest",
+              "module": "build-logic",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "MultiplatformLibraryConventionComponentTest",
+              "module": "build-logic",
+              "tests": 10,
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "MultiplatformPublicationComponentTest",
+              "module": "build-logic",
+              "tests": 13,
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "NestedBuildTestsConventionComponentTest",
+              "module": "build-logic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "PluginModuleConventionComponentTest",
+              "module": "build-logic",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "PublicationConventionComponentTest",
+              "module": "build-logic",
+              "tests": 27,
+              "result": {
+                "state": "passed",
+                "passed": 27,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "TestEnvironmentComponentTest",
+              "module": "build-logic",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "TestSetsConventionComponentTest",
+              "module": "build-logic",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "TestSetsMultiplatformConventionComponentTest",
+              "module": "build-logic",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "VerifySharedSourcesComponentTest",
+              "module": "build-logic",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "CatalogNotationsDeterministicTest",
+              "module": "build-logic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "SigningDecisionDeterministicTest",
+              "module": "build-logic",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "TestSetDeterministicTest",
+              "module": "build-logic",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            },
+            {
+              "class": "TestSetSelectionDeterministicTest",
+              "module": "build-logic",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-23T13:24:22Z"
+              }
+            }
+          ],
+          "other": {
+            "byModule": {
+              "acceptance-tests": {
+                "gating": 2,
+                "e2e": 9,
+                "nonfunctional": 1
+              },
+              "build-base": {
+                "gating": 5,
+                "component": 6,
+                "integration": 7,
+                "deterministic": 1
+              },
+              "build-catalog": {
+                "gating": 5
+              },
+              "build-jvm-library": {
+                "gating": 3,
+                "component": 4,
+                "integration": 5,
+                "deterministic": 2
+              },
+              "build-publishing": {
+                "gating": 9,
+                "component": 16,
+                "integration": 16,
+                "deterministic": 11
+              },
+              "markers-core": {
+                "gating": 2,
+                "component": 1,
+                "e2e": 1
+              },
+              "test-harness": {
+                "gating": 3,
+                "component": 14,
+                "integration": 6,
+                "deterministic": 13,
+                "nonfunctional": 10
+              }
+            }
+          },
+          "rowNames": {
+            "landing-page": "The landing page",
+            "pages-workflow": "The Pages workflow",
+            "api-reference": "The API reference at `/api/`",
+            "site-checks": "The site's checks",
+            "pages-source": "The repository's Pages source"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "interview",
+              "label": "Interview · visit 1",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-23T03:14:15Z",
+              "to": "2026-12-23T03:38:45Z",
+              "ms": 1470000
+            },
+            {
+              "step": "interview",
+              "label": "Interview · visit 2",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-23T03:41:18Z",
+              "to": "2026-12-23T03:42:20Z",
+              "ms": 62000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 67,
+              "from": "2026-12-23T03:42:20Z",
+              "to": "2026-12-23T03:42:20Z",
+              "ms": 0
+            },
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-23T03:42:20Z",
+              "to": "2026-12-23T04:27:10Z",
+              "ms": 2690000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-23T04:27:10Z",
+              "to": "2026-12-23T04:28:01Z",
+              "ms": 51000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-23T04:28:01Z",
+              "to": "2026-12-23T04:57:27Z",
+              "ms": 1766000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-23T04:57:27Z",
+              "to": "2026-12-23T05:04:27Z",
+              "ms": 420000
+            },
+            {
+              "step": "remediation",
+              "label": "Resolution · visit 1",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-23T05:04:27Z",
+              "to": "2026-12-23T06:21:24Z",
+              "ms": 4617000
+            },
+            {
+              "step": "remediation",
+              "label": "Resolution · visit 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-23T12:54:43Z",
+              "to": "2026-12-23T13:17:47Z",
+              "ms": 1384000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-23T13:17:47Z",
+              "to": "2026-12-23T13:24:22Z",
+              "ms": 395000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-23T13:24:22Z",
+              "to": "2026-12-23T13:28:59Z",
+              "ms": 277000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 3",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-23T13:28:59Z",
+              "to": "2026-12-23T13:32:56Z",
+              "ms": 237000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 3",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-23T13:32:56Z",
+              "to": "2026-12-23T13:33:53Z",
+              "ms": 57000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 4",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-23T13:33:53Z",
+              "to": "2026-12-23T13:36:47Z",
+              "ms": 174000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 4",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-23T13:36:47Z",
+              "to": "2026-12-23T13:37:49Z",
+              "ms": 62000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 5",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-23T13:37:49Z",
+              "to": "2026-12-23T13:40:48Z",
+              "ms": 179000
+            }
+          ],
+          "activeMs": 13841000,
+          "untimed": 1,
+          "rows": 6,
+          "asBuilt": {
+            "amended": 4,
+            "as-planned": 1,
+            "pending": 1
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-23T05:04:27Z",
+              "findings": {
+                "documentation": 0,
+                "test": 10,
+                "code": 0
+              },
+              "route": "re-plan-then-remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "at": "2026-12-23T13:24:22Z",
+              "findings": {
+                "test": 2,
+                "code": 0
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "at": "2026-12-23T13:32:56Z",
+              "findings": {
+                "test": 1,
+                "code": 1
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 4,
+              "verdict": "changes-requested",
+              "at": "2026-12-23T13:36:47Z",
+              "findings": {
+                "test": 0,
+                "code": 1
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 5,
+              "verdict": "approved",
+              "at": "2026-12-23T13:40:48Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "route": null
+            }
+          ],
+          "sized": "2026-12-23T03:14:15Z",
+          "merged": null
         }
       },
       "gap": {
@@ -15477,7 +16122,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#611-the-project-site-website-docsbrand-docsdokkastyles-githubworkflowspagesyml",
               "heading": "6.11 The project site (`website/`, `docs/brand/`, `docs/dokka/styles/`, `.github/workflows/pages.yml`)",
               "paragraph": "Responsibility: publish the landing page and the aggregated API reference at `/api/` (R-104).",
-              "hash": "f08515a6da16"
+              "hash": "070b67e3402f"
             }
           },
           {
@@ -15487,7 +16132,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#611-the-project-site-website-docsbrand-docsdokkastyles-githubworkflowspagesyml",
               "heading": "6.11 The project site (`website/`, `docs/brand/`, `docs/dokka/styles/`, `.github/workflows/pages.yml`)",
               "paragraph": "Responsibility: publish the landing page and the aggregated API reference at `/api/` (R-104).",
-              "hash": "f08515a6da16"
+              "hash": "070b67e3402f"
             }
           },
           {
@@ -15497,7 +16142,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#611-the-project-site-website-docsbrand-docsdokkastyles-githubworkflowspagesyml",
               "heading": "6.11 The project site (`website/`, `docs/brand/`, `docs/dokka/styles/`, `.github/workflows/pages.yml`)",
               "paragraph": "Responsibility: publish the landing page and the aggregated API reference at `/api/` (R-104).",
-              "hash": "f08515a6da16"
+              "hash": "070b67e3402f"
             }
           },
           {
@@ -15507,7 +16152,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#611-the-project-site-website-docsbrand-docsdokkastyles-githubworkflowspagesyml",
               "heading": "6.11 The project site (`website/`, `docs/brand/`, `docs/dokka/styles/`, `.github/workflows/pages.yml`)",
               "paragraph": "Responsibility: publish the landing page and the aggregated API reference at `/api/` (R-104).",
-              "hash": "f08515a6da16"
+              "hash": "070b67e3402f"
             }
           }
         ],
@@ -15524,8 +16169,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#611-the-project-site-website-docsbrand-docsdokkastyles-githubworkflowspagesyml"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #13; its run has not started. It starts once #5 and #6 have landed."
+        "state": "complete",
+        "summary": "#13's run: the review approved; it is not merged yet."
       }
     },
     {
@@ -15739,7 +16384,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#5-the-repositorys-layout",
               "heading": "5. The repository's layout",
               "paragraph": "Corrected 2026-12-06 (#3 as built): the root `build.gradle.kts` holds more than the aggregate and the plugin classpath. It also applies `base`, and its `check` depends on `build-logic`'s `check` (`tasks.named(\"check\") { dependsOn(gradle.includedBuild(\"build-logic\").task(\":check\")) }`), so the root `check` runs `build-logic`'s tests. See `3-repository-build/final-implementation.md`.",
-              "hash": "7842a2d31ac9"
+              "hash": "633bcab5b901"
             }
           },
           {
@@ -15749,7 +16394,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#5-the-repositorys-layout",
               "heading": "5. The repository's layout",
               "paragraph": "Corrected 2026-12-06 (#3 as built): the root `build.gradle.kts` holds more than the aggregate and the plugin classpath. It also applies `base`, and its `check` depends on `build-logic`'s `check` (`tasks.named(\"check\") { dependsOn(gradle.includedBuild(\"build-logic\").task(\":check\")) }`), so the root `check` runs `build-logic`'s tests. See `3-repository-build/final-implementation.md`.",
-              "hash": "7842a2d31ac9"
+              "hash": "633bcab5b901"
             }
           }
         ],
@@ -16208,15 +16853,48 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       {
         "unit": "acceptance",
-        "basis": "plan",
-        "summary": "Nothing is published, and a library that uses the framework sees no difference. The repository gains the unpublished module `acceptance-tests`, and `test-harness` gains the readers and the settings parameter its tests need. The nested-build sets first publish the four framework modules to their `test` repositories and then start thirty builds more, and the plugin-test job is split by test set if it reaches 15 minutes. The first release gets the module as the home of its snippet test.",
+        "basis": "as-built",
+        "summary": "Nothing is published, and a library that uses the framework sees no difference. The repository gains the unpublished module `acceptance-tests`, and `test-harness` gains the readers and the settings parameter its tests need. The nested-build sets first publish the four framework modules to their `test` repositories and then start thirty-two builds more, and the plugin-test job, too slow as one, is split by test set. The first release gets the module as the home of its snippet test.",
         "release": {
           "bump": "none",
           "version": null,
           "nothingPublished": true
         },
         "source": "12-acceptance-tests/consequences.md",
-        "link": "12-acceptance-tests/consequences.md#1-published-artifacts"
+        "link": "12-acceptance-tests/consequences.md#1-published-artifacts",
+        "changes": [
+          {
+            "what": "The nested-build sets start thirty-two builds more, where the plan counted thirty, and take about thirteen minutes and 1.5 GB from an empty TestKit home on the work machine, where the README said about eleven minutes.",
+            "why": "The library's test has a fourth build and the base plugin's test a third, each running detekt without the library's own configuration file; the time was measured with nearly all of them.",
+            "when": "#12 landing",
+            "ref": "12-acceptance-tests/final-implementation.md#verification"
+          },
+          {
+            "what": "The plugin-test job is split: each nested-build set has a job of its own, and one job more keeps the required check's name.",
+            "why": "The job took 19 minutes 51 seconds on the pull request's first hosted run, over the 15 minutes.",
+            "when": "#12 landing",
+            "ref": "12-acceptance-tests/final-implementation.md#as-built"
+          },
+          {
+            "what": "`build-catalog`'s build script declares the gating set alone, where the accepted plan left the script unchanged.",
+            "why": "Its only deterministic test moved to the harness with the catalog reader, and a declared set without a test fails its task.",
+            "when": "#12 landing",
+            "ref": "12-acceptance-tests/consequences.md#2-blast-radius-in-this-repository"
+          }
+        ]
+      },
+      {
+        "unit": "project-site",
+        "basis": "plan",
+        "summary": "The repository gets a public website and publishes no artifact: a landing page at `/` and the API reference at `/api/`, live from the first deployment after the Pages source is set by hand. A library that uses the framework sees no difference. In the repository, `build-logic` gains a nonfunctional test set and each push to `main` runs a second workflow. The first release replaces the page's pre-release status, in five elements.",
+        "release": {
+          "bump": "none",
+          "version": null,
+          "nothingPublished": true
+        },
+        "source": "13-project-site/consequences.md",
+        "link": "13-project-site/consequences.md#1-published-artifacts",
+        "changes": []
       }
     ],
     "changes": [
@@ -16362,6 +17040,13 @@ window.dashboardLive&&window.dashboardLive("plan",
         "what": "The markers' Stable Core surface also holds two floors: the classes run on Java 11, and a Kotlin 2.2.0 compiler reads them; raising either is a major release of the markers line.",
         "why": "The design gave the levels the markers are built at and no promise about them; the README and the markers' changelog now state it, and the unit's tests hold both floors.",
         "ref": "11-markers/consequences.md#1-published-artifacts"
+      },
+      {
+        "unit": "acceptance",
+        "when": "#12 landing",
+        "none": true,
+        "why": "It publishes nothing and changes no entry of the initiative's impact: the four framework modules publish the same files as before, and its tests hold them to what the design says of them.",
+        "ref": "12-acceptance-tests/consequences.md#1-published-artifacts"
       }
     ]
   },
@@ -16604,6 +17289,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "test-harness": "../../dashboards/test-harness/index.html",
       "continuous-integration": "../../dashboards/continuous-integration/index.html",
       "acceptance-tests": "../../dashboards/acceptance-tests/index.html",
+      "project-site": "../../dashboards/project-site/index.html",
       "base-plugin": "../../dashboards/base-plugin/index.html",
       "jvm-library-plugin": "../../dashboards/jvm-library-plugin/index.html",
       "publishing-plugin": "../../dashboards/publishing-plugin/index.html",

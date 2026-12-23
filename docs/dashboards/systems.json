@@ -8,13 +8,13 @@
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "The organization's build logic for JVM libraries: its own build, the version catalog, the test harness, continuous integration, the acceptance tests, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks, and the organization's markers are built, none published yet; the project site is planned.",
+      "function": "The organization's build logic for JVM libraries: its own build, the version catalog, the test harness, continuous integration, the acceptance tests, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks, and the organization's markers are built, none published yet; the project site is built and not deployed yet.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "a74dbea", "date": "2026-12-23T02:35:36Z"},
-      "lastAmended": {"issue": 12, "sha": "a74dbea"},
+      "asIs": {"ref": "feat/issue-13-project-site", "sha": "c53cc63", "date": "2026-12-23T13:42:08Z"},
+      "lastAmended": {"issue": 13, "sha": "c53cc63"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -46,7 +46,7 @@
       "c4": {
         "workspace.dsl": "repo.rb",
         "repository-build/workspace.dsl": "repo.rb"
-      }, "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "a74dbea", "date": "2026-12-23T02:35:36Z"}, "lastAmended": {"issue": 12, "sha": "5722716"}
+      }, "asIs": {"ref": "feat/issue-13-project-site", "sha": "c53cc63", "date": "2026-12-23T13:42:08Z"}, "lastAmended": {"issue": 13, "sha": "c53cc63"}
     },
     {
       "slug": "version-catalog",
@@ -294,16 +294,16 @@
       "c4": {
         "workspace.dsl": "repo.ci",
         "continuous-integration/workspace.dsl": "repo.ci"
-      }, "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "a74dbea", "date": "2026-12-23T02:35:36Z"}, "lastAmended": {"issue": 12, "sha": "a74dbea"}
+      }, "asIs": {"ref": "feat/issue-13-project-site", "sha": "c53cc63", "date": "2026-12-23T13:42:08Z"}, "lastAmended": {"issue": 13, "sha": "c53cc63"}
     },
     {
       "slug": "project-site",
       "name": "Project site",
       "kind": "system",
       "parent": null,
-      "status": "planned",
+      "status": "built",
       "visibility": "internal-repo",
-      "function": "Publishes the landing page and the aggregated API reference at /api/.",
+      "function": "Publishes the framework's landing page, with the aggregated API reference at /api/, on each push to main: the hand-written pages, the workflow that renders, assembles and deploys them, and their checks in build-logic.",
       "paths": [
         "website/",
         ".github/workflows/pages.yml"
@@ -312,9 +312,12 @@
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
       },
+      "board": "project-site/index.html",
+      "dsl": "project-site/workspace.dsl",
       "c4": {
-        "workspace.dsl": "repo.site"
-      }
+        "workspace.dsl": "repo.site",
+        "project-site/workspace.dsl": "repo.site"
+      }, "asIs": {"ref": "feat/issue-13-project-site", "sha": "c53cc63", "date": "2026-12-23T13:42:08Z"}, "lastAmended": {"issue": 13, "sha": "c53cc63"}
     }
   ]
 }

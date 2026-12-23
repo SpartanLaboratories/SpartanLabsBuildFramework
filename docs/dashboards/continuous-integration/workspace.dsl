@@ -1,5 +1,5 @@
 // continuous-integration — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-12-acceptance-tests a74dbea (2026-12-23). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-13-project-site c53cc63 (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -15,7 +15,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 // ---- the jobs ----
                 build = component "Build (gradlew build)" "Builds every module and runs its checks, with build-logic's own tests." "job · 30 minutes" "Public"
                 docs = component "API docs (Dokka)" "Renders the aggregated API reference, where a warning fails." "job · 30 minutes" "Public"
-                sets = component "Nested builds (set)" "Runs one nested-build test set in each of its three jobs, in every module that declares it." "matrix job · 60 minutes" "Public"
+                sets = component "Nested builds (set)" "Runs one nested-build test set in each of its three jobs, in every module that declares it; two of them also run a set of build-logic, the checks of the project site." "matrix job · 60 minutes" "Public"
                 tests = component "Plugin tests (TestKit)" "Starts no build: passes only when the job of every nested-build set did." "job · 5 minutes" "Public"
                 // ---- their steps ----
                 setup = component "Runner set-up" "Checkout without a stored token, a Temurin JDK 21 and Gradle's caching action." "steps of each Gradle job" "Internal"
@@ -24,6 +24,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             rb = container "Repository build" "What the jobs run; its gating set holds the workflow's own test." "Included build"
             th = container "Test harness" "Runs the nested builds of the sets' jobs." "Kotlin/JVM test module"
             modules = container "Published modules" "The plugins, the checks, the catalog and the markers." "Gradle plugins and libraries"
+            site = container "Project site" "The landing page and the API reference, published by a workflow of its own that no merge waits on." "Static site · GitHub Actions workflow"
         }
         user -> github "Pushes, or opens a pull request, to"
         github -> repo.ci.workflow "Starts"
@@ -42,6 +43,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.ci.sets -> repo.th "Runs the nested-build sets of"
         repo.ci.sets -> repo.modules "Runs the nested-build sets of"
         repo.ci.build -> repo.modules "Builds and checks"
+        repo.ci.build -> repo.site "Runs the link and workflow checks of"
+        repo.ci.sets -> repo.site "Runs the assembly, accessibility and origin checks of"
         repo.rb -> repo.ci.workflow "Checks the names, the commands and the pins of"
         repo.ci -> github "Reports each job's check to"
         repo.ci -> central "Its builds resolve from"
