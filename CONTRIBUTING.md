@@ -21,19 +21,23 @@ download.
 |---|---|
 | `./gradlew build` | builds every module and runs its checks; the root `check` also runs `build-logic`'s tests |
 | `./gradlew :build-logic:check` | `build-logic`'s own tests: its gating, component and deterministic sets |
+| `./gradlew :build-logic:integrationTest` | `build-logic`'s integration set, the Pages workflow's assembly script run with bash on copies of the repository's files; Linux only (on another system its tests are reported as skipped), starts no nested build, is not on `check`, and runs under the root's `integrationTest` |
+| `./gradlew :build-logic:nonfunctionalTest` | `build-logic`'s nonfunctional set, the accessibility of the project site's pages and the check that they load no code or style from another origin; reads the repository's files, starts no nested build, is not on `check`, and runs under the root's `nonfunctionalTest` |
 | `./gradlew dokkaGeneratePublicationHtml` | the API reference, aggregated at the root; not part of `check` |
 | `./gradlew apiDump` | writes the public API of each plugin module and of `markers-core` into its `api/` directory; a change to the API comes with its new dump |
 | `./gradlew <set>Test` | one test set, for example `componentTest`, in each module that declares it |
-| `./gradlew integrationTest e2eTest nonfunctionalTest` | the sets that start nested builds, in each module that declares one; not on `check`; the first run downloads about 1.5 GB into `build/testkit/home`, needs the network, Maven Central and the Gradle Plugin Portal, and takes about thirteen minutes on a fast connection |
+| `./gradlew integrationTest e2eTest nonfunctionalTest` | the sets that start nested builds, in each module that declares one; the root `integrationTest` and `nonfunctionalTest` also run `build-logic`'s sets of those names; not on `check`; the first run downloads about 1.5 GB into `build/testkit/home`, needs the network, Maven Central and the Gradle Plugin Portal, and takes about thirteen minutes on a fast connection |
 | `./gradlew :test-harness:test` | the harness's own gating, component and deterministic tests, which `build` also runs |
 | `./gradlew :acceptance-tests:gatingTest` | the acceptance module's gating tests, which its `check` and `build` run |
 | `./gradlew :build-catalog:check` | the catalog module's gating tests, with the generation of the catalog, its POM and its module metadata they read |
 | `./gradlew :markers-core:check` | the markers' API check, detekt and their gating and component tests, with the generation of the POMs and module metadata they read |
 | `./gradlew :markers-core-commoncheck:check` | compiles the markers' shared sources for JavaScript, after checking that the directory holds Kotlin sources; `build` runs it too |
 
-The root project has a task for each of the three sets that start nested builds. It runs nothing itself: it keeps the
-set's name valid while no module declares the set. It also takes no test filter, so a filtered run names the module's
-task:
+The root project has a task for each of the three sets that start nested builds. It runs no test of its own: it keeps
+the set's name valid while no module declares the set. The root `integrationTest` and `nonfunctionalTest` also depend on
+`build-logic`'s tasks of those names: a task name given at the root does not select an included build's task, so the
+dependencies are what make the CI jobs of those sets run the site's assembly and accessibility tests. The root tasks
+take no test filter, so a filtered run names the module's task:
 
     ./gradlew :test-harness:integrationTest --tests "*NestedBuildSmokeIntegrationTest"
 
@@ -43,8 +47,9 @@ matching toolchains" message: run these tests through Gradle, or select a JDK 21
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs these jobs on every push and pull request to `main`, each on a fresh Linux runner, with
-a JDK 21 where it runs Gradle:
+`.github/workflows/pages.yml` publishes the project site: see The project site below; it is not one of the required
+checks. `.github/workflows/ci.yml` runs these jobs on every push and pull request to `main`, each on a fresh Linux
+runner, with a JDK 21 where it runs Gradle:
 
 | Job | Runs |
 |---|---|
@@ -57,21 +62,70 @@ a JDK 21 where it runs Gradle:
   checks that a ruleset on `main` requires. The ruleset is a repository setting, set by hand outside this tree, so one
   of them is renamed only together with it. `build-logic`'s `WorkflowsGatingTest` checks the names, the commands and
   that every action is pinned.
+- **The Pages source is a repository setting too.** `pages.yml` deploys only once the repository's Pages source is
+  GitHub Actions, which is set by hand outside this tree, like the ruleset:
+  `gh api -X POST repos/SpartanLaboratories/SpartanLabsBuildFramework/pages -f build_type=workflow`. Until it is
+  set, the deploy job of each push to `main` fails with "Ensure GitHub Pages has been enabled" and nothing is
+  published; once it is, the next push to `main` or a run on demand deploys.
 - **A module joins the jobs without a change to the workflow**: the commands name no module, and Gradle runs a named
   task in every module that has it.
 - **Every action is pinned** to the commit of a release, with the release in a comment on the same line. To move a pin,
-  read the release's commit with `gh api repos/<owner>/<repository>/commits/<tag> --jq .sha` and change both.
-  `setup-gradle` stays on its v5 line: from v6 on, its default caching is a separately licensed component.
+  read the release's commit with `gh api repos/<owner>/<repository>/commits/<tag> --jq .sha` and change both, in every
+  workflow that uses the action. `setup-gradle` stays on its v5 line: from v6 on, its default caching is a separately
+  licensed component.
 - **A failed build or nested-build job uploads its reports** as an artifact of the run.
 - **`Plugin [id: ...] was not found` on a hosted run is not always a missing plugin.** Gradle reports any failed
   request for a plugin's marker that way and hides the cause, a 403 or a dropped connection among them.
   `gradle.properties` makes Gradle retry the answers worth a retry for up to 30 seconds. If the message still comes,
   check that the version is on Maven Central, then re-run the job once.
 
+## The project site
+
+`website/` is the hand-written landing page, and `.github/workflows/pages.yml` publishes it with the aggregated API
+reference at `/api/`.
+
+- **The assets** (`styles.css`, `site.js`, `favicon.svg`) are copies of KotlinBottools' site assets, so the
+  organization's project sites look alike. `styles.css` adds one rule for narrow screens, which lets the header's
+  long project name wrap so that the menu button stays on screen. Each site keeps its own copy, so a change made here
+  reaches no other site. The logo is not committed under `website/`: the workflow copies `docs/brand/` to `assets/brand/`.
+- **The page carries no version number**, so a version bump leaves it as it is. Its pre-release status is in the five
+  places `website/README.md` lists; the first release replaces them.
+- **A module that joins the root Dokka aggregate** and has public API gets a link in the page's table, and its API
+  dump is added to `readsRepositoryFiles()` in `build-logic/build.gradle.kts`. `ProjectSiteGatingTest` fails for a
+  module that renders pages and has no link, and for a link to one that renders none. It reads the dumps as they
+  are on disk, and nothing orders it after the modules' `apiDump`, so `./gradlew apiDump` runs on its own, before
+  `./gradlew build`.
+- **The workflow's contract**, held by `PagesWorkflowGatingTest`: `contents: read` at the top and the two deploy
+  scopes on the deploy job alone; deployments never cancel one another; the assembly step, whose script the test
+  holds line for line, and which fails when `build/dokka/html/index.html` is missing or a module whose API dump
+  lists a declaration has no pages there; `include-hidden-files: true`, so `.nojekyll` ships. Its actions are
+  pinned like `ci.yml`'s.
+- **The assembly test** (`PagesAssemblyIntegrationTest`) runs that script with bash, as the runner does, on copies
+  of `website/`, `docs/brand/`, the root script and the API dumps, with a stand-in for the rendered reference, and
+  checks the files `_site` holds and the script's two failures. It is in `build-logic`'s integration set,
+  `./gradlew integrationTest` or `./gradlew :build-logic:integrationTest`, and runs on Linux alone: on another
+  system its tests are reported as skipped, and CI's `Nested builds (integrationTest)` job runs them. A change to
+  the script changes the workflow test's copy of it too.
+- **The accessibility test** (`ProjectSiteAccessibilityNonFunctionalTest`) and **the test that the site loads no code
+  or style from another origin** (`ProjectSiteSecurityNonFunctionalTest`: no script, stylesheet, frame, embedded object
+  or base address, and no `@import` or `url(...)` in its styles; links and images may point elsewhere) are in `build-logic`'s nonfunctional
+  set: `./gradlew nonfunctionalTest`, or `./gradlew :build-logic:nonfunctionalTest`. `./gradlew build` does not run
+  them.
+- **Assemble a copy outside the working tree** to look at the site; `website/README.md` says how. The workflow's own
+  `_site/` is not ignored by Git.
+- **The readers and link rules** these tests share are in `ProjectSitePages.kt`, and their tables of inputs and
+  outputs are in `ProjectSitePagesDeterministicTest`, which `./gradlew build` runs.
+- **`site.js` has no test that runs it.** After a change to the page or its assets, check its menu and theme
+  toggles by hand, as `website/README.md` says.
+- **The Pages source** is the setting named above; read it back with
+  `gh api repos/SpartanLaboratories/SpartanLabsBuildFramework/pages`.
+
 ## `build-logic`
 
-The included `build-logic` build holds this repository's own conventions. It is never published. Each convention is a
-separate concern, applied by id:
+The included `build-logic` build holds this repository's own conventions. It is never published. Its tests are in five
+sets: gating, component and deterministic run with `check`; integration, the Pages workflow's assembly script run with
+bash on Linux, and nonfunctional, the project site's accessibility, are off `check` and run under the root's
+`integrationTest` and `nonfunctionalTest`. Each convention is a separate concern, applied by id:
 
 | Id | Applied by | Adds |
 |---|---|---|

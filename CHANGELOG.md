@@ -75,6 +75,18 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   projects. With them `test-harness` gains the catalog reader `CatalogToml`, the readers of a repository's published
   files and of a build's configuration-cache problems, `JarClasses.kotlinMetadataVersions`, and the
   `dependencyResolutionStatements` parameter of `SampleProject.settings`, `singleProject` and `multiProject`.
+- The project site: `website/` holds the landing page (the framework's purpose and pre-release state, the CI badge, the
+  five modules with their planned plugin ids and coordinates, and links to the API reference, the repository and the
+  README), a not-found page and the site's assets; `.github/workflows/pages.yml` publishes it on GitHub Pages on each push
+  to `main` and on demand, with the aggregated API reference at `/api/`, the deploy permissions on the deploy job alone,
+  deployments that never cancel one another, and a failure when the rendered reference is missing or has no pages for a
+  module with public API. The repository's Pages source is a repository setting, set by hand outside the tree.
+  `build-logic` gains an integration test set, which runs the workflow's assembly script with bash on Linux, and a
+  nonfunctional one, with a test of the pages' accessibility and `ProjectSiteSecurityNonFunctionalTest`, which checks
+  that the site loads no code or style from another origin (no script, stylesheet, frame, embedded object or base
+  address, and no `@import` or `url(...)` in its styles), both off `check` and run by the root's tasks of those
+  names; its gating tests check `pages.yml`, its assembly script line for line, and the pages' links, and its
+  deterministic tests the readers and link rules those tests share.
 
 ### Fixed
 
