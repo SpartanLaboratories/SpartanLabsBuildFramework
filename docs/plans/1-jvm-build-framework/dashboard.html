@@ -1874,8 +1874,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "wip": {
     "step": "implementation",
     "since": "2026-12-06T23:41:43Z",
-    "updated": "2026-12-23T13:40:48Z",
-    "detail": "10 of 12 units landed; #13 complete, awaiting its landing; #14 up next.",
+    "updated": "2026-12-23T15:48:03Z",
+    "detail": "11 of 12 units landed; #14 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -1888,9 +1888,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "implementation",
       "landed"
     ],
-    "current": [
-      "project-site.built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -3605,6 +3603,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-23",
       "column": "built",
       "label": "#13 complete: the review approved"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "#13 landed"
     }
   ],
   "rows": [
@@ -15778,1364 +15781,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "issue": 13,
         "dates": {
           "created": "2026-12-06",
-          "landed": null
+          "landed": "2026-12-23"
         },
         "board": "13-project-site/dashboard.html",
         "folder": "13-project-site/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-23T13:40:48Z",
-          "updated": "2026-12-23T15:26:12Z",
-          "detail": "Document: 7 of 7 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-23",
-              "at": "2026-12-23T05:04:27Z",
-              "findings": {
-                "documentation": 0,
-                "test": 10,
-                "code": 0
-              },
-              "severity": {
-                "minor": 2,
-                "other": 8
-              },
-              "route": "re-plan-then-remediation",
-              "note": "Changes requested: 10 findings, all on the tests (2 minor, 8 other), none on the code or the documentation. They touch one Row, the site's checks: several of them would let a broken page or workflow through. The 58 tests of the six classes that cover this change passed before the Correction, which closes the gaps and decides three further tests in the plan."
-            },
-            {
-              "pass": 2,
-              "verdict": "changes-requested",
-              "date": "2026-12-23",
-              "at": "2026-12-23T13:24:22Z",
-              "findings": {
-                "test": 2,
-                "code": 0
-              },
-              "severity": {
-                "minor": 2,
-                "other": 0
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/13-project-site/949b5d33/tests/index.html",
-              "note": "Changes requested: 2 minor findings, both on the tests, none on the code. They touch one Row, the site's checks: small gaps in the site's accessibility and security tests. The review ran 229 tests of `build-logic`: 225 passed, none failed, and the four of `PagesAssemblyIntegrationTest`, which run on Linux alone, were skipped. The Correction closes the two gaps, and Quality Review 3 follows."
-            },
-            {
-              "pass": 3,
-              "verdict": "changes-requested",
-              "date": "2026-12-23",
-              "at": "2026-12-23T13:32:56Z",
-              "findings": {
-                "test": 1,
-                "code": 1
-              },
-              "severity": {
-                "minor": 2,
-                "other": 0
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/13-project-site/dda89436/tests/index.html",
-              "note": "Changes requested: 2 minor findings, one on the tests and one on the code. They touch one Row, the site's checks. The gap the run names is in the security test: a style import written with no space after `@import` passed its origin check. The review ran the two nonfunctional classes, and all 11 tests passed. The Correction closes the gap, and Quality Review 4 follows."
-            },
-            {
-              "pass": 4,
-              "verdict": "changes-requested",
-              "date": "2026-12-23",
-              "at": "2026-12-23T13:36:47Z",
-              "findings": {
-                "test": 0,
-                "code": 1
-              },
-              "severity": {
-                "minor": 1,
-                "other": 0
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/13-project-site/f2745465/tests/index.html",
-              "note": "Changes requested: 1 minor finding, on the code. It touches one Row, the site's checks: the security test's origin check did not read a style import whose quoted address starts with a space. The review's test report holds 231 tests of `build-logic`: 227 passed, none failed, and the four of `PagesAssemblyIntegrationTest`, which run on Linux alone, were skipped. The Correction closes the case and records the forms the check does not read, and Quality Review 5 follows."
-            },
-            {
-              "pass": 5,
-              "verdict": "approved",
-              "date": "2026-12-23",
-              "at": "2026-12-23T13:40:48Z",
-              "findings": {
-                "test": 0,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 0
-              },
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/13-project-site/1279cb9b/tests/index.html"
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-13-project-site",
-          "event": {
-            "name": "document",
-            "at": "2026-12-23T15:26:12Z",
-            "note": "7 of 7 stages done"
-          },
-          "interview": [
-            {
-              "text": "How far should the site's automated checks go?",
-              "options": [
-                "The workflow's existence check and the existing pin tests",
-                "Add a gating test of the Pages workflow",
-                "Also a gating test of the site's links",
-                "Also a nonfunctional accessibility test"
-              ],
-              "answer": "Gating tests of the Pages workflow and of the site's links, and a nonfunctional accessibility test.",
-              "asked": "2026-12-23T03:38:45Z",
-              "answered": "2026-12-23T03:41:18Z"
-            },
-            {
-              "text": "How much of the organization's site template should website/ carry?",
-              "options": [
-                "The full shared template",
-                "The index page with the shared stylesheet, script and favicon",
-                "One index page with inline styles"
-              ],
-              "answer": "The full shared template.",
-              "asked": "2026-12-23T03:38:45Z",
-              "answered": "2026-12-23T03:41:18Z"
-            },
-            {
-              "text": "When should the Pages workflow run?",
-              "options": [
-                "On push to main and by hand",
-                "Also on pull requests, building only",
-                "On push to main alone"
-              ],
-              "answer": "On a push to main and by hand.",
-              "asked": "2026-12-23T03:38:45Z",
-              "answered": "2026-12-23T03:41:18Z"
-            }
-          ],
-          "plan": {
-            "state": "re-pass",
-            "from": "qa",
-            "pass": 1,
-            "since": "2026-12-23T05:04:27Z"
-          },
-          "stages": [
-            {
-              "id": "site",
-              "name": "The site's files",
-              "state": "done",
-              "rows": [
-                "landing-page"
-              ],
-              "brief": "`website/` holds the landing page, the not-found page, the crawler files, the three assets and the maintainers' README.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "site-assets",
-                  "name": "Copy the stylesheet, script and favicon",
-                  "state": "done",
-                  "finished": "2026-12-23T04:29:03Z"
-                },
-                {
-                  "id": "site-pages",
-                  "name": "Write the landing page and the not-found page",
-                  "state": "done",
-                  "finished": "2026-12-23T04:29:42Z"
-                },
-                {
-                  "id": "site-crawlers",
-                  "name": "Write robots.txt and sitemap.xml",
-                  "state": "done",
-                  "finished": "2026-12-23T04:29:42Z"
-                },
-                {
-                  "id": "site-readme",
-                  "name": "Write website/README.md",
-                  "state": "done",
-                  "finished": "2026-12-23T04:29:42Z"
-                }
-              ],
-              "started": "2026-12-23T04:28:01Z",
-              "finished": "2026-12-23T04:29:59Z",
-              "report": "website/ holds the landing page, the not-found page, robots.txt and sitemap.xml, the stylesheet, script and favicon copied from the organization's shared site template with this project's name on their first line, and the maintainers' README. Nothing runs at this stage."
-            },
-            {
-              "id": "workflow",
-              "name": "The Pages workflow",
-              "state": "done",
-              "rows": [
-                "pages-workflow",
-                "api-reference",
-                "site-checks"
-              ],
-              "brief": "`pages.yml` builds the site and deploys it, failing when the reference or a module's pages are missing, and a gating test holds its permissions, concurrency, command, assembly script line for line and deploy job.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "workflow-yml",
-                  "name": "Write pages.yml",
-                  "state": "done",
-                  "finished": "2026-12-23T04:30:31Z"
-                },
-                {
-                  "id": "workflow-guard",
-                  "name": "Check each module's pages in the assembly",
-                  "state": "done",
-                  "finished": "2026-12-23T13:22:32Z"
-                },
-                {
-                  "id": "workflow-test",
-                  "name": "Write PagesWorkflowGatingTest",
-                  "state": "done",
-                  "finished": "2026-12-23T04:30:48Z"
-                },
-                {
-                  "id": "workflow-pin",
-                  "name": "Hold the assembly script line for line",
-                  "state": "done",
-                  "finished": "2026-12-23T13:22:32Z"
-                }
-              ],
-              "started": "2026-12-23T04:29:59Z",
-              "finished": "2026-12-23T04:31:05Z",
-              "report": ".github/workflows/pages.yml builds the aggregated API reference, assembles the site with the reference at /api/ and fails when the rendered reference is missing, and deploys it from a second job that alone holds the Pages permissions. PagesWorkflowGatingTest (9 tests) and WorkflowsGatingTest (13 tests) pass."
-            },
-            {
-              "id": "checks",
-              "name": "The site's checks and their wiring",
-              "state": "done",
-              "rows": [
-                "site-checks"
-              ],
-              "brief": "`build-logic` has an integration and a nonfunctional set off `check`, the root's tasks of those names reach them, the pages' links and accessibility are tested, the assembly script is run with bash, and the shared readers and link rules have their tables.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "checks-support",
-                  "name": "Write the support file",
-                  "state": "done",
-                  "finished": "2026-12-23T04:31:16Z"
-                },
-                {
-                  "id": "checks-wiring",
-                  "name": "Register the set, declare the inputs, add the root dependency",
-                  "state": "done",
-                  "finished": "2026-12-23T04:31:49Z"
-                },
-                {
-                  "id": "checks-links",
-                  "name": "Write ProjectSiteGatingTest",
-                  "state": "done",
-                  "finished": "2026-12-23T04:31:59Z"
-                },
-                {
-                  "id": "checks-accessibility",
-                  "name": "Write ProjectSiteAccessibilityNonFunctionalTest",
-                  "state": "done",
-                  "finished": "2026-12-23T04:32:00Z"
-                },
-                {
-                  "id": "checks-existing",
-                  "name": "Change the two existing tests and the support KDoc",
-                  "state": "done",
-                  "finished": "2026-12-23T04:32:42Z"
-                },
-                {
-                  "id": "checks-tables",
-                  "name": "Move the link rules into the support file and write ProjectSitePagesDeterministicTest",
-                  "state": "done",
-                  "finished": "2026-12-23T13:22:32Z"
-                },
-                {
-                  "id": "checks-assembly",
-                  "name": "Register the integration set, add its root dependency and write PagesAssemblyIntegrationTest",
-                  "state": "done",
-                  "finished": "2026-12-23T13:22:32Z"
-                }
-              ],
-              "started": "2026-12-23T04:31:05Z",
-              "finished": "2026-12-23T04:34:16Z",
-              "report": "build-logic has a nonfunctional test set, off check and not selected by test, that the root nonfunctionalTest reaches by a dependency; its inputs now include website/ and the four aggregate members' API dumps. The pages' links and accessibility are tested. build-logic's gating set (72 tests) and nonfunctional set (5 tests) pass."
-            },
-            {
-              "id": "prose",
-              "name": "The prose",
-              "state": "done",
-              "rows": [
-                "prose"
-              ],
-              "brief": "The README, CONTRIBUTING and the CHANGELOG describe the site and its checks, and the one-word correction is made.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "readme",
-                  "name": "Write the README's part",
-                  "state": "done",
-                  "finished": "2026-12-23T04:34:54Z"
-                },
-                {
-                  "id": "contributing",
-                  "name": "Write CONTRIBUTING's part",
-                  "state": "done",
-                  "finished": "2026-12-23T04:35:49Z"
-                },
-                {
-                  "id": "changelog",
-                  "name": "Write the CHANGELOG entry",
-                  "state": "done",
-                  "finished": "2026-12-23T04:36:17Z"
-                },
-                {
-                  "id": "correction",
-                  "name": "Correct the word in the acceptance-tests records",
-                  "state": "done",
-                  "finished": "2026-12-23T04:36:32Z"
-                }
-              ],
-              "started": "2026-12-23T04:34:16Z",
-              "finished": "2026-12-23T04:36:42Z",
-              "report": "The README has a section on the project site and notes in Building, Testing and Continuous integration; CONTRIBUTING names the Pages source with its command, accounts for build-logic's nonfunctional set and has a section on what a change to the site keeps; the root CHANGELOG has the entry under Unreleased, Added; the acceptance-tests records drop one stray word. Nothing runs at this stage."
-            },
-            {
-              "id": "verification",
-              "name": "Verification",
-              "state": "done",
-              "rows": [
-                "api-reference",
-                "site-checks"
-              ],
-              "brief": "The checks pass, the assembly makes the site from the rendered reference, its failure cases fail and a blank dump passes in a scratch copy, the integration set runs on Linux in the pull request, and no setting was touched.",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "verify-gating",
-                  "name": "Run the gating and nonfunctional tests of build-logic",
-                  "state": "done",
-                  "finished": "2026-12-23T04:37:22Z"
-                },
-                {
-                  "id": "verify-check",
-                  "name": "Run build-logic's check",
-                  "state": "done",
-                  "finished": "2026-12-23T04:37:59Z"
-                },
-                {
-                  "id": "verify-dry-run",
-                  "name": "Show the root nonfunctionalTest reaching build-logic's",
-                  "state": "done",
-                  "finished": "2026-12-23T04:38:13Z"
-                },
-                {
-                  "id": "verify-assembly",
-                  "name": "Render the reference and run the assembly in a scratch copy",
-                  "state": "done",
-                  "finished": "2026-12-23T04:38:36Z"
-                },
-                {
-                  "id": "verify-failure",
-                  "name": "Run the missing-output case in a scratch copy",
-                  "state": "done",
-                  "finished": "2026-12-23T04:38:47Z"
-                },
-                {
-                  "id": "verify-guard",
-                  "name": "Run the module-pages and blank-dump cases in a scratch copy",
-                  "state": "done",
-                  "finished": "2026-12-23T13:22:32Z"
-                },
-                {
-                  "id": "verify-integration",
-                  "name": "Run the integration set, skipped off Linux, and see it pass in the pull request"
-                },
-                {
-                  "id": "verify-harness",
-                  "name": "Run the harness's tests that copy the build script",
-                  "state": "done",
-                  "finished": "2026-12-23T04:54:33Z"
-                },
-                {
-                  "id": "verify-unchanged",
-                  "name": "Show the unchanged files and both version lines",
-                  "state": "done",
-                  "finished": "2026-12-23T04:54:43Z"
-                }
-              ],
-              "started": "2026-12-23T04:36:42Z",
-              "finished": "2026-12-23T04:54:54Z",
-              "report": "build-logic's gating and nonfunctional sets pass (77 tests) and its check passes (204 tests); a dry run of the root nonfunctionalTest selects build-logic's beside the modules'; the aggregated reference renders and the workflow's assembly step, run in a scratch copy, builds the site with the reference under api/, and fails with its error and exit 1 when the rendered index is missing; test-harness's tests of the conventions that copy build-logic's script pass (31 integration, 11 nonfunctional); ci.yml, docs/brand, docs/dokka/styles and gradle.properties are unchanged and both version lines stay at 1.0.0-SNAPSHOT.",
-              "result": "passed"
-            }
-          ],
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-23T13:42:37Z",
-                "finished": "2026-12-23T13:59:27Z"
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-23T13:59:27Z",
-                "finished": "2026-12-23T14:19:30Z"
-              },
-              {
-                "id": "dokka-check",
-                "name": "Dokka check",
-                "state": "done",
-                "finished": "2026-12-23T14:19:30Z"
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-23T14:19:30Z",
-                "finished": "2026-12-23T14:41:16Z"
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "started": "2026-12-23T14:41:16Z",
-                "finished": "2026-12-23T14:42:19Z"
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-23T14:42:19Z",
-                "finished": "2026-12-23T15:01:14Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-23T15:01:14Z",
-                "finished": "2026-12-23T15:26:12Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-23T03:14:15Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-23T03:14:15Z",
-                "ended": "2026-12-23T03:38:45Z",
-                "endedBy": "halted",
-                "to": "interview",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-23T03:14:15Z"
-                },
-                "detail": "Sized; the interview starts.",
-                "interview": [
-                  {
-                    "text": "How far should the site's automated checks go?",
-                    "options": [
-                      "The workflow's existence check and the existing pin tests",
-                      "Add a gating test of the Pages workflow",
-                      "Also a gating test of the site's links",
-                      "Also a nonfunctional accessibility test"
-                    ],
-                    "answer": "Gating tests of the Pages workflow and of the site's links, and a nonfunctional accessibility test.",
-                    "asked": "2026-12-23T03:38:45Z",
-                    "answered": "2026-12-23T03:41:18Z"
-                  },
-                  {
-                    "text": "How much of the organization's site template should website/ carry?",
-                    "options": [
-                      "The full shared template",
-                      "The index page with the shared stylesheet, script and favicon",
-                      "One index page with inline styles"
-                    ],
-                    "answer": "The full shared template.",
-                    "asked": "2026-12-23T03:38:45Z",
-                    "answered": "2026-12-23T03:41:18Z"
-                  },
-                  {
-                    "text": "When should the Pages workflow run?",
-                    "options": [
-                      "On push to main and by hand",
-                      "Also on pull requests, building only",
-                      "On push to main alone"
-                    ],
-                    "answer": "On a push to main and by hand.",
-                    "asked": "2026-12-23T03:38:45Z",
-                    "answered": "2026-12-23T03:41:18Z"
-                  }
-                ],
-                "held": true
-              },
-              {
-                "since": "2026-12-23T03:41:18Z",
-                "ended": "2026-12-23T03:42:20Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-23T03:41:18Z"
-                },
-                "detail": "Checks: gating tests of the Pages workflow and the site's links, and a nonfunctional accessibility test. The site carries the full shared template. The workflow runs on a push to main and by hand.",
-                "interview": [
-                  {
-                    "text": "How far should the site's automated checks go?",
-                    "options": [
-                      "The workflow's existence check and the existing pin tests",
-                      "Add a gating test of the Pages workflow",
-                      "Also a gating test of the site's links",
-                      "Also a nonfunctional accessibility test"
-                    ],
-                    "answer": "Gating tests of the Pages workflow and of the site's links, and a nonfunctional accessibility test.",
-                    "asked": "2026-12-23T03:38:45Z",
-                    "answered": "2026-12-23T03:41:18Z"
-                  },
-                  {
-                    "text": "How much of the organization's site template should website/ carry?",
-                    "options": [
-                      "The full shared template",
-                      "The index page with the shared stylesheet, script and favicon",
-                      "One index page with inline styles"
-                    ],
-                    "answer": "The full shared template.",
-                    "asked": "2026-12-23T03:38:45Z",
-                    "answered": "2026-12-23T03:41:18Z"
-                  },
-                  {
-                    "text": "When should the Pages workflow run?",
-                    "options": [
-                      "On push to main and by hand",
-                      "Also on pull requests, building only",
-                      "On push to main alone"
-                    ],
-                    "answer": "On a push to main and by hand.",
-                    "asked": "2026-12-23T03:38:45Z",
-                    "answered": "2026-12-23T03:41:18Z"
-                  }
-                ]
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-23T03:42:20Z",
-                "ended": "2026-12-23T04:27:10Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-23T04:25:25Z"
-                },
-                "detail": "consequences.md records the site as the unit's one publication, its reach into build-logic, the root script and the documents, the five status elements the first release replaces, the neighbouring issues, the Pages source and the look at the live site as follow-ups, and the gaps the build leaves, the deployment tested only by deploying among them.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-23T03:42:20Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-23T03:42:20Z",
-                      "finished": "2026-12-23T03:45:50Z",
-                      "report": "The design's part for the project site holds against the main branch as it is now: no part of the site exists yet, the API reference renders pages for three of its four modules, and the workflow tests already hold every new workflow's actions to pinned releases."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-23T03:45:50Z",
-                      "finished": "2026-12-23T04:03:36Z",
-                      "report": "The draft plans the landing page from the organization's site template, a two-job Pages workflow with the deploy permissions on its deploy job, the API reference at /api/, two gating tests and one accessibility test of the site, and the README, CHANGELOG and CONTRIBUTING text."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "rounds": [
-                        {
-                          "started": "2026-12-23T04:03:36Z",
-                          "finished": "2026-12-23T04:17:23Z",
-                          "report": "The check held the plan against the code and accepted it once its account of the other project sites, the README's wording on the Pages source and the contributing note on the root test tasks were corrected, and the risk of reading the API dumps across two builds was added.",
-                          "result": "accepted"
-                        }
-                      ],
-                      "started": "2026-12-23T04:19:48Z",
-                      "reopened": "The root nonfunctionalTest's description would not name the build-logic set it comes to run, so the plan's root script change is corrected before the consequences are written.",
-                      "finished": "2026-12-23T04:20:20Z",
-                      "report": "The check accepted the plan once the root nonfunctionalTest's description was made to name the build-logic set it runs, on top of the earlier corrections to the account of the other project sites, the README's Pages-source wording and the contributing note on the root test tasks.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "rounds": [
-                        {
-                          "started": "2026-12-23T04:17:23Z",
-                          "finished": "2026-12-23T04:19:48Z"
-                        }
-                      ],
-                      "started": "2026-12-23T04:20:20Z",
-                      "finished": "2026-12-23T04:25:25Z",
-                      "report": "consequences.md records the site as the unit's one publication, its reach into build-logic, the root script and the documents, the five status elements the first release replaces, the neighbouring issues, the Pages source and the look at the live site as follow-ups, and the gaps the build leaves, the deployment tested only by deploying among them."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-23T04:25:25Z",
-                      "finished": "2026-12-23T04:27:10Z",
-                      "report": "The plan was accepted and the consequences for the first release are written down."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-23T04:27:10Z",
-                "ended": "2026-12-23T04:28:01Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-23T04:27:10Z"
-                },
-                "detail": "The plan was accepted and the consequences for the first release are written down.",
-                "branch": "feat/issue-13-project-site"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-23T04:28:01Z",
-                "ended": "2026-12-23T04:57:27Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-23T04:54:54Z",
-                  "note": "verification reported done; Quality Review next"
-                },
-                "detail": "build-logic's gating and nonfunctional sets pass (77 tests) and its check passes (204 tests); a dry run of the root nonfunctionalTest selects build-logic's beside the modules'; the aggregated reference renders and the workflow's assembly step, run in a scratch copy, builds the site with the reference under api/, and fails with its error and exit 1 when the rendered index is missing; test-harness's tests of the conventions that copy build-logic's script pass (31 integration, 11 nonfunctional); ci.yml, docs/brand, docs/dokka/styles and gradle.properties are unchanged and both version lines stay at 1.0.0-SNAPSHOT.",
-                "stages": [
-                  {
-                    "id": "site",
-                    "name": "The site's files",
-                    "state": "done",
-                    "rows": [
-                      "landing-page"
-                    ],
-                    "brief": "`website/` holds the landing page, the not-found page, the crawler files, the three assets and the maintainers' README.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "site-assets",
-                        "name": "Copy the stylesheet, script and favicon",
-                        "state": "done",
-                        "finished": "2026-12-23T04:29:03Z"
-                      },
-                      {
-                        "id": "site-pages",
-                        "name": "Write the landing page and the not-found page",
-                        "state": "done",
-                        "finished": "2026-12-23T04:29:42Z"
-                      },
-                      {
-                        "id": "site-crawlers",
-                        "name": "Write robots.txt and sitemap.xml",
-                        "state": "done",
-                        "finished": "2026-12-23T04:29:42Z"
-                      },
-                      {
-                        "id": "site-readme",
-                        "name": "Write website/README.md",
-                        "state": "done",
-                        "finished": "2026-12-23T04:29:42Z"
-                      }
-                    ],
-                    "started": "2026-12-23T04:28:01Z",
-                    "finished": "2026-12-23T04:29:59Z",
-                    "report": "website/ holds the landing page, the not-found page, robots.txt and sitemap.xml, the stylesheet, script and favicon copied from the organization's shared site template with this project's name on their first line, and the maintainers' README. Nothing runs at this stage."
-                  },
-                  {
-                    "id": "workflow",
-                    "name": "The Pages workflow",
-                    "state": "done",
-                    "rows": [
-                      "pages-workflow",
-                      "api-reference",
-                      "site-checks"
-                    ],
-                    "brief": "`pages.yml` builds the site and deploys it, and a gating test holds its permissions, concurrency, command, assembly and deploy job.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "workflow-yml",
-                        "name": "Write pages.yml",
-                        "state": "done",
-                        "finished": "2026-12-23T04:30:31Z"
-                      },
-                      {
-                        "id": "workflow-test",
-                        "name": "Write PagesWorkflowGatingTest",
-                        "state": "done",
-                        "finished": "2026-12-23T04:30:48Z"
-                      }
-                    ],
-                    "started": "2026-12-23T04:29:59Z",
-                    "finished": "2026-12-23T04:31:05Z",
-                    "report": ".github/workflows/pages.yml builds the aggregated API reference, assembles the site with the reference at /api/ and fails when the rendered reference is missing, and deploys it from a second job that alone holds the Pages permissions. PagesWorkflowGatingTest (9 tests) and WorkflowsGatingTest (13 tests) pass."
-                  },
-                  {
-                    "id": "checks",
-                    "name": "The site's checks and their wiring",
-                    "state": "done",
-                    "rows": [
-                      "site-checks"
-                    ],
-                    "brief": "`build-logic` has a nonfunctional set off `check`, the root's `nonfunctionalTest` reaches it, and the pages' links and accessibility are tested.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "checks-support",
-                        "name": "Write the support file",
-                        "state": "done",
-                        "finished": "2026-12-23T04:31:16Z"
-                      },
-                      {
-                        "id": "checks-wiring",
-                        "name": "Register the set, declare the inputs, add the root dependency",
-                        "state": "done",
-                        "finished": "2026-12-23T04:31:49Z"
-                      },
-                      {
-                        "id": "checks-links",
-                        "name": "Write ProjectSiteGatingTest",
-                        "state": "done",
-                        "finished": "2026-12-23T04:31:59Z"
-                      },
-                      {
-                        "id": "checks-accessibility",
-                        "name": "Write ProjectSiteAccessibilityNonFunctionalTest",
-                        "state": "done",
-                        "finished": "2026-12-23T04:32:00Z"
-                      },
-                      {
-                        "id": "checks-existing",
-                        "name": "Change the two existing tests and the support KDoc",
-                        "state": "done",
-                        "finished": "2026-12-23T04:32:42Z"
-                      }
-                    ],
-                    "started": "2026-12-23T04:31:05Z",
-                    "finished": "2026-12-23T04:34:16Z",
-                    "report": "build-logic has a nonfunctional test set, off check and not selected by test, that the root nonfunctionalTest reaches by a dependency; its inputs now include website/ and the four aggregate members' API dumps. The pages' links and accessibility are tested. build-logic's gating set (72 tests) and nonfunctional set (5 tests) pass."
-                  },
-                  {
-                    "id": "prose",
-                    "name": "The prose",
-                    "state": "done",
-                    "rows": [
-                      "prose"
-                    ],
-                    "brief": "The README, CONTRIBUTING and the CHANGELOG describe the site and its checks, and the one-word correction is made.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "readme",
-                        "name": "Write the README's part",
-                        "state": "done",
-                        "finished": "2026-12-23T04:34:54Z"
-                      },
-                      {
-                        "id": "contributing",
-                        "name": "Write CONTRIBUTING's part",
-                        "state": "done",
-                        "finished": "2026-12-23T04:35:49Z"
-                      },
-                      {
-                        "id": "changelog",
-                        "name": "Write the CHANGELOG entry",
-                        "state": "done",
-                        "finished": "2026-12-23T04:36:17Z"
-                      },
-                      {
-                        "id": "correction",
-                        "name": "Correct the word in the acceptance-tests records",
-                        "state": "done",
-                        "finished": "2026-12-23T04:36:32Z"
-                      }
-                    ],
-                    "started": "2026-12-23T04:34:16Z",
-                    "finished": "2026-12-23T04:36:42Z",
-                    "report": "The README has a section on the project site and notes in Building, Testing and Continuous integration; CONTRIBUTING names the Pages source with its command, accounts for build-logic's nonfunctional set and has a section on what a change to the site keeps; the root CHANGELOG has the entry under Unreleased, Added; the acceptance-tests records drop one stray word. Nothing runs at this stage."
-                  },
-                  {
-                    "id": "verification",
-                    "name": "Verification",
-                    "state": "done",
-                    "rows": [
-                      "api-reference",
-                      "site-checks"
-                    ],
-                    "brief": "The checks pass, the assembly makes the site from the rendered reference, the missing-output case fails in a scratch copy, and no setting was touched.",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "verify-gating",
-                        "name": "Run the gating and nonfunctional tests of build-logic",
-                        "state": "done",
-                        "finished": "2026-12-23T04:37:22Z"
-                      },
-                      {
-                        "id": "verify-check",
-                        "name": "Run build-logic's check",
-                        "state": "done",
-                        "finished": "2026-12-23T04:37:59Z"
-                      },
-                      {
-                        "id": "verify-dry-run",
-                        "name": "Show the root nonfunctionalTest reaching build-logic's",
-                        "state": "done",
-                        "finished": "2026-12-23T04:38:13Z"
-                      },
-                      {
-                        "id": "verify-assembly",
-                        "name": "Render the reference and run the assembly in a scratch copy",
-                        "state": "done",
-                        "finished": "2026-12-23T04:38:36Z"
-                      },
-                      {
-                        "id": "verify-failure",
-                        "name": "Run the missing-output case in a scratch copy",
-                        "state": "done",
-                        "finished": "2026-12-23T04:38:47Z"
-                      },
-                      {
-                        "id": "verify-harness",
-                        "name": "Run the harness's tests that copy the build script",
-                        "state": "done",
-                        "finished": "2026-12-23T04:54:33Z"
-                      },
-                      {
-                        "id": "verify-unchanged",
-                        "name": "Show the unchanged files and both version lines",
-                        "state": "done",
-                        "finished": "2026-12-23T04:54:43Z"
-                      }
-                    ],
-                    "started": "2026-12-23T04:36:42Z",
-                    "finished": "2026-12-23T04:54:54Z",
-                    "report": "build-logic's gating and nonfunctional sets pass (77 tests) and its check passes (204 tests); a dry run of the root nonfunctionalTest selects build-logic's beside the modules'; the aggregated reference renders and the workflow's assembly step, run in a scratch copy, builds the site with the reference under api/, and fails with its error and exit 1 when the rendered index is missing; test-harness's tests of the conventions that copy build-logic's script pass (31 integration, 11 nonfunctional); ci.yml, docs/brand, docs/dokka/styles and gradle.properties are unchanged and both version lines stay at 1.0.0-SNAPSHOT.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-23T04:57:27Z",
-                "ended": "2026-12-23T05:04:27Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-23T04:57:27Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-23",
-                    "at": "2026-12-23T05:04:27Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 10,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 8
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested: 10 findings, all on the tests (2 minor, 8 other), none on the code or the documentation. They touch one Row, the site's checks: several of them would let a broken page or workflow through. The 58 tests of the six classes that cover this change passed before the Correction, which closes the gaps and decides three further tests in the plan."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-23T13:17:47Z",
-                "ended": "2026-12-23T13:24:22Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "step-complete",
-                  "at": "2026-12-23T13:22:32Z"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-23",
-                    "at": "2026-12-23T13:24:22Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 0
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/13-project-site/949b5d33/tests/index.html",
-                    "note": "Changes requested: 2 minor findings, both on the tests, none on the code. They touch one Row, the site's checks: small gaps in the site's accessibility and security tests. The review ran 229 tests of `build-logic`: 225 passed, none failed, and the four of `PagesAssemblyIntegrationTest`, which run on Linux alone, were skipped. The Correction closes the two gaps, and Quality Review 3 follows."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-23T13:28:59Z",
-                "ended": "2026-12-23T13:32:56Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-23T13:28:59Z",
-                  "note": "Quality Review 3: running"
-                },
-                "detail": "Quality Review 3 running.",
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-23",
-                    "at": "2026-12-23T13:32:56Z",
-                    "findings": {
-                      "test": 1,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 0
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/13-project-site/dda89436/tests/index.html",
-                    "note": "Changes requested: 2 minor findings, one on the tests and one on the code. They touch one Row, the site's checks. The gap the run names is in the security test: a style import written with no space after `@import` passed its origin check. The review ran the two nonfunctional classes, and all 11 tests passed. The Correction closes the gap, and Quality Review 4 follows."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-23T13:33:53Z",
-                "ended": "2026-12-23T13:36:47Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-23T13:33:53Z",
-                  "note": "Quality Review 4: running"
-                },
-                "detail": "Quality Review 4 running.",
-                "qa": [
-                  {
-                    "pass": 4,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-23",
-                    "at": "2026-12-23T13:36:47Z",
-                    "findings": {
-                      "test": 0,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 0
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/13-project-site/f2745465/tests/index.html",
-                    "note": "Changes requested: 1 minor finding, on the code. It touches one Row, the site's checks: the security test's origin check did not read a style import whose quoted address starts with a space. The review's test report holds 231 tests of `build-logic`: 227 passed, none failed, and the four of `PagesAssemblyIntegrationTest`, which run on Linux alone, were skipped. The Correction closes the case and records the forms the check does not read, and Quality Review 5 follows."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-23T13:37:49Z",
-                "ended": "2026-12-23T13:40:48Z",
-                "endedBy": "qa-pass",
-                "to": "document",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-23T13:37:49Z",
-                  "note": "Quality Review 5: running"
-                },
-                "detail": "Quality Review 5 running.",
-                "qa": [
-                  {
-                    "pass": 5,
-                    "verdict": "approved",
-                    "date": "2026-12-23",
-                    "at": "2026-12-23T13:40:48Z",
-                    "findings": {
-                      "test": 0,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 0
-                    },
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/13-project-site/1279cb9b/tests/index.html"
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-23T05:04:27Z",
-                "ended": "2026-12-23T06:21:24Z",
-                "endedBy": "run-restarted",
-                "to": "remediation",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-23T06:15:45Z",
-                  "note": "1 of 3 stages done; the next current"
-                },
-                "detail": "The plan now adds a test that runs the assembly script, table tests for the site's readers and a check in the assembly that every module with a public API has its pages. A test of the page script and a crawl of the reference are left out, with the reasons recorded.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "id": "re-pass",
-                      "name": "Decide the further tests",
-                      "state": "done",
-                      "started": "2026-12-23T05:04:27Z",
-                      "finished": "2026-12-23T06:15:45Z",
-                      "report": "The plan now adds a test that runs the assembly script, table tests for the site's readers and a check in the assembly that every module with a public API has its pages. A test of the page script and a crawl of the reference are left out, with the reasons recorded."
-                    },
-                    {
-                      "id": "fixes",
-                      "name": "Close the gaps in the checks",
-                      "state": "current",
-                      "started": "2026-12-23T06:15:45Z",
-                      "rounds": [
-                        {
-                          "started": "2026-12-23T05:04:27Z",
-                          "finished": "2026-12-23T05:15:53Z",
-                          "report": "The gaps in the link, workflow, accessibility and security checks are closed, and each new assertion was shown to fail on the breakage it targets. The build logic's tests pass."
-                        }
-                      ],
-                      "reopened": "The plan now adds further tests of the site."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 2",
-                      "state": "todo"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-23",
-                    "at": "2026-12-23T05:04:27Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 10,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 8
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested: 10 findings, all on the tests (2 minor, 8 other), none on the code or the documentation. They touch one Row, the site's checks: several of them would let a broken page or workflow through. The 58 tests of the six classes that cover this change passed before the Correction, which closes the gaps and decides three further tests in the plan."
-                  }
-                ],
-                "outage": "The session was closed while the added tests were being built."
-              },
-              {
-                "since": "2026-12-23T12:54:43Z",
-                "ended": "2026-12-23T13:17:47Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-23T13:17:47Z",
-                  "note": "2 of 3 stages done; the next current"
-                },
-                "detail": "The further tests and the assembly's per-module check are built, and the build logic's checks pass. The test that runs the assembly script is skipped on Windows and first runs on the Linux CI job.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "id": "re-pass",
-                      "name": "Decide the further tests",
-                      "state": "done",
-                      "started": "2026-12-23T05:04:27Z",
-                      "finished": "2026-12-23T06:15:45Z",
-                      "report": "The plan now adds a test that runs the assembly script, table tests for the site's readers and a check in the assembly that every module with a public API has its pages. A test of the page script and a crawl of the reference are left out, with the reasons recorded."
-                    },
-                    {
-                      "id": "fixes",
-                      "name": "Close the gaps in the checks",
-                      "state": "done",
-                      "started": "2026-12-23T06:15:45Z",
-                      "rounds": [
-                        {
-                          "started": "2026-12-23T05:04:27Z",
-                          "finished": "2026-12-23T05:15:53Z",
-                          "report": "The gaps in the link, workflow, accessibility and security checks are closed, and each new assertion was shown to fail on the breakage it targets. The build logic's tests pass."
-                        }
-                      ],
-                      "reopened": "The plan now adds further tests of the site.",
-                      "finished": "2026-12-23T13:17:47Z",
-                      "report": "The further tests and the assembly's per-module check are built, and the build logic's checks pass. The test that runs the assembly script is skipped on Windows and first runs on the Linux CI job."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 2",
-                      "state": "current",
-                      "started": "2026-12-23T13:17:47Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-23",
-                    "at": "2026-12-23T05:04:27Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 10,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 8
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "Changes requested: 10 findings, all on the tests (2 minor, 8 other), none on the code or the documentation. They touch one Row, the site's checks: several of them would let a broken page or workflow through. The 58 tests of the six classes that cover this change passed before the Correction, which closes the gaps and decides three further tests in the plan."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-23T13:24:22Z",
-                "ended": "2026-12-23T13:28:59Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-23T13:28:59Z",
-                  "note": "1 of 2 stages done; the next current"
-                },
-                "detail": "The language check now matches the lang attribute alone, and the origin check also covers frames, embedded objects, a base address and addresses in styles. The build logic's checks pass.",
-                "remediation": {
-                  "pass": 2,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Tighten the two site checks",
-                      "state": "done",
-                      "started": "2026-12-23T13:24:22Z",
-                      "finished": "2026-12-23T13:28:59Z",
-                      "report": "The language check now matches the lang attribute alone, and the origin check also covers frames, embedded objects, a base address and addresses in styles. The build logic's checks pass."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 3",
-                      "state": "current",
-                      "started": "2026-12-23T13:28:59Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-23",
-                    "at": "2026-12-23T13:24:22Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 0
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/13-project-site/949b5d33/tests/index.html",
-                    "note": "Changes requested: 2 minor findings, both on the tests, none on the code. They touch one Row, the site's checks: small gaps in the site's accessibility and security tests. The review ran 229 tests of `build-logic`: 225 passed, none failed, and the four of `PagesAssemblyIntegrationTest`, which run on Linux alone, were skipped. The Correction closes the two gaps, and Quality Review 3 follows."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-23T13:32:56Z",
-                "ended": "2026-12-23T13:33:53Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-23T13:33:53Z",
-                  "note": "1 of 2 stages done; the next current"
-                },
-                "detail": "A style import written with no space is now caught by the origin check.",
-                "remediation": {
-                  "pass": 3,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Close the import gap",
-                      "state": "done",
-                      "started": "2026-12-23T13:32:56Z",
-                      "finished": "2026-12-23T13:33:53Z",
-                      "report": "A style import written with no space is now caught by the origin check."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 4",
-                      "state": "current",
-                      "started": "2026-12-23T13:33:53Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-23",
-                    "at": "2026-12-23T13:32:56Z",
-                    "findings": {
-                      "test": 1,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 0
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/13-project-site/dda89436/tests/index.html",
-                    "note": "Changes requested: 2 minor findings, one on the tests and one on the code. They touch one Row, the site's checks. The gap the run names is in the security test: a style import written with no space after `@import` passed its origin check. The review ran the two nonfunctional classes, and all 11 tests passed. The Correction closes the gap, and Quality Review 4 follows."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-23T13:36:47Z",
-                "ended": "2026-12-23T13:37:49Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-23T13:37:49Z",
-                  "note": "1 of 2 stages done; the next current"
-                },
-                "detail": "An import address starting with a space is now caught, and the forms the check does not read are recorded as a known limit.",
-                "remediation": {
-                  "pass": 4,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Close the last import case",
-                      "state": "done",
-                      "started": "2026-12-23T13:36:47Z",
-                      "finished": "2026-12-23T13:37:49Z",
-                      "report": "An import address starting with a space is now caught, and the forms the check does not read are recorded as a known limit."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 5",
-                      "state": "current",
-                      "started": "2026-12-23T13:37:49Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 4,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-23",
-                    "at": "2026-12-23T13:36:47Z",
-                    "findings": {
-                      "test": 0,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 0
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/13-project-site/f2745465/tests/index.html",
-                    "note": "Changes requested: 1 minor finding, on the code. It touches one Row, the site's checks: the security test's origin check did not read a style import whose quoted address starts with a space. The review's test report holds 231 tests of `build-logic`: 227 passed, none failed, and the four of `PagesAssemblyIntegrationTest`, which run on Linux alone, were skipped. The Correction closes the case and records the forms the check does not read, and Quality Review 5 follows."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "landing-page": "The landing page",
-            "pages-workflow": "The Pages workflow",
-            "api-reference": "The API reference at `/api/`",
-            "site-checks": "The site's checks",
-            "prose": "The README, the CHANGELOG and CONTRIBUTING"
-          },
-          "recon": {
-            "research": {
-              "reconstructed": true,
-              "ended": "2026-12-23",
-              "trail": [
-                {
-                  "date": "2026-12-23",
-                  "label": "Nothing to research; the plan next"
-                }
-              ],
-              "milestones": [
-                {
-                  "date": "2026-12-23",
-                  "label": "Gap from the parent's research",
-                  "ref": "../research/README.md",
-                  "note": "The parent's research on the sibling libraries' sites and workflows and its design of the site, checked against the code at the baseline: there is no `website/` and no `pages.yml`, the CI job that renders the API reference keeps nothing of it, and GitHub has no Pages site for the repository."
-                }
-              ]
-            }
-          }
-        },
         "tests": {
           "updated": "2026-12-23T13:40:48Z",
           "added": [
@@ -17785,15 +16434,41 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "from": "2026-12-23T13:37:49Z",
               "to": "2026-12-23T13:40:48Z",
               "ms": 179000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-23T13:40:48Z",
+              "to": "2026-12-23T15:31:31Z",
+              "ms": 6643000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-23T15:31:31Z",
+              "to": "2026-12-23T15:32:11Z",
+              "ms": 40000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-23T15:32:11Z",
+              "to": "2026-12-23T15:47:08Z",
+              "ms": 897000
             }
           ],
-          "activeMs": 13841000,
+          "activeMs": 21421000,
           "untimed": 1,
           "rows": 6,
           "asBuilt": {
             "amended": 4,
-            "as-planned": 1,
-            "pending": 1
+            "as-planned": 2
           },
           "qa": [
             {
@@ -17849,7 +16524,36 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             }
           ],
           "sized": "2026-12-23T03:14:15Z",
-          "merged": null
+          "merged": "2026-12-23T15:47:08Z"
+        },
+        "dump": {
+          "merge": "fe0c1e2",
+          "dumps": 4,
+          "changed": false,
+          "lines": [
+            92,
+            92
+          ],
+          "classes": [
+            16,
+            16
+          ],
+          "members": [
+            44,
+            44
+          ],
+          "added": {
+            "classes": 0,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 53,
+          "merge": "fe0c1e2985430c55d510eed66e459789cec75e05"
         }
       },
       "gap": {
@@ -17929,8 +16633,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "link": "architecture.md#611-the-project-site-website-docsbrand-docsdokkastyles-githubworkflowspagesyml"
       },
       "asBuilt": {
-        "state": "complete",
-        "summary": "#13's run: the review approved; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #53 as `fe0c1e2`: the landing page in `website/` and the Pages workflow, which serves it with the API reference at `/api/`, with nothing published to Maven Central. The deploy job alone holds the deploy permissions, and the build fails when the reference, or the pages of a module with public API, are missing. The site's links, accessibility basics, scripts' and styles' origin and assembly script are tested in `build-logic`, which gains an integration and a nonfunctional set. The site is not live yet: the Pages source was not set at the merge, so the first deployment failed, and it stays a setting to apply by hand. The page's pre-release status is left to #14.",
+        "changes": [
+          {
+            "what": "The workflow also fails when a module whose API dump lists a declaration has no pages in the reference, where the design checks the aggregated output alone.",
+            "why": "A reference without a module's pages would have been published, with the landing page's link to that module dead.",
+            "when": "#13 landing",
+            "link": "architecture.md#611-the-project-site-website-docsbrand-docsdokkastyles-githubworkflowspagesyml"
+          },
+          {
+            "what": "The root `integrationTest` and `nonfunctionalTest` also run `build-logic`'s two new sets, which start no nested build, where the design has every test of those sets start one.",
+            "why": "The site's checks belong to `build-logic`, and a task name given at the root selects no task of an included build; the design's sections carry a dated correction.",
+            "when": "#13 landing",
+            "link": "architecture.md#5-the-repositorys-layout"
+          }
+        ]
       }
     },
     {
@@ -18645,8 +17363,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       {
         "unit": "project-site",
-        "basis": "plan",
-        "summary": "The repository gets a public website and publishes no artifact: a landing page at `/` and the API reference at `/api/`, live from the first deployment after the Pages source is set by hand. A library that uses the framework sees no difference. In the repository, `build-logic` gains a nonfunctional test set and each push to `main` runs a second workflow. The first release replaces the page's pre-release status, in five elements.",
+        "basis": "as-built",
+        "summary": "The repository gets a public website and publishes no artifact: a landing page at `/` and the API reference at `/api/`, live from the first deployment after the Pages source is set by hand. It was not set at the merge, so nothing is published yet. A library that uses the framework sees no difference. In the repository, `build-logic` gains an integration and a nonfunctional test set and each push to `main` runs a second workflow. The first release replaces the page's pre-release status, in five elements.",
         "release": {
           "bump": "none",
           "version": null,
@@ -18654,7 +17372,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         "source": "13-project-site/consequences.md",
         "link": "13-project-site/consequences.md#1-published-artifacts",
-        "changes": []
+        "changes": [
+          {
+            "what": "`build-logic` gains an integration set beside the nonfunctional one, and `./gradlew integrationTest` and its CI job run it, where the plan had the nonfunctional set alone.",
+            "why": "A test that runs the workflow's assembly script was added after the first review.",
+            "when": "#13 landing",
+            "ref": "13-project-site/consequences.md#2-blast-radius-in-this-repository"
+          },
+          {
+            "what": "The site's copy of the shared assets has a rule for narrow screens and comments of its own, which a later change to the template has to keep.",
+            "why": "The repository's long name pushed the menu button off a phone's screen, and the script's comments document it.",
+            "when": "#13 landing",
+            "ref": "13-project-site/consequences.md#3-adoption"
+          }
+        ]
       }
     ],
     "changes": [
@@ -18807,6 +17538,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "none": true,
         "why": "It publishes nothing and changes no entry of the initiative's impact: the four framework modules publish the same files as before, and its tests hold them to what the design says of them.",
         "ref": "12-acceptance-tests/consequences.md#1-published-artifacts"
+      },
+      {
+        "unit": "project-site",
+        "when": "#13 landing",
+        "none": true,
+        "why": "It publishes no artifact and changes no entry of the initiative's impact: the five modules, their API and what a library's move needs stay as they were.",
+        "ref": "13-project-site/consequences.md#1-published-artifacts"
       }
     ]
   },

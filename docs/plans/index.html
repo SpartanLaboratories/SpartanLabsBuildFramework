@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-23T15:01:23Z",
+  "generated": "2026-12-23T17:45:59Z",
   "asOf": "2026-12-23",
   "tree": {
     "ref": "main",
-    "sha": "c53cc63"
+    "sha": "cb440fb"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -758,9 +758,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "10 of 12 units landed; #13 complete, awaiting its landing; #14 up next.",
+      "detail": "11 of 12 units landed; #14 up next.",
       "since": "2026-12-06T23:41:43Z",
-      "updated": "2026-12-23T13:40:48Z",
+      "updated": "2026-12-23T15:48:03Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -768,33 +768,23 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 10,
+        "landed": 11,
         "total": 12
       },
       "active": false,
       "chain": {
         "total": 12,
-        "landed": 10,
+        "landed": 11,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
         "planned": false,
         "done": false,
-        "current": [
-          {
-            "issue": 13,
-            "slug": "project-site",
-            "step": "document"
-          }
-        ],
+        "current": [],
         "next": {
           "issue": 14,
           "slug": "first-release",
-          "blockedBy": [
-            {
-              "issue": 13
-            }
-          ]
+          "blockedBy": []
         },
         "units": [
           {
@@ -861,7 +851,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "n": 11,
             "issue": 13,
             "name": "The project site",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 12,
@@ -1538,7 +1528,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 13,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-23T15:47:09Z",
           "hold": "enables"
         }
       ],
@@ -1738,7 +1730,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 13,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-23T15:47:09Z",
           "hold": "enables"
         },
         {
@@ -4349,7 +4343,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     {
       "issue": 13,
       "title": "The project site",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 1,
       "waitsOn": [
@@ -4374,17 +4369,17 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 14,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-jvm-build-framework/13-project-site/dashboard.html",
       "folder": "1-jvm-build-framework/13-project-site/",
-      "branch": "feat/issue-13-project-site",
+      "branch": null,
       "system": "project-site",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-23T13:40:48Z",
-      "updated": "2026-12-23T15:01:14Z",
+      "step": "landed",
+      "detail": "Landed in PR #53.",
+      "since": "2026-12-23T15:54:20Z",
+      "updated": "2026-12-23T15:54:20Z",
       "qa": [
         {
           "pass": 1,
@@ -4475,15 +4470,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "complete",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 53,
+        "merge": "fe0c1e2985430c55d510eed66e459789cec75e05",
+        "version": null,
+        "date": "2026-12-23"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Project site",
       "run": {
         "visits": [
@@ -4630,15 +4630,41 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "from": "2026-12-23T13:37:49Z",
             "to": "2026-12-23T13:40:48Z",
             "ms": 179000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-23T13:40:48Z",
+            "to": "2026-12-23T15:31:31Z",
+            "ms": 6643000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-23T15:31:31Z",
+            "to": "2026-12-23T15:32:11Z",
+            "ms": 40000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-23T15:32:11Z",
+            "to": "2026-12-23T15:47:08Z",
+            "ms": 897000
           }
         ],
-        "activeMs": 13841000,
+        "activeMs": 21421000,
         "untimed": 1,
         "rows": 6,
         "asBuilt": {
           "amended": 4,
-          "as-planned": 1,
-          "pending": 1
+          "as-planned": 2
         },
         "qa": [
           {
@@ -4694,7 +4720,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-23T03:14:15Z",
-        "merged": null
+        "merged": "2026-12-23T15:47:08Z"
       },
       "group": "1",
       "order": 11
@@ -4708,8 +4734,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "waitsOn": [
         {
           "issue": 13,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-23T15:47:09Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -4859,15 +4887,120 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "reconciliation": null,
       "active": false,
       "next": true,
-      "blockedBy": [
-        {
-          "issue": 13
-        }
-      ],
+      "blockedBy": [],
       "systemName": "Repository build",
       "run": null,
       "group": "1",
       "order": 12
+    },
+    {
+      "issue": 33,
+      "title": "The framework's own POMs state a git:// address that GitHub no longer serves",
+      "state": "OPEN",
+      "created": "2026-12-14",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": "1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/dashboard.html",
+      "folder": "1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/",
+      "branch": "fix/issue-33-pom-scm-and-licence",
+      "system": "repository-build",
+      "step": "document",
+      "detail": "Document: 5 of 7 stages done; State boards current.",
+      "since": "2026-12-23T17:17:32Z",
+      "updated": "2026-12-23T17:43:18Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "approved",
+          "date": "2026-12-23",
+          "at": "2026-12-23T17:17:32Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/ca070e8d/tests/index.html"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": 3,
+      "landed": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "Repository build",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-23T16:48:18Z",
+            "to": "2026-12-23T17:10:59Z",
+            "ms": 1361000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-23T17:10:59Z",
+            "to": "2026-12-23T17:12:07Z",
+            "ms": 68000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-23T17:12:07Z",
+            "to": "2026-12-23T17:13:12Z",
+            "ms": 65000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 50,
+            "from": "2026-12-23T17:13:12Z",
+            "to": "2026-12-23T17:17:32Z",
+            "ms": 260000
+          }
+        ],
+        "activeMs": 1754000,
+        "untimed": 1,
+        "rows": 6,
+        "asBuilt": {
+          "as-planned": 3,
+          "pending": 3
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "approved",
+            "at": "2026-12-23T17:17:32Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-23T16:48:18Z",
+        "merged": null
+      },
+      "group": "other",
+      "order": 0
     },
     {
       "issue": 40,
@@ -5004,7 +5137,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "merged": "2026-12-20T20:44:14Z"
       },
       "group": "other",
-      "order": 0
+      "order": 1
     },
     {
       "issue": 42,
@@ -5156,7 +5289,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "merged": "2026-12-20T18:16:29Z"
       },
       "group": "other",
-      "order": 1
+      "order": 2
     }
   ],
   "roadmap": [
@@ -5229,7 +5362,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 13,
           "title": "The project site",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 14,

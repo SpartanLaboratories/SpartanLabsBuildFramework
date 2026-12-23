@@ -101,3 +101,6 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   machine holds (#32): the tests' publications were signed with the developer's own key at a snapshot version and failed
   without one at a release version. A publication anywhere else, to Maven local or Maven Central, is signed as before,
   its copies in the `test` repository included when both are in one build.
+- The POMs of the framework's own modules and plugin markers state an SCM connection over `https`, where they stated a
+  `git://` address that GitHub no longer serves, and the licence as `Apache-2.0`, with the `https` address of its text
+  and `repo` as its distribution (#33).

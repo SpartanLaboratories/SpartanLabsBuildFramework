@@ -231,7 +231,7 @@ unit closes or makes no longer current.
 | JavaScript and Wasm targets, and the check module retired once `markers-core` has a JavaScript target | [#20][i20] | The markers for shared code, and GeneralTools' copy replaceable |
 | Each library's move to the markers: KotlinBottools, MyGameTools, GeneralTools | Each library's own issue, after the first release (the parent's F7) | One `@SupportedExtension` for the organization |
 | Nested builds that do not depend on Maven Central answering each of them | [#46][i46] | The consumer proof and the other nested builds clear of HTTP 429 |
-| The POMs' `git://` address and a release on upload through a Gradle property, in the markers' publication as in the others' | [#33][i33] and [#36][i36] | The markers' POMs and upload fixed with the other modules' |
+| The POMs' `git://` address and a release on upload through a Gradle property, in the markers' publication as in the others' | [#33][i33] and [#36][i36] | The markers' POMs and upload fixed with the other modules'. **Closed** for the address by [#33][i33] ([`../3-repository-build/33-pom-scm-and-licence/final-implementation.md`](../3-repository-build/33-pom-scm-and-licence/final-implementation.md)); the upload stays [#36][i36]'s |
 | The markers' first release at `1.0.0`, signed, with the sections of both changelogs | [#14][i14] | Coordinates a library can depend on |
 
 Each follow-up of [`plan.md`](plan.md#13-sequencing-and-follow-ups) section 13 is a row above, and none is closed by
