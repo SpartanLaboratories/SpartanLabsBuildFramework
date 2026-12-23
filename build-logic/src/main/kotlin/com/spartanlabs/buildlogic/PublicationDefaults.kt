@@ -32,9 +32,10 @@ fun MavenPom.organizationDefaults() {
     inceptionYear.set("2026")
     licenses {
         license {
-            name.set("The Apache License, Version 2.0")
-            url.set("http://www.apache.org/licenses/LICENSE-2.0.txt")
-            distribution.set("http://www.apache.org/licenses/LICENSE-2.0.txt")
+            name.set("Apache-2.0")
+            url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
+            // Maven's word for a project that may be downloaded from a Maven repository.
+            distribution.set("repo")
         }
     }
     developers {
@@ -45,8 +46,8 @@ fun MavenPom.organizationDefaults() {
         }
     }
     scm {
-        url.set("${RepositoryBuild.REPOSITORY_URL}/")
-        connection.set("scm:git:git://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git")
+        url.set(RepositoryBuild.REPOSITORY_URL)
+        connection.set("scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git")
         developerConnection.set("scm:git:ssh://git@github.com/SpartanLaboratories/SpartanLabsBuildFramework.git")
     }
 }

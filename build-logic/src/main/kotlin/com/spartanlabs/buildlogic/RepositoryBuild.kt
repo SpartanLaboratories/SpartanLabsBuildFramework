@@ -61,8 +61,8 @@ object RepositoryBuild {
     const val TEST_REPOSITORY_NAME: String = "test"
 
     /**
-     * The repository's address on GitHub: the POM's URL, and the base of its SCM URL and of Dokka's source links. The
-     * POM's two SCM connection strings are written out in [organizationDefaults] and do not follow this constant.
+     * The repository's address on GitHub: the POM's URL and its SCM URL, and the base of Dokka's source links. The POM's
+     * two SCM connection strings are written out in [organizationDefaults] and do not follow this constant.
      */
     const val REPOSITORY_URL: String = "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework"
 

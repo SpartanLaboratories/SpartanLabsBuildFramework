@@ -52,14 +52,14 @@ internal fun Project.assertOrganizationPom(publication: String, message: String 
     val expected = listOf(
         "url" to "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
         "inceptionYear" to "2026",
-        "licenses/license/name" to "The Apache License, Version 2.0",
-        "licenses/license/url" to "http://www.apache.org/licenses/LICENSE-2.0.txt",
-        "licenses/license/distribution" to "http://www.apache.org/licenses/LICENSE-2.0.txt",
+        "licenses/license/name" to "Apache-2.0",
+        "licenses/license/url" to "https://www.apache.org/licenses/LICENSE-2.0.txt",
+        "licenses/license/distribution" to "repo",
         "developers/developer/id" to "SpaSinghOut",
         "developers/developer/name" to "Spartak Singh",
         "developers/developer/url" to "https://github.com/SpaSinghOut",
-        "scm/url" to "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/",
-        "scm/connection" to "scm:git:git://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git",
+        "scm/url" to "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
+        "scm/connection" to "scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git",
         "scm/developerConnection" to "scm:git:ssh://git@github.com/SpartanLaboratories/SpartanLabsBuildFramework.git",
     )
     val entries = setOf("url", "inceptionYear", "licenses", "developers", "scm")
