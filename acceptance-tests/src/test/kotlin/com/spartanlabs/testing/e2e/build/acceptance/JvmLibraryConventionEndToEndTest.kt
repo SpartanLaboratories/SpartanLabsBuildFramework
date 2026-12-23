@@ -44,12 +44,19 @@ class JvmLibraryConventionEndToEndTest {
         val settings = SampleProject.settings(
             source,
             "convention",
-            pluginManagementStatements = listOf("includeBuild(\"build-logic\")"),
+            pluginManagementStatements = listOf(
+                //language=kotlin
+                "includeBuild(\"build-logic\")",
+            ),
         )
         workspace.write(
             SampleProject.EMPTY
                 .withFile(SampleProject.SETTINGS_FILE, settings)
-                .withFile(SampleProject.BUILD_SCRIPT_FILE, "plugins { id(\"library-convention\") }\n")
+                .withFile(
+                    SampleProject.BUILD_SCRIPT_FILE,
+                    //language=kotlin
+                    "plugins { id(\"library-convention\") }\n",
+                )
                 .withFile(SampleProject.GRADLE_PROPERTIES_FILE, SampleProject.GRADLE_PROPERTIES)
                 .withBuildLogic(source, JVM_LIBRARY_ID, convention)
                 .withFile("src/main/kotlin/sample/convention/Named.kt", DECLARATION),
@@ -74,6 +81,7 @@ class JvmLibraryConventionEndToEndTest {
 
     private companion object {
         const val JVM_LIBRARY_ID = "io.github.spartanlaboratories.build.jvm-library"
+        // The class-file major version of Java 17: the release number plus 44.
         const val JAVA_17_MAJOR = 61
 
         //language=kotlin

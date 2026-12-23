@@ -288,6 +288,7 @@ class PluginModuleFilesEndToEndTest {
     private companion object {
         const val GROUP = AcceptanceRepositories.GROUP
         const val JAVA_17 = 17
+        // The class-file major version of Java 17: the release number plus 44.
         const val JAVA_17_MAJOR = 61
         const val API = "apiElements"
         const val RUNTIME = "runtimeElements"

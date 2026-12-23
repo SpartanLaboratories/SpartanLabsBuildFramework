@@ -9,10 +9,14 @@ import com.spartanlabs.testing.support.build.SampleProject
 /**
  * Returns a copy of this sample with the build `build-logic` beside its own files: a `kotlin-dsl` build whose one
  * dependency is the marker of [pluginId], and whose one precompiled script plugin, `library-convention`, is
- * [convention]. The sample's own settings include the build, with `includeBuild("build-logic")` in `pluginManagement`.
+ * [convention]. Only that build's three files are added: its settings, its build script and the script plugin.
+ *
+ * Precondition: the sample's own settings include the build, with `includeBuild("build-logic")` in `pluginManagement`.
+ * This function neither adds that statement nor checks for it, and the copy keeps the sample's settings as they are.
  * This sample is unchanged.
  *
- * @param source the plugin source the marker is resolved from, at its version.
+ * @param source the plugin source the marker is resolved from, at its version; it also supplies the repositories
+ * written into the settings of `build-logic`.
  * @param pluginId the id of the plugin whose marker the build depends on.
  * @param convention the full text of the script plugin.
  * @return the new sample.

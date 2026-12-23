@@ -64,7 +64,10 @@ class LibraryConventionEndToEndTest {
         val settings = SampleProject.settings(
             source,
             "convention",
-            pluginManagementStatements = listOf("includeBuild(\"build-logic\")"),
+            pluginManagementStatements = listOf(
+                //language=kotlin
+                "includeBuild(\"build-logic\")",
+            ),
             dependencyResolutionStatements = listOf(LibrarySample.catalogStatement()),
         )
         workspace.write(
