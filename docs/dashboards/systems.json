@@ -1,6 +1,6 @@
 {
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "systems": [
     {
       "slug": "spartanlabsbuildframework",
@@ -8,13 +8,13 @@
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "The organization's build logic for JVM libraries: its own build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks, and the organization's markers are built, none published yet; the acceptance tests and the project site are planned.",
+      "function": "The organization's build logic for JVM libraries: its own build, the version catalog, the test harness, continuous integration, the acceptance tests, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks, and the organization's markers are built, none published yet; the project site is planned.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"},
-      "lastAmended": {"issue": 11, "sha": "787c617"},
+      "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "5722716", "date": "2026-12-23T00:24:27Z"},
+      "lastAmended": {"issue": 12, "sha": "5722716"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -46,7 +46,7 @@
       "c4": {
         "workspace.dsl": "repo.rb",
         "repository-build/workspace.dsl": "repo.rb"
-      }, "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"}, "lastAmended": {"issue": 11, "sha": "787c617"}
+      }, "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "5722716", "date": "2026-12-23T00:24:27Z"}, "lastAmended": {"issue": 12, "sha": "5722716"}
     },
     {
       "slug": "version-catalog",
@@ -71,7 +71,7 @@
       "c4": {
         "workspace.dsl": "repo.cat",
         "version-catalog/workspace.dsl": "repo.cat"
-      }, "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"}, "lastAmended": {"issue": 10, "sha": "68da37c"}
+      }, "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "5722716", "date": "2026-12-23T00:24:27Z"}, "lastAmended": {"issue": 12, "sha": "5722716"}
     },
     {
       "slug": "base-plugin",
@@ -250,16 +250,16 @@
       "c4": {
         "workspace.dsl": "repo.th",
         "test-harness/workspace.dsl": "repo.th"
-      }, "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"}, "lastAmended": {"issue": 11, "sha": "787c617"}
+      }, "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "5722716", "date": "2026-12-23T00:24:27Z"}, "lastAmended": {"issue": 12, "sha": "5722716"}
     },
     {
       "slug": "acceptance-tests",
       "name": "Acceptance tests",
       "kind": "system",
       "parent": null,
-      "status": "planned",
+      "status": "built",
       "visibility": "internal-repo",
-      "function": "Proves the framework as a library consumes it, from published files alone; unpublished.",
+      "function": "Proves the framework as a library consumes it, from the files its modules publish: nested builds of sample libraries that import the catalog and apply the plugins from file repositories, and tests that read the published files themselves; unpublished.",
       "paths": [
         "acceptance-tests/"
       ],
@@ -267,9 +267,12 @@
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
       },
+      "board": "acceptance-tests/index.html",
+      "dsl": "acceptance-tests/workspace.dsl",
       "c4": {
-        "workspace.dsl": "repo.at"
-      }
+        "workspace.dsl": "repo.at",
+        "acceptance-tests/workspace.dsl": "repo.at"
+      }, "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "5722716", "date": "2026-12-23T00:24:27Z"}, "lastAmended": {"issue": 12, "sha": "5722716"}
     },
     {
       "slug": "continuous-integration",

@@ -376,7 +376,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 10,
       "top": "Continuous integration",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/continuous-integration/index.html"
     },
     {
       "slug": "repository-build",
@@ -384,7 +384,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 1,
       "top": "Repository build",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/repository-build/index.html"
     }
   ],
   "wip": {
@@ -1567,7 +1567,11 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "links": {
     "workBoard": "../index.html",
-    "repoBoard": "../../dashboards/index.html"
+    "repoBoard": "../../dashboards/index.html",
+    "boards": {
+      "continuous-integration": "../../dashboards/continuous-integration/index.html",
+      "repository-build": "../../dashboards/repository-build/index.html"
+    }
   }
 }
 );

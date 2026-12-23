@@ -769,7 +769,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 4,
       "top": "JVM library plugin",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/jvm-library-plugin/index.html"
     },
     {
       "slug": "base-plugin",
@@ -777,7 +777,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 3,
       "top": "Base plugin",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/base-plugin/index.html"
     },
     {
       "slug": "repository-build",
@@ -785,7 +785,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 1,
       "top": "Repository build",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/repository-build/index.html"
     }
   ],
   "wip": {
@@ -4893,7 +4893,12 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "links": {
     "workBoard": "../../index.html",
-    "repoBoard": "../../../dashboards/index.html"
+    "repoBoard": "../../../dashboards/index.html",
+    "boards": {
+      "jvm-library-plugin": "../../../dashboards/jvm-library-plugin/index.html",
+      "base-plugin": "../../../dashboards/base-plugin/index.html",
+      "repository-build": "../../../dashboards/repository-build/index.html"
+    }
   }
 }
 );

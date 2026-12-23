@@ -381,7 +381,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 5,
       "top": "Publishing plugin",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/publishing-plugin/index.html"
     }
   ],
   "wip": {
@@ -1433,7 +1433,10 @@ window.dashboardLive&&window.dashboardLive("plan",
   "notes": {},
   "links": {
     "workBoard": "../index.html",
-    "repoBoard": "../../dashboards/index.html"
+    "repoBoard": "../../dashboards/index.html",
+    "boards": {
+      "publishing-plugin": "../../dashboards/publishing-plugin/index.html"
+    }
   }
 }
 );

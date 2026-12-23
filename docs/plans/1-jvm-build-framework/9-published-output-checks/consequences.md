@@ -187,11 +187,11 @@ that concern it:
 |---|---|---|
 | The release tag passed by the organization's release process in `spartanBuild.releaseTag`, each module's tag to an invocation of that module alone where the modules carry their own versions | The organization's rules (the release process), before the first library moves, beside the parent's [section 5](../consequences.md#5-the-organizations-rules-and-documents) rows | A release's tag compared with each module's published version. Until then a tag is compared only where a library's own workflow passes it |
 | KotlinBottools' release workflow passing `-PspartanBuild.releaseTag` (`.github/workflows/release.yml:41`) | KotlinBottools' move (F7) | The check of its tag it has today, under the framework's name |
-| The checks taken from a repository: Groovy's JSON at run time, and `check` and a publication of a sample library with the published plugin | [#12][i12] | The plan's A1 settled, and the checks under test as a library meets them |
+| The checks taken from a repository: Groovy's JSON at run time, and `check` and a publication of a sample library with the published plugin | [#12][i12] | The plan's A1 settled, and the checks under test as a library meets them. **Closed** by [#12][i12]: `check` of a library in `LibraryConventionsEndToEndTest` and its publication in `LibraryReleaseEndToEndTest`, with the plugin from a file repository, where A1 holds ([`../12-acceptance-tests/consequences.md`](../12-acceptance-tests/consequences.md#9-the-plans-assumptions), section 9) |
 | The names this unit adds (`loggingBackend`, `releaseMetadata`, `umbrellaJars` and their settings, the five task names and `spartanBuild.releaseTag`), looked at once more with the block `checks` | [#14][i14], before the names freeze | Names a library keeps from the first release on |
 | A second kind of the module-kind seam, for a multiplatform module | [#15][i15] | The checks for a multiplatform library, from the one publishing plugin |
 | Each library onto the checks: KotlinBottools' checks with its pins and umbrella, MyGameTools' umbrella guards, and WebTools' Java-floor check for its JVM modules (section 3) | Each library's own issue (F7) | One copy of each check, the framework's |
-| The first-run time of the sets that start nested builds, measured again with this unit's tests, in the README's section on testing and in CONTRIBUTING | [#12][i12], with the plugin-test job's time of every module's sets | A stated time that holds for the sets as they are (section 8) |
+| The first-run time of the sets that start nested builds, measured again with this unit's tests, in the README's section on testing and in CONTRIBUTING | [#12][i12], with the plugin-test job's time of every module's sets | A stated time that holds for the sets as they are (section 8). **Closed** by [#12][i12]: measured again from an empty TestKit home with every module's sets, the README and `CONTRIBUTING.md` say about thirteen minutes and about 1.5 GB ([`../12-acceptance-tests/final-implementation.md`](../12-acceptance-tests/final-implementation.md#verification)); the plugin-test job's time is read on the first run of [#12][i12]'s pull request ([`../12-acceptance-tests/consequences.md`](../12-acceptance-tests/consequences.md#9-the-plans-assumptions), section 9) |
 
 Each follow-up of [`plan.md`](plan.md#13-sequencing-and-follow-ups) section 13 is a row above, but the open issues #32
 to #39, which section 5 takes up. Its measured time in the README and CONTRIBUTING is the last row: the build measured
@@ -209,7 +209,9 @@ What the build leaves open. What the design leaves out on purpose is in the plan
   minutes for the sets that start nested builds, from an empty TestKit home, as [#8][i8] measured them. On a warm
   TestKit home this unit's tests make `build-publishing`'s set run about four minutes longer
   ([`final-implementation.md`](final-implementation.md#verification)), and the first run was not measured again. It is
-  measured with every module's sets in [#12][i12] (section 7).
+  measured with every module's sets in [#12][i12] (section 7). **Closed** by [#12][i12]: the README and
+  `CONTRIBUTING.md` give about thirteen minutes, from its measure with every module's sets
+  ([`../12-acceptance-tests/final-implementation.md`](../12-acceptance-tests/final-implementation.md#verification))
 - **No test uploads to Maven Central.** The dry runs show every upload task after `verifyReleasableMetadata`, and the
   upload at the end of the build does not run after a failure ([`plan.md`](plan.md#2-current-state) section 2). An
   upload with the check before it first runs at [#14][i14]'s first release
@@ -221,7 +223,7 @@ The seven assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and their
 
 | Assumption | Outcome |
 |---|---|
-| A1: Groovy's JSON is visible to the plugin at run time | Holds where the nested builds take the plugin from the injected class path: the checks that read module metadata pass and fail there as their tests say. From a file repository it is [#12][i12]'s (section 7) |
+| A1: Groovy's JSON is visible to the plugin at run time | Holds where the nested builds take the plugin from the injected class path: the checks that read module metadata pass and fail there as their tests say. From a file repository it is [#12][i12]'s (section 7). **Holds** there, in [#12][i12]'s tests ([`../12-acceptance-tests/consequences.md`](../12-acceptance-tests/consequences.md#9-the-plans-assumptions), section 9) |
 | A2: a lazy lookup finds the task or publication the script's end creates | Holds: in the nested builds the floor and release-metadata checks read the module metadata of the publication `maven`, which the plugin makes after the script; `ChecksRegistrationComponentTest`, and `BuildFeaturesIntegrationTest` with the configuration cache and isolated projects |
 | A3: the release tag is no configuration-cache input | Holds: `ConfigurationCacheReuseIntegrationTest`, `a build with another tag reuses the cache, and the check sees the tag` |
 | A4: the `onlyIf` spec that captures a provider is stored in the configuration cache | Holds: the nested builds that skip a check run with the configuration cache on, in `LoggingBackendCheckIntegrationTest`, `UmbrellaJarsIntegrationTest` and `ChecksWiringIntegrationTest` |

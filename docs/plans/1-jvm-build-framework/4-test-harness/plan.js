@@ -742,7 +742,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 8,
       "top": "Test harness",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/test-harness/index.html"
     },
     {
       "slug": "repository-build",
@@ -750,7 +750,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 1,
       "top": "Repository build",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/repository-build/index.html"
     }
   ],
   "wip": {
@@ -7936,7 +7936,11 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "links": {
     "workBoard": "../../index.html",
-    "repoBoard": "../../../dashboards/index.html"
+    "repoBoard": "../../../dashboards/index.html",
+    "boards": {
+      "test-harness": "../../../dashboards/test-harness/index.html",
+      "repository-build": "../../../dashboards/repository-build/index.html"
+    }
   }
 }
 );

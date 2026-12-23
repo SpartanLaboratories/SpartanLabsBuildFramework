@@ -633,7 +633,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 2,
       "top": "Version catalog",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/version-catalog/index.html"
     },
     {
       "slug": "repository-build",
@@ -641,7 +641,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 1,
       "top": "Repository build",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/repository-build/index.html"
     }
   ],
   "wip": {
@@ -3465,7 +3465,11 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "links": {
     "workBoard": "../../index.html",
-    "repoBoard": "../../../dashboards/index.html"
+    "repoBoard": "../../../dashboards/index.html",
+    "boards": {
+      "version-catalog": "../../../dashboards/version-catalog/index.html",
+      "repository-build": "../../../dashboards/repository-build/index.html"
+    }
   }
 }
 );

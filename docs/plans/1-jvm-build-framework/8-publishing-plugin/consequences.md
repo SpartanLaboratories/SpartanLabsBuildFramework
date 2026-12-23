@@ -305,7 +305,7 @@ file](../6-base-plugin/consequences.md) and [#7's file](../7-jvm-library-plugin/
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
 | The plan's P2 and P3 settled on a hosted runner (section 9) | The pull request's first run, before the merge | The outcome of each, and a fix, or the plugin-test job split by test set, where one fails |
-| The plugin taken from a repository, the root scripts that pass and the ones that fail, a convention plugin of a library's own, the refusal of a Dokka that does not see the Kotlin plugin, and a module in a build that has no Kotlin Gradle plugin | [#12][i12] | All of them under test (the plan's P1), the refusal with the root script that reaches it (section 4), and the module refused with the plugin's own message (section 8) |
+| The plugin taken from a repository, the root scripts that pass and the ones that fail, a convention plugin of a library's own, the refusal of a Dokka that does not see the Kotlin plugin, and a module in a build that has no Kotlin Gradle plugin | [#12][i12] | All of them under test (the plan's P1), the refusal with the root script that reaches it (section 4), and the module refused with the plugin's own message (section 8). **Closed** by [#12][i12]: the library of `LibraryConventionsEndToEndTest`; `RootScriptsEndToEndTest`'s thirteen cases, among them Dokka alone at the root, refused with the plugin's message, and a module in a build with no Kotlin Gradle plugin; and `LibraryConventionEndToEndTest`, a convention plugin of a library's own ([`../12-acceptance-tests/consequences.md`](../12-acceptance-tests/consequences.md#6-the-landed-units-follow-ups-and-known-gaps), section 6) |
 | Three rules in the README's account of how a library applies the framework: the three required values; a root script that names this plugin or Dokka names both plugins, with `apply false`; and a library drops its own two calls of the Maven publish plugin, and that plugin's id | [#14][i14] | A library author who reads them before a build fails |
 | The names of the settings, looked at once more before they freeze | [#14][i14] | `repository.defaultBranch` also takes a tag or a commit, which its name does not say, and the name of the block `checks` once [#9][i9] has filled it |
 | The framework's own POMs in the forms the plugin writes (section 5) | [#33][i33], before the first release ([#14][i14]), since a published POM cannot change | The framework's modules described as the libraries it publishes are. `PublicationConventionComponentTest` holds the old forms and changes with them |
@@ -374,7 +374,10 @@ The other follow-ups of [`plan.md`](plan.md#follow-ups) section 13 are the skip 
   plugin's types in `KotlinVersions`, a class of its own, so that it runs in such a build and refuses the module, which
   has no Kotlin JVM plugin, with its own message. That it does is not shown: the module's test JVMs and its nested
   builds all have the Kotlin Gradle plugin on their class path. A build from a repository can show it ([#12][i12],
-  section 7).
+  section 7). **Closed** by [#12][i12]: in a build from the file repositories with no Kotlin Gradle plugin, the plugin
+  refuses the module with its own message, and the output names no missing class
+  ([`../12-acceptance-tests/consequences.md`](../12-acceptance-tests/consequences.md#6-the-landed-units-follow-ups-and-known-gaps),
+  section 6)
 - **A release can be published unsigned where a script asks for it.** `signing { isRequired = false }` takes the
   requirement away, and a repository other than Maven Central may take the files.
 - **With Gradle's isolated projects an upload without the release fails in a build of more than one project,** also
@@ -419,7 +422,7 @@ same branch.
 
 | Assumption | What is known without the run |
 |---|---|
-| P1: taken from a repository, the plugin behaves as it does from the class path of its own tests | It held in trial builds from a file repository, of libraries of one module and of two, and of one with a convention plugin of its own ([`plan.md`](plan.md#2-current-state) section 2) |
+| P1: taken from a repository, the plugin behaves as it does from the class path of its own tests | It held in trial builds from a file repository, of libraries of one module and of two, and of one with a convention plugin of its own ([`plan.md`](plan.md#2-current-state) section 2). **Holds** in [#12][i12]'s tests ([`../12-acceptance-tests/consequences.md`](../12-acceptance-tests/consequences.md#9-the-plans-assumptions), section 9) |
 | P2: the module's tests pass on Linux | They pass on Windows |
 | P3: the plugin-test job stays under 15 minutes with this module's set | About 7 minutes are expected. The job took 5 minutes 32 seconds without it on a hosted runner. What the module's set and the job's command take on one machine is in [`final-implementation.md`](final-implementation.md#verification) |
 | P4: Maven Central accepts a library's publication as this plugin makes it | A release made with a throwaway key has the five files with their signatures, and its POM has every entry that Maven Central requires |

@@ -1,5 +1,5 @@
 // repository-build — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework main aa4fb16 (2026-12-22). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-12-acceptance-tests 5722716 (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -34,6 +34,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             plugins = container "Plugin modules" "The base plugin, the JVM library plugin and the publishing plugin, each a module of this build." "Gradle plugins"
             mk = container "Markers" "The markers library and the module that checks its shared sources." "Kotlin Multiplatform library"
             th = container "Test harness" "The module nested-build tests are written with." "Kotlin/JVM test module"
+            at = container "Acceptance tests" "The module that tests the framework from its published files." "Kotlin/JVM test module"
             ci = container "Continuous integration" "Runs this build on every push and pull request to main." "GitHub Actions workflow"
         }
         user -> repo.rb.root "Runs the build through"
@@ -41,6 +42,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.rb.root -> repo.plugins "Includes"
         repo.rb.root -> repo.mk "Includes"
         repo.rb.root -> repo.th "Includes"
+        repo.rb.root -> repo.at "Includes"
         repo.rb.root -> repo.cat "Includes the module of, and reads the file as libs"
         repo.rb.root -> central "Resolves every module's dependencies from"
         repo.plugins -> repo.rb.plugin "Apply"
@@ -52,6 +54,9 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.mk -> repo.rb.publication "Applies"
         repo.th -> repo.rb.kotlin "Applies"
         repo.th -> repo.rb.nested "Applies"
+        repo.at -> repo.rb.kotlin "Applies"
+        repo.at -> repo.rb.sets "Applies"
+        repo.at -> repo.rb.nested "Applies"
         repo.cat -> repo.rb.kotlin "Its module applies"
         repo.cat -> repo.rb.publication "Its module applies"
         repo.rb.sets -> repo.rb.setsExt "Creates the extension testSets of"

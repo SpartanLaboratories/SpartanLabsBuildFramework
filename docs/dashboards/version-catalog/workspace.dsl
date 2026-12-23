@@ -1,5 +1,5 @@
 // version-catalog — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework main aa4fb16 (2026-12-22). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-12-acceptance-tests 5722716 (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -16,13 +16,14 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 // ---- the published catalog ----
                 published = component "Published catalog" "The .toml a library imports: the file's entries and the three plugins, under alias names that are API from 1.0.0." "Maven artifact, toml packaging" "Public"
                 // ---- the module ----
-                guard = component "Alias and entry tests" "Compare the generated catalog, its POM and its metadata with the file and the plugin modules, and pin every alias name." "gating and deterministic tests" "Internal"
+                guard = component "Alias and entry tests" "Compare the generated catalog, its POM and its metadata with the file and the plugin modules, and pin every alias name." "gating tests" "Internal"
             }
             rb = container "Repository build" "Reads the file as libs and configures the module." "Included build"
             base = container "Base plugin" "Generates its version constants from the file; published under the alias build-base." "Gradle plugin"
             jvm = container "JVM library plugin" "Published under the alias build-jvm-library." "Gradle plugin"
             pub = container "Publishing plugin" "Published under the alias build-publishing." "Gradle plugin"
-            th = container "Test harness" "Gives the module's tests the repository's files." "Kotlin/JVM test module"
+            th = container "Test harness" "Gives the module's tests the repository's files and a catalog reader." "Kotlin/JVM test module"
+            at = container "Acceptance tests" "Import the published catalog in a library and read its files." "Kotlin/JVM test module"
         }
         user -> repo.cat.published "Pins the framework's version through"
         repo.rb -> repo.cat.file "Reads the catalog file as libs"
@@ -37,6 +38,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.cat.guard -> repo.cat.file "Reads"
         repo.cat.guard -> repo.cat.published "Checks, as generated"
         repo.cat.guard -> repo.th "Uses"
+        repo.at -> repo.cat.published "Imports by its coordinates, and reads"
     }
 
     views {

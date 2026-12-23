@@ -28,7 +28,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 1,
       "top": "Repository build",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/repository-build/index.html"
     },
     {
       "slug": "test-harness",
@@ -36,7 +36,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 8,
       "top": "Test harness",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/test-harness/index.html"
     },
     {
       "slug": "continuous-integration",
@@ -44,15 +44,15 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 10,
       "top": "Continuous integration",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/continuous-integration/index.html"
     },
     {
       "slug": "acceptance-tests",
       "name": "Acceptance tests",
       "slot": 9,
       "top": "Acceptance tests",
-      "status": "planned",
-      "board": null
+      "status": "built",
+      "board": "docs/dashboards/acceptance-tests/index.html"
     },
     {
       "slug": "project-site",
@@ -68,7 +68,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 3,
       "top": "Base plugin",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/base-plugin/index.html"
     },
     {
       "slug": "jvm-library-plugin",
@@ -76,7 +76,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 4,
       "top": "JVM library plugin",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/jvm-library-plugin/index.html"
     },
     {
       "slug": "publishing-plugin",
@@ -84,7 +84,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 5,
       "top": "Publishing plugin",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/publishing-plugin/index.html"
     },
     {
       "slug": "published-output-checks",
@@ -92,7 +92,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 6,
       "top": "Published-output checks",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/published-output-checks/index.html"
     },
     {
       "slug": "version-catalog",
@@ -100,7 +100,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 2,
       "top": "Version catalog",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/version-catalog/index.html"
     },
     {
       "slug": "markers",
@@ -108,14 +108,14 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 7,
       "top": "Markers",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/markers/index.html"
     }
   ],
   "wip": {
     "step": "implementation",
     "since": "2026-12-06T23:41:43Z",
-    "updated": "2026-12-21T17:24:44Z",
-    "detail": "8 of 12 units landed; #11 in progress; #12 up next.",
+    "updated": "2026-12-23T00:23:30Z",
+    "detail": "9 of 12 units landed; #12 complete, awaiting its landing; #13 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -129,7 +129,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "landed"
     ],
     "current": [
-      "markers.built"
+      "acceptance.built"
     ],
     "questions": [],
     "research": null,
@@ -1242,7 +1242,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ]
     },
-    "next": "acceptance",
+    "next": "project-site",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -1815,6 +1815,21 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-21",
       "column": "built",
       "label": "#11 started"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "#11 landed"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "#12 started"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "#12 complete: the review approved"
     }
   ],
   "rows": [
@@ -9265,1772 +9280,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 11,
         "dates": {
           "created": "2026-12-06",
-          "landed": null
+          "landed": "2026-12-22"
         },
         "board": "11-markers/dashboard.html",
         "folder": "11-markers/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-22T15:31:13Z",
-          "updated": "2026-12-22T17:09:12Z",
-          "detail": "Document: 7 of 7 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-22",
-              "at": "2026-12-22T00:59:00Z",
-              "findings": {
-                "test": 8,
-                "code": 0
-              },
-              "severity": {
-                "minor": 1,
-                "other": 7
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/11-markers/ca070e8d/tests/index.html",
-              "note": "Changes requested: 8 findings, all on the tests (1 minor, 7 other), none on the code. They touch four Rows: test publications left unsigned, the markers' conventions, the JavaScript compile check and the annotation's and conventions' own tests. Every test the review ran passed, 490 of 490 in 68 classes, before the Correction."
-            },
-            {
-              "pass": 2,
-              "verdict": "changes-requested",
-              "date": "2026-12-22",
-              "at": "2026-12-22T01:55:26Z",
-              "findings": {
-                "test": 4,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 4
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/11-markers/949b5d33/tests/index.html",
-              "note": "Changes requested: 4 findings, all on the tests (4 other), none on the code. They touch three Rows: test publications left unsigned, the root POM's dependency on `markers-core-jvm` and the JavaScript compile check. Every test the review ran passed, 506 of 506 in 70 classes, before the Correction."
-            },
-            {
-              "pass": 3,
-              "verdict": "changes-requested",
-              "date": "2026-12-22",
-              "at": "2026-12-22T03:29:57Z",
-              "findings": {
-                "test": 4,
-                "code": 0
-              },
-              "severity": {
-                "minor": 1,
-                "other": 3
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/11-markers/dda89436/tests/index.html",
-              "note": "Changes requested: 4 findings, all on the tests (1 minor, 3 other), none on the code. They touch three Rows: the module `markers-core` and `@SupportedExtension`, the JavaScript compile check and the annotation's and the conventions' own tests. Every test the review ran passed, 523 of 523 in 72 classes, before the Correction; the integration tests ran a second time after a JVM crash in one nested build stopped the first run."
-            },
-            {
-              "pass": 4,
-              "verdict": "changes-requested",
-              "date": "2026-12-22",
-              "at": "2026-12-22T04:17:32Z",
-              "findings": {
-                "test": 6,
-                "code": 1
-              },
-              "severity": {
-                "minor": 5,
-                "other": 2
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/11-markers/f2745465/tests/index.html",
-              "note": "Changes requested: 7 findings, 6 on the tests and 1 on the code (5 minor, 2 other). They touch three Rows: the annotation's and the conventions' own tests, test publications left unsigned and the root POM's dependency on `markers-core-jvm`. Every test the review ran passed, 528 of 528 in 72 classes, before the Correction."
-            },
-            {
-              "pass": 5,
-              "verdict": "changes-requested",
-              "date": "2026-12-22",
-              "at": "2026-12-22T06:21:04Z",
-              "findings": {
-                "test": 4,
-                "code": 0
-              },
-              "severity": {
-                "minor": 3,
-                "other": 1
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/11-markers/1279cb9b/tests/index.html",
-              "note": "Changes requested: 4 findings, all on the tests (3 minor, 1 other), none on the code. They touch two Rows: the annotation's and the conventions' own tests and the JavaScript compile check. Every test the review ran passed, 534 of 534 in 73 classes, before the Correction."
-            },
-            {
-              "pass": 6,
-              "verdict": "changes-requested",
-              "date": "2026-12-22",
-              "at": "2026-12-22T15:17:36Z",
-              "findings": {
-                "test": 2,
-                "code": 2
-              },
-              "severity": {
-                "minor": 4,
-                "other": 0
-              },
-              "route": "on-the-spot",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/11-markers/800cefaa/tests/index.html",
-              "note": "Changes requested: 4 findings, 2 on the tests and 2 on the code (4 minor). They touch three Rows: the annotation's and the conventions' own tests, the JavaScript compile check and the markers' CHANGELOG, the README and CONTRIBUTING. Every test the review ran passed, 537 of 537 in 73 classes, before the Correction, whose minor fixes are made on the spot with no further review."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-11-markers",
-          "event": {
-            "name": "document",
-            "at": "2026-12-22T17:09:12Z",
-            "note": "7 of 7 stages done"
-          },
-          "asked": [
-            {
-              "step": "plan",
-              "text": "Is #32, a test publication signed with the machine's own key, fixed inside #11?",
-              "options": [
-                "Yes, and #11 closes #32",
-                "No, it stays with #12"
-              ],
-              "answer": "Yes, and #11 closes #32",
-              "asked": "2026-12-21T18:16:31Z",
-              "answered": "2026-12-21T21:47:31Z"
-            },
-            {
-              "step": "plan",
-              "text": "Does the markers line promise its floor, Java 11 and code a Kotlin 2.2.0 compiler can read, for all of 1.x?",
-              "options": [
-                "Promise both",
-                "State both as facts of the release, with no promise",
-                "Promise Java 11 and state the Kotlin floor as a fact"
-              ],
-              "answer": "Promise both",
-              "asked": "2026-12-21T18:16:31Z",
-              "answered": "2026-12-21T21:47:31Z"
-            },
-            {
-              "step": "plan",
-              "text": "Are two more dated corrections added to the parent design: section 3, that A5 and A6 hold; section 6.2, that the multiplatform plugin needs no entry in the second catalog file?",
-              "options": [
-                "Add both",
-                "Add only the section 3 note",
-                "Add neither"
-              ],
-              "answer": "Add both",
-              "asked": "2026-12-21T23:18:12Z",
-              "answered": "2026-12-21T23:36:09Z"
-            }
-          ],
-          "stages": [
-            {
-              "id": "signing",
-              "name": "The signing rule",
-              "state": "done",
-              "rows": [
-                "test-publication-signing",
-                "prose"
-              ],
-              "brief": "A build that publishes only to the test repository signs nothing at any version, and the checks prove it.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "signing-rule",
-                  "name": "Write leaveTestPublicationsUnsigned and the derived suffix, and read the suffix in addTestRepository",
-                  "state": "done",
-                  "finished": "2026-12-21T23:39:29Z"
-                },
-                {
-                  "id": "signing-hook",
-                  "name": "Call the rule from buildframework.publication after the test repository",
-                  "state": "done",
-                  "finished": "2026-12-21T23:39:45Z"
-                },
-                {
-                  "id": "signing-component",
-                  "name": "Add the signing-rule region to PublicationConventionComponentTest",
-                  "state": "done",
-                  "finished": "2026-12-21T23:44:53Z"
-                },
-                {
-                  "id": "signing-integration",
-                  "name": "Give the plugin-module sample a throwaway key and add the two release-version builds to PluginModuleConventionsIntegrationTest",
-                  "state": "done",
-                  "finished": "2026-12-21T23:45:01Z"
-                },
-                {
-                  "id": "signing-changelog",
-                  "name": "Write the root CHANGELOG's Fixed entry",
-                  "state": "done",
-                  "finished": "2026-12-21T23:45:06Z"
-                }
-              ],
-              "started": "2026-12-21T23:37:35Z",
-              "finished": "2026-12-21T23:45:12Z",
-              "report": "leaveTestPublicationsUnsigned() in PublicationDefaults.kt skips every Sign task of a module in a build whose scheduled publish tasks all go to the test repository; buildframework.publication calls it after addTestRepository(), which now reads the same derived task-name suffix. The plugin-module sample now holds a throwaway key: both snapshot publications and a 2.0.0 publication to the test repository carry no signature, and a 2.0.0 publishToMavenLocal signs every file of both publications. The root CHANGELOG has the Fixed entry. Runs: :build-logic:componentTest and :build-logic:gatingTest passed (64 and 48 tests); :test-harness:integrationTest --tests *PluginModuleConventionsIntegrationTest passed (10 tests)."
-            },
-            {
-              "id": "test-sets",
-              "name": "The test-set convention",
-              "state": "done",
-              "rows": [
-                "markers-conventions"
-              ],
-              "brief": "Test sets work on a multiplatform module, and the five existing modules build as before.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "sets-convention",
-                  "name": "Rewrite buildframework.test-sets over the test source set of the module's kind",
-                  "state": "done",
-                  "finished": "2026-12-21T23:45:55Z"
-                },
-                {
-                  "id": "sets-extension",
-                  "name": "Read the test source set through a provider in TestSetsExtension and refuse a declaration without one",
-                  "state": "done",
-                  "finished": "2026-12-21T23:46:05Z"
-                },
-                {
-                  "id": "sets-existing-tests",
-                  "name": "Apply java first in TestSetsConventionComponentTest and NestedBuildTestsConventionComponentTest",
-                  "state": "done",
-                  "finished": "2026-12-21T23:47:53Z"
-                },
-                {
-                  "id": "sets-multiplatform-test",
-                  "name": "Write TestSetsMultiplatformConventionComponentTest",
-                  "state": "done",
-                  "finished": "2026-12-21T23:47:59Z"
-                }
-              ],
-              "started": "2026-12-21T23:45:12Z",
-              "finished": "2026-12-21T23:48:04Z",
-              "report": "buildframework.test-sets no longer applies java: it serves the test source set of the module's kind, test with java or jvmTest with the Kotlin Multiplatform plugin, where it also registers a test task that depends on jvmTest. TestSetsExtension reads that source set through a provider and refuses a declaration without one, naming the project, after the duplicate check. Runs: :build-logic:componentTest, gatingTest and deterministicTest passed (70, 48 and 13 tests); :build-base:test, :build-jvm-library:test, :build-publishing:test, :build-catalog:check and :test-harness:test passed (56, 68, 231, 40 plus 18 gating, and 240 tests)."
-            },
-            {
-              "id": "conventions",
-              "name": "The markers' conventions",
-              "state": "done",
-              "rows": [
-                "markers-conventions",
-                "kotlin-java-levels",
-                "js-compile-check",
-                "root-pom",
-                "markers-tests"
-              ],
-              "brief": "The three conventions, the multiplatform publication kind and the stdlib pin exist and are pinned by tests.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "conventions-pin",
-                  "name": "Add the markers' standard library to gradle/build.versions.toml and to the generated constants",
-                  "state": "done",
-                  "finished": "2026-12-21T23:48:33Z"
-                },
-                {
-                  "id": "conventions-constants",
-                  "name": "Add the multiplatform library's Java and Kotlin levels to RepositoryBuild",
-                  "state": "done",
-                  "finished": "2026-12-21T23:48:39Z"
-                },
-                {
-                  "id": "conventions-markers-line",
-                  "name": "Write buildframework.markers-line",
-                  "state": "done",
-                  "finished": "2026-12-21T23:51:02Z"
-                },
-                {
-                  "id": "conventions-multiplatform",
-                  "name": "Write buildframework.multiplatform-library",
-                  "state": "done",
-                  "finished": "2026-12-21T23:51:08Z"
-                },
-                {
-                  "id": "conventions-common-check",
-                  "name": "Write buildframework.common-check and VerifySharedSources, and switch off the warning for a JavaScript target with no environment",
-                  "state": "done",
-                  "finished": "2026-12-21T23:51:14Z"
-                },
-                {
-                  "id": "conventions-publication",
-                  "name": "Add the multiplatform kind to buildframework.publication, with themeDokka for both Kotlin plugins and dependOnJvmPublication",
-                  "state": "done",
-                  "finished": "2026-12-21T23:51:20Z"
-                },
-                {
-                  "id": "conventions-component",
-                  "name": "Write the five new component test classes",
-                  "state": "done",
-                  "finished": "2026-12-21T23:54:34Z"
-                },
-                {
-                  "id": "conventions-gating",
-                  "name": "Change ConventionIdsGatingTest, CatalogsGatingTest, ConventionsApplyGatingTest and the switches of RootBuildFilesGatingTest",
-                  "state": "done",
-                  "finished": "2026-12-21T23:54:41Z"
-                },
-                {
-                  "id": "conventions-sample",
-                  "name": "Add the multiplatform library sample and its deterministic case",
-                  "state": "done",
-                  "finished": "2026-12-21T23:57:55Z"
-                },
-                {
-                  "id": "conventions-integration",
-                  "name": "Write MultiplatformLibraryConventionsIntegrationTest",
-                  "state": "done",
-                  "finished": "2026-12-22T00:00:00Z"
-                }
-              ],
-              "started": "2026-12-21T23:48:04Z",
-              "finished": "2026-12-22T00:00:13Z",
-              "report": "New conventions buildframework.markers-line, buildframework.multiplatform-library and buildframework.common-check, the task VerifySharedSources, the RepositoryBuild constants for Java 11 and Kotlin 2.3, the markers' standard library 2.3.0 in gradle/build.versions.toml with its BuildVersions constant, the switch for a JavaScript target with no environment in gradle.properties, and the multiplatform kind of buildframework.publication with themeDokka for both Kotlin plugins and the root POM rewritten to depend on the JVM artifact. Runs: :build-logic:componentTest, gatingTest and deterministicTest passed (95, 52 and 13 tests); the five consumers' tests passed (build-base 56, build-jvm-library 68, build-publishing 231, build-catalog 40, test-harness 241); :test-harness:deterministicTest passed (92); MultiplatformLibraryConventionsIntegrationTest passed (7), the configuration cache stored then reused."
-            },
-            {
-              "id": "module",
-              "name": "The markers module",
-              "state": "done",
-              "rows": [
-                "markers-module",
-                "js-compile-check",
-                "markers-tests"
-              ],
-              "brief": "`markers-core` holds the annotation, builds, dumps its API and has the JavaScript check beside it.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "module-include",
-                  "name": "Include both modules in the settings and add markers-core to the API reference aggregate",
-                  "state": "done",
-                  "finished": "2026-12-22T00:00:51Z"
-                },
-                {
-                  "id": "module-script",
-                  "name": "Write markers-core/build.gradle.kts with the gating and component sets",
-                  "state": "done",
-                  "finished": "2026-12-22T00:01:33Z"
-                },
-                {
-                  "id": "module-annotation",
-                  "name": "Write SupportedExtension",
-                  "state": "done",
-                  "finished": "2026-12-22T00:01:39Z"
-                },
-                {
-                  "id": "module-dump",
-                  "name": "Write the API dump with apiDump",
-                  "state": "done",
-                  "finished": "2026-12-22T00:01:48Z"
-                },
-                {
-                  "id": "module-component",
-                  "name": "Write SupportedExtensionComponentTest",
-                  "state": "done",
-                  "finished": "2026-12-22T00:02:38Z"
-                },
-                {
-                  "id": "module-gating",
-                  "name": "Write PublishedMarkers, TestSetsGatingTest and MarkersPublicationGatingTest",
-                  "state": "done",
-                  "finished": "2026-12-22T00:02:46Z"
-                },
-                {
-                  "id": "module-check",
-                  "name": "Write markers-core-commoncheck/build.gradle.kts",
-                  "state": "done",
-                  "finished": "2026-12-22T00:03:24Z"
-                },
-                {
-                  "id": "module-root-test",
-                  "name": "Add both modules and the aggregate member to RootBuildFilesGatingTest",
-                  "state": "done",
-                  "finished": "2026-12-22T00:03:31Z"
-                }
-              ],
-              "started": "2026-12-22T00:00:13Z",
-              "finished": "2026-12-22T00:03:42Z",
-              "report": "markers-core and markers-core-commoncheck are included, markers-core joins the root API reference aggregate. markers-core holds SupportedExtension in com.spartanlabs.annotation, its KDoc and annotations word for word from KotlinBottools; its script applies the five conventions in order, declares the gating and component sets and makes the generated POMs and module metadata inputs of the gating runs. The API dump holds the one annotation class. Runs: :markers-core:apiDump wrote markers-core/api/markers-core.api; :markers-core:check passed (apiCheck, detektMainJvm, detektTestJvm, jvmTest with 16 tests); :markers-core-commoncheck:check passed, verifySharedSources found 1 shared source file and compileKotlinJs ran with no Node.js or Yarn task; :build-logic:gatingTest passed (52)."
-            },
-            {
-              "id": "consumers",
-              "name": "The consumer proof",
-              "state": "done",
-              "rows": [
-                "consumer-proofs"
-              ],
-              "brief": "Two Kotlin 2.2.0 consumers on Java 11 read the published files.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "consumers-sample",
-                  "name": "Write MarkersConsumers, the two consumers",
-                  "state": "done",
-                  "finished": "2026-12-22T00:04:00Z"
-                },
-                {
-                  "id": "consumers-wiring",
-                  "name": "Declare the e2e set and give e2eTest the published files and their version",
-                  "state": "done",
-                  "finished": "2026-12-22T00:04:13Z"
-                },
-                {
-                  "id": "consumers-test",
-                  "name": "Write MarkersConsumersEndToEndTest",
-                  "state": "done",
-                  "finished": "2026-12-22T00:05:34Z"
-                }
-              ],
-              "started": "2026-12-22T00:03:42Z",
-              "finished": "2026-12-22T00:05:40Z",
-              "report": "The consumer proof: a nested build of two Kotlin 2.2.0 JVM consumers, one reading Gradle's module metadata and one only the POMs, compiles an interface marked with SupportedExtension for Java 11 with every warning an error, against the files markers-core publishes to its test repository. e2eTest publishes them first, has them as an input, and passes the repository and the version as system properties; markers-core declares the e2e set. Run: :markers-core:e2eTest passed (5 tests, the nested build in 36 s); markers-core's TestSetsGatingTest now expects component, e2e and gating."
-            },
-            {
-              "id": "prose",
-              "name": "The documents",
-              "state": "done",
-              "rows": [
-                "prose"
-              ],
-              "brief": "README, changelogs and contributing say what the module is and promises.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "prose-readme",
-                  "name": "Write the README's markers section and its Building and Testing sentences",
-                  "state": "done",
-                  "finished": "2026-12-22T00:06:23Z"
-                },
-                {
-                  "id": "prose-changelog",
-                  "name": "Write markers-core/CHANGELOG.md",
-                  "state": "done",
-                  "finished": "2026-12-22T00:06:29Z"
-                },
-                {
-                  "id": "prose-contributing",
-                  "name": "Write CONTRIBUTING's part",
-                  "state": "done",
-                  "finished": "2026-12-22T00:06:35Z"
-                }
-              ],
-              "started": "2026-12-22T00:05:40Z",
-              "finished": "2026-12-22T00:06:41Z",
-              "report": "The README has a section The markers after The version catalog: what SupportedExtension marks, the coordinates and the artifact a Gradle consumer and a POM reader each get, not yet published, the api snippet at 1.0.0, JVM only with more targets in #20, the own version line and changelog, and the promise of the two floors; Building names the markers' tests, the JavaScript compile and their API reference pages. markers-core/CHANGELOG.md is new, with its Unreleased Added entries. CONTRIBUTING has the markers' commands, three new conventions rows and the changed test-sets and publication rows, the section A multiplatform library, the stdlib pin under The catalogs, the two commit scopes and the floors rule under Versioning. The Testing figures wait for the measure of the verification stage."
-            },
-            {
-              "id": "verification",
-              "name": "The whole build",
-              "state": "done",
-              "rows": [
-                "markers-module",
-                "root-pom",
-                "test-publication-signing",
-                "consumer-proofs",
-                "prose"
-              ],
-              "brief": "The full build, the nested-build sets, the aggregate and an isolated-projects publication pass.",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "verify-build",
-                  "name": "Run ./gradlew build",
-                  "state": "done",
-                  "finished": "2026-12-22T00:10:53Z"
-                },
-                {
-                  "id": "verify-logic",
-                  "name": "Run ./gradlew :build-logic:check",
-                  "state": "done",
-                  "finished": "2026-12-22T00:11:00Z"
-                },
-                {
-                  "id": "verify-docs",
-                  "name": "Run ./gradlew dokkaGeneratePublicationHtml",
-                  "state": "done",
-                  "finished": "2026-12-22T00:11:12Z"
-                },
-                {
-                  "id": "verify-nested",
-                  "name": "Run ./gradlew integrationTest e2eTest nonfunctionalTest --continue",
-                  "state": "done",
-                  "finished": "2026-12-22T00:26:33Z"
-                },
-                {
-                  "id": "verify-isolated",
-                  "name": "Publish markers-core to its test repository with isolated projects on",
-                  "state": "done",
-                  "finished": "2026-12-22T00:27:05Z"
-                },
-                {
-                  "id": "verify-measure",
-                  "name": "Measure build/testkit/home and the nested-build time, and correct the README and CONTRIBUTING figures if they moved",
-                  "state": "done",
-                  "finished": "2026-12-22T00:41:43Z"
-                },
-                {
-                  "id": "verify-versions",
-                  "name": "Confirm both version lines are 1.0.0-SNAPSHOT",
-                  "state": "done",
-                  "finished": "2026-12-22T00:27:12Z"
-                }
-              ],
-              "started": "2026-12-22T00:06:41Z",
-              "finished": "2026-12-22T00:41:50Z",
-              "report": "./gradlew build passed (build-logic 160, build-base 56, build-jvm-library 68, build-publishing 231, build-catalog 40, test-harness 241, markers-core 16, the JavaScript compile of the shared sources); :build-logic:check passed (component 95, gating 52, deterministic 13); dokkaGeneratePublicationHtml passed with the markers-core pages; integrationTest e2eTest nonfunctionalTest --continue passed (integration: build-base 21, build-jvm-library 22, build-publishing 63, test-harness 41; markers-core e2e 5; test-harness nonfunctional 27); :markers-core:publishAllPublicationsToTestRepository with isolated projects passed twice, the cache reused, nothing signed; both version lines are 1.0.0-SNAPSHOT. Measured on an empty TestKit home: 11 min 40 s and 1448 MB, the README and CONTRIBUTING figures corrected to about 1.4 GB and about twelve minutes.",
-              "result": "passed"
-            }
-          ],
-          "remediation": {
-            "pass": 6,
-            "route": "on-the-spot",
-            "steps": [
-              {
-                "id": "fixes",
-                "name": "Make the four minor fixes",
-                "state": "done",
-                "started": "2026-12-22T15:17:36Z",
-                "finished": "2026-12-22T15:30:38Z",
-                "report": "The four minor fixes are in. The build ran 844 tests and the change's own tests 538, with no failure."
-              }
-            ]
-          },
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-22T15:34:07Z",
-                "finished": "2026-12-22T15:51:48Z"
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-22T15:51:48Z",
-                "finished": "2026-12-22T16:22:40Z"
-              },
-              {
-                "id": "dokka-check",
-                "name": "Dokka check",
-                "state": "done",
-                "started": "2026-12-22T16:22:40Z",
-                "finished": "2026-12-22T16:24:29Z"
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-22T16:24:29Z",
-                "finished": "2026-12-22T16:53:17Z"
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "finished": "2026-12-22T16:53:17Z"
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-22T16:53:52Z",
-                "finished": "2026-12-22T17:07:47Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-22T17:07:47Z",
-                "finished": "2026-12-22T17:09:12Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-21T17:24:44Z",
-                "endedBy": "sized",
-                "to": "plan"
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-21T17:24:44Z",
-                "ended": "2026-12-21T18:16:31Z",
-                "endedBy": "halted",
-                "to": "plan",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-21T17:24:44Z"
-                },
-                "detail": "Sized; the plan starts.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-21T17:24:44Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "current",
-                      "started": "2026-12-21T17:24:44Z"
-                    },
-                    {
-                      "id": "write",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "check",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "report",
-                      "state": "todo"
-                    }
-                  ]
-                },
-                "held": true,
-                "asked": [
-                  {
-                    "text": "Is #32, a test publication signed with the machine's own key, fixed inside #11?",
-                    "options": [
-                      "Yes, and #11 closes #32",
-                      "No, it stays with #12"
-                    ],
-                    "answer": "Yes, and #11 closes #32",
-                    "asked": "2026-12-21T18:16:31Z",
-                    "answered": "2026-12-21T21:47:31Z"
-                  },
-                  {
-                    "text": "Does the markers line promise its floor, Java 11 and code a Kotlin 2.2.0 compiler can read, for all of 1.x?",
-                    "options": [
-                      "Promise both",
-                      "State both as facts of the release, with no promise",
-                      "Promise Java 11 and state the Kotlin floor as a fact"
-                    ],
-                    "answer": "Promise both",
-                    "asked": "2026-12-21T18:16:31Z",
-                    "answered": "2026-12-21T21:47:31Z"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-21T21:47:31Z",
-                "ended": "2026-12-21T23:18:12Z",
-                "endedBy": "halted",
-                "to": "plan",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-21T23:16:21Z"
-                },
-                "detail": "The consequences record the markers' two publications and their promise, the test publications every published module leaves unsigned, what changes in the build and its tests, what the acceptance, site and release units take from this unit, the neighbouring issues, the landed units' rows and the follow-ups, four dated corrections to the design among them.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-21T17:24:44Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-21T17:24:44Z",
-                      "finished": "2026-12-21T22:14:59Z",
-                      "report": "The markers module's slice holds against the code as it is, its scope, seams and stability tier unchanged, with the fix that leaves test publications unsigned joining it and nothing outside the repository needing research."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-21T22:14:59Z",
-                      "finished": "2026-12-21T22:31:40Z",
-                      "report": "The draft plans the markers module as a multiplatform library with its JVM target, its conventions, the root POM's rewrite, the JavaScript compile check, the consumer proofs and the rule that leaves test publications unsigned, in seven stages."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-21T22:31:40Z",
-                      "finished": "2026-12-21T23:00:56Z",
-                      "report": "The check corrected the cause the plan gave for signed test publications and the file names the consumer proof reads, moved facts already established out of the assumptions, read the test repository's task suffix from one constant, removed an issue that is no unit of the design and named each stage's steps, and accepted the plan.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-21T23:00:56Z",
-                      "finished": "2026-12-21T23:16:21Z",
-                      "report": "The consequences record the markers' two publications and their promise, the test publications every published module leaves unsigned, what changes in the build and its tests, what the acceptance, site and release units take from this unit, the neighbouring issues, the landed units' rows and the follow-ups, four dated corrections to the design among them."
-                    },
-                    {
-                      "id": "report",
-                      "state": "current",
-                      "started": "2026-12-21T23:16:21Z"
-                    }
-                  ]
-                },
-                "held": true,
-                "asked": [
-                  {
-                    "text": "Are two more dated corrections added to the parent design: section 3, that A5 and A6 hold; section 6.2, that the multiplatform plugin needs no entry in the second catalog file?",
-                    "options": [
-                      "Add both",
-                      "Add only the section 3 note",
-                      "Add neither"
-                    ],
-                    "answer": "Add both",
-                    "asked": "2026-12-21T23:18:12Z",
-                    "answered": "2026-12-21T23:36:09Z"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-21T23:36:09Z",
-                "ended": "2026-12-21T23:36:20Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-21T23:36:09Z"
-                },
-                "detail": "Answered: both dated corrections go into the parent design, section 3 for A5 and A6 and section 6.2 for the multiplatform plugin's catalog entry.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-21T17:24:44Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-21T17:24:44Z",
-                      "finished": "2026-12-21T22:14:59Z",
-                      "report": "The markers module's slice holds against the code as it is, its scope, seams and stability tier unchanged, with the fix that leaves test publications unsigned joining it and nothing outside the repository needing research."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-21T22:14:59Z",
-                      "finished": "2026-12-21T22:31:40Z",
-                      "report": "The draft plans the markers module as a multiplatform library with its JVM target, its conventions, the root POM's rewrite, the JavaScript compile check, the consumer proofs and the rule that leaves test publications unsigned, in seven stages."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-21T22:31:40Z",
-                      "finished": "2026-12-21T23:00:56Z",
-                      "report": "The check corrected the cause the plan gave for signed test publications and the file names the consumer proof reads, moved facts already established out of the assumptions, read the test repository's task suffix from one constant, removed an issue that is no unit of the design and named each stage's steps, and accepted the plan.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-21T23:00:56Z",
-                      "finished": "2026-12-21T23:16:21Z",
-                      "report": "The consequences record the markers' two publications and their promise, the test publications every published module leaves unsigned, what changes in the build and its tests, what the acceptance, site and release units take from this unit, the neighbouring issues, the landed units' rows and the follow-ups, four dated corrections to the design among them."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-21T23:16:21Z",
-                      "finished": "2026-12-21T23:36:20Z",
-                      "report": "The plan is accepted: the markers module in six stages, with the signing rule for test publications in the same change."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-21T23:36:20Z",
-                "ended": "2026-12-21T23:37:35Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-21T23:36:20Z"
-                },
-                "detail": "The plan is accepted: the markers module in six stages, with the signing rule for test publications in the same change.",
-                "branch": "feat/issue-11-markers"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-21T23:37:35Z",
-                "ended": "2026-12-22T00:42:10Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-22T00:41:50Z",
-                  "note": "verification reported done; Quality Review next"
-                },
-                "detail": "./gradlew build passed (build-logic 160, build-base 56, build-jvm-library 68, build-publishing 231, build-catalog 40, test-harness 241, markers-core 16, the JavaScript compile of the shared sources); :build-logic:check passed (component 95, gating 52, deterministic 13); dokkaGeneratePublicationHtml passed with the markers-core pages; integrationTest e2eTest nonfunctionalTest --continue passed (integration: build-base 21, build-jvm-library 22, build-publishing 63, test-harness 41; markers-core e2e 5; test-harness nonfunctional 27); :markers-core:publishAllPublicationsToTestRepository with isolated projects passed twice, the cache reused, nothing signed; both version lines are 1.0.0-SNAPSHOT. Measured on an empty TestKit home: 11 min 40 s and 1448 MB, the README and CONTRIBUTING figures corrected to about 1.4 GB and about twelve minutes.",
-                "stages": [
-                  {
-                    "id": "signing",
-                    "name": "The signing rule",
-                    "state": "done",
-                    "rows": [
-                      "test-publication-signing",
-                      "prose"
-                    ],
-                    "brief": "A build that publishes only to the test repository signs nothing at any version, and the checks prove it.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "signing-rule",
-                        "name": "Write leaveTestPublicationsUnsigned and the derived suffix, and read the suffix in addTestRepository",
-                        "state": "done",
-                        "finished": "2026-12-21T23:39:29Z"
-                      },
-                      {
-                        "id": "signing-hook",
-                        "name": "Call the rule from buildframework.publication after the test repository",
-                        "state": "done",
-                        "finished": "2026-12-21T23:39:45Z"
-                      },
-                      {
-                        "id": "signing-component",
-                        "name": "Add the signing-rule region to PublicationConventionComponentTest",
-                        "state": "done",
-                        "finished": "2026-12-21T23:44:53Z"
-                      },
-                      {
-                        "id": "signing-integration",
-                        "name": "Give the plugin-module sample a throwaway key and add the two release-version builds to PluginModuleConventionsIntegrationTest",
-                        "state": "done",
-                        "finished": "2026-12-21T23:45:01Z"
-                      },
-                      {
-                        "id": "signing-changelog",
-                        "name": "Write the root CHANGELOG's Fixed entry",
-                        "state": "done",
-                        "finished": "2026-12-21T23:45:06Z"
-                      }
-                    ],
-                    "started": "2026-12-21T23:37:35Z",
-                    "finished": "2026-12-21T23:45:12Z",
-                    "report": "leaveTestPublicationsUnsigned() in PublicationDefaults.kt skips every Sign task of a module in a build whose scheduled publish tasks all go to the test repository; buildframework.publication calls it after addTestRepository(), which now reads the same derived task-name suffix. The plugin-module sample now holds a throwaway key: both snapshot publications and a 2.0.0 publication to the test repository carry no signature, and a 2.0.0 publishToMavenLocal signs every file of both publications. The root CHANGELOG has the Fixed entry. Runs: :build-logic:componentTest and :build-logic:gatingTest passed (64 and 48 tests); :test-harness:integrationTest --tests *PluginModuleConventionsIntegrationTest passed (10 tests)."
-                  },
-                  {
-                    "id": "test-sets",
-                    "name": "The test-set convention",
-                    "state": "done",
-                    "rows": [
-                      "markers-conventions"
-                    ],
-                    "brief": "Test sets work on a multiplatform module, and the five existing modules build as before.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "sets-convention",
-                        "name": "Rewrite buildframework.test-sets over the test source set of the module's kind",
-                        "state": "done",
-                        "finished": "2026-12-21T23:45:55Z"
-                      },
-                      {
-                        "id": "sets-extension",
-                        "name": "Read the test source set through a provider in TestSetsExtension and refuse a declaration without one",
-                        "state": "done",
-                        "finished": "2026-12-21T23:46:05Z"
-                      },
-                      {
-                        "id": "sets-existing-tests",
-                        "name": "Apply java first in TestSetsConventionComponentTest and NestedBuildTestsConventionComponentTest",
-                        "state": "done",
-                        "finished": "2026-12-21T23:47:53Z"
-                      },
-                      {
-                        "id": "sets-multiplatform-test",
-                        "name": "Write TestSetsMultiplatformConventionComponentTest",
-                        "state": "done",
-                        "finished": "2026-12-21T23:47:59Z"
-                      }
-                    ],
-                    "started": "2026-12-21T23:45:12Z",
-                    "finished": "2026-12-21T23:48:04Z",
-                    "report": "buildframework.test-sets no longer applies java: it serves the test source set of the module's kind, test with java or jvmTest with the Kotlin Multiplatform plugin, where it also registers a test task that depends on jvmTest. TestSetsExtension reads that source set through a provider and refuses a declaration without one, naming the project, after the duplicate check. Runs: :build-logic:componentTest, gatingTest and deterministicTest passed (70, 48 and 13 tests); :build-base:test, :build-jvm-library:test, :build-publishing:test, :build-catalog:check and :test-harness:test passed (56, 68, 231, 40 plus 18 gating, and 240 tests)."
-                  },
-                  {
-                    "id": "conventions",
-                    "name": "The markers' conventions",
-                    "state": "done",
-                    "rows": [
-                      "markers-conventions",
-                      "kotlin-java-levels",
-                      "js-compile-check",
-                      "root-pom",
-                      "markers-tests"
-                    ],
-                    "brief": "The three conventions, the multiplatform publication kind and the stdlib pin exist and are pinned by tests.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "conventions-pin",
-                        "name": "Add the markers' standard library to gradle/build.versions.toml and to the generated constants",
-                        "state": "done",
-                        "finished": "2026-12-21T23:48:33Z"
-                      },
-                      {
-                        "id": "conventions-constants",
-                        "name": "Add the multiplatform library's Java and Kotlin levels to RepositoryBuild",
-                        "state": "done",
-                        "finished": "2026-12-21T23:48:39Z"
-                      },
-                      {
-                        "id": "conventions-markers-line",
-                        "name": "Write buildframework.markers-line",
-                        "state": "done",
-                        "finished": "2026-12-21T23:51:02Z"
-                      },
-                      {
-                        "id": "conventions-multiplatform",
-                        "name": "Write buildframework.multiplatform-library",
-                        "state": "done",
-                        "finished": "2026-12-21T23:51:08Z"
-                      },
-                      {
-                        "id": "conventions-common-check",
-                        "name": "Write buildframework.common-check and VerifySharedSources, and switch off the warning for a JavaScript target with no environment",
-                        "state": "done",
-                        "finished": "2026-12-21T23:51:14Z"
-                      },
-                      {
-                        "id": "conventions-publication",
-                        "name": "Add the multiplatform kind to buildframework.publication, with themeDokka for both Kotlin plugins and dependOnJvmPublication",
-                        "state": "done",
-                        "finished": "2026-12-21T23:51:20Z"
-                      },
-                      {
-                        "id": "conventions-component",
-                        "name": "Write the five new component test classes",
-                        "state": "done",
-                        "finished": "2026-12-21T23:54:34Z"
-                      },
-                      {
-                        "id": "conventions-gating",
-                        "name": "Change ConventionIdsGatingTest, CatalogsGatingTest, ConventionsApplyGatingTest and the switches of RootBuildFilesGatingTest",
-                        "state": "done",
-                        "finished": "2026-12-21T23:54:41Z"
-                      },
-                      {
-                        "id": "conventions-sample",
-                        "name": "Add the multiplatform library sample and its deterministic case",
-                        "state": "done",
-                        "finished": "2026-12-21T23:57:55Z"
-                      },
-                      {
-                        "id": "conventions-integration",
-                        "name": "Write MultiplatformLibraryConventionsIntegrationTest",
-                        "state": "done",
-                        "finished": "2026-12-22T00:00:00Z"
-                      }
-                    ],
-                    "started": "2026-12-21T23:48:04Z",
-                    "finished": "2026-12-22T00:00:13Z",
-                    "report": "New conventions buildframework.markers-line, buildframework.multiplatform-library and buildframework.common-check, the task VerifySharedSources, the RepositoryBuild constants for Java 11 and Kotlin 2.3, the markers' standard library 2.3.0 in gradle/build.versions.toml with its BuildVersions constant, the switch for a JavaScript target with no environment in gradle.properties, and the multiplatform kind of buildframework.publication with themeDokka for both Kotlin plugins and the root POM rewritten to depend on the JVM artifact. Runs: :build-logic:componentTest, gatingTest and deterministicTest passed (95, 52 and 13 tests); the five consumers' tests passed (build-base 56, build-jvm-library 68, build-publishing 231, build-catalog 40, test-harness 241); :test-harness:deterministicTest passed (92); MultiplatformLibraryConventionsIntegrationTest passed (7), the configuration cache stored then reused."
-                  },
-                  {
-                    "id": "module",
-                    "name": "The markers module",
-                    "state": "done",
-                    "rows": [
-                      "markers-module",
-                      "js-compile-check",
-                      "markers-tests"
-                    ],
-                    "brief": "`markers-core` holds the annotation, builds, dumps its API and has the JavaScript check beside it.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "module-include",
-                        "name": "Include both modules in the settings and add markers-core to the API reference aggregate",
-                        "state": "done",
-                        "finished": "2026-12-22T00:00:51Z"
-                      },
-                      {
-                        "id": "module-script",
-                        "name": "Write markers-core/build.gradle.kts with the gating and component sets",
-                        "state": "done",
-                        "finished": "2026-12-22T00:01:33Z"
-                      },
-                      {
-                        "id": "module-annotation",
-                        "name": "Write SupportedExtension",
-                        "state": "done",
-                        "finished": "2026-12-22T00:01:39Z"
-                      },
-                      {
-                        "id": "module-dump",
-                        "name": "Write the API dump with apiDump",
-                        "state": "done",
-                        "finished": "2026-12-22T00:01:48Z"
-                      },
-                      {
-                        "id": "module-component",
-                        "name": "Write SupportedExtensionComponentTest",
-                        "state": "done",
-                        "finished": "2026-12-22T00:02:38Z"
-                      },
-                      {
-                        "id": "module-gating",
-                        "name": "Write PublishedMarkers, TestSetsGatingTest and MarkersPublicationGatingTest",
-                        "state": "done",
-                        "finished": "2026-12-22T00:02:46Z"
-                      },
-                      {
-                        "id": "module-check",
-                        "name": "Write markers-core-commoncheck/build.gradle.kts",
-                        "state": "done",
-                        "finished": "2026-12-22T00:03:24Z"
-                      },
-                      {
-                        "id": "module-root-test",
-                        "name": "Add both modules and the aggregate member to RootBuildFilesGatingTest",
-                        "state": "done",
-                        "finished": "2026-12-22T00:03:31Z"
-                      }
-                    ],
-                    "started": "2026-12-22T00:00:13Z",
-                    "finished": "2026-12-22T00:03:42Z",
-                    "report": "markers-core and markers-core-commoncheck are included, markers-core joins the root API reference aggregate. markers-core holds SupportedExtension in com.spartanlabs.annotation, its KDoc and annotations word for word from KotlinBottools; its script applies the five conventions in order, declares the gating and component sets and makes the generated POMs and module metadata inputs of the gating runs. The API dump holds the one annotation class. Runs: :markers-core:apiDump wrote markers-core/api/markers-core.api; :markers-core:check passed (apiCheck, detektMainJvm, detektTestJvm, jvmTest with 16 tests); :markers-core-commoncheck:check passed, verifySharedSources found 1 shared source file and compileKotlinJs ran with no Node.js or Yarn task; :build-logic:gatingTest passed (52)."
-                  },
-                  {
-                    "id": "consumers",
-                    "name": "The consumer proof",
-                    "state": "done",
-                    "rows": [
-                      "consumer-proofs"
-                    ],
-                    "brief": "Two Kotlin 2.2.0 consumers on Java 11 read the published files.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "consumers-sample",
-                        "name": "Write MarkersConsumers, the two consumers",
-                        "state": "done",
-                        "finished": "2026-12-22T00:04:00Z"
-                      },
-                      {
-                        "id": "consumers-wiring",
-                        "name": "Declare the e2e set and give e2eTest the published files and their version",
-                        "state": "done",
-                        "finished": "2026-12-22T00:04:13Z"
-                      },
-                      {
-                        "id": "consumers-test",
-                        "name": "Write MarkersConsumersEndToEndTest",
-                        "state": "done",
-                        "finished": "2026-12-22T00:05:34Z"
-                      }
-                    ],
-                    "started": "2026-12-22T00:03:42Z",
-                    "finished": "2026-12-22T00:05:40Z",
-                    "report": "The consumer proof: a nested build of two Kotlin 2.2.0 JVM consumers, one reading Gradle's module metadata and one only the POMs, compiles an interface marked with SupportedExtension for Java 11 with every warning an error, against the files markers-core publishes to its test repository. e2eTest publishes them first, has them as an input, and passes the repository and the version as system properties; markers-core declares the e2e set. Run: :markers-core:e2eTest passed (5 tests, the nested build in 36 s); markers-core's TestSetsGatingTest now expects component, e2e and gating."
-                  },
-                  {
-                    "id": "prose",
-                    "name": "The documents",
-                    "state": "done",
-                    "rows": [
-                      "prose"
-                    ],
-                    "brief": "README, changelogs and contributing say what the module is and promises.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "prose-readme",
-                        "name": "Write the README's markers section and its Building and Testing sentences",
-                        "state": "done",
-                        "finished": "2026-12-22T00:06:23Z"
-                      },
-                      {
-                        "id": "prose-changelog",
-                        "name": "Write markers-core/CHANGELOG.md",
-                        "state": "done",
-                        "finished": "2026-12-22T00:06:29Z"
-                      },
-                      {
-                        "id": "prose-contributing",
-                        "name": "Write CONTRIBUTING's part",
-                        "state": "done",
-                        "finished": "2026-12-22T00:06:35Z"
-                      }
-                    ],
-                    "started": "2026-12-22T00:05:40Z",
-                    "finished": "2026-12-22T00:06:41Z",
-                    "report": "The README has a section The markers after The version catalog: what SupportedExtension marks, the coordinates and the artifact a Gradle consumer and a POM reader each get, not yet published, the api snippet at 1.0.0, JVM only with more targets in #20, the own version line and changelog, and the promise of the two floors; Building names the markers' tests, the JavaScript compile and their API reference pages. markers-core/CHANGELOG.md is new, with its Unreleased Added entries. CONTRIBUTING has the markers' commands, three new conventions rows and the changed test-sets and publication rows, the section A multiplatform library, the stdlib pin under The catalogs, the two commit scopes and the floors rule under Versioning. The Testing figures wait for the measure of the verification stage."
-                  },
-                  {
-                    "id": "verification",
-                    "name": "The whole build",
-                    "state": "done",
-                    "rows": [
-                      "markers-module",
-                      "root-pom",
-                      "test-publication-signing",
-                      "consumer-proofs",
-                      "prose"
-                    ],
-                    "brief": "The full build, the nested-build sets, the aggregate and an isolated-projects publication pass.",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "verify-build",
-                        "name": "Run ./gradlew build",
-                        "state": "done",
-                        "finished": "2026-12-22T00:10:53Z"
-                      },
-                      {
-                        "id": "verify-logic",
-                        "name": "Run ./gradlew :build-logic:check",
-                        "state": "done",
-                        "finished": "2026-12-22T00:11:00Z"
-                      },
-                      {
-                        "id": "verify-docs",
-                        "name": "Run ./gradlew dokkaGeneratePublicationHtml",
-                        "state": "done",
-                        "finished": "2026-12-22T00:11:12Z"
-                      },
-                      {
-                        "id": "verify-nested",
-                        "name": "Run ./gradlew integrationTest e2eTest nonfunctionalTest --continue",
-                        "state": "done",
-                        "finished": "2026-12-22T00:26:33Z"
-                      },
-                      {
-                        "id": "verify-isolated",
-                        "name": "Publish markers-core to its test repository with isolated projects on",
-                        "state": "done",
-                        "finished": "2026-12-22T00:27:05Z"
-                      },
-                      {
-                        "id": "verify-measure",
-                        "name": "Measure build/testkit/home and the nested-build time, and correct the README and CONTRIBUTING figures if they moved",
-                        "state": "done",
-                        "finished": "2026-12-22T00:41:43Z"
-                      },
-                      {
-                        "id": "verify-versions",
-                        "name": "Confirm both version lines are 1.0.0-SNAPSHOT",
-                        "state": "done",
-                        "finished": "2026-12-22T00:27:12Z"
-                      }
-                    ],
-                    "started": "2026-12-22T00:06:41Z",
-                    "finished": "2026-12-22T00:41:50Z",
-                    "report": "./gradlew build passed (build-logic 160, build-base 56, build-jvm-library 68, build-publishing 231, build-catalog 40, test-harness 241, markers-core 16, the JavaScript compile of the shared sources); :build-logic:check passed (component 95, gating 52, deterministic 13); dokkaGeneratePublicationHtml passed with the markers-core pages; integrationTest e2eTest nonfunctionalTest --continue passed (integration: build-base 21, build-jvm-library 22, build-publishing 63, test-harness 41; markers-core e2e 5; test-harness nonfunctional 27); :markers-core:publishAllPublicationsToTestRepository with isolated projects passed twice, the cache reused, nothing signed; both version lines are 1.0.0-SNAPSHOT. Measured on an empty TestKit home: 11 min 40 s and 1448 MB, the README and CONTRIBUTING figures corrected to about 1.4 GB and about twelve minutes."
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-22T00:42:10Z",
-                "ended": "2026-12-22T00:59:00Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-22T00:42:10Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T00:59:00Z",
-                    "findings": {
-                      "test": 8,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 7
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/11-markers/ca070e8d/tests/index.html",
-                    "note": "Changes requested: 8 findings, all on the tests (1 minor, 7 other), none on the code. They touch four Rows: test publications left unsigned, the markers' conventions, the JavaScript compile check and the annotation's and conventions' own tests. Every test the review ran passed, 490 of 490 in 68 classes, before the Correction."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-22T01:38:35Z",
-                "ended": "2026-12-22T01:55:26Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-22T01:38:35Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T01:55:26Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 4
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/11-markers/949b5d33/tests/index.html",
-                    "note": "Changes requested: 4 findings, all on the tests (4 other), none on the code. They touch three Rows: test publications left unsigned, the root POM's dependency on `markers-core-jvm` and the JavaScript compile check. Every test the review ran passed, 506 of 506 in 70 classes, before the Correction."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-22T02:54:36Z",
-                "ended": "2026-12-22T03:29:57Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-22T02:54:36Z",
-                  "note": "Quality Review 3: running"
-                },
-                "detail": "Quality Review 3 running.",
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T03:29:57Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 3
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/11-markers/dda89436/tests/index.html",
-                    "note": "Changes requested: 4 findings, all on the tests (1 minor, 3 other), none on the code. They touch three Rows: the module `markers-core` and `@SupportedExtension`, the JavaScript compile check and the annotation's and the conventions' own tests. Every test the review ran passed, 523 of 523 in 72 classes, before the Correction; the integration tests ran a second time after a JVM crash in one nested build stopped the first run."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-22T03:45:15Z",
-                "ended": "2026-12-22T04:17:32Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-22T03:45:15Z",
-                  "note": "Quality Review 4: running"
-                },
-                "detail": "Quality Review 4 running.",
-                "qa": [
-                  {
-                    "pass": 4,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T04:17:32Z",
-                    "findings": {
-                      "test": 6,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 5,
-                      "other": 2
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/11-markers/f2745465/tests/index.html",
-                    "note": "Changes requested: 7 findings, 6 on the tests and 1 on the code (5 minor, 2 other). They touch three Rows: the annotation's and the conventions' own tests, test publications left unsigned and the root POM's dependency on `markers-core-jvm`. Every test the review ran passed, 528 of 528 in 72 classes, before the Correction."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-22T05:30:54Z",
-                "ended": "2026-12-22T06:21:04Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-22T05:30:54Z",
-                  "note": "Quality Review 5: running"
-                },
-                "detail": "Quality Review 5 running.",
-                "qa": [
-                  {
-                    "pass": 5,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T06:21:04Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 3,
-                      "other": 1
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/11-markers/1279cb9b/tests/index.html",
-                    "note": "Changes requested: 4 findings, all on the tests (3 minor, 1 other), none on the code. They touch two Rows: the annotation's and the conventions' own tests and the JavaScript compile check. Every test the review ran passed, 534 of 534 in 73 classes, before the Correction."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-22T14:56:29Z",
-                "ended": "2026-12-22T15:17:36Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-22T14:56:29Z",
-                  "note": "Quality Review 6: running"
-                },
-                "detail": "Quality Review 6 running.",
-                "qa": [
-                  {
-                    "pass": 6,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T15:17:36Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 2
-                    },
-                    "severity": {
-                      "minor": 4,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/11-markers/800cefaa/tests/index.html",
-                    "note": "Changes requested: 4 findings, 2 on the tests and 2 on the code (4 minor). They touch three Rows: the annotation's and the conventions' own tests, the JavaScript compile check and the markers' CHANGELOG, the README and CONTRIBUTING. Every test the review ran passed, 537 of 537 in 73 classes, before the Correction, whose minor fixes are made on the spot with no further review."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-22T00:59:00Z",
-                "ended": "2026-12-22T01:38:35Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-22T00:59:00Z",
-                  "note": "Quality Review 1: changes-requested"
-                },
-                "detail": "Quality Review 1: changes requested, 8 findings (1 minor, 7 other; 8 test); a Correction, then the next review.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "remediation"
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T00:59:00Z",
-                    "findings": {
-                      "test": 8,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 7
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/11-markers/ca070e8d/tests/index.html",
-                    "note": "Changes requested: 8 findings, all on the tests (1 minor, 7 other), none on the code. They touch four Rows: test publications left unsigned, the markers' conventions, the JavaScript compile check and the annotation's and conventions' own tests. Every test the review ran passed, 490 of 490 in 68 classes, before the Correction."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-22T01:55:26Z",
-                "ended": "2026-12-22T02:16:08Z",
-                "endedBy": "run-restarted",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-22T01:55:26Z",
-                  "note": "Quality Review 2: changes-requested"
-                },
-                "detail": "Quality Review 2: changes requested, 4 findings (4 other; 4 test); a Correction, then the next review.",
-                "remediation": {
-                  "pass": 2,
-                  "route": "remediation"
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T01:55:26Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 4
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/11-markers/949b5d33/tests/index.html",
-                    "note": "Changes requested: 4 findings, all on the tests (4 other), none on the code. They touch three Rows: test publications left unsigned, the root POM's dependency on `markers-core-jvm` and the JavaScript compile check. Every test the review ran passed, 506 of 506 in 70 classes, before the Correction."
-                  }
-                ],
-                "outage": "The machine blue-screened while the fixes for review pass 2 were being checked."
-              },
-              {
-                "since": "2026-12-22T02:22:05Z",
-                "ended": "2026-12-22T02:54:36Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-22T02:54:08Z",
-                  "note": "Correction of Quality Review 2"
-                },
-                "detail": "All four test gaps are closed. From a clean tree the build ran 833 tests and the nested-build sets 191, with no failure.",
-                "remediation": {
-                  "pass": 2,
-                  "route": "remediation"
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T01:55:26Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 4
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/11-markers/949b5d33/tests/index.html",
-                    "note": "Changes requested: 4 findings, all on the tests (4 other), none on the code. They touch three Rows: test publications left unsigned, the root POM's dependency on `markers-core-jvm` and the JavaScript compile check. Every test the review ran passed, 506 of 506 in 70 classes, before the Correction."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-22T03:29:57Z",
-                "ended": "2026-12-22T03:45:15Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-22T03:44:56Z",
-                  "note": "1 of 2 stages done; the next current"
-                },
-                "detail": "All four test gaps are closed. The build ran 837 tests and the harness's integration set and the consumer proof 52, with no failure.",
-                "remediation": {
-                  "pass": 3,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Close the four test gaps",
-                      "state": "done",
-                      "finished": "2026-12-22T03:44:56Z",
-                      "report": "All four test gaps are closed. The build ran 837 tests and the harness's integration set and the consumer proof 52, with no failure."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Fourth review",
-                      "state": "current",
-                      "started": "2026-12-22T03:44:56Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T03:29:57Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 3
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/11-markers/dda89436/tests/index.html",
-                    "note": "Changes requested: 4 findings, all on the tests (1 minor, 3 other), none on the code. They touch three Rows: the module `markers-core` and `@SupportedExtension`, the JavaScript compile check and the annotation's and the conventions' own tests. Every test the review ran passed, 523 of 523 in 72 classes, before the Correction; the integration tests ran a second time after a JVM crash in one nested build stopped the first run."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-22T04:17:32Z",
-                "ended": "2026-12-22T05:30:54Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-22T05:30:14Z",
-                  "note": "1 of 2 stages done; the next current"
-                },
-                "detail": "Every loose check is tightened. The build ran 841 tests and the nested-build sets 194, with no failure.",
-                "remediation": {
-                  "pass": 4,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Tighten the loose checks",
-                      "state": "done",
-                      "finished": "2026-12-22T05:30:14Z",
-                      "report": "Every loose check is tightened. The build ran 841 tests and the nested-build sets 194, with no failure."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Fifth review",
-                      "state": "current",
-                      "started": "2026-12-22T05:30:14Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 4,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T04:17:32Z",
-                    "findings": {
-                      "test": 6,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 5,
-                      "other": 2
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/11-markers/f2745465/tests/index.html",
-                    "note": "Changes requested: 7 findings, 6 on the tests and 1 on the code (5 minor, 2 other). They touch three Rows: the annotation's and the conventions' own tests, test publications left unsigned and the root POM's dependency on `markers-core-jvm`. Every test the review ran passed, 528 of 528 in 72 classes, before the Correction."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-22T06:21:04Z",
-                "ended": "2026-12-22T06:25:32Z",
-                "endedBy": "run-restarted",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-22T06:21:04Z",
-                  "note": "Quality Review 5: changes-requested"
-                },
-                "detail": "Quality Review 5: changes requested, 4 findings (3 minor, 1 other; 4 test); a Correction, then the next review.",
-                "remediation": {
-                  "pass": 5,
-                  "route": "remediation"
-                },
-                "qa": [
-                  {
-                    "pass": 5,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T06:21:04Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 3,
-                      "other": 1
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/11-markers/1279cb9b/tests/index.html",
-                    "note": "Changes requested: 4 findings, all on the tests (3 minor, 1 other), none on the code. They touch two Rows: the annotation's and the conventions' own tests and the JavaScript compile check. Every test the review ran passed, 534 of 534 in 73 classes, before the Correction."
-                  }
-                ],
-                "outage": "the PC was shut down while the fifth review findings were being fixed"
-              },
-              {
-                "since": "2026-12-22T14:36:03Z",
-                "ended": "2026-12-22T14:56:29Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-22T14:56:08Z",
-                  "note": "1 of 2 stages done; the next current"
-                },
-                "detail": "The four test findings are fixed. The build ran 843 tests and the nested-build sets 195 from an empty home in 11 min 2 s, with no failure.",
-                "remediation": {
-                  "pass": 5,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fix the four test findings and measure again",
-                      "state": "done",
-                      "started": "2026-12-22T14:36:03Z",
-                      "finished": "2026-12-22T14:56:08Z",
-                      "report": "The four test findings are fixed. The build ran 843 tests and the nested-build sets 195 from an empty home in 11 min 2 s, with no failure."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Sixth review",
-                      "state": "current",
-                      "started": "2026-12-22T14:56:08Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 5,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T06:21:04Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 3,
-                      "other": 1
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/11-markers/1279cb9b/tests/index.html",
-                    "note": "Changes requested: 4 findings, all on the tests (3 minor, 1 other), none on the code. They touch two Rows: the annotation's and the conventions' own tests and the JavaScript compile check. Every test the review ran passed, 534 of 534 in 73 classes, before the Correction."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-22T15:17:36Z",
-                "ended": "2026-12-22T15:31:13Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-22T15:30:38Z",
-                  "note": "1 of 1 stage done"
-                },
-                "detail": "The four minor fixes are in. The build ran 844 tests and the change's own tests 538, with no failure.",
-                "remediation": {
-                  "pass": 6,
-                  "route": "on-the-spot",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Make the four minor fixes",
-                      "state": "done",
-                      "started": "2026-12-22T15:17:36Z",
-                      "finished": "2026-12-22T15:30:38Z",
-                      "report": "The four minor fixes are in. The build ran 844 tests and the change's own tests 538, with no failure."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 6,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T15:17:36Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 2
-                    },
-                    "severity": {
-                      "minor": 4,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/11-markers/800cefaa/tests/index.html",
-                    "note": "Changes requested: 4 findings, 2 on the tests and 2 on the code (4 minor). They touch three Rows: the annotation's and the conventions' own tests, the JavaScript compile check and the markers' CHANGELOG, the README and CONTRIBUTING. Every test the review ran passed, 537 of 537 in 73 classes, before the Correction, whose minor fixes are made on the spot with no further review."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "markers-module": "The module `markers-core` and `@SupportedExtension`",
-            "root-pom": "The root POM's dependency on `markers-core-jvm`",
-            "kotlin-java-levels": "Java 11, language and API version 2.3, the standard library at 2.3.0",
-            "js-compile-check": "The JavaScript compile check, `markers-core-commoncheck`",
-            "markers-conventions": "The markers' conventions in `build-logic`, and the root's API reference",
-            "test-publication-signing": "Test publications left unsigned (#32)",
-            "consumer-proofs": "The consumer proofs against a file repository",
-            "markers-tests": "The annotation's and the conventions' own tests",
-            "prose": "The markers' CHANGELOG, the README and CONTRIBUTING"
-          },
-          "recon": {
-            "interview": {
-              "reconstructed": true,
-              "ended": null,
-              "trail": [],
-              "milestones": []
-            },
-            "research": {
-              "reconstructed": true,
-              "ended": "2026-12-21",
-              "trail": [
-                {
-                  "date": "2026-12-21",
-                  "label": "Nothing to research; the plan next"
-                }
-              ],
-              "milestones": [
-                {
-                  "date": "2026-12-21",
-                  "label": "Gap from the parent's research",
-                  "ref": "../architecture.md#67-the-markers-markers-core-markers-core-commoncheck",
-                  "note": "The parent's design of the markers and its research on publishing a multiplatform library with one JVM target, checked against the code at the baseline: no project of the build is a markers module, `gradle.properties` already declares the markers' version line, and `build-logic`'s publication convention gives a publication only to a Gradle plugin module or a catalog. The research built and ran nothing, so the root-POM rewrite and the reading by a Kotlin 2.2.0 compiler are this unit's tests to prove."
-                }
-              ]
-            }
-          }
-        },
         "tests": {
           "updated": "2026-12-22T15:30:38Z",
           "added": [
@@ -12377,15 +10630,41 @@ window.dashboardLive&&window.dashboardLive("plan",
               "from": "2026-12-22T15:17:36Z",
               "to": "2026-12-22T15:31:13Z",
               "ms": 817000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-22T15:31:13Z",
+              "to": "2026-12-22T18:06:58Z",
+              "ms": 9345000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-22T18:55:31Z",
+              "to": "2026-12-22T18:58:46Z",
+              "ms": 195000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-22T18:58:46Z",
+              "to": "2026-12-22T19:04:16Z",
+              "ms": 330000
             }
           ],
-          "activeMs": 36064000,
+          "activeMs": 45934000,
           "untimed": 2,
           "rows": 12,
           "asBuilt": {
             "amended": 6,
-            "as-planned": 3,
-            "pending": 3
+            "as-planned": 6
           },
           "qa": [
             {
@@ -12450,7 +10729,36 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ],
           "sized": "2026-12-21T17:24:44Z",
-          "merged": null
+          "merged": "2026-12-22T18:58:42Z"
+        },
+        "dump": {
+          "merge": "aa4fb16",
+          "dumps": 4,
+          "changed": true,
+          "lines": [
+            89,
+            92
+          ],
+          "classes": [
+            15,
+            16
+          ],
+          "members": [
+            44,
+            44
+          ],
+          "added": {
+            "classes": 1,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 50,
+          "merge": "aa4fb16d2b85e2536aa51ff72bb2a10949e93a42"
         }
       },
       "gap": {
@@ -12574,8 +10882,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#67-the-markers-markers-core-markers-core-commoncheck"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#11's run has started; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #50 as `aa4fb16`: `markers-core`, the organization's markers, with nothing published: a Kotlin Multiplatform library with one JVM target that holds `@SupportedExtension` in `com.spartanlabs.annotation`, on the markers' own version line. Its root POM depends on `markers-core-jvm` alone, its classes are Java 11 and a Kotlin 2.2.0 compiler reads them, two floors the markers now promise. The unpublished `markers-core-commoncheck` compiles the shared sources for JavaScript. `build-logic` gains three conventions and a multiplatform kind of publication, and a build that publishes a module only to its `test` repository signs nothing of it, which fixes #32. `check` runs 18 of the module's tests, and `e2eTest` 5 more, the proof with a Kotlin 2.2.0 build on Java 11 and a consumer that reads only the POM; the change adds nineteen nested builds in all. The pull request's hosted run passed every job, the plugin tests in 10 minutes 59 seconds. JavaScript and Wasm targets are left to #20, and the first publication to #14."
       }
     },
     {
@@ -12597,6 +10905,4424 @@ window.dashboardLive&&window.dashboardLive("plan",
         "dates": {
           "created": "2026-12-06",
           "landed": null
+        },
+        "board": "12-acceptance-tests/dashboard.html",
+        "folder": "12-acceptance-tests/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-23T00:23:30Z",
+          "updated": "2026-12-23T01:54:33Z",
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-22",
+              "at": "2026-12-22T22:43:30Z",
+              "findings": {
+                "test": 12,
+                "code": 2
+              },
+              "severity": {
+                "minor": 4,
+                "other": 10
+              },
+              "route": "remediation",
+              "note": "Changes requested: 14 findings, 12 on the tests and 2 on the code (4 minor, 10 other). They touch six Rows: the module `acceptance-tests`, the harness's readers and its settings parameter, a JVM library with both plugins, the catalog imported by its coordinates, a library of several modules and the framework's own published files. Every test the review ran passed in the end, 1110 of 1110 in 176 classes, before the Correction; three classes each failed once when a JVM crashed in the first run, and passed when run again."
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-22",
+              "at": "2026-12-22T23:22:40Z",
+              "findings": {
+                "test": 0,
+                "code": 4
+              },
+              "severity": {
+                "minor": 1,
+                "other": 3
+              },
+              "route": "remediation",
+              "note": "Changes requested: 4 findings, all on the code (1 minor, 3 other), and none on the tests. They touch three Rows: the module `acceptance-tests`, a JVM library with both plugins, and the harness's readers and its settings parameter. Every test the review ran passed, 1125 of 1125 in 176 classes, in one run."
+            },
+            {
+              "pass": 3,
+              "verdict": "approved",
+              "date": "2026-12-23",
+              "at": "2026-12-23T00:23:30Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "severity": {
+                "minor": 0,
+                "other": 0
+              },
+              "note": "Approved with no findings. Every test the review ran passed, 1127 of 1127 in 176 classes, in one run."
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-12-acceptance-tests",
+          "event": {
+            "name": "document",
+            "at": "2026-12-23T01:54:33Z",
+            "note": "7 of 7 stages done"
+          },
+          "interview": [
+            {
+              "text": "Which of the test cases that earlier units' notes name for this work are built here?",
+              "options": [
+                "All of them",
+                "Only what the issue and section 6.9 of the design list"
+              ],
+              "answer": "All of them: every test case the earlier units' notes name for this work is built here.",
+              "asked": "2026-12-22T19:23:20Z",
+              "answered": "2026-12-22T19:25:00Z"
+            }
+          ],
+          "asked": [
+            {
+              "step": "implementation",
+              "text": "The plan moves the catalog module's only deterministic test into the harness but leaves the module declaring a deterministic set, so one of its gating tests fails. How is the gap closed?",
+              "options": [
+                "Revise the plan to settle it, then finish the build",
+                "Leave the branch as it stands"
+              ],
+              "answer": null,
+              "asked": "2026-12-22T22:07:06Z",
+              "answered": "2026-12-22T22:09:00Z"
+            }
+          ],
+          "stages": [
+            {
+              "id": "harness",
+              "name": "The harness's moves and additions",
+              "state": "done",
+              "rows": [
+                "harness-support"
+              ],
+              "brief": "The harness holds the catalog reader, the published-file helpers, a Kotlin metadata reader and a settings parameter, tested there.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "harness-toml",
+                  "name": "Move the catalog reader",
+                  "state": "done",
+                  "finished": "2026-12-22T21:10:27Z"
+                },
+                {
+                  "id": "harness-files",
+                  "name": "Move the published-file helpers and the problem reader",
+                  "state": "done",
+                  "finished": "2026-12-22T21:11:32Z"
+                },
+                {
+                  "id": "harness-metadata",
+                  "name": "Read Kotlin metadata versions",
+                  "state": "done",
+                  "finished": "2026-12-22T21:16:36Z"
+                },
+                {
+                  "id": "harness-settings",
+                  "name": "Add the settings parameter",
+                  "state": "done",
+                  "finished": "2026-12-22T21:16:43Z"
+                }
+              ],
+              "started": "2026-12-22T21:09:30Z",
+              "finished": "2026-12-22T21:17:03Z",
+              "report": "The harness now holds the catalog reader, the published-file helpers and the configuration-cache problem reader as public API, reads the Kotlin metadata version of a jar's classes and takes statements for the settings' dependencyResolutionManagement; its tests pass. build-catalog's TestSetsGatingTest fails: with the catalog reader's deterministic test moved out, the module still declares a deterministic set that has no test."
+            },
+            {
+              "id": "module",
+              "name": "The module and its wiring",
+              "state": "done",
+              "rows": [
+                "module"
+              ],
+              "brief": "The module `acceptance-tests` is included, declares its three sets, reaches the four modules' test repositories and is listed in the root settings test.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "module-script",
+                  "name": "Write the build script",
+                  "state": "done",
+                  "finished": "2026-12-22T21:17:51Z"
+                },
+                {
+                  "id": "module-include",
+                  "name": "Include the module",
+                  "state": "done",
+                  "finished": "2026-12-22T21:17:58Z"
+                },
+                {
+                  "id": "module-gating",
+                  "name": "Write its gating tests and the includes' list",
+                  "state": "done",
+                  "finished": "2026-12-22T21:18:52Z"
+                }
+              ],
+              "started": "2026-12-22T21:17:03Z",
+              "finished": "2026-12-22T21:19:01Z",
+              "report": "The module acceptance-tests is included first in the root settings, applies the Kotlin/JVM, test-set and nested-build conventions, declares the gating, end-to-end and nonfunctional sets, and its two nested-build sets publish the four framework-line modules to their test repositories first; a dry run with isolated projects on configures that wiring. Its gating tests and the root settings test pass."
+            },
+            {
+              "id": "own-files",
+              "name": "The framework's own files",
+              "state": "done",
+              "rows": [
+                "framework-files"
+              ],
+              "brief": "The tests read the four modules' published files and check them.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "own-files-fixture",
+                  "name": "Write the fixture",
+                  "state": "done",
+                  "finished": "2026-12-22T21:22:15Z"
+                },
+                {
+                  "id": "own-files-plugins",
+                  "name": "Check the plugin modules and the markers",
+                  "state": "done",
+                  "finished": "2026-12-22T21:22:21Z"
+                },
+                {
+                  "id": "own-files-catalog",
+                  "name": "Check the catalog",
+                  "state": "done",
+                  "finished": "2026-12-22T21:22:28Z"
+                }
+              ],
+              "started": "2026-12-22T21:19:01Z",
+              "finished": "2026-12-22T21:22:34Z",
+              "report": "The tests read the four modules' test publications and pass: each plugin module publishes exactly its jar, sources jar, javadoc jar, POM and module metadata with checksums and no signature, its classes are Java 17 with Kotlin metadata 2.4.0, and its POM carries its dependencies and the entries Maven Central asks for; each marker is a POM of pom packaging depending on its implementation; the catalog is a toml with its POM and module metadata, holding the three plugins at the build's version and the five tools at the repository's versions."
+            },
+            {
+              "id": "library",
+              "name": "The library's acceptance",
+              "state": "done",
+              "rows": [
+                "library-acceptance",
+                "catalog-import",
+                "publication-consumer",
+                "module"
+              ],
+              "brief": "A library that applies the plugins by alias gets the conventions with its own settings, publishes signed and unsigned, and is resolved.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "library-sample",
+                  "name": "Write the sample",
+                  "state": "done",
+                  "finished": "2026-12-22T21:26:45Z"
+                },
+                {
+                  "id": "library-conventions",
+                  "name": "Show each convention",
+                  "state": "done",
+                  "finished": "2026-12-22T21:26:51Z"
+                },
+                {
+                  "id": "library-release",
+                  "name": "Publish, sign and resolve",
+                  "state": "done",
+                  "finished": "2026-12-22T21:28:59Z"
+                },
+                {
+                  "id": "library-checks",
+                  "name": "Show the checks and the release tag",
+                  "state": "done",
+                  "finished": "2026-12-22T21:29:05Z"
+                }
+              ],
+              "started": "2026-12-22T21:22:34Z",
+              "finished": "2026-12-22T21:29:23Z",
+              "report": "A library that imports the published catalog and applies the JVM library and publishing plugins by alias, from the framework's test publication, gets every convention with its own settings: Java 17 classes with Kotlin metadata 2.4.0 in explicit API mode, an API dump without its marked declaration, detekt under its own configuration, its gating set, its own POM and API reference footer, three checks passing in check and the two umbrella checks skipped, then failing on a folder no project owns. Its snapshot publishes unsigned and its release signed with a throwaway key; the release tag passes in three forms and a wrong one fails while the configuration cache is reused; a snapshot dependency fails the release-metadata check; a consumer resolves the release. One nested Gradle daemon crashed with an access violation in a GC thread during the first run of the release test; the rerun passed."
+            },
+            {
+              "id": "roots",
+              "name": "Root scripts and the builds around them",
+              "state": "done",
+              "rows": [
+                "multi-module-library",
+                "plugin-versions",
+                "library-acceptance"
+              ],
+              "brief": "The root scripts a library can and cannot have, the base plugin, two versions and a library's own convention are tested from the repositories.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "roots-scripts",
+                  "name": "The thirteen root cases",
+                  "state": "done",
+                  "finished": "2026-12-22T21:33:07Z"
+                },
+                {
+                  "id": "roots-base",
+                  "name": "The base plugin in two modules",
+                  "state": "done",
+                  "finished": "2026-12-22T21:35:00Z"
+                },
+                {
+                  "id": "roots-versions",
+                  "name": "Two framework versions",
+                  "state": "done",
+                  "finished": "2026-12-22T21:35:51Z"
+                },
+                {
+                  "id": "roots-convention",
+                  "name": "A library's own convention",
+                  "state": "done",
+                  "finished": "2026-12-22T21:36:53Z"
+                }
+              ],
+              "started": "2026-12-22T21:29:23Z",
+              "finished": "2026-12-22T21:36:59Z",
+              "report": "With the framework taken from its test publication, the thirteen root scripts of a two-module library behave as the trial tables said: eight pass, Dokka alone fails with the publishing plugin's refusal, the publishing plugin, the base plugin or Kotlin 2.2.0 alone fails without either refusal, and a module in a build without a Kotlin plugin fails with the refusal of its kind and no missing class. The base plugin by alias in two modules passes check with and without its root lines, detekt reading the library's own file; a newer build-base made from the published files fails the JVM library plugin with a message naming both versions; and a library's own convention plugin, taking the publishing plugin's marker, sets the POM its module publishes. One nested Gradle daemon crashed with an access violation in a GC thread; the rerun passed."
+            },
+            {
+              "id": "nonfunctional",
+              "name": "The cache and isolated projects",
+              "state": "done",
+              "rows": [
+                "cache-and-isolation",
+                "module"
+              ],
+              "brief": "A published library builds with the configuration cache stored, reused and under isolated projects.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "nonfunctional-cache",
+                  "name": "The cache",
+                  "state": "done",
+                  "finished": "2026-12-22T21:38:17Z"
+                },
+                {
+                  "id": "nonfunctional-isolated",
+                  "name": "Isolated projects",
+                  "state": "done",
+                  "finished": "2026-12-22T21:38:23Z"
+                }
+              ],
+              "started": "2026-12-22T21:36:59Z",
+              "finished": "2026-12-22T21:38:30Z",
+              "report": "A two-module library with both framework plugins and Dokka at its root, taken from the test publication, stores a configuration cache entry with no problem, reuses it, and publishes both modules to their own repositories under isolated projects with no problem."
+            },
+            {
+              "id": "prose",
+              "name": "The prose",
+              "state": "done",
+              "rows": [
+                "prose"
+              ],
+              "brief": "The README, `CONTRIBUTING.md` and the changelog describe the module and its sets.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "prose-readme",
+                  "name": "Write the README's Testing paragraph and its Building list",
+                  "state": "done",
+                  "finished": "2026-12-22T21:39:13Z"
+                },
+                {
+                  "id": "prose-contributing",
+                  "name": "Write CONTRIBUTING's rows and the module's section",
+                  "state": "done",
+                  "finished": "2026-12-22T21:39:39Z"
+                },
+                {
+                  "id": "prose-changelog",
+                  "name": "Write the changelog entry",
+                  "state": "done",
+                  "finished": "2026-12-22T21:39:49Z"
+                }
+              ],
+              "started": "2026-12-22T21:38:30Z",
+              "finished": "2026-12-22T21:39:55Z",
+              "report": "The README's Testing section describes acceptance-tests, its sets, the publication its nested-build sets take the framework from, and what a file repository proves and what waits for the first release; its Building list names the module's gating tests. CONTRIBUTING gains the module's gating-test command, a section on the module and its wiring, the harness's moved readers and new parameter, and the acceptance-tests commit scope. The root CHANGELOG has one Added entry for the module and the harness's additions. The nested-build figures wait for the measurement."
+            },
+            {
+              "id": "verification",
+              "name": "The verification",
+              "state": "done",
+              "rows": [
+                "job-time",
+                "cache-and-isolation"
+              ],
+              "brief": "The repository builds with its tests green, the new sets pass from an empty TestKit home, the time and the home's size are measured, and both version lines are unchanged.",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "verify-build",
+                  "name": "./gradlew build",
+                  "state": "done",
+                  "finished": "2026-12-22T21:40:50Z"
+                },
+                {
+                  "id": "verify-logic",
+                  "name": "./gradlew :build-logic:check",
+                  "state": "done",
+                  "finished": "2026-12-22T21:41:02Z"
+                },
+                {
+                  "id": "verify-sets",
+                  "name": "The three nested-build sets from an empty TestKit home",
+                  "state": "done",
+                  "finished": "2026-12-22T22:00:12Z"
+                },
+                {
+                  "id": "verify-isolated",
+                  "name": "The module's two sets with isolated projects on",
+                  "state": "done",
+                  "finished": "2026-12-22T22:06:05Z"
+                },
+                {
+                  "id": "verify-versions",
+                  "name": "Both version lines",
+                  "state": "done",
+                  "finished": "2026-12-22T22:06:12Z"
+                }
+              ],
+              "started": "2026-12-22T21:39:55Z",
+              "finished": "2026-12-22T22:06:18Z",
+              "report": "./gradlew build fails at :build-catalog:test alone: with its only deterministic test moved to the harness, build-catalog still declares the deterministic set, so TestSetsGatingTest finds no deterministic folder (18 tests, 1 failed); every other module builds. ./gradlew :build-logic:check passes. From an empty TestKit home in a copy without build folders, ./gradlew integrationTest e2eTest nonfunctionalTest --continue took 12 min 52 s and left build/testkit/home at 1.5 GB (1,563,362,462 bytes); three tests failed when a nested Gradle daemon or worker crashed with an access violation, and all three pass on a rerun. The README and CONTRIBUTING now say about thirteen minutes; the size stays about 1.5 GB. The module's e2e and nonfunctional sets pass with isolated projects on, and both version lines are still 1.0.0-SNAPSHOT.",
+              "result": "passed"
+            }
+          ],
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-23T00:23:40Z",
+                "finished": "2026-12-23T00:43:40Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-23T00:43:40Z",
+                "finished": "2026-12-23T01:01:55Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-23T01:01:55Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-23T01:01:55Z",
+                "finished": "2026-12-23T01:41:42Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-23T01:41:42Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-23T01:41:42Z",
+                "finished": "2026-12-23T01:52:06Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-23T01:52:06Z",
+                "finished": "2026-12-23T01:54:33Z"
+              }
+            ]
+          },
+          "open": [
+            {
+              "text": "The tests of the framework's own files and of two framework versions hold only at a snapshot version, and would fail on the first release's commit.",
+              "raised": "reopen",
+              "ref": "plan.md#53-the-frameworks-own-files",
+              "shownOpen": "2026-12-22T20:54:19Z",
+              "resolved": "2026-12-22T20:55:09Z"
+            },
+            {
+              "text": "The plan's non-goals do not name the module's move onto the latest release, which the board's Row built-by-release leaves for later.",
+              "raised": "reopen",
+              "ref": "plan.md#4-non-goals",
+              "shownOpen": "2026-12-22T20:59:57Z",
+              "resolved": "2026-12-22T21:00:13Z"
+            },
+            {
+              "text": "Moving the catalog reader's deterministic test out of build-catalog leaves that module declaring a deterministic set with no test in it: its deterministicTest task finds no matching test and its TestSetsGatingTest still expects a deterministic folder. The plan keeps build-catalog's build script unchanged, so how the module's sets follow the move is left open.",
+              "raised": "step-complete",
+              "ref": "plan.md section 6.8",
+              "shownOpen": "2026-12-22T21:17:03Z",
+              "resolved": "2026-12-22T22:18:35Z"
+            },
+            {
+              "text": "build-catalog still declares the deterministic test set after its only deterministic test moved to the harness, so its TestSetsGatingTest fails and ./gradlew build is red.",
+              "raised": "implementation-stage verification",
+              "shownOpen": "2026-12-22T22:06:18Z",
+              "resolved": "2026-12-22T22:18:35Z"
+            }
+          ],
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-22T19:23:08Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-22T19:23:08Z",
+                "ended": "2026-12-22T19:23:20Z",
+                "endedBy": "halted",
+                "to": "interview",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-22T19:23:08Z"
+                },
+                "detail": "A new unpublished module of tests over the published files; one system, no published API.",
+                "interview": [
+                  {
+                    "text": "Which of the test cases that earlier units' notes name for this work are built here?",
+                    "options": [
+                      "All of them",
+                      "Only what the issue and section 6.9 of the design list"
+                    ],
+                    "answer": "All of them: every test case the earlier units' notes name for this work is built here.",
+                    "asked": "2026-12-22T19:23:20Z",
+                    "answered": "2026-12-22T19:25:00Z"
+                  }
+                ],
+                "held": true
+              },
+              {
+                "since": "2026-12-22T19:25:00Z",
+                "ended": "2026-12-22T19:48:36Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-22T19:25:00Z"
+                },
+                "detail": "Every test case the earlier units' notes name for this work is built here.",
+                "interview": [
+                  {
+                    "text": "Which of the test cases that earlier units' notes name for this work are built here?",
+                    "options": [
+                      "All of them",
+                      "Only what the issue and section 6.9 of the design list"
+                    ],
+                    "answer": "All of them: every test case the earlier units' notes name for this work is built here.",
+                    "asked": "2026-12-22T19:23:20Z",
+                    "answered": "2026-12-22T19:25:00Z"
+                  }
+                ]
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-22T19:48:36Z",
+                "ended": "2026-12-22T21:09:00Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-22T21:02:43Z"
+                },
+                "detail": "The consequences record no published artifact, the harness's moved and added members with their importers, 30 more nested builds in the plugin-test job and the split a 15-minute job takes before the merge, every case the landed units assigned with where it is met, and a dated note due on the architecture's section 6.9.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-22T19:48:36Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-22T19:48:36Z",
+                      "finished": "2026-12-22T19:52:54Z",
+                      "report": "The acceptance tests' slice holds against the code as built, its scope, seams and stability tier unchanged: the catalog publishes no jar, a test publication is unsigned at every version, and the plugin-test job takes about ten and a half minutes on a hosted runner before this work."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-22T19:52:54Z",
+                      "finished": "2026-12-22T20:13:53Z",
+                      "report": "The draft plans the module acceptance-tests with 25 nested builds in eight workspaces, the checks of the framework's own published files, the catalog reader and three file helpers moved into the harness, and the split of the plugin-test job written out for a hosted time of 15 minutes or more."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "rounds": [
+                        {
+                          "started": "2026-12-22T20:13:53Z",
+                          "finished": "2026-12-22T20:49:23Z",
+                          "report": "The check corrected the plan against the code as built: the root-script test now covers every root script of the two plugins' trial builds in thirteen cases, the base-plugin test is a library of two modules, the umbrella, release-tag and cache builds follow the checks as built, the POM assertion leaves the scope of build-base to #34, and the hosted job's time is read before the merge rather than in a stage, so the plan holds 30 nested builds with nothing left for a decision.",
+                          "result": "accepted"
+                        },
+                        {
+                          "started": "2026-12-22T20:54:19Z",
+                          "finished": "2026-12-22T20:55:09Z",
+                          "report": "The second check made every test read the build's version, so the files' test expects a version folder's maven-metadata.xml only at a snapshot and the two-versions test makes a build-base one patch above the build's, and the plan holds at the first release's version too.",
+                          "result": "accepted",
+                          "reopened": "Writing the consequences showed that the test of the framework's own files and the test of two framework versions hold only while the build's version is a snapshot, so the plan is corrected to hold at any version, the first release's included."
+                        }
+                      ],
+                      "started": "2026-12-22T20:59:57Z",
+                      "reopened": "The board's Row for building the module by the latest release has no non-goal in the plan to rest on, so the check runs again to add it.",
+                      "finished": "2026-12-22T21:00:13Z",
+                      "report": "The check added the non-goal that leaves the module's move onto the latest release to #23, so every Row of the board rests on a section of the plan.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "rounds": [
+                        {
+                          "started": "2026-12-22T20:49:23Z",
+                          "finished": "2026-12-22T20:54:19Z"
+                        },
+                        {
+                          "started": "2026-12-22T20:55:09Z",
+                          "finished": "2026-12-22T20:59:57Z",
+                          "report": "The consequences record no published artifact, the harness's moved and added members with their importers, 30 more nested builds in the plugin-test job, the split that a 15-minute job takes before the merge, and every case the landed units assigned, each mapped to where it is met."
+                        }
+                      ],
+                      "started": "2026-12-22T21:00:13Z",
+                      "finished": "2026-12-22T21:02:43Z",
+                      "report": "The consequences record no published artifact, the harness's moved and added members with their importers, 30 more nested builds in the plugin-test job and the split a 15-minute job takes before the merge, every case the landed units assigned with where it is met, and a dated note due on the architecture's section 6.9."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-22T21:02:43Z",
+                      "finished": "2026-12-22T21:09:00Z",
+                      "report": "The plan was accepted with no open decision: a new unpublished module tests the framework from its published files."
+                    }
+                  ]
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-22T21:09:00Z",
+                "ended": "2026-12-22T21:09:30Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-22T21:09:00Z"
+                },
+                "detail": "The plan was accepted with no open decision: a new unpublished module tests the framework from its published files.",
+                "branch": "feat/issue-12-acceptance-tests"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-22T21:09:30Z",
+                "ended": "2026-12-22T22:07:06Z",
+                "endedBy": "halted",
+                "to": "implementation",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-22T22:06:18Z",
+                  "note": "verification reported done; Quality Review next"
+                },
+                "detail": "./gradlew build fails at :build-catalog:test alone: with its only deterministic test moved to the harness, build-catalog still declares the deterministic set, so TestSetsGatingTest finds no deterministic folder (18 tests, 1 failed); every other module builds. ./gradlew :build-logic:check passes. From an empty TestKit home in a copy without build folders, ./gradlew integrationTest e2eTest nonfunctionalTest --continue took 12 min 52 s and left build/testkit/home at 1.5 GB (1,563,362,462 bytes); three tests failed when a nested Gradle daemon or worker crashed with an access violation, and all three pass on a rerun. The README and CONTRIBUTING now say about thirteen minutes; the size stays about 1.5 GB. The module's e2e and nonfunctional sets pass with isolated projects on, and both version lines are still 1.0.0-SNAPSHOT.",
+                "open": [
+                  {
+                    "text": "Moving the catalog reader's deterministic test out of build-catalog leaves that module declaring a deterministic set with no test in it: its deterministicTest task finds no matching test and its TestSetsGatingTest still expects a deterministic folder. The plan keeps build-catalog's build script unchanged, so how the module's sets follow the move is left open.",
+                    "raised": "step-complete",
+                    "ref": "plan.md section 6.8",
+                    "shownOpen": "2026-12-22T21:17:03Z"
+                  },
+                  {
+                    "text": "build-catalog still declares the deterministic test set after its only deterministic test moved to the harness, so its TestSetsGatingTest fails and ./gradlew build is red.",
+                    "raised": "implementation-stage verification",
+                    "shownOpen": "2026-12-22T22:06:18Z"
+                  }
+                ],
+                "stages": [
+                  {
+                    "id": "harness",
+                    "name": "The harness's moves and additions",
+                    "state": "done",
+                    "rows": [
+                      "harness-support"
+                    ],
+                    "brief": "The harness holds the catalog reader, the published-file helpers, a Kotlin metadata reader and a settings parameter, tested there.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "harness-toml",
+                        "name": "Move the catalog reader",
+                        "state": "done",
+                        "finished": "2026-12-22T21:10:27Z"
+                      },
+                      {
+                        "id": "harness-files",
+                        "name": "Move the published-file helpers and the problem reader",
+                        "state": "done",
+                        "finished": "2026-12-22T21:11:32Z"
+                      },
+                      {
+                        "id": "harness-metadata",
+                        "name": "Read Kotlin metadata versions",
+                        "state": "done",
+                        "finished": "2026-12-22T21:16:36Z"
+                      },
+                      {
+                        "id": "harness-settings",
+                        "name": "Add the settings parameter",
+                        "state": "done",
+                        "finished": "2026-12-22T21:16:43Z"
+                      }
+                    ],
+                    "started": "2026-12-22T21:09:30Z",
+                    "finished": "2026-12-22T21:17:03Z",
+                    "report": "The harness now holds the catalog reader, the published-file helpers and the configuration-cache problem reader as public API, reads the Kotlin metadata version of a jar's classes and takes statements for the settings' dependencyResolutionManagement; its tests pass. build-catalog's TestSetsGatingTest fails: with the catalog reader's deterministic test moved out, the module still declares a deterministic set that has no test."
+                  },
+                  {
+                    "id": "module",
+                    "name": "The module and its wiring",
+                    "state": "done",
+                    "rows": [
+                      "module"
+                    ],
+                    "brief": "The module `acceptance-tests` is included, declares its three sets, reaches the four modules' test repositories and is listed in the root settings test.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "module-script",
+                        "name": "Write the build script",
+                        "state": "done",
+                        "finished": "2026-12-22T21:17:51Z"
+                      },
+                      {
+                        "id": "module-include",
+                        "name": "Include the module",
+                        "state": "done",
+                        "finished": "2026-12-22T21:17:58Z"
+                      },
+                      {
+                        "id": "module-gating",
+                        "name": "Write its gating tests and the includes' list",
+                        "state": "done",
+                        "finished": "2026-12-22T21:18:52Z"
+                      }
+                    ],
+                    "started": "2026-12-22T21:17:03Z",
+                    "finished": "2026-12-22T21:19:01Z",
+                    "report": "The module acceptance-tests is included first in the root settings, applies the Kotlin/JVM, test-set and nested-build conventions, declares the gating, end-to-end and nonfunctional sets, and its two nested-build sets publish the four framework-line modules to their test repositories first; a dry run with isolated projects on configures that wiring. Its gating tests and the root settings test pass."
+                  },
+                  {
+                    "id": "own-files",
+                    "name": "The framework's own files",
+                    "state": "done",
+                    "rows": [
+                      "framework-files"
+                    ],
+                    "brief": "The tests read the four modules' published files and check them.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "own-files-fixture",
+                        "name": "Write the fixture",
+                        "state": "done",
+                        "finished": "2026-12-22T21:22:15Z"
+                      },
+                      {
+                        "id": "own-files-plugins",
+                        "name": "Check the plugin modules and the markers",
+                        "state": "done",
+                        "finished": "2026-12-22T21:22:21Z"
+                      },
+                      {
+                        "id": "own-files-catalog",
+                        "name": "Check the catalog",
+                        "state": "done",
+                        "finished": "2026-12-22T21:22:28Z"
+                      }
+                    ],
+                    "started": "2026-12-22T21:19:01Z",
+                    "finished": "2026-12-22T21:22:34Z",
+                    "report": "The tests read the four modules' test publications and pass: each plugin module publishes exactly its jar, sources jar, javadoc jar, POM and module metadata with checksums and no signature, its classes are Java 17 with Kotlin metadata 2.4.0, and its POM carries its dependencies and the entries Maven Central asks for; each marker is a POM of pom packaging depending on its implementation; the catalog is a toml with its POM and module metadata, holding the three plugins at the build's version and the five tools at the repository's versions."
+                  },
+                  {
+                    "id": "library",
+                    "name": "The library's acceptance",
+                    "state": "done",
+                    "rows": [
+                      "library-acceptance",
+                      "catalog-import",
+                      "publication-consumer",
+                      "module"
+                    ],
+                    "brief": "A library that applies the plugins by alias gets the conventions with its own settings, publishes signed and unsigned, and is resolved.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "library-sample",
+                        "name": "Write the sample",
+                        "state": "done",
+                        "finished": "2026-12-22T21:26:45Z"
+                      },
+                      {
+                        "id": "library-conventions",
+                        "name": "Show each convention",
+                        "state": "done",
+                        "finished": "2026-12-22T21:26:51Z"
+                      },
+                      {
+                        "id": "library-release",
+                        "name": "Publish, sign and resolve",
+                        "state": "done",
+                        "finished": "2026-12-22T21:28:59Z"
+                      },
+                      {
+                        "id": "library-checks",
+                        "name": "Show the checks and the release tag",
+                        "state": "done",
+                        "finished": "2026-12-22T21:29:05Z"
+                      }
+                    ],
+                    "started": "2026-12-22T21:22:34Z",
+                    "finished": "2026-12-22T21:29:23Z",
+                    "report": "A library that imports the published catalog and applies the JVM library and publishing plugins by alias, from the framework's test publication, gets every convention with its own settings: Java 17 classes with Kotlin metadata 2.4.0 in explicit API mode, an API dump without its marked declaration, detekt under its own configuration, its gating set, its own POM and API reference footer, three checks passing in check and the two umbrella checks skipped, then failing on a folder no project owns. Its snapshot publishes unsigned and its release signed with a throwaway key; the release tag passes in three forms and a wrong one fails while the configuration cache is reused; a snapshot dependency fails the release-metadata check; a consumer resolves the release. One nested Gradle daemon crashed with an access violation in a GC thread during the first run of the release test; the rerun passed."
+                  },
+                  {
+                    "id": "roots",
+                    "name": "Root scripts and the builds around them",
+                    "state": "done",
+                    "rows": [
+                      "multi-module-library",
+                      "plugin-versions",
+                      "library-acceptance"
+                    ],
+                    "brief": "The root scripts a library can and cannot have, the base plugin, two versions and a library's own convention are tested from the repositories.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "roots-scripts",
+                        "name": "The thirteen root cases",
+                        "state": "done",
+                        "finished": "2026-12-22T21:33:07Z"
+                      },
+                      {
+                        "id": "roots-base",
+                        "name": "The base plugin in two modules",
+                        "state": "done",
+                        "finished": "2026-12-22T21:35:00Z"
+                      },
+                      {
+                        "id": "roots-versions",
+                        "name": "Two framework versions",
+                        "state": "done",
+                        "finished": "2026-12-22T21:35:51Z"
+                      },
+                      {
+                        "id": "roots-convention",
+                        "name": "A library's own convention",
+                        "state": "done",
+                        "finished": "2026-12-22T21:36:53Z"
+                      }
+                    ],
+                    "started": "2026-12-22T21:29:23Z",
+                    "finished": "2026-12-22T21:36:59Z",
+                    "report": "With the framework taken from its test publication, the thirteen root scripts of a two-module library behave as the trial tables said: eight pass, Dokka alone fails with the publishing plugin's refusal, the publishing plugin, the base plugin or Kotlin 2.2.0 alone fails without either refusal, and a module in a build without a Kotlin plugin fails with the refusal of its kind and no missing class. The base plugin by alias in two modules passes check with and without its root lines, detekt reading the library's own file; a newer build-base made from the published files fails the JVM library plugin with a message naming both versions; and a library's own convention plugin, taking the publishing plugin's marker, sets the POM its module publishes. One nested Gradle daemon crashed with an access violation in a GC thread; the rerun passed."
+                  },
+                  {
+                    "id": "nonfunctional",
+                    "name": "The cache and isolated projects",
+                    "state": "done",
+                    "rows": [
+                      "cache-and-isolation",
+                      "module"
+                    ],
+                    "brief": "A published library builds with the configuration cache stored, reused and under isolated projects.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "nonfunctional-cache",
+                        "name": "The cache",
+                        "state": "done",
+                        "finished": "2026-12-22T21:38:17Z"
+                      },
+                      {
+                        "id": "nonfunctional-isolated",
+                        "name": "Isolated projects",
+                        "state": "done",
+                        "finished": "2026-12-22T21:38:23Z"
+                      }
+                    ],
+                    "started": "2026-12-22T21:36:59Z",
+                    "finished": "2026-12-22T21:38:30Z",
+                    "report": "A two-module library with both framework plugins and Dokka at its root, taken from the test publication, stores a configuration cache entry with no problem, reuses it, and publishes both modules to their own repositories under isolated projects with no problem."
+                  },
+                  {
+                    "id": "prose",
+                    "name": "The prose",
+                    "state": "done",
+                    "rows": [
+                      "prose"
+                    ],
+                    "brief": "The README, `CONTRIBUTING.md` and the changelog describe the module and its sets.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "prose-readme",
+                        "name": "Write the README's Testing paragraph and its Building list",
+                        "state": "done",
+                        "finished": "2026-12-22T21:39:13Z"
+                      },
+                      {
+                        "id": "prose-contributing",
+                        "name": "Write CONTRIBUTING's rows and the module's section",
+                        "state": "done",
+                        "finished": "2026-12-22T21:39:39Z"
+                      },
+                      {
+                        "id": "prose-changelog",
+                        "name": "Write the changelog entry",
+                        "state": "done",
+                        "finished": "2026-12-22T21:39:49Z"
+                      }
+                    ],
+                    "started": "2026-12-22T21:38:30Z",
+                    "finished": "2026-12-22T21:39:55Z",
+                    "report": "The README's Testing section describes acceptance-tests, its sets, the publication its nested-build sets take the framework from, and what a file repository proves and what waits for the first release; its Building list names the module's gating tests. CONTRIBUTING gains the module's gating-test command, a section on the module and its wiring, the harness's moved readers and new parameter, and the acceptance-tests commit scope. The root CHANGELOG has one Added entry for the module and the harness's additions. The nested-build figures wait for the measurement."
+                  },
+                  {
+                    "id": "verification",
+                    "name": "The verification",
+                    "state": "done",
+                    "rows": [
+                      "job-time",
+                      "cache-and-isolation"
+                    ],
+                    "brief": "The repository builds with its tests green, the new sets pass from an empty TestKit home, the time and the home's size are measured, and both version lines are unchanged.",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "verify-build",
+                        "name": "./gradlew build",
+                        "state": "done",
+                        "finished": "2026-12-22T21:40:50Z"
+                      },
+                      {
+                        "id": "verify-logic",
+                        "name": "./gradlew :build-logic:check",
+                        "state": "done",
+                        "finished": "2026-12-22T21:41:02Z"
+                      },
+                      {
+                        "id": "verify-sets",
+                        "name": "The three nested-build sets from an empty TestKit home",
+                        "state": "done",
+                        "finished": "2026-12-22T22:00:12Z"
+                      },
+                      {
+                        "id": "verify-isolated",
+                        "name": "The module's two sets with isolated projects on",
+                        "state": "done",
+                        "finished": "2026-12-22T22:06:05Z"
+                      },
+                      {
+                        "id": "verify-versions",
+                        "name": "Both version lines",
+                        "state": "done",
+                        "finished": "2026-12-22T22:06:12Z"
+                      }
+                    ],
+                    "started": "2026-12-22T21:39:55Z",
+                    "finished": "2026-12-22T22:06:18Z",
+                    "report": "./gradlew build fails at :build-catalog:test alone: with its only deterministic test moved to the harness, build-catalog still declares the deterministic set, so TestSetsGatingTest finds no deterministic folder (18 tests, 1 failed); every other module builds. ./gradlew :build-logic:check passes. From an empty TestKit home in a copy without build folders, ./gradlew integrationTest e2eTest nonfunctionalTest --continue took 12 min 52 s and left build/testkit/home at 1.5 GB (1,563,362,462 bytes); three tests failed when a nested Gradle daemon or worker crashed with an access violation, and all three pass on a rerun. The README and CONTRIBUTING now say about thirteen minutes; the size stays about 1.5 GB. The module's e2e and nonfunctional sets pass with isolated projects on, and both version lines are still 1.0.0-SNAPSHOT.",
+                    "result": "failed"
+                  }
+                ],
+                "held": true,
+                "asked": [
+                  {
+                    "text": "The plan moves the catalog module's only deterministic test into the harness but leaves the module declaring a deterministic set, so one of its gating tests fails. How is the gap closed?",
+                    "options": [
+                      "Revise the plan to settle it, then finish the build",
+                      "Leave the branch as it stands"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-22T22:07:06Z",
+                    "answered": "2026-12-22T22:09:00Z"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-22T22:09:00Z",
+                "ended": "2026-12-22T22:19:00Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-22T22:18:35Z",
+                  "note": "verification reported done; Quality Review next"
+                },
+                "detail": "With the catalog module declaring its gating set alone, its check and ./gradlew build pass.",
+                "stages": [
+                  {
+                    "id": "harness",
+                    "name": "The harness's moves and additions",
+                    "state": "done",
+                    "rows": [
+                      "harness-support"
+                    ],
+                    "brief": "The harness holds the catalog reader, the published-file helpers, a Kotlin metadata reader and a settings parameter, tested there.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "harness-toml",
+                        "name": "Move the catalog reader",
+                        "state": "done",
+                        "finished": "2026-12-22T21:10:27Z"
+                      },
+                      {
+                        "id": "harness-files",
+                        "name": "Move the published-file helpers and the problem reader",
+                        "state": "done",
+                        "finished": "2026-12-22T21:11:32Z"
+                      },
+                      {
+                        "id": "harness-metadata",
+                        "name": "Read Kotlin metadata versions",
+                        "state": "done",
+                        "finished": "2026-12-22T21:16:36Z"
+                      },
+                      {
+                        "id": "harness-settings",
+                        "name": "Add the settings parameter",
+                        "state": "done",
+                        "finished": "2026-12-22T21:16:43Z"
+                      }
+                    ],
+                    "started": "2026-12-22T21:09:30Z",
+                    "finished": "2026-12-22T21:17:03Z",
+                    "report": "The harness now holds the catalog reader, the published-file helpers and the configuration-cache problem reader as public API, reads the Kotlin metadata version of a jar's classes and takes statements for the settings' dependencyResolutionManagement; its tests pass. build-catalog's TestSetsGatingTest fails: with the catalog reader's deterministic test moved out, the module still declares a deterministic set that has no test."
+                  },
+                  {
+                    "id": "module",
+                    "name": "The module and its wiring",
+                    "state": "done",
+                    "rows": [
+                      "module"
+                    ],
+                    "brief": "The module `acceptance-tests` is included, declares its three sets, reaches the four modules' test repositories and is listed in the root settings test.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "module-script",
+                        "name": "Write the build script",
+                        "state": "done",
+                        "finished": "2026-12-22T21:17:51Z"
+                      },
+                      {
+                        "id": "module-include",
+                        "name": "Include the module",
+                        "state": "done",
+                        "finished": "2026-12-22T21:17:58Z"
+                      },
+                      {
+                        "id": "module-gating",
+                        "name": "Write its gating tests and the includes' list",
+                        "state": "done",
+                        "finished": "2026-12-22T21:18:52Z"
+                      }
+                    ],
+                    "started": "2026-12-22T21:17:03Z",
+                    "finished": "2026-12-22T21:19:01Z",
+                    "report": "The module acceptance-tests is included first in the root settings, applies the Kotlin/JVM, test-set and nested-build conventions, declares the gating, end-to-end and nonfunctional sets, and its two nested-build sets publish the four framework-line modules to their test repositories first; a dry run with isolated projects on configures that wiring. Its gating tests and the root settings test pass."
+                  },
+                  {
+                    "id": "own-files",
+                    "name": "The framework's own files",
+                    "state": "done",
+                    "rows": [
+                      "framework-files"
+                    ],
+                    "brief": "The tests read the four modules' published files and check them.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "own-files-fixture",
+                        "name": "Write the fixture",
+                        "state": "done",
+                        "finished": "2026-12-22T21:22:15Z"
+                      },
+                      {
+                        "id": "own-files-plugins",
+                        "name": "Check the plugin modules and the markers",
+                        "state": "done",
+                        "finished": "2026-12-22T21:22:21Z"
+                      },
+                      {
+                        "id": "own-files-catalog",
+                        "name": "Check the catalog",
+                        "state": "done",
+                        "finished": "2026-12-22T21:22:28Z"
+                      }
+                    ],
+                    "started": "2026-12-22T21:19:01Z",
+                    "finished": "2026-12-22T21:22:34Z",
+                    "report": "The tests read the four modules' test publications and pass: each plugin module publishes exactly its jar, sources jar, javadoc jar, POM and module metadata with checksums and no signature, its classes are Java 17 with Kotlin metadata 2.4.0, and its POM carries its dependencies and the entries Maven Central asks for; each marker is a POM of pom packaging depending on its implementation; the catalog is a toml with its POM and module metadata, holding the three plugins at the build's version and the five tools at the repository's versions."
+                  },
+                  {
+                    "id": "library",
+                    "name": "The library's acceptance",
+                    "state": "done",
+                    "rows": [
+                      "library-acceptance",
+                      "catalog-import",
+                      "publication-consumer",
+                      "module"
+                    ],
+                    "brief": "A library that applies the plugins by alias gets the conventions with its own settings, publishes signed and unsigned, and is resolved.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "library-sample",
+                        "name": "Write the sample",
+                        "state": "done",
+                        "finished": "2026-12-22T21:26:45Z"
+                      },
+                      {
+                        "id": "library-conventions",
+                        "name": "Show each convention",
+                        "state": "done",
+                        "finished": "2026-12-22T21:26:51Z"
+                      },
+                      {
+                        "id": "library-release",
+                        "name": "Publish, sign and resolve",
+                        "state": "done",
+                        "finished": "2026-12-22T21:28:59Z"
+                      },
+                      {
+                        "id": "library-checks",
+                        "name": "Show the checks and the release tag",
+                        "state": "done",
+                        "finished": "2026-12-22T21:29:05Z"
+                      }
+                    ],
+                    "started": "2026-12-22T21:22:34Z",
+                    "finished": "2026-12-22T21:29:23Z",
+                    "report": "A library that imports the published catalog and applies the JVM library and publishing plugins by alias, from the framework's test publication, gets every convention with its own settings: Java 17 classes with Kotlin metadata 2.4.0 in explicit API mode, an API dump without its marked declaration, detekt under its own configuration, its gating set, its own POM and API reference footer, three checks passing in check and the two umbrella checks skipped, then failing on a folder no project owns. Its snapshot publishes unsigned and its release signed with a throwaway key; the release tag passes in three forms and a wrong one fails while the configuration cache is reused; a snapshot dependency fails the release-metadata check; a consumer resolves the release. One nested Gradle daemon crashed with an access violation in a GC thread during the first run of the release test; the rerun passed."
+                  },
+                  {
+                    "id": "roots",
+                    "name": "Root scripts and the builds around them",
+                    "state": "done",
+                    "rows": [
+                      "multi-module-library",
+                      "plugin-versions",
+                      "library-acceptance"
+                    ],
+                    "brief": "The root scripts a library can and cannot have, the base plugin, two versions and a library's own convention are tested from the repositories.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "roots-scripts",
+                        "name": "The thirteen root cases",
+                        "state": "done",
+                        "finished": "2026-12-22T21:33:07Z"
+                      },
+                      {
+                        "id": "roots-base",
+                        "name": "The base plugin in two modules",
+                        "state": "done",
+                        "finished": "2026-12-22T21:35:00Z"
+                      },
+                      {
+                        "id": "roots-versions",
+                        "name": "Two framework versions",
+                        "state": "done",
+                        "finished": "2026-12-22T21:35:51Z"
+                      },
+                      {
+                        "id": "roots-convention",
+                        "name": "A library's own convention",
+                        "state": "done",
+                        "finished": "2026-12-22T21:36:53Z"
+                      }
+                    ],
+                    "started": "2026-12-22T21:29:23Z",
+                    "finished": "2026-12-22T21:36:59Z",
+                    "report": "With the framework taken from its test publication, the thirteen root scripts of a two-module library behave as the trial tables said: eight pass, Dokka alone fails with the publishing plugin's refusal, the publishing plugin, the base plugin or Kotlin 2.2.0 alone fails without either refusal, and a module in a build without a Kotlin plugin fails with the refusal of its kind and no missing class. The base plugin by alias in two modules passes check with and without its root lines, detekt reading the library's own file; a newer build-base made from the published files fails the JVM library plugin with a message naming both versions; and a library's own convention plugin, taking the publishing plugin's marker, sets the POM its module publishes. One nested Gradle daemon crashed with an access violation in a GC thread; the rerun passed."
+                  },
+                  {
+                    "id": "nonfunctional",
+                    "name": "The cache and isolated projects",
+                    "state": "done",
+                    "rows": [
+                      "cache-and-isolation",
+                      "module"
+                    ],
+                    "brief": "A published library builds with the configuration cache stored, reused and under isolated projects.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "nonfunctional-cache",
+                        "name": "The cache",
+                        "state": "done",
+                        "finished": "2026-12-22T21:38:17Z"
+                      },
+                      {
+                        "id": "nonfunctional-isolated",
+                        "name": "Isolated projects",
+                        "state": "done",
+                        "finished": "2026-12-22T21:38:23Z"
+                      }
+                    ],
+                    "started": "2026-12-22T21:36:59Z",
+                    "finished": "2026-12-22T21:38:30Z",
+                    "report": "A two-module library with both framework plugins and Dokka at its root, taken from the test publication, stores a configuration cache entry with no problem, reuses it, and publishes both modules to their own repositories under isolated projects with no problem."
+                  },
+                  {
+                    "id": "prose",
+                    "name": "The prose",
+                    "state": "done",
+                    "rows": [
+                      "prose"
+                    ],
+                    "brief": "The README, `CONTRIBUTING.md` and the changelog describe the module and its sets.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "prose-readme",
+                        "name": "Write the README's Testing paragraph and its Building list",
+                        "state": "done",
+                        "finished": "2026-12-22T21:39:13Z"
+                      },
+                      {
+                        "id": "prose-contributing",
+                        "name": "Write CONTRIBUTING's rows and the module's section",
+                        "state": "done",
+                        "finished": "2026-12-22T21:39:39Z"
+                      },
+                      {
+                        "id": "prose-changelog",
+                        "name": "Write the changelog entry",
+                        "state": "done",
+                        "finished": "2026-12-22T21:39:49Z"
+                      }
+                    ],
+                    "started": "2026-12-22T21:38:30Z",
+                    "finished": "2026-12-22T21:39:55Z",
+                    "report": "The README's Testing section describes acceptance-tests, its sets, the publication its nested-build sets take the framework from, and what a file repository proves and what waits for the first release; its Building list names the module's gating tests. CONTRIBUTING gains the module's gating-test command, a section on the module and its wiring, the harness's moved readers and new parameter, and the acceptance-tests commit scope. The root CHANGELOG has one Added entry for the module and the harness's additions. The nested-build figures wait for the measurement."
+                  },
+                  {
+                    "id": "verification",
+                    "name": "The verification",
+                    "state": "done",
+                    "rows": [
+                      "job-time",
+                      "cache-and-isolation"
+                    ],
+                    "brief": "The repository builds with its tests green, the new sets pass from an empty TestKit home, the time and the home's size are measured, and both version lines are unchanged.",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "verify-build",
+                        "name": "./gradlew build",
+                        "state": "done",
+                        "finished": "2026-12-22T21:40:50Z"
+                      },
+                      {
+                        "id": "verify-logic",
+                        "name": "./gradlew :build-logic:check",
+                        "state": "done",
+                        "finished": "2026-12-22T21:41:02Z"
+                      },
+                      {
+                        "id": "verify-sets",
+                        "name": "The three nested-build sets from an empty TestKit home",
+                        "state": "done",
+                        "finished": "2026-12-22T22:00:12Z"
+                      },
+                      {
+                        "id": "verify-isolated",
+                        "name": "The module's two sets with isolated projects on",
+                        "state": "done",
+                        "finished": "2026-12-22T22:06:05Z"
+                      },
+                      {
+                        "id": "verify-versions",
+                        "name": "Both version lines",
+                        "state": "done",
+                        "finished": "2026-12-22T22:06:12Z"
+                      }
+                    ],
+                    "started": "2026-12-22T21:39:55Z",
+                    "finished": "2026-12-22T22:06:18Z",
+                    "report": "./gradlew build fails at :build-catalog:test alone: with its only deterministic test moved to the harness, build-catalog still declares the deterministic set, so TestSetsGatingTest finds no deterministic folder (18 tests, 1 failed); every other module builds. ./gradlew :build-logic:check passes. From an empty TestKit home in a copy without build folders, ./gradlew integrationTest e2eTest nonfunctionalTest --continue took 12 min 52 s and left build/testkit/home at 1.5 GB (1,563,362,462 bytes); three tests failed when a nested Gradle daemon or worker crashed with an access violation, and all three pass on a rerun. The README and CONTRIBUTING now say about thirteen minutes; the size stays about 1.5 GB. The module's e2e and nonfunctional sets pass with isolated projects on, and both version lines are still 1.0.0-SNAPSHOT.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-22T22:19:00Z",
+                "ended": "2026-12-22T22:43:30Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-22T22:19:00Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T22:43:30Z",
+                    "findings": {
+                      "test": 12,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 4,
+                      "other": 10
+                    },
+                    "route": "remediation",
+                    "note": "Changes requested: 14 findings, 12 on the tests and 2 on the code (4 minor, 10 other). They touch six Rows: the module `acceptance-tests`, the harness's readers and its settings parameter, a JVM library with both plugins, the catalog imported by its coordinates, a library of several modules and the framework's own published files. Every test the review ran passed in the end, 1110 of 1110 in 176 classes, before the Correction; three classes each failed once when a JVM crashed in the first run, and passed when run again."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-22T22:57:46Z",
+                "ended": "2026-12-22T23:22:40Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-22T22:57:46Z",
+                  "note": "Quality Review 2: running"
+                },
+                "detail": "Quality Review 2 running.",
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T23:22:40Z",
+                    "findings": {
+                      "test": 0,
+                      "code": 4
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 3
+                    },
+                    "route": "remediation",
+                    "note": "Changes requested: 4 findings, all on the code (1 minor, 3 other), and none on the tests. They touch three Rows: the module `acceptance-tests`, a JVM library with both plugins, and the harness's readers and its settings parameter. Every test the review ran passed, 1125 of 1125 in 176 classes, in one run."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-22T23:42:30Z",
+                "ended": "2026-12-23T00:23:30Z",
+                "endedBy": "qa-pass",
+                "to": "document",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-22T23:42:30Z",
+                  "note": "Quality Review 3: running"
+                },
+                "detail": "Quality Review 3 running.",
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "approved",
+                    "date": "2026-12-23",
+                    "at": "2026-12-23T00:23:30Z",
+                    "findings": {
+                      "test": 0,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 0
+                    },
+                    "note": "Approved with no findings. Every test the review ran passed, 1127 of 1127 in 176 classes, in one run."
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-22T22:43:30Z",
+                "ended": "2026-12-22T22:57:46Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-22T22:56:56Z",
+                  "note": "fixes"
+                },
+                "detail": "The acceptance tests now show each of the library's settings at work. Without its own detekt file the library fails detekt on its violation; a gating class outside its package is not run; its style sheet is in the rendered reference; its barred module fails the logging-backend check, and a pin at another version fails the release-metadata check. The plugin modules' module metadata is held to its API and runtime dependencies and its sources variant, and their javadoc jars to Dokka's own files. The catalog's five tools are written out alias by alias. Every passing root case runs its tasks again and its aggregate pages are read at once, and each failing root case shows that its root script ran. The convention's footer is read from a rendered reference. The harness's gating test checks the metadata reader, the settings statements and the repository-file helpers; the module's gating test checks the inputs, the system properties and the module list; and the class-file reader is tested on every element kind, interfaces, absent versions, unknown tags and kinds, non-zip files and its logs. ./gradlew build passes, and so do the changed e2e classes and the harness's tests; one nested daemon crash with an access violation passed on its rerun.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 1's findings",
+                      "state": "done",
+                      "finished": "2026-12-22T22:56:56Z",
+                      "report": "The acceptance tests now show each of the library's settings at work. Without its own detekt file the library fails detekt on its violation; a gating class outside its package is not run; its style sheet is in the rendered reference; its barred module fails the logging-backend check, and a pin at another version fails the release-metadata check. The plugin modules' module metadata is held to its API and runtime dependencies and its sources variant, and their javadoc jars to Dokka's own files. The catalog's five tools are written out alias by alias. Every passing root case runs its tasks again and its aggregate pages are read at once, and each failing root case shows that its root script ran. The convention's footer is read from a rendered reference. The harness's gating test checks the metadata reader, the settings statements and the repository-file helpers; the module's gating test checks the inputs, the system properties and the module list; and the class-file reader is tested on every element kind, interfaces, absent versions, unknown tags and kinds, non-zip files and its logs. ./gradlew build passes, and so do the changed e2e classes and the harness's tests; one nested daemon crash with an access violation passed on its rerun."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 2",
+                      "state": "current",
+                      "started": "2026-12-22T22:56:56Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T22:43:30Z",
+                    "findings": {
+                      "test": 12,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 4,
+                      "other": 10
+                    },
+                    "route": "remediation",
+                    "note": "Changes requested: 14 findings, 12 on the tests and 2 on the code (4 minor, 10 other). They touch six Rows: the module `acceptance-tests`, the harness's readers and its settings parameter, a JVM library with both plugins, the catalog imported by its coordinates, a library of several modules and the framework's own published files. Every test the review ran passed in the end, 1110 of 1110 in 176 classes, before the Correction; three classes each failed once when a JVM crashed in the first run, and passed when run again."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-22T23:22:40Z",
+                "ended": "2026-12-22T23:42:30Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-22T23:41:09Z",
+                  "note": "1 of 2 stages done; the next current"
+                },
+                "detail": "Correction of Quality Review 2: Quality Review 3.",
+                "remediation": {
+                  "pass": 2,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 2's findings",
+                      "state": "done",
+                      "started": "2026-12-22T23:23:00Z",
+                      "finished": "2026-12-22T23:41:09Z"
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 3",
+                      "state": "current",
+                      "started": "2026-12-22T23:41:09Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T23:22:40Z",
+                    "findings": {
+                      "test": 0,
+                      "code": 4
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 3
+                    },
+                    "route": "remediation",
+                    "note": "Changes requested: 4 findings, all on the code (1 minor, 3 other), and none on the tests. They touch three Rows: the module `acceptance-tests`, a JVM library with both plugins, and the harness's readers and its settings parameter. Every test the review ran passed, 1125 of 1125 in 176 classes, in one run."
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "module": "The module `acceptance-tests`",
+            "harness-support": "The harness's readers and its settings parameter",
+            "library-acceptance": "A JVM library with both plugins, by catalog alias",
+            "catalog-import": "The catalog imported by its coordinates",
+            "multi-module-library": "A library of several modules, with and without its root lines",
+            "plugin-versions": "A library's own Kotlin plugin, and two framework versions in one build",
+            "publication-consumer": "A library's publication, unsigned and signed, and its consumer",
+            "cache-and-isolation": "The configuration cache and isolated projects",
+            "framework-files": "The framework's own published files",
+            "job-time": "The plugin-test job's time, and its split if it is too slow",
+            "prose": "The README, the CHANGELOG and CONTRIBUTING"
+          },
+          "recon": {
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-22",
+              "trail": [
+                {
+                  "date": "2026-12-22",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-22",
+                  "label": "Gap from the parent's research",
+                  "ref": "../research/README.md#testing-the-plugins",
+                  "note": "The parent's research on testing the plugins and its design of the acceptance tests, checked against the code at the baseline: no project of the build is `acceptance-tests`, no test takes the framework's plugins from a file repository, and the cases the landed units left to this one have no test yet."
+                }
+              ]
+            }
+          }
+        },
+        "tests": {
+          "updated": "2026-12-22T22:56:56Z",
+          "added": [
+            {
+              "class": "CatalogTomlDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/CatalogTomlDeterministicTest.kt",
+              "tests": 22,
+              "stage": "harness",
+              "rows": [
+                "harness-support"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 22,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PublishedFilesComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/PublishedFilesComponentTest.kt",
+              "tests": 2,
+              "stage": "harness",
+              "rows": [
+                "harness-support"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PublishedFilesDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/PublishedFilesDeterministicTest.kt",
+              "tests": 2,
+              "stage": "harness",
+              "rows": [
+                "harness-support"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "BuildOutputDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/BuildOutputDeterministicTest.kt",
+              "tests": 3,
+              "stage": "harness",
+              "rows": [
+                "harness-support"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestSetsGatingTest",
+              "module": "acceptance-tests",
+              "testSet": "gating",
+              "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/TestSetsGatingTest.kt",
+              "tests": 1,
+              "stage": "module",
+              "rows": [
+                "module"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "AcceptanceModuleGatingTest",
+              "module": "acceptance-tests",
+              "testSet": "gating",
+              "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/AcceptanceModuleGatingTest.kt",
+              "tests": 4,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "module"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PluginModuleFilesEndToEndTest",
+              "module": "acceptance-tests",
+              "testSet": "e2e",
+              "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/PluginModuleFilesEndToEndTest.kt",
+              "tests": 14,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "framework-files"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "MarkerArtifactsEndToEndTest",
+              "module": "acceptance-tests",
+              "testSet": "e2e",
+              "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/MarkerArtifactsEndToEndTest.kt",
+              "tests": 4,
+              "stage": "own-files",
+              "rows": [
+                "framework-files"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PublishedCatalogEndToEndTest",
+              "module": "acceptance-tests",
+              "testSet": "e2e",
+              "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/PublishedCatalogEndToEndTest.kt",
+              "tests": 5,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "framework-files"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "LibraryConventionsEndToEndTest",
+              "module": "acceptance-tests",
+              "testSet": "e2e",
+              "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/LibraryConventionsEndToEndTest.kt",
+              "tests": 13,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "library-acceptance",
+                "catalog-import"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "LibraryReleaseEndToEndTest",
+              "module": "acceptance-tests",
+              "testSet": "e2e",
+              "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/LibraryReleaseEndToEndTest.kt",
+              "tests": 7,
+              "stage": "library",
+              "rows": [
+                "publication-consumer"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "RootScriptsEndToEndTest",
+              "module": "acceptance-tests",
+              "testSet": "e2e",
+              "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/RootScriptsEndToEndTest.kt",
+              "tests": 13,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "multi-module-library",
+                "plugin-versions"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "BasePluginEndToEndTest",
+              "module": "acceptance-tests",
+              "testSet": "e2e",
+              "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/BasePluginEndToEndTest.kt",
+              "tests": 3,
+              "stage": "Quality Review 2 fixes",
+              "rows": [
+                "multi-module-library"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "FrameworkVersionsEndToEndTest",
+              "module": "acceptance-tests",
+              "testSet": "e2e",
+              "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/FrameworkVersionsEndToEndTest.kt",
+              "tests": 1,
+              "stage": "roots",
+              "rows": [
+                "plugin-versions"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "LibraryConventionEndToEndTest",
+              "module": "acceptance-tests",
+              "testSet": "e2e",
+              "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/LibraryConventionEndToEndTest.kt",
+              "tests": 2,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "library-acceptance"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ConfigurationCacheAndIsolatedProjectsNonFunctionalTest",
+              "module": "acceptance-tests",
+              "testSet": "nonfunctional",
+              "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/acceptance/ConfigurationCacheAndIsolatedProjectsNonFunctionalTest.kt",
+              "tests": 3,
+              "stage": "nonfunctional",
+              "rows": [
+                "cache-and-isolation",
+                "module"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            }
+          ],
+          "amended": [
+            {
+              "class": "JarClassesComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/JarClassesComponentTest.kt",
+              "tests": 17,
+              "stage": "Quality Review 2 fixes",
+              "rows": [
+                "harness-support"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 17,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "SampleProjectDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/SampleProjectDeterministicTest.kt",
+              "tests": 45,
+              "stage": "harness",
+              "rows": [
+                "harness-support"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 45,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "BuildSupportGatingTest",
+              "module": "test-harness",
+              "testSet": "gating",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/build/BuildSupportGatingTest.kt",
+              "tests": 18,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "harness-support"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 18,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "RootBuildFilesGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+              "tests": 18,
+              "stage": "module",
+              "rows": [
+                "module"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 18,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "CatalogPluginsGatingTest",
+              "module": "build-catalog",
+              "testSet": "gating",
+              "path": "build-catalog/src/test/kotlin/com/spartanlabs/testing/gating/build/catalog/CatalogPluginsGatingTest.kt",
+              "tests": 3,
+              "stage": "harness",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestSetsGatingTest",
+              "module": "build-catalog",
+              "testSet": "gating",
+              "path": "build-catalog/src/test/kotlin/com/spartanlabs/testing/gating/build/catalog/TestSetsGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "NestedBuildSmokeIntegrationTest",
+              "module": "test-harness",
+              "testSet": "integration",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/build/NestedBuildSmokeIntegrationTest.kt",
+              "tests": 19,
+              "stage": "harness",
+              "result": {
+                "state": "passed",
+                "passed": 19,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "MultiModulePublicationSigningIntegrationTest",
+              "module": "test-harness",
+              "testSet": "integration",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/MultiModulePublicationSigningIntegrationTest.kt",
+              "tests": 3,
+              "stage": "harness",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "MultiplatformLibraryConventionsIntegrationTest",
+              "module": "test-harness",
+              "testSet": "integration",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/MultiplatformLibraryConventionsIntegrationTest.kt",
+              "tests": 9,
+              "stage": "harness",
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PluginModuleConventionsIntegrationTest",
+              "module": "test-harness",
+              "testSet": "integration",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/PluginModuleConventionsIntegrationTest.kt",
+              "tests": 11,
+              "stage": "harness",
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ResolutionReportNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/ResolutionReportNonFunctionalTest.kt",
+              "tests": 4,
+              "stage": "harness",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ConfigurationCacheNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/buildlogic/ConfigurationCacheNonFunctionalTest.kt",
+              "tests": 6,
+              "stage": "harness",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "IsolatedProjectsNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/buildlogic/IsolatedProjectsNonFunctionalTest.kt",
+              "tests": 5,
+              "stage": "harness",
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            }
+          ],
+          "relevant": [
+            {
+              "class": "ConventionsApplyGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionsApplyGatingTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "RefusalsGatingTest",
+              "module": "build-publishing",
+              "testSet": "gating",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/RefusalsGatingTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "MarkersPublicationGatingTest",
+              "module": "markers-core",
+              "testSet": "gating",
+              "path": "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/gating/annotation/MarkersPublicationGatingTest.kt",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "CatalogPublicationGatingTest",
+              "module": "build-catalog",
+              "testSet": "gating",
+              "path": "build-catalog/src/test/kotlin/com/spartanlabs/testing/gating/build/catalog/CatalogPublicationGatingTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PluginAppliesGatingTest",
+              "module": "build-publishing",
+              "testSet": "gating",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/PluginAppliesGatingTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "CatalogAliasesGatingTest",
+              "module": "build-catalog",
+              "testSet": "gating",
+              "path": "build-catalog/src/test/kotlin/com/spartanlabs/testing/gating/build/catalog/CatalogAliasesGatingTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "InMemoryProjectsGatingTest",
+              "module": "build-base",
+              "testSet": "gating",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/gating/build/InMemoryProjectsGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PublishedPluginGatingTest",
+              "module": "build-jvm-library",
+              "testSet": "gating",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/gating/build/jvm/PublishedPluginGatingTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "SettingsBlocksGatingTest",
+              "module": "build-publishing",
+              "testSet": "gating",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/SettingsBlocksGatingTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PublishedPluginGatingTest",
+              "module": "build-base",
+              "testSet": "gating",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/gating/build/PublishedPluginGatingTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PublishedPluginGatingTest",
+              "module": "build-publishing",
+              "testSet": "gating",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/PublishedPluginGatingTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "CatalogsGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/CatalogsGatingTest.kt",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "CatalogContentGatingTest",
+              "module": "build-catalog",
+              "testSet": "gating",
+              "path": "build-catalog/src/test/kotlin/com/spartanlabs/testing/gating/build/catalog/CatalogContentGatingTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "WorkflowsGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/WorkflowsGatingTest.kt",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "BuildVersionsGatingTest",
+              "module": "build-base",
+              "testSet": "gating",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/gating/build/BuildVersionsGatingTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestSetsGatingTest",
+              "module": "markers-core",
+              "testSet": "gating",
+              "path": "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/gating/annotation/TestSetsGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ConventionIdsGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionIdsGatingTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "BrandingGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/BrandingGatingTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "DetektBaselineGatingTest",
+              "module": "build-base",
+              "testSet": "gating",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/gating/build/DetektBaselineGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestSetsGatingTest",
+              "module": "build-base",
+              "testSet": "gating",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/gating/build/TestSetsGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "BuildVersionsGatingTest",
+              "module": "build-jvm-library",
+              "testSet": "gating",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/gating/build/jvm/BuildVersionsGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestSetsGatingTest",
+              "module": "build-jvm-library",
+              "testSet": "gating",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/gating/build/jvm/TestSetsGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "LogbackProviderSessionListenerGatingTest",
+              "module": "test-harness",
+              "testSet": "gating",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/LogbackProviderSessionListenerGatingTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestSetsGatingTest",
+              "module": "test-harness",
+              "testSet": "gating",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/TestSetsGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestEnvironmentGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/TestEnvironmentGatingTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "BuildVersionsGatingTest",
+              "module": "build-publishing",
+              "testSet": "gating",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/BuildVersionsGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ChecksNamesGatingTest",
+              "module": "build-publishing",
+              "testSet": "gating",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/ChecksNamesGatingTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestSetsGatingTest",
+              "module": "build-publishing",
+              "testSet": "gating",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/TestSetsGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "UploadWithoutReleaseGatingTest",
+              "module": "build-publishing",
+              "testSet": "gating",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/UploadWithoutReleaseGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestEnvironmentGatingTest",
+              "module": "build-publishing",
+              "testSet": "gating",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/TestEnvironmentGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ApiDocsComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ApiDocsComponentTest.kt",
+              "tests": 19,
+              "result": {
+                "state": "passed",
+                "passed": 19,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "DetektConventionComponentTest",
+              "module": "build-base",
+              "testSet": "component",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/DetektConventionComponentTest.kt",
+              "tests": 13,
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "CommonCheckConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/CommonCheckConventionComponentTest.kt",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ApiValidationComponentTest",
+              "module": "build-jvm-library",
+              "testSet": "component",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/component/build/jvm/ApiValidationComponentTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "MultiplatformPublicationComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/MultiplatformPublicationComponentTest.kt",
+              "tests": 13,
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ThrowawayPgpKeyComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ThrowawayPgpKeyComponentTest.kt",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PublicationConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PublicationConventionComponentTest.kt",
+              "tests": 27,
+              "result": {
+                "state": "passed",
+                "passed": 27,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "CompilerSettingsComponentTest",
+              "module": "build-jvm-library",
+              "testSet": "component",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/component/build/jvm/CompilerSettingsComponentTest.kt",
+              "tests": 17,
+              "result": {
+                "state": "passed",
+                "passed": 17,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PomComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/PomComponentTest.kt",
+              "tests": 14,
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ChecksRegistrationComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ChecksRegistrationComponentTest.kt",
+              "tests": 13,
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PublicationComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/PublicationComponentTest.kt",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "MultiplatformLibraryConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/MultiplatformLibraryConventionComponentTest.kt",
+              "tests": 10,
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestSetsMultiplatformConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/TestSetsMultiplatformConventionComponentTest.kt",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "UnsupportedModuleComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UnsupportedModuleComponentTest.kt",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "SpartanBuildExtensionComponentTest",
+              "module": "build-base",
+              "testSet": "component",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/SpartanBuildExtensionComponentTest.kt",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestSetsConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/TestSetsConventionComponentTest.kt",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TargetSeamComponentTest",
+              "module": "build-base",
+              "testSet": "component",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/TargetSeamComponentTest.kt",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PluginModuleConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PluginModuleConventionComponentTest.kt",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "KotlinJvmConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/KotlinJvmConventionComponentTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "AppliedPluginsComponentTest",
+              "module": "build-jvm-library",
+              "testSet": "component",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/component/build/jvm/AppliedPluginsComponentTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ModuleMetadataComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ModuleMetadataComponentTest.kt",
+              "tests": 23,
+              "result": {
+                "state": "passed",
+                "passed": 23,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "VerifyJavaFloorComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyJavaFloorComponentTest.kt",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "BuildLogicSourceComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/BuildLogicSourceComponentTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "VerifyUmbrellaJarsComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyUmbrellaJarsComponentTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ProjectWorkspaceComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ProjectWorkspaceComponentTest.kt",
+              "tests": 22,
+              "result": {
+                "state": "passed",
+                "passed": 22,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ResolutionReportComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/ResolutionReportComponentTest.kt",
+              "tests": 10,
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "AppliedPluginsComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/AppliedPluginsComponentTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "MarkersLineConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/MarkersLineConventionComponentTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ChecksSettingsComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ChecksSettingsComponentTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "VerifyNoLoggingBackendComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyNoLoggingBackendComponentTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PublishedOutputsComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/PublishedOutputsComponentTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestReportsComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/TestReportsComponentTest.kt",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "NestedBuildTestsConventionComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/NestedBuildTestsConventionComponentTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "VerifyReleasableMetadataComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyReleasableMetadataComponentTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestSourceSetComponentTest",
+              "module": "build-jvm-library",
+              "testSet": "component",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/component/build/jvm/TestSourceSetComponentTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "InMemoryProjectsComponentTest",
+              "module": "build-base",
+              "testSet": "component",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/InMemoryProjectsComponentTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PomFileComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/PomFileComponentTest.kt",
+              "tests": 12,
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "VerifySharedSourcesComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/VerifySharedSourcesComponentTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "NestedBuildComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/NestedBuildComponentTest.kt",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "JavaFloorScanComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/JavaFloorScanComponentTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "FileRepositoryComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/FileRepositoryComponentTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "SupportedExtensionComponentTest",
+              "module": "markers-core",
+              "testSet": "component",
+              "path": "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/component/annotation/SupportedExtensionComponentTest.kt",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "WriteDetektBaselineConfigComponentTest",
+              "module": "build-base",
+              "testSet": "component",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/WriteDetektBaselineConfigComponentTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "GenerateBuildVersionsComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/GenerateBuildVersionsComponentTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "RepositoryFilesComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/build/RepositoryFilesComponentTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "LoggingBackendScanComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/LoggingBackendScanComponentTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ReleasableMetadataScanComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ReleasableMetadataScanComponentTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "UmbrellaJarScanComponentTest",
+              "module": "build-publishing",
+              "testSet": "component",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UmbrellaJarScanComponentTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "HarnessLogsComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/harness/HarnessLogsComponentTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "LogbackProviderSessionListenerComponentTest",
+              "module": "test-harness",
+              "testSet": "component",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/component/harness/LogbackProviderSessionListenerComponentTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "SpartanBuildFrameworkComponentTest",
+              "module": "build-base",
+              "testSet": "component",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/SpartanBuildFrameworkComponentTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestEnvironmentComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/TestEnvironmentComponentTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "CommonCheckConventionsIntegrationTest",
+              "module": "test-harness",
+              "testSet": "integration",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/CommonCheckConventionsIntegrationTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ReleaseIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ReleaseIntegrationTest.kt",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ReleasableMetadataIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ReleasableMetadataIntegrationTest.kt",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "KotlinModuleConventionsIntegrationTest",
+              "module": "test-harness",
+              "testSet": "integration",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/KotlinModuleConventionsIntegrationTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ConfigurationCacheReuseIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ConfigurationCacheReuseIntegrationTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "MissingSettingIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/MissingSettingIntegrationTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ApiValidationIntegrationTest",
+              "module": "build-jvm-library",
+              "testSet": "integration",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/ApiValidationIntegrationTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ApiDocsIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ApiDocsIntegrationTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "UmbrellaJarsIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/UmbrellaJarsIntegrationTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "DetektLayeringIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/DetektLayeringIntegrationTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "BuildFeaturesIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/BuildFeaturesIntegrationTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "SigningIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/SigningIntegrationTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ChecksWiringIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ChecksWiringIntegrationTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "BuildScriptIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/BuildScriptIntegrationTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "InvalidSettingIntegrationTest",
+              "module": "build-jvm-library",
+              "testSet": "integration",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/InvalidSettingIntegrationTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "MultiplatformIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/MultiplatformIntegrationTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "BuildFeaturesIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/BuildFeaturesIntegrationTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "StaticAnalysisIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/StaticAnalysisIntegrationTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "JavaFloorCheckIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/JavaFloorCheckIntegrationTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "CompilationIntegrationTest",
+              "module": "build-jvm-library",
+              "testSet": "integration",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/CompilationIntegrationTest.kt",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PublicationIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/PublicationIntegrationTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "SettingsBlocksIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/SettingsBlocksIntegrationTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "LoggingBackendCheckIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/LoggingBackendCheckIntegrationTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "BuildFeaturesIntegrationTest",
+              "module": "build-jvm-library",
+              "testSet": "integration",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/BuildFeaturesIntegrationTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestSetSelectionIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/TestSetSelectionIntegrationTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "CreationRecordIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/CreationRecordIntegrationTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "LoggingBackendRegistrationIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/LoggingBackendRegistrationIntegrationTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "FrameworkVersionIntegrationTest",
+              "module": "build-publishing",
+              "testSet": "integration",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/FrameworkVersionIntegrationTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "FrameworkVersionIntegrationTest",
+              "module": "build-jvm-library",
+              "testSet": "integration",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/FrameworkVersionIntegrationTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ModuleWithoutKotlinIntegrationTest",
+              "module": "build-base",
+              "testSet": "integration",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/ModuleWithoutKotlinIntegrationTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "JavaFloorScanDeterministicTest",
+              "module": "build-publishing",
+              "testSet": "deterministic",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/JavaFloorScanDeterministicTest.kt",
+              "tests": 10,
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ReleasableMetadataScanDeterministicTest",
+              "module": "build-publishing",
+              "testSet": "deterministic",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/ReleasableMetadataScanDeterministicTest.kt",
+              "tests": 10,
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "LoggingBackendScanDeterministicTest",
+              "module": "build-publishing",
+              "testSet": "deterministic",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/LoggingBackendScanDeterministicTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "FrameworkVersionDeterministicTest",
+              "module": "build-jvm-library",
+              "testSet": "deterministic",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/deterministic/build/jvm/FrameworkVersionDeterministicTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestSetDeterministicTest",
+              "module": "build-base",
+              "testSet": "deterministic",
+              "path": "build-base/src/test/kotlin/com/spartanlabs/testing/deterministic/build/TestSetDeterministicTest.kt",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "UmbrellaJarScanDeterministicTest",
+              "module": "build-publishing",
+              "testSet": "deterministic",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/UmbrellaJarScanDeterministicTest.kt",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "GitHubRepositoryDeterministicTest",
+              "module": "build-publishing",
+              "testSet": "deterministic",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/GitHubRepositoryDeterministicTest.kt",
+              "tests": 31,
+              "result": {
+                "state": "passed",
+                "passed": 31,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "SettingValuesDeterministicTest",
+              "module": "build-jvm-library",
+              "testSet": "deterministic",
+              "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/deterministic/build/jvm/SettingValuesDeterministicTest.kt",
+              "tests": 28,
+              "result": {
+                "state": "passed",
+                "passed": 28,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "FilePathDeterministicTest",
+              "module": "build-publishing",
+              "testSet": "deterministic",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/FilePathDeterministicTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "UploadWithoutReleaseDeterministicTest",
+              "module": "build-publishing",
+              "testSet": "deterministic",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/UploadWithoutReleaseDeterministicTest.kt",
+              "tests": 13,
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "CatalogNotationsDeterministicTest",
+              "module": "build-logic",
+              "testSet": "deterministic",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/CatalogNotationsDeterministicTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ConventionSamplesDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/ConventionSamplesDeterministicTest.kt",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PluginSourceDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/PluginSourceDeterministicTest.kt",
+              "tests": 14,
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "FrameworkVersionDeterministicTest",
+              "module": "build-publishing",
+              "testSet": "deterministic",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/FrameworkVersionDeterministicTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PomFileDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/PomFileDeterministicTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ResolutionReportDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/ResolutionReportDeterministicTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "SigningDecisionDeterministicTest",
+              "module": "build-logic",
+              "testSet": "deterministic",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/SigningDecisionDeterministicTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "CheckResultsDeterministicTest",
+              "module": "build-publishing",
+              "testSet": "deterministic",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/CheckResultsDeterministicTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "RequiredSettingDeterministicTest",
+              "module": "build-publishing",
+              "testSet": "deterministic",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/RequiredSettingDeterministicTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "FileRepositoryDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/FileRepositoryDeterministicTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestSetDeterministicTest",
+              "module": "build-logic",
+              "testSet": "deterministic",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/TestSetDeterministicTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestSetSelectionDeterministicTest",
+              "module": "build-logic",
+              "testSet": "deterministic",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/TestSetSelectionDeterministicTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "KotlinPluginDeterministicTest",
+              "module": "build-publishing",
+              "testSet": "deterministic",
+              "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/KotlinPluginDeterministicTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "KotlinTextDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/KotlinTextDeterministicTest.kt",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ModuleMetadataDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/ModuleMetadataDeterministicTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "NestedBuildDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/NestedBuildDeterministicTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ThrowawayPgpKeyDeterministicTest",
+              "module": "test-harness",
+              "testSet": "deterministic",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/build/ThrowawayPgpKeyDeterministicTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "MarkersConsumersEndToEndTest",
+              "module": "markers-core",
+              "testSet": "e2e",
+              "path": "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/e2e/annotation/MarkersConsumersEndToEndTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "NestedBuildNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/NestedBuildNonFunctionalTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PluginSourceNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/PluginSourceNonFunctionalTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ThrowawayPgpKeyNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/ThrowawayPgpKeyNonFunctionalTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "SampleProjectNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/SampleProjectNonFunctionalTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "ProjectWorkspaceNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/ProjectWorkspaceNonFunctionalTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "PomFileNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/PomFileNonFunctionalTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            },
+            {
+              "class": "TestReportsNonFunctionalTest",
+              "module": "test-harness",
+              "testSet": "nonfunctional",
+              "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/TestReportsNonFunctionalTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-23T00:23:30Z"
+              }
+            }
+          ],
+          "rowNames": {
+            "module": "The module `acceptance-tests`",
+            "harness-support": "The harness's readers and its settings parameter",
+            "library-acceptance": "A JVM library with both plugins, by catalog alias",
+            "catalog-import": "The catalog imported by its coordinates",
+            "multi-module-library": "A library of several modules, with and without its root lines",
+            "plugin-versions": "A library's own Kotlin plugin, and two framework versions in one build",
+            "publication-consumer": "A library's publication, unsigned and signed, and its consumer",
+            "cache-and-isolation": "The configuration cache and isolated projects",
+            "framework-files": "The framework's own published files"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "interview",
+              "label": "Interview · visit 1",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-22T19:23:08Z",
+              "to": "2026-12-22T19:23:20Z",
+              "ms": 12000
+            },
+            {
+              "step": "interview",
+              "label": "Interview · visit 2",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-22T19:25:00Z",
+              "to": "2026-12-22T19:48:36Z",
+              "ms": 1416000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 67,
+              "from": "2026-12-22T19:48:36Z",
+              "to": "2026-12-22T19:48:36Z",
+              "ms": 0
+            },
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-22T19:48:36Z",
+              "to": "2026-12-22T21:09:00Z",
+              "ms": 4824000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-22T21:09:00Z",
+              "to": "2026-12-22T21:09:30Z",
+              "ms": 30000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation · visit 1",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-22T21:09:30Z",
+              "to": "2026-12-22T22:07:06Z",
+              "ms": 3456000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation · visit 2",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-22T22:09:00Z",
+              "to": "2026-12-22T22:19:00Z",
+              "ms": 600000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-22T22:19:00Z",
+              "to": "2026-12-22T22:43:30Z",
+              "ms": 1470000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-22T22:43:30Z",
+              "to": "2026-12-22T22:57:46Z",
+              "ms": 856000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-22T22:57:46Z",
+              "to": "2026-12-22T23:22:40Z",
+              "ms": 1494000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-22T23:22:40Z",
+              "to": "2026-12-22T23:42:30Z",
+              "ms": 1190000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 3",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-22T23:42:30Z",
+              "to": "2026-12-23T00:23:30Z",
+              "ms": 2460000
+            }
+          ],
+          "activeMs": 17808000,
+          "untimed": 1,
+          "rows": 13,
+          "asBuilt": {
+            "amended": 6,
+            "as-planned": 4,
+            "partially-built": 1,
+            "pending": 2
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-22T22:43:30Z",
+              "findings": {
+                "test": 12,
+                "code": 2
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "at": "2026-12-22T23:22:40Z",
+              "findings": {
+                "test": 0,
+                "code": 4
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 3,
+              "verdict": "approved",
+              "at": "2026-12-23T00:23:30Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "route": null
+            }
+          ],
+          "sized": "2026-12-22T19:23:08Z",
+          "merged": null
         }
       },
       "gap": {
@@ -12699,8 +15425,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#69-the-acceptance-tests-acceptance-tests"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #12; its run has not started. It starts once #7, #9, #10 and #4 have landed."
+        "state": "complete",
+        "summary": "#12's run: the review approved; it is not merged yet."
       }
     },
     {
@@ -13226,7 +15952,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "change": "added",
         "tier": "stable-core",
         "extendTier": "closed",
-        "summary": "Its name, package, targets and retention, and `markers-core`'s coordinates, on the markers' version line.",
+        "summary": "Its name, package, targets and retention, and `markers-core`'s coordinates, on the markers' version line, with two floors: its classes run on Java 11 and a Kotlin 2.2.0 compiler reads them, and raising either is a major release of that line.",
         "link": "architecture.md#9-extension-and-stability"
       },
       {
@@ -13457,15 +16183,41 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       {
         "unit": "markers",
-        "basis": "plan",
-        "summary": "Nothing is published: the markers line gains `markers-core`, a multiplatform library with one JVM target holding `@SupportedExtension`, with two publications, `markers-core` and `markers-core-jvm`, and both version lines stay at `1.0.0-SNAPSHOT` until the first release. The annotation and the coordinates are Stable Core from `1.0.0`, with Java 11 classes that a Kotlin 2.2.0 compiler reads. Every published module now leaves a publication to its `test` repository unsigned (#32).",
+        "basis": "as-built",
+        "summary": "Nothing is published: the markers line gains `markers-core`, a multiplatform library with one JVM target holding `@SupportedExtension`, with two publications, `markers-core` and `markers-core-jvm`, and both version lines stay at `1.0.0-SNAPSHOT` until the first release. The annotation and the coordinates are Stable Core from `1.0.0`, with Java 11 classes that a Kotlin 2.2.0 compiler reads. A build that publishes a module only to its `test` repository now signs nothing of it (#32).",
         "release": {
           "bump": "none",
           "version": null,
           "unreleased": true
         },
         "source": "11-markers/consequences.md",
-        "link": "11-markers/consequences.md#1-published-artifacts"
+        "link": "11-markers/consequences.md#1-published-artifacts",
+        "changes": [
+          {
+            "what": "The root publication's sources jar holds a manifest alone; the shared sources are in `markers-core-jvm`'s sources jar.",
+            "why": "With one target, Kotlin puts the shared sources in the JVM module's sources jar; with a second target, tried in a copy of the repository, the root's holds them too.",
+            "when": "#11 landing",
+            "ref": "11-markers/consequences.md#1-published-artifacts"
+          },
+          {
+            "what": "The change adds nineteen nested builds to the plugin-test job, where the plan counted five; the nested-build sets take about eleven minutes and 1.5 GB from an empty TestKit home, where the README said five and a half to eleven minutes and 1.3 GB.",
+            "why": "The Quality Reviews' findings were answered with more tests that start nested builds: the signing decided per module, the check module, and isolated projects.",
+            "when": "#11 landing",
+            "ref": "11-markers/consequences.md#2-blast-radius-in-this-repository"
+          }
+        ]
+      },
+      {
+        "unit": "acceptance",
+        "basis": "plan",
+        "summary": "Nothing is published, and a library that uses the framework sees no difference. The repository gains the unpublished module `acceptance-tests`, and `test-harness` gains the readers and the settings parameter its tests need. The nested-build sets first publish the four framework modules to their `test` repositories and then start thirty builds more, and the plugin-test job is split by test set if it reaches 15 minutes. The first release gets the module as the home of its snippet test.",
+        "release": {
+          "bump": "none",
+          "version": null,
+          "nothingPublished": true
+        },
+        "source": "12-acceptance-tests/consequences.md",
+        "link": "12-acceptance-tests/consequences.md#1-published-artifacts"
       }
     ],
     "changes": [
@@ -13602,6 +16354,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "none": true,
         "why": "It publishes nothing and changes no entry of the initiative's impact: the catalog's packaging, content, coordinates and alias names are the design's, and it adds nothing to what a library sees beyond them.",
         "ref": "10-published-version-catalog/consequences.md#1-published-artifacts"
+      },
+      {
+        "unit": "markers",
+        "when": "#11 landing",
+        "entry": "api.6",
+        "system": "markers",
+        "what": "The markers' Stable Core surface also holds two floors: the classes run on Java 11, and a Kotlin 2.2.0 compiler reads them; raising either is a major release of the markers line.",
+        "why": "The design gave the levels the markers are built at and no promise about them; the README and the markers' changelog now state it, and the unit's tests hold both floors.",
+        "ref": "11-markers/consequences.md#1-published-artifacts"
       }
     ]
   },
@@ -13838,7 +16599,19 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "links": {
     "workBoard": "../index.html",
-    "repoBoard": "../../dashboards/index.html"
+    "repoBoard": "../../dashboards/index.html",
+    "boards": {
+      "repository-build": "../../dashboards/repository-build/index.html",
+      "test-harness": "../../dashboards/test-harness/index.html",
+      "continuous-integration": "../../dashboards/continuous-integration/index.html",
+      "acceptance-tests": "../../dashboards/acceptance-tests/index.html",
+      "base-plugin": "../../dashboards/base-plugin/index.html",
+      "jvm-library-plugin": "../../dashboards/jvm-library-plugin/index.html",
+      "publishing-plugin": "../../dashboards/publishing-plugin/index.html",
+      "published-output-checks": "../../dashboards/published-output-checks/index.html",
+      "version-catalog": "../../dashboards/version-catalog/index.html",
+      "markers": "../../dashboards/markers/index.html"
+    }
   },
   "issueBoards": {
     "40": "../40-build-features-test-first-build-output/dashboard.html"
