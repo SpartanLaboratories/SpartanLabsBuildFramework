@@ -33,7 +33,8 @@ mavenPublishing {
 
 //region the base plugin and the carried plugins
 dependencies {
-    implementation(project(":build-base"))
+    // In compile scope: a convention plugin of a library's own build compiles `spartanBuild { }` against its types.
+    api(project(":build-base"))
     // Carried: a library that applies this plugin gets both at these versions.
     implementation(libs.plugins.kotlin.jvm.marker())
     implementation(libs.plugins.binary.compatibility.validator.marker())

@@ -23,9 +23,9 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Gating tests - what the module hands to a library's build: its POM has the module's name and description and names
- * `build-base` at the framework's version, the Kotlin JVM plugin and the binary-compatibility validator at the
- * catalog's versions and nothing else; its class path holds those two and no logging library; and the plugin's id names
- * its class.
+ * `build-base` at the framework's version, in the scope that lets a convention plugin of the library's own compile
+ * against the settings, the Kotlin JVM plugin and the binary-compatibility validator at the catalog's versions and
+ * nothing else; its class path holds those two and no logging library; and the plugin's id names its class.
  */
 class PublishedPluginGatingTest {
 
@@ -59,7 +59,7 @@ class PublishedPluginGatingTest {
 
         assertEquals(
             setOf(
-                listOf("io.github.spartanlaboratories", "build-base", BuildVersions.FRAMEWORK, "runtime"),
+                listOf("io.github.spartanlaboratories", "build-base", BuildVersions.FRAMEWORK, "compile"),
                 pluginMarker(PluginIds.KOTLIN_JVM, catalogVersion("kotlin")),
                 pluginMarker(PluginIds.API_VALIDATOR, catalogVersion("binary-compatibility-validator")),
             ),
