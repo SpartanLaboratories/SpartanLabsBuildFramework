@@ -71,7 +71,7 @@ class WorkflowsGatingTest {
     }
 
     @JUnitTest
-    fun `only the upload steps and the job that reads the sets have a condition, and nothing continues on an error`() {
+    fun `the only conditions are failure() and always(), and nothing continues on an error`() {
         // Either would let a required check report success for a command that did not run or did not pass. The two
         // conditions in the file are that of the steps that upload reports and that of the job that reads the result of
         // the sets.

@@ -182,7 +182,7 @@ class RootScriptsEndToEndTest {
         // Every passing case runs the three: compileKotlin, the JVM library plugin's compilation, which in case g runs
         // beside the older Kotlin plugin at the root; generatePomFileForMavenPublication, the publishing plugin's POM;
         // and dokkaGeneratePublicationHtml, the publishing plugin's API reference, which in cases d and e also renders
-        // Dokka's aggregate at the root. The failing cases i to l fail while the modules' plugins are applied, before
+        // Dokka's aggregate at the root. The failing cases i to l fail while Gradle configures the modules, before
         // any task runs.
         val TASKS = arrayOf("compileKotlin", "generatePomFileForMavenPublication", "dokkaGeneratePublicationHtml")
 
