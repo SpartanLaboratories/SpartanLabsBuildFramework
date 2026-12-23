@@ -13,8 +13,8 @@
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "5722716", "date": "2026-12-23T00:24:27Z"},
-      "lastAmended": {"issue": 12, "sha": "5722716"},
+      "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "a74dbea", "date": "2026-12-23T02:35:36Z"},
+      "lastAmended": {"issue": 12, "sha": "a74dbea"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "partPaths": {
@@ -46,7 +46,7 @@
       "c4": {
         "workspace.dsl": "repo.rb",
         "repository-build/workspace.dsl": "repo.rb"
-      }, "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "5722716", "date": "2026-12-23T00:24:27Z"}, "lastAmended": {"issue": 12, "sha": "5722716"}
+      }, "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "a74dbea", "date": "2026-12-23T02:35:36Z"}, "lastAmended": {"issue": 12, "sha": "5722716"}
     },
     {
       "slug": "version-catalog",
@@ -71,7 +71,7 @@
       "c4": {
         "workspace.dsl": "repo.cat",
         "version-catalog/workspace.dsl": "repo.cat"
-      }, "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "5722716", "date": "2026-12-23T00:24:27Z"}, "lastAmended": {"issue": 12, "sha": "5722716"}
+      }, "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "a74dbea", "date": "2026-12-23T02:35:36Z"}, "lastAmended": {"issue": 12, "sha": "5722716"}
     },
     {
       "slug": "base-plugin",
@@ -250,7 +250,7 @@
       "c4": {
         "workspace.dsl": "repo.th",
         "test-harness/workspace.dsl": "repo.th"
-      }, "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "5722716", "date": "2026-12-23T00:24:27Z"}, "lastAmended": {"issue": 12, "sha": "5722716"}
+      }, "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "a74dbea", "date": "2026-12-23T02:35:36Z"}, "lastAmended": {"issue": 12, "sha": "5722716"}
     },
     {
       "slug": "acceptance-tests",
@@ -272,7 +272,7 @@
       "c4": {
         "workspace.dsl": "repo.at",
         "acceptance-tests/workspace.dsl": "repo.at"
-      }, "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "5722716", "date": "2026-12-23T00:24:27Z"}, "lastAmended": {"issue": 12, "sha": "5722716"}
+      }, "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "a74dbea", "date": "2026-12-23T02:35:36Z"}, "lastAmended": {"issue": 12, "sha": "5722716"}
     },
     {
       "slug": "continuous-integration",
@@ -294,7 +294,7 @@
       "c4": {
         "workspace.dsl": "repo.ci",
         "continuous-integration/workspace.dsl": "repo.ci"
-      }, "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"}, "lastAmended": {"issue": 42, "sha": "b71ed33"}
+      }, "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "a74dbea", "date": "2026-12-23T02:35:36Z"}, "lastAmended": {"issue": 12, "sha": "a74dbea"}
     },
     {
       "slug": "project-site",

@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-23T01:52:31Z",
+  "generated": "2026-12-23T02:40:49Z",
   "asOf": "2026-12-23",
   "tree": {
     "ref": "main",
-    "sha": "5722716"
+    "sha": "a59318c"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -3456,7 +3456,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "step": "document",
       "detail": "Document: 6 of 7 stages done; Document commit current.",
       "since": "2026-12-23T00:23:30Z",
-      "updated": "2026-12-23T01:52:06Z",
+      "updated": "2026-12-23T02:40:42Z",
       "qa": [
         {
           "pass": 1,
@@ -3632,9 +3632,8 @@ window.dashboardLive&&window.dashboardLive("board",
         "untimed": 1,
         "rows": 13,
         "asBuilt": {
-          "amended": 6,
+          "amended": 7,
           "as-planned": 4,
-          "partially-built": 1,
           "pending": 2
         },
         "qa": [

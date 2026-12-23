@@ -10911,7 +10911,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "live": {
           "step": "document",
           "since": "2026-12-23T00:23:30Z",
-          "updated": "2026-12-23T01:54:33Z",
+          "updated": "2026-12-23T02:41:54Z",
           "detail": "Document: 7 of 7 stages done; every stage done.",
           "steps": [
             "sizing",
@@ -10983,7 +10983,7 @@ window.dashboardLive&&window.dashboardLive("plan",
           "branch": "feat/issue-12-acceptance-tests",
           "event": {
             "name": "document",
-            "at": "2026-12-23T01:54:33Z",
+            "at": "2026-12-23T02:41:54Z",
             "note": "7 of 7 stages done"
           },
           "interview": [
@@ -11349,14 +11349,14 @@ window.dashboardLive&&window.dashboardLive("plan",
                 "name": "State boards",
                 "state": "done",
                 "started": "2026-12-23T01:41:42Z",
-                "finished": "2026-12-23T01:52:06Z"
+                "finished": "2026-12-23T02:40:42Z"
               },
               {
                 "id": "document-landing",
                 "name": "Document commit",
                 "state": "done",
-                "started": "2026-12-23T01:52:06Z",
-                "finished": "2026-12-23T01:54:33Z"
+                "started": "2026-12-23T02:40:42Z",
+                "finished": "2026-12-23T02:41:54Z"
               }
             ]
           },
@@ -15284,9 +15284,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "untimed": 1,
           "rows": 13,
           "asBuilt": {
-            "amended": 6,
+            "amended": 7,
             "as-planned": 4,
-            "partially-built": 1,
             "pending": 2
           },
           "qa": [

@@ -873,12 +873,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "acceptance-tests",
   "version": null,
-  "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "5722716", "date": "2026-12-23T00:24:27Z"},
+  "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "a74dbea", "date": "2026-12-23T02:35:36Z"},
   "lastAmended": {"issue": 12, "title": "The acceptance tests", "sha": "5722716"},
-  "written": {"sha": "5722716"},
-  "consumers": {"computed": {"sha": "5722716", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-23T01:50:37Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build and the nested-build test sets of"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the test sets of"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "4750232", "found": []}, {"repo": "KotlinBottools", "sha": "a782ccc", "found": []}, {"repo": "SpartanGraphics", "sha": "d90f9e4", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "25fde94", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Maintainer", "rel": "Runs the test sets of"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
-  "figures": {"computed": {"sha": "5722716", "from": "git"}, "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 12, "tests": 70}},
-  "figureStamps": [{"sha": "5722716", "date": "2026-12-23T00:24:27Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 12, "tests": 70}}]
+  "written": {"sha": "a74dbea"},
+  "consumers": {"computed": {"sha": "a74dbea", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-23T02:39:19Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build and the nested-build test sets of"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the test sets of"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "4750232", "found": []}, {"repo": "KotlinBottools", "sha": "a782ccc", "found": []}, {"repo": "SpartanGraphics", "sha": "15d77ee", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "a75ad0e", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Maintainer", "rel": "Runs the test sets of"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "figures": {"computed": {"sha": "a74dbea", "from": "git"}, "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 12, "tests": 70}},
+  "figureStamps": [{"sha": "a74dbea", "date": "2026-12-23T02:35:36Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 12, "tests": 70}}]
 }
 </script>
 
@@ -886,7 +886,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // acceptance-tests — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-12-acceptance-tests 5722716 (2026-12-23). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-12-acceptance-tests a74dbea (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -1090,7 +1090,7 @@ const MODEL = {
   },
   words:{sends:"Hands on"},
   threads:{
-    "outer-build":{side:"wire",kind:"process",daemon:false,created:"by the command that runs the set, or by the CI job",runs:"the four modules' publication to their test repositories, then the set's test task.",sends:["the repository's directory and the build's version, to the test process"],note:"Within one run of the repository's build, the nested-build tasks of all modules take turns."},
+    "outer-build":{side:"wire",kind:"process",daemon:false,created:"by the command that runs the set, or by the set's CI job",runs:"the four modules' publication to their test repositories, then the set's test task.",sends:["the repository's directory and the build's version, to the test process"],note:"Within one run of the repository's build, the nested-build tasks of all modules take turns."},
     "test-thread":{side:"wire",kind:"thread of the set's test process",daemon:false,created:"by the test engine",runs:"each class's builds, once, before its first test; then the checks of what was written.",sends:["the sample's build, to TestKit"],note:"It waits while a nested build runs."},
     "nested-daemon":{side:"client",kind:"process",daemon:true,created:"by TestKit, at the first nested build; later builds may reuse it",runs:"the sample library's build, on the outer build's Gradle, with the framework resolved from the four repositories.",sends:[],note:"No plugin class path is injected into it."},
     "library-tests":{side:"client",kind:"process",daemon:false,created:"by the sample library's own gating task",runs:"the library's gating test; its report shows that the class in the set's package ran and the one outside it did not.",sends:[],note:""}

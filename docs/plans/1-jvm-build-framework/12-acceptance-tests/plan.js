@@ -40,12 +40,20 @@ window.dashboardLive&&window.dashboardLive("plan",
       "top": "Test harness",
       "status": "built",
       "board": "docs/dashboards/test-harness/index.html"
+    },
+    {
+      "slug": "continuous-integration",
+      "name": "Continuous integration",
+      "top": "Continuous integration",
+      "status": "built",
+      "board": "docs/dashboards/continuous-integration/index.html",
+      "slot": 10
     }
   ],
   "wip": {
     "step": "document",
     "since": "2026-12-23T00:23:30Z",
-    "updated": "2026-12-23T01:54:33Z",
+    "updated": "2026-12-23T02:41:54Z",
     "detail": "Document: 7 of 7 stages done; every stage done.",
     "steps": [
       "sizing",
@@ -409,7 +417,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     ],
     "event": {
       "name": "document",
-      "at": "2026-12-23T01:54:33Z",
+      "at": "2026-12-23T02:41:54Z",
       "note": "7 of 7 stages done"
     },
     "history": {
@@ -1532,14 +1540,14 @@ window.dashboardLive&&window.dashboardLive("plan",
           "name": "State boards",
           "state": "done",
           "started": "2026-12-23T01:41:42Z",
-          "finished": "2026-12-23T01:52:06Z"
+          "finished": "2026-12-23T02:40:42Z"
         },
         {
           "id": "document-landing",
           "name": "Document commit",
           "state": "done",
-          "started": "2026-12-23T01:52:06Z",
-          "finished": "2026-12-23T01:54:33Z"
+          "started": "2026-12-23T02:40:42Z",
+          "finished": "2026-12-23T02:41:54Z"
         }
       ]
     }
@@ -3565,8 +3573,16 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ],
       "asBuilt": {
-        "state": "partially-built",
-        "summary": "From an empty TestKit home on the work machine, the three nested-build sets took 12 min 52 s and left a home of 1.5 GB. In that run three tests failed when the machine's test JVM crashed with an access violation; all three passed on a rerun. The run came before the last nested builds were added, so it covers fewer than the thirty-two the module starts now. The README and `CONTRIBUTING.md` now say about thirteen minutes, where they said eleven; the size they give stays. Left: the plugin-test job's time on the branch's first hosted run, read before the merge, which decides whether the job is split. The workflow is still one job."
+        "state": "amended",
+        "summary": "From an empty TestKit home on the work machine, the three nested-build sets took 12 min 52 s and left a home of 1.5 GB. In that run three tests failed when the machine's test JVM crashed with an access violation; all three passed on a rerun. The run came before the last nested builds were added, so it covers fewer than the thirty-two the module starts now. The README and `CONTRIBUTING.md` now say about thirteen minutes, where they said eleven; the size they give stays. On the pull request's first hosted run the plugin-test job took 19 min 51 s, over the 15 minutes, so the job is split with the plan's patch: `ci.yml` runs each nested-build set in a job of its own, and `Plugin tests (TestKit)`, the required check, starts no build and passes only when every set did.",
+        "changes": [
+          {
+            "what": "`WorkflowsGatingTest` holds more than the split's patch: the three Gradle commands whole, the set job's `strategy` block and the whole of the job that sums up the sets, and no `run` line may carry on to the next.",
+            "why": "Matching single lines let an appended `|| true`, a matrix `exclude` or a moved `if: always()` pass.",
+            "when": "The split, after the pull request's first hosted run",
+            "ref": "final-implementation.md#deviations"
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -4078,6 +4094,13 @@ window.dashboardLive&&window.dashboardLive("plan",
         "why": "The library's test has a fourth build and the base plugin's test a third, each of which runs detekt without the library's own configuration file.",
         "when": "Corrections of Quality Reviews 1 and 2",
         "ref": "final-implementation.md#deviations"
+      },
+      {
+        "entry": "downstream.1",
+        "what": "The plugin-test job is split: each nested-build set has a job of its own, and one job more keeps the required check's name.",
+        "why": "The job took 19 min 51 s on the pull request's first hosted run, over the 15 minutes.",
+        "when": "The split, after the pull request's first hosted run",
+        "ref": "final-implementation.md#as-built"
       }
     ],
     "source": "consequences.md",
@@ -6918,7 +6941,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "repoBoard": "../../../dashboards/index.html",
     "boards": {
       "acceptance-tests": "../../../dashboards/acceptance-tests/index.html",
-      "test-harness": "../../../dashboards/test-harness/index.html"
+      "test-harness": "../../../dashboards/test-harness/index.html",
+      "continuous-integration": "../../../dashboards/continuous-integration/index.html"
     }
   }
 }
