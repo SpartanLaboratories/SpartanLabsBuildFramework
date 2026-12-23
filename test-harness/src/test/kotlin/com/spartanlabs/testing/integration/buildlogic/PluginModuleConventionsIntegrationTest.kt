@@ -8,12 +8,12 @@ import com.spartanlabs.testing.support.build.NestedBuild
 import com.spartanlabs.testing.support.build.PomFile
 import com.spartanlabs.testing.support.build.ProjectWorkspace
 import com.spartanlabs.testing.support.build.ThrowawayPgpKey
+import com.spartanlabs.testing.support.build.configurationCacheProblems
+import com.spartanlabs.testing.support.build.fileNames
+import com.spartanlabs.testing.support.build.moduleDirectory
+import com.spartanlabs.testing.support.build.withoutChecksums
 import com.spartanlabs.testing.support.buildlogic.BuildLogicSource
 import com.spartanlabs.testing.support.buildlogic.ConventionSamples
-import com.spartanlabs.testing.support.harness.configurationCacheProblems
-import com.spartanlabs.testing.support.harness.fileNames
-import com.spartanlabs.testing.support.harness.moduleDirectory
-import com.spartanlabs.testing.support.harness.withoutChecksums
 //endregion
 
 //region 3. Utility / Catch-all

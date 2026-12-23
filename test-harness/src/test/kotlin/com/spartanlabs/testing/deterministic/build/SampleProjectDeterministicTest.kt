@@ -26,8 +26,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Deterministic tests - [SampleProject] as a value: files added, replaced, removed and moved without changing the
  * original, the paths, directories, module names and Gradle properties it refuses, names Windows keeps for devices and
  * Gradle's `buildSrc` among them, the order of its files, the exact text of the generated settings for each plugin
- * source, the files of the single-project and multi-project factories, and the resolution report added to a build
- * script.
+ * source and with the statements a caller writes into each section, the files of the single-project and multi-project
+ * factories, and the resolution report added to a build script.
  */
 class SampleProjectDeterministicTest {
 
@@ -256,6 +256,60 @@ class SampleProjectDeterministicTest {
         )
 
         assertTrue(settings.startsWith("pluginManagement {\n    first()\n\n    second()\n    repositories {\n"), settings)
+    }
+
+    @JUnitTest
+    fun `dependency resolution statements come last inside its section, once each`() {
+        val settings = SampleProject.settings(
+            PluginSource.Injected,
+            "sample",
+            dependencyResolutionStatements = listOf("versionCatalogs {\n    create(\"spartan\") { from(\"g:c:1\") }\n}", "other()"),
+        )
+
+        assertEquals(
+            //language=kotlin
+            """
+            dependencyResolutionManagement {
+                repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
+                repositories {
+                    mavenCentral()
+                }
+                versionCatalogs {
+                    create("spartan") { from("g:c:1") }
+                }
+                other()
+            }
+            """.trimIndent() + "\n",
+            settings.substringAfter("}\n\n").substringBefore("\n\nrootProject") + "\n",
+        )
+        assertEquals(1, occurrences(settings, "versionCatalogs {"))
+        assertEquals(1, occurrences(settings, "other()"))
+    }
+
+    @JUnitTest
+    fun `no dependency resolution statement gives the settings text as before`() {
+        assertEquals(
+            SampleProject.settings(PluginSource.Injected, "sample", includes = listOf("core")),
+            SampleProject.settings(PluginSource.Injected, "sample", includes = listOf("core"), dependencyResolutionStatements = emptyList()),
+        )
+    }
+
+    @JUnitTest
+    fun `the factories pass dependency resolution statements through to the settings`() {
+        val statements = listOf("versionCatalogs { create(\"spartan\") { from(\"g:c:1\") } }")
+
+        assertEquals(
+            SampleProject.settings(PluginSource.Injected, "sample", dependencyResolutionStatements = statements),
+            SampleProject.singleProject(PluginSource.Injected, "sample", "", dependencyResolutionStatements = statements)
+                .files.getValue("settings.gradle.kts"),
+        )
+        assertEquals(
+            SampleProject.settings(
+                PluginSource.Injected, "sample", includes = listOf("core"), dependencyResolutionStatements = statements,
+            ),
+            SampleProject.multiProject(PluginSource.Injected, "sample", "", mapOf("core" to ""), dependencyResolutionStatements = statements)
+                .files.getValue("settings.gradle.kts"),
+        )
     }
 
     @JUnitTest

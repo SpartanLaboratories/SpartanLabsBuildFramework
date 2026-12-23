@@ -1,9 +1,9 @@
-package com.spartanlabs.testing.deterministic.harness
+package com.spartanlabs.testing.deterministic.build
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
-import com.spartanlabs.testing.support.harness.moduleDirectory
-import com.spartanlabs.testing.support.harness.withoutChecksums
+import com.spartanlabs.testing.support.build.moduleDirectory
+import com.spartanlabs.testing.support.build.withoutChecksums
 //endregion
 
 //region 3. Utility / Catch-all

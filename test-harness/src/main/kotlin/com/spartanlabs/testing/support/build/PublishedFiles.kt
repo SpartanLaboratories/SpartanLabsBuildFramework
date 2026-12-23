@@ -1,4 +1,4 @@
-package com.spartanlabs.testing.support.harness
+package com.spartanlabs.testing.support.build
 
 //region 3. Utility / Catch-all
 // 3.1 Java Standard library
@@ -18,7 +18,7 @@ import kotlin.streams.asSequence
  * @param version the module's version.
  * @return the version directory, under this path.
  */
-internal fun Path.moduleDirectory(group: String, artifact: String, version: String): Path =
+public fun Path.moduleDirectory(group: String, artifact: String, version: String): Path =
     resolve(group.replace('.', '/')).resolve(artifact).resolve(version)
 
 /**
@@ -27,7 +27,7 @@ internal fun Path.moduleDirectory(group: String, artifact: String, version: Stri
  * @return the file names, as a read-only list; empty when this path is not a directory.
  * @throws java.io.IOException if the directory cannot be listed.
  */
-internal fun Path.fileNames(): List<String> =
+public fun Path.fileNames(): List<String> =
     if (!Files.isDirectory(this)) {
         emptyList()
     } else {
@@ -42,7 +42,7 @@ internal fun Path.fileNames(): List<String> =
  *
  * @return the remaining names, in their order, as a read-only list.
  */
-internal fun List<String>.withoutChecksums(): List<String> =
+public fun List<String>.withoutChecksums(): List<String> =
     filterNot { name -> CHECKSUM_SUFFIXES.any { name.endsWith(it) } }
 
 private val CHECKSUM_SUFFIXES = listOf(".md5", ".sha1", ".sha256", ".sha512")

@@ -10,11 +10,11 @@ import com.spartanlabs.testing.support.build.ProjectWorkspace
 import com.spartanlabs.testing.support.build.ResolutionReport
 import com.spartanlabs.testing.support.build.SampleProject
 import com.spartanlabs.testing.support.build.ThrowawayPgpKey
-import com.spartanlabs.testing.support.harness.fileNames
+import com.spartanlabs.testing.support.build.fileNames
+import com.spartanlabs.testing.support.build.moduleDirectory
+import com.spartanlabs.testing.support.build.withoutChecksums
 import com.spartanlabs.testing.support.harness.levelsAndMessages
-import com.spartanlabs.testing.support.harness.moduleDirectory
 import com.spartanlabs.testing.support.harness.recordingHarnessLogs
-import com.spartanlabs.testing.support.harness.withoutChecksums
 //endregion
 
 //region 3. Utility / Catch-all

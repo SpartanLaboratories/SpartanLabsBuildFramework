@@ -1,4 +1,4 @@
-package com.spartanlabs.testing.support.catalog
+package com.spartanlabs.testing.support.build
 
 /**
  * A small reader of a version catalog file, in both forms this repository meets: the source form of
@@ -14,21 +14,21 @@ package com.spartanlabs.testing.support.catalog
  * [parse] lists fail the parse; it is no check of the whole of TOML. An entry's quoted key is accepted, and its quotes
  * stay in the alias; the values of `metadata` and `bundles` are not checked. Immutable once parsed.
  */
-internal class CatalogToml private constructor(
+public class CatalogToml private constructor(
     // Each table by name, in file order, holding its values as written by normalised alias; `metadata` by its keys.
     private val tables: Map<String, Map<String, String>>,
 ) {
 
     //region tables
     /** The names of the file's tables, in file order, `metadata` among them. */
-    internal val tableNames: List<String> = tables.keys.toList()
+    public val tableNames: List<String> = tables.keys.toList()
 
     /**
      * The `versions` table.
      *
      * @return each version by alias, as a read-only map; empty when the table is absent.
      */
-    internal fun versions(): Map<String, String> = table("versions").mapValues { (_, value) -> quoted(value) }
+    public fun versions(): Map<String, String> = table("versions").mapValues { (_, value) -> quoted(value) }
 
     /**
      * The `libraries` table, a library's `module` split into `group` and `name`.
@@ -36,7 +36,7 @@ internal class CatalogToml private constructor(
      * @return each library's fields (`group`, `name`, and `version` or `version.ref` where the entry gives one) by
      *   alias, as read-only maps; empty when the table is absent.
      */
-    internal fun libraries(): Map<String, Map<String, String>> =
+    public fun libraries(): Map<String, Map<String, String>> =
         table("libraries").mapValues { (_, value) -> library(inlineTable(value)) }
 
     /**
@@ -45,7 +45,7 @@ internal class CatalogToml private constructor(
      * @return each plugin's fields (`id`, and `version` or `version.ref` where the entry gives one) by alias, as
      *   read-only maps; empty when the table is absent.
      */
-    internal fun plugins(): Map<String, Map<String, String>> =
+    public fun plugins(): Map<String, Map<String, String>> =
         table("plugins").mapValues { (_, value) -> inlineTable(value) }
 
     /**
@@ -54,13 +54,13 @@ internal class CatalogToml private constructor(
      *
      * @return the normalised aliases, as a read-only set.
      */
-    internal fun aliases(): Set<String> = ENTRY_TABLES.flatMap { table(it).keys }.toSet()
+    public fun aliases(): Set<String> = ENTRY_TABLES.flatMap { table(it).keys }.toSet()
 
     private fun table(name: String): Map<String, String> = tables[name].orEmpty()
     //endregion
 
     /** The factory of parsed catalog files, and Gradle's normalisation of an alias. */
-    internal companion object {
+    public companion object {
         //region constants
         private val TABLES = setOf("metadata", "versions", "libraries", "bundles", "plugins")
 
@@ -87,7 +87,7 @@ internal class CatalogToml private constructor(
          *   quoted strings, a key of an inline table other than `module`, `group`, `name`, `id`, `version` and
          *   `version.ref`, a `module` that is not `group:name`, or two keys of one table that normalise to one alias.
          */
-        internal fun parse(text: String): Result<CatalogToml> = runCatching { CatalogToml(read(text)) }
+        public fun parse(text: String): Result<CatalogToml> = runCatching { CatalogToml(read(text)) }
 
         /**
          * An alias as Gradle writes it in a generated catalog, `_` and `.` written as `-`, so `build_base`,
@@ -96,7 +96,7 @@ internal class CatalogToml private constructor(
          * @param alias the alias as a file writes it.
          * @return the normalised alias.
          */
-        internal fun normalized(alias: String): String = alias.replace('_', '-').replace('.', '-')
+        public fun normalized(alias: String): String = alias.replace('_', '-').replace('.', '-')
         //endregion
 
         //region reading and refusals

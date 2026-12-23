@@ -1,8 +1,8 @@
-package com.spartanlabs.testing.deterministic.harness
+package com.spartanlabs.testing.deterministic.build
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
-import com.spartanlabs.testing.support.harness.configurationCacheProblems
+import com.spartanlabs.testing.support.build.configurationCacheProblems
 //endregion
 
 //region 4. Programming Infrastructure and Support

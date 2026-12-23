@@ -165,6 +165,9 @@ public class SampleProject private constructor(public val files: Map<String, Str
          * @param includes the project paths to include, in order; none by default.
          * @param pluginManagementStatements statements written first inside `pluginManagement`, before its
          *   `repositories` block, for example an `includeBuild(...)`; none by default.
+         * @param dependencyResolutionStatements statements written last inside `dependencyResolutionManagement`, after
+         *   its `repositories` block, for example a `versionCatalogs { ... }` block; none by default, which writes the
+         *   section with its repositories alone.
          * @return the settings text, ending with a line break.
          * @throws IllegalArgumentException if [rootProjectName] is blank.
          */
@@ -173,6 +176,7 @@ public class SampleProject private constructor(public val files: Map<String, Str
             rootProjectName: String,
             includes: List<String> = emptyList(),
             pluginManagementStatements: List<String> = emptyList(),
+            dependencyResolutionStatements: List<String> = emptyList(),
         ): String {
             require(rootProjectName.isNotBlank()) { "A sample project needs a non-blank root project name" }
             val repositories = source.repositoryStatements()
@@ -189,6 +193,7 @@ public class SampleProject private constructor(public val files: Map<String, Str
                 appendLine("${INDENT}repositories {")
                 appendIndented(repositories, depth = 2)
                 appendLine("$INDENT}")
+                appendIndented(dependencyResolutionStatements, depth = 1)
                 appendLine("}")
                 appendLine()
                 appendLine("rootProject.name = ${kotlinString(rootProjectName)}")
@@ -204,6 +209,8 @@ public class SampleProject private constructor(public val files: Map<String, Str
          * @param rootProjectName the root project's name; non-blank.
          * @param buildScript the full text of the build script.
          * @param gradleProperties the full text of `gradle.properties`; [GRADLE_PROPERTIES] by default.
+         * @param dependencyResolutionStatements statements written last inside the settings'
+         *   `dependencyResolutionManagement`, as [settings] writes them; none by default.
          * @return the sample.
          * @throws IllegalArgumentException if [rootProjectName] is blank.
          */
@@ -212,10 +219,13 @@ public class SampleProject private constructor(public val files: Map<String, Str
             rootProjectName: String,
             buildScript: String,
             gradleProperties: String = GRADLE_PROPERTIES,
+            dependencyResolutionStatements: List<String> = emptyList(),
         ): SampleProject =
             SampleProject(
                 mapOf(
-                    SETTINGS_FILE to settings(source, rootProjectName),
+                    SETTINGS_FILE to settings(
+                        source, rootProjectName, dependencyResolutionStatements = dependencyResolutionStatements,
+                    ),
                     BUILD_SCRIPT_FILE to buildScript,
                     GRADLE_PROPERTIES_FILE to gradleProperties,
                 ),
@@ -234,6 +244,8 @@ public class SampleProject private constructor(public val files: Map<String, Str
          *   by letters, digits, `.`, `_` or `-` and not ending with `.`, and none `buildSrc`, in any case, or a name
          *   Windows keeps for a device.
          * @param gradleProperties the full text of `gradle.properties`; [GRADLE_PROPERTIES] by default.
+         * @param dependencyResolutionStatements statements written last inside the settings'
+         *   `dependencyResolutionManagement`, as [settings] writes them; none by default.
          * @return the sample.
          * @throws IllegalArgumentException if [rootProjectName] is blank, [modules] is empty, or a module's name is
          *   not a letter or digit, followed by letters, digits, `.`, `_` or `-` and not ending with `.`, or is
@@ -247,6 +259,7 @@ public class SampleProject private constructor(public val files: Map<String, Str
             rootScript: String,
             modules: Map<String, String>,
             gradleProperties: String = GRADLE_PROPERTIES,
+            dependencyResolutionStatements: List<String> = emptyList(),
         ): SampleProject {
             require(modules.isNotEmpty()) { "A multi-project sample needs at least one module" }
             modules.keys.forEach { module ->
@@ -261,7 +274,12 @@ public class SampleProject private constructor(public val files: Map<String, Str
             }
             return SampleProject(
                 mapOf(
-                    SETTINGS_FILE to settings(source, rootProjectName, includes = modules.keys.toList()),
+                    SETTINGS_FILE to settings(
+                        source,
+                        rootProjectName,
+                        includes = modules.keys.toList(),
+                        dependencyResolutionStatements = dependencyResolutionStatements,
+                    ),
                     BUILD_SCRIPT_FILE to rootScript,
                     GRADLE_PROPERTIES_FILE to gradleProperties,
                 ) + modules.mapKeys { (module, _) -> "$module/$BUILD_SCRIPT_FILE" },

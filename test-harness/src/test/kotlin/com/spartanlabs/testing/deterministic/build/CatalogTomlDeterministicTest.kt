@@ -1,8 +1,8 @@
-package com.spartanlabs.testing.deterministic.build.catalog
+package com.spartanlabs.testing.deterministic.build
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
-import com.spartanlabs.testing.support.catalog.CatalogToml
+import com.spartanlabs.testing.support.build.CatalogToml
 //endregion
 
 //region 4. Programming Infrastructure and Support

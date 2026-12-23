@@ -2,6 +2,7 @@ package com.spartanlabs.testing.gating.build
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.testing.support.build.CatalogToml
 import com.spartanlabs.testing.support.build.FileRepository
 import com.spartanlabs.testing.support.build.JarClasses
 import com.spartanlabs.testing.support.build.ModuleMetadata
@@ -14,11 +15,17 @@ import com.spartanlabs.testing.support.build.SampleProject
 import com.spartanlabs.testing.support.build.TestReports
 import com.spartanlabs.testing.support.build.ThrowawayPgpKey
 import com.spartanlabs.testing.support.build.catalogVersion
+import com.spartanlabs.testing.support.build.configurationCacheProblems
+import com.spartanlabs.testing.support.build.fileNames
 import com.spartanlabs.testing.support.build.kotlinString
+import com.spartanlabs.testing.support.build.moduleDirectory
+import com.spartanlabs.testing.support.build.withoutChecksums
 //endregion
 
 //region 3. Utility / Catch-all
 // 3.1 Java Standard library
+import java.io.ByteArrayOutputStream
+import java.io.DataOutputStream
 import java.net.URI
 import java.nio.file.Files
 import java.nio.file.Path
@@ -44,8 +51,11 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Gating tests - one check of each part of the harness, over a temporary directory, starting no build and with every
  * input from outside the test given by the test: the Kotlin quoting, a file repository's statement, the plugin requests
- * of both plugin sources, a single-project sample's files, a workspace that writes a sample and closes, a nested
- * build's runner, a throwaway key and its property form, and the six readers, each on the smallest file it parses. The
+ * of both plugin sources, a single-project sample's files, the statements a sample's settings take in their
+ * dependency resolution, a workspace that writes a sample and closes, a nested build's runner, a throwaway key and its
+ * property form, the six readers, each on the smallest file it parses, the Kotlin metadata version of a class built byte
+ * by byte, a module's directory and files in a Maven repository, the catalog reader on a two-line catalog and the
+ * reader of configuration-cache problems on a line of build output. The
  * in-memory project's check is in `build-base`: an in-memory project cannot run in this module's test JVMs, which bind
  * slf4j to logback.
  */
@@ -85,6 +95,13 @@ class BuildSupportGatingTest {
             setOf("settings.gradle.kts", "build.gradle.kts", "gradle.properties"),
             SampleProject.singleProject(PluginSource.Injected, "sample", "").files.keys,
         )
+    }
+
+    @JUnitTest
+    fun `a sample's settings take statements in their dependency resolution`() {
+        val settings = SampleProject.settings(PluginSource.Injected, "sample", dependencyResolutionStatements = listOf("statement()"))
+
+        assertTrue("    statement()\n}" in settings.substringAfter("dependencyResolutionManagement {"), settings)
     }
 
     @JUnitTest
@@ -177,6 +194,46 @@ class BuildSupportGatingTest {
     }
 
     @JUnitTest
+    fun `a class's Kotlin metadata version is read`() {
+        // A class file with a constant pool of three UTF-8 constants and the integer 2, no field or method, and one
+        // RuntimeVisibleAnnotations attribute: @kotlin.Metadata(mv = {2}).
+        val bytes = ByteArrayOutputStream().also { buffer ->
+            DataOutputStream(buffer).use { out ->
+                out.writeInt(0xCAFEBABE.toInt())
+                out.writeInt(61)
+                out.writeShort(5)
+                listOf("RuntimeVisibleAnnotations", "Lkotlin/Metadata;", "mv").forEach { out.writeByte(1); out.writeUTF(it) }
+                out.writeByte(3)
+                out.writeInt(2)
+                repeat(6) { out.writeShort(0) }
+                listOf(1, 1).forEach(out::writeShort)
+                out.writeInt(14)
+                listOf(1, 2, 1, 3).forEach(out::writeShort)
+                out.write(byteArrayOf('['.code.toByte(), 0, 1, 'I'.code.toByte(), 0, 4))
+            }
+        }.toByteArray()
+        val jar = projects.resolve("metadata.jar")
+        ZipOutputStream(Files.newOutputStream(jar)).use { zip ->
+            zip.putNextEntry(ZipEntry("a/B.class").apply { timeLocal = LocalDateTime.of(2000, 1, 1, 0, 0) })
+            zip.write(bytes)
+            zip.closeEntry()
+        }
+
+        assertEquals(mapOf("a/B.class" to listOf(2)), JarClasses.kotlinMetadataVersions(jar).getOrThrow())
+    }
+
+    @JUnitTest
+    fun `a module's version directory and its files are read`() {
+        val directory = projects.moduleDirectory("a.b", "c", "1.0")
+        Files.createDirectories(directory)
+        listOf("c-1.0.pom", "c-1.0.pom.md5", "c-1.0.jar").forEach { Files.writeString(directory.resolve(it), "") }
+
+        assertEquals(projects.resolve("a/b/c/1.0"), directory)
+        assertEquals(listOf("c-1.0.jar", "c-1.0.pom", "c-1.0.pom.md5"), directory.fileNames())
+        assertEquals(listOf("c-1.0.jar", "c-1.0.pom"), directory.fileNames().withoutChecksums())
+    }
+
+    @JUnitTest
     fun `a resolution report is read from the workspace`() {
         workspace().use { workspace ->
             workspace.write(
@@ -192,6 +249,11 @@ class BuildSupportGatingTest {
             assertEquals(listOf("m-1.0.jar"), report.files)
         }
     }
+
+    @JUnitTest
+    fun `a build's output gives its configuration-cache problems`() {
+        assertEquals(listOf("1 problem was found"), "1 problem was found storing the configuration cache.".configurationCacheProblems())
+    }
     //endregion
 
     //region the repository's files
@@ -202,6 +264,14 @@ class BuildSupportGatingTest {
         Files.writeString(catalog, "[versions]\nkotlin = \"2.5.0\"\n")
 
         assertEquals("2.5.0", catalogVersion("kotlin", projects.toFile()))
+    }
+
+    @JUnitTest
+    fun `a catalog's plugins are read`() {
+        //language=TOML
+        val catalog = CatalogToml.parse("[plugins]\nbuild_base = { id = \"a.b\", version = \"1.0\" }\n").getOrThrow()
+
+        assertEquals(mapOf("build-base" to mapOf("id" to "a.b", "version" to "1.0")), catalog.plugins())
     }
     //endregion
 
