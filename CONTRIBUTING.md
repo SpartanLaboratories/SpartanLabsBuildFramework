@@ -43,24 +43,26 @@ matching toolchains" message: run these tests through Gradle, or select a JDK 21
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs three jobs on every push and pull request to `main`, each on a fresh Linux runner with
-a JDK 21:
+`.github/workflows/ci.yml` runs these jobs on every push and pull request to `main`, each on a fresh Linux runner, with
+a JDK 21 where it runs Gradle:
 
 | Job | Runs |
 |---|---|
 | `Build (gradlew build)` | `./gradlew build` |
 | `API docs (Dokka)` | `./gradlew dokkaGeneratePublicationHtml` |
-| `Plugin tests (TestKit)` | `./gradlew integrationTest e2eTest nonfunctionalTest` |
+| `Nested builds (<set>Test)` | `./gradlew <set>Test`, one job for each set that starts nested builds |
+| `Plugin tests (TestKit)` | no Gradle task: it passes when the job of every set did |
 
-- **The jobs' names are a contract.** They are the checks that a ruleset on `main` requires. The ruleset is a repository
-  setting, set by hand outside this tree, so a job is renamed only together with it. `build-logic`'s
-  `WorkflowsGatingTest` checks the names, the commands and that every action is pinned.
+- **Three names are a contract.** `Build (gradlew build)`, `API docs (Dokka)` and `Plugin tests (TestKit)` are the
+  checks that a ruleset on `main` requires. The ruleset is a repository setting, set by hand outside this tree, so one
+  of them is renamed only together with it. `build-logic`'s `WorkflowsGatingTest` checks the names, the commands and
+  that every action is pinned.
 - **A module joins the jobs without a change to the workflow**: the commands name no module, and Gradle runs a named
   task in every module that has it.
 - **Every action is pinned** to the commit of a release, with the release in a comment on the same line. To move a pin,
   read the release's commit with `gh api repos/<owner>/<repository>/commits/<tag> --jq .sha` and change both.
   `setup-gradle` stays on its v5 line: from v6 on, its default caching is a separately licensed component.
-- **A failed build or plugin-test job uploads its reports** as an artifact of the run.
+- **A failed build or nested-build job uploads its reports** as an artifact of the run.
 - **`Plugin [id: ...] was not found` on a hosted run is not always a missing plugin.** Gradle reports any failed
   request for a plugin's marker that way and hides the cause, a 403 or a dropped connection among them.
   `gradle.properties` makes Gradle retry the answers worth a retry for up to 30 seconds. If the message still comes,

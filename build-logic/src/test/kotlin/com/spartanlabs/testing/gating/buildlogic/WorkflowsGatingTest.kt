@@ -22,12 +22,12 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Gating tests - the workflows. The three jobs of `ci.yml` have the names that the ruleset on `main` requires, and no
- * filter or condition can skip one. Their commands are the root `build`, the API reference and every test set that
- * starts nested builds, by the tasks' names and never by a module's path. Each job installs the toolchain's JDK, the
- * plugin-test job may last twice as long as one nested-build task, and `contents: read` is the only permission. In
- * every workflow file each action is pinned to a commit, with its release beside it, and `setup-gradle` is at a v5
- * release.
+ * Gating tests - the workflows. Three jobs of `ci.yml` have the names that the ruleset on `main` requires, and no
+ * filter or condition can skip one. The commands are the root `build`, the API reference and every test set that starts
+ * nested builds, by the tasks' names and never by a module's path; each such set has a job of its own, and the job
+ * `Plugin tests (TestKit)` passes only when all of them did. Each job that runs Gradle installs the toolchain's JDK, the
+ * job of a set may last twice as long as one nested-build task, and `contents: read` is the only permission. In every
+ * workflow file each action is pinned to a commit, with its release beside it, and `setup-gradle` is at a v5 release.
  *
  * The Gradle commands of `ci.yml` are three, and `--stacktrace` and `--continue` are their only options. Only a newer
  * push to a pull request cancels a run, never a push to `main`.
@@ -39,9 +39,9 @@ class WorkflowsGatingTest {
     private val ci: String = readRepositoryFile(".github/workflows/ci.yml").replace("\r", "")
 
     // The values of a pattern's one group in ci.yml, one for each match, in the file's order. That is one value for
-    // each job only when the pattern matches once in each. The plugin-test job is the file's last, so the
-    // test of its limit takes the last match. The patterns tell the levels apart by their indentation: a job's own keys
-    // have four spaces, its steps six, an action's inputs ten.
+    // each job only when the pattern matches once in each. The job of the sets is the file's third, so the test of its
+    // limit takes the third match. The patterns tell the levels apart by their indentation: a job's own keys have four
+    // spaces, its steps six, an action's inputs ten.
     private fun inEachJob(pattern: Regex): List<String> = pattern.findAll(ci).map { it.groupValues[1] }.toList()
 
     // The `uses:` entries of every workflow file, each with the comment that follows it.
@@ -51,7 +51,10 @@ class WorkflowsGatingTest {
     @JUnitTest
     fun `the CI jobs have the names the ruleset on main requires`() {
         assertEquals(
-            listOf("Build (gradlew build)", "API docs (Dokka)", "Plugin tests (TestKit)"),
+            listOf(
+                "Build (gradlew build)", "API docs (Dokka)",
+                "Nested builds (\${{ matrix.set }})", "Plugin tests (TestKit)",
+            ),
             //language=RegExp
             inEachJob(Regex("""(?m)^ {4}name: (.+)$""")),
         )
@@ -69,13 +72,15 @@ class WorkflowsGatingTest {
 
     @JUnitTest
     fun `no CI job or command has a condition or continues on an error`() {
-        // Either would let a required check report success for a command that did not run or did not pass. The one
-        // condition in the file is that of the steps that upload reports.
+        // Either would let a required check report success for a command that did not run or did not pass. The two
+        // conditions in the file are that of the steps that upload reports and that of the job that reads the result of
+        // the sets.
         assertEquals(
-            setOf("      - if: failure()"),
+            setOf("      - if: failure()", "    if: always()"),
             ci.lines().filter { it.trimStart(' ', '-').startsWith("if:") }.toSet(),
         )
         assertFalse("continue-on-error:" in ci)
+        assertTrue("      - run: test \"\${{ needs.nested-build-set.result }}\" = success" in ci.lines())
     }
 
     @JUnitTest
@@ -84,14 +89,15 @@ class WorkflowsGatingTest {
         val commands = inEachJob(Regex("""(?m)^ {6}- run: \./gradlew (.+)$"""))
 
         assertEquals(
-            listOf(setOf("build"), setOf(RepositoryBuild.DOKKA_PUBLICATION_TASK), TestSet.nestedBuildTaskNames),
-            // The task names of each command: its words without the options.
-            commands.map { command -> command.split(" ").filterNot { it.startsWith("--") }.toSet() },
+            listOf("build", RepositoryBuild.DOKKA_PUBLICATION_TASK, "\${{ matrix.set }}"),
+            // The task of each command: what stands before its options.
+            commands.map { it.substringBefore(" --") },
         )
+        assertTrue("        set: [${TestSet.nestedBuildTaskNames.joinToString()}]" in ci.lines())
     }
 
     @JUnitTest
-    fun `every CI job installs the toolchain's JDK`() {
+    fun `every CI job that runs Gradle installs the toolchain's JDK`() {
         assertEquals(
             List(3) { RepositoryBuild.JDK_TOOLCHAIN.toString() },
             //language=RegExp
@@ -100,9 +106,9 @@ class WorkflowsGatingTest {
     }
 
     @JUnitTest
-    fun `the plugin-test job may last twice as long as one nested-build task`() {
+    fun `the job of a nested-build set may last twice as long as one nested-build task`() {
         //language=RegExp
-        val limit = Duration.ofMinutes(inEachJob(Regex("""(?m)^ {4}timeout-minutes: (\d+)$""")).last().toLong())
+        val limit = Duration.ofMinutes(inEachJob(Regex("""(?m)^ {4}timeout-minutes: (\d+)$"""))[2].toLong())
 
         assertTrue(limit >= RepositoryBuild.NESTED_BUILD_TIMEOUT.multipliedBy(2), "the job's limit is $limit")
     }

@@ -1,9 +1,9 @@
 name: CI
 
-# The names of the three jobs are the checks that the ruleset on main requires. The ruleset is a repository setting
-# outside the tree, so rename a job only together with it. The triggers have no path filter and no job has an `if:`,
-# because a workflow that a filter skips leaves its required checks pending, and a job that an `if:` skips reports
-# success.
+# The names of the jobs build, docs and plugin-tests are the checks that the ruleset on main requires. The ruleset is a
+# repository setting outside the tree, so rename one only together with it. The triggers have no path filter and no
+# `if:` can skip one of the three, because a workflow that a filter skips leaves its required checks pending, and a job
+# that an `if:` skips reports success.
 on:
   push:
     branches: [main]
@@ -64,12 +64,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
       - run: ./gradlew dokkaGeneratePublicationHtml --stacktrace
 
-  plugin-tests:
-    name: Plugin tests (TestKit)
+  # Every test set that starts nested builds, each in a job of its own, by its task's name and never by a module's path,
+  # so a module joins by declaring the set.
+  nested-build-set:
+    name: Nested builds (${{ matrix.set }})
     runs-on: ubuntu-latest
     # A task that starts nested builds ends itself after 30 minutes. Twice that holds one such task and the rest of the
     # job, so a nested build that hangs fails its own task, and the reports below are still uploaded.
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        set: [integrationTest, e2eTest, nonfunctionalTest]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -79,13 +85,22 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
-      # Every test set that starts nested builds, by its task's name and never by a module's path, so a module joins by
-      # declaring the set. With --continue each set reports, whatever the outcome of another.
-      - run: ./gradlew integrationTest e2eTest nonfunctionalTest --continue --stacktrace
+      - run: ./gradlew ${{ matrix.set }} --continue --stacktrace
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: plugin-test-reports
+          name: plugin-test-reports-${{ matrix.set }}
           path: |
             */build/reports/tests/
             */build/test-results/
+
+  # One check for the three sets, under the name the ruleset requires. Without always() a failed set would skip this
+  # job, and a skipped job reports success.
+  plugin-tests:
+    name: Plugin tests (TestKit)
+    needs: nested-build-set
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: test "${{ needs.nested-build-set.result }}" = success
