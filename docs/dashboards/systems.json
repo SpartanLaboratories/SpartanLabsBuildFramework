@@ -13,7 +13,7 @@
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-11-markers", "sha": "787c617", "date": "2026-12-22T15:33:33Z"},
+      "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"},
       "lastAmended": {"issue": 11, "sha": "787c617"},
       "board": "index.html",
       "dsl": "workspace.dsl",
@@ -41,9 +41,12 @@
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
       },
+      "board": "repository-build/index.html",
+      "dsl": "repository-build/workspace.dsl",
       "c4": {
-        "workspace.dsl": "repo.rb"
-      }, "asIs": {"ref": "feat/issue-11-markers", "sha": "787c617", "date": "2026-12-22T15:33:33Z"}, "lastAmended": {"issue": 11, "sha": "787c617"}
+        "workspace.dsl": "repo.rb",
+        "repository-build/workspace.dsl": "repo.rb"
+      }, "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"}, "lastAmended": {"issue": 11, "sha": "787c617"}
     },
     {
       "slug": "version-catalog",
@@ -63,9 +66,12 @@
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
       },
+      "board": "version-catalog/index.html",
+      "dsl": "version-catalog/workspace.dsl",
       "c4": {
-        "workspace.dsl": "repo.cat"
-      }, "asIs": {"ref": "feat/issue-10-published-version-catalog", "sha": "68da37c", "date": "2026-12-21T14:55:02Z"}, "lastAmended": {"issue": 10, "sha": "68da37c"}
+        "workspace.dsl": "repo.cat",
+        "version-catalog/workspace.dsl": "repo.cat"
+      }, "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"}, "lastAmended": {"issue": 10, "sha": "68da37c"}
     },
     {
       "slug": "base-plugin",
@@ -84,9 +90,12 @@
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
       },
+      "board": "base-plugin/index.html",
+      "dsl": "base-plugin/workspace.dsl",
       "c4": {
-        "workspace.dsl": "repo.base"
-      }, "asIs": {"ref": "feat/issue-8-publishing-plugin", "sha": "0f1217c", "date": "2026-12-15T10:33:49Z"}, "lastAmended": {"issue": 8, "sha": "0f1217c"}
+        "workspace.dsl": "repo.base",
+        "base-plugin/workspace.dsl": "repo.base"
+      }, "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"}, "lastAmended": {"issue": 8, "sha": "0f1217c"}
     },
     {
       "slug": "jvm-library-plugin",
@@ -105,9 +114,12 @@
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
       },
+      "board": "jvm-library-plugin/index.html",
+      "dsl": "jvm-library-plugin/workspace.dsl",
       "c4": {
-        "workspace.dsl": "repo.jvm"
-      }, "asIs": {"ref": "feat/issue-8-publishing-plugin", "sha": "0f1217c", "date": "2026-12-15T10:33:49Z"}, "lastAmended": {"issue": 8, "sha": "0f1217c"}
+        "workspace.dsl": "repo.jvm",
+        "jvm-library-plugin/workspace.dsl": "repo.jvm"
+      }, "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"}, "lastAmended": {"issue": 8, "sha": "0f1217c"}
     },
     {
       "slug": "publishing-plugin",
@@ -126,9 +138,12 @@
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
       },
+      "board": "publishing-plugin/index.html",
+      "dsl": "publishing-plugin/workspace.dsl",
       "c4": {
-        "workspace.dsl": "repo.pub"
-      }, "asIs": {"ref": "feat/issue-9-published-output-checks", "sha": "ac72455", "date": "2026-12-20T23:46:23Z"}, "lastAmended": {"issue": 9, "sha": "ac72455"}
+        "workspace.dsl": "repo.pub",
+        "publishing-plugin/workspace.dsl": "repo.pub"
+      }, "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"}, "lastAmended": {"issue": 9, "sha": "ac72455"}
     },
     {
       "slug": "published-output-checks",
@@ -183,9 +198,12 @@
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
       },
+      "board": "published-output-checks/index.html",
+      "dsl": "published-output-checks/workspace.dsl",
       "c4": {
-        "workspace.dsl": "repo.chk"
-      }, "asIs": {"ref": "feat/issue-9-published-output-checks", "sha": "ac72455", "date": "2026-12-20T23:46:23Z"}, "lastAmended": {"issue": 9, "sha": "ac72455"}
+        "workspace.dsl": "repo.chk",
+        "published-output-checks/workspace.dsl": "repo.chk"
+      }, "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"}, "lastAmended": {"issue": 9, "sha": "ac72455"}
     },
     {
       "slug": "markers",
@@ -205,9 +223,12 @@
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
       },
+      "board": "markers/index.html",
+      "dsl": "markers/workspace.dsl",
       "c4": {
-        "workspace.dsl": "repo.mk"
-      }, "asIs": {"ref": "feat/issue-11-markers", "sha": "787c617", "date": "2026-12-22T15:33:33Z"}, "lastAmended": {"issue": 11, "sha": "787c617"}
+        "workspace.dsl": "repo.mk",
+        "markers/workspace.dsl": "repo.mk"
+      }, "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"}, "lastAmended": {"issue": 11, "sha": "787c617"}
     },
     {
       "slug": "test-harness",
@@ -224,9 +245,12 @@
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
       },
+      "board": "test-harness/index.html",
+      "dsl": "test-harness/workspace.dsl",
       "c4": {
-        "workspace.dsl": "repo.th"
-      }, "asIs": {"ref": "feat/issue-11-markers", "sha": "787c617", "date": "2026-12-22T15:33:33Z"}, "lastAmended": {"issue": 11, "sha": "787c617"}
+        "workspace.dsl": "repo.th",
+        "test-harness/workspace.dsl": "repo.th"
+      }, "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"}, "lastAmended": {"issue": 11, "sha": "787c617"}
     },
     {
       "slug": "acceptance-tests",
@@ -262,9 +286,12 @@
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
       },
+      "board": "continuous-integration/index.html",
+      "dsl": "continuous-integration/workspace.dsl",
       "c4": {
-        "workspace.dsl": "repo.ci"
-      }, "asIs": {"ref": "fix/issue-42-api-docs-dokka-plugin-resolution", "sha": "b71ed33", "date": "2026-12-20T16:49:10Z"}, "lastAmended": {"issue": 42, "sha": "b71ed33"}
+        "workspace.dsl": "repo.ci",
+        "continuous-integration/workspace.dsl": "repo.ci"
+      }, "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"}, "lastAmended": {"issue": 42, "sha": "b71ed33"}
     },
     {
       "slug": "project-site",

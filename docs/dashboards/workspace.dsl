@@ -1,5 +1,5 @@
 // SpartanLabsBuildFramework — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-11-markers 787c617 (2026-12-22). The repository build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin, the published-output checks and the markers are built; every other system is planned. Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework main aa4fb16 (2026-12-22). The repository build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin, the published-output checks and the markers are built; every other system is planned. Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks, and the markers are built; the acceptance tests and the project site are planned." {
 
     !identifiers hierarchical
@@ -58,7 +58,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.ci -> repo.mk "Runs the build, the API reference and the nested-build test sets of"
         repo.site -> repo.rb "Publishes the Dokka aggregate of (planned)"
         repo.pub -> central "Uploads a library's signed modules to, and releases them on"
-        repo.ci -> github "Is set to run on (no run there yet)"
+        repo.ci -> github "Runs on"
         repo.site -> github "Is served by (planned)"
     }
 
