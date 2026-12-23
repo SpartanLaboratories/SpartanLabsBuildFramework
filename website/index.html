@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpartanLabsBuildFramework - build logic for JVM libraries</title>
+<meta name="description" content="SpartanLabsBuildFramework is the organization's build logic for JVM libraries: convention plugins, a version catalog and the organization's markers. It is pre-release: nothing is published yet. Apache-2.0.">
+<link rel="canonical" href="https://spartanlaboratories.github.io/SpartanLabsBuildFramework/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SpartanLabsBuildFramework - build logic for JVM libraries">
+<meta property="og:description" content="SpartanLabsBuildFramework is the organization's build logic for JVM libraries: convention plugins, a version catalog and the organization's markers. It is pre-release: nothing is published yet. Apache-2.0.">
+<meta property="og:url" content="https://spartanlaboratories.github.io/SpartanLabsBuildFramework/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e1c2e">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <img class="brand-mark" src="assets/brand/spartan-laboratories-logo.png" alt="" width="56" height="56">
+      <span>SpartanLabsBuildFramework</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="#modules">Modules</a>
+      <a href="api/" class="nav-api">API reference</a>
+      <a class="nav-gh" href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" width="16" height="16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></g></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Gradle &middot; Kotlin / JVM &middot; Apache-2.0 &middot; pre-release</p>
+        <h1>Build logic for <span class="grad">JVM libraries</span>.</h1>
+        <p class="lede">
+          The organization's build logic for JVM libraries: convention plugins, a version catalog and the organization's
+          markers, built in this repository to be published to Maven Central under
+          <code>io.github.spartanlaboratories</code>. It is pre-release: nothing is published yet, so this page has no
+          install instructions. The API reference is generated from the build.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#modules">The modules</a>
+          <a class="btn btn-ghost" href="api/">Browse the API reference</a>
+          <a class="btn btn-ghost" href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md" rel="noopener">Read the README</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Build status">
+    <div class="wrap">
+      <p>
+        <strong>Build status</strong>
+        <a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/actions/workflows/ci.yml" rel="noopener"><img src="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/actions/workflows/ci.yml/badge.svg" alt="CI status" loading="lazy" width="90" height="20"></a>
+      </p>
+    </div>
+  </section>
+
+  <section id="modules" class="section">
+    <div class="wrap">
+      <h2 class="section-title">Modules</h2>
+      <p class="section-lede">Five modules in two version lines: the plugins and the catalog share the framework's, and the markers have their own. These are the planned plugin ids and coordinates; none is published yet.</p>
+
+      <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th scope="col">Module</th><th scope="col">Planned plugin id or coordinates</th><th scope="col">What it holds</th><th scope="col">API</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>build-base</code></th><td><code>io.github.spartanlaboratories.build.base</code></td><td>The plugin the framework's other plugins build on: the <code>spartanBuild</code> settings that describe a library, the JDK toolchain and detekt.</td><td><a href="api/build-base/">API</a></td></tr>
+          <tr><th scope="row"><code>build-jvm-library</code></th><td><code>io.github.spartanlaboratories.build.jvm-library</code></td><td>Makes a module a Kotlin/JVM library of the organization: Kotlin and Java compiled for the library's Java floor and Kotlin versions, explicit API mode and the binary-compatibility check.</td><td>&mdash;</td></tr>
+          <tr><th scope="row"><code>build-publishing</code></th><td><code>io.github.spartanlaboratories.build.publishing</code></td><td>Publishes a Kotlin/JVM library to Maven Central, signed, with its sources and its API reference as the javadoc jar, and checks what it publishes.</td><td><a href="api/build-publishing/">API</a></td></tr>
+          <tr><th scope="row"><code>build-catalog</code></th><td><code>io.github.spartanlaboratories:build-catalog</code></td><td>The framework's Gradle version catalog: the versions the conventions use, the plugins of the tools it carries and the framework's three plugins, so a library takes them from one pin.</td><td>&mdash;</td></tr>
+          <tr><th scope="row"><code>markers-core</code></th><td><code>io.github.spartanlaboratories:markers-core</code></td><td>The organization's markers: annotations a library puts on its seams to state their stability tier, such as <code>@SupportedExtension</code>. A Kotlin Multiplatform library with its own version line.</td><td><a href="api/markers-core/">API</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p class="fineprint"><code>build-jvm-library</code> has no public API and <code>build-catalog</code> has no code to document, so neither has pages in the API reference.</p>
+    </div>
+  </section>
+
+  <section id="api" class="section section-alt">
+    <div class="wrap narrow">
+      <h2 class="section-title">API reference</h2>
+      <p>
+        The API reference is generated by Dokka from the current build, as one reference over the modules that have a
+        public API, and published with this page. It covers only what the build holds today.
+      </p>
+      <p class="hero-actions"><a class="btn btn-primary" href="api/">Open the API reference</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>
+      &copy; 2026 Spartan Laboratories. Licensed under
+      <a href="https://www.apache.org/licenses/LICENSE-2.0.txt" rel="noopener">Apache 2.0</a>.
+    </p>
+    <p class="footer-links">
+      <a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework" rel="noopener">GitHub</a>
+      <a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md" rel="noopener">README</a>
+      <a href="api/">API reference</a>
+    </p>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
