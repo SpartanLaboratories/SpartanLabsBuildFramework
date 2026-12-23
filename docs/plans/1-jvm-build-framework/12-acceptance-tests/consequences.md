@@ -227,7 +227,7 @@ What the build leaves open. What the design leaves out on purpose is in the plan
 
 ## 9. The plan's assumptions
 
-The sixteen assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and their outcome. Assumption 13 is a
+The sixteen assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and their outcome. Assumption 13 is
 false: the plugin-test job took 19 min 51 s on the pull request's first run on a hosted runner, so the split of
 [`plan.md`](plan.md#59-assumption-a9-and-the-split) section 5.9 is made
 ([`final-implementation.md`](final-implementation.md#verification)). The split jobs' times are in the resolution comment

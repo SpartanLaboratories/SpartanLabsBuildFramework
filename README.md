@@ -376,13 +376,13 @@ Gradle needs a JDK 21 on the machine: the build finds it with Gradle's toolchain
 builds the repository, runs the gating, component and deterministic tests of `build-base`, `build-jvm-library`,
 `build-publishing` and `test-harness`, the gating tests of `build-catalog` and `acceptance-tests` and the gating and
 component tests of `markers-core`, compiles the markers' shared sources for JavaScript in `markers-core-commoncheck`,
-and also runs `build-logic`'s tests.
+and also runs `build-logic`'s gating, component and deterministic tests.
 
     ./gradlew dokkaGeneratePublicationHtml
 
 renders the API reference of the published modules into `build/dokka/html`. It has pages for `build-base`,
 `build-publishing` and `markers-core`: `build-jvm-library` has no public API, and `build-catalog` has no code to
-document.
+document. The project site serves it at `/api/` ([The project site](#the-project-site)).
 [`CONTRIBUTING.md`](CONTRIBUTING.md) lists the other commands and how the build is laid out.
 
 ## Testing
@@ -397,6 +397,11 @@ runs them. The first run downloads what the nested builds need, about 1.5 GB, in
 network; on a fast connection it takes about thirteen minutes. A nested build runs on the JVM that runs the
 test, which Gradle starts on the JDK 21 toolchain; started from an IDE on another JDK, the test fails with Gradle's "no
 matching toolchains" message.
+
+`./gradlew integrationTest` and `./gradlew nonfunctionalTest` also run `build-logic`'s own sets of those names, which
+start no nested build: the integration set runs the Pages workflow's assembly script with bash, on Linux alone (on
+another system its tests are reported as skipped), and the nonfunctional set checks the accessibility of the project
+site's pages and that the site loads no code or style from another origin.
 
 `acceptance-tests` holds the framework's acceptance tests, in the sets `gating`, `e2e` and `nonfunctional`. Its `e2e`
 and `nonfunctional` tests take the framework as a library does: before those two sets run, the build publishes
@@ -413,7 +418,34 @@ of the framework's own files and Maven Central's acceptance of them wait for the
 
 `.github/workflows/ci.yml` runs the build, the API reference and the tests that start nested builds on every push and
 pull request to `main`. [`CONTRIBUTING.md`](CONTRIBUTING.md#continuous-integration) says what each job runs and what a
-change to the workflow has to keep.
+change to the workflow has to keep. `.github/workflows/pages.yml` is the other workflow:
+[The project site](#the-project-site).
+
+## The project site
+
+`website/` holds the project site's hand-written landing page: `index.html`, which says that nothing is published yet and
+shows no version number, a not-found page, `robots.txt` and `sitemap.xml`, the stylesheet, script and favicon under
+`assets/`, and a `README.md` of maintainer notes that is not published. The site is at
+<https://spartanlaboratories.github.io/SpartanLabsBuildFramework/>.
+
+`.github/workflows/pages.yml` publishes it on each push to `main` and on demand. A build job renders the API reference
+(`./gradlew dokkaGeneratePublicationHtml`), copies `website/` to the site's root, `docs/brand/` to `assets/brand/` and
+`build/dokka/html` to `api/`, adds a `.nojekyll` file, and fails if the rendered reference is missing or has no pages for
+a module with public API; a deploy job, the only job with the Pages permissions, deploys the result. So `/` is the landing
+page and `/api/` is the API reference, which has pages for `build-base`, `build-publishing` and `markers-core`.
+
+The repository's Pages source is a repository setting, set by hand outside the tree:
+
+    gh api -X POST repos/SpartanLaboratories/SpartanLabsBuildFramework/pages -f build_type=workflow
+
+(or Settings > Pages > Build and deployment > Source: GitHub Actions). Until it is set, each push to `main` runs the
+workflow and its deploy job fails with "Ensure GitHub Pages has been enabled", and nothing is published. Once it is set,
+the next push to `main`, or a run on demand, deploys the site.
+
+`build-logic`'s tests check the workflow and the pages' links, run the workflow's assembly script with
+`./gradlew integrationTest`, and check the pages' accessibility, and that the site loads no code or style from another
+origin, with `./gradlew nonfunctionalTest`;
+[`CONTRIBUTING.md`](CONTRIBUTING.md#the-project-site) says what a change to the site has to keep.
 
 ## Documentation
 

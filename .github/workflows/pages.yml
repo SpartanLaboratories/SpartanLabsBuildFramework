@@ -1,0 +1,98 @@
+name: GitHub Pages
+
+# Publishes website/ with the aggregated Dokka API reference at /api/. The repository's Pages source has to be GitHub
+# Actions, a repository setting that is set by hand, outside this tree:
+#   gh api -X POST repos/SpartanLaboratories/SpartanLabsBuildFramework/pages -f build_type=workflow
+# (or Settings > Pages > Build and deployment > Source: GitHub Actions). Until it is set, each push to main builds the
+# site, the deploy job fails with "Ensure GitHub Pages has been enabled", and nothing is published. Once it is set, the
+# next push to main, or a run on demand, deploys the site.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # a run on demand deploys once the Pages source is set, or repeats a deployment that failed
+
+# The job that runs Gradle holds no deploy token: the two scopes that deploy are on the deploy job alone.
+permissions:
+  contents: read
+
+# A cancelled deployment can leave the site out of date, so deployments never cancel one another.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+# Every action is pinned to the commit of the release named beside it, as in ci.yml. setup-gradle stays on its v5 line:
+# from v6 on, its default caching is a separately licensed component.
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    # Room for a Dokka render with a cold Gradle cache; a run past the limit is cancelled and the job fails.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The checkout's token is not kept in the repository's git config, so no later step can use it.
+          persist-credentials: false
+      # The build downloads no toolchain, and the image's default JDK is not a 21.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+      - run: ./gradlew dokkaGeneratePublicationHtml --stacktrace
+      # The site is website/ at its root, the logo under assets/brand/ and the aggregated API reference under api/.
+      - name: Assemble _site
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          cp -R website/. _site/
+          # website/README.md holds notes for maintainers and is not part of the site.
+          rm -f _site/README.md
+          # The logo is committed once, in docs/brand, and shared with the Dokka theme.
+          mkdir -p _site/assets/brand
+          cp -R docs/brand/. _site/assets/brand/
+          # Dokka writes the aggregate to build/dokka/html. There is no fallback search: a moved output has to fail here,
+          # not publish a site with no API reference.
+          docs="build/dokka/html"
+          if [ ! -f "$docs/index.html" ]; then
+            echo "::error::No Dokka output found - expected build/dokka/html/index.html"
+            exit 1
+          fi
+          # Each module of the root aggregate whose API dump lists a declaration has its pages in the output, in the
+          # folder the landing page links, api/<module>/. A module with an empty dump has nothing to document. The sed
+          # expression prints the name in each dokka(project(":<module>")) line of the root build script. A missing dump
+          # counts as an empty one, so grep's error for it is sent to /dev/null on purpose.
+          for module in $(sed -nE 's/.*dokka\(project\(":([^"]+)"\)\).*/\1/p' build.gradle.kts); do
+            if grep -q '[^[:space:]]' "$module/api/$module.api" 2>/dev/null && [ ! -f "$docs/$module/index.html" ]; then
+              echo "::error::No API reference for $module - expected $docs/$module/index.html"
+              exit 1
+            fi
+          done
+          echo "Publishing the API reference from $docs"
+          cp -R "$docs" _site/api
+          # Dokka writes names that start with an underscore, which Jekyll would drop. No Jekyll runs on a workflow
+          # deployment, so this file is a safeguard, and the organization's standard asks for it.
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+          # Without this the artifact drops every dotfile, .nojekyll among them.
+          include-hidden-files: true
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    # Room for the upload to be picked up and the deployment to finish; a run past the limit is cancelled and the job
+    # fails, leaving the site as it was.
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -124,18 +124,21 @@ kotlin {
 //region build-logic's own test sets
 // build-logic's tests follow the organization's test sets: one package per set,
 // com.spartanlabs.testing.<set>.buildlogic, and one task per set that has tests. build-logic starts no nested build, so
-// it has no integration, e2e or nonfunctional task, and a build cannot apply its own conventions, so the tasks are
-// registered here. Each fails on an empty run: every set has tests, so an empty run means a broken filter or a lost
-// test class.
+// it has no e2e task. Its integration set runs the Pages workflow's assembly script with bash, and its nonfunctional
+// set holds the project site's accessibility checks and the check that it loads no code or style from another origin;
+// as in every module both are off `check`, `test` selects neither, and the root's tasks of those names run them. A
+// build cannot apply its own conventions, so the tasks are registered here. Each fails on an empty run: every set has
+// tests, so an empty run means a broken filter or a lost test class. The integration set's tests run on Linux alone,
+// and elsewhere are reported as skipped, which is not an empty run.
 
-// Read by the gating tests: the repository root, whose catalogs, properties, scripts, workflows, .gitattributes
-// and .gitignore, branding files and Dokka styles they read.
+// Read by the gating, integration and nonfunctional tests: the repository root, whose catalogs, properties, scripts,
+// workflows, .gitattributes and .gitignore, branding files, Dokka styles, project site and API dumps they read.
 val repositoryDir: String = layout.projectDirectory.asFile.parentFile.absolutePath
 
 /**
- * Prepares this task to run the gating tests: gives it the repository root as the system property
- * `buildframework.repository.dir`, and declares the repository's files those tests read as its inputs, so a change to
- * one reruns it.
+ * Prepares this task to run the gating, integration or nonfunctional tests: gives it the repository root as the
+ * system property `buildframework.repository.dir`, and declares the repository's files those tests read as its inputs,
+ * so a change to one reruns it.
  */
 fun Test.readsRepositoryFiles() {
     systemProperty("buildframework.repository.dir", repositoryDir)
@@ -151,6 +154,12 @@ fun Test.readsRepositoryFiles() {
         fileTree("../docs/brand"),
         fileTree("../docs/dokka/styles"),
         fileTree("../.github/workflows"),
+        // The project site: its files, which the site's tests read and the assembly test copies, and the API dump of each
+        // module of the root Dokka aggregate, which tells whether the module renders pages. A module that joins the
+        // aggregate adds its dump here.
+        fileTree("../website"),
+        "../build-base/api/build-base.api", "../build-jvm-library/api/build-jvm-library.api",
+        "../build-publishing/api/build-publishing.api", "../markers-core/api/markers-core.api",
     ).withPropertyName("repositoryFiles").withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
@@ -177,8 +186,8 @@ fun registerBuildLogicTestSetTask(set: String, summary: String): TaskProvider<Te
 
 registerBuildLogicTestSetTask(
     "gating",
-    "Gating - build-logic's pre-commit checks of the catalogs, the root files, the workflows, the convention ids, " +
-        "the branding, the test JVMs' environment and the conventions applied together.",
+    "Gating - build-logic's pre-commit checks of the catalogs, the root files, the workflows, the project site's links, " +
+        "the convention ids, the branding, the test JVMs' environment and the conventions applied together.",
 ).configure { readsRepositoryFiles() }
 registerBuildLogicTestSetTask(
     "component",
@@ -186,12 +195,23 @@ registerBuildLogicTestSetTask(
         "versions, and the test JVM's environment.",
 )
 registerBuildLogicTestSetTask(
+    "integration",
+    "Integration - the Pages workflow's assembly script, run with bash on copies of the repository's files. Linux " +
+        "only; off check, and the root's integrationTest runs it.",
+).configure { readsRepositoryFiles() }
+registerBuildLogicTestSetTask(
     "deterministic",
-    "Deterministic - pure checks of the test sets, their selection, the catalog helpers and the publication " +
-        "convention's signing decision.",
+    "Deterministic - pure checks of the test sets, their selection, the catalog helpers, the publication " +
+        "convention's signing decision and the readers and link rules of the project site's tests.",
 )
+registerBuildLogicTestSetTask(
+    "nonfunctional",
+    "Nonfunctional - the accessibility basics of the project site's pages, and that the site loads no code or style " +
+        "from another origin. Off check; the root's nonfunctionalTest runs it.",
+).configure { readsRepositoryFiles() }
 
-// `test` runs the three sets and is on `check`. It fails on an empty run too.
+// `test` runs the gating, component and deterministic sets and is on `check`; the integration and nonfunctional sets
+// are not selected. It fails on an empty run too.
 tasks.named<Test>("test") {
     readsRepositoryFiles()
     useJUnitPlatform()

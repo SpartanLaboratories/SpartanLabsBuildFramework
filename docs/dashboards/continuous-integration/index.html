@@ -681,7 +681,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 </header>
 
 <section class="kpis" aria-label="Key figures">
-  <div class="kpi-tile"><div class="l">Source</div><div class="v">1 file</div><div class="s">106 lines · one workflow</div></div>
+  <div class="kpi-tile"><div class="l">Source</div><div class="v">1 file</div><div class="s">106 lines · ci.yml</div></div>
   <div class="kpi-tile"><div class="l">Jobs</div><div class="v">6</div><div class="s">five side by side, then one; three are required checks</div></div>
   <div class="kpi-tile"><div class="l">Threads</div><div class="v">none</div><div class="s">six runner processes</div></div>
   <div class="kpi-tile"><div class="l">Actions</div><div class="v">4</div><div class="s">each pinned to a commit</div></div>
@@ -781,6 +781,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <div class="callout"><b>Three names are a contract.</b> The ruleset on <code>main</code> requires Build (gradlew build), API docs (Dokka) and Plugin tests (TestKit) by name, so one of them is renamed only together with the ruleset.</div>
         <div class="callout"><b>Nothing can skip a required check.</b> A workflow a path filter skips leaves its checks pending, and a skipped job reports success; so there is no filter, and Plugin tests (TestKit) always runs, even after a failed set.</div>
         <div class="callout"><b>A command names a task, never a module</b>, so a new module joins without a change here.</div>
+        <div class="callout"><b>Two of the sets' jobs also check the project site:</b> its assembly with <code>integrationTest</code>, its accessibility and origins with <code>nonfunctionalTest</code>. Its links and its workflow are checked by Build (gradlew build).</div>
         <div class="callout"><b>One failing set does not hide another:</b> each set has a job of its own, and none is ended when another fails.</div></div>
       <div class="card ph3"><h3>End of a run</h3>
         <div class="callout"><b>A newer push to a pull request ends the older run.</b> Every other run is alone in its group, so each push to <code>main</code> runs to its end.</div>
@@ -807,7 +808,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       <div class="bars" role="table" aria-label="Test classes per test set">
         <span class="lbl">gating</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">1</span>
       </div>
-      <p>One class, <code>WorkflowsGatingTest</code> in <code>build-logic</code>, runs on the root <code>check</code>: its 13 tests compare the jobs' names, their commands and the whole of the job that sums up the sets with what is expected, and require every action to be pinned. <span class="gap">None compares the names with the ruleset.</span></p></div>
+      <p>One class, <code>WorkflowsGatingTest</code> in <code>build-logic</code>, runs on the root <code>check</code>: its 13 tests compare the jobs' names, their commands and the whole of the job that sums up the sets with what is expected, and require every action to be pinned, those of the project site's workflow too. <span class="gap">None compares the names with the ruleset.</span></p></div>
     <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
       <ul><li>No version: the workflow is what stands on the branch it runs for.</li><li>Three job names are what <code>main</code>'s ruleset requires; those of the sets' jobs are not among them.</li><li>Each action is pinned to the commit of a release; the Gradle action stays on its version 5.</li></ul></div>
     <div class="guarantee-card"><h3>Thread safety</h3>
@@ -822,16 +823,17 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <section class="context">
   <h2>Context</h2>
   <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-22</small></h3>
+    <div class="card"><h3>Roadmap <small>1 item · 2026-12-23</small></h3>
       <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue</small> <span class="chainprog" data-landed="9" data-total="12"><span data-unit="done">The repository's own build</span><span data-unit="done">The TestKit harness</span><span data-unit="done">Continuous integration</span><span data-unit="done">The base plugin</span><span data-unit="done">The JVM library plugin</span><span data-unit="done">The publishing plugin: publication and API documentation</span><span data-unit="done">The published-output checks</span><span data-unit="done">The published version catalog</span><span data-unit="done">The markers module</span><span data-unit="current">The acceptance tests</span><span data-unit="todo">The project site</span><span data-unit="todo">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
+        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue</small> <span class="chainprog" data-landed="10" data-total="12"><span data-unit="done">The repository's own build</span><span data-unit="done">The TestKit harness</span><span data-unit="done">Continuous integration</span><span data-unit="done">The base plugin</span><span data-unit="done">The JVM library plugin</span><span data-unit="done">The publishing plugin: publication and API documentation</span><span data-unit="done">The published-output checks</span><span data-unit="done">The published version catalog</span><span data-unit="done">The markers module</span><span data-unit="done">The acceptance tests</span><span data-unit="current">The project site</span><span data-unit="todo">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
           <ul class="issues">
             <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/5" target="_blank" rel="noopener">#5</a><span><a data-board="5">Continuous integration</a></span><span class="tags"><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">The acceptance tests</a></span><span class="tags"><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">The acceptance tests</a></span><span class="tags"><span class="badge">closed</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/13" target="_blank" rel="noopener">#13</a><span><a data-board="13">The project site</a></span><span class="tags"><span class="badge">open</span></span></li>
           </ul>
-          <p class="more">10 more of its issues touch other systems.</p></li>
+          <p class="more">9 more of its issues touch other systems.</p></li>
       </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>1 open · 2026-12-22</small></h3>
+    <div class="card"><h3>Unscheduled issues <small>1 open · 2026-12-23</small></h3>
       <ul class="issues">
         <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/46" target="_blank" rel="noopener">#46</a><span><a data-board="46">CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central</a></span><span class="tags"><span class="badge">open</span></span></li>
       </ul></div>
@@ -843,6 +845,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/5" target="_blank" rel="noopener">#5</a> <a data-board="5">Continuous integration</a> — the issue board that built the workflow; <a href="../../plans/1-jvm-build-framework/5-ci/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/5-ci/consequences.md">its consequences and known gaps</a></li>
         <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/42" target="_blank" rel="noopener">#42</a> <a data-board="42">CI's API docs job fails to resolve the Dokka 2.3.1 plugin from Maven Central</a> — the issue board that made the API docs job's plugin requests survive a failing repository; <a href="../../plans/42-ci-api-docs-dokka-plugin-resolution/final-implementation.md">as built</a>, <a href="../../plans/42-ci-api-docs-dokka-plugin-resolution/consequences.md">its consequences and known gaps</a></li>
         <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12" target="_blank" rel="noopener">#12</a> <a data-board="12">The acceptance tests</a> — the issue board that gave each nested-build set a job of its own; <a href="../../plans/1-jvm-build-framework/12-acceptance-tests/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/12-acceptance-tests/consequences.md">its consequences and known gaps</a></li>
+        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/13" target="_blank" rel="noopener">#13</a> <a data-board="13">The project site</a> — the issue board that built the project site, whose checks two of the sets' jobs run; <a href="../../plans/1-jvm-build-framework/13-project-site/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/13-project-site/consequences.md">its consequences and known gaps</a></li>
         <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
       </ul></div>
   </div>
@@ -857,10 +860,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "continuous-integration",
   "version": null,
-  "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "a74dbea", "date": "2026-12-23T02:35:36Z"},
-  "lastAmended": {"issue": 12, "title": "The acceptance tests", "sha": "a74dbea"},
-  "written": {"sha": "a74dbea"},
-  "consumers": {"computed": {"sha": "a74dbea", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-23T02:39:19Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Checks the names, the commands and the pins of"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "4750232", "found": []}, {"repo": "KotlinBottools", "sha": "a782ccc", "found": []}, {"repo": "SpartanGraphics", "sha": "15d77ee", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "a75ad0e", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "softwareSystem", "name": "GitHub", "rel": "Starts"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
+  "asIs": {"ref": "feat/issue-13-project-site", "sha": "c53cc63", "date": "2026-12-23T13:42:08Z"},
+  "lastAmended": {"issue": 13, "title": "The project site", "sha": "c53cc63"},
+  "written": {"sha": "c53cc63"},
+  "consumers": {"computed": {"sha": "c53cc63", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-23T14:59:20Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Checks the names, the commands and the pins of"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "4750232", "found": []}, {"repo": "KotlinBottools", "sha": "a782ccc", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "cffb78f", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "softwareSystem", "name": "GitHub", "rel": "Starts"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
 }
 </script>
 
@@ -868,7 +871,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // continuous-integration — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-12-acceptance-tests a74dbea (2026-12-23). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-13-project-site c53cc63 (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -884,7 +887,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 // ---- the jobs ----
                 build = component "Build (gradlew build)" "Builds every module and runs its checks, with build-logic's own tests." "job · 30 minutes" "Public"
                 docs = component "API docs (Dokka)" "Renders the aggregated API reference, where a warning fails." "job · 30 minutes" "Public"
-                sets = component "Nested builds (set)" "Runs one nested-build test set in each of its three jobs, in every module that declares it." "matrix job · 60 minutes" "Public"
+                sets = component "Nested builds (set)" "Runs one nested-build test set in each of its three jobs, in every module that declares it; two of them also run a set of build-logic, the checks of the project site." "matrix job · 60 minutes" "Public"
                 tests = component "Plugin tests (TestKit)" "Starts no build: passes only when the job of every nested-build set did." "job · 5 minutes" "Public"
                 // ---- their steps ----
                 setup = component "Runner set-up" "Checkout without a stored token, a Temurin JDK 21 and Gradle's caching action." "steps of each Gradle job" "Internal"
@@ -893,6 +896,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             rb = container "Repository build" "What the jobs run; its gating set holds the workflow's own test." "Included build"
             th = container "Test harness" "Runs the nested builds of the sets' jobs." "Kotlin/JVM test module"
             modules = container "Published modules" "The plugins, the checks, the catalog and the markers." "Gradle plugins and libraries"
+            site = container "Project site" "The landing page and the API reference, published by a workflow of its own that no merge waits on." "Static site · GitHub Actions workflow"
         }
         user -> github "Pushes, or opens a pull request, to"
         github -> repo.ci.workflow "Starts"
@@ -911,6 +915,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.ci.sets -> repo.th "Runs the nested-build sets of"
         repo.ci.sets -> repo.modules "Runs the nested-build sets of"
         repo.ci.build -> repo.modules "Builds and checks"
+        repo.ci.build -> repo.site "Runs the link and workflow checks of"
+        repo.ci.sets -> repo.site "Runs the assembly, accessibility and origin checks of"
         repo.rb -> repo.ci.workflow "Checks the names, the commands and the pins of"
         repo.ci -> github "Reports each job's check to"
         repo.ci -> central "Its builds resolve from"
@@ -981,7 +987,7 @@ const flink=f=>`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>`;
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"1":"../../plans/1-jvm-build-framework/dashboard.html","5":"../../plans/1-jvm-build-framework/5-ci/dashboard.html","12":"../../plans/1-jvm-build-framework/12-acceptance-tests/dashboard.html","42":"../../plans/42-ci-api-docs-dokka-plugin-resolution/dashboard.html"};
+const BOARDS={"1":"../../plans/1-jvm-build-framework/dashboard.html","5":"../../plans/1-jvm-build-framework/5-ci/dashboard.html","12":"../../plans/1-jvm-build-framework/12-acceptance-tests/dashboard.html","13":"../../plans/1-jvm-build-framework/13-project-site/dashboard.html","42":"../../plans/42-ci-api-docs-dokka-plugin-resolution/dashboard.html"};
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1043,7 +1049,7 @@ const MODEL = {
     lanes:[],
     notes:[{x:384,y:344,lines:["Nothing is kept: a warning of Dokka","is in the job's log."]},{x:430,y:470,lines:["Runs after the three sets, whatever","they gave, and starts no build."]}],
     nodes:[
-      {id:"workflow",side:"server",vis:"pub",container:true,x:40,y:20,w:920,h:502,t:"CI",s:".github/workflows/ci.yml · five jobs side by side, then one that sums up three of them",d:{role:"The repository's one workflow. It has no path filter, because a check that never reports would block a merge. A skipped job would count as passed, so the one condition on a job, that of Plugin tests, makes it run always.",vis:"workflow",files:[".github/workflows/ci.yml"],threads:["build","docs","nested-builds","plugin-tests"]}},
+      {id:"workflow",side:"server",vis:"pub",container:true,x:40,y:20,w:920,h:502,t:"CI",s:".github/workflows/ci.yml · five jobs side by side, then one that sums up three of them",d:{role:"The workflow whose checks a merge needs; the project site has one of its own, which no merge waits on. It has no path filter, because a check that never reports would block a merge. A skipped job would count as passed, so the one condition on a job, that of Plugin tests, makes it run always.",vis:"workflow",files:[".github/workflows/ci.yml"],threads:["build","docs","nested-builds","plugin-tests"]}},
       {id:"triggers",side:"server",vis:"pub",x:60,y:66,w:280,h:50,t:"Triggers",s:["push and pull request to main; by hand,","for a branch without a pull request"],d:{role:"A run by hand checks a branch early. It satisfies no required check.",vis:"on:",files:[".github/workflows/ci.yml"]}},
       {id:"group",side:"server",vis:"pub",x:360,y:66,w:280,h:50,t:"One run for each pull request",s:["a newer push ends the older run;","a push to main always runs to its end"],d:{role:"Runs are grouped by the pull request's number, and any other run is alone in its group.",vis:"concurrency:",files:[".github/workflows/ci.yml"]}},
       {id:"token",side:"server",vis:"pub",x:660,y:66,w:280,h:50,t:"Read-only token",s:["contents: read; no step after the","checkout holds it"],d:{role:"No job writes to the repository, and the checkout does not store the token.",vis:"permissions:",files:[".github/workflows/ci.yml"]}},
@@ -1054,7 +1060,7 @@ const MODEL = {
       {id:"setup",side:"wire",vis:"int",x:80,y:192,w:840,h:44,t:"Set-up, the same in each job that runs Gradle",s:"checkout · Temurin JDK 21, because the build downloads no toolchain · Gradle's caching action",d:{role:"Three actions, each pinned to a release's commit. The runner's own JDK is not a 21.",vis:"steps",files:[".github/workflows/ci.yml"]}},
       {id:"run1",side:"wire",vis:"int",x:80,y:252,w:240,h:56,t:"./gradlew build",s:["also publishes nothing and signs","nothing"],d:{role:"Runs the root build once, for every module.",vis:"step",files:[".github/workflows/ci.yml"],threads:["build"]}},
       {id:"run2",side:"wire",vis:"int",x:380,y:252,w:240,h:56,t:"dokkaGeneratePublicationHtml",s:["each module's reference and the","aggregate at the root"],d:{role:"A warning fails it.",vis:"step",files:[".github/workflows/ci.yml"],threads:["docs"]}},
-      {id:"run3",side:"wire",vis:"int",x:680,y:252,w:240,h:56,t:"./gradlew with one set",s:["one of integrationTest, e2eTest","and nonfunctionalTest"],d:{role:"Gradle runs a named task in every module that has it, so the command names no module. A task that fails does not stop the set's tasks in other modules.",vis:"step",files:[".github/workflows/ci.yml"],threads:["nested-builds"]}},
+      {id:"run3",side:"wire",vis:"int",x:680,y:252,w:240,h:56,t:"./gradlew with one set",s:["one of integrationTest, e2eTest","and nonfunctionalTest"],d:{role:"Gradle runs a named task in every module that has it, so the command names no module. At the root, integrationTest and nonfunctionalTest also run build-logic's sets of those names, which check the project site. A task that fails does not stop the set's tasks in other modules.",vis:"step",files:[".github/workflows/ci.yml"],threads:["nested-builds"]}},
       {id:"up1",side:"wire",vis:"int",x:80,y:326,w:240,h:56,t:"Upload build-reports",s:["only when the job fails"],d:{role:"The report directories of the root and of each module.",vis:"step",files:[".github/workflows/ci.yml"],threads:["upload"]}},
       {id:"up3",side:"wire",vis:"int",x:680,y:326,w:240,h:56,t:"Upload plugin-test-reports",s:["only when the job fails;","an archive for each set"],d:{role:"Each module's test reports and test results.",vis:"step",files:[".github/workflows/ci.yml"],threads:["upload"]}}
     ]

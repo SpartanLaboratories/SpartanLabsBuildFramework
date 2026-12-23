@@ -1,5 +1,5 @@
 // repository-build — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-12-acceptance-tests a74dbea (2026-12-23). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-13-project-site c53cc63 (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -27,7 +27,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 versions = component "GenerateBuildVersions" "The task type that writes a plugin module's version constants, and the catalog helpers marker and notation." "Gradle task type" "Internal"
                 shared = component "VerifySharedSources" "The guard of a check module: fails when the shared source directory holds no Kotlin file." "Gradle task type" "Internal"
                 // ---- the root build ----
-                root = component "Root scripts" "settings.gradle.kts, build.gradle.kts and gradle.properties: the modules, the one repository, the version lines, the API reference aggregate and the root test-set tasks." "Gradle Kotlin DSL" "Public"
+                root = component "Root scripts" "settings.gradle.kts, build.gradle.kts and gradle.properties: the modules, the one repository, the version lines, the API reference aggregate and the root test-set tasks, two of which also run build-logic's own sets." "Gradle Kotlin DSL" "Public"
                 buildcat = component "Build catalog file" "gradle/build.versions.toml, read as buildLibs: the versions only this repository's build needs; never published." "TOML" "Internal"
             }
             cat = container "Version catalog" "The versions the framework's conventions use, read by this build as libs; its module is configured by this build." "Gradle version catalog"
@@ -36,9 +36,12 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             th = container "Test harness" "The module nested-build tests are written with." "Kotlin/JVM test module"
             at = container "Acceptance tests" "The module that tests the framework from its published files." "Kotlin/JVM test module"
             ci = container "Continuous integration" "Runs this build on every push and pull request to main." "GitHub Actions workflow"
+            site = container "Project site" "The landing page and the API reference; build-logic holds its checks." "Static site · GitHub Actions workflow"
         }
         user -> repo.rb.root "Runs the build through"
         repo.ci -> repo.rb.root "Runs the build, the API reference and the test-set tasks of"
+        repo.site -> repo.rb.root "Publishes the API reference aggregate of"
+        repo.rb -> repo.site "Checks the pages and the workflow of"
         repo.rb.root -> repo.plugins "Includes"
         repo.rb.root -> repo.mk "Includes"
         repo.rb.root -> repo.th "Includes"

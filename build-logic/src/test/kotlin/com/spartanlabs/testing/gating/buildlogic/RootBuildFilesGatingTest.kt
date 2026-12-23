@@ -27,10 +27,11 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Plugin Portal and resolve from Maven Central alone, failing on a project repository; the root script's `check` runs
  * build-logic's, its Dokka aggregate has each published module with an API reference, the repository's name, no module
  * version, `failOnWarning`, the organization's theme and footer, and it has a task for each test set that starts nested
- * builds; the root settings import `buildLibs`, and build-logic's both catalog files; the script of
- * `markers-core-commoncheck` applies `buildframework.common-check`, which is all that compiles the markers for JavaScript;
- * `.gitignore` keeps the `build` directories under `src/main` and `src/test`; `.gitattributes` keeps `gradlew` at LF,
- * batch files at CRLF and the jar binary.
+ * builds, and its `integrationTest` and `nonfunctionalTest` depend on build-logic's; the root settings import
+ * `buildLibs`, and build-logic's both catalog files; the script of `markers-core-commoncheck` applies
+ * `buildframework.common-check`, which is all that compiles the markers for JavaScript; `.gitignore` keeps the `build`
+ * directories under `src/main` and `src/test`; `.gitattributes` keeps `gradlew` at LF, batch files at CRLF and the jar
+ * binary.
  */
 class RootBuildFilesGatingTest {
 
@@ -189,6 +190,30 @@ class RootBuildFilesGatingTest {
             .find(readRepositoryFile("build.gradle.kts"))?.groupValues?.get(1).orEmpty()
 
         assertEquals(TestSet.nestedBuildTaskNames, names.split(", ").map { it.trim('"') }.toSet())
+    }
+
+    @JUnitTest
+    fun `the root integrationTest depends on build-logic's integrationTest`() {
+        assertTrue(
+            // `tasks.named("integrationTest") { dependsOn(gradle.includedBuild("build-logic").task(":integrationTest"))`,
+            // with any white space around its opening brace and the dependency as the block's first statement. The
+            // pattern matches the block as the script has it, so a reformatted block fails this test.
+            //language=RegExp
+            Regex("""tasks\.named\("integrationTest"\)\s*\{\s*dependsOn\(gradle\.includedBuild\("build-logic"\)\.task\(":integrationTest"\)\)""")
+                .containsMatchIn(readRepositoryFile("build.gradle.kts")),
+        )
+    }
+
+    @JUnitTest
+    fun `the root nonfunctionalTest depends on build-logic's nonfunctionalTest`() {
+        assertTrue(
+            // `tasks.named("nonfunctionalTest") { dependsOn(gradle.includedBuild("build-logic").task(":nonfunctionalTest"))`,
+            // with any white space around its opening brace and the dependency as the block's first statement. The
+            // pattern matches the block as the script has it, so a reformatted block fails this test.
+            //language=RegExp
+            Regex("""tasks\.named\("nonfunctionalTest"\)\s*\{\s*dependsOn\(gradle\.includedBuild\("build-logic"\)\.task\(":nonfunctionalTest"\)\)""")
+                .containsMatchIn(readRepositoryFile("build.gradle.kts")),
+        )
     }
 
     @JUnitTest
