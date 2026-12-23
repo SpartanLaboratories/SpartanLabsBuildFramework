@@ -188,10 +188,15 @@ class PublicationConventionComponentTest {
 
     @JUnitTest
     fun `release - no Gradle property makes an upload release, and a release waits for Central's validation`() {
-        gradleUserHome.resolve("gradle.properties")
-            .writeText("mavenCentralAutomaticPublishing=true\nmavenCentralDeploymentValidation=NONE\n")
+        // The Maven publish plugin's own settings, with the values that would release every upload and not wait for
+        // Central's validation. They go in the Gradle user home's file, where a machine's own properties would be.
+        gradleUserHome.resolve("gradle.properties").writeText(
+            //language=Properties
+            "mavenCentralAutomaticPublishing=true\nmavenCentralDeploymentValidation=NONE\n",
+        )
         val project = catalogModule()
 
+        // The plugin's task that makes an upload a release; a task releases where it depends on this one.
         val release = "enableAutomaticMavenCentralPublishing"
         assertFalse(release in project.dependencyNames("publishMavenPublicationToMavenCentralRepository"))
         assertTrue(release in project.dependencyNames("publishAndReleaseToMavenCentral"))
