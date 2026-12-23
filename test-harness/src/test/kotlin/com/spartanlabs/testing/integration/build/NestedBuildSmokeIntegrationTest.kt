@@ -152,8 +152,11 @@ class NestedBuildSmokeIntegrationTest {
                 SampleProject.SETTINGS_FILE,
                 SampleProject.settings(source, CONSUMER_ROOT_NAME, pluginManagementStatements = listOf(MANAGED_PLUGINS)),
             )
-            //language=kotlin
-            .withFile(SampleProject.BUILD_SCRIPT_FILE, "plugins {\n    ${PluginSource.Injected.pluginRequest(PLUGIN_ID)}\n}\n")
+            .withFile(
+                SampleProject.BUILD_SCRIPT_FILE,
+                //language=kotlin
+                "plugins {\n    ${PluginSource.Injected.pluginRequest(PLUGIN_ID)}\n}\n",
+            )
             .withFile(SampleProject.GRADLE_PROPERTIES_FILE, SampleProject.GRADLE_PROPERTIES)
     }
 
@@ -405,6 +408,7 @@ class NestedBuildSmokeIntegrationTest {
         //endregion
 
         //region scripts and sources
+        // In the task's printed lines, ${'$'} writes a literal dollar sign, so the script keeps its own string templates.
         //language=kotlin
         val PRODUCER_SCRIPT: String = """
             import org.gradle.jvm.toolchain.JavaLauncher

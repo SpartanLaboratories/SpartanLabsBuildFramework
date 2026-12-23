@@ -36,8 +36,7 @@ import java.util.zip.ZipOutputStream
  * - a strict pin of `kotlin-stdlib` that its release-metadata check holds it to, at the version its dependency is
  *   pinned at, or at the Gradle property `pinnedKotlin` while that is set.
  *
- * Every public declaration carries KDoc, because the API reference fails on one without. Stateless: each call builds
- * the sample anew.
+ * Every public declaration carries KDoc. Stateless: each call builds the sample anew.
  */
 internal object LibrarySample {
 
@@ -130,7 +129,7 @@ internal object LibrarySample {
 
     /**
      * Writes the repository that serves [BARRED_MODULE] at [BARRED_VERSION]: a POM and a jar that holds one text file
-     * and no logging backend.
+     * and no logging backend. The files are written on the calling thread.
      *
      * @param settingsDirectory the library's settings directory, in which the repository is [BARRED_REPOSITORY].
      * @throws java.io.IOException if a file cannot be written.
@@ -140,9 +139,9 @@ internal object LibrarySample {
         val directory = settingsDirectory.resolve(BARRED_REPOSITORY)
             .resolve(group.replace('.', '/')).resolve(artifact).resolve(BARRED_VERSION)
         Files.createDirectories(directory)
-        //language=XML
         Files.writeString(
             directory.resolve("$artifact-$BARRED_VERSION.pom"),
+            //language=XML
             """
             |<?xml version="1.0" encoding="UTF-8"?>
             |<project xmlns="http://maven.apache.org/POM/4.0.0">
@@ -161,12 +160,16 @@ internal object LibrarySample {
     }
 
     /**
-     * The library.
+     * The library's sample build: its settings, which import the framework's catalog and serve its barred module, its
+     * build script, its Gradle properties at [VERSION], and every file the object's summary lists.
      *
      * @param source the plugin source of its settings; the four test repositories at the build's version by default.
      * @param ownRepository whether its script declares the publishing repository `own` at [OWN_REPOSITORY].
      * @return the sample, with the sample's default Gradle properties and the library's version.
      * @throws IllegalStateException if the build's version or the repository's directory is not set.
+     * @throws java.io.IOException if the repository's `gradle/libs.versions.toml` cannot be read.
+     * @throws NoSuchElementException if that file has no `kotlin` version.
+     * @throws IllegalArgumentException if it has more than one.
      */
     internal fun sample(
         source: PluginSource.Published = AcceptanceRepositories.source(),
@@ -191,10 +194,10 @@ internal object LibrarySample {
     //region the build script
     private fun script(ownRepository: Boolean): String {
         val kotlin = catalogVersion("kotlin")
-        //language=kotlin
         val repository = if (!ownRepository) {
             ""
         } else {
+            //language=kotlin
             """
             |
             |publishing {

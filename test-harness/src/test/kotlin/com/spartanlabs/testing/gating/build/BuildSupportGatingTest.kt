@@ -206,6 +206,7 @@ class BuildSupportGatingTest {
                 out.writeByte(3)
                 out.writeInt(2)
                 repeat(6) { out.writeShort(0) }
+                // One attribute, named by the constant at index 1, RuntimeVisibleAnnotations, and its length: 14 bytes.
                 listOf(1, 1).forEach(out::writeShort)
                 out.writeInt(14)
                 listOf(1, 2, 1, 3).forEach(out::writeShort)
@@ -260,16 +261,21 @@ class BuildSupportGatingTest {
     @JUnitTest
     fun `a catalog's version is read by its key`() {
         val catalog = Files.createDirectories(projects.resolve("gradle")).resolve("libs.versions.toml")
-        //language=TOML
-        Files.writeString(catalog, "[versions]\nkotlin = \"2.5.0\"\n")
+        Files.writeString(
+            catalog,
+            //language=TOML
+            "[versions]\nkotlin = \"2.5.0\"\n",
+        )
 
         assertEquals("2.5.0", catalogVersion("kotlin", projects.toFile()))
     }
 
     @JUnitTest
     fun `a catalog's plugins are read`() {
-        //language=TOML
-        val catalog = CatalogToml.parse("[plugins]\nbuild_base = { id = \"a.b\", version = \"1.0\" }\n").getOrThrow()
+        val catalog = CatalogToml.parse(
+            //language=TOML
+            "[plugins]\nbuild_base = { id = \"a.b\", version = \"1.0\" }\n",
+        ).getOrThrow()
 
         assertEquals(mapOf("build-base" to mapOf("id" to "a.b", "version" to "1.0")), catalog.plugins())
     }

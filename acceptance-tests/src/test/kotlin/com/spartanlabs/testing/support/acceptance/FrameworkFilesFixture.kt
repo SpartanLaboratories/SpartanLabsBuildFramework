@@ -17,7 +17,7 @@ import java.nio.file.Path
  * tests write, and each file by its classifier and extension. At a snapshot version a published file's name carries a
  * timestamp and a build number, `<artifact>-1.0.0-<yyyyMMdd>.<HHmmss>-<n>[-<classifier>].<ext>`, which the fixture
  * writes as `-SNAPSHOT`, so a name reads `<artifact>-1.0.0-SNAPSHOT[-<classifier>].<ext>`; at a release version a name
- * is the published one. Immutable; the directory is listed at each call.
+ * is the published one. Immutable; the directory is listed, and a file looked up, at each call, on the calling thread.
  *
  * @property repository the module's test repository.
  * @property group the artifact's group, for example `io.github.spartanlaboratories`.
@@ -48,7 +48,7 @@ internal class FrameworkFilesFixture(
     fun names(): List<String> = directory.fileNames().map(::normalised).sorted()
 
     /**
-     * The names of [names] without the checksum files.
+     * The files in [directory] as this fixture names them, sorted, without the checksum files beside each.
      *
      * @return the names, as a read-only list.
      * @throws java.io.IOException if the directory cannot be listed.
@@ -77,6 +77,8 @@ internal class FrameworkFilesFixture(
             name
         } else {
             val base = Regex.escape("$artifact-${version.removeSuffix(SNAPSHOT_SUFFIX)}")
+            // Matches the timestamp and build number after the version, `-yyyyMMdd.HHmmss-n`, and replaces them with
+            // -SNAPSHOT; the classifier and the extension after them are kept.
             //language=RegExp
             name.replace(Regex("""^($base)-\d{8}\.\d{6}-\d+"""), "$1$SNAPSHOT_SUFFIX")
         }

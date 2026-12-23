@@ -6,8 +6,9 @@ package com.spartanlabs.testing.support.build
  * published catalog, a library written `{group = "…", name = "…", … }`. Both read to one shape: every alias normalised
  * as Gradle writes it ([normalized]), a library's `module` split into `group` and `name`, a version, where the entry
  * gives one, either `version` (a literal) or `version.ref` (a reference), every value an unquoted string. A bundle is
- * kept as written and only its alias is reported. Comments and blank lines are skipped, and `\r\n` and `\n` line ends
- * read alike.
+ * kept as written and only its alias is reported. Blank lines and lines that start with `#` are skipped, and `\r\n`
+ * and `\n` line ends read alike. A comment after an entry is part of its value: it fails the parse in `versions`,
+ * `libraries` and `plugins`, and is kept as written in `metadata` and `bundles`.
  *
  * It reads the tables `metadata`, `versions`, `libraries`, `bundles` and `plugins`, one entry per line: a quoted string
  * in `versions`, an inline table of quoted strings in `libraries` and `plugins`, whose values hold no comma. The forms
@@ -72,6 +73,7 @@ public class CatalogToml private constructor(
         //language=RegExp
         private val TABLE_HEADER = Regex("""\[([^\]]*)]""")
 
+        // A quoted string with no escape sequences: a value with an escaped quote does not match, and is refused.
         //language=RegExp
         private val QUOTED = Regex(""""([^"]*)"""")
         //endregion

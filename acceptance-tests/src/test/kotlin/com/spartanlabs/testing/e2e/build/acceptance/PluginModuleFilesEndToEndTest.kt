@@ -140,8 +140,8 @@ class PluginModuleFilesEndToEndTest {
             variantDependencies("build-publishing"),
             "build-publishing",
         )
-        // Whether the API variant carries build-base here is the subject of an open issue, as the POM's scope is, so the
-        // API variant is held to nothing beside it.
+        // The runtime variant carries build-base and the two plugins; the API variant carries nothing beside build-base,
+        // whether or not it carries build-base itself.
         val jvmLibrary = variantDependencies("build-jvm-library")
         assertEquals(setOf(base, kotlin, validator), jvmLibrary.getValue(RUNTIME), "build-jvm-library")
         assertEquals(emptySet(), jvmLibrary.getValue(API) - base, "build-jvm-library")
@@ -227,8 +227,7 @@ class PluginModuleFilesEndToEndTest {
             coordinates.getValue("build-base"),
             "build-base",
         )
-        // The scope of build-base here is the subject of an open issue that moves it from runtime to compile, so the
-        // dependency is held to its group, artifact and version alone.
+        // build-base is held to its group, artifact and version, whatever its scope; the other two to their scope too.
         assertEquals(
             listOf(
                 listOf(GROUP, "build-base", version),

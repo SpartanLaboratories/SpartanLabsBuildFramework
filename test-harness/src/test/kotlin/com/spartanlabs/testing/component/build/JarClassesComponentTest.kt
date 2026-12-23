@@ -46,6 +46,7 @@ class JarClassesComponentTest {
 
     @TempDir lateinit var directory: Path
 
+    //region the jars built in the test
     // The first eight bytes of a class file: the magic number, the minor version and the major version.
     private fun classHeader(major: Int): ByteArray =
         byteArrayOf(0xCA.toByte(), 0xFE.toByte(), 0xBA.toByte(), 0xBE.toByte(), 0, 0, (major shr 8).toByte(), major.toByte()) +
@@ -62,6 +63,9 @@ class JarClassesComponentTest {
             }
         }
 
+    //endregion
+
+    //region the major versions and the entries
     private fun sampleJar(): Path =
         jar(
             "sample.jar",
@@ -156,6 +160,7 @@ class JarClassesComponentTest {
         )
         assertTrue(events.drop(2).all { it.throwableProxy != null })
     }
+    //endregion
 
     //region the Kotlin metadata version
     // Compiles, with the JDK's own compiler, an annotation `kotlin.Metadata` with the element `mv` and elements of every
@@ -167,6 +172,7 @@ class JarClassesComponentTest {
         val classes = Files.createDirectories(directory.resolve("classes"))
         val files = mapOf(
             "kotlin/Metadata.java" to
+                //language=JAVA
                 "package kotlin;\n" +
                 "@java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy.RUNTIME)\n" +
                 "public @interface Metadata {\n" +
@@ -175,6 +181,7 @@ class JarClassesComponentTest {
                 "    Class<?> c() default Object.class; java.lang.Deprecated n() default @java.lang.Deprecated;\n" +
                 "}\n",
             "sample/Annotated.java" to
+                //language=JAVA
                 "package sample;\n" +
                 "@kotlin.Metadata(k = 1, d1 = {\"a\", \"b\"}, d2 = {\"c\"}, xs = \"x\",\n" +
                 "    e = java.lang.annotation.RetentionPolicy.SOURCE, c = String.class, n = @Deprecated(since = \"1\"),\n" +
@@ -184,9 +191,14 @@ class JarClassesComponentTest {
                 "    public static final double RATIO = 0.123;\n" +
                 "}\n",
             "sample/Contract.java" to
+                //language=JAVA
                 "package sample;\n@kotlin.Metadata(mv = {2, 3, 0}, k = 1)\npublic interface Contract { int SIZE = 3; void run(); }\n",
-            "sample/NoVersion.java" to "package sample;\n@kotlin.Metadata(k = 3)\npublic final class NoVersion {}\n",
-            "sample/Plain.java" to "package sample;\n@Deprecated public final class Plain { double ratio = 0.5; }\n",
+            "sample/NoVersion.java" to
+                //language=JAVA
+                "package sample;\n@kotlin.Metadata(k = 3)\npublic final class NoVersion {}\n",
+            "sample/Plain.java" to
+                //language=JAVA
+                "package sample;\n@Deprecated public final class Plain { double ratio = 0.5; }\n",
         ).map { (path, text) ->
             sources.resolve(path).also { Files.createDirectories(it.parent); Files.writeString(it, text) }
         }

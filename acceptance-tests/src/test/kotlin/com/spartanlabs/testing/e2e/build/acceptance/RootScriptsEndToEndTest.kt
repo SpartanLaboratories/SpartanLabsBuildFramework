@@ -179,8 +179,10 @@ class RootScriptsEndToEndTest {
     //endregion
 
     private companion object {
-        // The task of the JVM library plugin's trial, where an older Kotlin plugin at the root fails, and the two of the
-        // publishing plugin's.
+        // compileKotlin is the JVM library plugin's task, where the older Kotlin plugin at the root of cases g and l
+        // shows; generatePomFileForMavenPublication is the publishing plugin's, where its plugin at the root of cases c,
+        // d and j shows; and dokkaGeneratePublicationHtml is the publishing plugin's other task, where Dokka at the root
+        // of cases d, e and i shows.
         val TASKS = arrayOf("compileKotlin", "generatePomFileForMavenPublication", "dokkaGeneratePublicationHtml")
 
         // The root's aggregate page and the pages of the two modules, as case d's build leaves them.
@@ -194,6 +196,8 @@ class RootScriptsEndToEndTest {
 layout.projectDirectory.file("$ROOT_RAN_FILE").asFile.apply { parentFile.mkdirs(); writeText("ran") }
 """
 
+        //region the cases' root scripts
+        //language=kotlin
         const val OLDER_KOTLIN = """id("org.jetbrains.kotlin.jvm") version "2.2.0" apply false"""
 
         //language=kotlin
@@ -229,6 +233,7 @@ layout.projectDirectory.file("$ROOT_RAN_FILE").asFile.apply { parentFile.mkdirs(
             'k' to root("alias(spartan.plugins.build.base) apply false"),
             'l' to root(OLDER_KOTLIN),
         )
+        //endregion
 
         const val DOKKA_REFUSAL =
             "Dokka cannot see the module's Kotlin plugin, so the library's API reference would be empty. In the root " +

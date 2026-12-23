@@ -22,7 +22,7 @@ public fun Path.moduleDirectory(group: String, artifact: String, version: String
     resolve(group.replace('.', '/')).resolve(artifact).resolve(version)
 
 /**
- * The names of the regular files directly in this directory, sorted.
+ * The names of the regular files directly in this directory, sorted, listed on the calling thread.
  *
  * @return the file names, as a read-only list; empty when this path is not a directory.
  * @throws java.io.IOException if the directory cannot be listed.

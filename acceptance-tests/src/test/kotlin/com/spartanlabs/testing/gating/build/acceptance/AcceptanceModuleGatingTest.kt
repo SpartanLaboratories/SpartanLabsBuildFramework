@@ -24,6 +24,7 @@ import org.junit.jupiter.api.Test as JUnitTest
  */
 class AcceptanceModuleGatingTest {
 
+    // Read without carriage returns, so a checkout with Windows line endings gives the same text.
     private val script: String = repositoryDirectory.resolve("acceptance-tests/build.gradle.kts").readText().replace("\r", "")
 
     @JUnitTest
@@ -41,21 +42,25 @@ class AcceptanceModuleGatingTest {
 
     @JUnitTest
     fun `the nested-build sets depend on the four modules' test publications`() {
+        // The one group captures what stands between the list's parentheses: the quoted module names.
         //language=RegExp
         val frameworkModules = Regex("""val frameworkModules = listOf\(([^)]*)\)""").find(script)
             ?.groupValues?.get(1)?.split(",")?.map { it.trim().removeSurrounding("\"") }
 
         assertEquals(listOf("build-base", "build-catalog", "build-jvm-library", "build-publishing"), frameworkModules)
         assertEquals(AcceptanceRepositories.MODULES, frameworkModules)
+        // ${'$'} writes a literal dollar sign, so the text holds the script's own template `$module`.
         assertTrue("""listOf("e2eTest", "nonfunctionalTest").forEach""" in script, script)
         assertTrue("""dependsOn(":${'$'}module:publishAllPublicationsToTestRepository")""" in script, script)
     }
 
     @JUnitTest
     fun `the nested-build sets read each test repository as an input and receive the root and the version`() {
+        // The block of the nested-build sets: from its loop to the end of its region, before the gating tasks' block.
         val nestedBuildSets = script.substringAfter("""listOf("e2eTest", "nonfunctionalTest").forEach""")
             .substringBefore("//endregion")
 
+        // As above, ${'$'} is a literal dollar sign: the lines hold the script's own `$module`.
         assertTrue("""inputs.dir(repositoryDir.dir("${'$'}module/build/test-repo"))""" in nestedBuildSets, nestedBuildSets)
         assertTrue(
             """.withPropertyName("published${'$'}module").withPathSensitivity(PathSensitivity.RELATIVE)""" in nestedBuildSets,

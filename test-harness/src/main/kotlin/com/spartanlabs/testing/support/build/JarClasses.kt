@@ -17,9 +17,9 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 private val log = KotlinLogging.logger {}
 
 /**
- * Reads the entries of a jar a nested build produced, the class-file major version of its classes and the Kotlin
- * metadata version they carry: an independent oracle for a bytecode level, which shares no code with any production
- * scan it checks. Stateless; every function reads on the calling thread.
+ * Reads a jar a nested build produced: its non-directory entries, the class-file major version of each class entry and
+ * the Kotlin metadata version each class carries. Stateless; every function reads on the calling thread, and logs a
+ * debug line when it succeeds and a warning with the exception when it fails.
  */
 public object JarClasses {
 
@@ -73,8 +73,9 @@ public object JarClasses {
      * @param jar the jar file.
      * @return the entry name mapped to the elements of its `mv`, for example `[2, 4, 0]`, as a read-only map in entry
      *   order; or a failure holding an [IllegalStateException] that names the entry when a class entry is not a class
-     *   file (a wrong magic number, a constant-pool tag it does not know, a malformed UTF-8 constant, an entry that ends
-     *   too soon), or the [java.io.IOException] when the file is missing or is not a zip file.
+     *   file (a wrong magic number, a constant-pool tag it does not know, an annotation element value of a kind it does
+     *   not know, a malformed UTF-8 constant, an entry that ends too soon), or the [java.io.IOException] when the file
+     *   is missing or is not a zip file.
      */
     public fun kotlinMetadataVersions(jar: Path): Result<Map<String, List<Int>>> =
         runCatching {
@@ -103,6 +104,7 @@ public object JarClasses {
             .onFailure { log.warn(it) { "could not read the Kotlin metadata versions of $jar" } }
 }
 
+//region the class-file reader
 // The reader of one class file's `@kotlin.Metadata(mv = ...)`, after the class-file format of the JVM specification,
 // chapter 4: the constant pool, the fields and methods skipped, then the class's own attributes.
 private object ClassFileMetadata {
@@ -125,8 +127,10 @@ private object ClassFileMetadata {
     // The elements of mv, or null when the class carries no @kotlin.Metadata with one.
     fun read(input: DataInputStream, name: String): List<Int>? {
         check(input.readInt() == MAGIC) { "$name is not a class file: its magic number is not 0xCAFEBABE" }
+        // The minor and major versions, two bytes each.
         input.skipFully(4)
         val pool = constantPool(input, name)
+        // The access flags, this class and its superclass, two bytes each; then the interfaces, two bytes each.
         input.skipFully(6)
         input.skipFully(2 * input.readUnsignedShort())
         repeat(2) { skipMembers(input) }
@@ -153,6 +157,7 @@ private object ClassFileMetadata {
         val utf8 = mutableMapOf<Int, String>()
         val integers = mutableMapOf<Int, Int>()
         val count = input.readUnsignedShort()
+        // The pool's indices start at 1, and its count is one more than the number of slots.
         var index = 1
         while (index < count) {
             when (val tag = input.readUnsignedByte()) {
@@ -197,6 +202,8 @@ private object ClassFileMetadata {
     }
 
     // An element value: the integers of an array of int constants, an empty list for any other value, read whole.
+    // After its kind, a constant or a class is the two-byte index of its constant, an enum the two indices of its type
+    // and its name, a nested annotation an annotation, and an array a two-byte count and that many values.
     private fun elementValue(input: DataInputStream, pool: Pool, name: String): List<Int> =
         when (input.readUnsignedByte().toChar()) {
             'I' -> listOfNotNull(pool.integers[input.readUnsignedShort()])
@@ -211,3 +218,4 @@ private object ClassFileMetadata {
         skipNBytes(count.toLong())
     }
 }
+//endregion

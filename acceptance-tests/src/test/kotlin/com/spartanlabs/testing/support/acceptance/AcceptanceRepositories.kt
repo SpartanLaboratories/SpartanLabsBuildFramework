@@ -17,8 +17,9 @@ import java.nio.file.Path
  * publishes to `<module>/build/test-repo` before the set runs, and a nested build resolves the framework's group from
  * those four folders alone ([source]). Stateless; every value is read at each call.
  *
- * Every member throws [IllegalStateException] when the test runs outside `e2eTest` and `nonfunctionalTest`, the tasks
- * that set the repository's directory and the build's version.
+ * The members that read the repository's directory or the build's version, [version], [testRepository],
+ * [repositories] and [source], throw [IllegalStateException] when the test runs outside `e2eTest` and
+ * `nonfunctionalTest`, the tasks that set both.
  */
 internal object AcceptanceRepositories {
 
@@ -59,8 +60,9 @@ internal object AcceptanceRepositories {
     internal fun repositories(): List<FileRepository> = MODULES.map { FileRepository(it, testRepository(it), setOf(GROUP)) }
 
     /**
-     * The plugin source of a nested build that takes the framework from its test publication: the four repositories
-     * and [extra] in one `exclusiveContent` block over [GROUP], then Maven Central, at the build's version.
+     * The plugin source of a nested build that takes the framework from its test publication: a nested build with it
+     * resolves the plugins, their markers and the catalog of [GROUP] from the four repositories and [extra] alone, at
+     * the build's version, and every other module from Maven Central.
      *
      * @param extra more repositories for the same group, after the four; none by default.
      * @return the plugin source.
