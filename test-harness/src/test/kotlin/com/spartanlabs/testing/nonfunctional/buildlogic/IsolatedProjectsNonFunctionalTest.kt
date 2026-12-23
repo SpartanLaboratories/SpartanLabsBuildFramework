@@ -6,9 +6,9 @@ import com.spartanlabs.testing.support.build.NestedBuild
 import com.spartanlabs.testing.support.build.ProjectWorkspace
 import com.spartanlabs.testing.support.build.SampleProject
 import com.spartanlabs.testing.support.build.ThrowawayPgpKey
+import com.spartanlabs.testing.support.build.configurationCacheProblems
 import com.spartanlabs.testing.support.buildlogic.BuildLogicSource
 import com.spartanlabs.testing.support.buildlogic.ConventionSamples
-import com.spartanlabs.testing.support.harness.configurationCacheProblems
 //endregion
 
 //region 4. Programming Infrastructure and Support

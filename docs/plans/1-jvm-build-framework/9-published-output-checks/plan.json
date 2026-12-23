@@ -636,7 +636,7 @@
       "slot": 6,
       "top": "Published-output checks",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/published-output-checks/index.html"
     }
   ],
   "wip": {
@@ -4370,6 +4370,9 @@
   },
   "links": {
     "workBoard": "../../index.html",
-    "repoBoard": "../../../dashboards/index.html"
+    "repoBoard": "../../../dashboards/index.html",
+    "boards": {
+      "published-output-checks": "../../../dashboards/published-output-checks/index.html"
+    }
   }
 }

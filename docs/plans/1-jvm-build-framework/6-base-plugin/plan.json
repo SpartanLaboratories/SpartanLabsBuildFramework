@@ -777,7 +777,7 @@
       "slot": 3,
       "top": "Base plugin",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/base-plugin/index.html"
     },
     {
       "slug": "repository-build",
@@ -785,7 +785,7 @@
       "slot": 1,
       "top": "Repository build",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/repository-build/index.html"
     },
     {
       "slug": "test-harness",
@@ -793,7 +793,7 @@
       "slot": 8,
       "top": "Test harness",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/test-harness/index.html"
     }
   ],
   "wip": {
@@ -1150,7 +1150,7 @@
       {
         "text": "Where detekt's detektGenerateConfig task writes in a library that has no configuration file of its own, and what the generated file does to the framework's rule.",
         "raised": "Quality Review 1",
-        "ref": "build-base/src/main/kotlin/com/spartanlabs/build/DetektConvention.kt:33",
+        "ref": "../../../../build-base/src/main/kotlin/com/spartanlabs/build/DetektConvention.kt:33",
         "shownOpen": "2026-12-13T20:01:39Z",
         "resolved": "2026-12-13T20:34:42Z"
       }
@@ -2256,7 +2256,7 @@
       "date": "2026-12-13",
       "column": "built",
       "label": "Open point resolved: Where detekt's detektGenerateConfig task writes in a library that has no configuration file of its own, and what the generated file does to the framework's rule.",
-      "ref": "build-base/src/main/kotlin/com/spartanlabs/build/DetektConvention.kt:33"
+      "ref": "../../../../build-base/src/main/kotlin/com/spartanlabs/build/DetektConvention.kt:33"
     },
     {
       "date": "2026-12-13",
@@ -5048,16 +5048,31 @@
       {
         "what": "The third Verdict statement of the Row on the named test sets said that a package setting that is no package name fails the set's task with a message that names the setting. The accepted plan (section 5.6) has the failure reach the build when Gradle creates the set's task, as \"Could not create task\", caused by the message that names the setting; the statement now says so. Checked against section 5.6 of the plan as accepted and as it stands, which agree.",
         "when": "2026-12-13"
+      },
+      {
+        "what": "The link of the open point on detekt's detektGenerateConfig task, and the same link on the Timeline entry that records the point resolved, held the file's path from the repository's root, build-base/src/main/kotlin/com/spartanlabs/build/DetektConvention.kt:33, so on this board they opened no file: the script that stored them did not make a source file's path relative to the board's folder. Both now hold the path from the board's folder, with line 33 as the review gave it. Established from the review's report of the point (2026-12-13T20:01:39Z), which names this file and line, and checked: the file is there from the board's folder. The point's text, its times and its resolution are unchanged.",
+        "when": "2026-12-22"
       }
     ]
   },
   "issueBoards": {
     "3": "../3-repository-build/dashboard.html",
     "4": "../4-test-harness/dashboard.html",
-    "5": "../5-ci/dashboard.html"
+    "5": "../5-ci/dashboard.html",
+    "7": "../7-jvm-library-plugin/dashboard.html",
+    "8": "../8-publishing-plugin/dashboard.html",
+    "9": "../9-published-output-checks/dashboard.html",
+    "10": "../10-published-version-catalog/dashboard.html",
+    "11": "../11-markers/dashboard.html",
+    "12": "../12-acceptance-tests/dashboard.html"
   },
   "links": {
     "workBoard": "../../index.html",
-    "repoBoard": "../../../dashboards/index.html"
+    "repoBoard": "../../../dashboards/index.html",
+    "boards": {
+      "base-plugin": "../../../dashboards/base-plugin/index.html",
+      "repository-build": "../../../dashboards/repository-build/index.html",
+      "test-harness": "../../../dashboards/test-harness/index.html"
+    }
   }
 }

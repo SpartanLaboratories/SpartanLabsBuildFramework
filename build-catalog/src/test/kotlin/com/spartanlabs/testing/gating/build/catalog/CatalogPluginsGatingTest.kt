@@ -2,7 +2,7 @@ package com.spartanlabs.testing.gating.build.catalog
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
-import com.spartanlabs.testing.support.catalog.CatalogToml
+import com.spartanlabs.testing.support.build.CatalogToml
 import com.spartanlabs.testing.support.catalog.FrameworkPlugins
 import com.spartanlabs.testing.support.catalog.PublishedCatalog
 //endregion

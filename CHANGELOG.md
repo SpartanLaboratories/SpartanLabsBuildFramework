@@ -65,6 +65,16 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   framework added at the build's version under the aliases `build-base`, `build-jvm-library` and `build-publishing`, so
   a library takes the carried tools' versions and the framework's plugins from one pin; its tests pin the plugin entries
   and the alias set, every alias name being part of the framework's API from `1.0.0`.
+- `acceptance-tests`, the framework's unpublished acceptance tests, in the sets `gating`, `e2e` and `nonfunctional`:
+  their nested-build sets publish the four framework-line modules to their test repositories first and take the
+  framework from those files, as a library does. They check the plugin modules' jars, classes, POMs and plugin markers
+  and the published catalog; a library that applies the plugins by alias from the catalog and gets every convention,
+  publishes an unsigned snapshot and a signed release with its tag in each accepted form, and is resolved by a
+  consumer; the thirteen root scripts a library of two modules can and cannot have; the base plugin in two modules;
+  two framework versions in one build; a library's own convention plugin; and the configuration cache and isolated
+  projects. With them `test-harness` gains the catalog reader `CatalogToml`, the readers of a repository's published
+  files and of a build's configuration-cache problems, `JarClasses.kotlinMetadataVersions`, and the
+  `dependencyResolutionStatements` parameter of `SampleProject.settings`, `singleProject` and `multiProject`.
 
 ### Fixed
 

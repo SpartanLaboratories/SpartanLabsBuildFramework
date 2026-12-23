@@ -120,7 +120,7 @@ that installs a 21.
 |---|---|---|
 | The plan's three assumptions settled on a hosted runner ([section 9](#9-the-plans-assumptions)) | The pull request's first run, before the merge | The outcome of each, and a split or a fix where one fails |
 | The ruleset on `main` that requires the three jobs, a branch up to date with `main` and a merge commit | A repository setting, applied by hand once the three jobs have succeeded in a run on `main`, then read back, `require_extra_approval_for_unattributed_changes` included ([`plan.md`](plan.md#55-the-ruleset-on-main) section 5.5, with its body in section 6.5) | The jobs gate a merge. Until then they run and gate nothing, and `main` takes a direct push, a squash merge and a rebase merge |
-| A9 measured with every module's sets in the plugin-test job | [#12][i12] | The job split by test set if it then takes 15 minutes or more, with the patch of [`plan.md`](plan.md#64-the-split-applied-only-if-c1-is-false) section 6.4 |
+| A9 measured with every module's sets in the plugin-test job | [#12][i12] | The job split by test set if it then takes 15 minutes or more, with the patch of [`plan.md`](plan.md#64-the-split-applied-only-if-c1-is-false) section 6.4. **Measured** by [#12][i12] from an empty TestKit home on the work machine; the job's time on the first run of its pull request settles A9 before the merge, with the split where the job takes 15 minutes or more ([`../12-acceptance-tests/consequences.md`](../12-acceptance-tests/consequences.md#9-the-plans-assumptions), section 9) |
 
 The other two follow-ups of [`plan.md`](plan.md#13-sequencing-and-follow-ups) section 13 are `pages.yml`, which is
 [#13][i13]'s own work (section 4), and the action pins, which stay a known gap (section 8).

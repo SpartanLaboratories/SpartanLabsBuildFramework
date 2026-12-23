@@ -1,8 +1,8 @@
-package com.spartanlabs.testing.component.harness
+package com.spartanlabs.testing.component.build
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
-import com.spartanlabs.testing.support.harness.fileNames
+import com.spartanlabs.testing.support.build.fileNames
 //endregion
 
 //region 3. Utility / Catch-all

@@ -1,0 +1,10 @@
+{
+  "slug": "acceptance-tests",
+  "version": null,
+  "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "a74dbea", "date": "2026-12-23T02:35:36Z"},
+  "lastAmended": {"issue": 12, "title": "The acceptance tests", "sha": "5722716"},
+  "written": {"sha": "a74dbea"},
+  "consumers": {"computed": {"sha": "a74dbea", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-23T02:39:19Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build and the nested-build test sets of"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the test sets of"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "4750232", "found": []}, {"repo": "KotlinBottools", "sha": "a782ccc", "found": []}, {"repo": "SpartanGraphics", "sha": "15d77ee", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "a75ad0e", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Maintainer", "rel": "Runs the test sets of"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "figures": {"computed": {"sha": "a74dbea", "from": "git"}, "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 12, "tests": 70}},
+  "figureStamps": [{"sha": "a74dbea", "date": "2026-12-23T02:35:36Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 12, "tests": 70}}]
+}

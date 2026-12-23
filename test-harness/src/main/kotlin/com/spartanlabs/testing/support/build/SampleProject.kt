@@ -34,7 +34,7 @@ public class SampleProject private constructor(public val files: Map<String, Str
      * @param relativePath the file's path relative to the build's directory, with forward slashes.
      * @return the new sample.
      * @throws NoSuchElementException if this sample holds no file at [relativePath], naming the path and the paths
-     *   held, so a mistyped path cannot pass for a removal.
+     *   held.
      */
     public fun withoutFile(relativePath: String): SampleProject {
         if (relativePath !in files) throw NoSuchElementException("The sample holds no file '$relativePath': ${files.keys}")
@@ -119,10 +119,9 @@ public class SampleProject private constructor(public val files: Map<String, Str
         public const val GRADLE_PROPERTIES_FILE: String = "gradle.properties"
 
         /**
-         * The default `gradle.properties` of a sample: the configuration cache on; file-system watching off, so the
-         * daemon keeps no watch on a workspace between builds; the Kotlin compiler in the daemon's process, with no
-         * Kotlin daemon of its own; the daemon's heap capped at 2 GB and its Metaspace at 1 GB. It holds nothing about
-         * the JDK: a nested build runs on the JVM that runs the test.
+         * The default `gradle.properties` of a sample: the configuration cache on, file-system watching off, the
+         * Kotlin compiler's execution strategy `in-process`, and the daemon's JVM arguments `-Xmx2g
+         * -XX:MaxMetaspaceSize=1g`. Nothing in it concerns the JDK.
          */
         public const val GRADLE_PROPERTIES: String =
             //language=Properties
@@ -158,13 +157,16 @@ public class SampleProject private constructor(public val files: Map<String, Str
          * The text of a sample's `settings.gradle.kts`: a `pluginManagement` and a `dependencyResolutionManagement`
          * section that both hold the repositories of [source], the root project's name and one `include` per entry of
          * [includes]. Every settings text fails the build on a repository declared in a project
-         * (`RepositoriesMode.FAIL_ON_PROJECT_REPOS`), so a plugin that adds a repository fails the test that applies it.
+         * (`RepositoriesMode.FAIL_ON_PROJECT_REPOS`).
          *
          * @param source the plugin source, whose [PluginSource.repositoryStatements] fill both `repositories` blocks.
          * @param rootProjectName the root project's name; non-blank.
          * @param includes the project paths to include, in order; none by default.
          * @param pluginManagementStatements statements written first inside `pluginManagement`, before its
          *   `repositories` block, for example an `includeBuild(...)`; none by default.
+         * @param dependencyResolutionStatements statements written last inside `dependencyResolutionManagement`, after
+         *   its `repositories` block, for example a `versionCatalogs { ... }` block; none by default, which writes the
+         *   section with its repositories alone.
          * @return the settings text, ending with a line break.
          * @throws IllegalArgumentException if [rootProjectName] is blank.
          */
@@ -173,6 +175,7 @@ public class SampleProject private constructor(public val files: Map<String, Str
             rootProjectName: String,
             includes: List<String> = emptyList(),
             pluginManagementStatements: List<String> = emptyList(),
+            dependencyResolutionStatements: List<String> = emptyList(),
         ): String {
             require(rootProjectName.isNotBlank()) { "A sample project needs a non-blank root project name" }
             val repositories = source.repositoryStatements()
@@ -189,6 +192,7 @@ public class SampleProject private constructor(public val files: Map<String, Str
                 appendLine("${INDENT}repositories {")
                 appendIndented(repositories, depth = 2)
                 appendLine("$INDENT}")
+                appendIndented(dependencyResolutionStatements, depth = 1)
                 appendLine("}")
                 appendLine()
                 appendLine("rootProject.name = ${kotlinString(rootProjectName)}")
@@ -204,6 +208,8 @@ public class SampleProject private constructor(public val files: Map<String, Str
          * @param rootProjectName the root project's name; non-blank.
          * @param buildScript the full text of the build script.
          * @param gradleProperties the full text of `gradle.properties`; [GRADLE_PROPERTIES] by default.
+         * @param dependencyResolutionStatements statements written last inside the settings'
+         *   `dependencyResolutionManagement`, as [settings] writes them; none by default.
          * @return the sample.
          * @throws IllegalArgumentException if [rootProjectName] is blank.
          */
@@ -212,10 +218,13 @@ public class SampleProject private constructor(public val files: Map<String, Str
             rootProjectName: String,
             buildScript: String,
             gradleProperties: String = GRADLE_PROPERTIES,
+            dependencyResolutionStatements: List<String> = emptyList(),
         ): SampleProject =
             SampleProject(
                 mapOf(
-                    SETTINGS_FILE to settings(source, rootProjectName),
+                    SETTINGS_FILE to settings(
+                        source, rootProjectName, dependencyResolutionStatements = dependencyResolutionStatements,
+                    ),
                     BUILD_SCRIPT_FILE to buildScript,
                     GRADLE_PROPERTIES_FILE to gradleProperties,
                 ),
@@ -234,12 +243,12 @@ public class SampleProject private constructor(public val files: Map<String, Str
          *   by letters, digits, `.`, `_` or `-` and not ending with `.`, and none `buildSrc`, in any case, or a name
          *   Windows keeps for a device.
          * @param gradleProperties the full text of `gradle.properties`; [GRADLE_PROPERTIES] by default.
+         * @param dependencyResolutionStatements statements written last inside the settings'
+         *   `dependencyResolutionManagement`, as [settings] writes them; none by default.
          * @return the sample.
          * @throws IllegalArgumentException if [rootProjectName] is blank, [modules] is empty, or a module's name is
          *   not a letter or digit, followed by letters, digits, `.`, `_` or `-` and not ending with `.`, or is
-         *   `buildSrc`, in any case, or a name Windows keeps for a device: such a name could leave the workspace, name a
-         *   nested project, name a directory Gradle keeps for itself, such as `.gradle` or `buildSrc`, or be written
-         *   under another name or as a device.
+         *   `buildSrc`, in any case, or a name Windows keeps for a device.
          */
         public fun multiProject(
             source: PluginSource,
@@ -247,6 +256,7 @@ public class SampleProject private constructor(public val files: Map<String, Str
             rootScript: String,
             modules: Map<String, String>,
             gradleProperties: String = GRADLE_PROPERTIES,
+            dependencyResolutionStatements: List<String> = emptyList(),
         ): SampleProject {
             require(modules.isNotEmpty()) { "A multi-project sample needs at least one module" }
             modules.keys.forEach { module ->
@@ -261,7 +271,12 @@ public class SampleProject private constructor(public val files: Map<String, Str
             }
             return SampleProject(
                 mapOf(
-                    SETTINGS_FILE to settings(source, rootProjectName, includes = modules.keys.toList()),
+                    SETTINGS_FILE to settings(
+                        source,
+                        rootProjectName,
+                        includes = modules.keys.toList(),
+                        dependencyResolutionStatements = dependencyResolutionStatements,
+                    ),
                     BUILD_SCRIPT_FILE to rootScript,
                     GRADLE_PROPERTIES_FILE to gradleProperties,
                 ) + modules.mapKeys { (module, _) -> "$module/$BUILD_SCRIPT_FILE" },
@@ -286,6 +301,7 @@ public class SampleProject private constructor(public val files: Map<String, Str
             require(!path.startsWith("/") && !DRIVE_PREFIX.containsMatchIn(path)) { "$subject is absolute: '$path'" }
             val segments = path.split('/')
             require(".." !in segments) { "$subject holds a '..' segment: '$path'" }
+            // A segment's device name is the text before its first dot, without the trailing spaces Windows ignores.
             require(segments.none { DEVICE_NAME.matches(it.substringBefore('.').trimEnd()) }) {
                 "$subject holds a name Windows keeps for a device: '$path'"
             }

@@ -4,9 +4,9 @@ package com.spartanlabs.testing.nonfunctional.buildlogic
 // 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.build.NestedBuild
 import com.spartanlabs.testing.support.build.ProjectWorkspace
+import com.spartanlabs.testing.support.build.configurationCacheProblems
 import com.spartanlabs.testing.support.buildlogic.BuildLogicSource
 import com.spartanlabs.testing.support.buildlogic.ConventionSamples
-import com.spartanlabs.testing.support.harness.configurationCacheProblems
 //endregion
 
 //region 4. Programming Infrastructure and Support

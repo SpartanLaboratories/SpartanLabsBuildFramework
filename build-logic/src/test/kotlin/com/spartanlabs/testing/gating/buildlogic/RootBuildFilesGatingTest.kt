@@ -34,6 +34,7 @@ import org.junit.jupiter.api.Test as JUnitTest
  */
 class RootBuildFilesGatingTest {
 
+    // A version as the build writes it: major.minor.patch, with an optional -SNAPSHOT.
     //language=RegExp
     private val versionLine = Regex("""\d+\.\d+\.\d+(-SNAPSHOT)?""")
 
@@ -95,9 +96,11 @@ class RootBuildFilesGatingTest {
 
         assertEquals(
             listOf("build-logic"),
+            // The path of each includeBuild("...") call.
             //language=RegExp
             Regex("""includeBuild\("([^"]+)"\)""").findAll(settings).map { it.groupValues[1] }.toList(),
         )
+        // The root project's name assignment, with any spacing around the =.
         //language=RegExp
         assertTrue(Regex("""rootProject\.name\s*=\s*"SpartanLabsBuildFramework"""").containsMatchIn(settings))
     }
@@ -108,8 +111,8 @@ class RootBuildFilesGatingTest {
 
         assertEquals(
             listOf(
-                "build-base", "build-catalog", "build-jvm-library", "build-publishing", "markers-core", "markers-core-commoncheck",
-                "test-harness",
+                "acceptance-tests", "build-base", "build-catalog", "build-jvm-library", "build-publishing", "markers-core",
+                "markers-core-commoncheck", "test-harness",
             ),
             // The parenthesis follows `include` at once, so an includeBuild(...) is not a match.
             //language=RegExp
@@ -126,6 +129,7 @@ class RootBuildFilesGatingTest {
     fun `the root settings fail on a project repository and resolve from Maven Central alone`() {
         val settings = readRepositoryFile("settings.gradle.kts")
 
+        // The repositories mode set to FAIL_ON_PROJECT_REPOS, with any spacing around the =.
         //language=RegExp
         assertTrue(Regex("""repositoriesMode\s*=\s*RepositoriesMode\.FAIL_ON_PROJECT_REPOS""").containsMatchIn(settings))
         // The body of each repositories { } block: pluginManagement's, then dependencyResolutionManagement's. The
@@ -138,6 +142,7 @@ class RootBuildFilesGatingTest {
     @JUnitTest
     fun `the root settings import gradle build versions as buildLibs`() {
         assertTrue(
+            // The buildLibs catalog created from gradle/build.versions.toml, at the start of its block.
             //language=RegExp
             Regex("""create\("buildLibs"\)\s*\{\s*from\(files\("gradle/build\.versions\.toml"\)\)""")
                 .containsMatchIn(readRepositoryFile("settings.gradle.kts")),
@@ -149,10 +154,12 @@ class RootBuildFilesGatingTest {
         val settings = readRepositoryFile("build-logic/settings.gradle.kts")
 
         assertTrue(
+            // The libs catalog created from ../gradle/libs.versions.toml, at the start of its block.
             //language=RegExp
             Regex("""create\("libs"\)\s*\{\s*from\(files\("\.\./gradle/libs\.versions\.toml"\)\)""").containsMatchIn(settings),
         )
         assertTrue(
+            // The buildLibs catalog created from ../gradle/build.versions.toml, at the start of its block.
             //language=RegExp
             Regex("""create\("buildLibs"\)\s*\{\s*from\(files\("\.\./gradle/build\.versions\.toml"\)\)""")
                 .containsMatchIn(settings),
@@ -202,6 +209,7 @@ class RootBuildFilesGatingTest {
     fun `the root Dokka aggregate has each published module with an API reference`() {
         assertEquals(
             listOf(":build-base", ":build-jvm-library", ":build-publishing", ":markers-core"),
+            // The project path of each dokka(project("...")) dependency of the aggregate.
             //language=RegExp
             Regex("""dokka\(project\("([^"]+)"\)\)""").findAll(readRepositoryFile("build.gradle.kts"))
                 .map { it.groupValues[1] }.toList(),

@@ -374,7 +374,7 @@ Gradle needs a JDK 21 on the machine: the build finds it with Gradle's toolchain
     ./gradlew build
 
 builds the repository, runs the gating, component and deterministic tests of `build-base`, `build-jvm-library`,
-`build-publishing` and `test-harness`, the gating and deterministic tests of `build-catalog` and the gating and
+`build-publishing` and `test-harness`, the gating tests of `build-catalog` and `acceptance-tests` and the gating and
 component tests of `markers-core`, compiles the markers' shared sources for JavaScript in `markers-core-commoncheck`,
 and also runs `build-logic`'s tests.
 
@@ -394,9 +394,20 @@ build and read what it produced. It is never published. The tests that start nes
     ./gradlew integrationTest e2eTest nonfunctionalTest
 
 runs them. The first run downloads what the nested builds need, about 1.5 GB, into `build/testkit/home`, so it needs the
-network; on a fast connection it takes about eleven minutes. A nested build runs on the JVM that runs the
+network; on a fast connection it takes about thirteen minutes. A nested build runs on the JVM that runs the
 test, which Gradle starts on the JDK 21 toolchain; started from an IDE on another JDK, the test fails with Gradle's "no
 matching toolchains" message.
+
+`acceptance-tests` holds the framework's acceptance tests, in the sets `gating`, `e2e` and `nonfunctional`. Its `e2e`
+and `nonfunctional` tests take the framework as a library does: before those two sets run, the build publishes
+`build-base`, `build-jvm-library`, `build-publishing` and `build-catalog` to each module's file repository,
+`build/test-repo`, and the tests read those files and build sample libraries that apply the plugins by alias from the
+published catalog; its gating tests read the module's own build files. The two sets check the plugin modules' jars, POMs
+and plugin markers and the catalog; a library that gets every convention, publishes a signed release and is resolved by
+a consumer; the root scripts a library can and cannot have; two framework versions in one build; a library's own
+convention plugin; and the configuration cache and isolated projects. A file repository proves the coordinates under the
+namespace, the markers' `pom` packaging, the catalog's files and every file's POM metadata and checksums; the signature
+of the framework's own files and Maven Central's acceptance of them wait for the first release.
 
 ## Continuous integration
 

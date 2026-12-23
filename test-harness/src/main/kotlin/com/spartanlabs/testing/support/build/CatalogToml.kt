@@ -1,4 +1,4 @@
-package com.spartanlabs.testing.support.catalog
+package com.spartanlabs.testing.support.build
 
 /**
  * A small reader of a version catalog file, in both forms this repository meets: the source form of
@@ -6,29 +6,30 @@ package com.spartanlabs.testing.support.catalog
  * published catalog, a library written `{group = "…", name = "…", … }`. Both read to one shape: every alias normalised
  * as Gradle writes it ([normalized]), a library's `module` split into `group` and `name`, a version, where the entry
  * gives one, either `version` (a literal) or `version.ref` (a reference), every value an unquoted string. A bundle is
- * kept as written and only its alias is reported. Comments and blank lines are skipped, and `\r\n` and `\n` line ends
- * read alike.
+ * kept as written and only its alias is reported. Blank lines and lines that start with `#` are skipped, and `\r\n`
+ * and `\n` line ends read alike. A comment after an entry is part of its value: it fails the parse in `versions`,
+ * `libraries` and `plugins`, and is kept as written in `metadata` and `bundles`.
  *
  * It reads the tables `metadata`, `versions`, `libraries`, `bundles` and `plugins`, one entry per line: a quoted string
  * in `versions`, an inline table of quoted strings in `libraries` and `plugins`, whose values hold no comma. The forms
  * [parse] lists fail the parse; it is no check of the whole of TOML. An entry's quoted key is accepted, and its quotes
  * stay in the alias; the values of `metadata` and `bundles` are not checked. Immutable once parsed.
  */
-internal class CatalogToml private constructor(
+public class CatalogToml private constructor(
     // Each table by name, in file order, holding its values as written by normalised alias; `metadata` by its keys.
     private val tables: Map<String, Map<String, String>>,
 ) {
 
     //region tables
     /** The names of the file's tables, in file order, `metadata` among them. */
-    internal val tableNames: List<String> = tables.keys.toList()
+    public val tableNames: List<String> = tables.keys.toList()
 
     /**
      * The `versions` table.
      *
      * @return each version by alias, as a read-only map; empty when the table is absent.
      */
-    internal fun versions(): Map<String, String> = table("versions").mapValues { (_, value) -> quoted(value) }
+    public fun versions(): Map<String, String> = table("versions").mapValues { (_, value) -> quoted(value) }
 
     /**
      * The `libraries` table, a library's `module` split into `group` and `name`.
@@ -36,7 +37,7 @@ internal class CatalogToml private constructor(
      * @return each library's fields (`group`, `name`, and `version` or `version.ref` where the entry gives one) by
      *   alias, as read-only maps; empty when the table is absent.
      */
-    internal fun libraries(): Map<String, Map<String, String>> =
+    public fun libraries(): Map<String, Map<String, String>> =
         table("libraries").mapValues { (_, value) -> library(inlineTable(value)) }
 
     /**
@@ -45,7 +46,7 @@ internal class CatalogToml private constructor(
      * @return each plugin's fields (`id`, and `version` or `version.ref` where the entry gives one) by alias, as
      *   read-only maps; empty when the table is absent.
      */
-    internal fun plugins(): Map<String, Map<String, String>> =
+    public fun plugins(): Map<String, Map<String, String>> =
         table("plugins").mapValues { (_, value) -> inlineTable(value) }
 
     /**
@@ -54,13 +55,13 @@ internal class CatalogToml private constructor(
      *
      * @return the normalised aliases, as a read-only set.
      */
-    internal fun aliases(): Set<String> = ENTRY_TABLES.flatMap { table(it).keys }.toSet()
+    public fun aliases(): Set<String> = ENTRY_TABLES.flatMap { table(it).keys }.toSet()
 
     private fun table(name: String): Map<String, String> = tables[name].orEmpty()
     //endregion
 
     /** The factory of parsed catalog files, and Gradle's normalisation of an alias. */
-    internal companion object {
+    public companion object {
         //region constants
         private val TABLES = setOf("metadata", "versions", "libraries", "bundles", "plugins")
 
@@ -72,6 +73,7 @@ internal class CatalogToml private constructor(
         //language=RegExp
         private val TABLE_HEADER = Regex("""\[([^\]]*)]""")
 
+        // A quoted string with no escape sequences: a value with an escaped quote does not match, and is refused.
         //language=RegExp
         private val QUOTED = Regex(""""([^"]*)"""")
         //endregion
@@ -87,7 +89,7 @@ internal class CatalogToml private constructor(
          *   quoted strings, a key of an inline table other than `module`, `group`, `name`, `id`, `version` and
          *   `version.ref`, a `module` that is not `group:name`, or two keys of one table that normalise to one alias.
          */
-        internal fun parse(text: String): Result<CatalogToml> = runCatching { CatalogToml(read(text)) }
+        public fun parse(text: String): Result<CatalogToml> = runCatching { CatalogToml(read(text)) }
 
         /**
          * An alias as Gradle writes it in a generated catalog, `_` and `.` written as `-`, so `build_base`,
@@ -96,7 +98,7 @@ internal class CatalogToml private constructor(
          * @param alias the alias as a file writes it.
          * @return the normalised alias.
          */
-        internal fun normalized(alias: String): String = alias.replace('_', '-').replace('.', '-')
+        public fun normalized(alias: String): String = alias.replace('_', '-').replace('.', '-')
         //endregion
 
         //region reading and refusals

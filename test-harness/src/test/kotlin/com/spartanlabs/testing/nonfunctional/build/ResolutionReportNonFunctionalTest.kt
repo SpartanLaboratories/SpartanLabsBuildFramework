@@ -6,7 +6,7 @@ import com.spartanlabs.testing.support.build.NestedBuild
 import com.spartanlabs.testing.support.build.PluginSource
 import com.spartanlabs.testing.support.build.ProjectWorkspace
 import com.spartanlabs.testing.support.build.SampleProject
-import com.spartanlabs.testing.support.harness.configurationCacheProblems
+import com.spartanlabs.testing.support.build.configurationCacheProblems
 //endregion
 
 //region 4. Programming Infrastructure and Support

@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "The markers module",
   "issueTitle": "The markers module",
   "function": "Adds `markers-core`, the organization's markers: a Kotlin Multiplatform library with one JVM target that holds `@SupportedExtension` in the package `com.spartanlabs.annotation`, on the markers' own version line, so every library can take one annotation in place of the three copies kept today. Its root POM depends on `markers-core-jvm`, so a consumer that reads only the POM resolves the classes, and its JVM variants are Java 11 at language and API version 2.3 with the standard library at 2.3.0, which a Kotlin 2.2.0 compiler reads. Beside it, the unpublished `markers-core-commoncheck` compiles the shared sources for JavaScript, with a guard that they are there, and both take their conventions from `build-logic`. Tests prove the publication against a file repository: a Kotlin 2.2.0 build on Java 11 and a consumer that reads only the POM. `markers-core/CHANGELOG.md` starts with its `Unreleased` section, the README gets the unit's part, and both version lines stay at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-21T17:24:44Z",
   "parent": {
     "issue": 1,
@@ -23,7 +23,826 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "3571fa9982ef0487e03462c95b307f92a817abed",
     "date": "2026-12-21"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "aa4fb16d2b85e2536aa51ff72bb2a10949e93a42",
+    "merge": "aa4fb16d2b85e2536aa51ff72bb2a10949e93a42",
+    "pr": 50,
+    "date": "2026-12-22",
+    "at": "2026-12-22T18:58:42Z",
+    "footprint": {
+      "computed": {
+        "base": "3571fa9",
+        "merge": "aa4fb16",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 84,
+        "add": 42465,
+        "del": 5207,
+        "byKind": {
+          "code": {
+            "files": 1,
+            "add": 20,
+            "del": 0
+          },
+          "tests": {
+            "files": 33,
+            "add": 3064,
+            "del": 98
+          },
+          "dump": {
+            "files": 1,
+            "add": 3,
+            "del": 0
+          },
+          "build": {
+            "files": 16,
+            "add": 560,
+            "del": 71
+          },
+          "documents": {
+            "files": 17,
+            "add": 1878,
+            "del": 25
+          },
+          "boards": {
+            "files": 16,
+            "add": 36940,
+            "del": 5013
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 29,
+          "add": 38709,
+          "del": 5022,
+          "kinds": {
+            "documents": 1778,
+            "boards": 41953
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 25,
+              "add": 38623,
+              "del": 4945,
+              "kinds": {
+                "documents": 1778,
+                "boards": 41790
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 22,
+                  "add": 37267,
+                  "del": 4798,
+                  "kinds": {
+                    "documents": 1778,
+                    "boards": 40287
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/11-markers/",
+                      "files": 6,
+                      "add": 23235,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 1688,
+                        "boards": 21547
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/10-published-version-catalog/",
+                      "files": 4,
+                      "add": 3284,
+                      "del": 781,
+                      "kinds": {
+                        "documents": 7,
+                        "boards": 4058
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/3-repository-build/",
+                      "files": 1,
+                      "add": 9,
+                      "del": 2,
+                      "kinds": {
+                        "documents": 11
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/",
+                      "files": 1,
+                      "add": 7,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 8
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/5-ci/",
+                      "files": 1,
+                      "add": 7,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 7
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/research/",
+                      "files": 1,
+                      "add": 7,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 7
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/",
+                      "files": 1,
+                      "add": 4,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 5
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/",
+                      "files": 1,
+                      "add": 4,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 5
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/4-test-harness/",
+                      "files": 1,
+                      "add": 2,
+                      "del": 2,
+                      "kinds": {
+                        "documents": 4
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 86,
+              "del": 77,
+              "kinds": {
+                "boards": 163
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 26,
+          "add": 1741,
+          "del": 143,
+          "kinds": {
+            "tests": 1350,
+            "build": 534
+          },
+          "system": "repository-build",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 25,
+              "add": 1688,
+              "del": 128,
+              "kinds": {
+                "tests": 1350,
+                "build": 466
+              },
+              "system": "repository-build",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 16,
+                  "add": 1277,
+                  "del": 73,
+                  "kinds": {
+                    "tests": 1350
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 16,
+                      "add": 1277,
+                      "del": 73,
+                      "kinds": {
+                        "tests": 1350
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-logic/src/main/",
+                  "files": 9,
+                  "add": 411,
+                  "del": 55,
+                  "kinds": {
+                    "build": 466
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/main/kotlin/",
+                      "files": 9,
+                      "add": 411,
+                      "del": 55,
+                      "kinds": {
+                        "build": 466
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "test-harness/",
+          "files": 11,
+          "add": 1070,
+          "del": 25,
+          "kinds": {
+            "tests": 1095
+          },
+          "system": "test-harness",
+          "children": [
+            {
+              "path": "test-harness/src/",
+              "files": 11,
+              "add": 1070,
+              "del": 25,
+              "kinds": {
+                "tests": 1095
+              },
+              "system": "test-harness",
+              "children": [
+                {
+                  "path": "test-harness/src/test/",
+                  "files": 11,
+                  "add": 1070,
+                  "del": 25,
+                  "kinds": {
+                    "tests": 1095
+                  },
+                  "system": "test-harness",
+                  "children": [
+                    {
+                      "path": "test-harness/src/test/kotlin/",
+                      "files": 11,
+                      "add": 1070,
+                      "del": 25,
+                      "kinds": {
+                        "tests": 1095
+                      },
+                      "system": "test-harness"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "markers-core/",
+          "files": 10,
+          "add": 841,
+          "del": 0,
+          "kinds": {
+            "code": 20,
+            "tests": 717,
+            "dump": 3,
+            "build": 75,
+            "documents": 26
+          },
+          "system": "markers",
+          "children": [
+            {
+              "path": "markers-core/src/",
+              "files": 7,
+              "add": 737,
+              "del": 0,
+              "kinds": {
+                "code": 20,
+                "tests": 717
+              },
+              "system": "markers",
+              "children": [
+                {
+                  "path": "markers-core/src/jvmTest/",
+                  "files": 6,
+                  "add": 717,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 717
+                  },
+                  "system": "markers",
+                  "children": [
+                    {
+                      "path": "markers-core/src/jvmTest/kotlin/",
+                      "files": 6,
+                      "add": 717,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 717
+                      },
+                      "system": "markers"
+                    }
+                  ]
+                },
+                {
+                  "path": "markers-core/src/commonMain/",
+                  "files": 1,
+                  "add": 20,
+                  "del": 0,
+                  "kinds": {
+                    "code": 20
+                  },
+                  "system": "markers",
+                  "children": [
+                    {
+                      "path": "markers-core/src/commonMain/kotlin/",
+                      "files": 1,
+                      "add": 20,
+                      "del": 0,
+                      "kinds": {
+                        "code": 20
+                      },
+                      "system": "markers"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "markers-core/api/",
+              "files": 1,
+              "add": 3,
+              "del": 0,
+              "kinds": {
+                "dump": 3
+              },
+              "system": "markers"
+            }
+          ]
+        },
+        {
+          "path": "markers-core-commoncheck/",
+          "files": 1,
+          "add": 7,
+          "del": 0,
+          "kinds": {
+            "build": 7
+          },
+          "system": "markers"
+        },
+        {
+          "path": "gradle/",
+          "files": 1,
+          "add": 5,
+          "del": 0,
+          "kinds": {
+            "build": 5
+          },
+          "system": "repository-build"
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/11-markers/dashboard.html",
+          "add": 10944,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/11-markers/plan.js",
+          "add": 5303,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/11-markers/plan.json",
+          "add": 5300,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/dashboard.html",
+          "add": 3558,
+          "del": 1336,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.js",
+          "add": 3558,
+          "del": 1336,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.json",
+          "add": 3558,
+          "del": 1336,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/10-published-version-catalog/plan.js",
+          "add": 1094,
+          "del": 262,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/10-published-version-catalog/plan.json",
+          "add": 1094,
+          "del": 262,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/10-published-version-catalog/dashboard.html",
+          "add": 1089,
+          "del": 257,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/11-markers/plan.md",
+          "add": 1092,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 452,
+          "del": 49,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 452,
+          "del": 49,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 452,
+          "del": 49,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/11-markers/consequences.md",
+          "add": 316,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/MultiplatformPublicationComponentTest.kt",
+          "add": 285,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/11-markers/final-implementation.md",
+          "add": 280,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/MultiplatformLibraryConventionsIntegrationTest.kt",
+          "add": 221,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/TestSetsMultiplatformConventionComponentTest.kt",
+          "add": 216,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/ConventionSamples.kt",
+          "add": 175,
+          "del": 3,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/support/annotation/MarkersConsumers.kt",
+          "add": 146,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "markers"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/MultiplatformLibraryConventionComponentTest.kt",
+          "add": 142,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/e2e/annotation/MarkersConsumersEndToEndTest.kt",
+          "add": 141,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "markers"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/buildlogic/IsolatedProjectsNonFunctionalTest.kt",
+          "add": 139,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/PluginModuleConventionsIntegrationTest.kt",
+          "add": 126,
+          "del": 12,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/MultiModulePublicationSigningIntegrationTest.kt",
+          "add": 137,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/gating/annotation/MarkersPublicationGatingTest.kt",
+          "add": 132,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "markers"
+        },
+        {
+          "path": "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/component/annotation/SupportedExtensionComponentTest.kt",
+          "add": 130,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "markers"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/PublicationDefaults.kt",
+          "add": 121,
+          "del": 8,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/support/annotation/PublishedMarkers.kt",
+          "add": 128,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "markers"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/CommonCheckConventionComponentTest.kt",
+          "add": 119,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 59,
+          "del": 53,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/CommonCheckConventionsIntegrationTest.kt",
+          "add": 96,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PublicationConventionComponentTest.kt",
+          "add": 56,
+          "del": 36,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/MarkersLineConventionComponentTest.kt",
+          "add": 83,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/VerifySharedSourcesComponentTest.kt",
+          "add": 82,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/GeneratedPom.kt",
+          "add": 75,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "markers-core/build.gradle.kts",
+          "add": 75,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "markers"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/buildframework.multiplatform-library.gradle.kts",
+          "add": 74,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/build.gradle.kts",
+          "add": 53,
+          "del": 15,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/buildframework.test-sets.gradle.kts",
+          "add": 42,
+          "del": 22,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/ConventionSamplesDeterministicTest.kt",
+          "add": 63,
+          "del": 1,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/nonfunctional/buildlogic/ConfigurationCacheNonFunctionalTest.kt",
+          "add": 53,
+          "del": 7,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/SigningDecisionDeterministicTest.kt",
+          "add": 58,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionsApplyGatingTest.kt",
+          "add": 52,
+          "del": 3,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/buildframework.common-check.gradle.kts",
+          "add": 52,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/VerifySharedSources.kt",
+          "add": 50,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 38,
+          "del": 10,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "README.md",
+          "add": 41,
+          "del": 6,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/deterministic/harness/BuildOutputDeterministicTest.kt",
+          "add": 44,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/gating/annotation/TestSetsGatingTest.kt",
+          "add": 40,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "markers"
+        }
+      ],
+      "rest": {
+        "files": 34,
+        "add": 379,
+        "del": 95
+      }
+    }
+  },
   "systems": [
     {
       "slug": "markers",
@@ -31,7 +850,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 7,
       "top": "Markers",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/markers/index.html"
     },
     {
       "slug": "repository-build",
@@ -39,14 +858,14 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 1,
       "top": "Repository build",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/repository-build/index.html"
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-22T15:31:13Z",
-    "updated": "2026-12-22T17:09:12Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-22T19:04:16Z",
+    "updated": "2026-12-22T19:04:16Z",
+    "detail": "Landed in PR #50.",
     "steps": [
       "sizing",
       "interview",
@@ -61,9 +880,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -443,9 +1260,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-22T17:09:12Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-22T19:04:16Z"
     },
     "history": {
       "sizing": [
@@ -1568,6 +2384,112 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-22T15:31:13Z",
+          "ended": "2026-12-22T18:06:58Z",
+          "endedBy": "halted",
+          "to": "document",
+          "event": {
+            "name": "document",
+            "at": "2026-12-22T17:09:12Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-22T15:34:07Z",
+                "finished": "2026-12-22T15:51:48Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-22T15:51:48Z",
+                "finished": "2026-12-22T16:22:40Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "started": "2026-12-22T16:22:40Z",
+                "finished": "2026-12-22T16:24:29Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-22T16:24:29Z",
+                "finished": "2026-12-22T16:53:17Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-22T16:53:17Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-22T16:53:52Z",
+                "finished": "2026-12-22T17:07:47Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-22T17:07:47Z",
+                "finished": "2026-12-22T17:09:12Z"
+              }
+            ]
+          },
+          "held": true,
+          "asked": [
+            {
+              "text": "May the failed API docs check of pull request 50 be run again?",
+              "options": [
+                "Yes, run it again",
+                "No"
+              ],
+              "answer": null,
+              "asked": "2026-12-22T18:06:58Z",
+              "answered": "2026-12-22T18:55:31Z"
+            }
+          ]
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-22T18:55:31Z",
+          "ended": "2026-12-22T18:58:46Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-22T18:55:31Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-22T18:58:46Z",
+          "ended": "2026-12-22T19:04:16Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-22T18:59:57Z"
+          },
+          "detail": "Landed in PR #50."
+        }
       ]
     },
     "next": null,
@@ -1724,6 +2646,17 @@ window.dashboardLive&&window.dashboardLive("plan",
         "answer": "Add both",
         "asked": "2026-12-21T23:18:12Z",
         "answered": "2026-12-21T23:36:09Z"
+      },
+      {
+        "step": "document",
+        "text": "May the failed API docs check of pull request 50 be run again?",
+        "options": [
+          "Yes, run it again",
+          "No"
+        ],
+        "answer": null,
+        "asked": "2026-12-22T18:06:58Z",
+        "answered": "2026-12-22T18:55:31Z"
       }
     ],
     "waits": [
@@ -1737,6 +2670,12 @@ window.dashboardLive&&window.dashboardLive("plan",
         "step": "plan",
         "since": "2026-12-21T23:18:12Z",
         "ended": "2026-12-21T23:36:09Z",
+        "by": "halted"
+      },
+      {
+        "step": "document",
+        "since": "2026-12-22T18:06:58Z",
+        "ended": "2026-12-22T18:55:31Z",
         "by": "halted"
       }
     ],
@@ -1828,6 +2767,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-21",
       "ref": "plan.md",
       "note": "A plan in six stages and a verification: the rule that leaves test publications unsigned, fixing #32 in the same change; the test-set convention served on a multiplatform module; the markers' three conventions and the multiplatform publication kind; the module with its annotation and API dump; the consumer proof; and the documents. Its check corrected the cause given for signed test publications and the file names the consumer proof reads, and read the test repository's task suffix from one constant. No version moves."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-22",
+      "ref": "PR #50",
+      "note": "merged as aa4fb16"
     }
   ],
   "trail": [
@@ -2056,6 +3002,27 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-22",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Halted at the Document step: waiting on you (The landing waits on you: may the API docs check of pull request 50, which Maven Central refused with HTTP 429, be run again?)"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Landed in PR #50, merge aa4fb16",
+      "ref": "PR #50"
     }
   ],
   "rows": [
@@ -2097,66 +3064,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Added `markers-core` directly under the repository root as a Kotlin Multiplatform library with the single target `jvm()`, included in `settings.gradle.kts` beside its check module.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Published `markers-core` and `markers-core-jvm`: the module's publication to the test repository writes both, and the verification ran it twice with isolated projects, the first run storing the configuration cache and the second reusing it. The root's sources jar holds a manifest alone, Kotlin's output for a library with one target; the shared sources are in `markers-core-jvm`'s sources jar.",
-            "state": "amended",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on Windows 11 with Gradle 9.7.1 and the JDK 21 toolchain.",
-              "hash": "06e8c00ab98d"
-            }
-          },
-          {
-            "text": "Wrote `com.spartanlabs.annotation.SupportedExtension` as KotlinBottools' annotation, its annotations word for word and its KDoc with one sentence more at the end, on what the binary retention means, as the module's one source.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The annotation's KDoc has one sentence more. Section 1, requirement 2, and section 6.7 give the annotation the KDoc of KotlinBottools' copy word for word. The KDoc ends with one sentence that copy lacks: \"The annotation is written to the class file, and reflection cannot read it at run time.\" It says what the binary retention means for a reader of the KDoc and the API reference; `SupportedExtensionComponentTest`, `has binary retention, so a use is invisible at run time`, pins the retention. The rest of the text is KotlinBottools'. The design gives the annotation KotlinBottools' shape …",
-              "hash": "866c5005a39d"
-            }
-          },
-          {
-            "text": "Applied `buildframework.markers-line` first in the module's script, before `buildframework.publication`, so the module's version is `markersVersion`, `1.0.0-SNAPSHOT`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Committed the dump `markers-core/api/markers-core.api`, which holds the one annotation class, and the module's `check` compares its API with it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Made the annotation's name, package, targets and retention, and the two coordinates, Stable Core on the markers' version line in the README and `markers-core/CHANGELOG.md`.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The root publication's sources jar, one of the published files plan 2.3 lists for the root, holds a manifest alone; the shared sources are in `markers-core-jvm`'s sources jar.",
-            "why": "That is Kotlin's output for a library with one target: with a second target, a JavaScript one tried in a copy of the repository, the root's sources jar holds `commonMain` too.",
-            "when": "The Correction after Quality Review 4",
-            "ref": "consequences.md#1-published-artifacts",
-            "link": "consequences.md#1-published-artifacts"
-          },
-          {
-            "what": "The annotation's KDoc ends with one sentence KotlinBottools' copy lacks: \"The annotation is written to the class file, and reflection cannot read it at run time.\"",
-            "why": "It says what the binary retention means for a reader of the KDoc and the API reference; the rest of the text is KotlinBottools', and `SupportedExtensionComponentTest` pins the retention.",
-            "when": "The Document step",
-            "ref": "final-implementation.md#deviations",
-            "link": "../architecture.md#67-the-markers-markers-core-markers-core-commoncheck"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2281,6 +3188,66 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §1, §5.1, §5.9, §6.1, §6.6, §6.7",
         "link": "plan.md#1-requirements"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Added `markers-core` directly under the repository root as a Kotlin Multiplatform library with the single target `jvm()`, included in `settings.gradle.kts` beside its check module.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Published `markers-core` and `markers-core-jvm`: the module's publication to the test repository writes both, and the verification ran it twice with isolated projects, the first run storing the configuration cache and the second reusing it. The root's sources jar holds a manifest alone, Kotlin's output for a library with one target; the shared sources are in `markers-core-jvm`'s sources jar.",
+            "state": "amended",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1 and the JDK 21 toolchain.",
+              "hash": "06e8c00ab98d"
+            }
+          },
+          {
+            "text": "Wrote `com.spartanlabs.annotation.SupportedExtension` as KotlinBottools' annotation, its annotations word for word and its KDoc with one sentence more at the end, on what the binary retention means, as the module's one source.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The annotation's KDoc has one sentence more. Section 1, requirement 2, and section 6.7 give the annotation the KDoc of KotlinBottools' copy word for word. The KDoc ends with one sentence that copy lacks: \"The annotation is written to the class file, and reflection cannot read it at run time.\" It says what the binary retention means for a reader of the KDoc and the API reference; `SupportedExtensionComponentTest`, `has binary retention, so a use is invisible at run time`, pins the retention. The rest of the text is KotlinBottools'. The design gives the annotation KotlinBottools' shape …",
+              "hash": "866c5005a39d"
+            }
+          },
+          {
+            "text": "Applied `buildframework.markers-line` first in the module's script, before `buildframework.publication`, so the module's version is `markersVersion`, `1.0.0-SNAPSHOT`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Committed the dump `markers-core/api/markers-core.api`, which holds the one annotation class, and the module's `check` compares its API with it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Made the annotation's name, package, targets and retention, and the two coordinates, Stable Core on the markers' version line in the README and `markers-core/CHANGELOG.md`.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The root publication's sources jar, one of the published files plan 2.3 lists for the root, holds a manifest alone; the shared sources are in `markers-core-jvm`'s sources jar.",
+            "why": "That is Kotlin's output for a library with one target: with a second target, a JavaScript one tried in a copy of the repository, the root's sources jar holds `commonMain` too.",
+            "when": "The Correction after Quality Review 4",
+            "ref": "consequences.md#1-published-artifacts",
+            "link": "consequences.md#1-published-artifacts"
+          },
+          {
+            "what": "The annotation's KDoc ends with one sentence KotlinBottools' copy lacks: \"The annotation is written to the class file, and reflection cannot read it at run time.\"",
+            "why": "It says what the binary retention means for a reader of the KDoc and the API reference; the rest of the text is KotlinBottools', and `SupportedExtensionComponentTest` pins the retention.",
+            "when": "The Document step",
+            "ref": "final-implementation.md#deviations",
+            "link": "../architecture.md#67-the-markers-markers-core-markers-core-commoncheck"
+          }
+        ]
       }
     },
     {
@@ -2321,40 +3288,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#3-assumptions"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Wrote `dependOnJvmPublication()` in `PublicationDefaults.kt`, called by the multiplatform kind of `buildframework.publication`: it rewrites the root publication's POM with `pom.withXml` to hold one dependency, the JVM artifact at the module's version, scope `compile`, replacing the shared sources' own `kotlin-stdlib` at scope `runtime` that Kotlin writes there.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The annotation's KDoc has one sentence more. Section 1, requirement 2, and section 6.7 give the annotation the KDoc of KotlinBottools' copy word for word. The KDoc ends with one sentence that copy lacks: \"The annotation is written to the class file, and reflection cannot read it at run time.\" It says what the binary retention means for a reader of the KDoc and the API reference; `SupportedExtensionComponentTest`, `has binary retention, so a use is invisible at run time`, pins the retention. The rest of the text is KotlinBottools'. The design gives the annotation KotlinBottools' shape …",
-              "hash": "866c5005a39d"
-            }
-          },
-          {
-            "text": "Captured the `jvm` publication's group, artifact and version as strings in `afterEvaluate`; a published multiplatform sample stored the configuration cache, then reused it, and so did the module's own publication with isolated projects.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Left the root module metadata as Kotlin writes it; its JVM variants send a Gradle consumer to `markers-core-jvm`.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "Kotlin writes the root publication's POM with the shared sources' own dependency, `kotlin-stdlib` at scope `runtime`, and none on the JVM artifact, where the plan says it writes no dependency; the rewrite, as planned, replaces it, and `dependOnJvmPublication()`'s KDoc says what Kotlin writes.",
-            "why": "The plan's premise about the POM Kotlin writes was wrong; what the rewrite leaves, the one dependency on the JVM artifact, is the plan's.",
-            "when": "The Correction after Quality Review 3",
-            "ref": "final-implementation.md#deviations",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2412,6 +3345,40 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.3, §6.4",
         "link": "plan.md#53-the-root-pom-and-the-jvm-pom"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Wrote `dependOnJvmPublication()` in `PublicationDefaults.kt`, called by the multiplatform kind of `buildframework.publication`: it rewrites the root publication's POM with `pom.withXml` to hold one dependency, the JVM artifact at the module's version, scope `compile`, replacing the shared sources' own `kotlin-stdlib` at scope `runtime` that Kotlin writes there.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The annotation's KDoc has one sentence more. Section 1, requirement 2, and section 6.7 give the annotation the KDoc of KotlinBottools' copy word for word. The KDoc ends with one sentence that copy lacks: \"The annotation is written to the class file, and reflection cannot read it at run time.\" It says what the binary retention means for a reader of the KDoc and the API reference; `SupportedExtensionComponentTest`, `has binary retention, so a use is invisible at run time`, pins the retention. The rest of the text is KotlinBottools'. The design gives the annotation KotlinBottools' shape …",
+              "hash": "866c5005a39d"
+            }
+          },
+          {
+            "text": "Captured the `jvm` publication's group, artifact and version as strings in `afterEvaluate`; a published multiplatform sample stored the configuration cache, then reused it, and so did the module's own publication with isolated projects.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Left the root module metadata as Kotlin writes it; its JVM variants send a Gradle consumer to `markers-core-jvm`.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "Kotlin writes the root publication's POM with the shared sources' own dependency, `kotlin-stdlib` at scope `runtime`, and none on the JVM artifact, where the plan says it writes no dependency; the rewrite, as planned, replaces it, and `dependOnJvmPublication()`'s KDoc says what Kotlin writes.",
+            "why": "The plan's premise about the POM Kotlin writes was wrong; what the rewrite leaves, the one dependency on the JVM artifact, is the plan's.",
+            "when": "The Correction after Quality Review 3",
+            "ref": "final-implementation.md#deviations",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -2462,36 +3429,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../research/markers-multiplatform-publication.md#pitfalls-and-regrets"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Compiled the main compilation of a multiplatform library's JVM target with `jvmTarget` 11 and `-Xjdk-release=11` in `buildframework.multiplatform-library`; `markers-core`'s class file is Java 11 bytecode, major 55.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Set `org.gradle.jvm.version` 11 by hand on the JVM target's attributes; `markers-core`'s API, runtime and sources variants declare Java 11.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Set language and API version 2.3 on the whole Kotlin extension, from the new `RepositoryBuild.MULTIPLATFORM_LIBRARY_KOTLIN`; `markers-core`'s Kotlin metadata is version 2.3.0.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Declared the standard library 2.3.0 as `api` of `commonMain`, from `markers-kotlin` in `gradle/build.versions.toml` through the generated `BuildVersions` constant; the JVM POM and module depend on it alone.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Left the test compilation at the toolchain's Java 21, so the harness's Java 17 variants resolve.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Stated in the README, `markers-core/CHANGELOG.md` and `CONTRIBUTING.md`'s Versioning that raising the Java 11 floor or the reading by a Kotlin 2.2.0 compiler is a major release of the markers line.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2599,6 +3536,36 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.2, §5.9, §6.2, §6.5",
         "link": "plan.md#52-the-two-floors"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Compiled the main compilation of a multiplatform library's JVM target with `jvmTarget` 11 and `-Xjdk-release=11` in `buildframework.multiplatform-library`; `markers-core`'s class file is Java 11 bytecode, major 55.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Set `org.gradle.jvm.version` 11 by hand on the JVM target's attributes; `markers-core`'s API, runtime and sources variants declare Java 11.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Set language and API version 2.3 on the whole Kotlin extension, from the new `RepositoryBuild.MULTIPLATFORM_LIBRARY_KOTLIN`; `markers-core`'s Kotlin metadata is version 2.3.0.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Declared the standard library 2.3.0 as `api` of `commonMain`, from `markers-kotlin` in `gradle/build.versions.toml` through the generated `BuildVersions` constant; the JVM POM and module depend on it alone.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Left the test compilation at the toolchain's Java 21, so the harness's Java 17 variants resolve.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Stated in the README, `markers-core/CHANGELOG.md` and `CONTRIBUTING.md`'s Versioning that raising the Java 11 floor or the reading by a Kotlin 2.2.0 compiler is a major release of the markers line.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2646,32 +3613,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../research/markers-multiplatform-publication.md#recommendation-for-this-repo"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Added `markers-core-commoncheck`, which applies `buildframework.common-check` alone: it compiles `markers-core/src/commonMain/kotlin` for `js()`, has no sources of its own and runs nothing.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Made `compileKotlinJs` depend on `verifySharedSources`, a `VerifySharedSources` task that fails the build, naming the directory, when it holds no Kotlin file; in the module's run it found one shared source file.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Left the JavaScript target with no environment: the module's `check` ran its JavaScript compile with no Node.js or Yarn task.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Switched off the Kotlin plugin's warning for a JavaScript target with no environment in the root `gradle.properties` (`kotlin.suppressGradlePluginWarnings=JsEnvironmentNotChosenExplicitly`).",
-            "state": "as-planned"
-          },
-          {
-            "text": "Gave the check module no publishing plugin and no API reference, so it publishes nothing.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2759,6 +3700,32 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §2.3, §5.5, §6.2, §6.5, §6.8",
         "link": "plan.md#55-the-javascript-compile-check"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Added `markers-core-commoncheck`, which applies `buildframework.common-check` alone: it compiles `markers-core/src/commonMain/kotlin` for `js()`, has no sources of its own and runs nothing.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Made `compileKotlinJs` depend on `verifySharedSources`, a `VerifySharedSources` task that fails the build, naming the directory, when it holds no Kotlin file; in the module's run it found one shared source file.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Left the JavaScript target with no environment: the module's `check` ran its JavaScript compile with no Node.js or Yarn task.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Switched off the Kotlin plugin's warning for a JavaScript target with no environment in the root `gradle.properties` (`kotlin.suppressGradlePluginWarnings=JsEnvironmentNotChosenExplicitly`).",
+            "state": "as-planned"
+          },
+          {
+            "text": "Gave the check module no publishing plugin and no API reference, so it publishes nothing.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2801,52 +3768,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Added `buildframework.markers-line`, `buildframework.multiplatform-library` and `buildframework.common-check` to `build-logic`; `buildframework.markers-line` sets the module's version from `markersVersion` and fails, naming the project, when it comes after `buildframework.publication` or the property is missing, assigning the checked value as it checks it.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The annotation's KDoc has one sentence more. Section 1, requirement 2, and section 6.7 give the annotation the KDoc of KotlinBottools' copy word for word. The KDoc ends with one sentence that copy lacks: \"The annotation is written to the class file, and reflection cannot read it at run time.\" It says what the binary retention means for a reader of the KDoc and the API reference; `SupportedExtensionComponentTest`, `has binary retention, so a use is invisible at run time`, pins the retention. The rest of the text is KotlinBottools'. The design gives the annotation KotlinBottools' shape …",
-              "hash": "866c5005a39d"
-            }
-          },
-          {
-            "text": "Gave `buildframework.publication` a multiplatform kind: on the Kotlin Multiplatform plugin it applies Dokka with the theme and configures both publications with a Dokka javadoc jar and a sources jar.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Made `themeDokka()` read the compiler options through the Kotlin extension's shared configurable type, so it themes a Kotlin JVM and a multiplatform module alike.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Made `buildframework.test-sets` serve `test` where `java` is applied and `jvmTest` under the Kotlin Multiplatform plugin, with a `test` task that depends on `jvmTest` there, in the test-set convention stage.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Pinned the markers' standard library as `markers-kotlin` 2.3.0 in `gradle/build.versions.toml`, read into the generated `BuildVersions` constants.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Added `markers-core` to the root API reference aggregate in `build.gradle.kts`, after its three other members.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`buildframework.markers-line` assigns the checked value, `version = checkNotNull(markersVersion) { ... }`, where the plan checks the property and then assigns it.",
-            "why": "Kotlin does not narrow a top-level script property to non-null after the check, so the plan's form does not compile; the message and the behaviour are the plan's.",
-            "when": "The markers' conventions stage",
-            "ref": "final-implementation.md#deviations",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2993,6 +3914,59 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.6, §6.3 to §6.5, §6.9",
         "link": "plan.md#65-the-three-new-conventions-new"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Added `buildframework.markers-line`, `buildframework.multiplatform-library` and `buildframework.common-check` to `build-logic`; `buildframework.markers-line` sets the module's version from `markersVersion` and fails, naming the project, when it comes after `buildframework.publication` or the property is missing, assigning the checked value as it checks it.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The annotation's KDoc has one sentence more. Section 1, requirement 2, and section 6.7 give the annotation the KDoc of KotlinBottools' copy word for word. The KDoc ends with one sentence that copy lacks: \"The annotation is written to the class file, and reflection cannot read it at run time.\" It says what the binary retention means for a reader of the KDoc and the API reference; `SupportedExtensionComponentTest`, `has binary retention, so a use is invisible at run time`, pins the retention. The rest of the text is KotlinBottools'. The design gives the annotation KotlinBottools' shape …",
+              "hash": "866c5005a39d"
+            }
+          },
+          {
+            "text": "Gave `buildframework.publication` a multiplatform kind: on the Kotlin Multiplatform plugin it applies Dokka with the theme and configures both publications with a Dokka javadoc jar and a sources jar.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Made `themeDokka()` read the compiler options through the Kotlin extension's shared configurable type, so it themes a Kotlin JVM and a multiplatform module alike.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Made `buildframework.test-sets` serve `test` where `java` is applied and `jvmTest` under the Kotlin Multiplatform plugin, with a `test` task that depends on `jvmTest` there, in the test-set convention stage.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Pinned the markers' standard library as `markers-kotlin` 2.3.0 in `gradle/build.versions.toml`, read into the generated `BuildVersions` constants.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Added `markers-core` to the root API reference aggregate in `build.gradle.kts`, after its three other members.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`buildframework.markers-line` assigns the checked value, `version = checkNotNull(markersVersion) { ... }`, where the plan checks the property and then assigns it.",
+            "why": "Kotlin does not narrow a top-level script property to non-null after the check, so the plan's form does not compile; the message and the behaviour are the plan's.",
+            "when": "The markers' conventions stage",
+            "ref": "final-implementation.md#deviations",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "More KDoc and comments than the plan's documentation list: the functions and the task type `build-logic/build.gradle.kts` already held have KDoc where they had line comments, `PublicationDefaults.kt` is in regions by topic, and the signing rule and the variables kept from `build-logic`'s test JVMs are marked as security-sensitive.",
+            "why": "The as-built record gives no reason; only comments and KDoc differ, and the code they stand beside is the plan's.",
+            "when": "The Document step",
+            "ref": "final-implementation.md#deviations",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -3269,39 +4243,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#57-the-consumer-proof"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Wrote `MarkersConsumersEndToEndTest`, one nested build of two Kotlin 2.2.0 JVM consumers that compile an interface marked with `@SupportedExtension` for Java 11, every warning an error, against the files `markers-core` publishes to its `test` repository; `e2eTest` publishes them first and takes them as an input. The sample's root script is a raw string.",
-            "state": "amended"
-          },
-          {
-            "text": "Made the metadata consumer read Gradle module metadata: it selects the JVM API variant the root module sends it to.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Made the POM-only consumer read the POMs alone: it resolves `markers-core` and `markers-core-jvm` through the root POM's dependency.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Gave each consumer its own repository for the markers' group, so the sample's settings set no repositories mode.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Declared the proof as `markers-core`'s own end-to-end set; its five tests passed in the consumer stage and again in the whole build's run.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`MarkersConsumers` writes the sample's root script as a raw string.",
-            "why": "The repository's static analysis requires it (detekt's `StringShouldBeRawString`); the script's content is the plan's.",
-            "when": "The whole build's verification stage"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3396,6 +4337,39 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.7, §6.6, §9.3",
         "link": "plan.md#57-the-consumer-proof"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Wrote `MarkersConsumersEndToEndTest`, one nested build of two Kotlin 2.2.0 JVM consumers that compile an interface marked with `@SupportedExtension` for Java 11, every warning an error, against the files `markers-core` publishes to its `test` repository; `e2eTest` publishes them first and takes them as an input. The sample's root script is a raw string.",
+            "state": "amended"
+          },
+          {
+            "text": "Made the metadata consumer read Gradle module metadata: it selects the JVM API variant the root module sends it to.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Made the POM-only consumer read the POMs alone: it resolves `markers-core` and `markers-core-jvm` through the root POM's dependency.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Gave each consumer its own repository for the markers' group, so the sample's settings set no repositories mode.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Declared the proof as `markers-core`'s own end-to-end set; its five tests passed in the consumer stage and again in the whole build's run.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`MarkersConsumers` writes the sample's root script as a raw string.",
+            "why": "The repository's static analysis requires it (detekt's `StringShouldBeRawString`); the script's content is the plan's.",
+            "when": "The whole build's verification stage"
+          }
+        ]
       }
     },
     {
@@ -3426,6 +4400,103 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../research/markers-multiplatform-publication.md#recommendation-for-this-repo"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`SupportedExtensionComponentTest` carries KotlinBottools' cases for the annotation's shape over.",
+            "ref": "plan.md#91-component-set-markers-core",
+            "excerpt": {
+              "ref": "plan.md#91-component-set-markers-core",
+              "heading": "9.1 Component set, `markers-core`",
+              "paragraph": "`M/component/annotation/SupportedExtensionComponentTest.kt`, package `com.spartanlabs.testing.component.annotation`. Carried over from KotlinBottools' `SupportedExtensionTest` (same cases, new package) plus the two floors:",
+              "hash": "58c87771840e"
+            }
+          },
+          {
+            "text": "The component set pins the two floors: class-file major 55 and metadata version 2.3.0.",
+            "ref": "plan.md#91-component-set-markers-core",
+            "excerpt": {
+              "ref": "plan.md#91-component-set-markers-core",
+              "heading": "9.1 Component set, `markers-core`",
+              "paragraph": "`M/component/annotation/SupportedExtensionComponentTest.kt`, package `com.spartanlabs.testing.component.annotation`. Carried over from KotlinBottools' `SupportedExtensionTest` (same cases, new package) plus the two floors:",
+              "hash": "58c87771840e"
+            }
+          },
+          {
+            "text": "`MarkersPublicationGatingTest` reads the generated POMs and module metadata.",
+            "ref": "plan.md#92-gating-set-markers-core",
+            "excerpt": {
+              "ref": "plan.md#92-gating-set-markers-core",
+              "heading": "9.2 Gating set, `markers-core`",
+              "paragraph": "`M/gating/annotation/`:",
+              "hash": "5baeadfb9d10"
+            }
+          },
+          {
+            "text": "Each new convention and `VerifySharedSources` has a component test class in `build-logic`.",
+            "ref": "plan.md#94-changed-and-new-tests-in-build-logic-and-the-harness",
+            "excerpt": {
+              "ref": "plan.md#94-changed-and-new-tests-in-build-logic-and-the-harness",
+              "heading": "9.4 Changed and new tests in `build-logic` and the harness",
+              "paragraph": "Component set (`BT/component/buildlogic/`):",
+              "hash": "d86b5e078773"
+            }
+          },
+          {
+            "text": "`MultiplatformLibraryConventionsIntegrationTest` publishes a multiplatform sample twice and shows the configuration cache stored, then reused.",
+            "ref": "plan.md#94-changed-and-new-tests-in-build-logic-and-the-harness",
+            "excerpt": {
+              "ref": "plan.md#94-changed-and-new-tests-in-build-logic-and-the-harness",
+              "heading": "9.4 Changed and new tests in `build-logic` and the harness",
+              "paragraph": "Component set (`BT/component/buildlogic/`):",
+              "hash": "d86b5e078773"
+            }
+          }
+        ],
+        "defense": "The annotation's retention, targets and documentation are its whole contract, and the two floors are a promise, so each is pinned by a test that reads the class file. The publication is read as generated, before anything is published, and each convention is held by a component test, the guard among them, so a check that cannot fail is caught.",
+        "steps": [
+          {
+            "id": "module-component",
+            "what": "Write `SupportedExtensionComponentTest`.",
+            "files": [
+              "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/component/annotation/SupportedExtensionComponentTest.kt"
+            ],
+            "check": "`./gradlew :markers-core:check` passes",
+            "link": "plan.md#91-component-set-markers-core"
+          },
+          {
+            "id": "module-gating",
+            "what": "Write `PublishedMarkers`, `TestSetsGatingTest` and `MarkersPublicationGatingTest`.",
+            "files": [
+              "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/support/annotation/PublishedMarkers.kt",
+              "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/gating/annotation/"
+            ],
+            "check": "`./gradlew :markers-core:check` passes",
+            "link": "plan.md#92-gating-set-markers-core"
+          },
+          {
+            "id": "conventions-component",
+            "what": "Write the five new component test classes of `build-logic`.",
+            "files": [
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/"
+            ],
+            "check": "`./gradlew :build-logic:componentTest` passes",
+            "link": "plan.md#94-changed-and-new-tests-in-build-logic-and-the-harness"
+          }
+        ],
+        "tests": [
+          "component — `SupportedExtensionComponentTest`, new: the five targets, `MustBeDocumented`, binary retention, no members, no opt-in gate, the JVM targets, class-file major 55 and metadata version 2.3.0",
+          "gating — `MarkersPublicationGatingTest`, new: both POMs and both module metadata files as generated",
+          "component — `MultiplatformLibraryConventionComponentTest`, `CommonCheckConventionComponentTest` and `VerifySharedSourcesComponentTest`, new",
+          "integration — `MultiplatformLibraryConventionsIntegrationTest`, new: the configuration cache stored, then reused, with the POM rewrite in place"
+        ],
+        "risks": [
+          "A clean machine's run, on a cold TestKit home, is not automated."
+        ],
+        "source": "plan.md §9.1 to §9.4",
+        "link": "plan.md#9-test-plan"
+      },
       "asBuilt": {
         "state": "amended",
         "summary": null,
@@ -3530,103 +4601,6 @@ window.dashboardLive&&window.dashboardLive("plan",
             "link": "final-implementation.md#deviations"
           }
         ]
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "`SupportedExtensionComponentTest` carries KotlinBottools' cases for the annotation's shape over.",
-            "ref": "plan.md#91-component-set-markers-core",
-            "excerpt": {
-              "ref": "plan.md#91-component-set-markers-core",
-              "heading": "9.1 Component set, `markers-core`",
-              "paragraph": "`M/component/annotation/SupportedExtensionComponentTest.kt`, package `com.spartanlabs.testing.component.annotation`. Carried over from KotlinBottools' `SupportedExtensionTest` (same cases, new package) plus the two floors:",
-              "hash": "58c87771840e"
-            }
-          },
-          {
-            "text": "The component set pins the two floors: class-file major 55 and metadata version 2.3.0.",
-            "ref": "plan.md#91-component-set-markers-core",
-            "excerpt": {
-              "ref": "plan.md#91-component-set-markers-core",
-              "heading": "9.1 Component set, `markers-core`",
-              "paragraph": "`M/component/annotation/SupportedExtensionComponentTest.kt`, package `com.spartanlabs.testing.component.annotation`. Carried over from KotlinBottools' `SupportedExtensionTest` (same cases, new package) plus the two floors:",
-              "hash": "58c87771840e"
-            }
-          },
-          {
-            "text": "`MarkersPublicationGatingTest` reads the generated POMs and module metadata.",
-            "ref": "plan.md#92-gating-set-markers-core",
-            "excerpt": {
-              "ref": "plan.md#92-gating-set-markers-core",
-              "heading": "9.2 Gating set, `markers-core`",
-              "paragraph": "`M/gating/annotation/`:",
-              "hash": "5baeadfb9d10"
-            }
-          },
-          {
-            "text": "Each new convention and `VerifySharedSources` has a component test class in `build-logic`.",
-            "ref": "plan.md#94-changed-and-new-tests-in-build-logic-and-the-harness",
-            "excerpt": {
-              "ref": "plan.md#94-changed-and-new-tests-in-build-logic-and-the-harness",
-              "heading": "9.4 Changed and new tests in `build-logic` and the harness",
-              "paragraph": "Component set (`BT/component/buildlogic/`):",
-              "hash": "d86b5e078773"
-            }
-          },
-          {
-            "text": "`MultiplatformLibraryConventionsIntegrationTest` publishes a multiplatform sample twice and shows the configuration cache stored, then reused.",
-            "ref": "plan.md#94-changed-and-new-tests-in-build-logic-and-the-harness",
-            "excerpt": {
-              "ref": "plan.md#94-changed-and-new-tests-in-build-logic-and-the-harness",
-              "heading": "9.4 Changed and new tests in `build-logic` and the harness",
-              "paragraph": "Component set (`BT/component/buildlogic/`):",
-              "hash": "d86b5e078773"
-            }
-          }
-        ],
-        "defense": "The annotation's retention, targets and documentation are its whole contract, and the two floors are a promise, so each is pinned by a test that reads the class file. The publication is read as generated, before anything is published, and each convention is held by a component test, the guard among them, so a check that cannot fail is caught.",
-        "steps": [
-          {
-            "id": "module-component",
-            "what": "Write `SupportedExtensionComponentTest`.",
-            "files": [
-              "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/component/annotation/SupportedExtensionComponentTest.kt"
-            ],
-            "check": "`./gradlew :markers-core:check` passes",
-            "link": "plan.md#91-component-set-markers-core"
-          },
-          {
-            "id": "module-gating",
-            "what": "Write `PublishedMarkers`, `TestSetsGatingTest` and `MarkersPublicationGatingTest`.",
-            "files": [
-              "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/support/annotation/PublishedMarkers.kt",
-              "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/gating/annotation/"
-            ],
-            "check": "`./gradlew :markers-core:check` passes",
-            "link": "plan.md#92-gating-set-markers-core"
-          },
-          {
-            "id": "conventions-component",
-            "what": "Write the five new component test classes of `build-logic`.",
-            "files": [
-              "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/"
-            ],
-            "check": "`./gradlew :build-logic:componentTest` passes",
-            "link": "plan.md#94-changed-and-new-tests-in-build-logic-and-the-harness"
-          }
-        ],
-        "tests": [
-          "component — `SupportedExtensionComponentTest`, new: the five targets, `MustBeDocumented`, binary retention, no members, no opt-in gate, the JVM targets, class-file major 55 and metadata version 2.3.0",
-          "gating — `MarkersPublicationGatingTest`, new: both POMs and both module metadata files as generated",
-          "component — `MultiplatformLibraryConventionComponentTest`, `CommonCheckConventionComponentTest` and `VerifySharedSourcesComponentTest`, new",
-          "integration — `MultiplatformLibraryConventionsIntegrationTest`, new: the configuration cache stored, then reused, with the POM rewrite in place"
-        ],
-        "risks": [
-          "A clean machine's run, on a cold TestKit home, is not automated."
-        ],
-        "source": "plan.md §9.1 to §9.4",
-        "link": "plan.md#9-test-plan"
       }
     },
     {
@@ -3659,39 +4633,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Wrote `markers-core/CHANGELOG.md`, opening with `## [Unreleased]` and its `### Added` entries for the module, the annotation and its one JVM target.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Added the README's section \"The markers\" after the version catalog's, with what `@SupportedExtension` marks, the coordinates and the artifact each consumer gets, the `api` snippet at 1.0.0 and the promise; the Testing figures moved with the measure, to about 1.5 GB, written about 1.4 GB until the Correction after Quality Review 6, and about eleven minutes, and CONTRIBUTING's row for the nested-build sets with them.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on Windows 11 with Gradle 9.7.1 and the JDK 21 toolchain.",
-              "hash": "06e8c00ab98d"
-            }
-          },
-          {
-            "text": "Gave the root `CHANGELOG.md` one `### Fixed` entry, for test publications left unsigned (#32).",
-            "state": "as-planned"
-          },
-          {
-            "text": "Added `CONTRIBUTING.md`'s section \"A multiplatform library\", with the markers' commands, the convention rows, the standard-library pin under the catalogs and the two commit scopes.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Made raising either floor, the Java 11 classes or the reading by a Kotlin 2.2.0 compiler, a major release of the markers line under `CONTRIBUTING.md`'s Versioning.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3793,6 +4734,39 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.7, §8",
         "link": "plan.md#8-documentation-impact"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Wrote `markers-core/CHANGELOG.md`, opening with `## [Unreleased]` and its `### Added` entries for the module, the annotation and its one JVM target.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Added the README's section \"The markers\" after the version catalog's, with what `@SupportedExtension` marks, the coordinates and the artifact each consumer gets, the `api` snippet at 1.0.0 and the promise; the Testing figures moved with the measure, to about 1.5 GB, written about 1.4 GB until the Correction after Quality Review 6, and about eleven minutes, and CONTRIBUTING's row for the nested-build sets with them.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on Windows 11 with Gradle 9.7.1 and the JDK 21 toolchain.",
+              "hash": "06e8c00ab98d"
+            }
+          },
+          {
+            "text": "Gave the root `CHANGELOG.md` one `### Fixed` entry, for test publications left unsigned (#32).",
+            "state": "as-planned"
+          },
+          {
+            "text": "Added `CONTRIBUTING.md`'s section \"A multiplatform library\", with the markers' commands, the convention rows, the standard-library pin under the catalogs and the two commit scopes.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Made raising either floor, the Java 11 classes or the reading by a Kotlin 2.2.0 compiler, a major release of the markers line under `CONTRIBUTING.md`'s Versioning.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -3823,9 +4797,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3843,6 +4814,22 @@ window.dashboardLive&&window.dashboardLive("plan",
         "defense": "The requirement is the JVM alone, and a target added later changes nothing for the markers' existing users. Once `markers-core` has a JavaScript target of its own, the check module can go.",
         "source": "plan.md §4",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "No JavaScript or Wasm target was added: `markers-core` publishes for the JVM alone, `markers-core-commoncheck` keeps the shared sources target-neutral, and the targets, with GeneralTools' copy, stay with #20, which is open.",
+            "ref": "consequences.md#5-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#5-neighbouring-issues",
+              "heading": "5. Neighbouring issues",
+              "paragraph": "[#32][i32]: a test publication is signed with the machine's own signing key. Fixed by this unit's signing rule, and closed by this change's landing (`plan.md` section 5.4): `markers-core`'s end-to-end test is the first test of this repository's own build that publishes to a module's `test` repository, where the machine's key would sign. · [#20][i20], open: JavaScript and Wasm targets for the markers (the parent's F6). The check module's compile for JavaScript keeps the shared sources target-neutral until then, and can go once `markers-core` has a JavaScript target of its own. What the …",
+              "hash": "f716c628180a"
+            }
+          }
+        ]
       }
     },
     {
@@ -3873,9 +4860,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#8-integration-with-existing-systems"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3893,6 +4877,22 @@ window.dashboardLive&&window.dashboardLive("plan",
         "defense": "Each move is that library's change, in its own repository, and needs a release of the markers to depend on.",
         "source": "plan.md §4",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "No library moved to the markers: KotlinBottools, MyGameTools and GeneralTools keep their own copies of the annotation, and each is replaced in its library's own move after the first release.",
+            "ref": "consequences.md#3-adoption",
+            "excerpt": {
+              "ref": "consequences.md#3-adoption",
+              "heading": "3. Adoption",
+              "paragraph": "Nothing in this repository moves onto the markers: no plugin module depends on `markers-core`, and the framework has no Supported Extension seam at `1.0.0`, so the two version lines share no dependency (`../architecture.md` section 9). The three copies of the annotation stay as they are until each library's move, after the first release, as the parent's section 3 says: KotlinBottools' and MyGameTools' copies are replaced in their moves (sections 8.1 and 8.3), GeneralTools' once the markers have JavaScript and Wasm targets, [#20][i20] (section 8.4).",
+              "hash": "fa428cd5b328"
+            }
+          }
+        ]
       }
     },
     {
@@ -3924,9 +4924,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#11-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3944,12 +4941,28 @@ window.dashboardLive&&window.dashboardLive("plan",
         "defense": "Maven Central takes no snapshot, and the first release publishes both version lines together, the markers signed.",
         "source": "plan.md §4",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "Nothing was released: `version` and `markersVersion` stay at `1.0.0-SNAPSHOT`, and the markers' first release, signed at `1.0.0`, stays with #14, which is open.",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "[#3][i3] `repository-build`, [#4][i4] `test-harness`, [#5][i5] `ci`, [#6][i6] `base-plugin`, [#7][i7] `jvm-library-plugin`, [#8][i8] `publishing-plugin`, [#9][i9] `publication-checks` and [#10][i10] `version-catalog` have landed, and this unit's seams with them are pinned to their code as built in `plan.md` section 12. What each later unit takes from this one:",
+              "hash": "60bda45d513e"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "Nothing is published: the markers line gains `markers-core`, a multiplatform library with one JVM target holding `@SupportedExtension`, with two publications, `markers-core` and `markers-core-jvm`, and both version lines stay at `1.0.0-SNAPSHOT` until the first release. The annotation and the coordinates are Stable Core from `1.0.0`, with Java 11 classes that a Kotlin 2.2.0 compiler reads. Every published module now leaves a publication to its `test` repository unsigned (#32).",
+    "basis": "as-built",
+    "summary": "Nothing is published: the markers line gains `markers-core`, a multiplatform library with one JVM target holding `@SupportedExtension`, with two publications, `markers-core` and `markers-core-jvm`, and both version lines stay at `1.0.0-SNAPSHOT` until the first release. The annotation and the coordinates are Stable Core from `1.0.0`, with Java 11 classes that a Kotlin 2.2.0 compiler reads. A build that publishes a module only to its `test` repository now signs nothing of it (#32).",
     "none": null,
     "release": {
       "bump": "none",
@@ -3963,7 +4976,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "artifact",
         "system": "markers",
         "effect": "additive",
-        "summary": "A new module of the markers line, unreleased: the root's module metadata sends a Gradle consumer to the JVM variants, and its POM depends on `markers-core-jvm` alone, so a consumer that reads only the POM gets the same classes, Java 11 bytecode with class metadata 2.3.0 and the standard library 2.3.0.",
+        "summary": "A new module of the markers line, unreleased: the root's module metadata sends a Gradle consumer to the JVM variants, and its POM depends on `markers-core-jvm` alone, so a consumer that reads only the POM gets the same classes, Java 11 bytecode with class metadata 2.3.0 and the standard library 2.3.0. The shared sources are in `markers-core-jvm`'s sources jar; the root's holds a manifest alone.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -3971,7 +4984,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "operator",
         "system": "repository-build",
         "effect": "behaviour",
-        "summary": "It signs nothing now, at any version, whatever key the machine holds, in `build-base`, `build-jvm-library`, `build-publishing`, `build-catalog` and `markers-core` alike; a publication to Maven local or Maven Central is signed as before.",
+        "summary": "It signs nothing now, at any version, whatever key the machine holds, in `build-base`, `build-jvm-library`, `build-publishing`, `build-catalog` and `markers-core` alike. A publication to Maven local or Maven Central is signed as before, the `test` repository's copies included when one build publishes a module to both; each module decides from its own publish tasks.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -3979,7 +4992,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "operator",
         "system": null,
         "effect": "additive",
-        "summary": "`./gradlew build` also compiles the markers for the JVM, checks their API dump, runs detekt and their gating and component sets, and compiles their shared sources for JavaScript; the plugin-test job gains `:markers-core:e2eTest`, and five more nested builds in all, one fetching about 88.7 MB of Kotlin 2.2.0 on a cold TestKit home.",
+        "summary": "`./gradlew build` also compiles the markers for the JVM, checks their API dump, runs detekt and their gating and component sets, and compiles their shared sources for JavaScript. The plugin-test job gains `:markers-core:e2eTest` and nineteen more nested builds in all, one fetching about 88.7 MB of Kotlin 2.2.0 on a cold TestKit home; from an empty home the nested-build sets took 11 minutes 2 seconds and left about 1.5 GB.",
         "link": "consequences.md#2-blast-radius-in-this-repository"
       },
       {
@@ -4039,7 +5052,133 @@ window.dashboardLive&&window.dashboardLive("plan",
     "conversion": [],
     "source": "consequences.md",
     "link": "consequences.md#1-published-artifacts",
-    "changes": []
+    "changes": [
+      {
+        "entry": "downstream.0",
+        "system": "markers",
+        "what": "The root publication's sources jar holds a manifest alone; the shared sources are in `markers-core-jvm`'s sources jar.",
+        "why": "With one target, Kotlin puts the shared sources in the JVM module's sources jar; with a second target, tried in a copy of the repository, the root's holds them too.",
+        "when": "At the landing, from the reconciled documents",
+        "link": "consequences.md#1-published-artifacts"
+      },
+      {
+        "entry": "downstream.2",
+        "system": "markers",
+        "what": "The change adds nineteen nested builds to the plugin-test job, where the plan counted five; the nested-build sets take about eleven minutes and 1.5 GB from an empty TestKit home, where the README said five and a half to eleven minutes and 1.3 GB.",
+        "why": "The Quality Reviews' findings were answered with more tests that start nested builds: the signing decided per module, the check module, and isolated projects.",
+        "when": "At the landing, from the reconciled documents",
+        "link": "consequences.md#2-blast-radius-in-this-repository"
+      }
+    ],
+    "dump": {
+      "computed": {
+        "base": "3571fa9",
+        "merge": "aa4fb16",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": false,
+          "before": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "after": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "markers-core/api/markers-core.api",
+          "module": "markers-core",
+          "changed": true,
+          "before": null,
+          "after": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "classes": {
+            "added": [
+              "SupportedExtension"
+            ],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {
+            "annotation": 1
+          },
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-22T15:30:38Z",
@@ -5297,7 +6436,11 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "links": {
     "workBoard": "../../index.html",
-    "repoBoard": "../../../dashboards/index.html"
+    "repoBoard": "../../../dashboards/index.html",
+    "boards": {
+      "markers": "../../../dashboards/markers/index.html",
+      "repository-build": "../../../dashboards/repository-build/index.html"
+    }
   }
 }
 );

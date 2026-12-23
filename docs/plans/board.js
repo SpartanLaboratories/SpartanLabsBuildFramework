@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-22T19:23:05Z",
-  "asOf": "2026-12-22",
+  "generated": "2026-12-23T02:40:49Z",
+  "asOf": "2026-12-23",
   "tree": {
     "ref": "main",
-    "sha": "aa4fb16"
+    "sha": "a59318c"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -90,8 +90,8 @@ window.dashboardLive&&window.dashboardLive("board",
       "name": "Acceptance tests",
       "slot": 9,
       "top": "Acceptance tests",
-      "status": "planned",
-      "board": null
+      "status": "built",
+      "board": "docs/dashboards/acceptance-tests/index.html"
     },
     {
       "slug": "project-site",
@@ -130,9 +130,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "8 of 12 units landed; #11 in progress; #12 up next.",
+      "detail": "9 of 12 units landed; #12 complete, awaiting its landing; #13 up next.",
       "since": "2026-12-06T23:41:43Z",
-      "updated": "2026-12-21T17:24:44Z",
+      "updated": "2026-12-23T00:23:30Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -140,13 +140,13 @@ window.dashboardLive&&window.dashboardLive("board",
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 8,
+        "landed": 9,
         "total": 12
       },
       "active": false,
       "chain": {
         "total": 12,
-        "landed": 8,
+        "landed": 9,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -154,14 +154,14 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 11,
-            "slug": "markers",
+            "issue": 12,
+            "slug": "acceptance",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 12,
-          "slug": "acceptance",
+          "issue": 13,
+          "slug": "project-site",
           "blockedBy": []
         },
         "units": [
@@ -217,13 +217,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 9,
             "issue": 11,
             "name": "The markers module",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 10,
             "issue": 12,
             "name": "The acceptance tests",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 11,
@@ -2993,12 +2993,12 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "board": "1-jvm-build-framework/11-markers/dashboard.html",
       "folder": "1-jvm-build-framework/11-markers/",
-      "branch": "feat/issue-11-markers",
+      "branch": null,
       "system": "markers",
-      "step": "document",
-      "detail": "Document: 7 of 7 stages done; every stage done.",
-      "since": "2026-12-22T15:31:13Z",
-      "updated": "2026-12-22T17:09:12Z",
+      "step": "landed",
+      "detail": "Landed in PR #50.",
+      "since": "2026-12-22T19:04:16Z",
+      "updated": "2026-12-22T19:04:16Z",
       "qa": [
         {
           "pass": 1,
@@ -3111,15 +3111,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 50,
+        "merge": "aa4fb16d2b85e2536aa51ff72bb2a10949e93a42",
+        "version": null,
+        "date": "2026-12-22"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Markers",
       "run": {
         "visits": [
@@ -3293,15 +3298,41 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-22T15:17:36Z",
             "to": "2026-12-22T15:31:13Z",
             "ms": 817000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-22T15:31:13Z",
+            "to": "2026-12-22T18:06:58Z",
+            "ms": 9345000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-22T18:55:31Z",
+            "to": "2026-12-22T18:58:46Z",
+            "ms": 195000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-22T18:58:46Z",
+            "to": "2026-12-22T19:04:16Z",
+            "ms": 330000
           }
         ],
-        "activeMs": 36064000,
+        "activeMs": 45934000,
         "untimed": 2,
         "rows": 12,
         "asBuilt": {
           "amended": 6,
-          "as-planned": 3,
-          "pending": 3
+          "as-planned": 6
         },
         "qa": [
           {
@@ -3366,7 +3397,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-21T17:24:44Z",
-        "merged": null
+        "merged": "2026-12-22T18:58:42Z"
       },
       "group": "1",
       "order": 9
@@ -3418,22 +3449,228 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-jvm-build-framework/12-acceptance-tests/dashboard.html",
+      "folder": "1-jvm-build-framework/12-acceptance-tests/",
+      "branch": "feat/issue-12-acceptance-tests",
       "system": "acceptance-tests",
-      "step": null,
-      "detail": "Filed as #12; its run has not started. It starts once #7, #9, #10 and #4 have landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-23T00:23:30Z",
+      "updated": "2026-12-23T02:40:42Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T22:43:30Z",
+          "findings": {
+            "test": 12,
+            "code": 2
+          },
+          "severity": {
+            "minor": 4,
+            "other": 10
+          },
+          "route": "remediation",
+          "note": "Changes requested: 14 findings, 12 on the tests and 2 on the code (4 minor, 10 other). They touch six Rows: the module `acceptance-tests`, the harness's readers and its settings parameter, a JVM library with both plugins, the catalog imported by its coordinates, a library of several modules and the framework's own published files. Every test the review ran passed in the end, 1110 of 1110 in 176 classes, before the Correction; three classes each failed once when a JVM crashed in the first run, and passed when run again."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T23:22:40Z",
+          "findings": {
+            "test": 0,
+            "code": 4
+          },
+          "severity": {
+            "minor": 1,
+            "other": 3
+          },
+          "route": "remediation",
+          "note": "Changes requested: 4 findings, all on the code (1 minor, 3 other), and none on the tests. They touch three Rows: the module `acceptance-tests`, a JVM library with both plugins, and the harness's readers and its settings parameter. Every test the review ran passed, 1125 of 1125 in 176 classes, in one run."
+        },
+        {
+          "pass": 3,
+          "verdict": "approved",
+          "date": "2026-12-23",
+          "at": "2026-12-23T00:23:30Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "note": "Approved with no findings. Every test the review ran passed, 1127 of 1127 in 176 classes, in one run."
+        }
+      ],
+      "qaMax": 3,
+      "status": "complete",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Acceptance tests",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-22T19:23:08Z",
+            "to": "2026-12-22T19:23:20Z",
+            "ms": 12000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-22T19:25:00Z",
+            "to": "2026-12-22T19:48:36Z",
+            "ms": 1416000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-22T19:48:36Z",
+            "to": "2026-12-22T19:48:36Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-22T19:48:36Z",
+            "to": "2026-12-22T21:09:00Z",
+            "ms": 4824000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-22T21:09:00Z",
+            "to": "2026-12-22T21:09:30Z",
+            "ms": 30000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 1",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-22T21:09:30Z",
+            "to": "2026-12-22T22:07:06Z",
+            "ms": 3456000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 2",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-22T22:09:00Z",
+            "to": "2026-12-22T22:19:00Z",
+            "ms": 600000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T22:19:00Z",
+            "to": "2026-12-22T22:43:30Z",
+            "ms": 1470000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T22:43:30Z",
+            "to": "2026-12-22T22:57:46Z",
+            "ms": 856000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T22:57:46Z",
+            "to": "2026-12-22T23:22:40Z",
+            "ms": 1494000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T23:22:40Z",
+            "to": "2026-12-22T23:42:30Z",
+            "ms": 1190000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T23:42:30Z",
+            "to": "2026-12-23T00:23:30Z",
+            "ms": 2460000
+          }
+        ],
+        "activeMs": 17808000,
+        "untimed": 1,
+        "rows": 13,
+        "asBuilt": {
+          "amended": 7,
+          "as-planned": 4,
+          "pending": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T22:43:30Z",
+            "findings": {
+              "test": 12,
+              "code": 2
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T23:22:40Z",
+            "findings": {
+              "test": 0,
+              "code": 4
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "approved",
+            "at": "2026-12-23T00:23:30Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-22T19:23:08Z",
+        "merged": null
+      },
       "group": "1",
       "order": 10
     },
@@ -3476,10 +3713,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "detail": "Filed as #13; its run has not started. It starts once #5 and #6 have landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [],
       "systemName": "Project site",
       "run": null,
       "group": "1",

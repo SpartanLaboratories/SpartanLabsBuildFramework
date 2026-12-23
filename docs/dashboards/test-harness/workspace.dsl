@@ -1,5 +1,5 @@
 // test-harness — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework main aa4fb16 (2026-12-22). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-12-acceptance-tests a74dbea (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -19,7 +19,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 nested = component "NestedBuild" "Runs a build of a workspace through TestKit, in an environment with no Gradle project property from outside." "class" "Public"
                 memory = component "inMemoryProject" "A project with the plugins asked for, in the test's own process, for a test that needs no build." "function" "Public"
                 // ---- read what it made ----
-                readers = component "Output readers" "JarClasses, ModuleMetadata, PomFile, ResolutionReport and TestReports: what a build wrote, each read independently of the code under test." "classes and objects" "Public"
+                readers = component "Output readers" "CatalogToml, JarClasses, ModuleMetadata, PomFile, ResolutionReport and TestReports, and the listing of a published version's files: what a build wrote, each read independently of the code under test." "classes, objects and functions" "Public"
                 script = component "Resolution report script" "The Gradle script a sample applies to write down what it resolved." "Gradle Kotlin DSL resource" "Internal"
                 repofiles = component "Repository files" "The repository's root directory and a version of its catalog, for a test that compares with them." "functions and constant" "Public"
             }
@@ -27,6 +27,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             cat = container "Version catalog" "Its tests read the repository's files." "Gradle version catalog"
             plugins = container "Plugin modules" "The base plugin, the JVM library plugin, the publishing plugin and the published-output checks." "Gradle plugins"
             mk = container "Markers" "Its consumer proof is a nested build." "Kotlin Multiplatform library"
+            at = container "Acceptance tests" "Its sample libraries are nested builds that take the framework from published files." "Kotlin/JVM test module"
         }
         user -> repo.th.sample "Describes a build with"
         user -> repo.th.nested "Runs it with"
@@ -36,6 +37,10 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.plugins -> repo.th.memory "Tests apply a plugin in"
         repo.mk -> repo.th.nested "Tests run two consumers with"
         repo.cat -> repo.th.repofiles "Tests read the catalog file with"
+        repo.cat -> repo.th.readers "Tests read the generated catalog with"
+        repo.at -> repo.th.nested "Runs its sample libraries with"
+        repo.at -> repo.th.source "Serves the framework from file repositories with"
+        repo.at -> repo.th.readers "Reads the published files with"
         repo.th.nested -> repo.th.projects "Runs a build in"
         repo.th.nested -> repo.th.source "Injects the class path or not by"
         repo.th.nested -> central "Its builds resolve from"

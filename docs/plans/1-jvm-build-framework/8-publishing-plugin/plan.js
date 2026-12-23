@@ -911,7 +911,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 5,
       "top": "Publishing plugin",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/publishing-plugin/index.html"
     },
     {
       "slug": "repository-build",
@@ -919,7 +919,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 1,
       "top": "Repository build",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/repository-build/index.html"
     },
     {
       "slug": "version-catalog",
@@ -927,7 +927,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 2,
       "top": "Version catalog",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/version-catalog/index.html"
     },
     {
       "slug": "base-plugin",
@@ -935,7 +935,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 3,
       "top": "Base plugin",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/base-plugin/index.html"
     },
     {
       "slug": "jvm-library-plugin",
@@ -943,7 +943,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 4,
       "top": "JVM library plugin",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/jvm-library-plugin/index.html"
     },
     {
       "slug": "test-harness",
@@ -951,7 +951,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 8,
       "top": "Test harness",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/test-harness/index.html"
     }
   ],
   "wip": {
@@ -7151,7 +7151,15 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "links": {
     "workBoard": "../../index.html",
-    "repoBoard": "../../../dashboards/index.html"
+    "repoBoard": "../../../dashboards/index.html",
+    "boards": {
+      "publishing-plugin": "../../../dashboards/publishing-plugin/index.html",
+      "repository-build": "../../../dashboards/repository-build/index.html",
+      "version-catalog": "../../../dashboards/version-catalog/index.html",
+      "base-plugin": "../../../dashboards/base-plugin/index.html",
+      "jvm-library-plugin": "../../../dashboards/jvm-library-plugin/index.html",
+      "test-harness": "../../../dashboards/test-harness/index.html"
+    }
   }
 }
 );

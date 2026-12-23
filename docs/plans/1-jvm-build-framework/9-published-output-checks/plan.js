@@ -638,7 +638,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 6,
       "top": "Published-output checks",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/published-output-checks/index.html"
     }
   ],
   "wip": {
@@ -4372,7 +4372,10 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "links": {
     "workBoard": "../../index.html",
-    "repoBoard": "../../../dashboards/index.html"
+    "repoBoard": "../../../dashboards/index.html",
+    "boards": {
+      "published-output-checks": "../../../dashboards/published-output-checks/index.html"
+    }
   }
 }
 );

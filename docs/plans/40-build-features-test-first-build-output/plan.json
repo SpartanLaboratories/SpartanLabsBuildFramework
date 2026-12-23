@@ -379,7 +379,7 @@
       "slot": 5,
       "top": "Publishing plugin",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/publishing-plugin/index.html"
     }
   ],
   "wip": {
@@ -1431,6 +1431,9 @@
   "notes": {},
   "links": {
     "workBoard": "../index.html",
-    "repoBoard": "../../dashboards/index.html"
+    "repoBoard": "../../dashboards/index.html",
+    "boards": {
+      "publishing-plugin": "../../dashboards/publishing-plugin/index.html"
+    }
   }
 }

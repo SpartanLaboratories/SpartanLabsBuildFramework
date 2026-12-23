@@ -1,5 +1,5 @@
 // continuous-integration — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework main aa4fb16 (2026-12-22). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-12-acceptance-tests a74dbea (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -15,32 +15,35 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 // ---- the jobs ----
                 build = component "Build (gradlew build)" "Builds every module and runs its checks, with build-logic's own tests." "job · 30 minutes" "Public"
                 docs = component "API docs (Dokka)" "Renders the aggregated API reference, where a warning fails." "job · 30 minutes" "Public"
-                tests = component "Plugin tests (TestKit)" "Runs the three test sets that start nested builds, in every module that declares one." "job · 60 minutes" "Public"
+                sets = component "Nested builds (set)" "Runs one nested-build test set in each of its three jobs, in every module that declares it." "matrix job · 60 minutes" "Public"
+                tests = component "Plugin tests (TestKit)" "Starts no build: passes only when the job of every nested-build set did." "job · 5 minutes" "Public"
                 // ---- their steps ----
-                setup = component "Runner set-up" "Checkout without a stored token, a Temurin JDK 21 and Gradle's caching action." "steps of every job" "Internal"
-                reports = component "Report upload" "Keeps the reports of a job that failed." "step of two jobs" "Internal"
+                setup = component "Runner set-up" "Checkout without a stored token, a Temurin JDK 21 and Gradle's caching action." "steps of each Gradle job" "Internal"
+                reports = component "Report upload" "Keeps the reports of a job that failed." "step of build and set jobs" "Internal"
             }
             rb = container "Repository build" "What the jobs run; its gating set holds the workflow's own test." "Included build"
-            th = container "Test harness" "Runs the nested builds of the third job." "Kotlin/JVM test module"
+            th = container "Test harness" "Runs the nested builds of the sets' jobs." "Kotlin/JVM test module"
             modules = container "Published modules" "The plugins, the checks, the catalog and the markers." "Gradle plugins and libraries"
         }
         user -> github "Pushes, or opens a pull request, to"
         github -> repo.ci.workflow "Starts"
         repo.ci.workflow -> repo.ci.build "Runs"
         repo.ci.workflow -> repo.ci.docs "Runs"
-        repo.ci.workflow -> repo.ci.tests "Runs"
+        repo.ci.workflow -> repo.ci.sets "Runs once for each set"
+        repo.ci.workflow -> repo.ci.tests "Runs after the sets"
+        repo.ci.tests -> repo.ci.sets "Reads the result of"
         repo.ci.build -> repo.ci.setup "Begins with"
         repo.ci.docs -> repo.ci.setup "Begins with"
-        repo.ci.tests -> repo.ci.setup "Begins with"
+        repo.ci.sets -> repo.ci.setup "Begins with"
         repo.ci.build -> repo.ci.reports "Ends with, when it fails"
-        repo.ci.tests -> repo.ci.reports "Ends with, when it fails"
+        repo.ci.sets -> repo.ci.reports "Ends with, when it fails"
         repo.ci.build -> repo.rb "Runs the root build and the checks of"
         repo.ci.docs -> repo.rb "Runs the API reference aggregate of"
-        repo.ci.tests -> repo.th "Runs the nested-build sets of"
-        repo.ci.tests -> repo.modules "Runs the nested-build sets of"
+        repo.ci.sets -> repo.th "Runs the nested-build sets of"
+        repo.ci.sets -> repo.modules "Runs the nested-build sets of"
         repo.ci.build -> repo.modules "Builds and checks"
         repo.rb -> repo.ci.workflow "Checks the names, the commands and the pins of"
-        repo.ci -> github "Reports its three checks to"
+        repo.ci -> github "Reports each job's check to"
         repo.ci -> central "Its builds resolve from"
     }
 
@@ -62,8 +65,9 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             github -> repo.ci.workflow "Starts a run, and ends the older one"
             repo.ci.workflow -> repo.ci.build "Builds and checks"
             repo.ci.workflow -> repo.ci.docs "Renders the API reference"
-            repo.ci.workflow -> repo.ci.tests "Runs the nested-build sets"
-            repo.ci -> github "Reports the three checks"
+            repo.ci.workflow -> repo.ci.sets "Runs each nested-build set"
+            repo.ci.tests -> repo.ci.sets "Reads the sets' result"
+            repo.ci -> github "Reports the required checks"
             autoLayout lr
         }
         styles {

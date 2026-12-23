@@ -598,6 +598,15 @@ target.
     and module metadata; the plugin classes are Java 17 with metadata a Gradle 9.7.1 script compiler reads; the three
     marker artifacts exist; the catalog's plugins are exactly the three ids at the build's version. This stands in for
     the checks the framework's own modules cannot apply.
+    > **Corrected 2026-12-23 (#12 as built):** the catalog has no jar of any kind: it publishes its `.toml`, its POM and
+    > its module metadata, and the tests hold it to those files. What a file repository proves of A11 (section 3): the
+    > coordinates under the namespace, the three markers' POMs with `pom` packaging, their one dependency and the
+    > entries Central requires, the catalog's `toml` packaging and POM entries, checksums beside every file, and a
+    > library's release signed with a throwaway key. The test publication is unsigned at every version: the signing of
+    > the framework's own modules at a release version is shown in the tests of `test-harness` and `build-logic`, and
+    > Central's acceptance of their files waits for the first upload, in #14. See
+    > [`12-acceptance-tests/plan.md`](12-acceptance-tests/plan.md#55-assumption-a11-as-far-as-a-file-repository-proves-it),
+    > section 5.5.
 - **Does not own.** One plugin's behaviour in isolation: those tests are in the plugin's own module (section 7.3). The
   markers: their tests are with the markers, so the two version lines stay independent.
 

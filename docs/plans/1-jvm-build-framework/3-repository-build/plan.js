@@ -682,7 +682,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "slot": 1,
       "top": "Repository build",
       "status": "built",
-      "board": null
+      "board": "docs/dashboards/repository-build/index.html"
     }
   ],
   "wip": {
@@ -5454,7 +5454,10 @@ window.dashboardLive&&window.dashboardLive("plan",
   "notes": {},
   "links": {
     "workBoard": "../../index.html",
-    "repoBoard": "../../../dashboards/index.html"
+    "repoBoard": "../../../dashboards/index.html",
+    "boards": {
+      "repository-build": "../../../dashboards/repository-build/index.html"
+    }
   }
 }
 );

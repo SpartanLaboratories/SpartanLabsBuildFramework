@@ -2,6 +2,7 @@ package com.spartanlabs.testing.support.catalog
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.testing.support.build.CatalogToml
 import com.spartanlabs.testing.support.build.ModuleMetadata
 import com.spartanlabs.testing.support.build.PomFile
 import com.spartanlabs.testing.support.build.repositoryDirectory

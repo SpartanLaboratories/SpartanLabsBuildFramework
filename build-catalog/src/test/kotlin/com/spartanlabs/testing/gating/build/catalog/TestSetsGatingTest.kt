@@ -34,7 +34,7 @@ class TestSetsGatingTest {
             .sorted()
             .toList()
 
-        assertEquals(listOf("deterministic", "gating"), folders)
+        assertEquals(listOf("gating"), folders)
         assertEquals(folders, declared)
     }
 }

@@ -24,9 +24,10 @@ download.
 | `./gradlew dokkaGeneratePublicationHtml` | the API reference, aggregated at the root; not part of `check` |
 | `./gradlew apiDump` | writes the public API of each plugin module and of `markers-core` into its `api/` directory; a change to the API comes with its new dump |
 | `./gradlew <set>Test` | one test set, for example `componentTest`, in each module that declares it |
-| `./gradlew integrationTest e2eTest nonfunctionalTest` | the sets that start nested builds, in each module that declares one; not on `check`; the first run downloads about 1.5 GB into `build/testkit/home`, needs the network, Maven Central and the Gradle Plugin Portal, and takes about eleven minutes on a fast connection |
+| `./gradlew integrationTest e2eTest nonfunctionalTest` | the sets that start nested builds, in each module that declares one; not on `check`; the first run downloads about 1.5 GB into `build/testkit/home`, needs the network, Maven Central and the Gradle Plugin Portal, and takes about thirteen minutes on a fast connection |
 | `./gradlew :test-harness:test` | the harness's own gating, component and deterministic tests, which `build` also runs |
-| `./gradlew :build-catalog:check` | the catalog module's gating and deterministic tests, with the generation of the catalog, its POM and its module metadata they read |
+| `./gradlew :acceptance-tests:gatingTest` | the acceptance module's gating tests, which its `check` and `build` run |
+| `./gradlew :build-catalog:check` | the catalog module's gating tests, with the generation of the catalog, its POM and its module metadata they read |
 | `./gradlew :markers-core:check` | the markers' API check, detekt and their gating and component tests, with the generation of the POMs and module metadata they read |
 | `./gradlew :markers-core-commoncheck:check` | compiles the markers' shared sources for JavaScript, after checking that the directory holds Kotlin sources; `build` runs it too |
 
@@ -42,24 +43,26 @@ matching toolchains" message: run these tests through Gradle, or select a JDK 21
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs three jobs on every push and pull request to `main`, each on a fresh Linux runner with
-a JDK 21:
+`.github/workflows/ci.yml` runs these jobs on every push and pull request to `main`, each on a fresh Linux runner, with
+a JDK 21 where it runs Gradle:
 
 | Job | Runs |
 |---|---|
 | `Build (gradlew build)` | `./gradlew build` |
 | `API docs (Dokka)` | `./gradlew dokkaGeneratePublicationHtml` |
-| `Plugin tests (TestKit)` | `./gradlew integrationTest e2eTest nonfunctionalTest` |
+| `Nested builds (<set>Test)` | `./gradlew <set>Test`, one job for each set that starts nested builds |
+| `Plugin tests (TestKit)` | no Gradle task: it passes when the job of every set did |
 
-- **The jobs' names are a contract.** They are the checks that a ruleset on `main` requires. The ruleset is a repository
-  setting, set by hand outside this tree, so a job is renamed only together with it. `build-logic`'s
-  `WorkflowsGatingTest` checks the names, the commands and that every action is pinned.
+- **Three names are a contract.** `Build (gradlew build)`, `API docs (Dokka)` and `Plugin tests (TestKit)` are the
+  checks that a ruleset on `main` requires. The ruleset is a repository setting, set by hand outside this tree, so one
+  of them is renamed only together with it. `build-logic`'s `WorkflowsGatingTest` checks the names, the commands and
+  that every action is pinned.
 - **A module joins the jobs without a change to the workflow**: the commands name no module, and Gradle runs a named
   task in every module that has it.
 - **Every action is pinned** to the commit of a release, with the release in a comment on the same line. To move a pin,
   read the release's commit with `gh api repos/<owner>/<repository>/commits/<tag> --jq .sha` and change both.
   `setup-gradle` stays on its v5 line: from v6 on, its default caching is a separately licensed component.
-- **A failed build or plugin-test job uploads its reports** as an artifact of the run.
+- **A failed build or nested-build job uploads its reports** as an artifact of the run.
 - **`Plugin [id: ...] was not found` on a hosted run is not always a missing plugin.** Gradle reports any failed
   request for a plugin's marker that way and hides the cause, a 403 or a dropped connection among them.
   `gradle.properties` makes Gradle retry the answers worth a retry for up to 30 seconds. If the message still comes,
@@ -170,7 +173,15 @@ for its tests alone: the module has no main source and no API reference.
 - The harness holds no expected value, so a test writes the ids, task names and versions out. A gating test that
   compares a value with this repository's files reads them through `repositoryDirectory` and `catalogVersion`. Both
   need the system property `buildframework.repository.dir`, which the module's script sets on `gatingTest` and on the
-  module's test task: `test`, or `jvmTest` in a Kotlin Multiplatform module such as `markers-core`.
+  module's test task: `test`, or `jvmTest` in a Kotlin Multiplatform module such as `markers-core`. `acceptance-tests`
+  also sets it on `e2eTest` and `nonfunctionalTest`.
+- A test reads what a build published or printed with the harness's readers: `CatalogToml` reads a catalog file in its
+  source or its generated form, `moduleDirectory`, `fileNames` and `withoutChecksums` list a module's files in a Maven
+  repository, `configurationCacheProblems` gives the configuration-cache problems of a build's output, and
+  `JarClasses.kotlinMetadataVersions` reads the Kotlin metadata version of each class of a jar.
+- `SampleProject.settings`, `singleProject` and `multiProject` take `dependencyResolutionStatements`, written inside
+  `dependencyResolutionManagement` after its repositories, for a sample that needs a statement there, such as a
+  version catalog taken from a repository.
 - `inMemoryProject` gives a component test a project with a Gradle user home of the test's own. It does not run in a
   module whose tests bind slf4j to logback, so the harness's test of it is in `build-base`.
 - A module whose tests depend on the harness compiles those tests at Kotlin API version 2.4 or lower: Gradle's own
@@ -189,6 +200,22 @@ for its tests alone: the module has no main source and no API reference.
   `LibrarySamples.CREATED` of `build-publishing` writes a file for each task it watches, and
   `LibrarySamples.createdTasks` reads them.
 
+## The acceptance tests
+
+`acceptance-tests` holds the framework's acceptance tests. It applies `buildframework.kotlin-jvm`,
+`buildframework.test-sets` and `buildframework.nested-build-tests`, declares the sets `gating`, `e2e` and
+`nonfunctional`, and is never published: it applies no publication convention, is not in the API reference and reads
+no signing key.
+
+- **Its nested-build sets take the framework as a library does.** `e2eTest` and `nonfunctionalTest` depend on
+  `publishAllPublicationsToTestRepository` of `build-base`, `build-jvm-library`, `build-publishing` and `build-catalog`,
+  by task path, and read the four `build/test-repo` folders as inputs, so a change to a publication runs them again.
+  Their tests read those files and give a sample build `PluginSource.Published` over the four repositories at the
+  build's version, which reaches them as the system property `buildframework.acceptance.version`.
+- **A new module of the framework line** is added to the script's list of four, `frameworkModules`, and to
+  `AcceptanceRepositories.MODULES`.
+- **Its gating tests** run on `check` and start no nested build.
+
 ## The catalogs
 
 `gradle/libs.versions.toml` is published: it is the source of the framework's version catalog, so it holds the versions
@@ -205,7 +232,8 @@ library, `markers-kotlin`, which reaches a consumer only as the dependency of th
 ## Commit scopes
 
 `build`, `ci` and `docs`, `build-base`, `build-catalog`, `build-jvm-library`, `build-publishing`, `markers-core`,
-`markers-core-commoncheck`, `test-harness` and `build-logic`, and the scopes the other modules add as they arrive.
+`markers-core-commoncheck`, `test-harness`, `acceptance-tests` and `build-logic`, and the scopes the other modules add
+as they arrive.
 
 ## Versioning
 

@@ -46,7 +46,7 @@ mavenPublishing {
 //endregion
 
 //region tests
-testSets { declare(TestSet.GATING, TestSet.DETERMINISTIC) }
+testSets { declare(TestSet.GATING) }
 
 // The harness puts Gradle's own Kotlin standard library, 2.4.0, beside this module's on the test classpath, so the
 // tests compile at API version 2.4, where every standard-library call exists in both.

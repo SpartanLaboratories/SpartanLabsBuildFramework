@@ -43,6 +43,11 @@ modules; this unit adds nothing to what a library sees beyond it.
   `buildframework.test-sets` and `buildframework.publication` and imports `gradle/libs.versions.toml` with the three
   plugins added; its test support (`CatalogToml`, `PublishedCatalog`, `FrameworkPlugins`); one deterministic test class
   and five gating classes ([`plan.md`](plan.md#6-file-by-file-changes) section 6). It has no main source.
+  > **Corrected 2026-12-23 (#12 as built):** the reader `CatalogToml` and its deterministic test are `test-harness`'s,
+  > and `PublishedCatalog` and `CatalogPluginsGatingTest` import the reader from there. The module declares the gating
+  > set alone, so `./gradlew build` runs its gating tests alone, and not the deterministic set that the last bullet of
+  > this section and the row for #5 in section 6 name. See
+  > [`../12-acceptance-tests/plan.md`](../12-acceptance-tests/plan.md#68-build-catalog), section 6.8.
 - **Changed in `build-logic/`:** `buildframework.publication` applies Dokka and its theme only where both
   `java-gradle-plugin` and the Kotlin JVM plugin are applied, in either order, so a catalog module that applies the
   Kotlin plugin for its tests gets none. `PublicationConventionComponentTest`, `ConventionsApplyGatingTest` and
@@ -157,9 +162,9 @@ it:
 
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
-| The catalog imported by its coordinates and its aliases applied in a library's `plugins {}` block, with Maven Central as the only other repository | [#12][i12] | The catalog under test as a library meets it |
-| The check of the framework's own files, with the catalog's `.toml`, POM and module metadata, and no jar for it | [#12][i12] | The framework line's files proved from the published form, the catalog's among them |
-| `CatalogToml` moved to `test-harness`, if the acceptance tests read the published catalog with it | [#12][i12] | One reader of the catalog's two forms |
+| The catalog imported by its coordinates and its aliases applied in a library's `plugins {}` block, with Maven Central as the only other repository | [#12][i12] | The catalog under test as a library meets it. **Closed** by [#12][i12]: its sample libraries import the catalog by its coordinates and apply the framework's plugins by alias ([`../12-acceptance-tests/plan.md`](../12-acceptance-tests/plan.md#54-the-library-that-applies-the-framework-by-alias), section 5.4) |
+| The check of the framework's own files, with the catalog's `.toml`, POM and module metadata, and no jar for it | [#12][i12] | The framework line's files proved from the published form, the catalog's among them. **Closed** by [#12][i12]: `PublishedCatalogEndToEndTest` ([`../12-acceptance-tests/plan.md`](../12-acceptance-tests/plan.md#53-the-frameworks-own-files), section 5.3) |
+| `CatalogToml` moved to `test-harness`, if the acceptance tests read the published catalog with it | [#12][i12] | One reader of the catalog's two forms. **Closed** by [#12][i12]: the reader is `test-harness`'s, and this module's tests import it (section 2) |
 | The catalog published at `1.0.0`, and the README's account of how a library applies the framework, built on this unit's section | [#14][i14] | A catalog a library can import, and the names it keeps from then on |
 | A publication for a Kotlin/JVM module that is not a Gradle plugin leaves out a module that applies `version-catalog` | [#39][i39] | One publication per module, and the catalog module kept without Dokka |
 
@@ -185,6 +190,9 @@ What the build leaves open. What the design leaves out on purpose is in the plan
   clash or not: Gradle writes every alias bare, so the two files' tables differ in that key, and the message shows the
   difference and names no line. This is read from the code, not tried. If the reader moves to `test-harness` (section
   7), the gap moves with it.
+  > **Corrected 2026-12-23 (#12 as built):** the reader has moved to `test-harness`, public and with its parsing
+  > unchanged, and the gap with it; its KDoc says both still. See
+  > [`../12-acceptance-tests/plan.md`](../12-acceptance-tests/plan.md#64-test-harness-main), section 6.4.
 - **A Gradle plugin module without the Kotlin JVM plugin has a javadoc jar that cannot be built.**
   `buildframework.publication` makes the javadoc jar of every module with `java-gradle-plugin` from the output of
   `dokkaGeneratePublicationHtml`, and applies Dokka only beside the Kotlin JVM plugin
