@@ -13,8 +13,8 @@
         "."
       ],
       "version": null,
-      "asIs": {"ref": "fix/issue-34-build-base-compile-scope", "sha": "c338af2", "date": "2026-12-23T18:48:40Z"},
-      "lastAmended": {"issue": 34, "sha": "c338af2"},
+      "asIs": {"ref": "fix/issue-36-publication-auto-release", "sha": "5b1b84b", "date": "2026-12-23T20:45:17Z"},
+      "lastAmended": {"issue": 36, "sha": "5b1b84b"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/",
@@ -48,7 +48,7 @@
       "c4": {
         "workspace.dsl": "repo.rb",
         "repository-build/workspace.dsl": "repo.rb"
-      }, "asIs": {"ref": "fix/issue-33-pom-scm-and-licence", "sha": "cb440fb", "date": "2026-12-23T17:18:46Z"}, "lastAmended": {"issue": 33, "sha": "cb440fb"}
+      }, "asIs": {"ref": "fix/issue-36-publication-auto-release", "sha": "5b1b84b", "date": "2026-12-23T20:45:17Z"}, "lastAmended": {"issue": 36, "sha": "5b1b84b"}
     },
     {
       "slug": "version-catalog",

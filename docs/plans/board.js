@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-23T19:16:58Z",
+  "generated": "2026-12-23T21:16:31Z",
   "asOf": "2026-12-23",
   "tree": {
     "ref": "main",
-    "sha": "c338af2"
+    "sha": "5b1b84b"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -4410,19 +4410,20 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 34,
       "title": "A library's own convention plugin cannot compile spartanBuild with the JVM library plugin alone",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-14",
       "parent": null,
       "waitsOn": [],
       "blocks": [],
       "board": "1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/dashboard.html",
       "folder": "1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/",
-      "branch": "fix/issue-34-build-base-compile-scope",
+      "branch": null,
       "system": "jvm-library-plugin",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-23T18:47:00Z",
-      "updated": "2026-12-23T19:15:00Z",
+      "step": "landed",
+      "detail": "Landed in PR #55.",
+      "since": "2026-12-23T19:52:06Z",
+      "updated": "2026-12-23T19:52:06Z",
       "qa": [
         {
           "pass": 1,
@@ -4442,15 +4443,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": 7,
-      "landed": null,
+      "landed": {
+        "pr": 55,
+        "merge": "9f108577f487159b7a8ff0530017f2c6815b8614",
+        "version": null,
+        "date": "2026-12-23"
+      },
       "reconciliation": {
         "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "JVM library plugin",
       "run": {
         "visits": [
@@ -4489,9 +4495,36 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-23T18:44:30Z",
             "to": "2026-12-23T18:47:00Z",
             "ms": 150000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-23T18:47:00Z",
+            "to": "2026-12-23T19:19:12Z",
+            "ms": 1932000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-23T19:19:12Z",
+            "to": "2026-12-23T19:19:51Z",
+            "ms": 39000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-23T19:19:51Z",
+            "to": "2026-12-23T19:51:22Z",
+            "ms": 1891000
           }
         ],
-        "activeMs": 1437000,
+        "activeMs": 5299000,
         "untimed": 1,
         "rows": 7,
         "asBuilt": {
@@ -4511,10 +4544,117 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-23T18:23:03Z",
-        "merged": null
+        "merged": "2026-12-23T19:51:22Z"
       },
       "group": "other",
       "order": 1
+    },
+    {
+      "issue": 36,
+      "title": "The framework's own publication can release on upload through a Gradle property",
+      "state": "OPEN",
+      "created": "2026-12-15",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": "1-jvm-build-framework/3-repository-build/36-publication-auto-release/dashboard.html",
+      "folder": "1-jvm-build-framework/3-repository-build/36-publication-auto-release/",
+      "branch": "fix/issue-36-publication-auto-release",
+      "system": "repository-build",
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-23T20:44:01Z",
+      "updated": "2026-12-23T21:16:19Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "approved",
+          "date": "2026-12-23",
+          "at": "2026-12-23T20:44:01Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          }
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": 3,
+      "landed": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "Repository build",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-23T20:29:49Z",
+            "to": "2026-12-23T20:36:58Z",
+            "ms": 429000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-23T20:36:58Z",
+            "to": "2026-12-23T20:37:54Z",
+            "ms": 56000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-23T20:37:54Z",
+            "to": "2026-12-23T20:40:30Z",
+            "ms": 156000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 50,
+            "from": "2026-12-23T20:40:30Z",
+            "to": "2026-12-23T20:44:01Z",
+            "ms": 211000
+          }
+        ],
+        "activeMs": 852000,
+        "untimed": 1,
+        "rows": 5,
+        "asBuilt": {
+          "as-planned": 4,
+          "pending": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "approved",
+            "at": "2026-12-23T20:44:01Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-23T20:29:49Z",
+        "merged": null
+      },
+      "group": "other",
+      "order": 2
     },
     {
       "issue": 40,
@@ -4651,7 +4791,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "merged": "2026-12-20T20:44:14Z"
       },
       "group": "other",
-      "order": 2
+      "order": 3
     },
     {
       "issue": 42,
@@ -4803,7 +4943,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "merged": "2026-12-20T18:16:29Z"
       },
       "group": "other",
-      "order": 3
+      "order": 4
     }
   ],
   "roadmap": [
@@ -4889,6 +5029,20 @@ window.dashboardLive&&window.dashboardLive("board",
   ],
   "unscheduled": [
     {
+      "issue": 57,
+      "title": "The framework's own build does not refuse a release of one module beside an upload of another",
+      "labels": [],
+      "created": "2026-12-23",
+      "system": "repository-build"
+    },
+    {
+      "issue": 56,
+      "title": "The publication convention gives a Gradle plugin module without Kotlin a javadoc jar of a Dokka task it never registers",
+      "labels": [],
+      "created": "2026-12-23",
+      "system": "repository-build"
+    },
+    {
       "issue": 46,
       "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
       "labels": [],
@@ -4929,13 +5083,6 @@ window.dashboardLive&&window.dashboardLive("board",
       "labels": [],
       "created": "2026-12-15",
       "system": "base-plugin"
-    },
-    {
-      "issue": 34,
-      "title": "A library's own convention plugin cannot compile spartanBuild with the JVM library plugin alone",
-      "labels": [],
-      "created": "2026-12-14",
-      "system": "jvm-library-plugin"
     },
     {
       "issue": 29,

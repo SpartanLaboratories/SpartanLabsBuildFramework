@@ -8,7 +8,7 @@
   "title": "Build base compile scope",
   "issueTitle": "A library's own convention plugin cannot compile spartanBuild with the JVM library plugin alone",
   "function": "The JVM library plugin takes `build-base` as `implementation`, so its published POM names it in runtime scope. A library that keeps its conventions in a build logic of its own compiles them against what the plugin's marker hands on in compile scope, and the settings `spartanBuild` are types of `build-base`: a convention with this plugin's marker alone fails on `spartanBuild { javaFloor = 17 }` with \"Unresolved reference 'javaFloor'\". Nothing is published yet, and the scopes freeze with the first release (#14). The fix the issue proposes: `api(project(\":build-base\"))` in `build-jvm-library`, as the publishing plugin has it, with the gating test that names the scope amended to match.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-23T18:23:03Z",
   "parent": null,
   "fixOf": {
@@ -22,7 +22,553 @@
     "sha": "f2e141085277e855d212492a627995d07359c678",
     "date": "2026-12-23"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "9f108577f487159b7a8ff0530017f2c6815b8614",
+    "merge": "9f108577f487159b7a8ff0530017f2c6815b8614",
+    "pr": 55,
+    "date": "2026-12-23",
+    "at": "2026-12-23T19:51:22Z",
+    "footprint": {
+      "computed": {
+        "base": "f2e1410",
+        "merge": "9f10857",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 34,
+        "add": 13626,
+        "del": 745,
+        "byKind": {
+          "tests": {
+            "files": 5,
+            "add": 167,
+            "del": 37
+          },
+          "build": {
+            "files": 1,
+            "add": 2,
+            "del": 1
+          },
+          "documents": {
+            "files": 7,
+            "add": 218,
+            "del": 3
+          },
+          "boards": {
+            "files": 21,
+            "add": 13239,
+            "del": 704
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 26,
+          "add": 13451,
+          "del": 707,
+          "kinds": {
+            "documents": 215,
+            "boards": 13943
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 14,
+              "add": 13343,
+              "del": 606,
+              "kinds": {
+                "documents": 215,
+                "boards": 13734
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 11,
+                  "add": 12863,
+                  "del": 531,
+                  "kinds": {
+                    "documents": 215,
+                    "boards": 13179
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/",
+                      "files": 6,
+                      "add": 10279,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 208,
+                        "boards": 10071
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/3-repository-build/",
+                      "files": 3,
+                      "add": 2580,
+                      "del": 528,
+                      "kinds": {
+                        "boards": 3108
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/",
+                      "files": 1,
+                      "add": 3,
+                      "del": 2,
+                      "kinds": {
+                        "documents": 5
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/",
+                      "files": 1,
+                      "add": 1,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 2
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 12,
+              "add": 108,
+              "del": 101,
+              "kinds": {
+                "boards": 209
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/acceptance-tests/",
+                  "files": 3,
+                  "add": 35,
+                  "del": 32,
+                  "kinds": {
+                    "boards": 67
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/jvm-library-plugin/",
+                  "files": 3,
+                  "add": 25,
+                  "del": 24,
+                  "kinds": {
+                    "boards": 49
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/project-site/",
+                  "files": 1,
+                  "add": 3,
+                  "del": 3,
+                  "kinds": {
+                    "boards": 6
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/repository-build/",
+                  "files": 1,
+                  "add": 2,
+                  "del": 3,
+                  "kinds": {
+                    "boards": 5
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "acceptance-tests/",
+          "files": 4,
+          "add": 164,
+          "del": 35,
+          "kinds": {
+            "tests": 199
+          },
+          "system": "acceptance-tests",
+          "children": [
+            {
+              "path": "acceptance-tests/src/",
+              "files": 4,
+              "add": 164,
+              "del": 35,
+              "kinds": {
+                "tests": 199
+              },
+              "system": "acceptance-tests",
+              "children": [
+                {
+                  "path": "acceptance-tests/src/test/",
+                  "files": 4,
+                  "add": 164,
+                  "del": 35,
+                  "kinds": {
+                    "tests": 199
+                  },
+                  "system": "acceptance-tests",
+                  "children": [
+                    {
+                      "path": "acceptance-tests/src/test/kotlin/",
+                      "files": 4,
+                      "add": 164,
+                      "del": 35,
+                      "kinds": {
+                        "tests": 199
+                      },
+                      "system": "acceptance-tests"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-jvm-library/",
+          "files": 2,
+          "add": 5,
+          "del": 3,
+          "kinds": {
+            "tests": 5,
+            "build": 3
+          },
+          "system": "jvm-library-plugin",
+          "children": [
+            {
+              "path": "build-jvm-library/src/",
+              "files": 1,
+              "add": 3,
+              "del": 2,
+              "kinds": {
+                "tests": 5
+              },
+              "system": "jvm-library-plugin",
+              "children": [
+                {
+                  "path": "build-jvm-library/src/test/",
+                  "files": 1,
+                  "add": 3,
+                  "del": 2,
+                  "kinds": {
+                    "tests": 5
+                  },
+                  "system": "jvm-library-plugin",
+                  "children": [
+                    {
+                      "path": "build-jvm-library/src/test/kotlin/",
+                      "files": 1,
+                      "add": 3,
+                      "del": 2,
+                      "kinds": {
+                        "tests": 5
+                      },
+                      "system": "jvm-library-plugin"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/dashboard.html",
+          "add": 7126,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/plan.js",
+          "add": 1474,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/plan.json",
+          "add": 1471,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/dashboard.html",
+          "add": 860,
+          "del": 176,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/plan.js",
+          "add": 860,
+          "del": 176,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/plan.json",
+          "add": 860,
+          "del": 176,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 160,
+          "del": 25,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 160,
+          "del": 25,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 160,
+          "del": 25,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/plan.md",
+          "add": 145,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/JvmLibraryConventionEndToEndTest.kt",
+          "add": 95,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/final-implementation.md",
+          "add": 59,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 29,
+          "del": 27,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/support/acceptance/BuildLogic.kt",
+          "add": 55,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "docs/dashboards/acceptance-tests/index.html",
+          "add": 26,
+          "del": 24,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/LibraryConventionEndToEndTest.kt",
+          "add": 6,
+          "del": 27,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/index.html",
+          "add": 17,
+          "del": 16,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/PluginModuleFilesEndToEndTest.kt",
+          "add": 8,
+          "del": 8,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "docs/dashboards/acceptance-tests/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 6,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/project-site/index.html",
+          "add": 3,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/gating/build/jvm/PublishedPluginGatingTest.kt",
+          "add": 3,
+          "del": 2,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "docs/dashboards/acceptance-tests/workspace.dsl",
+          "add": 3,
+          "del": 2,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-build/index.html",
+          "add": 2,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/consequences.md",
+          "add": 3,
+          "del": 2,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "README.md",
+          "add": 4,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/workspace.dsl",
+          "add": 2,
+          "del": 2,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 2,
+          "del": 2,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/consequences.md",
+          "add": 4,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-jvm-library/build.gradle.kts",
+          "add": 2,
+          "del": 1,
+          "bin": false,
+          "kind": "build",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 2,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/consequences.md",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "jvm-library-plugin",
@@ -34,10 +580,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-23T18:47:00Z",
-    "updated": "2026-12-23T19:17:40Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-23T19:52:06Z",
+    "updated": "2026-12-23T19:52:06Z",
+    "detail": "Landed in PR #55.",
     "steps": [
       "sizing",
       "plan",
@@ -50,9 +596,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -86,9 +630,8 @@
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-23T19:17:40Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-23T19:52:06Z"
     },
     "history": {
       "sizing": [
@@ -201,6 +744,101 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-23T18:47:00Z",
+          "ended": "2026-12-23T19:19:12Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-23T19:17:40Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-23T18:47:00Z",
+                "finished": "2026-12-23T18:52:00Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-23T18:52:00Z",
+                "finished": "2026-12-23T19:04:05Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "started": "2026-12-23T19:04:05Z",
+                "finished": "2026-12-23T19:05:00Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile the plan",
+                "state": "done",
+                "started": "2026-12-23T19:05:00Z",
+                "finished": "2026-12-23T19:10:00Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-23T19:10:00Z",
+                "finished": "2026-12-23T19:09:15Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-23T19:09:15Z",
+                "finished": "2026-12-23T19:14:16Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-23T19:14:16Z",
+                "finished": "2026-12-23T19:17:40Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-23T19:19:12Z",
+          "ended": "2026-12-23T19:19:51Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-23T19:19:12Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-23T19:19:51Z",
+          "ended": "2026-12-23T19:52:06Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-23T19:19:51Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
+        }
       ]
     },
     "next": null,
@@ -305,6 +943,13 @@
       "date": "2026-12-23",
       "ref": "plan.md",
       "note": "A bug fix in one system, the JVM library plugin, test first: the new convention test and the changed assertions, then the build script, the README and the changelog. No version moves, since every build is `1.0.0-SNAPSHOT`."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-23",
+      "ref": "PR #55",
+      "note": "merged as 9f10857"
     }
   ],
   "trail": [
@@ -383,6 +1028,22 @@
       "date": "2026-12-23",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Landed in PR #55, merge 9f10857",
+      "ref": "PR #55"
     }
   ],
   "rows": [
@@ -403,36 +1064,6 @@
         ],
         "source": "#34",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/34"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "build-jvm-library/build.gradle.kts"
-        ],
-        "statements": [
-          {
-            "text": "Declared `build-base` as `api`, with a line comment that says what the scope is for. The POM now names it in `compile`, and the module metadata names it on the API variant and on the runtime one.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
-              "hash": "a38c0ae7a654"
-            }
-          },
-          {
-            "text": "Left both plugins' markers as `implementation`. The POM names them in `runtime`, and the API variant holds neither.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
-              "hash": "a38c0ae7a654"
-            }
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -511,7 +1142,37 @@
           "summary": "The markers of the Kotlin JVM plugin and of the validator go into compile scope as well, so a convention compiles `kotlin { }` and `apiValidation { }` too.",
           "source": "plan.md §5"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "build-jvm-library/build.gradle.kts"
+        ],
+        "statements": [
+          {
+            "text": "Declared `build-base` as `api`, with a line comment that says what the scope is for. The POM now names it in `compile`, and the module metadata names it on the API variant and on the runtime one.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
+              "hash": "a38c0ae7a654"
+            }
+          },
+          {
+            "text": "Left both plugins' markers as `implementation`. The POM names them in `runtime`, and the API variant holds neither.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
+              "hash": "a38c0ae7a654"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "pom-scope-test",
@@ -528,45 +1189,6 @@
         ],
         "source": "#34",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/34"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "files": [
-          "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/gating/build/jvm/PublishedPluginGatingTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "Changed the scope the test expects for `build-base` from `runtime` to `compile`. The test failed before the fix, since the POM named `build-base` in runtime scope.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
-              "hash": "a38c0ae7a654"
-            }
-          },
-          {
-            "text": "Wrote into the class KDoc that `build-base` is in compile scope, so that a convention plugin of a library's own build compiles `spartanBuild { }` against its types.",
-            "state": "amended",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
-              "hash": "a38c0ae7a654"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The class KDoc names the compile scope and what it is for in the words of the comment on the dependency.",
-            "why": "The plan took the words from the publishing plugin's test. These name the scope the test holds.",
-            "when": "Document step, after Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#changed-the-published-scope"
-          }
-        ]
       },
       "options": [
         {
@@ -620,6 +1242,45 @@
         "risks": [],
         "source": "plan.md §4",
         "link": "plan.md#changed-the-published-scope"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/gating/build/jvm/PublishedPluginGatingTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "Changed the scope the test expects for `build-base` from `runtime` to `compile`. The test failed before the fix, since the POM named `build-base` in runtime scope.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
+              "hash": "a38c0ae7a654"
+            }
+          },
+          {
+            "text": "Wrote into the class KDoc that `build-base` is in compile scope, so that a convention plugin of a library's own build compiles `spartanBuild { }` against its types.",
+            "state": "amended",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
+              "hash": "a38c0ae7a654"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The class KDoc names the compile scope and what it is for in the words of the comment on the dependency.",
+            "why": "The plan took the words from the publishing plugin's test. These name the scope the test holds.",
+            "when": "Document step, after Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#changed-the-published-scope"
+          }
+        ]
       }
     },
     {
@@ -637,72 +1298,6 @@
         ],
         "source": "#12, consequences §7",
         "link": "../../12-acceptance-tests/consequences.md"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "files": [
-          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/JvmLibraryConventionEndToEndTest.kt",
-          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/LibraryConventionEndToEndTest.kt",
-          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/support/acceptance/BuildLogic.kt"
-        ],
-        "statements": [
-          {
-            "text": "Added `JvmLibraryConventionEndToEndTest`, whose included build depends on the JVM library plugin's marker alone. Before the fix its nested build stopped at \"Unresolved reference 'javaFloor'\". Its Kotlin strings are marked as Kotlin for the editor.",
-            "state": "amended",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
-              "hash": "a38c0ae7a654"
-            }
-          },
-          {
-            "text": "Wrote its one test, which reads the class files in the module's jar and expects Java 17 (major version 61) alone. The convention sets that floor, and the default is 11. A line comment says how 61 follows from the release.",
-            "state": "amended",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
-              "hash": "a38c0ae7a654"
-            }
-          },
-          {
-            "text": "Moved the included build's settings and `kotlin-dsl` script into `withBuildLogic` in `BuildLogic.kt`, which takes the plugin's id and the convention. `LibraryConventionEndToEndTest` now calls it and tests what it tested before, with its Kotlin strings marked for the editor too.",
-            "state": "amended",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
-              "hash": "a38c0ae7a654"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "Both convention tests mark their Kotlin strings as Kotlin for the editor.",
-            "why": "The plan does not name these comments. What the tests do is the same.",
-            "when": "Document step, after Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#4-regression-test"
-          },
-          {
-            "what": "`JAVA_17_MAJOR`, here and in `PluginModuleFilesEndToEndTest`, has a line comment on how the class-file major version follows from the Java release.",
-            "why": "The plan does not name these comments. What the tests do is the same.",
-            "when": "Document step, after Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#4-regression-test"
-          },
-          {
-            "what": "The end-to-end set ran for the three classes of this change, 17 tests, not whole.",
-            "why": "No other class of the set reads the scope the change moves. CI runs the whole set on a pull request to `main`.",
-            "when": "Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#run"
-          }
-        ]
       },
       "options": [
         {
@@ -778,6 +1373,72 @@
         ],
         "source": "plan.md §4, §5",
         "link": "plan.md#new-a-convention-with-the-jvm-library-plugins-marker-alone"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/JvmLibraryConventionEndToEndTest.kt",
+          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/LibraryConventionEndToEndTest.kt",
+          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/support/acceptance/BuildLogic.kt"
+        ],
+        "statements": [
+          {
+            "text": "Added `JvmLibraryConventionEndToEndTest`, whose included build depends on the JVM library plugin's marker alone. Before the fix its nested build stopped at \"Unresolved reference 'javaFloor'\". Its Kotlin strings are marked as Kotlin for the editor.",
+            "state": "amended",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
+              "hash": "a38c0ae7a654"
+            }
+          },
+          {
+            "text": "Wrote its one test, which reads the class files in the module's jar and expects Java 17 (major version 61) alone. The convention sets that floor, and the default is 11. A line comment says how 61 follows from the release.",
+            "state": "amended",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
+              "hash": "a38c0ae7a654"
+            }
+          },
+          {
+            "text": "Moved the included build's settings and `kotlin-dsl` script into `withBuildLogic` in `BuildLogic.kt`, which takes the plugin's id and the convention. `LibraryConventionEndToEndTest` now calls it and tests what it tested before, with its Kotlin strings marked for the editor too.",
+            "state": "amended",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
+              "hash": "a38c0ae7a654"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "Both convention tests mark their Kotlin strings as Kotlin for the editor.",
+            "why": "The plan does not name these comments. What the tests do is the same.",
+            "when": "Document step, after Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#4-regression-test"
+          },
+          {
+            "what": "`JAVA_17_MAJOR`, here and in `PluginModuleFilesEndToEndTest`, has a line comment on how the class-file major version follows from the Java release.",
+            "why": "The plan does not name these comments. What the tests do is the same.",
+            "when": "Document step, after Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#4-regression-test"
+          },
+          {
+            "what": "The end-to-end set ran for the three classes of this change, 17 tests, not whole.",
+            "why": "No other class of the set reads the scope the change moves. CI runs the whole set on a pull request to `main`.",
+            "when": "Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#run"
+          }
+        ]
       }
     },
     {
@@ -796,36 +1457,6 @@
         ],
         "source": "#12, consequences §5",
         "link": "../../12-acceptance-tests/consequences.md"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/PluginModuleFilesEndToEndTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "Replaced the two open assertions with one that expects `build-base` on the API variant and on the runtime one. It failed before the fix, since the API variant left `build-base` out.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
-              "hash": "a38c0ae7a654"
-            }
-          },
-          {
-            "text": "Stated the scope of `build-base` as `compile`, and removed the mapping that dropped it. The assertion failed before the fix, on the runtime scope. The two comments on the open scope went as well.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
-              "hash": "a38c0ae7a654"
-            }
-          }
-        ]
       },
       "options": [
         {
@@ -880,6 +1511,36 @@
         "risks": [],
         "source": "plan.md §4",
         "link": "plan.md#changed-the-published-scope"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/PluginModuleFilesEndToEndTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "Replaced the two open assertions with one that expects `build-base` on the API variant and on the runtime one. It failed before the fix, since the API variant left `build-base` out.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
+              "hash": "a38c0ae7a654"
+            }
+          },
+          {
+            "text": "Stated the scope of `build-base` as `compile`, and removed the mapping that dropped it. The assertion failed before the fix, on the runtime scope. The two comments on the open scope went as well.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
+              "hash": "a38c0ae7a654"
+            }
+          }
+        ]
       }
     },
     {
@@ -896,25 +1557,6 @@
         ],
         "source": "#34",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/34"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "CHANGELOG.md"
-        ],
-        "statements": [
-          {
-            "text": "Added the entry under `### Fixed` of `## [Unreleased]`: `build-base` in compile scope, and a convention that compiles `spartanBuild { }` with this plugin's marker as its one dependency. It names #34.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
-              "hash": "a38c0ae7a654"
-            }
-          }
-        ]
       },
       "options": [
         {
@@ -956,6 +1598,25 @@
         "risks": [],
         "source": "plan.md §3, §6",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "CHANGELOG.md"
+        ],
+        "statements": [
+          {
+            "text": "Added the entry under `### Fixed` of `## [Unreleased]`: `build-base` in compile scope, and a convention that compiles `spartanBuild { }` with this plugin's marker as its one dependency. It names #34.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
+              "hash": "a38c0ae7a654"
+            }
+          }
+        ]
       }
     },
     {
@@ -973,36 +1634,6 @@
         ],
         "source": "#34",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/34"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "README.md"
-        ],
-        "statements": [
-          {
-            "text": "Added a bullet on a convention of the library's own before **One framework version**, with the form of the marker's coordinates. With that marker as a dependency the convention compiles `spartanBuild { }`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
-              "hash": "a38c0ae7a654"
-            }
-          },
-          {
-            "text": "Named in the same bullet the Kotlin JVM plugin's marker for `kotlin { }` and the validator's for `apiValidation { }`, each at the version this plugin brings.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
-              "hash": "a38c0ae7a654"
-            }
-          }
-        ]
       },
       "options": [
         {
@@ -1054,6 +1685,36 @@
         "risks": [],
         "source": "plan.md §3, §5",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "README.md"
+        ],
+        "statements": [
+          {
+            "text": "Added a bullet on a convention of the library's own before **One framework version**, with the form of the marker's coordinates. With that marker as a dependency the convention compiles `spartanBuild { }`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
+              "hash": "a38c0ae7a654"
+            }
+          },
+          {
+            "text": "Named in the same bullet the Kotlin JVM plugin's marker for `kotlin { }` and the validator's for `apiValidation { }`, each at the version this plugin brings.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The dependency (section 3). `build-jvm-library/build.gradle.kts` declares `api(project(\":build-base\"))`, under a line comment that says why. The two carried plugin markers are `implementation`, as before. · What the module publishes (section 1). Its POM names `build-base` in compile scope and the two markers in runtime scope. Its module metadata names `build-base` on `apiElements`, and all three on `runtimeElements`. · The new test (section 4). `JvmLibraryConventionEndToEndTest` builds a module that applies a convention of the library's own and no other plugin. The JVM library plugin's marker …",
+              "hash": "a38c0ae7a654"
+            }
+          }
+        ]
       }
     },
     {
@@ -1072,38 +1733,6 @@
         ],
         "source": "#7, consequences §1",
         "link": "../consequences.md"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/consequences.md",
-          "docs/plans/1-jvm-build-framework/8-publishing-plugin/consequences.md",
-          "docs/plans/1-jvm-build-framework/12-acceptance-tests/consequences.md"
-        ],
-        "statements": [
-          {
-            "text": "Added a note dated 2026-12-23 to the JVM library plugin's record, under its three dependencies: `build-base` is in compile scope and on the API variant, and the two markers stay in runtime scope.",
-            "state": "as-planned",
-            "ref": "../consequences.md#1-published-artifacts",
-            "excerpt": {
-              "ref": "../consequences.md#1-published-artifacts",
-              "heading": "1. Published artifacts",
-              "paragraph": "`build-jvm-library` is the framework's second published module. This unit publishes nothing: both version lines stay at `1.0.0-SNAPSHOT`, and the first release is [#14][i14]'s. That release takes from here:",
-              "hash": "846d3d5067d3"
-            }
-          },
-          {
-            "text": "Marked the follow-up closed by #34 in both records, and with it the publishing plugin's sentence that `build-jvm-library` does not take `build-base` as `api` yet. Each mark links this fix's as-built record.",
-            "state": "as-planned",
-            "ref": "../../8-publishing-plugin/consequences.md#7-follow-ups-this-unit-leaves",
-            "excerpt": {
-              "ref": "../../8-publishing-plugin/consequences.md#7-follow-ups-this-unit-leaves",
-              "heading": "7. Follow-ups this unit leaves",
-              "paragraph": "The other follow-ups of `plan.md` section 13 are the skip of a library's test-fixtures variants (section 5), and two that this unit carries on, R-30's sentence and the plugin-test job's time (section 6).",
-              "hash": "6a905cfb38d1"
-            }
-          }
-        ]
       },
       "options": [
         {
@@ -1157,6 +1786,38 @@
         "risks": [],
         "source": "plan.md §3",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/consequences.md",
+          "docs/plans/1-jvm-build-framework/8-publishing-plugin/consequences.md",
+          "docs/plans/1-jvm-build-framework/12-acceptance-tests/consequences.md"
+        ],
+        "statements": [
+          {
+            "text": "Added a note dated 2026-12-23 to the JVM library plugin's record, under its three dependencies: `build-base` is in compile scope and on the API variant, and the two markers stay in runtime scope.",
+            "state": "as-planned",
+            "ref": "../consequences.md#1-published-artifacts",
+            "excerpt": {
+              "ref": "../consequences.md#1-published-artifacts",
+              "heading": "1. Published artifacts",
+              "paragraph": "`build-jvm-library` is the framework's second published module. This unit publishes nothing: both version lines stay at `1.0.0-SNAPSHOT`, and the first release is [#14][i14]'s. That release takes from here:",
+              "hash": "846d3d5067d3"
+            }
+          },
+          {
+            "text": "Marked the follow-up closed by #34 in both records, and with it the publishing plugin's sentence that `build-jvm-library` does not take `build-base` as `api` yet. Each mark links this fix's as-built record.",
+            "state": "as-planned",
+            "ref": "../../8-publishing-plugin/consequences.md#7-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "../../8-publishing-plugin/consequences.md#7-follow-ups-this-unit-leaves",
+              "heading": "7. Follow-ups this unit leaves",
+              "paragraph": "The other follow-ups of `plan.md` section 13 are the skip of a library's test-fixtures variants (section 5), and two that this unit carries on, R-30's sentence and the plugin-test job's time (section 6).",
+              "hash": "6a905cfb38d1"
+            }
+          }
+        ]
       }
     }
   ],
@@ -1224,7 +1885,116 @@
     "conversion": [],
     "changes": [],
     "source": "final-implementation.md; plan.md §1, §2, §5",
-    "link": "final-implementation.md#as-built"
+    "link": "final-implementation.md#as-built",
+    "dump": {
+      "computed": {
+        "base": "f2e1410",
+        "merge": "9f10857",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": false,
+          "before": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "after": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "markers-core/api/markers-core.api",
+          "module": "markers-core",
+          "changed": false,
+          "before": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "after": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-23T18:47:00Z",
