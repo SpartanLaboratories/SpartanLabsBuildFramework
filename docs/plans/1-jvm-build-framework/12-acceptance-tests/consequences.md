@@ -49,11 +49,10 @@ not published.
   among them, the test-harness section, a section for the module and the commit scopes) and the root `CHANGELOG.md`
   (one `### Added` entry under `## [Unreleased]`) ([`plan.md`](plan.md#8-documentation-impact) section 8).
   `markers-core/CHANGELOG.md` is unchanged.
-- **Contingent on the first hosted run:** if the plugin-test job of the pull request's first run takes 15 minutes or
-  more, `.github/workflows/ci.yml`, `WorkflowsGatingTest` and `CONTRIBUTING.md`'s CI table take the split of
-  [`plan.md`](plan.md#59-assumption-a9-and-the-split) section 5.9 before the merge: one job per nested-build set and an
-  aggregating job that keeps the required check's name, `Plugin tests (TestKit)`. Otherwise the workflow is unchanged
-  (section 9).
+- **The CI job is split:** the plugin-test job took 19 min 51 s on the pull request's first run, so
+  `.github/workflows/ci.yml`, `WorkflowsGatingTest` and `CONTRIBUTING.md`'s CI table have the split of
+  [`plan.md`](plan.md#59-assumption-a9-and-the-split) section 5.9: one job per nested-build set and an aggregating job
+  that keeps the required check's name, `Plugin tests (TestKit)`.
 - **Not changed:** the code of the four framework-line modules and of `markers-core`, every convention and task type of
   `build-logic`, `gradle/libs.versions.toml`, `gradle/build.versions.toml`, `gradle.properties` and the root API
   reference's members.
@@ -174,7 +173,7 @@ this unit is built ([`plan.md`](plan.md#22-what-the-landed-units-hand-this-one) 
 | #3, [section 4](../3-repository-build/consequences.md#4-sibling-units): the framework modules' `test` repositories, each emptied before a publication, and a test publication unsigned at every version | Met: the module's two sets depend on each framework-line module's `publishAllPublicationsToTestRepository`, which `deleteTestRepository` runs before, and read the four folders; the tests of the framework's own files find no `.asc` ([`plan.md`](plan.md#51-the-module-and-what-reaches-its-tests) sections 5.1 and 5.3) |
 | #4, [section 4](../4-test-harness/consequences.md#4-sibling-units): `PluginSource.Published` over each framework module's `build/test-repo`, under the group `io.github.spartanlaboratories`; `ThrowawayPgpKey.generate` and `withGradleProperty` for a publication at a release version | Met: every nested build of the module that applies the framework takes it from four `FileRepository` values under that group (section 5.1); the key signs the sample library's release, written into its `gradle.properties` ([`plan.md`](plan.md#56-the-library-published-signed-and-resolved) section 5.6) |
 | #4, follow-up ([section 7](../4-test-harness/consequences.md#7-follow-ups-this-unit-leaves)): the consumer tests and the publication's wiring into `PluginSource.Published` | Met: the library that applies the framework and the consumer that resolves its release, over the wiring of section 5.1. The signing part of the row stays closed by [#11][i11] |
-| #5, [section 4](../5-ci/consequences.md#4-sibling-units) and follow-up ([section 7](../5-ci/consequences.md#7-follow-ups-this-unit-leaves)): A9 measured with every module's sets, and the job split by test set at 15 minutes or more, with the patch made by hand where a later unit changed one of its files | Met on the work machine: the measurement from an empty TestKit home ([`final-implementation.md`](final-implementation.md#verification)), and the patch adapted to the three files as they are now and checked against them ([`plan.md`](plan.md#59-assumption-a9-and-the-split) section 5.9). The job's time on the pull request's first run settles A9 before the merge (sections 7 and 9) |
+| #5, [section 4](../5-ci/consequences.md#4-sibling-units) and follow-up ([section 7](../5-ci/consequences.md#7-follow-ups-this-unit-leaves)): A9 measured with every module's sets, and the job split by test set at 15 minutes or more, with the patch made by hand where a later unit changed one of its files | Met on the work machine: the measurement from an empty TestKit home ([`final-implementation.md`](final-implementation.md#verification)), and the patch adapted to the three files as they are now and checked against them ([`plan.md`](plan.md#59-assumption-a9-and-the-split) section 5.9). The job took 19 min 51 s on the pull request's first run, so it is split by test set (section 9) |
 | #5, known gap ([section 8](../5-ci/consequences.md#8-known-gaps)): no test watches the plugin-test job's time | Holds: the time is measured once here and read on the pull request's first run; no test watches it later |
 | #6, section 4 and follow-up ([section 7](../6-base-plugin/consequences.md#7-follow-ups-this-unit-leaves)): the base plugin from a file repository (its B1), and a library of two modules with its root lines and without them | Met: `BasePluginEndToEndTest`, two modules with the Kotlin plugin and the base plugin by alias, `check` with an empty root script and with both plugins `apply false` ([`plan.md`](plan.md#57-root-scripts-and-the-builds-around-them) section 5.7) |
 | #6, known gap ([section 8](../6-base-plugin/consequences.md#8-known-gaps)): a root script that names the base plugin and not the Kotlin plugin fails with detekt's message | Under test as it is: case k fails, and the test asserts the failure and the absence of the framework's two refusal texts, not detekt's wording. The gap stays #6's |
@@ -193,7 +192,6 @@ this unit is built ([`plan.md`](plan.md#22-what-the-landed-units-hand-this-one) 
 
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
-| A9 settled on a hosted runner: the plugin-test job's time with every module's sets (section 9) | The pull request's first run, before the merge | The job's time and the outcome of A9, and the split of [`plan.md`](plan.md#59-assumption-a9-and-the-split) section 5.9 where the job takes 15 minutes or more |
 | The README's account of how a library applies the framework, with the test in this module's `e2e` set that compiles each of its snippets | [#14][i14] | A README whose every snippet builds against the published framework |
 | Central's validation of the framework's own artifacts, signed, the three markers and the catalog among them | [#14][i14], at the first upload | A11 settled beyond what a file repository shows |
 | The pass case of the umbrella checks, over an umbrella module that folds others in | [#17][i17] | The two checks shown passing on the construction a library uses |
@@ -230,11 +228,10 @@ What the build leaves open. What the design leaves out on purpose is in the plan
 ## 9. The plan's assumptions
 
 The sixteen assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and their outcome. Assumption 13 is a
-follow-up (section 7): the pull request's first run on a hosted runner settles it before the merge. That run is later
-than this file, so this file does not say how it came out: the run's link, the plugin-test job's time and the outcome of
-A9 are in the resolution comment of [#12][i12]. Where the job takes 15 minutes or more, the split of
-[`plan.md`](plan.md#59-assumption-a9-and-the-split) section 5.9 is made on the same branch, and the job's time and the
-split are recorded in [`final-implementation.md`](final-implementation.md).
+false: the plugin-test job took 19 min 51 s on the pull request's first run on a hosted runner, so the split of
+[`plan.md`](plan.md#59-assumption-a9-and-the-split) section 5.9 is made
+([`final-implementation.md`](final-implementation.md#verification)). The split jobs' times are in the resolution comment
+of [#12][i12].
 
 | Assumption | Outcome |
 |---|---|
@@ -250,7 +247,7 @@ split are recorded in [`final-implementation.md`](final-implementation.md).
 | 10: the Kotlin plugin 2.2.0 comes once into the shared TestKit home, where the markers' end-to-end test already takes it | Holds: the markers' consumers and cases g and l take it, and the home holds it beside 2.4.0 and 2.5.0 |
 | 11: `strictPins` accepts the standard library that the library declares `strictly` at the Kotlin plugin's version | Holds: `LibraryConventionsEndToEndTest`, `a pin at another version fails the release-metadata check, which passes at the library's own` |
 | 12: the root `build/dokka/html/index.html` exists after the aggregate renders | Holds: `RootScriptsEndToEndTest`, case d, reads it and both modules' pages |
-| 13: the work machine's time for the three sets from an empty TestKit home stands for the hosted job's | Settled by the pull request's first run (above). On the work machine the sets take 12 min 52 s from an empty home ([`final-implementation.md`](final-implementation.md#verification)) |
+| 13: the work machine's time for the three sets from an empty TestKit home stands for the hosted job's | False: 19 min 51 s on the pull request's first run (above). On the work machine the sets take 12 min 52 s from an empty home ([`final-implementation.md`](final-implementation.md#verification)) |
 | 14: one JVM, Gradle 9.7.1 and the JDK 21 toolchain on the work machine | Holds for every run here, and no sample sets a `javaToolchain` |
 | 15: a file repository serves a made `build-base`, a jar and a POM, as its POM describes it | Holds: in `FrameworkVersionsEndToEndTest`, the JVM library plugin fails on the made, newer `build-base`, naming both versions |
 | 16: the Dokka page `build/dokka/html/index.html` carries the footer the library sets | Holds: `LibraryConventionEndToEndTest` and `LibraryConventionsEndToEndTest` read the footer there |
