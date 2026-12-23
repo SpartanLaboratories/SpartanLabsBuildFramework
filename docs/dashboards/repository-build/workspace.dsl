@@ -1,5 +1,5 @@
 // repository-build — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework fix/issue-33-pom-scm-and-licence cb440fb (2026-12-23). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework fix/issue-36-publication-auto-release 5b1b84b (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -18,7 +18,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 sets = component "buildframework.test-sets" "The extension testSets: one task for each declared test set, and JUnit 5 with kotlin.test on every test task." "convention plugin" "Public"
                 nested = component "buildframework.nested-build-tests" "Gives the three tasks that start nested builds the build's one lock, their directories and a 30-minute timeout." "convention plugin" "Public"
                 line = component "buildframework.markers-line" "Sets a module's version to markersVersion, the markers' own version line, before its publication is configured." "convention plugin" "Public"
-                publication = component "buildframework.publication" "Publishes a module to Maven Central, signed, with the organization's POM and its API reference as the javadoc jar, and to a file repository the tests read." "convention plugin" "Public"
+                publication = component "buildframework.publication" "Publishes a module to Maven Central, signed, with the organization's POM and its API reference as the javadoc jar, and to a file repository the tests read; an upload to Maven Central releases nothing." "convention plugin" "Public"
                 // ---- helpers ----
                 setsExt = component "TestSet and TestSetsExtension" "The six test sets that run under Gradle, and the extension that registers their tasks." "enum and extension" "Internal"
                 lock = component "TestKitHomeLock" "The build service with one permit that makes the nested-build tasks of all modules run one after another." "Gradle build service" "Internal"

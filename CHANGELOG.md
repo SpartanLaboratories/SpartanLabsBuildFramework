@@ -106,3 +106,5 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   and `repo` as its distribution (#33).
 - `build-jvm-library` publishes `build-base` in compile scope, so a convention plugin in a library's own build logic
   compiles `spartanBuild { }` with the JVM library plugin's marker as its one dependency (#34).
+- An upload of the repository's own modules to Maven Central no longer releases them when the Gradle property
+  `mavenCentralAutomaticPublishing` or `SONATYPE_AUTOMATIC_RELEASE` is `true` (#36).
