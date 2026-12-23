@@ -78,7 +78,7 @@ not published.
   alone. The state boards draw `acceptance-tests` as a planned system (`docs/dashboards/systems.json`), and the version
   catalog's board counts the module's deterministic class (`docs/dashboards/index.html:988`); both are brought to the
   build with the unit's documents, as are the boards of the other systems whose files the unit changes:
-  `test-harness`, `repository-build` (`build-logic`'s test and `settings.gradle.kts`) and, if the split applies,
+  `test-harness`, `repository-build` (`build-logic`'s test and `settings.gradle.kts`) and, with the CI split,
   `continuous-integration`.
 
 ## 3. Adoption

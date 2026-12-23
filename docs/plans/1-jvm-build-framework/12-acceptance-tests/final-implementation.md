@@ -10,7 +10,7 @@ A section number below is one of the plan's, unless the text names another file.
 ## As built
 
 The module, its tests and support files, the members that move into the harness and the reader added there, the changes
-to `build-catalog` and to `build-logic`'s test, and the documents are the plan's, with the eleven deviations below.
+to `build-catalog` and to `build-logic`'s test, and the documents are the plan's, with the twelve deviations below.
 
 - **The module** (sections [5.1](plan.md#51-the-module-and-what-reaches-its-tests),
   [6.1](plan.md#61-acceptance-testsbuildgradlekts) and [6.2](plan.md#62-settingsgradlekts)). `acceptance-tests` applies
@@ -142,6 +142,11 @@ The acceptance criteria of [#12][i12], in their order, and the test cases the la
     case. `JarClassesComponentTest` has a case for it, a class entry whose one UTF-8 constant is the byte `0xFF`. The
     reader is the harness's, where [`../architecture.md`](../architecture.md#68-the-test-harness-test-harness) section
     6.8 places `JarClasses`.
+
+12. **`WorkflowsGatingTest` holds more than the split's patch** ([section 5.9](plan.md#59-assumption-a9-and-the-split)).
+    It compares the three Gradle commands, the set job's `strategy` block and the whole of the aggregating job as
+    pieces, and requires that no `run` line carries on to the next, in a test of its own. Single-line matching let an
+    appended `|| true`, a matrix `exclude` or a moved `if: always()` pass.
 
 ## Verification
 
