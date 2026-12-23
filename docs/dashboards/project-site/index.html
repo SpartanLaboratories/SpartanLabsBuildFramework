@@ -672,7 +672,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <span class="chip"><span class="ck">platform</span> <b>GitHub Pages</b></span>
     <span class="chip"><span class="ck">runner</span> <b>ubuntu-latest · JDK 21</b></span>
     <span class="chip"><span class="ck">workflow</span> <b>pages.yml</b></span>
-    <span class="chip"><span class="ck">site</span> <b>not published yet</b></span>
+    <span class="chip"><span class="ck">site</span> <b>live</b></span>
     <span class="chip"><span class="ck">visibility</span> <b>internal · repo</b></span>
     <span class="chip" id="chip-asis" hidden></span>
     <span class="chip" id="chip-written" hidden></span>
@@ -800,7 +800,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   <h2>Guarantees</h2>
   <div class="guarantee-cards">
     <div class="guarantee-card"><h3>Failure model</h3>
-      <ul><li>The build fails, and nothing is deployed, when the API reference is missing or has no pages for a module with a public API.</li><li>A failed publication leaves the published site as it was, and no merge waits on it.</li><li>Without <code>site.js</code> the pages are plain HTML; a browser that stores nothing keeps no theme choice.</li><li><span class="gap">Not published yet: on 2026-12-23 the repository's Pages source was not set, so the deployment fails.</span></li></ul></div>
+      <ul><li>The build fails, and nothing is deployed, when the API reference is missing or has no pages for a module with a public API.</li><li>A failed publication leaves the published site as it was, and no merge waits on it.</li><li>Without <code>site.js</code> the pages are plain HTML; a browser that stores nothing keeps no theme choice.</li><li>The deployment needs the repository's Pages source, a setting made by hand, to be GitHub Actions, which it is.</li></ul></div>
     <div class="guarantee-card"><h3>Extension points</h3>
       <ul><li>None. The workflow takes no input and is not called by another.</li></ul></div>
     <div class="guarantee-card"><h3>Test sets <small>6 classes</small></h3>
@@ -1085,7 +1085,7 @@ const MODEL = {
   },
   flows:[
     {id:"publish",label:"a publication",kicker:"DECISION PATH",runsOn:"",foot:"decided by the workflow and the repository's Pages source",
-     controls:[{key:"event",label:"What happens",def:"main",options:[["main","a push to main"],["hand","started by hand"],["pr","a pull request"]]},{key:"ref",label:"The API reference",def:"full",options:[["full","has every module's pages"],["part","lacks some"]]},{key:"source",label:"The Pages source",def:"unset",options:[["unset","not set"],["set","GitHub Actions"]]}],
+     controls:[{key:"event",label:"What happens",def:"main",options:[["main","a push to main"],["hand","started by hand"],["pr","a pull request"]]},{key:"ref",label:"The API reference",def:"full",options:[["full","has every module's pages"],["part","lacks some"]]},{key:"source",label:"The Pages source",def:"set",options:[["unset","not set"],["set","GitHub Actions"]]}],
      names:{main:"a push to main",hand:"started by hand",pr:"a pull request"},
      nodes:{IN:{c:0,r:0,k:"p",t:["something happens","in the repository"]},T:{c:1,r:0,k:"d",t:["a trigger of","the workflow?"]},NO:{c:2,r:2,k:"t",status:"neutral",t:["no publication",""]},A:{c:2,r:0,k:"p",t:["render the API","reference"]},Q:{c:3,r:0,k:"d",t:["every module's","pages there?"]},X:{c:4,r:2,k:"t",lvl:"FAILED",status:"critical",t:["Build site fails,","nothing deployed"]},S:{c:4,r:0,k:"d",t:["is the Pages","source set?"]},Y:{c:5,r:1,k:"t",lvl:"FAILED",status:"critical",t:["the deployment","fails"]},OK:{c:5,r:0,k:"t",status:"good",t:["the site is","published"]}},
      edges:[["IN","T"],["T","NO","no"],["T","A","yes"],["A","Q"],["Q","X","no"],["Q","S","yes"],["S","OK","yes"],["S","Y","no"]],

@@ -1,5 +1,5 @@
 // acceptance-tests — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-12-acceptance-tests a74dbea (2026-12-23). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework fix/issue-34-build-base-compile-scope c338af2 (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -18,7 +18,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 own = component "Published-file tests" "Read what the three plugin modules, their markers and the catalog publish; they start no build." "end-to-end tests" "Internal"
                 // ---- a library's builds ----
                 sample = component "LibrarySample" "The sample library: it imports the published catalog, applies the two plugins by alias and gives each setting a value of its own." "internal object" "Internal"
-                library = component "Library tests" "Build, publish, sign and resolve a library that applies the framework, and one with a convention plugin of its own." "end-to-end tests" "Internal"
+                library = component "Library tests" "Build, publish, sign and resolve a library that applies the framework, and two with a convention plugin of their own." "end-to-end tests" "Internal"
                 roots = component "Root-script tests" "Which root build scripts a library of several modules can have, the base plugin alone, and two framework versions in one build." "end-to-end tests" "Internal"
                 cache = component "Cache and isolation tests" "The configuration cache stored and reused, and a publication under isolated projects." "nonfunctional tests" "Internal"
             }
@@ -46,6 +46,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.at.own -> repo.th "Read jars, POMs, metadata and catalogs with"
         repo.at.files -> repo.at.repos "Finds a test repository with"
         repo.at.library -> repo.at.sample "Build"
+        repo.at.library -> repo.at.repos "Take the framework from"
         repo.at.library -> repo.th "Run nested builds with"
         repo.at.roots -> repo.at.repos "Take the framework from"
         repo.at.roots -> repo.th "Run nested builds with"

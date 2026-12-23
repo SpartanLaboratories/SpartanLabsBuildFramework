@@ -143,7 +143,8 @@ Seven things bind every plugin module ([#6's section 4](../6-base-plugin/consequ
 unit adds an eighth: **a plugin module takes `build-base` as `api`.** A library's own convention plugin compiles against
 what a marker hands on in compile scope, and the settings' root is a type of `build-base`
 ([`plan.md`](plan.md#51-the-module-and-its-build-script) section 5.1). `build-jvm-library` does not do so yet
-([#34][i34]).
+([#34][i34]). **Closed** by [#34][i34]
+([`../7-jvm-library-plugin/34-build-base-compile-scope/final-implementation.md`](../7-jvm-library-plugin/34-build-base-compile-scope/final-implementation.md)).
 
 Four facts concern any later plugin, [#9][i9]'s checks first:
 
@@ -309,7 +310,7 @@ file](../6-base-plugin/consequences.md) and [#7's file](../7-jvm-library-plugin/
 | Three rules in the README's account of how a library applies the framework: the three required values; a root script that names this plugin or Dokka names both plugins, with `apply false`; and a library drops its own two calls of the Maven publish plugin, and that plugin's id | [#14][i14] | A library author who reads them before a build fails |
 | The names of the settings, looked at once more before they freeze | [#14][i14] | `repository.defaultBranch` also takes a tag or a commit, which its name does not say, and the name of the block `checks` once [#9][i9] has filled it |
 | The framework's own POMs in the forms the plugin writes (section 5) | [#33][i33], before the first release ([#14][i14]), since a published POM cannot change | The framework's modules described as the libraries it publishes are. `PublicationConventionComponentTest` holds the old forms and changes with them. **Closed** by [#33][i33]: the framework's POMs state the forms the plugin writes, and the component tests expect them ([`../3-repository-build/33-pom-scm-and-licence/final-implementation.md`](../3-repository-build/33-pom-scm-and-licence/final-implementation.md)) |
-| `build-base` in compile scope in `build-jvm-library` too (section 5) | [#34][i34], before the first release ([#14][i14]), which freezes the scopes | A convention plugin that has the JVM library plugin's marker alone compiles `spartanBuild { }` |
+| `build-base` in compile scope in `build-jvm-library` too (section 5) | [#34][i34], before the first release ([#14][i14]), which freezes the scopes | A convention plugin that has the JVM library plugin's marker alone compiles `spartanBuild { }`. **Closed** by [#34][i34]: `build-jvm-library` has `build-base` as `api` ([`../7-jvm-library-plugin/34-build-base-compile-scope/final-implementation.md`](../7-jvm-library-plugin/34-build-base-compile-scope/final-implementation.md)) |
 | The framework's own publication given both arguments of `publishToMavenCentral` (section 5) | [#36][i36], before the first release ([#14][i14]), since a release cannot be undone | An upload of the framework's modules that no Gradle property makes a release |
 | A gating test that applies the plugin, in `build-base` and in `build-jvm-library`, whose gating sets check the build's metadata alone | [#35][i35] | A change that breaks either plugin fails in the set that runs before a commit, as in this module, whose `PluginAppliesGatingTest` evaluates a library with the plugin |
 | The tests of the harness's `inMemoryProject`, `InMemoryProjectsComponentTest` and `InMemoryProjectsGatingTest`, moved from `build-base` to `test-harness` | [#38][i38], which gives the harness's tests a JVM without logback, where an in-memory project runs | The helper's tests in the module that holds the helper, and `build-base`'s tests of its own plugin alone |

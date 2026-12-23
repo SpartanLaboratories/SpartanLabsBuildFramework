@@ -1,5 +1,5 @@
 // SpartanLabsBuildFramework — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanLabsBuildFramework fix/issue-33-pom-scm-and-licence cb440fb (2026-12-23). The repository build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin, the published-output checks, the markers, the acceptance tests and the project site are built. Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework fix/issue-34-build-base-compile-scope c338af2 (2026-12-23). The repository build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin, the published-output checks, the markers, the acceptance tests and the project site are built. Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks, the markers, the acceptance tests and the project site are built." {
 
     !identifiers hierarchical
@@ -28,7 +28,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         user -> repo.jvm "Applies"
         user -> repo.pub "Applies"
         user -> repo.mk "Annotates its seams with"
-        repo.jvm -> repo.base "Depends on and applies"
+        repo.jvm -> repo.base "Depends on (api) and applies"
         repo.pub -> repo.base "Depends on (api) and applies"
         repo.pub -> repo.chk "Registers, with the settings of its block checks"
         repo.base -> repo.cat.file "Takes its generated version constants from the catalog file"

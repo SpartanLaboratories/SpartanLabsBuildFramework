@@ -19,6 +19,10 @@
 - **Three dependencies,** all in runtime scope: `build-base` at the framework's version, and the markers of the Kotlin
   JVM plugin and of the binary-compatibility validator at the catalog's versions. A library that applies the plugin gets
   these on its build's class path, with detekt through `build-base`, and no logging library.
+  > **Corrected 2026-12-23 (#34 as built):** `build-base` is in compile scope, and on the API variant of the module
+  > metadata, so a convention plugin in a library's own build logic compiles `spartanBuild { }` with this plugin's
+  > marker alone. The two markers stay in runtime scope. See
+  > [`34-build-base-compile-scope/final-implementation.md`](34-build-base-compile-scope/final-implementation.md).
 - **No public API.** Every class is internal. The committed dump `build-jvm-library/api/build-jvm-library.api` is an
   empty file, and the javadoc jar holds a manifest and no page. Maven Central takes such a jar where there is no
   documentation to give ([its requirements](https://central.sonatype.org/publish/requirements/)).

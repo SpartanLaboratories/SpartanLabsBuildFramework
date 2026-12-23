@@ -104,3 +104,5 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 - The POMs of the framework's own modules and plugin markers state an SCM connection over `https`, where they stated a
   `git://` address that GitHub no longer serves, and the licence as `Apache-2.0`, with the `https` address of its text
   and `repo` as its distribution (#33).
+- `build-jvm-library` publishes `build-base` in compile scope, so a convention plugin in a library's own build logic
+  compiles `spartanBuild { }` with the JVM library plugin's marker as its one dependency (#34).
