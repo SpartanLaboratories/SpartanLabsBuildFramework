@@ -21,8 +21,9 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Gating tests - build-logic's convention ids: its script plugins are exactly the eight `buildframework.*` ids, none
- * carries the framework's own id prefix, build-logic sets no group, every test set folder has its task and is selected
- * by `test`, and no script reads a version catalog, which an in-memory project does not have.
+ * carries the framework's own id prefix, build-logic sets no group, every test set folder has its task, and `test`
+ * selects each but the integration and nonfunctional sets, which are off `check`, and no script reads a version catalog,
+ * which an in-memory project does not have.
  */
 class ConventionIdsGatingTest {
 
@@ -70,18 +71,23 @@ class ConventionIdsGatingTest {
     }
 
     @JUnitTest
-    fun `every set folder under testing has a task in build-logic and is selected by test`() {
+    fun `every set folder under testing has a task in build-logic, and test selects each but integration and nonfunctional`() {
         val sets = repositoryRoot.resolve("build-logic/src/test/kotlin/com/spartanlabs/testing")
             .listFiles(File::isDirectory).orEmpty().map { it.name }.filter { it != "support" }.sorted()
         val script = readRepositoryFile("build-logic/build.gradle.kts")
         // The `test` block, up to its closing brace at the start of a line.
         val testBlock = script.substringAfter("""tasks.named<Test>("test")""").substringBefore("\n}")
 
-        assertEquals(listOf("component", "deterministic", "gating"), sets)
+        assertEquals(listOf("component", "deterministic", "gating", "integration", "nonfunctional"), sets)
         sets.forEach { set ->
             //language=RegExp
             assertTrue(Regex("""registerBuildLogicTestSetTask\(\s*"$set",""").containsMatchIn(script), "no task for $set")
-            assertTrue("""includeTestsMatching("com.spartanlabs.testing.$set.buildlogic.*")""" in testBlock, "test does not select $set")
+            // The integration and nonfunctional sets are off `check`, as in every module: `test` does not run them.
+            assertEquals(
+                set !in setOf("integration", "nonfunctional"),
+                """includeTestsMatching("com.spartanlabs.testing.$set.buildlogic.*")""" in testBlock,
+                "test's selection of $set",
+            )
         }
     }
 

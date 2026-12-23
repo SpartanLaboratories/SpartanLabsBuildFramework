@@ -1,6 +1,7 @@
 // The root project has no source. It holds the project-wide API reference, one Dokka aggregate over the published
 // modules that render an API reference, the plugin classpath that aggregate needs, and a task for each test set that
-// starts nested builds. Its check also runs build-logic's.
+// starts nested builds. Its check also runs build-logic's tests, and its integrationTest and nonfunctionalTest run
+// build-logic's sets of those names.
 
 plugins {
     base
@@ -49,6 +50,21 @@ listOf("integrationTest", "e2eTest", "nonfunctionalTest").forEach { setTask ->
             )
         }
     }
+}
+
+// A task name given at the root selects the tasks of this build's projects, never an included build's. build-logic's
+// integration set, which runs the Pages workflow's assembly script, and its nonfunctional set, which reads the project
+// site's pages, start no nested build, so the root's tasks of those names reach them by a dependency, as the root check
+// reaches build-logic's. The CI job of each set then runs it.
+tasks.named("integrationTest") {
+    dependsOn(gradle.includedBuild("build-logic").task(":integrationTest"))
+    description = "Runs integrationTest in each module that declares the set, and build-logic's integration set. " +
+        "The root project has no tests of its own."
+}
+tasks.named("nonfunctionalTest") {
+    dependsOn(gradle.includedBuild("build-logic").task(":nonfunctionalTest"))
+    description = "Runs nonfunctionalTest in each module that declares the set, and build-logic's nonfunctional set. " +
+        "The root project has no tests of its own."
 }
 //endregion
 
