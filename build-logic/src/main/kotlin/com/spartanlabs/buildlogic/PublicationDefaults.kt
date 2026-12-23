@@ -26,6 +26,10 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 /**
  * Sets the organization's POM entries on this POM: the repository's URL, the inception year 2026, the Apache 2.0
  * licence, the developer `SpaSinghOut` and the SCM entries. Each module sets its own `name` and `description`.
+ *
+ * The licence is named by its SPDX identifier, `Apache-2.0`, with the distribution `repo`. Both SCM connections have
+ * Maven's form `scm:git:<address>`: `connection` reads over `https` without an account, and `developerConnection`
+ * writes over `ssh`.
  */
 fun MavenPom.organizationDefaults() {
     url.set(RepositoryBuild.REPOSITORY_URL)
@@ -47,6 +51,7 @@ fun MavenPom.organizationDefaults() {
     }
     scm {
         url.set(RepositoryBuild.REPOSITORY_URL)
+        // GitHub serves no git:// address, and an ssh one asks for an account even to read.
         connection.set("scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git")
         developerConnection.set("scm:git:ssh://git@github.com/SpartanLaboratories/SpartanLabsBuildFramework.git")
     }
@@ -179,6 +184,8 @@ fun Project.addTestRepository() {
  * test's. A build that publishes the module anywhere else, Maven local or Maven Central, signs every publication as
  * before, its copies in the test repository included when both are in one build; a build that schedules no publish task
  * of the module leaves signing as the publishing plugin set it.
+ *
+ * The decision is made once per build, when the task graph is ready, and each `Sign` task reads it as it starts.
  *
  * Only this module's own publish tasks count. A `Sign` task left out for this reason is reported as skipped, and a key it
  * misses is never asked for. Logs at info when signing is left off.

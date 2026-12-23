@@ -28,8 +28,8 @@ object RepositoryBuild {
 
     /**
      * The language and API version a multiplatform library compiles at: its class metadata, 2.3.0, is read by a Kotlin
-     * 2.2.0 compiler, the oldest the markers promise to; the standard library they publish is `markers-kotlin` of
-     * `gradle/build.versions.toml`.
+     * 2.2.0 compiler, the oldest the markers promise to; the standard library they publish is `markers-kotlin-stdlib` of
+     * `gradle/build.versions.toml`, at the version `markers-kotlin`.
      */
     const val MULTIPLATFORM_LIBRARY_KOTLIN: String = "2.3"
 
@@ -70,6 +70,7 @@ object RepositoryBuild {
     const val SOURCE_BRANCH: String = "main"
 
     /** The footer of every page of the API reference. */
+    //language=HTML
     const val DOKKA_FOOTER: String = "&copy; 2026 Spartan Laboratories"
 
     /** The organization's Dokka stylesheet, relative to the root project directory (R-104). */

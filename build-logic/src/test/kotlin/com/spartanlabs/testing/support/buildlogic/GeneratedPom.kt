@@ -21,13 +21,14 @@ import kotlin.test.assertEquals
 /**
  * The POM file of this project's Maven publication [publication] as its task generates it, every `withXml` action
  * included. Runs the task's action on the calling thread, at each call: it writes the file at the task's destination,
- * under the build directory, and closes the store of the build's resolution results.
+ * under the build directory, closes the store of the build's resolution results, and parses the written file as XML.
  *
  * @param publication the publication's name, for example `pluginMaven`.
  * @return the generated file's `project` element.
  * @throws org.gradle.api.UnknownTaskException if there is no such publication.
  */
 internal fun Project.generatedPom(publication: String): Element {
+    // The name Gradle gives the task that writes a publication's POM.
     val name = "generatePomFileFor${publication.replaceFirstChar(Char::uppercaseChar)}Publication"
     val task = tasks.getByName(name) as GenerateMavenPom
     try {
@@ -62,6 +63,7 @@ internal fun Project.assertOrganizationPom(publication: String, message: String 
         "scm/connection" to "scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git",
         "scm/developerConnection" to "scm:git:ssh://git@github.com/SpartanLaboratories/SpartanLabsBuildFramework.git",
     )
+    // The organization's top-level elements: a module's own name, description and any other element are not compared.
     val entries = setOf("url", "inceptionYear", "licenses", "developers", "scm")
     val actual = generatedPom(publication).children().filter { it.tagName in entries }.flatMap { it.leaves(it.tagName) }
 
