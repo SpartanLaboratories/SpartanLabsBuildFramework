@@ -27,7 +27,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  */
 class PagesWorkflowGatingTest {
 
-    // The file as written, for the comment that names the Pages source.
+    // The file as written, for the comment that names the Pages source. Each carriage return is removed: a Windows
+    // checkout may end lines with CRLF, which the tests' literals do not hold.
     private val file: String = readRepositoryFile(".github/workflows/pages.yml").replace("\r", "")
 
     // The file without its whole-line comments: what GitHub reads, and the script of the assembly step, whose own
@@ -78,6 +79,7 @@ class PagesWorkflowGatingTest {
 
         // The one Gradle command in the file, whole, and none in the deploy job.
         assertEquals(listOf("${RepositoryBuild.DOKKA_PUBLICATION_TASK} --stacktrace"), commands)
+        //language=RegExp
         assertEquals(1, Regex("""\./gradlew""").findAll(pages).count())
         assertTrue(deployJob.isNotEmpty() && "./gradlew" !in deployJob)
         assertEquals(
@@ -88,6 +90,8 @@ class PagesWorkflowGatingTest {
         // The checkout step, from its line to the next step: the one place where a kept token could be written.
         val checkouts = buildJob.split("\n      - ").filter { it.startsWith("uses: actions/checkout@") }
         assertEquals(1, checkouts.size, "the build job's checkout steps: $checkouts")
+        // The split drops the step's final newline, so one is added back.
+        //language=yaml
         assertTrue("\n        with:\n          persist-credentials: false\n" in checkouts.single() + "\n", checkouts.single())
     }
 
@@ -97,6 +101,7 @@ class PagesWorkflowGatingTest {
         val limits = Regex("""(?m)^ {4}timeout-minutes: (\d+)$""").findAll(pages).map { it.groupValues[1].toInt() }.toList()
 
         assertEquals(2, limits.size, "one limit for each of the build and the deploy job: $limits")
+        // The ceiling is the longest limit of ci.yml's jobs, the 60 minutes of its plugin-tests job.
         assertTrue(limits.all { it in 1..60 }, "$limits")
     }
 
@@ -109,6 +114,7 @@ class PagesWorkflowGatingTest {
         val script = step.substringAfter("        run: |\n", "").lines().map { it.trim() }.filter { it.isNotEmpty() }
 
         assertEquals(
+            //language=Shell Script
             """
             set -euo pipefail
             rm -rf _site
@@ -148,9 +154,11 @@ class PagesWorkflowGatingTest {
 
     @JUnitTest
     fun `the deploy job needs the build and deploys to the github-pages environment`() {
+        //language=yaml
         assertTrue("    needs: build\n" in deployJob)
         //language=yaml
         assertTrue("    environment:\n      name: github-pages\n      url: \${{ steps.deployment.outputs.page_url }}\n" in deployJob)
+        //language=yaml
         assertTrue("      - id: deployment\n        uses: actions/deploy-pages@" in deployJob)
     }
 

@@ -124,8 +124,9 @@ reference at `/api/`.
 
 The included `build-logic` build holds this repository's own conventions. It is never published. Its tests are in five
 sets: gating, component and deterministic run with `check`; integration, the Pages workflow's assembly script run with
-bash on Linux, and nonfunctional, the project site's accessibility, are off `check` and run under the root's
-`integrationTest` and `nonfunctionalTest`. Each convention is a separate concern, applied by id:
+bash on Linux, and nonfunctional, the project site's accessibility and the check that it loads no code or style from
+another origin, are off `check` and run under the root's `integrationTest` and `nonfunctionalTest`. Each convention is a
+separate concern, applied by id:
 
 | Id | Applied by | Adds |
 |---|---|---|

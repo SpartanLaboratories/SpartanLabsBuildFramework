@@ -40,7 +40,8 @@ class ProjectSiteSecurityNonFunctionalTest {
         //language=RegExp
         Regex("""(?i)@import(?:\s*(?=["'])|\s+)(?:url\(\s*)?(?:["']\s*)?([^"')\s;]+)""").findAll(css).map { it.groupValues[1] }.toList()
 
-    // The addresses that the `url(...)` values of [css] name, quoted or not.
+    // The addresses that the `url(...)` values of [css] name, quoted or not. The lookbehind matches `url(` only as a whole
+    // name, so a longer name ending in `url(` does not count.
     private fun urls(css: String): List<String> =
         //language=RegExp
         Regex("""(?i)(?<![\w-])url\(\s*(?:"([^"]*)"|'([^']*)'|([^)\s]*))""").findAll(css)
@@ -64,6 +65,7 @@ class ProjectSiteSecurityNonFunctionalTest {
             val scripts = openingTags(text, "script").flatMap { attributeValues(it, "src") }
             val loaded = openingTags(text, "link")
                 .filter { tag ->
+                    //language=RegExp
                     attributeValues(tag, "rel").flatMap { it.lowercase().split(Regex("""\s+""")) }.any { it in LOADING }
                 }
                 .flatMap { attributeValues(it, "href") }

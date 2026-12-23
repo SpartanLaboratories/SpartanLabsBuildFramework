@@ -45,7 +45,8 @@ class PagesAssemblyIntegrationTest {
     @TempDir lateinit var temporary: File
 
     // The assembly step's script as the runner receives it: the lines of the step's literal block, without the block's
-    // ten spaces of indentation. Empty when the step is missing, which the first assertion of `assemble` reports.
+    // ten spaces of indentation. Empty when the step is missing, which the first assertion of `assemble` reports. Each
+    // carriage return is removed: a Windows checkout may end lines with CRLF, which bash would read as part of a command.
     private val script: String = readRepositoryFile(".github/workflows/pages.yml").replace("\r", "")
         .substringAfter("      - name: Assemble _site\n        run: |\n", "").substringBefore("\n      - ")
         .lines().joinToString("\n", postfix = "\n") { it.removePrefix(" ".repeat(10)) }
@@ -66,11 +67,15 @@ class PagesAssemblyIntegrationTest {
         }
         val docs = checkout.resolve("build/dokka/html")
         mapOf(
+            //language=HTML
             "index.html" to "<!doctype html><title>API reference</title>",
+            //language=HTML
             "navigation.html" to "<nav></nav>",
+            //language=CSS
             "styles/style.css" to "body { margin: 0; }",
         ).forEach { (path, text) -> docs.resolve(path).writeWithFolders(text) }
         rendering.forEach { module -> docs.resolve("$module/index.html").writeWithFolders("<title>$module</title>") }
+        // The aggregate writes an empty folder for a module with no public API, as for build-jvm-library on the live site.
         (aggregateModules() - rendering).forEach { module -> docs.resolve(module).mkdirs() }
         checkout.resolve("_site/stale.html").writeWithFolders("stale")
         return checkout

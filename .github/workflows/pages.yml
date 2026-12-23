@@ -26,10 +26,12 @@ jobs:
   build:
     name: Build site
     runs-on: ubuntu-latest
+    # Room for a Dokka render with a cold Gradle cache; a run past the limit is cancelled and the job fails.
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # The checkout's token is not kept in the repository's git config, so no later step can use it.
           persist-credentials: false
       # The build downloads no toolchain, and the image's default JDK is not a 21.
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -58,7 +60,9 @@ jobs:
             exit 1
           fi
           # Each module of the root aggregate whose API dump lists a declaration has its pages in the output, in the
-          # folder the landing page links, api/<module>/. A module with an empty dump has nothing to document.
+          # folder the landing page links, api/<module>/. A module with an empty dump has nothing to document. The sed
+          # expression prints the name in each dokka(project(":<module>")) line of the root build script. A missing dump
+          # counts as an empty one, so grep's error for it is sent to /dev/null on purpose.
           for module in $(sed -nE 's/.*dokka\(project\(":([^"]+)"\)\).*/\1/p' build.gradle.kts); do
             if grep -q '[^[:space:]]' "$module/api/$module.api" 2>/dev/null && [ ! -f "$docs/$module/index.html" ]; then
               echo "::error::No API reference for $module - expected $docs/$module/index.html"
@@ -80,6 +84,8 @@ jobs:
     name: Deploy to GitHub Pages
     needs: build
     runs-on: ubuntu-latest
+    # Room for the upload to be picked up and the deployment to finish; a run past the limit is cancelled and the job
+    # fails, leaving the site as it was.
     timeout-minutes: 15
     permissions:
       pages: write

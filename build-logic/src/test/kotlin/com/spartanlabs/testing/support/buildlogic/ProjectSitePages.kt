@@ -17,6 +17,7 @@ import kotlin.test.assertTrue
  */
 internal fun projectSitePages(): Map<String, String> =
     repositoryRoot.resolve("website").listFiles { file -> file.isFile && file.extension == "html" }.orEmpty()
+        // A Windows checkout may end lines with CRLF; the carriage returns go, so the patterns see LF alone.
         .sortedBy { it.name }.associate { it.name to it.readText().replace("\r", "") }
 
 /**
@@ -44,6 +45,7 @@ internal fun forEachProjectSitePage(check: (name: String, text: String) -> Unit)
  * @return the values; empty when there is none.
  */
 internal fun attributeValues(text: String, name: String): List<String> =
+    // The name, not preceded by a word character or a hyphen, then `=` and a double-quoted, single-quoted or bare value.
     //language=RegExp
     Regex("""(?<![\w-])${Regex.escape(name)}\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))""", RegexOption.IGNORE_CASE)
         .findAll(text).map { match -> match.groups.drop(1).firstNotNullOf { it?.value } }.toList()
@@ -58,6 +60,7 @@ internal fun attributeValues(text: String, name: String): List<String> =
  * @return the tags; empty when there is none.
  */
 internal fun openingTags(text: String, name: String): List<String> =
+    // `<` and the name, not followed by a name character, then anything up to `>` but a quoted value, read whole.
     //language=RegExp
     Regex("""<${Regex.escape(name)}(?![\w-])(?:[^>"']|"[^"]*"|'[^']*')*>""", RegexOption.IGNORE_CASE)
         .findAll(text).map { it.value }.toList()
@@ -72,6 +75,7 @@ internal fun openingTags(text: String, name: String): List<String> =
  * @return true when the target is external.
  */
 internal fun isExternalAddress(target: String): Boolean =
+    // At the start, after any white space: a scheme, a letter and then letters, digits, `+`, `.` or `-` up to a `:`, or `//`.
     //language=RegExp
     Regex("""^\s*([a-zA-Z][a-zA-Z0-9+.-]*:|//)""").containsMatchIn(target)
 
@@ -124,7 +128,8 @@ internal fun isPublishedPath(
 }
 
 /**
- * The modules of the root Dokka aggregate, as the root script lists them: `dokka(project(":build-base"))`.
+ * The modules of the root Dokka aggregate, as the root script lists them. Only the exact text
+ * `dokka(project(":<name>"))` is matched, for example `dokka(project(":build-base"))`.
  *
  * @return the modules' names, in the script's order; empty when it lists none.
  * @throws IllegalStateException if the system property `buildframework.repository.dir` is not set, as [repositoryRoot]
@@ -137,10 +142,9 @@ internal fun aggregateModules(): List<String> =
         .map { it.groupValues[1] }.toList()
 
 /**
- * The modules of [aggregateModules] that render pages in the API reference: those whose API dump,
- * `<module>/api/<module>.api`, lists a declaration. Each module of the aggregate applies explicit API mode and the
- * binary-compatibility validator, so a module whose dump is blank, or that has none, has nothing to document. The Pages
- * workflow's assembly step applies the same rule to the real render.
+ * The modules of [aggregateModules] that render pages in the API reference: a module renders pages when its API dump,
+ * `<module>/api/<module>.api`, lists a declaration, and a module whose dump is blank, or that has none, has nothing to
+ * document. The Pages workflow's assembly step applies the same rule to the real render.
  *
  * @return the modules' names.
  * @throws IllegalStateException as [aggregateModules] does.

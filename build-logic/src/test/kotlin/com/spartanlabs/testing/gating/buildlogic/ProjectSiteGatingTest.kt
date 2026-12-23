@@ -50,6 +50,7 @@ import org.junit.jupiter.api.Test as JUnitTest
  */
 class ProjectSiteGatingTest {
 
+    //region reading the pages
     // The modules of the root Dokka aggregate, and those of them that render pages.
     private val aggregate: List<String> = aggregateModules()
     private val rendering: Set<String> = renderingModules()
@@ -73,15 +74,18 @@ class ProjectSiteGatingTest {
 
     // The class names that the elements of a page carry.
     private fun classNames(text: String): Set<String> =
+        //language=RegExp
         attributeValues(text, "class").flatMap { it.trim().split(Regex("""\s+""")) }.toSet()
 
     // The tags of the element [element] of [text] whose `rel` lists [rel].
     private fun withRel(text: String, element: String, rel: String): List<String> = openingTags(text, element)
+        //language=RegExp
         .filter { tag -> attributeValues(tag, "rel").any { value -> rel in value.lowercase().split(Regex("""\s+""")) } }
 
     // Whether `base/relative` is a file whose name matches in case: GitHub Pages serves from a case-sensitive file system,
     // and the checkout of a developer may not be one.
     private fun isFileOfExactCase(base: File, relative: String): Boolean =
+        // The canonical path has the case on disk; on Windows its backslashes become slashes for the suffix check.
         base.resolve(relative).let { file -> file.isFile && file.canonicalPath.replace('\\', '/').endsWith("/$relative") }
 
     // Whether the published site holds [path], a path under its root as `sitePath` gives it, a file of `website/` or of
@@ -92,7 +96,9 @@ class ProjectSiteGatingTest {
         isSiteFile = { isFileOfExactCase(repositoryRoot.resolve("website"), it) },
         isBrandFile = { isFileOfExactCase(repositoryRoot.resolve("docs/brand"), it) },
     )
+    //endregion
 
+    //region relative links and sources
     @JUnitTest
     fun `the aggregate has members and some render pages`() {
         assertTrue(aggregate.isNotEmpty(), "the root script lists no dokka(project(...))")
@@ -119,7 +125,9 @@ class ProjectSiteGatingTest {
         assertTrue(links.isNotEmpty())
         assertEquals(emptyList(), links.filterNot { it.startsWith(SITE_ROOT) })
     }
+    //endregion
 
+    //region the site's address, stylesheet and script
     @JUnitTest
     fun `every URL-bearing meta names the site's own address`() {
         forEachProjectSitePage { name, text ->
@@ -164,7 +172,9 @@ class ProjectSiteGatingTest {
         assertEquals(listOf(SITE_ADDRESS), withRel(index, "link", "canonical").flatMap { attributeValues(it, "href") })
         assertEquals(listOf(SITE_ADDRESS), ogUrls)
     }
+    //endregion
 
+    //region in-page links and the API reference's links
     @JUnitTest
     fun `every in-page link has its target on the same page`() {
         forEachProjectSitePage { name, text ->
@@ -182,10 +192,13 @@ class ProjectSiteGatingTest {
 
         assertEquals(setOf("api/") + rendering.map { "api/$it/" }, links)
     }
+    //endregion
 
+    //region what the pages name
     @JUnitTest
     fun `the landing page names no version`() {
         // The icons' path data holds digits that read as a version, so the text is read without the svg elements.
+        //language=RegExp
         val text = projectSitePages().getValue("index.html").replace(Regex("(?s)<svg\\b.*?</svg>"), "")
 
         //language=RegExp
@@ -196,7 +209,9 @@ class ProjectSiteGatingTest {
     @JUnitTest
     fun `the files that name the site's address name this repository's`() {
         val files = listOf("index.html", "404.html", "robots.txt", "sitemap.xml")
+            // A Windows checkout may end lines with CRLF; the carriage returns go, so the patterns see LF alone.
             .associateWith { readRepositoryFile("website/$it").replace("\r", "") }
+        // The first path segment after the host is the repository: it ends at a slash, a quote, white space or a `<`.
         //language=RegExp
         val address = Regex("""https://spartanlaboratories\.github\.io/([^/"\s<]+)/""")
 
@@ -206,10 +221,12 @@ class ProjectSiteGatingTest {
         }
         assertEquals(
             listOf(SITE_ADDRESS, "${SITE_ADDRESS}api/"),
+            //language=RegExp
             Regex("<loc>([^<]+)</loc>").findAll(files.getValue("sitemap.xml")).map { it.groupValues[1] }.toList(),
         )
         assertTrue("Sitemap: ${SITE_ADDRESS}sitemap.xml" in files.getValue("robots.txt").lines())
     }
+    //endregion
 
     private companion object {
         const val REPOSITORY: String = "SpartanLabsBuildFramework"

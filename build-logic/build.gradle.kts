@@ -125,10 +125,11 @@ kotlin {
 // build-logic's tests follow the organization's test sets: one package per set,
 // com.spartanlabs.testing.<set>.buildlogic, and one task per set that has tests. build-logic starts no nested build, so
 // it has no e2e task. Its integration set runs the Pages workflow's assembly script with bash, and its nonfunctional
-// set holds the project site's accessibility checks; as in every module both are off `check`, `test` selects neither,
-// and the root's tasks of those names run them. A build cannot apply its own conventions, so the tasks are registered
-// here. Each fails on an empty run: every set has tests, so an empty run means a broken filter or a lost test class. The
-// integration set's tests run on Linux alone, and elsewhere are reported as skipped, which is not an empty run.
+// set holds the project site's accessibility checks and the check that it loads no code or style from another origin;
+// as in every module both are off `check`, `test` selects neither, and the root's tasks of those names run them. A
+// build cannot apply its own conventions, so the tasks are registered here. Each fails on an empty run: every set has
+// tests, so an empty run means a broken filter or a lost test class. The integration set's tests run on Linux alone,
+// and elsewhere are reported as skipped, which is not an empty run.
 
 // Read by the gating, integration and nonfunctional tests: the repository root, whose catalogs, properties, scripts,
 // workflows, .gitattributes and .gitignore, branding files, Dokka styles, project site and API dumps they read.
@@ -205,7 +206,8 @@ registerBuildLogicTestSetTask(
 )
 registerBuildLogicTestSetTask(
     "nonfunctional",
-    "Nonfunctional - the accessibility basics of the project site's pages. Off check; the root's nonfunctionalTest runs it.",
+    "Nonfunctional - the accessibility basics of the project site's pages, and that the site loads no code or style " +
+        "from another origin. Off check; the root's nonfunctionalTest runs it.",
 ).configure { readsRepositoryFiles() }
 
 // `test` runs the gating, component and deterministic sets and is on `check`; the integration and nonfunctional sets

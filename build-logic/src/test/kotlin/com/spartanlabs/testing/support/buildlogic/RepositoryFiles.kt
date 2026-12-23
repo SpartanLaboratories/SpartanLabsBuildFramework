@@ -20,7 +20,8 @@ internal val repositoryRoot: File
     )
 
 /**
- * The text of the repository file at [path].
+ * The text of the repository file at [path], read as UTF-8, its line endings unchanged: a Windows checkout's CRLF
+ * reaches the caller.
  *
  * @param path the file's path relative to the repository root, with forward slashes.
  * @return the file's text.

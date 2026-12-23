@@ -27,10 +27,11 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Plugin Portal and resolve from Maven Central alone, failing on a project repository; the root script's `check` runs
  * build-logic's, its Dokka aggregate has each published module with an API reference, the repository's name, no module
  * version, `failOnWarning`, the organization's theme and footer, and it has a task for each test set that starts nested
- * builds, and its `integrationTest` and `nonfunctionalTest` depend on build-logic's; the root settings import `buildLibs`, and build-logic's both catalog files; the script of
- * `markers-core-commoncheck` applies `buildframework.common-check`, which is all that compiles the markers for JavaScript;
- * `.gitignore` keeps the `build` directories under `src/main` and `src/test`; `.gitattributes` keeps `gradlew` at LF,
- * batch files at CRLF and the jar binary.
+ * builds, and its `integrationTest` and `nonfunctionalTest` depend on build-logic's; the root settings import
+ * `buildLibs`, and build-logic's both catalog files; the script of `markers-core-commoncheck` applies
+ * `buildframework.common-check`, which is all that compiles the markers for JavaScript; `.gitignore` keeps the `build`
+ * directories under `src/main` and `src/test`; `.gitattributes` keeps `gradlew` at LF, batch files at CRLF and the jar
+ * binary.
  */
 class RootBuildFilesGatingTest {
 

@@ -1,5 +1,5 @@
 // The root project has no source. It holds the project-wide API reference, one Dokka aggregate over the published
-// modules that render an API reference, the plugin classpath that aggregate needs, and a task for each test set that
+// modules that have Kotlin source, the plugin classpath that aggregate needs, and a task for each test set that
 // starts nested builds. Its check also runs build-logic's tests, and its integrationTest and nonfunctionalTest run
 // build-logic's sets of those names.
 
@@ -12,8 +12,8 @@ plugins {
 }
 
 //region API reference
-// Each published module that renders an API reference joins the aggregate with dokka(project(...)) here when it is
-// added to the build.
+// Each published module with Kotlin source joins the aggregate with dokka(project(...)) here when it is added to the
+// build. A module whose API dump is blank, build-jvm-library today, has no public API and renders no page of its own.
 dependencies {
     dokka(project(":build-base"))
     dokka(project(":build-jvm-library"))

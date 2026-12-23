@@ -1,14 +1,20 @@
 /* SpartanLabsBuildFramework - project site behaviour.
    No dependencies: theme toggle, mobile nav, tabs, copy buttons, scroll-spy and a
    small syntax highlighter for the code samples. Everything degrades to plain,
-   readable HTML if this file never loads. */
+   readable HTML if this file never loads. The page loads it with defer, so it runs
+   once, after the markup is parsed; it binds to the elements present then and has
+   no teardown. */
 (function () {
   "use strict";
 
-  // #region theme
+  //region theme
   var root = document.documentElement;
+  // The key under which the browser's local storage keeps the reader's theme, "light" or "dark". The project sites on
+  // the same origin share the key on purpose, so a choice made on one holds on the others. Storage may be unavailable,
+  // in a private window for one; the theme then follows the system's colour-scheme preference.
   var STORE_KEY = "webtools-theme";
 
+  // The stored theme; null when no choice is stored or the storage cannot be read, which can throw.
   function storedTheme() {
     try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; }
   }
@@ -16,6 +22,8 @@
     try { localStorage.setItem(STORE_KEY, value); } catch (e) { /* private mode — ignore */ }
   }
 
+  // With no stored choice and no preference for light, no attribute is written: the theme the page is written with
+  // stays.
   var saved = storedTheme();
   if (saved === "light" || saved === "dark") {
     root.setAttribute("data-theme", saved);
@@ -31,9 +39,9 @@
       storeTheme(next);
     });
   }
-  // #endregion
+  //endregion
 
-  // #region mobile nav
+  //region mobile nav
   var navToggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
   if (navToggle && nav) {
@@ -48,9 +56,9 @@
       }
     });
   }
-  // #endregion
+  //endregion
 
-  // #region tabs
+  //region tabs
   document.querySelectorAll("[data-tabs]").forEach(function (group) {
     var tabs = Array.prototype.slice.call(group.querySelectorAll('[role="tab"]'));
 
@@ -70,15 +78,16 @@
         var step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
         if (!step) { return; }
         event.preventDefault();
+        // The arrows wrap around the tabs; adding the length keeps the index non-negative when the step is -1.
         var next = tabs[(index + step + tabs.length) % tabs.length];
         select(next);
         next.focus();
       });
     });
   });
-  // #endregion
+  //endregion
 
-  // #region copy buttons
+  //region copy buttons
   document.querySelectorAll("[data-copy]").forEach(function (button) {
     button.addEventListener("click", function () {
       var card = button.closest(".code-card");
@@ -86,6 +95,8 @@
       if (!code) { return; }
 
       var text = code.innerText;
+      // The button reads "Copied" for 1600 ms, then its own label again. The label is kept in data-label on the first
+      // click, so a second click during the flash does not keep "Copied" as the label.
       var done = function () {
         var original = button.getAttribute("data-label") || button.textContent;
         button.setAttribute("data-label", original);
@@ -97,12 +108,16 @@
         }, 1600);
       };
 
+      // The Clipboard API is the browser's current way to copy; it exists only in a secure context and may refuse.
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, fallbackCopy);
       } else {
         fallbackCopy();
       }
 
+      // Runs when the Clipboard API is missing or refuses: the older copy command copies the selection, so the text is
+      // put in a textarea and selected. The textarea is read-only, so a phone opens no keyboard for it, and fixed and
+      // transparent, so the page neither shows it nor scrolls to it.
       function fallbackCopy() {
         var area = document.createElement("textarea");
         area.value = text;
@@ -116,14 +131,16 @@
       }
     });
   });
-  // #endregion
+  //endregion
 
-  // #region scroll-spy
+  //region scroll-spy
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
   var sections = navLinks
     .map(function (link) { return document.querySelector(link.getAttribute("href")); })
     .filter(Boolean);
 
+  // The root margin narrows the viewport to a band from 45% to 50% of its height, so the link marked active is that of
+  // the section crossing the middle of the screen.
   if (sections.length && "IntersectionObserver" in window) {
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -135,12 +152,14 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach(function (section) { observer.observe(section); });
   }
-  // #endregion
+  //endregion
 
-  // #region highlighting
+  //region highlighting
   /* Deliberately small: enough to colour the snippets on this page, not a general
      parser. Each pattern group maps to one token class; anything unmatched is left
      as escaped plain text. */
+  // @formatter:off
+  //language=RegExp
   var KOTLIN = new RegExp([
     "(\\/\\/[^\\n]*)",                                             // 1 line comment
     "(\"\"\"[\\s\\S]*?\"\"\"|\"(?:\\\\.|[^\"\\\\\\n])*\"|'(?:\\\\.|[^'\\\\\\n])*')", // 2 string
@@ -151,12 +170,14 @@
     "\\b([a-z][A-Za-z0-9_]*)(?=\\s*\\()"                           // 7 call
   ].join("|"), "g");
 
+  //language=RegExp
   var BASH = new RegExp([
     "(#[^\\n]*)",                                                  // 1 comment
     "(\"(?:\\\\.|[^\"\\\\\\n])*\"|'[^'\\n]*')",                    // 2 string
     "(^|\\n)(\\s*)(\\.\\/gradlew|[a-z][\\w.\\/-]*)(?=\\s|$)"       // 3-5 command word
   ].join("|"), "g");
 
+  //language=RegExp
   var XML = new RegExp([
     "(&lt;!--[\\s\\S]*?--&gt;)",                                   // 1 comment
     "(&lt;\\/?)([\\w:.-]+)",                                       // 2-3 tag
@@ -167,6 +188,7 @@
     1: "tok-comment", 2: "tok-string", 3: "tok-annotation", 4: "tok-keyword",
     5: "tok-number", 6: "tok-type", 7: "tok-func"
   };
+  // @formatter:on
 
   function escapeHtml(value) {
     return value
@@ -184,6 +206,7 @@
     KOTLIN.lastIndex = 0;
     while ((match = KOTLIN.exec(source)) !== null) {
       out += escapeHtml(source.slice(last, match.index));
+      // 7 is the number of groups in KOTLIN and of entries in CLASSES; the three change together.
       for (var group = 1; group <= 7; group++) {
         if (match[group] !== undefined) {
           out += span(CLASSES[group], escapeHtml(match[group]));
@@ -207,6 +230,7 @@
       } else if (match[2] !== undefined) {
         out += span("tok-string", escapeHtml(match[2]));
       } else {
+        // The line break and the indentation before a command word are written back unchanged; only the word is wrapped.
         out += escapeHtml(match[3] || "") + escapeHtml(match[4] || "") +
                span("tok-func", escapeHtml(match[5]));
       }
@@ -225,6 +249,8 @@
     });
   }
 
+  // Only escaped text reaches innerHTML: the Kotlin and bash highlighters escape the block's textContent, and the XML
+  // one works on the block's own innerHTML, which holds escaped text only, adding nothing but the token spans.
   document.querySelectorAll("pre code[data-lang]").forEach(function (block) {
     var lang = block.getAttribute("data-lang");
     if (lang === "xml") {
@@ -235,5 +261,5 @@
       block.innerHTML = highlightKotlinLike(block.textContent);
     }
   });
-  // #endregion
+  //endregion
 })();

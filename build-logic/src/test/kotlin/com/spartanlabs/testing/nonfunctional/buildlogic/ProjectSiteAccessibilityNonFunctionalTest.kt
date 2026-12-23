@@ -34,16 +34,21 @@ class ProjectSiteAccessibilityNonFunctionalTest {
     // The text of [html] that a screen reader reads: without the elements marked aria-hidden="true", without the tags,
     // and with each entity that stands for white space read as a space.
     private fun spokenText(html: String): String = html
+        // An element whose opening tag holds aria-hidden="true", up to the closing tag of the same name, by the
+        // backreference \1.
         //language=RegExp
         .replace(Regex("""(?is)<([a-z][\w-]*)\b(?:[^>"']|"[^"]*"|'[^']*')*?\baria-hidden\s*=\s*["']?true["']?[^>]*>.*?</\1\s*>"""), " ")
         //language=RegExp
         .replace(Regex("""<[^>]*>"""), " ")
+        // The named and numbered entities of the space characters: the spaces of each width, the zero-width ones, the
+        // tab, the line feed and the carriage return.
         //language=RegExp
         .replace(Regex("""(?i)&(nbsp|ensp|emsp|thinsp|hairsp|zwsp|zwnj|zwj|#0*(9|10|13|32|160|8203)|#x0*(9|a|d|20|a0|200b));"""), " ")
 
     // The content of the element of [text] that carries the id [id], from its opening tag to the first closing tag of
     // its name; null when no element carries it.
     private fun contentOf(text: String, id: String): String? {
+        // Each opening tag, its name captured, quoted values read whole; the first that carries the id is the element.
         //language=RegExp
         val tag = Regex("""<([a-zA-Z][\w-]*)(?:[^>"']|"[^"]*"|'[^']*')*>""").findAll(text)
             .firstOrNull { id in attributeValues(it.value, "id") } ?: return null
@@ -53,6 +58,8 @@ class ProjectSiteAccessibilityNonFunctionalTest {
     @JUnitTest
     fun `each page declares its language and has exactly one main element`() {
         forEachProjectSitePage { name, text ->
+            // The attribute `lang` whole: not preceded by a word character, a colon or a hyphen, so `xml:lang` and
+            // `data-lang` do not count.
             //language=RegExp
             val lang = Regex("""(?i)(?<![\w:-])lang\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))""")
                 .find(openingTags(text, "html").firstOrNull().orEmpty())?.groups?.drop(1)?.firstNotNullOfOrNull { it?.value }
@@ -82,6 +89,7 @@ class ProjectSiteAccessibilityNonFunctionalTest {
     @JUnitTest
     fun `every button has an accessible name`() {
         forEachProjectSitePage { name, text ->
+            // Each button: its attributes, and its content, across lines, up to the first closing tag.
             //language=RegExp
             Regex("""(?s)<button\b([^>]*)>(.*?)</button>""").findAll(text).forEach { button ->
                 val attributes = button.groupValues[1]
@@ -128,12 +136,14 @@ class ProjectSiteAccessibilityNonFunctionalTest {
             assertTrue(!Regex("""user-scalable=(no|0)\b""").containsMatchIn(content), "$name: viewport $content turns zoom off")
             //language=RegExp
             val maximum = Regex("""maximum-scale=([\d.]+)""").find(content)?.groupValues?.get(1)?.toDouble()
+            // WCAG 2.2 success criterion 1.4.4 asks that text can be resized to 200%, so a maximum scale holds at least 2.
             assertTrue(maximum == null || maximum >= 2, "$name: viewport $content limits zoom")
         }
     }
 
     @JUnitTest
     fun `the stylesheet lets the header's brand shrink at a phone's width, so the menu button stays on screen`() {
+        // A Windows checkout may end lines with CRLF; the carriage returns go, so the patterns see LF alone.
         val styles = readRepositoryFile("website/assets/styles.css").replace("\r", "")
         // Each `@media (max-width: <n>px)` block that applies at a 375px screen, up to its closing brace at the start of
         // a line.
