@@ -10,8 +10,10 @@ import com.spartanlabs.testing.support.buildlogic.onlyIfConditions
 //endregion
 
 //region 2. Intended Function
+import com.vanniktech.maven.publish.DeploymentValidation
 import org.gradle.api.Project
 import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+import org.gradle.api.provider.Provider
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.plugin.devel.GradlePluginDevelopmentExtension
@@ -49,7 +51,9 @@ import org.junit.jupiter.api.Test as JUnitTest
  * subproject too; language and API versions that follow the compiler options; and the Maven Central task. No Dokka for
  * a Gradle plugin module without Kotlin, and neither Dokka nor a publication for a Kotlin module with no kind plugin.
  * For these two kinds, the wiring of the rule that leaves test publications unsigned: every `Sign` task carries its
- * condition, which holds while no task graph has decided otherwise.
+ * condition, which holds while no task graph has decided otherwise. For a version-catalog module, with the Maven publish
+ * plugin's Gradle properties set to the contrary: an upload to Maven Central releases nothing, and a release waits for
+ * Central's validation.
  */
 class PublicationConventionComponentTest {
 
@@ -175,6 +179,25 @@ class PublicationConventionComponentTest {
                 assertFalse(it in project.tasks.names, "$it, $order")
             }
         }
+    }
+    //endregion
+
+    //region release
+    private fun Project.dependencyNames(task: String): Set<String> =
+        tasks.getByName(task).let { it.taskDependencies.getDependencies(it) }.map { it.name }.toSet()
+
+    @JUnitTest
+    fun `release - no Gradle property makes an upload release, and a release waits for Central's validation`() {
+        gradleUserHome.resolve("gradle.properties")
+            .writeText("mavenCentralAutomaticPublishing=true\nmavenCentralDeploymentValidation=NONE\n")
+        val project = catalogModule()
+
+        val release = "enableAutomaticMavenCentralPublishing"
+        assertFalse(release in project.dependencyNames("publishMavenPublicationToMavenCentralRepository"))
+        assertTrue(release in project.dependencyNames("publishAndReleaseToMavenCentral"))
+        // Read by its name: the task's type, which declares the property, is internal to the Maven publish plugin.
+        val validation = project.tasks.getByName(release).property("validateDeployment") as Provider<*>
+        assertEquals(DeploymentValidation.VALIDATED, validation.get())
     }
     //endregion
 

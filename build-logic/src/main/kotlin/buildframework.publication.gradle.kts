@@ -9,6 +9,7 @@ import com.spartanlabs.buildlogic.themeDokka
 //endregion
 
 //region 2. Intended Function
+import com.vanniktech.maven.publish.DeploymentValidation
 import com.vanniktech.maven.publish.GradlePlugin
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
@@ -23,6 +24,7 @@ import com.vanniktech.maven.publish.VersionCatalog
 // POM depends on its JVM artifact; and the `test` file repository the tests resolve from, whose publications are left
 // unsigned in a build that publishes nowhere else. Each module sets its own POM name and description. A module on
 // another version line sets `version` before applying this convention, as `buildframework.markers-line` does.
+// An upload to Maven Central releases nothing; `publishAndReleaseToMavenCentral` releases.
 // A release needs, never committed: the Central credentials and a signing key, as Gradle properties.
 
 plugins {
@@ -31,7 +33,8 @@ plugins {
 
 //region publication
 mavenPublishing {
-    publishToMavenCentral()
+    // Both arguments are given, so that no Gradle property of the Maven publish plugin chooses them.
+    publishToMavenCentral(automaticRelease = false, validateDeployment = DeploymentValidation.VALIDATED)
     // The plugin requires a signature only off -SNAPSHOT.
     signAllPublications()
     // Read once, now: a version set later is not published.
