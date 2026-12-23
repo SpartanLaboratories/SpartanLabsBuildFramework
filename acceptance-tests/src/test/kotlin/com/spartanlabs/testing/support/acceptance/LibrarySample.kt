@@ -36,7 +36,7 @@ import java.util.zip.ZipOutputStream
  * - a strict pin of `kotlin-stdlib` that its release-metadata check holds it to, at the version its dependency is
  *   pinned at, or at the Gradle property `pinnedKotlin` while that is set.
  *
- * Every public declaration carries KDoc. Stateless: each call builds the sample anew.
+ * Every public declaration of its main sources carries KDoc. Stateless: each call builds the sample anew.
  */
 internal object LibrarySample {
 

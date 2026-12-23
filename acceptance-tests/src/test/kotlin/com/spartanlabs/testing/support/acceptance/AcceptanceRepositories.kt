@@ -17,9 +17,10 @@ import java.nio.file.Path
  * publishes to `<module>/build/test-repo` before the set runs, and a nested build resolves the framework's group from
  * those four folders alone ([source]). Stateless; every value is read at each call.
  *
- * The members that read the repository's directory or the build's version, [version], [testRepository],
- * [repositories] and [source], throw [IllegalStateException] when the test runs outside `e2eTest` and
- * `nonfunctionalTest`, the tasks that set both.
+ * [version] and [source] read the build's version, which only `e2eTest` and `nonfunctionalTest` set, and throw
+ * [IllegalStateException] in any other task. [testRepository], [repositories] and [source] read the repository's
+ * directory, and throw [IllegalStateException] in a task that does not set it; the module's `gatingTest` and `test` set
+ * it too.
  */
 internal object AcceptanceRepositories {
 

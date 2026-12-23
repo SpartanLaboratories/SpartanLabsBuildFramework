@@ -71,7 +71,7 @@ class WorkflowsGatingTest {
     }
 
     @JUnitTest
-    fun `no CI job or command has a condition or continues on an error`() {
+    fun `only the upload steps and the job that reads the sets have a condition, and nothing continues on an error`() {
         // Either would let a required check report success for a command that did not run or did not pass. The two
         // conditions in the file are that of the steps that upload reports and that of the job that reads the result of
         // the sets.
@@ -80,7 +80,25 @@ class WorkflowsGatingTest {
             ci.lines().filter { it.trimStart(' ', '-').startsWith("if:") }.toSet(),
         )
         assertFalse("continue-on-error:" in ci)
-        assertTrue("      - run: test \"\${{ needs.nested-build-set.result }}\" = success" in ci.lines())
+    }
+
+    @JUnitTest
+    fun `the required check of the sets passes only when every set did`() {
+        // The job from its key to the end of the file, the file's last: its name, the job it needs, the condition that
+        // runs it when a set failed, and the one step that fails unless every set passed.
+        assertEquals(
+            """
+            |  plugin-tests:
+            |    name: Plugin tests (TestKit)
+            |    needs: nested-build-set
+            |    if: always()
+            |    runs-on: ubuntu-latest
+            |    timeout-minutes: 5
+            |    steps:
+            |      - run: test "${'$'}{{ needs.nested-build-set.result }}" = success
+            |""".trimMargin(),
+            "  plugin-tests:\n" + ci.substringAfter("\n  plugin-tests:\n"),
+        )
     }
 
     @JUnitTest
@@ -88,12 +106,36 @@ class WorkflowsGatingTest {
         //language=RegExp
         val commands = inEachJob(Regex("""(?m)^ {6}- run: \./gradlew (.+)$"""))
 
+        // Each command whole, so a command that ends in another one, such as `|| true`, fails.
         assertEquals(
-            listOf("build", RepositoryBuild.DOKKA_PUBLICATION_TASK, "\${{ matrix.set }}"),
-            // The task of each command: what stands before its options.
-            commands.map { it.substringBefore(" --") },
+            listOf(
+                "build --stacktrace",
+                "${RepositoryBuild.DOKKA_PUBLICATION_TASK} --stacktrace",
+                "\${{ matrix.set }} --continue --stacktrace",
+            ),
+            commands,
         )
-        assertTrue("        set: [${TestSet.nestedBuildTaskNames.joinToString()}]" in ci.lines())
+        // The strategy of the sets' job whole, so a set the matrix leaves out, by `exclude` or otherwise, fails.
+        assertEquals(
+            """
+            |    strategy:
+            |      fail-fast: false
+            |      matrix:
+            |        set: [${TestSet.nestedBuildTaskNames.joinToString()}]
+            |""".trimMargin(),
+            ci.substringAfter("\n    strategy:\n").substringBefore("\n    steps:\n").let { "    strategy:\n$it\n" },
+        )
+    }
+
+    @JUnitTest
+    fun `no run line of the CI workflow continues on the next line`() {
+        // A line more deeply indented than a step's `- run:` continues its command, as a folded YAML scalar does, so
+        // the line after each is blank, the next step or the next job.
+        val lines = ci.lines()
+        val following = lines.indices.filter { lines[it].startsWith("      - run:") }.map { lines.getOrElse(it + 1) { "" } }
+
+        assertTrue(following.isNotEmpty())
+        assertEquals(emptyList(), following.filterNot { it.isBlank() || it.takeWhile { c -> c == ' ' }.length <= 6 })
     }
 
     @JUnitTest

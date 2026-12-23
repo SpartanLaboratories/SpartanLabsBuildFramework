@@ -179,10 +179,11 @@ class RootScriptsEndToEndTest {
     //endregion
 
     private companion object {
-        // compileKotlin is the JVM library plugin's task, where the older Kotlin plugin at the root of cases g and l
-        // shows; generatePomFileForMavenPublication is the publishing plugin's, where its plugin at the root of cases c,
-        // d and j shows; and dokkaGeneratePublicationHtml is the publishing plugin's other task, where Dokka at the root
-        // of cases d, e and i shows.
+        // Every passing case runs the three: compileKotlin, the JVM library plugin's compilation, which in case g runs
+        // beside the older Kotlin plugin at the root; generatePomFileForMavenPublication, the publishing plugin's POM;
+        // and dokkaGeneratePublicationHtml, the publishing plugin's API reference, which in cases d and e also renders
+        // Dokka's aggregate at the root. The failing cases i to l fail while the modules' plugins are applied, before
+        // any task runs.
         val TASKS = arrayOf("compileKotlin", "generatePomFileForMavenPublication", "dokkaGeneratePublicationHtml")
 
         // The root's aggregate page and the pages of the two modules, as case d's build leaves them.
