@@ -108,8 +108,8 @@ class RootBuildFilesGatingTest {
 
         assertEquals(
             listOf(
-                "build-base", "build-catalog", "build-jvm-library", "build-publishing", "markers-core", "markers-core-commoncheck",
-                "test-harness",
+                "acceptance-tests", "build-base", "build-catalog", "build-jvm-library", "build-publishing", "markers-core",
+                "markers-core-commoncheck", "test-harness",
             ),
             // The parenthesis follows `include` at once, so an includeBuild(...) is not a match.
             //language=RegExp
