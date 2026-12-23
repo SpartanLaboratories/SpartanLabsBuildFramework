@@ -140,11 +140,11 @@ class PluginModuleFilesEndToEndTest {
             variantDependencies("build-publishing"),
             "build-publishing",
         )
-        // The runtime variant carries build-base and the two plugins; the API variant carries nothing beside build-base,
-        // whether or not it carries build-base itself.
-        val jvmLibrary = variantDependencies("build-jvm-library")
-        assertEquals(setOf(base, kotlin, validator), jvmLibrary.getValue(RUNTIME), "build-jvm-library")
-        assertEquals(emptySet(), jvmLibrary.getValue(API) - base, "build-jvm-library")
+        assertEquals(
+            mapOf(API to setOf(base), RUNTIME to setOf(base, kotlin, validator)),
+            variantDependencies("build-jvm-library"),
+            "build-jvm-library",
+        )
     }
 
     @JUnitTest
@@ -227,10 +227,9 @@ class PluginModuleFilesEndToEndTest {
             coordinates.getValue("build-base"),
             "build-base",
         )
-        // build-base is held to its group, artifact and version, whatever its scope; the other two to their scope too.
         assertEquals(
             listOf(
-                listOf(GROUP, "build-base", version),
+                listOf(GROUP, "build-base", version, "compile"),
                 listOf("org.jetbrains.kotlin.jvm", "org.jetbrains.kotlin.jvm.gradle.plugin", catalogVersion("kotlin"), "runtime"),
                 listOf(
                     "org.jetbrains.kotlinx.binary-compatibility-validator",
@@ -239,7 +238,7 @@ class PluginModuleFilesEndToEndTest {
                     "runtime",
                 ),
             ),
-            coordinates.getValue("build-jvm-library").map { if (it[1] == "build-base") it.take(3) else it },
+            coordinates.getValue("build-jvm-library"),
             "build-jvm-library",
         )
         assertEquals(
@@ -289,6 +288,7 @@ class PluginModuleFilesEndToEndTest {
     private companion object {
         const val GROUP = AcceptanceRepositories.GROUP
         const val JAVA_17 = 17
+        // The class-file major version of Java 17: the release number plus 44.
         const val JAVA_17_MAJOR = 61
         const val API = "apiElements"
         const val RUNTIME = "runtimeElements"

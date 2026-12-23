@@ -1,5 +1,5 @@
 // jvm-library-plugin — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework main aa4fb16 (2026-12-22). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework fix/issue-34-build-base-compile-scope c338af2 (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -30,7 +30,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.rb -> repo.jvm "Configures"
         repo.jvm.id -> repo.jvm.plugin "Is implemented by"
         repo.jvm.plugin -> repo.jvm.version "Checks first"
-        repo.jvm.plugin -> repo.base "Applies"
+        repo.jvm.plugin -> repo.base "Depends on (api) and applies"
         repo.jvm.plugin -> repo.jvm.compilers "Sets up"
         repo.jvm.plugin -> repo.jvm.api "Sets up"
         repo.jvm.plugin -> repo.jvm.tests "Sets up"

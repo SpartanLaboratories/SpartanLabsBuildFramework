@@ -4,6 +4,7 @@ package com.spartanlabs.testing.e2e.build.acceptance
 // 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.acceptance.AcceptanceRepositories
 import com.spartanlabs.testing.support.acceptance.LibrarySample
+import com.spartanlabs.testing.support.acceptance.withBuildLogic
 import com.spartanlabs.testing.support.build.NestedBuild
 import com.spartanlabs.testing.support.build.PomFile
 import com.spartanlabs.testing.support.build.ProjectWorkspace
@@ -43,29 +44,6 @@ class LibraryConventionEndToEndTest {
     fun buildTheModuleWithTheConvention() {
         workspace = ProjectWorkspace.create("cv").getOrThrow()
         val source = AcceptanceRepositories.source()
-        val marker = "$PUBLISHING_ID:$PUBLISHING_ID.gradle.plugin:${source.version}"
-        val buildLogicRepositories = source.repositoryStatements().joinToString("\n") { "        $it" }
-        //language=kotlin
-        val buildLogicSettings = """
-            |pluginManagement {
-            |    repositories { gradlePluginPortal() }
-            |}
-            |
-            |dependencyResolutionManagement {
-            |    repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
-            |    repositories {
-            |$buildLogicRepositories
-            |    }
-            |}
-            |
-            |rootProject.name = "build-logic"
-            |""".trimMargin()
-        //language=kotlin
-        val buildLogicScript = """
-            |plugins { `kotlin-dsl` }
-            |
-            |dependencies { implementation("$marker") }
-            |""".trimMargin()
         //language=kotlin
         val convention = """
             |plugins { id("$PUBLISHING_ID") }
@@ -86,7 +64,10 @@ class LibraryConventionEndToEndTest {
         val settings = SampleProject.settings(
             source,
             "convention",
-            pluginManagementStatements = listOf("includeBuild(\"build-logic\")"),
+            pluginManagementStatements = listOf(
+                //language=kotlin
+                "includeBuild(\"build-logic\")",
+            ),
             dependencyResolutionStatements = listOf(LibrarySample.catalogStatement()),
         )
         workspace.write(
@@ -94,9 +75,7 @@ class LibraryConventionEndToEndTest {
                 .withFile(SampleProject.SETTINGS_FILE, settings)
                 .withFile(SampleProject.BUILD_SCRIPT_FILE, script)
                 .withFile(SampleProject.GRADLE_PROPERTIES_FILE, SampleProject.GRADLE_PROPERTIES)
-                .withFile("build-logic/settings.gradle.kts", buildLogicSettings)
-                .withFile("build-logic/build.gradle.kts", buildLogicScript)
-                .withFile("build-logic/src/main/kotlin/library-convention.gradle.kts", convention)
+                .withBuildLogic(source, PUBLISHING_ID, convention)
                 .withFile("src/main/kotlin/sample/convention/Named.kt", DECLARATION),
         ).getOrThrow()
 

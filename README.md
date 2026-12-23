@@ -131,6 +131,10 @@ annotation has leaves nothing out of the dump and fails no build.
   dependencies { "bcv-rt-jvm-cp"("org.ow2.asm:asm-tree:9.9") }
   ```
 
+- **A convention of the library's own,** in its build logic, can set what its modules share, such as the Java floor.
+  With this plugin's marker, `<id>:<id>.gradle.plugin:<version>`, as a dependency it compiles `spartanBuild { }`.
+  One that also uses `kotlin { }` or `apiValidation { }` needs the marker of `org.jetbrains.kotlin.jvm` or of
+  `org.jetbrains.kotlinx.binary-compatibility-validator` as well, at the version this plugin brings.
 - **One framework version.** The plugins of the framework work together at one version only. A build that applies this
   plugin with a `build-base` of another version fails when the plugin is applied, with a message that names both
   versions.

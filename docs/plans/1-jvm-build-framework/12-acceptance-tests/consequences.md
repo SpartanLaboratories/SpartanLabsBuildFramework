@@ -195,7 +195,7 @@ this unit is built ([`plan.md`](plan.md#22-what-the-landed-units-hand-this-one) 
 | The README's account of how a library applies the framework, with the test in this module's `e2e` set that compiles each of its snippets | [#14][i14] | A README whose every snippet builds against the published framework |
 | Central's validation of the framework's own artifacts, signed, the three markers and the catalog among them | [#14][i14], at the first upload | A11 settled beyond what a file repository shows |
 | The pass case of the umbrella checks, over an umbrella module that folds others in | [#17][i17] | The two checks shown passing on the construction a library uses |
-| A library's own convention with the JVM library plugin's marker alone as its dependency | [#34][i34], with its fix | The case left out here ([`plan.md`](plan.md#4-non-goals) section 4) |
+| A library's own convention with the JVM library plugin's marker alone as its dependency | [#34][i34], with its fix | The case left out here ([`plan.md`](plan.md#4-non-goals) section 4). **Closed** by [#34][i34]: `JvmLibraryConventionEndToEndTest`, and `PluginModuleFilesEndToEndTest` states the scope of `build-jvm-library`'s `build-base` ([`../7-jvm-library-plugin/34-build-base-compile-scope/final-implementation.md`](../7-jvm-library-plugin/34-build-base-compile-scope/final-implementation.md)) |
 | The validator's refusal of library projects below one another | None: [#19][i19] retires the refusal | No test pins it meanwhile |
 
 Each follow-up of [`plan.md`](plan.md#13-sequencing-and-follow-ups) section 13 is a row above, and the first row is

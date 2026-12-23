@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Pom scm and licence",
   "issueTitle": "The framework's own POMs state a git:// address that GitHub no longer serves",
   "function": "`organizationDefaults()` in `build-logic` writes the organization's POM entries of the five modules this repository publishes. It gives the SCM connection as a `git://` address, a protocol GitHub no longer serves, and the licence by its long name with an `http` address, where the publishing plugin gives a library `Apache-2.0` and `https`. Nothing is published yet, and a published POM cannot be changed, so the entries are to be right before the first release (#14). The fix the issue proposes: the `https` connection, and `Apache-2.0` with the `https` address of its text, the forms the publishing plugin already gives, with the tests that compare these entries amended to match.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-23T16:48:18Z",
   "parent": null,
   "fixOf": {
@@ -24,7 +24,470 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "fe0c1e2985430c55d510eed66e459789cec75e05",
     "date": "2026-12-23"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "f2e141085277e855d212492a627995d07359c678",
+    "merge": "f2e141085277e855d212492a627995d07359c678",
+    "pr": 54,
+    "date": "2026-12-23",
+    "at": "2026-12-23T18:06:13Z",
+    "footprint": {
+      "computed": {
+        "base": "fe0c1e2",
+        "merge": "f2e1410",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 29,
+        "add": 15020,
+        "del": 5853,
+        "byKind": {
+          "tests": {
+            "files": 1,
+            "add": 8,
+            "del": 6
+          },
+          "build": {
+            "files": 2,
+            "add": 18,
+            "del": 9
+          },
+          "documents": {
+            "files": 7,
+            "add": 252,
+            "del": 2
+          },
+          "boards": {
+            "files": 19,
+            "add": 14742,
+            "del": 5836
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 24,
+          "add": 14985,
+          "del": 5838,
+          "kinds": {
+            "documents": 245,
+            "boards": 20578
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 17,
+              "add": 14932,
+              "del": 5787,
+              "kinds": {
+                "documents": 245,
+                "boards": 20474
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 14,
+                  "add": 14392,
+                  "del": 5649,
+                  "kinds": {
+                    "documents": 245,
+                    "boards": 19796
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/3-repository-build/",
+                      "files": 6,
+                      "add": 9817,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 241,
+                        "boards": 9576
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/13-project-site/",
+                      "files": 3,
+                      "add": 4252,
+                      "del": 1540,
+                      "kinds": {
+                        "boards": 5792
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/11-markers/",
+                      "files": 1,
+                      "add": 1,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 2
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/",
+                      "files": 1,
+                      "add": 1,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 2
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 7,
+              "add": 53,
+              "del": 51,
+              "kinds": {
+                "boards": 104
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/repository-build/",
+                  "files": 3,
+                  "add": 18,
+                  "del": 16,
+                  "kinds": {
+                    "boards": 34
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 3,
+          "add": 26,
+          "del": 15,
+          "kinds": {
+            "tests": 14,
+            "build": 27
+          },
+          "system": "repository-build",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 3,
+              "add": 26,
+              "del": 15,
+              "kinds": {
+                "tests": 14,
+                "build": 27
+              },
+              "system": "repository-build",
+              "children": [
+                {
+                  "path": "build-logic/src/main/",
+                  "files": 2,
+                  "add": 18,
+                  "del": 9,
+                  "kinds": {
+                    "build": 27
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/main/kotlin/",
+                      "files": 2,
+                      "add": 18,
+                      "del": 9,
+                      "kinds": {
+                        "build": 27
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 1,
+                  "add": 8,
+                  "del": 6,
+                  "kinds": {
+                    "tests": 14
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 1,
+                      "add": 8,
+                      "del": 6,
+                      "kinds": {
+                        "tests": 14
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "markers-core/",
+          "files": 1,
+          "add": 6,
+          "del": 0,
+          "kinds": {
+            "documents": 6
+          },
+          "system": "markers"
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/dashboard.html",
+          "add": 6961,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/13-project-site/dashboard.html",
+          "add": 1418,
+          "del": 514,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/13-project-site/plan.js",
+          "add": 1417,
+          "del": 513,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/13-project-site/plan.json",
+          "add": 1417,
+          "del": 513,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/dashboard.html",
+          "add": 107,
+          "del": 1369,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.js",
+          "add": 107,
+          "del": 1369,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.json",
+          "add": 107,
+          "del": 1369,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/plan.js",
+          "add": 1309,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/plan.json",
+          "add": 1306,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 180,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 180,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 180,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/plan.md",
+          "add": 158,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/final-implementation.md",
+          "add": 64,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 23,
+          "del": 23,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-build/index.html",
+          "add": 13,
+          "del": 11,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/consequences.md",
+          "add": 19,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/PublicationDefaults.kt",
+          "add": 13,
+          "del": 5,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/GeneratedPom.kt",
+          "add": 8,
+          "del": 6,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/RepositoryBuild.kt",
+          "add": 5,
+          "del": 4,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/dashboards/repository-build/state.json",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "markers-core/CHANGELOG.md",
+          "add": 6,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "markers"
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 2,
+          "del": 2,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 3,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-build/workspace.dsl",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/11-markers/consequences.md",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/consequences.md",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "repository-build",
@@ -36,10 +499,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-23T17:17:32Z",
-    "updated": "2026-12-23T17:51:19Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-23T18:09:21Z",
+    "updated": "2026-12-23T18:09:21Z",
+    "detail": "Landed in PR #54.",
     "steps": [
       "sizing",
       "plan",
@@ -52,9 +515,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -86,9 +547,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-23T17:51:19Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-23T18:09:21Z"
     },
     "history": {
       "sizing": [
@@ -194,6 +654,98 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-23T17:17:32Z",
+          "ended": "2026-12-23T17:53:27Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-23T17:51:19Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-23T17:17:32Z",
+                "finished": "2026-12-23T17:28:19Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-23T17:28:19Z",
+                "finished": "2026-12-23T17:40:43Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-23T17:40:43Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "finished": "2026-12-23T17:40:43Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-23T17:40:43Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-23T17:43:18Z",
+                "finished": "2026-12-23T17:46:07Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-23T17:46:07Z",
+                "finished": "2026-12-23T17:51:19Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-23T17:53:27Z",
+          "ended": "2026-12-23T17:54:01Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-23T17:53:27Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-23T17:54:01Z",
+          "ended": "2026-12-23T18:09:21Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-23T17:54:01Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
+        }
       ]
     },
     "next": null,
@@ -295,6 +847,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-23",
       "ref": "plan.md",
       "note": "A bug fix in one system, the repository's own build, test first: the expected entries, then the two source files and the two changelogs. No version moves, since both lines are at `1.0.0-SNAPSHOT`."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-23",
+      "ref": "PR #54",
+      "note": "merged as f2e1410"
     }
   ],
   "trail": [
@@ -358,6 +917,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-23",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Landed in PR #54, merge f2e1410",
+      "ref": "PR #54"
     }
   ],
   "rows": [
@@ -378,67 +953,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#33",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/33"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "files": [
-          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/PublicationDefaults.kt",
-          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/RepositoryBuild.kt"
-        ],
-        "statements": [
-          {
-            "text": "Set the connection in `organizationDefaults()` to `scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git`. The developer connection stayed as it was. A line comment says why the address is an `https` one, and the function's KDoc states the form of both connections.",
-            "state": "amended",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The POM entries (section 3). `MavenPom.organizationDefaults()` writes the licence as `Apache-2.0`, at `https://www.apache.org/licenses/LICENSE-2.0.txt`, with the distribution `repo`; the SCM `url` as `RepositoryBuild.REPOSITORY_URL`, with no slash at its end; and the SCM connection as `scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git`. Its signature and the other entries are as they were, and `buildframework.publication`, which calls it, is unchanged. · Comments and KDoc (section 3). The KDoc of `organizationDefaults()` states the forms of the licence and of the …",
-              "hash": "3a9905f6bf03"
-            }
-          },
-          {
-            "text": "Set the SCM `url` to `RepositoryBuild.REPOSITORY_URL`, with no slash at its end. The constant's KDoc now names it as the POM's URL and its SCM URL. The KDoc of two more declarations in the two files was corrected or extended, and `DOKKA_FOOTER` was marked as HTML.",
-            "state": "amended",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The POM entries (section 3). `MavenPom.organizationDefaults()` writes the licence as `Apache-2.0`, at `https://www.apache.org/licenses/LICENSE-2.0.txt`, with the distribution `repo`; the SCM `url` as `RepositoryBuild.REPOSITORY_URL`, with no slash at its end; and the SCM connection as `scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git`. Its signature and the other entries are as they were, and `buildframework.publication`, which calls it, is unchanged. · Comments and KDoc (section 3). The KDoc of `organizationDefaults()` states the forms of the licence and of the …",
-              "hash": "3a9905f6bf03"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The KDoc of `organizationDefaults()` states that both SCM connections have Maven's form `scm:git:<address>`: `connection` reads over `https` without an account, and `developerConnection` writes over `ssh`.",
-            "why": "The plan kept the KDoc as it was. A published POM cannot be changed, so the forms the function writes belong to its contract, not the list of entries alone.",
-            "when": "Document step, after Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "../../8-publishing-plugin/research/pom-entries.md#f1-mavens-text-on-licence-and-scm-consensus-maven-pom-reference"
-          },
-          {
-            "what": "A line comment on `connection` says why the address is an `https` one.",
-            "why": "The plan named one line comment, on `repo`. GitHub serves no `git://` address, and an `ssh` one asks for an account even to read.",
-            "when": "Document step, after Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "../../8-publishing-plugin/research/pom-entries.md#f3-git-is-gone-from-github-consensus-github-2021-and-2022"
-          },
-          {
-            "what": "The KDoc of `MULTIPLATFORM_LIBRARY_KOTLIN` in `RepositoryBuild.kt` names the markers' standard library by its alias, `markers-kotlin-stdlib`, at the version `markers-kotlin`.",
-            "why": "It named the version as if it were the library. The plan changed only the KDoc of `REPOSITORY_URL` in that file.",
-            "when": "Document step, after Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "../../11-markers/plan.md#52-the-two-floors"
-          },
-          {
-            "what": "The KDoc of `leaveTestPublicationsUnsigned()` says when the signing decision is made and read, and the constant `DOKKA_FOOTER` is marked as HTML for the editor.",
-            "why": "The plan names neither place. Both are documentation in the files this fix changes, and what the code does is the same.",
-            "when": "Document step, after Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#3-fix"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -513,7 +1027,68 @@ window.dashboardLive&&window.dashboardLive("plan",
           "source": "plan.md §2",
           "link": "plan.md#2-root-cause"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/PublicationDefaults.kt",
+          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/RepositoryBuild.kt"
+        ],
+        "statements": [
+          {
+            "text": "Set the connection in `organizationDefaults()` to `scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git`. The developer connection stayed as it was. A line comment says why the address is an `https` one, and the function's KDoc states the form of both connections.",
+            "state": "amended",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The POM entries (section 3). `MavenPom.organizationDefaults()` writes the licence as `Apache-2.0`, at `https://www.apache.org/licenses/LICENSE-2.0.txt`, with the distribution `repo`; the SCM `url` as `RepositoryBuild.REPOSITORY_URL`, with no slash at its end; and the SCM connection as `scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git`. Its signature and the other entries are as they were, and `buildframework.publication`, which calls it, is unchanged. · Comments and KDoc (section 3). The KDoc of `organizationDefaults()` states the forms of the licence and of the …",
+              "hash": "3a9905f6bf03"
+            }
+          },
+          {
+            "text": "Set the SCM `url` to `RepositoryBuild.REPOSITORY_URL`, with no slash at its end. The constant's KDoc now names it as the POM's URL and its SCM URL. The KDoc of two more declarations in the two files was corrected or extended, and `DOKKA_FOOTER` was marked as HTML.",
+            "state": "amended",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The POM entries (section 3). `MavenPom.organizationDefaults()` writes the licence as `Apache-2.0`, at `https://www.apache.org/licenses/LICENSE-2.0.txt`, with the distribution `repo`; the SCM `url` as `RepositoryBuild.REPOSITORY_URL`, with no slash at its end; and the SCM connection as `scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git`. Its signature and the other entries are as they were, and `buildframework.publication`, which calls it, is unchanged. · Comments and KDoc (section 3). The KDoc of `organizationDefaults()` states the forms of the licence and of the …",
+              "hash": "3a9905f6bf03"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The KDoc of `organizationDefaults()` states that both SCM connections have Maven's form `scm:git:<address>`: `connection` reads over `https` without an account, and `developerConnection` writes over `ssh`.",
+            "why": "The plan kept the KDoc as it was. A published POM cannot be changed, so the forms the function writes belong to its contract, not the list of entries alone.",
+            "when": "Document step, after Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "../../8-publishing-plugin/research/pom-entries.md#f1-mavens-text-on-licence-and-scm-consensus-maven-pom-reference"
+          },
+          {
+            "what": "A line comment on `connection` says why the address is an `https` one.",
+            "why": "The plan named one line comment, on `repo`. GitHub serves no `git://` address, and an `ssh` one asks for an account even to read.",
+            "when": "Document step, after Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "../../8-publishing-plugin/research/pom-entries.md#f3-git-is-gone-from-github-consensus-github-2021-and-2022"
+          },
+          {
+            "what": "The KDoc of `MULTIPLATFORM_LIBRARY_KOTLIN` in `RepositoryBuild.kt` names the markers' standard library by its alias, `markers-kotlin-stdlib`, at the version `markers-kotlin`.",
+            "why": "It named the version as if it were the library. The plan changed only the KDoc of `REPOSITORY_URL` in that file.",
+            "when": "Document step, after Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "../../11-markers/plan.md#52-the-two-floors"
+          },
+          {
+            "what": "The KDoc of `leaveTestPublicationsUnsigned()` says when the signing decision is made and read, and the constant `DOKKA_FOOTER` is marked as HTML for the editor.",
+            "why": "The plan names neither place. Both are documentation in the files this fix changes, and what the code does is the same.",
+            "when": "Document step, after Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#3-fix"
+          }
+        ]
+      }
     },
     {
       "id": "licence-entry",
@@ -531,45 +1106,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#33",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/33"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "files": [
-          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/PublicationDefaults.kt"
-        ],
-        "statements": [
-          {
-            "text": "Named the licence `Apache-2.0`, with the address `https://www.apache.org/licenses/LICENSE-2.0.txt`. The KDoc of `organizationDefaults()` now states that name and the distribution.",
-            "state": "amended",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The POM entries (section 3). `MavenPom.organizationDefaults()` writes the licence as `Apache-2.0`, at `https://www.apache.org/licenses/LICENSE-2.0.txt`, with the distribution `repo`; the SCM `url` as `RepositoryBuild.REPOSITORY_URL`, with no slash at its end; and the SCM connection as `scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git`. Its signature and the other entries are as they were, and `buildframework.publication`, which calls it, is unchanged. · Comments and KDoc (section 3). The KDoc of `organizationDefaults()` states the forms of the licence and of the …",
-              "hash": "3a9905f6bf03"
-            }
-          },
-          {
-            "text": "Set `distribution` to `repo`, with a line comment that says what the word means to Maven.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The POM entries (section 3). `MavenPom.organizationDefaults()` writes the licence as `Apache-2.0`, at `https://www.apache.org/licenses/LICENSE-2.0.txt`, with the distribution `repo`; the SCM `url` as `RepositoryBuild.REPOSITORY_URL`, with no slash at its end; and the SCM connection as `scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git`. Its signature and the other entries are as they were, and `buildframework.publication`, which calls it, is unchanged. · Comments and KDoc (section 3). The KDoc of `organizationDefaults()` states the forms of the licence and of the …",
-              "hash": "3a9905f6bf03"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The KDoc of `organizationDefaults()` states that the licence is named by its SPDX identifier, `Apache-2.0`, with the distribution `repo`.",
-            "why": "The plan kept the KDoc as it was. A published POM cannot be changed, so the forms the function writes belong to its contract, not the list of entries alone.",
-            "when": "Document step, after Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "../../8-publishing-plugin/research/pom-entries.md#f1-mavens-text-on-licence-and-scm-consensus-maven-pom-reference"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -643,7 +1179,46 @@ window.dashboardLive&&window.dashboardLive("plan",
           "source": "plan.md §2",
           "link": "plan.md#2-root-cause"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/PublicationDefaults.kt"
+        ],
+        "statements": [
+          {
+            "text": "Named the licence `Apache-2.0`, with the address `https://www.apache.org/licenses/LICENSE-2.0.txt`. The KDoc of `organizationDefaults()` now states that name and the distribution.",
+            "state": "amended",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The POM entries (section 3). `MavenPom.organizationDefaults()` writes the licence as `Apache-2.0`, at `https://www.apache.org/licenses/LICENSE-2.0.txt`, with the distribution `repo`; the SCM `url` as `RepositoryBuild.REPOSITORY_URL`, with no slash at its end; and the SCM connection as `scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git`. Its signature and the other entries are as they were, and `buildframework.publication`, which calls it, is unchanged. · Comments and KDoc (section 3). The KDoc of `organizationDefaults()` states the forms of the licence and of the …",
+              "hash": "3a9905f6bf03"
+            }
+          },
+          {
+            "text": "Set `distribution` to `repo`, with a line comment that says what the word means to Maven.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The POM entries (section 3). `MavenPom.organizationDefaults()` writes the licence as `Apache-2.0`, at `https://www.apache.org/licenses/LICENSE-2.0.txt`, with the distribution `repo`; the SCM `url` as `RepositoryBuild.REPOSITORY_URL`, with no slash at its end; and the SCM connection as `scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git`. Its signature and the other entries are as they were, and `buildframework.publication`, which calls it, is unchanged. · Comments and KDoc (section 3). The KDoc of `organizationDefaults()` states the forms of the licence and of the …",
+              "hash": "3a9905f6bf03"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The KDoc of `organizationDefaults()` states that the licence is named by its SPDX identifier, `Apache-2.0`, with the distribution `repo`.",
+            "why": "The plan kept the KDoc as it was. A published POM cannot be changed, so the forms the function writes belong to its contract, not the list of entries alone.",
+            "when": "Document step, after Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "../../8-publishing-plugin/research/pom-entries.md#f1-mavens-text-on-licence-and-scm-consensus-maven-pom-reference"
+          }
+        ]
+      }
     },
     {
       "id": "pom-assertion",
@@ -663,52 +1238,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#33",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/33"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "files": [
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/GeneratedPom.kt"
-        ],
-        "statements": [
-          {
-            "text": "Amended the five expected entries first: the three tests failed on them with the convention untouched, and passed once it was corrected. Comments in the same file now say how `generatedPom` finds its task and reads the file, and what `assertOrganizationPom` leaves uncompared.",
-            "state": "amended",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on 2026-12-23, on Windows.",
-              "hash": "cf10d72efafd"
-            }
-          },
-          {
-            "text": "Added no test. The two classes hold 40 tests as before, and `build-logic`'s whole check passes.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on 2026-12-23, on Windows.",
-              "hash": "cf10d72efafd"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "A line comment in `generatedPom` says that the string it builds is the name Gradle gives the task that writes a publication's POM.",
-            "why": "The helper reaches the task by that name, which Gradle derives from the publication's and no code of this repository declares. The plan named one line comment, on `repo`.",
-            "when": "Document step, after Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#documentation-impact"
-          },
-          {
-            "what": "The KDoc of `generatedPom` says that the written file is parsed as XML, and a line comment in `assertOrganizationPom` says which of the POM's elements are not compared.",
-            "why": "The plan names neither place. Both are documentation in the file this fix changes, and what the code does is the same.",
-            "when": "Document step, after Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#3-fix"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -780,7 +1309,53 @@ window.dashboardLive&&window.dashboardLive("plan",
           "source": "plan.md §4",
           "link": "plan.md#4-regression-test"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/GeneratedPom.kt"
+        ],
+        "statements": [
+          {
+            "text": "Amended the five expected entries first: the three tests failed on them with the convention untouched, and passed once it was corrected. Comments in the same file now say how `generatedPom` finds its task and reads the file, and what `assertOrganizationPom` leaves uncompared.",
+            "state": "amended",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on 2026-12-23, on Windows.",
+              "hash": "cf10d72efafd"
+            }
+          },
+          {
+            "text": "Added no test. The two classes hold 40 tests as before, and `build-logic`'s whole check passes.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on 2026-12-23, on Windows.",
+              "hash": "cf10d72efafd"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "A line comment in `generatedPom` says that the string it builds is the name Gradle gives the task that writes a publication's POM.",
+            "why": "The helper reaches the task by that name, which Gradle derives from the publication's and no code of this repository declares. The plan named one line comment, on `repo`.",
+            "when": "Document step, after Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#documentation-impact"
+          },
+          {
+            "what": "The KDoc of `generatedPom` says that the written file is parsed as XML, and a line comment in `assertOrganizationPom` says which of the POM's elements are not compared.",
+            "why": "The plan names neither place. Both are documentation in the file this fix changes, and what the code does is the same.",
+            "when": "Document step, after Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#3-fix"
+          }
+        ]
+      }
     },
     {
       "id": "changelog",
@@ -796,37 +1371,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#33",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/33"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "CHANGELOG.md",
-          "markers-core/CHANGELOG.md"
-        ],
-        "statements": [
-          {
-            "text": "Added one entry to `CHANGELOG.md` under `### Fixed` of `## [Unreleased]`: the SCM connection over `https`, and the licence as `Apache-2.0` with the `https` address of its text and `repo` as its distribution.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The POM entries (section 3). `MavenPom.organizationDefaults()` writes the licence as `Apache-2.0`, at `https://www.apache.org/licenses/LICENSE-2.0.txt`, with the distribution `repo`; the SCM `url` as `RepositoryBuild.REPOSITORY_URL`, with no slash at its end; and the SCM connection as `scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git`. Its signature and the other entries are as they were, and `buildframework.publication`, which calls it, is unchanged. · Comments and KDoc (section 3). The KDoc of `organizationDefaults()` states the forms of the licence and of the …",
-              "hash": "3a9905f6bf03"
-            }
-          },
-          {
-            "text": "Added the same entry, for the POMs of `markers-core` and `markers-core-jvm`, to `markers-core/CHANGELOG.md`, which gained the `### Fixed` heading.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The POM entries (section 3). `MavenPom.organizationDefaults()` writes the licence as `Apache-2.0`, at `https://www.apache.org/licenses/LICENSE-2.0.txt`, with the distribution `repo`; the SCM `url` as `RepositoryBuild.REPOSITORY_URL`, with no slash at its end; and the SCM connection as `scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git`. Its signature and the other entries are as they were, and `buildframework.publication`, which calls it, is unchanged. · Comments and KDoc (section 3). The KDoc of `organizationDefaults()` states the forms of the licence and of the …",
-              "hash": "3a9905f6bf03"
-            }
-          }
-        ]
       },
       "options": [
         {
@@ -879,6 +1423,37 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §3",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "CHANGELOG.md",
+          "markers-core/CHANGELOG.md"
+        ],
+        "statements": [
+          {
+            "text": "Added one entry to `CHANGELOG.md` under `### Fixed` of `## [Unreleased]`: the SCM connection over `https`, and the licence as `Apache-2.0` with the `https` address of its text and `repo` as its distribution.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The POM entries (section 3). `MavenPom.organizationDefaults()` writes the licence as `Apache-2.0`, at `https://www.apache.org/licenses/LICENSE-2.0.txt`, with the distribution `repo`; the SCM `url` as `RepositoryBuild.REPOSITORY_URL`, with no slash at its end; and the SCM connection as `scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git`. Its signature and the other entries are as they were, and `buildframework.publication`, which calls it, is unchanged. · Comments and KDoc (section 3). The KDoc of `organizationDefaults()` states the forms of the licence and of the …",
+              "hash": "3a9905f6bf03"
+            }
+          },
+          {
+            "text": "Added the same entry, for the POMs of `markers-core` and `markers-core-jvm`, to `markers-core/CHANGELOG.md`, which gained the `### Fixed` heading.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The POM entries (section 3). `MavenPom.organizationDefaults()` writes the licence as `Apache-2.0`, at `https://www.apache.org/licenses/LICENSE-2.0.txt`, with the distribution `repo`; the SCM `url` as `RepositoryBuild.REPOSITORY_URL`, with no slash at its end; and the SCM connection as `scm:git:https://github.com/SpartanLaboratories/SpartanLabsBuildFramework.git`. Its signature and the other entries are as they were, and `buildframework.publication`, which calls it, is unchanged. · Comments and KDoc (section 3). The KDoc of `organizationDefaults()` states the forms of the licence and of the …",
+              "hash": "3a9905f6bf03"
+            }
+          }
+        ]
       }
     },
     {
@@ -1124,7 +1699,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "The framework's modules have correct licence and SCM entries in their POMs from their first release on. Nothing is published yet, so no consumer is affected and no version moves. The change reaches all nine publications of the five modules at once, the three plugin markers included.",
     "none": null,
     "release": {
@@ -1178,8 +1753,117 @@ window.dashboardLive&&window.dashboardLive("plan",
     "api": [],
     "conversion": [],
     "changes": [],
-    "source": "plan.md §1, §5",
-    "link": "plan.md#5-risks-and-edge-cases"
+    "source": "final-implementation.md; plan.md §1, §5",
+    "link": "final-implementation.md#as-built",
+    "dump": {
+      "computed": {
+        "base": "fe0c1e2",
+        "merge": "f2e1410",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": false,
+          "before": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "after": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "markers-core/api/markers-core.api",
+          "module": "markers-core",
+          "changed": false,
+          "before": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "after": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "base": "fe0c1e2985430c55d510eed66e459789cec75e05",

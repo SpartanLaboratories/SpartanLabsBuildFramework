@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-23T17:45:59Z",
+  "generated": "2026-12-23T19:16:58Z",
   "asOf": "2026-12-23",
   "tree": {
     "ref": "main",
-    "sha": "cb440fb"
+    "sha": "c338af2"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -4896,19 +4896,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     {
       "issue": 33,
       "title": "The framework's own POMs state a git:// address that GitHub no longer serves",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-14",
       "parent": null,
       "waitsOn": [],
       "blocks": [],
       "board": "1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/dashboard.html",
       "folder": "1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/",
-      "branch": "fix/issue-33-pom-scm-and-licence",
+      "branch": null,
       "system": "repository-build",
-      "step": "document",
-      "detail": "Document: 5 of 7 stages done; State boards current.",
-      "since": "2026-12-23T17:17:32Z",
-      "updated": "2026-12-23T17:43:18Z",
+      "step": "landed",
+      "detail": "Landed in PR #54.",
+      "since": "2026-12-23T18:09:21Z",
+      "updated": "2026-12-23T18:09:21Z",
       "qa": [
         {
           "pass": 1,
@@ -4928,15 +4929,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": 3,
-      "landed": null,
+      "landed": {
+        "pr": 54,
+        "merge": "f2e141085277e855d212492a627995d07359c678",
+        "version": null,
+        "date": "2026-12-23"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Repository build",
       "run": {
         "visits": [
@@ -4975,14 +4981,41 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "from": "2026-12-23T17:13:12Z",
             "to": "2026-12-23T17:17:32Z",
             "ms": 260000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-23T17:17:32Z",
+            "to": "2026-12-23T17:53:27Z",
+            "ms": 2155000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-23T17:53:27Z",
+            "to": "2026-12-23T17:54:01Z",
+            "ms": 34000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-23T17:54:01Z",
+            "to": "2026-12-23T18:06:13Z",
+            "ms": 732000
           }
         ],
-        "activeMs": 1754000,
+        "activeMs": 4675000,
         "untimed": 1,
         "rows": 6,
         "asBuilt": {
-          "as-planned": 3,
-          "pending": 3
+          "amended": 3,
+          "as-planned": 3
         },
         "qa": [
           {
@@ -4997,10 +5030,119 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-23T16:48:18Z",
-        "merged": null
+        "merged": "2026-12-23T18:06:13Z"
       },
       "group": "other",
       "order": 0
+    },
+    {
+      "issue": 34,
+      "title": "A library's own convention plugin cannot compile spartanBuild with the JVM library plugin alone",
+      "state": "OPEN",
+      "created": "2026-12-14",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": "1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/dashboard.html",
+      "folder": "1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/",
+      "branch": "fix/issue-34-build-base-compile-scope",
+      "system": "jvm-library-plugin",
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-23T18:47:00Z",
+      "updated": "2026-12-23T19:15:00Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "approved",
+          "date": "2026-12-23",
+          "at": "2026-12-23T18:47:00Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/ca070e8d/tests/index.html"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": 7,
+      "landed": null,
+      "reconciliation": {
+        "state": "as-built",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "JVM library plugin",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-23T18:23:03Z",
+            "to": "2026-12-23T18:36:25Z",
+            "ms": 802000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-23T18:36:25Z",
+            "to": "2026-12-23T18:36:25Z",
+            "ms": 0
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-23T18:36:25Z",
+            "to": "2026-12-23T18:44:30Z",
+            "ms": 485000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 50,
+            "from": "2026-12-23T18:44:30Z",
+            "to": "2026-12-23T18:47:00Z",
+            "ms": 150000
+          }
+        ],
+        "activeMs": 1437000,
+        "untimed": 1,
+        "rows": 7,
+        "asBuilt": {
+          "as-planned": 5,
+          "amended": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "approved",
+            "at": "2026-12-23T18:47:00Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-23T18:23:03Z",
+        "merged": null
+      },
+      "group": "other",
+      "order": 1
     },
     {
       "issue": 40,
@@ -5137,7 +5279,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "merged": "2026-12-20T20:44:14Z"
       },
       "group": "other",
-      "order": 1
+      "order": 2
     },
     {
       "issue": 42,
@@ -5289,7 +5431,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "merged": "2026-12-20T18:16:29Z"
       },
       "group": "other",
-      "order": 2
+      "order": 3
     }
   ],
   "roadmap": [
@@ -5422,13 +5564,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "labels": [],
       "created": "2026-12-14",
       "system": "jvm-library-plugin"
-    },
-    {
-      "issue": 33,
-      "title": "The framework's own POMs state a git:// address that GitHub no longer serves",
-      "labels": [],
-      "created": "2026-12-14",
-      "system": "repository-build"
     },
     {
       "issue": 29,

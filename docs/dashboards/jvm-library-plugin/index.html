@@ -797,7 +797,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <div class="guarantee-card"><h3>Failure model</h3>
       <ul><li>A setting that is not valid fails every build that needs it, with an <code>InvalidUserDataException</code> that names the setting.</li><li>A <code>build-base</code> of another framework version fails when the plugin is applied, naming both versions.</li><li>Inside, the value checks return <code>kotlin.Result</code>; the plugin throws what they hold.</li><li>A floor above the building JDK, or a Kotlin version the compiler dropped, fails in the compiler's own words.</li></ul></div>
     <div class="guarantee-card"><h3>Extension points</h3>
-      <ul><li>None: every class is internal. A library reaches the module by its plugin id and through <code>spartanBuild</code>.</li><li><span class="gap">Gap: no document states a stability tier for the plugin id.</span></li></ul></div>
+      <ul><li>None: every class is internal. A library reaches the module by its plugin id and through <code>spartanBuild</code>.</li><li>A library's own convention plugin can apply it and set <code>spartanBuild</code>, with this plugin's marker as its one dependency. One that also uses <code>kotlin { }</code> or <code>apiValidation { }</code> needs that plugin's marker too.</li><li><span class="gap">Gap: no document states a stability tier for the plugin id.</span></li></ul></div>
     <div class="guarantee-card"><h3>Test sets <small>14 classes</small></h3>
       <div class="bars" role="table" aria-label="Test classes per test set">
         <span class="lbl">integration</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">5</span>
@@ -805,7 +805,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <span class="lbl">gating</span><span class="trk"><span class="fil" style="width:60%"></span></span><span class="val">3</span>
         <span class="lbl">deterministic</span><span class="trk"><span class="fil" style="width:40%"></span></span><span class="val">2</span>
       </div>
-      <p>Packages <code>com.spartanlabs.testing.&lt;set&gt;.build.jvm</code>; run one set with <code>./gradlew :build-jvm-library:gatingTest</code>. The integration set builds sample libraries and is not on <code>check</code>. Report: <code>build/reports/tests/index.html</code>.</p></div>
+      <p>Packages <code>com.spartanlabs.testing.&lt;set&gt;.build.jvm</code>; run one set with <code>./gradlew :build-jvm-library:gatingTest</code>. The integration set builds sample libraries and is not on <code>check</code>. The gating set holds the scope of each dependency in the published POM. Report: <code>build/reports/tests/index.html</code>.</p></div>
     <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
       <ul><li>Version <code>1.0.0-SNAPSHOT</code>, the framework's line; nothing is released yet.</li><li>Checked on <code>check</code>: <code>api/build-jvm-library.api</code>, which is empty and has to stay so until something is made public.</li><li>Runs on Gradle 9 with Java 17 or newer; compiled at Kotlin 2.4.</li><li>The libraries it makes have a floor of Java 11 or newer.</li></ul></div>
     <div class="guarantee-card"><h3>Thread safety</h3>
@@ -813,16 +813,16 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <div class="guarantee-card"><h3>Resources to close</h3>
       <ul><li>Nothing to close: the plugin opens nothing that outlives a task.</li></ul></div>
     <div class="guarantee-card"><h3>On your classpath</h3>
-      <ul><li>No <code>api</code> dependency: <code>build-base</code> is on the run-time class path only.</li><li>The plugin carries the Kotlin JVM plugin and the validator at the catalog's versions, so a root script needs no line for either.</li><li>Consumed by libraries of this organization only; none can resolve it before the first release.</li></ul></div>
+      <ul><li><code>io.github.spartanlaboratories:build-base</code>, the same version, in compile scope: a library's own convention plugin compiles against <code>spartanBuild</code>.</li><li>Carried at run time: the Kotlin JVM plugin and the validator, at the catalog's versions, so a root script needs no line for either.</li><li>Consumed by libraries of this organization only; none can resolve it before the first release.</li></ul></div>
   </div>
 </section>
 
 <section class="context">
   <h2>Context</h2>
   <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-22</small></h3>
+    <div class="card"><h3>Roadmap <small>1 item · 2026-12-23</small></h3>
       <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue</small> <span class="chainprog" data-landed="9" data-total="12"><span data-unit="done">The repository's own build</span><span data-unit="done">The TestKit harness</span><span data-unit="done">Continuous integration</span><span data-unit="done">The base plugin</span><span data-unit="done">The JVM library plugin</span><span data-unit="done">The publishing plugin: publication and API documentation</span><span data-unit="done">The published-output checks</span><span data-unit="done">The published version catalog</span><span data-unit="done">The markers module</span><span data-unit="todo">The acceptance tests</span><span data-unit="todo">The project site</span><span data-unit="todo">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
+        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue</small> <span class="chainprog" data-landed="11" data-total="12"><span data-unit="done">The repository's own build</span><span data-unit="done">The TestKit harness</span><span data-unit="done">Continuous integration</span><span data-unit="done">The base plugin</span><span data-unit="done">The JVM library plugin</span><span data-unit="done">The publishing plugin: publication and API documentation</span><span data-unit="done">The published-output checks</span><span data-unit="done">The published version catalog</span><span data-unit="done">The markers module</span><span data-unit="done">The acceptance tests</span><span data-unit="done">The project site</span><span data-unit="todo">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
           <ul class="issues">
             <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/7" target="_blank" rel="noopener">#7</a><span><a data-board="7">The JVM library plugin</a></span><span class="tags"><span class="badge">closed</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8" target="_blank" rel="noopener">#8</a><span><a data-board="8">The publishing plugin: publication and API documentation</a></span><span class="tags"><span class="badge">closed</span></span></li>
@@ -830,7 +830,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           </ul>
           <p class="more">9 more of its issues touch other systems.</p></li>
       </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>4 open · 2026-12-22</small></h3>
+    <div class="card"><h3>Unscheduled issues <small>4 open · 2026-12-23</small></h3>
       <ul class="issues">
         <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/19" target="_blank" rel="noopener">#19</a><span><a data-board="19">The Kotlin Gradle plugin's own ABI validation</a></span><span class="tags"><span class="badge">open</span></span></li>
         <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/34" target="_blank" rel="noopener">#34</a><span><a data-board="34">A library's own convention plugin cannot compile spartanBuild with the JVM library plugin alone</a></span><span class="tags"><span class="badge">open</span></span></li>
@@ -844,6 +844,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <li>Plans that shaped the system: <a data-issue="1">#1</a> — <a href="../../plans/1-jvm-build-framework/architecture.md">its architecture</a></li>
         <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/7" target="_blank" rel="noopener">#7</a> <a data-board="7">The JVM library plugin</a> — the issue board that built the plugin; <a href="../../plans/1-jvm-build-framework/7-jvm-library-plugin/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/7-jvm-library-plugin/consequences.md">its consequences and known gaps</a></li>
         <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8" target="_blank" rel="noopener">#8</a> <a data-board="8">The publishing plugin: publication and API documentation</a> — the issue board that moved its tests onto the shared in-memory project and repository-file helpers; <a href="../../plans/1-jvm-build-framework/8-publishing-plugin/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/8-publishing-plugin/consequences.md">its consequences and known gaps</a></li>
+        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/34" target="_blank" rel="noopener">#34</a> <a data-board="34">A library's own convention plugin cannot compile spartanBuild with the JVM library plugin alone</a> — the issue board that put <code>build-base</code> in compile scope; <a href="../../plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/final-implementation.md">as built</a></li>
         <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
       </ul></div>
   </div>
@@ -858,12 +859,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "jvm-library-plugin",
   "version": null,
-  "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"},
-  "lastAmended": {"issue": 8, "title": "The publishing plugin: publication and API documentation", "sha": "0f1217c"},
-  "written": {"sha": "aa4fb16"},
-  "consumers": {"computed": {"sha": "aa4fb16", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-22T19:22:13Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}, {"slug": "version-catalog", "element": "repo.cat", "status": "built", "rel": "Names, at the framework's version"}], "artifact": {"module": "build-jvm-library", "coordinates": "io.github.spartanlaboratories:build-jvm-library", "version": null, "unreleased": true, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "9618110", "found": []}, {"repo": "KotlinBottools", "sha": "3a97b4a", "found": []}, {"repo": "SpartanGraphics", "sha": "d90f9e4", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "3596ad2", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Applies"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
-  "figures": {"computed": {"sha": "aa4fb16", "from": "git"}, "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}},
-  "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}}]
+  "asIs": {"ref": "fix/issue-34-build-base-compile-scope", "sha": "c338af2", "date": "2026-12-23T18:48:40Z"},
+  "lastAmended": {"issue": 34, "title": "A library's own convention plugin cannot compile spartanBuild with the JVM library plugin alone", "sha": "c338af2"},
+  "written": {"sha": "c338af2"},
+  "consumers": {"computed": {"sha": "c338af2", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-23T19:12:11Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Tests, from its published files"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}, {"slug": "version-catalog", "element": "repo.cat", "status": "built", "rel": "Names, at the framework's version"}], "artifact": {"module": "build-jvm-library", "coordinates": "io.github.spartanlaboratories:build-jvm-library", "version": null, "unreleased": true, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "4750232", "found": []}, {"repo": "KotlinBottools", "sha": "a782ccc", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "82820c1", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Applies"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "figures": {"computed": {"sha": "c338af2", "from": "git"}, "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}},
+  "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}}, {"sha": "c338af2", "date": "2026-12-23T18:48:40Z", "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}}]
 }
 </script>
 
@@ -871,7 +872,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // jvm-library-plugin — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework main aa4fb16 (2026-12-22). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework fix/issue-34-build-base-compile-scope c338af2 (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -902,7 +903,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.rb -> repo.jvm "Configures"
         repo.jvm.id -> repo.jvm.plugin "Is implemented by"
         repo.jvm.plugin -> repo.jvm.version "Checks first"
-        repo.jvm.plugin -> repo.base "Applies"
+        repo.jvm.plugin -> repo.base "Depends on (api) and applies"
         repo.jvm.plugin -> repo.jvm.compilers "Sets up"
         repo.jvm.plugin -> repo.jvm.api "Sets up"
         repo.jvm.plugin -> repo.jvm.tests "Sets up"
@@ -978,7 +979,7 @@ const flink=f=>`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>`;
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"1":"../../plans/1-jvm-build-framework/dashboard.html","7":"../../plans/1-jvm-build-framework/7-jvm-library-plugin/dashboard.html","8":"../../plans/1-jvm-build-framework/8-publishing-plugin/dashboard.html"};
+const BOARDS={"1":"../../plans/1-jvm-build-framework/dashboard.html","7":"../../plans/1-jvm-build-framework/7-jvm-library-plugin/dashboard.html","8":"../../plans/1-jvm-build-framework/8-publishing-plugin/dashboard.html","34":"../../plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/dashboard.html"};
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1040,7 +1041,7 @@ const MODEL = {
     lanes:[["WHAT A LIBRARY NAMES",40,34,"start"],["THE PLUGIN",40,124,"start"],["CHECKS OF ITS VALUES",660,34,"start"]],
     notes:[{x:676,y:330,lines:["Every value is a provider: it is read, and","checked, when a task needs it."]}],
     nodes:[
-      {id:"id",side:"server",vis:"pub",x:40,y:46,w:580,h:44,t:"io.github.spartanlaboratories.build.jvm-library",s:"the plugin id, or the catalog's alias build-jvm-library",d:{role:"The one name a library uses. The module has no public declaration, so its API dump is empty.",vis:"public · plugin id",files:["build.gradle.kts","api/build-jvm-library.api"],threads:["configuration"]}},
+      {id:"id",side:"server",vis:"pub",x:40,y:46,w:580,h:44,t:"io.github.spartanlaboratories.build.jvm-library",s:"the plugin id, or the catalog's alias build-jvm-library",d:{role:"The one name a library uses. The module has no public declaration, so its API dump is empty. A library's own build logic depends on this id's marker, which brings build-base in compile scope, so a convention plugin there compiles spartanBuild.",vis:"public · plugin id",files:["build.gradle.kts","api/build-jvm-library.api"],threads:["configuration"]}},
       {id:"plugin",side:"server",vis:"int",container:true,x:40,y:136,w:580,h:250,t:"BuildJvmLibraryPlugin",s:"applies base, java-library, Kotlin JVM and the validator, then configures them",d:{role:"Checks the framework version before anything else, because a build-base of another version may lack what the rest calls. It then applies its four plugins in order and hands them the settings of spartanBuild as defaults, reading none of them itself.",vis:"internal · Plugin<Project>",files:["src/main/kotlin/com/spartanlabs/build/jvm/BuildJvmLibraryPlugin.kt"],threads:["configuration"]}},
       {id:"compilers",side:"wire",vis:"int",x:60,y:184,w:540,h:56,t:"configureCompilers",s:["explicit API mode · language and API version · jvmTarget","-Xjdk-release on each Kotlin task · release on each Java task"],d:{role:"Makes javaFloor the bytecode level of the Kotlin target and lets everything else follow it: each Kotlin task limits the Java API to its own level, and each Java task's release follows the target. Gradle publishes that release as org.gradle.jvm.version of the library's variants.",vis:"internal · part of the plugin",files:["src/main/kotlin/com/spartanlabs/build/jvm/BuildJvmLibraryPlugin.kt"],threads:["configuration","task-worker"]}},
       {id:"api",side:"wire",vis:"int",x:60,y:252,w:260,h:56,t:"excludeMarkedApi",s:["the library's opt-in marker","joins the validator's own list"],d:{role:"The validator's extension holds plain values, which cannot follow a setting, so the marker is set on its task. Markers a script adds to the extension are kept.",vis:"internal · part of the plugin",files:["src/main/kotlin/com/spartanlabs/build/jvm/BuildJvmLibraryPlugin.kt"],threads:["configuration","task-worker"]}},
