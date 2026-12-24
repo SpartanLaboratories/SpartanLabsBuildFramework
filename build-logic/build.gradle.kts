@@ -132,7 +132,8 @@ kotlin {
 // and elsewhere are reported as skipped, which is not an empty run.
 
 // Read by the gating, integration and nonfunctional tests: the repository root, whose catalogs, properties, scripts,
-// workflows, .gitattributes and .gitignore, branding files, Dokka styles, project site and API dumps they read.
+// workflows, .gitattributes and .gitignore, README and changelogs, branding files, Dokka styles, project site and API
+// dumps they read.
 val repositoryDir: String = layout.projectDirectory.asFile.parentFile.absolutePath
 
 /**
@@ -150,6 +151,7 @@ fun Test.readsRepositoryFiles() {
         "../settings.gradle.kts", "../build.gradle.kts", "settings.gradle.kts", "build.gradle.kts",
         "../markers-core-commoncheck/build.gradle.kts",
         "../gradle/wrapper/gradle-wrapper.properties", "../.gitignore", "../.gitattributes",
+        "../README.md", "../CHANGELOG.md", "../markers-core/CHANGELOG.md",
         fileTree("src/main/kotlin") { include("*.gradle.kts") },
         fileTree("../docs/brand"),
         fileTree("../docs/dokka/styles"),
@@ -186,8 +188,9 @@ fun registerBuildLogicTestSetTask(set: String, summary: String): TaskProvider<Te
 
 registerBuildLogicTestSetTask(
     "gating",
-    "Gating - build-logic's pre-commit checks of the catalogs, the root files, the workflows, the project site's links, " +
-        "the convention ids, the branding, the test JVMs' environment and the conventions applied together.",
+    "Gating - build-logic's pre-commit checks of the catalogs, the root files, the versions the README and the " +
+        "changelogs name, the workflows, the project site's links, the convention ids, the branding, the test JVMs' " +
+        "environment and the conventions applied together.",
 ).configure { readsRepositoryFiles() }
 registerBuildLogicTestSetTask(
     "component",

@@ -37,8 +37,8 @@ mavenPublishing {
     // With automatic release off, an upload releases nothing; `VALIDATED` makes a release wait for Maven Central's
     // validation of the upload. Both arguments are given, so that no Gradle property of the Maven publish plugin
     // chooses them.
-    // A release uploads once, after the build's tasks, and nothing is uploaded where the build fails. It then waits for
-    // the validation for up to 15 minutes, or `SONATYPE_CLOSE_TIMEOUT_SECONDS`.
+    // A release uploads once, after the build's tasks, and nothing is uploaded where a task fails. It then waits for
+    // the validation for as long as `SONATYPE_CLOSE_TIMEOUT_SECONDS` in the root gradle.properties says.
     publishToMavenCentral(automaticRelease = false, validateDeployment = DeploymentValidation.VALIDATED)
     // The plugin requires a signature only off -SNAPSHOT.
     signAllPublications()

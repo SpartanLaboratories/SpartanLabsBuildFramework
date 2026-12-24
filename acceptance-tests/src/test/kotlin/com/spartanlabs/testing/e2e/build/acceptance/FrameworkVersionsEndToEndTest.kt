@@ -46,9 +46,10 @@ class FrameworkVersionsEndToEndTest {
 
     private val version = AcceptanceRepositories.version
 
-    // The build's version with its patch number raised by one and no -SNAPSHOT, so it is newer at any version.
-    private val madeVersion: String = version.removeSuffix("-SNAPSHOT").split('.').let { (major, minor, patch) ->
-        "$major.$minor.${patch.toInt() + 1}"
+    // The build's version with its last number raised by one, without a letter or a -SNAPSHOT after it, so it is newer at
+    // any version.
+    private val madeVersion: String = version.split('.').let { (major, minor, patch) ->
+        "$major.$minor.${patch.takeWhile(Char::isDigit).toInt() + 1}"
     }
 
     @BeforeAll

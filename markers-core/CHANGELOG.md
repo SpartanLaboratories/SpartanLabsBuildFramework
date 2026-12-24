@@ -5,10 +5,16 @@ own version line, `markersVersion` in the root `gradle.properties`; the framewor
 [`CHANGELOG.md`](../CHANGELOG.md).
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This module follows the
-organization's [versioning standard](https://github.com/SpartanLaboratories/.github/blob/main/policy/version/README.md):
+organization's [versioning standard](https://github.com/SpartanLaboratories/.github/blob/main/policy/public-surface/versioning.md):
 `Major.Feature.MinorChange`, with an optional trailing letter for a bug fix.
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-23
+
+The first release of the organization's markers. The
+[README](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md#the-markers) says how a
+library depends on them.
 
 ### Added
 
@@ -24,9 +30,3 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 - Two floors: the classes are Java 11 bytecode and the JVM variants declare Java 11; and a Kotlin 2.2.0 compiler reads
   them (language and API version 2.3, with `kotlin-stdlib` 2.3.0 as their one dependency). Raising either floor is a
   major release of the markers line.
-
-### Fixed
-
-- The POMs of `markers-core` and `markers-core-jvm` state an SCM connection over `https`, where they stated a `git://`
-  address that GitHub no longer serves, and the licence as `Apache-2.0`, with the `https` address of its text and `repo`
-  as its distribution (#33).

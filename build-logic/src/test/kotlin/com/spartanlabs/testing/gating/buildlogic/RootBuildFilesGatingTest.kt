@@ -6,10 +6,16 @@ import com.spartanlabs.buildlogic.TestSet
 import com.spartanlabs.testing.support.buildlogic.readRepositoryFile
 //endregion
 
+//region 2. Intended Function
+import com.vanniktech.maven.publish.MavenPublishBaseExtension
+//endregion
+
 //region 3. Utility / Catch-all
 // 3.1 Java Standard library
+import java.io.File
 import java.io.StringReader
 import java.util.Properties
+import java.util.jar.JarFile
 //endregion
 
 //region 4. Programming Infrastructure and Support
@@ -21,10 +27,11 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Gating tests - the root files: `gradle.properties` declares the group, the two version lines, the build's switches
- * and Gradle's retries of a failing repository; the wrapper names Gradle 9.7.1 with a checksum; the root settings
- * include build-logic alone as a build and each module as a project, name the root project, never name the Gradle
- * Plugin Portal and resolve from Maven Central alone, failing on a project repository; the root script's `check` runs
+ * Gating tests - the root files: `gradle.properties` declares the group, the two version lines, the build's switches,
+ * Gradle's retries of a failing repository and how long a release waits for Maven Central, by a name the Maven publish
+ * plugin on the build's classpath knows; the wrapper names Gradle 9.7.1 with a checksum; the root settings include
+ * build-logic alone as a build and each module as a project, name the root project, never name the Gradle Plugin
+ * Portal and resolve from Maven Central alone, failing on a project repository; the root script's `check` runs
  * build-logic's, its Dokka aggregate has each published module with an API reference, the repository's name, no module
  * version, `failOnWarning`, the organization's theme and footer, and it has a task for each test set that starts nested
  * builds, and its `integrationTest` and `nonfunctionalTest` depend on build-logic's; the root settings import
@@ -35,9 +42,9 @@ import org.junit.jupiter.api.Test as JUnitTest
  */
 class RootBuildFilesGatingTest {
 
-    // A version as the build writes it: major.minor.patch, with an optional -SNAPSHOT.
+    // A version as the build writes it: major.feature.minorchange, with an optional letter and an optional -SNAPSHOT.
     //language=RegExp
-    private val versionLine = Regex("""\d+\.\d+\.\d+(-SNAPSHOT)?""")
+    private val versionLine = Regex("""\d+\.\d+\.\d+[a-z]?(-SNAPSHOT)?""")
 
     private fun properties(path: String): Properties =
         Properties().apply { load(StringReader(readRepositoryFile(path))) }
@@ -50,15 +57,8 @@ class RootBuildFilesGatingTest {
         assertEquals("io.github.spartanlaboratories", properties.getProperty("group"))
         listOf("version", "markersVersion").forEach { key ->
             val value = properties.getProperty(key).orEmpty()
-            assertTrue(versionLine.matches(value), "$key=$value is not Major.Feature.MinorChange with an optional -SNAPSHOT")
+            assertTrue(versionLine.matches(value), "$key=$value is not Major.Feature.MinorChange[letter][-SNAPSHOT]")
         }
-    }
-
-    @JUnitTest
-    fun `both version lines are 1_0_0-SNAPSHOT until the first release`() {
-        val properties = properties("gradle.properties")
-
-        listOf("version", "markersVersion").forEach { key -> assertEquals("1.0.0-SNAPSHOT", properties.getProperty(key), key) }
     }
 
     @JUnitTest
@@ -79,6 +79,25 @@ class RootBuildFilesGatingTest {
 
         assertEquals("5", properties.getProperty("systemProp.org.gradle.internal.repository.max.tentatives"))
         assertEquals("2000", properties.getProperty("systemProp.org.gradle.internal.repository.initial.backoff"))
+    }
+
+    @JUnitTest
+    fun `gradle properties gives a release an hour for Maven Central's validation`() {
+        assertEquals("3600", properties("gradle.properties").getProperty("SONATYPE_CLOSE_TIMEOUT_SECONDS"))
+    }
+
+    @JUnitTest
+    fun `the Maven publish plugin names each Sonatype property gradle properties sets`() {
+        val set = properties("gradle.properties").stringPropertyNames().filter { it.startsWith("SONATYPE_") }
+        val plugin = File(MavenPublishBaseExtension::class.java.protectionDomain.codeSource.location.toURI())
+        // A class file holds each string it uses as it is, so a property the plugin reads by name is in one of them.
+        val classes = JarFile(plugin).use { jar ->
+            jar.entries().asSequence().filter { it.name.endsWith(".class") }
+                .map { entry -> jar.getInputStream(entry).use { String(it.readBytes(), Charsets.ISO_8859_1) } }.toList()
+        }
+
+        assertTrue(set.isNotEmpty(), "gradle.properties sets no Sonatype property")
+        set.forEach { name -> assertTrue(classes.any { name in it }, "no class of ${plugin.name} names $name") }
     }
 
     @JUnitTest
