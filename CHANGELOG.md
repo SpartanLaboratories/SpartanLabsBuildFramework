@@ -88,6 +88,10 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   names; its gating tests check `pages.yml`, its assembly script line for line, and the pages' links, and its
   deterministic tests the readers and link rules those tests share.
 
+### Changed
+
+- The Spartan Laboratories logo, on the project site and the API reference, is the redrawn one.
+
 ### Fixed
 
 - The `API docs (Dokka)` job no longer fails on the first request for a plugin version that no cache holds when Maven
