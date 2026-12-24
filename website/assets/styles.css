@@ -144,6 +144,8 @@ img { max-width: 100%; height: auto; }
 .brand-mark {
   width: 56px; height: 56px; flex: none; display: block;
   background: var(--logo-glow) center / 100% 100% no-repeat;
+  /* A cream outline along the logo's shape: the navy lettering reaches past the glow. */
+  filter: drop-shadow(0 0 1.5px rgba(238, 226, 204, .9));
 }
 .brand-version {
   font: 600 .7rem/1 var(--mono);
@@ -232,6 +234,7 @@ img { max-width: 100%; height: auto; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .lede { color: var(--muted); font-size: 1.06rem; max-width: 56ch; }
+/* A link inside running text is not marked by its colour alone (WCAG 2.2, 1.4.1 Use of Color). */
 .lede a { text-decoration: underline; }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.6rem 0 1.4rem; }

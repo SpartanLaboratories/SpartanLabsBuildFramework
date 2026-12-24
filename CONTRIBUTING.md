@@ -85,8 +85,8 @@ runner, with a JDK 21 where it runs Gradle:
 reference at `/api/`.
 
 - **The assets** (`styles.css`, `site.js`, `favicon.svg`) are copies of KotlinBottools' site assets, so the
-  organization's project sites look alike. `styles.css` adds two rules, which `website/README.md` names. Each site keeps
-  its own copy, so a change made here reaches no other site. The logo is not committed under `website/`: the workflow
+  organization's project sites look alike. `website/README.md` names what `styles.css` adds. Each site keeps its own
+  copy, so a change made here reaches no other site. The logo is not committed under `website/`: the workflow
   copies `docs/brand/` to `assets/brand/`.
 - **The page carries no version number** and does not say which versions are out, so a version bump and a release leave
   it as it is: it links to the releases page.

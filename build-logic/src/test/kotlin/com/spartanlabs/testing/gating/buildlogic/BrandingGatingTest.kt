@@ -16,7 +16,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Gating tests - the branding files at R-104's paths: the logo is a PNG, and the stylesheet's header comment names this
- * repository's API reference and `buildframework.publication`, and names no BotTools.
+ * repository's API reference and `buildframework.publication`, and names no BotTools. In the dark headers the logo has
+ * an outline, and the API reference's version row has no background of its own.
  */
 class BrandingGatingTest {
 
@@ -25,6 +26,13 @@ class BrandingGatingTest {
 
     // The stylesheet's opening comment block.
     private fun stylesheetHeader(): String = readRepositoryFile(stylesheetPath).substringBefore("*/")
+
+    // The declarations of every rule with exactly this selector, without the comments.
+    private fun declarations(path: String, selector: String): String =
+        readRepositoryFile(path)
+            .replace(Regex("""(?s)/\*.*?\*/"""), "")
+            .let { Regex("""(?m)^\s*${Regex.escape(selector)}\s*\{([^}]*)\}""").findAll(it) }
+            .joinToString("\n") { it.groupValues[1] }
 
     @JUnitTest
     fun `both brand files exist`() {
@@ -50,5 +58,24 @@ class BrandingGatingTest {
     @JUnitTest
     fun `the stylesheet header names no BotTools`() {
         assertFalse("bottools" in stylesheetHeader().lowercase())
+    }
+
+    @JUnitTest
+    fun `the logo has an outline in the API reference's header and the site's`() {
+        val rules = mapOf(
+            stylesheetPath to ".library-name--link:before",
+            "website/assets/styles.css" to ".brand-mark",
+        )
+
+        rules.forEach { (path, selector) ->
+            assertTrue("filter: drop-shadow(" in declarations(path, selector), "$selector in $path")
+        }
+    }
+
+    @JUnitTest
+    fun `the version row of the API reference's header has no background of its own`() {
+        listOf(".library-version", ".navigation-controls").forEach { selector ->
+            assertTrue("background: transparent" in declarations(stylesheetPath, selector), selector)
+        }
     }
 }
