@@ -24,7 +24,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  * text that is not `aria-hidden` and not only white space (an entity such as `&nbsp;` included), its `aria-label`, or
  * the text of the elements its `aria-labelledby` names, each of which is on the page; every id an `aria-controls` names
  * is on the same page; each page has a viewport meta of the device's width that leaves zoom on; and the stylesheet lets
- * the header's brand shrink on a phone's width, so the menu button stays on screen.
+ * the header's brand shrink on a phone's width, so the menu button stays on screen, and underlines the links in the
+ * hero's lede, which their colour alone does not set apart from its text.
  *
  * No HTML parser is on the test classpath, so the pages are read by their shape, with regular expressions. The test
  * starts no build and needs no network.
@@ -160,6 +161,30 @@ class ProjectSiteAccessibilityNonFunctionalTest {
 
         assertTrue("min-width: 0" in rule(".brand"), "no narrow-screen rule lets .brand shrink: ${rule(".brand")}")
         assertTrue("flex: none" in rule(".nav-toggle"), "no narrow-screen rule keeps .nav-toggle whole: ${rule(".nav-toggle")}")
+    }
+
+    @JUnitTest
+    fun `the stylesheet underlines the links in the hero's lede`() {
+        val page = readRepositoryFile("website/index.html")
+        // Each element whose class list holds `lede`, by its opening tag, with its content up to its closing tag.
+        //language=RegExp
+        val ledes = Regex("""<([a-z][\w-]*)\b[^>]*>""").findAll(page)
+            .filter { tag -> attributeValues(tag.value, "class").any { "lede" in it.split(' ') } }
+            .map { tag -> page.substring(tag.range.last + 1).substringBefore("</${tag.groupValues[1]}>") }.toList()
+        assertTrue(ledes.any { openingTags(it, "a").isNotEmpty() }, "index.html has no .lede element with a link")
+
+        //language=RegExp
+        val styles = readRepositoryFile("website/assets/styles.css").replace(Regex("""(?s)/\*.*?\*/"""), " ")
+        // The text-decoration of each rule of the lede's links, in the sheet's order, one inside an @media block
+        // included: a rule is its selectors, up to the brace, and its declarations. The last one wins.
+        //language=RegExp
+        val decorations = Regex("""([^{}]+)\{([^{}]*)\}""").findAll(styles)
+            .filter { rule -> rule.groupValues[1].split(',').any { " ${it.trim()}".endsWith(" .lede a") } }
+            .flatMap { rule -> rule.groupValues[2].split(';').map { it.substringBefore(':').trim() to it.substringAfter(':').trim() } }
+            .filter { (property, _) -> property == "text-decoration" }.map { (_, value) -> value }.toList()
+
+        // WCAG 2.2 success criterion 1.4.1 asks for a cue other than colour.
+        assertEquals("underline", decorations.lastOrNull(), "the text-decoration of .lede a, rule by rule: $decorations")
     }
 
     private companion object {

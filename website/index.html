@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SpartanLabsBuildFramework - build logic for JVM libraries</title>
-<meta name="description" content="SpartanLabsBuildFramework is the organization's build logic for JVM libraries: convention plugins, a version catalog and the organization's markers. It is pre-release: nothing is published yet. Apache-2.0.">
+<meta name="description" content="SpartanLabsBuildFramework is the organization's build logic for JVM libraries: convention plugins, a version catalog and the organization's markers. Apache-2.0.">
 <link rel="canonical" href="https://spartanlaboratories.github.io/SpartanLabsBuildFramework/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SpartanLabsBuildFramework - build logic for JVM libraries">
-<meta property="og:description" content="SpartanLabsBuildFramework is the organization's build logic for JVM libraries: convention plugins, a version catalog and the organization's markers. It is pre-release: nothing is published yet. Apache-2.0.">
+<meta property="og:description" content="SpartanLabsBuildFramework is the organization's build logic for JVM libraries: convention plugins, a version catalog and the organization's markers. Apache-2.0.">
 <meta property="og:url" content="https://spartanlaboratories.github.io/SpartanLabsBuildFramework/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0e1c2e">
@@ -49,13 +49,15 @@
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <p class="eyebrow">Gradle &middot; Kotlin / JVM &middot; Apache-2.0 &middot; pre-release</p>
+        <p class="eyebrow">Gradle &middot; Kotlin / JVM &middot; Apache-2.0</p>
         <h1>Build logic for <span class="grad">JVM libraries</span>.</h1>
         <p class="lede">
           The organization's build logic for JVM libraries: convention plugins, a version catalog and the organization's
-          markers, built in this repository to be published to Maven Central under
-          <code>io.github.spartanlaboratories</code>. It is pre-release: nothing is published yet, so this page has no
-          install instructions. The API reference is generated from the build.
+          markers. Its releases go to Maven Central under <code>io.github.spartanlaboratories</code>, and the
+          <a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/releases" rel="noopener">releases page</a>
+          lists the versions that are out. The README says
+          <a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md#applying-the-framework" rel="noopener">how a library applies the framework</a>.
+          The API reference is generated from the build.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#modules">The modules</a>
@@ -78,11 +80,11 @@
   <section id="modules" class="section">
     <div class="wrap">
       <h2 class="section-title">Modules</h2>
-      <p class="section-lede">Five modules in two version lines: the plugins and the catalog share the framework's, and the markers have their own. These are the planned plugin ids and coordinates; none is published yet.</p>
+      <p class="section-lede">Five modules in two version lines: the plugins and the catalog share the framework's, and the markers have their own.</p>
 
       <div class="table-wrap">
       <table class="table">
-        <thead><tr><th scope="col">Module</th><th scope="col">Planned plugin id or coordinates</th><th scope="col">What it holds</th><th scope="col">API</th></tr></thead>
+        <thead><tr><th scope="col">Module</th><th scope="col">Plugin id or coordinates</th><th scope="col">What it holds</th><th scope="col">API</th></tr></thead>
         <tbody>
           <tr><th scope="row"><code>build-base</code></th><td><code>io.github.spartanlaboratories.build.base</code></td><td>The plugin the framework's other plugins build on: the <code>spartanBuild</code> settings that describe a library, the JDK toolchain and detekt.</td><td><a href="api/build-base/">API</a></td></tr>
           <tr><th scope="row"><code>build-jvm-library</code></th><td><code>io.github.spartanlaboratories.build.jvm-library</code></td><td>Makes a module a Kotlin/JVM library of the organization: Kotlin and Java compiled for the library's Java floor and Kotlin versions, explicit API mode and the binary-compatibility check.</td><td>&mdash;</td></tr>

@@ -232,6 +232,7 @@ img { max-width: 100%; height: auto; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .lede { color: var(--muted); font-size: 1.06rem; max-width: 56ch; }
+.lede a { text-decoration: underline; }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.6rem 0 1.4rem; }
 .btn {
