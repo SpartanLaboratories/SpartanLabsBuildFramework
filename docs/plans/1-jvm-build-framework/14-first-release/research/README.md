@@ -179,7 +179,7 @@ release then uses, whoever starts it.
 
 - After a failed build the deployment's state on the Portal is read before anything else. The same version is uploaded
   again only when nothing was uploaded, or when the deployment is `FAILED` and Maven Central has none of its files.
-- After a green build the release counts as done when the Portal says `PUBLISHED` and the nine version folders are
+- After a green build the publication is confirmed when the Portal says `PUBLISHED` and the nine version folders are
   served.
 - The build's whole output is kept, since the id is printed once.
 
