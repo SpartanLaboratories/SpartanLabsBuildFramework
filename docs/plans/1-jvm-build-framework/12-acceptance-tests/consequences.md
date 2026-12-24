@@ -192,7 +192,7 @@ this unit is built ([`plan.md`](plan.md#22-what-the-landed-units-hand-this-one) 
 
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
-| The README's account of how a library applies the framework, with the test in this module's `e2e` set that compiles each of its snippets | [#14][i14] | A README whose every snippet builds against the published framework |
+| The README's account of how a library applies the framework, with the test in this module's `e2e` set that compiles each of its snippets | [#14][i14] | A README whose every snippet builds against the published framework. **Closed** by [#14][i14]: `ReadmeSnippetsEndToEndTest` builds the library the README describes, in each form it shows, and every other Kotlin snippet of the README as the script of a module |
 | Central's validation of the framework's own artifacts, signed, the three markers and the catalog among them | [#14][i14], at the first upload | A11 settled beyond what a file repository shows |
 | The pass case of the umbrella checks, over an umbrella module that folds others in | [#17][i17] | The two checks shown passing on the construction a library uses |
 | A library's own convention with the JVM library plugin's marker alone as its dependency | [#34][i34], with its fix | The case left out here ([`plan.md`](plan.md#4-non-goals) section 4). **Closed** by [#34][i34]: `JvmLibraryConventionEndToEndTest`, and `PluginModuleFilesEndToEndTest` states the scope of `build-jvm-library`'s `build-base` ([`../7-jvm-library-plugin/34-build-base-compile-scope/final-implementation.md`](../7-jvm-library-plugin/34-build-base-compile-scope/final-implementation.md)) |
@@ -219,6 +219,8 @@ What the build leaves open. What the design leaves out on purpose is in the plan
   published. The tests of the framework's own files run the first branch on every run, and a name it does not write
   as they expect fails the lookup, naming the file and the names held. The second branch first runs on the release's
   commit, at `1.0.0` ([#14][i14]), where a wrong name fails those tests in the same way, before the release.
+  > **Corrected 2026-12-23 (#14 as built):** the second branch has run: with the build at `1.0.0`, the tests of the
+  > framework's own files pass on it.
 - **The module's gating tests leave the gating tasks' block of its script unasserted.** `AcceptanceModuleGatingTest`
   holds the block of the nested-build sets and not the one after it, which gives `gatingTest` and `test` the
   repository's root and the module's script, the root settings and the set folders as inputs. Without the root, every

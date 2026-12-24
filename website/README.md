@@ -6,18 +6,18 @@ as they are, with the two additions below. This README is not published.
 
 | File | What it is |
 |---|---|
-| `index.html` | The page: what the framework is and that it is pre-release, the CI badge, the five modules with their planned plugin ids or coordinates, and the links to the API reference, the repository and its README |
-| `assets/styles.css`, `assets/site.js`, `assets/favicon.svg` | The stylesheet, the script (theme toggle, mobile nav) and the favicon, copied from KotlinBottools' site so that this site looks like the organization's other project sites. The stylesheet adds one rule for narrow screens, so that the header's long project name wraps and the menu button stays on screen. This copy is this site's own: a change to it reaches no other site |
+| `index.html` | The page: what the framework is, the CI badge, the five modules with their plugin ids or coordinates, and the links to the releases, the API reference, the repository and its README |
+| `assets/styles.css`, `assets/site.js`, `assets/favicon.svg` | The stylesheet, the script (theme toggle, mobile nav) and the favicon, copied from KotlinBottools' site so that this site looks like the organization's other project sites. The stylesheet adds two rules: one for narrow screens, so that the header's long project name wraps and the menu button stays on screen, and one that underlines the links of the hero's lede, which their colour alone does not set apart from the text. It also gives the header's logo an outline, so that its navy word can be read. This copy is this site's own: a change to it reaches no other site |
 | `assets/brand/` | **Not committed here.** The Spartan Laboratories logo, copied from [`docs/brand/`](../docs/brand/) at publish time; that folder is the one home of the brand assets, shared with the Dokka theme |
 | `404.html` | The not-found page; its paths are absolute (`/SpartanLabsBuildFramework/...`) because GitHub serves it from any depth |
 | `robots.txt`, `sitemap.xml` | Crawler hints |
 
-## What the page says about the release
+## What the page says about releases
 
-The page carries no version number, so a version bump leaves nothing on it stale. Its pre-release status is in five
-places, and the first release replaces them: the `description` and `og:description` metas; the hero's eyebrow; the
-hero's lede; the lede of the modules section; and the table's column header "Planned plugin id or coordinates".
-`grep -n -i "pre-release\|planned\|published yet" website/*.html` finds them.
+The page carries no version number and does not say which versions are out, so neither a version bump nor a release
+leaves anything on it stale. The hero's lede links to the repository's releases page, which lists the versions that are
+out, and to the README's account of how a library applies the framework. The page has no install instructions of its
+own.
 
 ## How it is published
 

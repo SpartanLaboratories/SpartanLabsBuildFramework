@@ -26,7 +26,7 @@ download.
 | `./gradlew dokkaGeneratePublicationHtml` | the API reference, aggregated at the root; not part of `check` |
 | `./gradlew apiDump` | writes the public API of each plugin module and of `markers-core` into its `api/` directory; a change to the API comes with its new dump |
 | `./gradlew <set>Test` | one test set, for example `componentTest`, in each module that declares it |
-| `./gradlew integrationTest e2eTest nonfunctionalTest` | the sets that start nested builds, in each module that declares one; the root `integrationTest` and `nonfunctionalTest` also run `build-logic`'s sets of those names; not on `check`; the first run downloads about 1.5 GB into `build/testkit/home`, needs the network, Maven Central and the Gradle Plugin Portal, and takes about thirteen minutes on a fast connection |
+| `./gradlew integrationTest e2eTest nonfunctionalTest` | the sets that start nested builds, in each module that declares one; the root `integrationTest` and `nonfunctionalTest` also run `build-logic`'s sets of those names; not on `check`; the first run downloads about 1.5 GB into `build/testkit/home`, needs the network, Maven Central and the Gradle Plugin Portal, and takes about half an hour on a fast connection |
 | `./gradlew :test-harness:test` | the harness's own gating, component and deterministic tests, which `build` also runs |
 | `./gradlew :acceptance-tests:gatingTest` | the acceptance module's gating tests, which its `check` and `build` run |
 | `./gradlew :build-catalog:check` | the catalog module's gating tests, with the generation of the catalog, its POM and its module metadata they read |
@@ -85,11 +85,11 @@ runner, with a JDK 21 where it runs Gradle:
 reference at `/api/`.
 
 - **The assets** (`styles.css`, `site.js`, `favicon.svg`) are copies of KotlinBottools' site assets, so the
-  organization's project sites look alike. `styles.css` adds one rule for narrow screens, which lets the header's
-  long project name wrap so that the menu button stays on screen. Each site keeps its own copy, so a change made here
-  reaches no other site. The logo is not committed under `website/`: the workflow copies `docs/brand/` to `assets/brand/`.
-- **The page carries no version number**, so a version bump leaves it as it is. Its pre-release status is in the five
-  places `website/README.md` lists; the first release replaces them.
+  organization's project sites look alike. `website/README.md` names what `styles.css` adds. Each site keeps its own
+  copy, so a change made here reaches no other site. The logo is not committed under `website/`: the workflow
+  copies `docs/brand/` to `assets/brand/`.
+- **The page carries no version number** and does not say which versions are out, so a version bump and a release leave
+  it as it is: it links to the releases page.
 - **A module that joins the root Dokka aggregate** and has public API gets a link in the page's table, and its API
   dump is added to `readsRepositoryFiles()` in `build-logic/build.gradle.kts`. `ProjectSiteGatingTest` fails for a
   module that renders pages and has no link, and for a link to one that renders none. It reads the dumps as they
@@ -224,7 +224,8 @@ for its tests alone: the module has no main source and no API reference.
 - A module whose tests start nested builds depends on it with `testImplementation(project(":test-harness"))` and
   applies `buildframework.nested-build-tests`.
 - A sample's plugins come from `PluginSource.Injected` (the module's own classpath) or `PluginSource.Published` (file
-  repositories at a version).
+  repositories at a version). `PluginSource.Published.initScript` puts those repositories in front of the ones a build
+  names itself, for a sample whose settings are given.
 - The harness holds no expected value, so a test writes the ids, task names and versions out. A gating test that
   compares a value with this repository's files reads them through `repositoryDirectory` and `catalogVersion`. Both
   need the system property `buildframework.repository.dir`, which the module's script sets on `gatingTest` and on the
@@ -233,7 +234,8 @@ for its tests alone: the module has no main source and no API reference.
 - A test reads what a build published or printed with the harness's readers: `CatalogToml` reads a catalog file in its
   source or its generated form, `moduleDirectory`, `fileNames` and `withoutChecksums` list a module's files in a Maven
   repository, `configurationCacheProblems` gives the configuration-cache problems of a build's output, and
-  `JarClasses.kotlinMetadataVersions` reads the Kotlin metadata version of each class of a jar.
+  `JarClasses.kotlinMetadataVersions` reads the Kotlin metadata version of each class of a jar. `KotlinSnippet` reads
+  the Kotlin blocks of a Markdown document and the scripts of a block that names its files.
 - `SampleProject.settings`, `singleProject` and `multiProject` take `dependencyResolutionStatements`, written inside
   `dependencyResolutionManagement` after its repositories, for a sample that needs a statement there, such as a
   version catalog taken from a repository.
@@ -267,6 +269,12 @@ no signing key.
   by task path, and read the four `build/test-repo` folders as inputs, so a change to a publication runs them again.
   Their tests read those files and give a sample build `PluginSource.Published` over the four repositories at the
   build's version, which reaches them as the system property `buildframework.acceptance.version`.
+- **`ReadmeSnippetsEndToEndTest` builds every Kotlin block of the root `README.md`**, which is an input of `e2eTest`.
+  Where a block goes follows from the block: one whose lines name its files, such as `// core/build.gradle.kts`, is part
+  of the library "Applying the framework" describes, or, when it names a file again, another form of that library; any
+  other is the script of one more module of it. So a new block of the README is built without a change to the test. A
+  block that is no build script, such as a library's own source, does not fit that rule and needs a place in
+  `ReadmeLibrary`.
 - **A new module of the framework line** is added to the script's list of four, `frameworkModules`, and to
   `AcceptanceRepositories.MODULES`.
 - **Its gating tests** run on `check` and start no nested build.
@@ -295,8 +303,34 @@ as they arrive.
 - The framework line is set by `version` in the root `gradle.properties` and is shared by `build-base`,
   `build-jvm-library`, `build-publishing` and `build-catalog`. Its changes are recorded in the root `CHANGELOG.md`.
 - The markers line is set by `markersVersion` in the same file and is shared by `markers-core` alone. Its changes are
-  recorded in `markers-core/CHANGELOG.md`, and the root `CHANGELOG.md` names each markers release in one line.
+  recorded in `markers-core/CHANGELOG.md`, and the root `CHANGELOG.md` names each markers release in one line with a
+  link to its section, under `[Unreleased]` when the framework line does not move with it.
+- **What moves the framework line** is what a change does to the framework's own surface, which the README lists under
+  [How releases are versioned](README.md#how-releases-are-versioned). A new version of a tool the framework carries
+  always moves it, since the published artifacts change, and is no major release for what the tool newly reports. Its
+  CHANGELOG entry stands under "Changed" and names the tool, both versions and what a library may see.
+- A breaking change to what carries `@ExperimentalSpartanBuildApi` is no major release, except to
+  `SpartanBuildFramework.version`, whose name and type stay until `2.0.0`.
 - Raising either of the markers' floors, the Java 11 classes or their reading by a Kotlin 2.2.0 compiler, is a major
   release of the markers line.
-- Every build is `1.0.0-SNAPSHOT` until the framework's first release, which moves both entries to `1.0.0`.
 - A `build:` or `ci:` change moves no version.
+- **A version moves together with the documents that name it**: the README's coordinates and the line's CHANGELOG
+  section, `## [<version>] - <date>`, change with the entry in `gradle.properties`. `ReleaseDocumentsGatingTest` fails
+  until they agree.
+- `main` stays at the last version set; there is no `-SNAPSHOT` between releases. Publishing a module anywhere but to
+  its `test` repository therefore needs a signing key.
+
+## Releases
+
+A release goes to Maven Central in one Gradle invocation that names `publishAndReleaseToMavenCentral` for each module
+whose version moved, all of them in that one invocation: a release takes every upload of its build
+([#57](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/57)). The tag of a framework release is
+the version alone, `1.0.0`, and a markers release has `markers-core-<version>`.
+
+- **A version on Maven Central cannot be changed, removed or uploaded again**, so everything that can be tested before
+  the upload is: the version moves in the change that lands, and its tests run at that version.
+- **After a build that fails during the upload or the wait for Maven Central's validation, read the deployment's state
+  on the [Central Portal](https://central.sonatype.com/publishing/deployments) before anything else.** The upload was
+  not necessarily dropped and can still be published. When the validation failed, nothing was published, and the same
+  version can be uploaded again once the cause is corrected. The wait is `SONATYPE_CLOSE_TIMEOUT_SECONDS` in
+  `gradle.properties`.

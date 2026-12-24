@@ -1,5 +1,5 @@
 // repository-build — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework fix/issue-36-publication-auto-release 5b1b84b (2026-12-23). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-14-first-release eaa20ff (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -27,7 +27,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 versions = component "GenerateBuildVersions" "The task type that writes a plugin module's version constants, and the catalog helpers marker and notation." "Gradle task type" "Internal"
                 shared = component "VerifySharedSources" "The guard of a check module: fails when the shared source directory holds no Kotlin file." "Gradle task type" "Internal"
                 // ---- the root build ----
-                root = component "Root scripts" "settings.gradle.kts, build.gradle.kts and gradle.properties: the modules, the one repository, the version lines, the API reference aggregate and the root test-set tasks, two of which also run build-logic's own sets." "Gradle Kotlin DSL" "Public"
+                root = component "Root scripts" "settings.gradle.kts, build.gradle.kts and gradle.properties: the modules, the one repository, the version lines, a release's wait for Maven Central, the API reference aggregate and the root test-set tasks, two of which also run build-logic's own sets." "Gradle Kotlin DSL" "Public"
                 buildcat = component "Build catalog file" "gradle/build.versions.toml, read as buildLibs: the versions only this repository's build needs; never published." "TOML" "Internal"
             }
             cat = container "Version catalog" "The versions the framework's conventions use, read by this build as libs; its module is configured by this build." "Gradle version catalog"

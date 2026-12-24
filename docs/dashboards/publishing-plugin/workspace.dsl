@@ -1,5 +1,5 @@
 // publishing-plugin — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework main aa4fb16 (2026-12-22). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-14-first-release eaa20ff (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -11,7 +11,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
             pub = container "Publishing plugin" "Publishes a Kotlin/JVM library signed to Maven Central, with its sources, its POM and its API reference." "Gradle plugin · framework line" {
                 // ---- the settings ----
-                repository = component "RepositorySettings" "The block repository: the library's address on GitHub and the branch its source links lead to." "abstract class" "Public"
+                repository = component "RepositorySettings" "The block repository: the library's address on GitHub, and the branch, tag or commit its source links lead to." "abstract class" "Public"
                 pom = component "PomSettings" "The block pom: the description, the name, the licence, the developer, the organization, and customize for the rest." "abstract class with three nested blocks' types" "Public"
                 apiDocs = component "ApiDocsSettings" "The block apiDocs: the style sheets, their assets and the footer of the API reference." "abstract class" "Public"
                 // ---- the publication ----

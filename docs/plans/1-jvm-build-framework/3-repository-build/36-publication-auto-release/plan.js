@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Publication auto release",
   "issueTitle": "The framework's own publication can release on upload through a Gradle property",
   "function": "The convention `buildframework.publication` in `build-logic` sets up the publication of the five modules this repository publishes. It calls `publishToMavenCentral()` with no arguments, so the Maven publish plugin takes them from Gradle properties: with `mavenCentralAutomaticPublishing=true` set anywhere the build reads properties, the task that uploads the modules also releases them. A release to Maven Central cannot be undone, so the call is to be right before the first one (#14). The fix the issue proposes: both arguments stated in the convention, as the publishing plugin (#8) states them for a library, so that only `publishAndReleaseToMavenCentral` releases, with a component test that sets the property.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-23T20:29:49Z",
   "parent": null,
   "fixOf": {
@@ -24,7 +24,608 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "9f108577f487159b7a8ff0530017f2c6815b8614",
     "date": "2026-12-23"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "c52685fd29fd5b9b512c3f2d9253ab9e242e9b18",
+    "merge": "c52685fd29fd5b9b512c3f2d9253ab9e242e9b18",
+    "pr": 58,
+    "date": "2026-12-23",
+    "at": "2026-12-23T21:30:05Z",
+    "footprint": {
+      "computed": {
+        "base": "9f10857",
+        "merge": "c52685f",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 35,
+        "add": 15354,
+        "del": 909,
+        "byKind": {
+          "tests": {
+            "files": 1,
+            "add": 29,
+            "del": 1
+          },
+          "build": {
+            "files": 1,
+            "add": 9,
+            "del": 1
+          },
+          "documents": {
+            "files": 7,
+            "add": 222,
+            "del": 3
+          },
+          "boards": {
+            "files": 26,
+            "add": 15094,
+            "del": 904
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 31,
+          "add": 15313,
+          "del": 906,
+          "kinds": {
+            "documents": 221,
+            "boards": 15998
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 14,
+              "add": 12354,
+              "del": 758,
+              "kinds": {
+                "documents": 221,
+                "boards": 12891
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 11,
+                  "add": 11847,
+                  "del": 692,
+                  "kinds": {
+                    "documents": 221,
+                    "boards": 12318
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/3-repository-build/",
+                      "files": 6,
+                      "add": 8845,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 217,
+                        "boards": 8628
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/",
+                      "files": 3,
+                      "add": 3000,
+                      "del": 690,
+                      "kinds": {
+                        "boards": 3690
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/11-markers/",
+                      "files": 1,
+                      "add": 1,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 2
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/",
+                      "files": 1,
+                      "add": 1,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 2
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 17,
+              "add": 2959,
+              "del": 148,
+              "kinds": {
+                "boards": 3107
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/repository-build/",
+                  "files": 3,
+                  "add": 267,
+                  "del": 29,
+                  "kinds": {
+                    "boards": 296
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/jvm-library-plugin/",
+                  "files": 1,
+                  "add": 244,
+                  "del": 11,
+                  "kinds": {
+                    "boards": 255
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/acceptance-tests/",
+                  "files": 1,
+                  "add": 242,
+                  "del": 8,
+                  "kinds": {
+                    "boards": 250
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/base-plugin/",
+                  "files": 1,
+                  "add": 242,
+                  "del": 8,
+                  "kinds": {
+                    "boards": 250
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/continuous-integration/",
+                  "files": 1,
+                  "add": 242,
+                  "del": 8,
+                  "kinds": {
+                    "boards": 250
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/markers/",
+                  "files": 1,
+                  "add": 242,
+                  "del": 8,
+                  "kinds": {
+                    "boards": 250
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/project-site/",
+                  "files": 1,
+                  "add": 242,
+                  "del": 8,
+                  "kinds": {
+                    "boards": 250
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/published-output-checks/",
+                  "files": 1,
+                  "add": 242,
+                  "del": 8,
+                  "kinds": {
+                    "boards": 250
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/publishing-plugin/",
+                  "files": 1,
+                  "add": 242,
+                  "del": 8,
+                  "kinds": {
+                    "boards": 250
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/test-harness/",
+                  "files": 1,
+                  "add": 242,
+                  "del": 8,
+                  "kinds": {
+                    "boards": 250
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/version-catalog/",
+                  "files": 1,
+                  "add": 242,
+                  "del": 8,
+                  "kinds": {
+                    "boards": 250
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 2,
+          "add": 38,
+          "del": 2,
+          "kinds": {
+            "tests": 30,
+            "build": 10
+          },
+          "system": "repository-build",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 2,
+              "add": 38,
+              "del": 2,
+              "kinds": {
+                "tests": 30,
+                "build": 10
+              },
+              "system": "repository-build",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 1,
+                  "add": 29,
+                  "del": 1,
+                  "kinds": {
+                    "tests": 30
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 1,
+                      "add": 29,
+                      "del": 1,
+                      "kinds": {
+                        "tests": 30
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-logic/src/main/",
+                  "files": 1,
+                  "add": 9,
+                  "del": 1,
+                  "kinds": {
+                    "build": 10
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/main/kotlin/",
+                      "files": 1,
+                      "add": 9,
+                      "del": 1,
+                      "kinds": {
+                        "build": 10
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/36-publication-auto-release/dashboard.html",
+          "add": 6645,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/dashboard.html",
+          "add": 1000,
+          "del": 230,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/plan.js",
+          "add": 1000,
+          "del": 230,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/plan.json",
+          "add": 1000,
+          "del": 230,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/36-publication-auto-release/plan.js",
+          "add": 993,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/36-publication-auto-release/plan.json",
+          "add": 990,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 260,
+          "del": 26,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-build/index.html",
+          "add": 261,
+          "del": 23,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/index.html",
+          "add": 244,
+          "del": 11,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/acceptance-tests/index.html",
+          "add": 242,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/base-plugin/index.html",
+          "add": 242,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/continuous-integration/index.html",
+          "add": 242,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/markers/index.html",
+          "add": 242,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/project-site/index.html",
+          "add": 242,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/published-output-checks/index.html",
+          "add": 242,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/publishing-plugin/index.html",
+          "add": 242,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/test-harness/index.html",
+          "add": 242,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/version-catalog/index.html",
+          "add": 242,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 169,
+          "del": 22,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 169,
+          "del": 22,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 169,
+          "del": 22,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/36-publication-auto-release/plan.md",
+          "add": 125,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/36-publication-auto-release/final-implementation.md",
+          "add": 70,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PublicationConventionComponentTest.kt",
+          "add": 29,
+          "del": 1,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/consequences.md",
+          "add": 22,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/main/kotlin/buildframework.publication.gradle.kts",
+          "add": 9,
+          "del": 1,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/dashboards/repository-build/state.json",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 3,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-build/workspace.dsl",
+          "add": 2,
+          "del": 2,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 2,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/11-markers/consequences.md",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/consequences.md",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "repository-build",
@@ -36,10 +637,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-23T20:44:01Z",
-    "updated": "2026-12-23T21:18:58Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-23T21:41:36Z",
+    "updated": "2026-12-23T21:41:36Z",
+    "detail": "Landed in PR #58.",
     "steps": [
       "sizing",
       "plan",
@@ -52,9 +653,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -78,9 +677,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-23T21:18:58Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-23T21:41:36Z"
     },
     "history": {
       "sizing": [
@@ -180,6 +778,99 @@ window.dashboardLive&&window.dashboardLive("plan",
               }
             }
           ]
+        }
+      ],
+      "document": [
+        {
+          "since": "2026-12-23T20:44:01Z",
+          "ended": "2026-12-23T21:20:13Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-23T21:18:58Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-23T20:45:37Z",
+                "finished": "2026-12-23T20:52:47Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-23T20:52:47Z",
+                "finished": "2026-12-23T21:03:35Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "started": "2026-12-23T21:03:35Z",
+                "finished": "2026-12-23T21:03:47Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-23T21:03:47Z",
+                "finished": "2026-12-23T21:12:15Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-23T21:12:15Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-23T21:12:54Z",
+                "finished": "2026-12-23T21:16:19Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-23T21:16:19Z",
+                "finished": "2026-12-23T21:18:58Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-23T21:20:13Z",
+          "ended": "2026-12-23T21:20:41Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-23T21:20:13Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-23T21:20:41Z",
+          "ended": "2026-12-23T21:41:36Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-23T21:31:02Z"
+          },
+          "detail": "Landed in PR #58."
         }
       ]
     },
@@ -282,6 +973,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-23",
       "ref": "plan.md",
       "note": "A bug fix in one system, the repository's own build, test first: the component test, then the one call of the convention, its documents and the landed records. No version moves, since both lines are at `1.0.0-SNAPSHOT`."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-23",
+      "ref": "PR #58",
+      "note": "merged as c52685f"
     }
   ],
   "trail": [
@@ -355,6 +1053,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-23",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Landed in PR #58, merge c52685f",
+      "ref": "PR #58"
     }
   ],
   "rows": [
@@ -375,26 +1089,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#36",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/36"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "build-logic/src/main/kotlin/buildframework.publication.gradle.kts"
-        ],
-        "statements": [
-          {
-            "text": "Gave `publishToMavenCentral` both arguments, `automaticRelease = false` and `DeploymentValidation.VALIDATED`, under a line comment that says why they are given.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The upload no longer depends on the task that releases, even with `mavenCentralAutomaticPublishing=true`. The file's header comment says that an upload releases nothing and that `publishAndReleaseToMavenCentral` releases.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A release waits at `VALIDATED`, even with `mavenCentralDeploymentValidation=NONE`.",
-            "state": "as-planned"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -500,7 +1194,64 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "The Maven publish plugin uploads every module of a build in one deployment, so releasing one releases them all. `build-publishing` refuses such a build for a library.",
           "source": "plan.md §5"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          "build-logic/src/main/kotlin/buildframework.publication.gradle.kts"
+        ],
+        "statements": [
+          {
+            "text": "Gave `publishToMavenCentral` both arguments, `automaticRelease = false` and `DeploymentValidation.VALIDATED`. The comment on the call says why they are given, what each does, when a release uploads and how long it then waits.",
+            "state": "amended",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The call (section 3). `buildframework.publication` imports `DeploymentValidation` and calls `publishToMavenCentral(automaticRelease = false, validateDeployment = DeploymentValidation.VALIDATED)`. With both arguments given, the Maven publish plugin takes neither from a Gradle property: `publishToMavenCentral` releases nothing in a build that releases no module, and `publishAndReleaseToMavenCentral` releases once Maven Central has validated the upload. · Comments (section 3). The convention's header states that an upload releases nothing, that `publishAndReleaseToMavenCentral` releases, and …",
+              "hash": "fa09d85455e7"
+            }
+          },
+          {
+            "text": "The upload no longer depends on the task that releases, even with `mavenCentralAutomaticPublishing=true`. The file's header comment says that an upload releases nothing, that `publishAndReleaseToMavenCentral` releases, and that a release cannot be undone.",
+            "state": "amended",
+            "ref": "final-implementation.md#acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "",
+              "hash": "8ef9b5c2eb62"
+            }
+          },
+          {
+            "text": "A release waits at `VALIDATED`, even with `mavenCentralDeploymentValidation=NONE`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "",
+              "hash": "8ef9b5c2eb62"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The comments say more than planned: that a release is the irreversible step, what each argument does, that a release uploads once after the build's tasks and only where the build succeeds, and that it waits for the validation for up to 15 minutes or `SONATYPE_CLOSE_TIMEOUT_SECONDS`.",
+            "why": "None of this shows in the call. The Maven publish plugin uploads and waits as the build ends, under a limit that a Gradle property sets.",
+            "when": "Document step, after Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#3-fix"
+          },
+          {
+            "what": "The change is typed `build`, where the plan named one `fix:` change.",
+            "why": "It changes the repository's own build and nothing a library receives, so it takes a commit type that moves no version.",
+            "when": "Code commit, after Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#6-version-control"
+          }
+        ]
+      }
     },
     {
       "id": "release-property-test",
@@ -517,26 +1268,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#36",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/36"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PublicationConventionComponentTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "Added one test to `PublicationConventionComponentTest`. It writes both properties into the test's Gradle user home, then applies the convention to a version-catalog module. The class's KDoc says what the test covers.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Asserted that the upload does not depend on the release's task and that `publishAndReleaseToMavenCentral` does. Before the fix the test failed, because the upload depended on that task.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Asserted that the release's task validates at `VALIDATED`, reading the property by its name. The whole check of `build-logic` passes.",
-            "state": "as-planned"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -617,7 +1348,57 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "The test repeated for a Gradle plugin module and a multiplatform library.",
           "source": "plan.md §4"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PublicationConventionComponentTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "Added one test to `PublicationConventionComponentTest`. It writes both properties into the test's Gradle user home, then applies the convention to a version-catalog module. The class's KDoc says what the test covers, and line comments explain the settings and the task it looks for.",
+            "state": "amended",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The call (section 3). `buildframework.publication` imports `DeploymentValidation` and calls `publishToMavenCentral(automaticRelease = false, validateDeployment = DeploymentValidation.VALIDATED)`. With both arguments given, the Maven publish plugin takes neither from a Gradle property: `publishToMavenCentral` releases nothing in a build that releases no module, and `publishAndReleaseToMavenCentral` releases once Maven Central has validated the upload. · Comments (section 3). The convention's header states that an upload releases nothing, that `publishAndReleaseToMavenCentral` releases, and …",
+              "hash": "fa09d85455e7"
+            }
+          },
+          {
+            "text": "Asserted that the upload does not depend on the release's task and that `publishAndReleaseToMavenCentral` does. Before the fix the test failed, because the upload depended on that task.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on 2026-12-23, on Windows.",
+              "hash": "84c40ead6a64"
+            }
+          },
+          {
+            "text": "Asserted that the release's task validates at `VALIDATED`, reading the property by its name. The whole check of `build-logic` passes.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on 2026-12-23, on Windows.",
+              "hash": "84c40ead6a64"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The test has line comments on the settings it writes and on the task it looks for.",
+            "why": "The plan names neither comment. What the test does is the same.",
+            "when": "Document step, after Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#4-regression-test"
+          }
+        ]
+      }
     },
     {
       "id": "changelog",
@@ -633,22 +1414,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#36",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/36"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "CHANGELOG.md"
-        ],
-        "statements": [
-          {
-            "text": "Added the entry under `### Fixed` of `## [Unreleased]`. It names `mavenCentralAutomaticPublishing`, `SONATYPE_AUTOMATIC_RELEASE` and #36.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Left `markers-core/CHANGELOG.md` as it was.",
-            "state": "as-planned"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -709,7 +1474,23 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "The markers have a version line and a changelog of their own, and their module takes the same convention.",
           "source": "plan.md §3"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "CHANGELOG.md"
+        ],
+        "statements": [
+          {
+            "text": "Added the entry under `### Fixed` of `## [Unreleased]`. It names `mavenCentralAutomaticPublishing`, `SONATYPE_AUTOMATIC_RELEASE` and #36.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Left `markers-core/CHANGELOG.md` as it was.",
+            "state": "as-planned"
+          }
+        ]
+      }
     },
     {
       "id": "contributing",
@@ -810,9 +1591,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         "source": "#8, consequences §7",
         "link": "../../8-publishing-plugin/consequences.md#7-follow-ups-this-unit-leaves"
       },
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -884,12 +1662,71 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "An edit at each place in the landed records that lists this issue as open.",
           "source": "plan.md §3"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          "docs/plans/1-jvm-build-framework/3-repository-build/consequences.md",
+          "docs/plans/1-jvm-build-framework/8-publishing-plugin/consequences.md",
+          "docs/plans/1-jvm-build-framework/11-markers/consequences.md"
+        ],
+        "statements": [
+          {
+            "text": "Marked the follow-up of #8 on the framework's own publication closed by #36, and the markers' row (#11) closed for the upload, as it already was for the POMs' address.",
+            "state": "as-planned",
+            "ref": "../../8-publishing-plugin/consequences.md#7-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "../../8-publishing-plugin/consequences.md#7-follow-ups-this-unit-leaves",
+              "heading": "7. Follow-ups this unit leaves",
+              "paragraph": "The other follow-ups of `plan.md` section 13 are the skip of a library's test-fixtures variants (section 5), and two that this unit carries on, R-30's sentence and the plugin-test job's time (section 6).",
+              "hash": "7da74abb9361"
+            }
+          },
+          {
+            "text": "Added a note dated 2026-12-23 to the Adoption section of #3's record: the convention gives both arguments. The same record also took two follow-ups and two known gaps.",
+            "state": "amended",
+            "ref": "../consequences.md#3-adoption",
+            "excerpt": {
+              "ref": "../consequences.md#3-adoption",
+              "heading": "3. Adoption",
+              "paragraph": "Nothing to adopt. The repository had no build, and no class in it uses a mechanism this unit replaces. KotlinBottools' files are copied from its `main` at `84ed6ea`, and KotlinBottools is not changed.",
+              "hash": "518499325523"
+            }
+          },
+          {
+            "text": "Left the other places that name #36 as open as they were.",
+            "state": "as-planned",
+            "ref": "plan.md#3-fix",
+            "excerpt": {
+              "ref": "plan.md#3-fix",
+              "heading": "3. Fix",
+              "paragraph": "`build-logic/src/main/kotlin/buildframework.publication.gradle.kts` takes the import `com.vanniktech.maven.publish.DeploymentValidation`, and in `mavenPublishing { }` the call becomes:",
+              "hash": "fcb2df33d282"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The record of #3 also takes two known gaps: a release takes every upload of its build (#57 asks for a refusal), and a release's build can fail at the timeout while the release still happens.",
+            "why": "The fix leaves both as they are: neither comes from a Gradle property that chooses the call's arguments.",
+            "when": "Document step, after Quality Review 1",
+            "ref": "../consequences.md#8-known-gaps",
+            "link": "plan.md#5-risks-and-edge-cases"
+          },
+          {
+            "what": "The record of #3 also takes two follow-ups: the javadoc jar of a Gradle plugin module without Kotlin (#56), and the organization's rule on javadoc jars, which names no exception for a version catalog.",
+            "why": "Both concern the same convention, and this fix leaves them as they are.",
+            "when": "Document step, after Quality Review 1",
+            "ref": "../consequences.md#6-follow-ups-this-unit-leaves",
+            "link": "plan.md#3-fix"
+          }
+        ]
+      }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "An upload of the framework's five modules to Maven Central no longer releases them when a Gradle property says so; only `publishAndReleaseToMavenCentral` releases. No published file changes, nothing is released yet and no version moves. The repository sets neither property and no workflow publishes, so nobody loses a release.",
+    "basis": "as-built",
+    "summary": "No Gradle property turns an upload of the framework's five modules to Maven Central into a release any more; only `publishAndReleaseToMavenCentral` releases, and it releases everything its build uploads. No published file changes, nothing is released yet and no version moves. The repository sets neither property and no workflow publishes, so nobody loses a release.",
     "none": null,
     "release": {
       "bump": "none",
@@ -903,16 +1740,16 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "operator",
         "system": "repository-build",
         "effect": "behaviour",
-        "summary": "`publishToMavenCentral` uploads and releases nothing, whatever Gradle property is set. `publishAndReleaseToMavenCentral` still releases and always waits for Central's validation, which a property can no longer switch off.",
-        "link": "plan.md#1-requirements"
+        "summary": "`publishToMavenCentral` releases nothing in a build that releases no module, whatever Gradle property is set. `publishAndReleaseToMavenCentral` still releases and waits for Central's validation, which a property can no longer switch off. The wait ends after 15 minutes or `SONATYPE_CLOSE_TIMEOUT_SECONDS`: the build then fails, and Central still publishes the upload if it passes validation.",
+        "link": "final-implementation.md#acceptance"
       },
       {
         "who": "#14, the first release",
         "kind": "system",
         "system": "repository-build",
         "effect": "additive",
-        "summary": "Its uploads cannot turn into a release through a property, which is why this fix lands first. It names `publishAndReleaseToMavenCentral` for each module it uploads, since a release takes the whole upload.",
-        "link": "plan.md#5-risks-and-edge-cases"
+        "summary": "Its uploads cannot turn into a release through a property, which is why this fix landed first. It names `publishAndReleaseToMavenCentral` for each module it uploads, since a release takes every upload of its build and the convention does not refuse a mixed one (#57).",
+        "link": "../consequences.md#8-known-gaps"
       },
       {
         "who": "Consumers of the framework's modules",
@@ -920,7 +1757,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "system": null,
         "effect": "none",
         "summary": "No published file changes, the markers' included.",
-        "link": "plan.md#5-risks-and-edge-cases"
+        "link": "final-implementation.md#as-built"
       }
     ],
     "adaptation": [
@@ -941,9 +1778,135 @@ window.dashboardLive&&window.dashboardLive("plan",
     ],
     "api": [],
     "conversion": [],
-    "changes": [],
-    "source": "plan.md §1, §2, §5, §6",
-    "link": "plan.md#5-risks-and-edge-cases"
+    "changes": [
+      {
+        "entry": "downstream.0",
+        "system": "repository-build",
+        "what": "An upload releases nothing only in a build that releases no module.",
+        "why": "The Maven publish plugin sends what one build uploads as one deployment, so an upload beside the release of another module is released with it.",
+        "when": "#36 landing",
+        "ref": "final-implementation.md#acceptance"
+      },
+      {
+        "entry": "downstream.0",
+        "system": "repository-build",
+        "what": "The wait for Central's validation has a limit, and a build that fails at it does not withdraw the release.",
+        "why": "The upload has been sent for automatic release by then. The planned impact said only that a release waits.",
+        "when": "#36 landing",
+        "ref": "../consequences.md#8-known-gaps"
+      }
+    ],
+    "source": "final-implementation.md; #3's consequences.md §3, §6, §8; plan.md §1, §2, §5",
+    "link": "final-implementation.md#as-built",
+    "dump": {
+      "computed": {
+        "base": "9f10857",
+        "merge": "c52685f",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": false,
+          "before": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "after": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "markers-core/api/markers-core.api",
+          "module": "markers-core",
+          "changed": false,
+          "before": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "after": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-23T20:44:01Z",
@@ -973,7 +1936,18 @@ window.dashboardLive&&window.dashboardLive("plan",
     "relevant": []
   },
   "roadmap": null,
-  "followUps": [],
+  "followUps": [
+    {
+      "issue": 57,
+      "title": "The framework's own build does not refuse a release of one module beside an upload of another",
+      "note": "A release takes every upload of its build. The publishing plugin refuses such a build for a library; the framework's own convention does not yet."
+    },
+    {
+      "issue": 56,
+      "title": "The publication convention gives a Gradle plugin module without Kotlin a javadoc jar of a Dokka task it never registers",
+      "note": "No module here is of that kind. This fix leaves the convention's javadoc jar as it is."
+    }
+  ],
   "documents": [],
   "notes": {},
   "issueBoards": {

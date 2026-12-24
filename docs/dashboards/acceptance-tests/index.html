@@ -710,8 +710,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   <div class="kpi-tile"><div class="l">Source</div><div class="v">0 files</div><div class="s">tests only</div></div>
   <div class="kpi-tile"><div class="l">Types</div><div class="v">0 public</div><div class="s">tests only</div></div>
   <div class="kpi-tile"><div class="l">Threads</div><div class="v">none of its own</div><div class="s">its tests wait for the builds they start</div></div>
-  <div class="kpi-tile"><div class="l">Nested builds</div><div class="v">33</div><div class="s">in 9 workspaces, one at a time</div></div>
-  <div class="kpi-tile"><div class="l">Tests</div><div class="v">13 classes</div><div class="s">across 3 test sets</div></div>
+  <div class="kpi-tile"><div class="l">Nested builds</div><div class="v">37</div><div class="s">in 10 workspaces, one at a time</div></div>
+  <div class="kpi-tile"><div class="l">Tests</div><div class="v">14 classes</div><div class="s">across 3 test sets</div></div>
   <div class="kpi-tile"><div class="l">Open issues</div><div class="v">3</div><div class="s">3 untyped</div></div>
 </section>
 
@@ -812,6 +812,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           <tr><td>Root scripts</td><td>13</td></tr>
           <tr><td>A library's release</td><td>7, in two workspaces</td></tr>
           <tr><td>A library's conventions</td><td>4</td></tr>
+          <tr><td>What the README shows</td><td>4</td></tr>
           <tr><td>The base plugin alone</td><td>3</td></tr>
           <tr><td>Configuration cache, isolated projects</td><td>3</td></tr>
           <tr><td>A library's own convention plugin, two classes</td><td>2</td></tr>
@@ -843,19 +844,19 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       <ul><li>A build that does not end as expected fails every test of its class: the builds run once, before the class's first test.</li><li>Outside <code>e2eTest</code> and <code>nonfunctionalTest</code> the support code throws <code>IllegalStateException</code> and names the missing property.</li><li>The tests retry nothing: a repository that refuses a sample build's download fails the class.</li><li>A set ends after 30 minutes.</li></ul></div>
     <div class="guarantee-card"><h3>Extension points</h3>
       <ul><li>None: nothing depends on the module <span class="badge">no tier: unpublished</span></li><li>A new module of the framework's line joins two lists of four names: the build script's and <code>AcceptanceRepositories.MODULES</code>.</li></ul></div>
-    <div class="guarantee-card"><h3>Test sets <small>13 classes</small></h3>
+    <div class="guarantee-card"><h3>Test sets <small>14 classes</small></h3>
       <div class="bars" role="table" aria-label="Test classes per test set">
-        <span class="lbl">e2e</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">10</span>
-        <span class="lbl">gating</span><span class="trk"><span class="fil" style="width:20%"></span></span><span class="val">2</span>
-        <span class="lbl">nonfunctional</span><span class="trk"><span class="fil" style="width:10%"></span></span><span class="val">1</span>
+        <span class="lbl">e2e</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">11</span>
+        <span class="lbl">gating</span><span class="trk"><span class="fil" style="width:18%"></span></span><span class="val">2</span>
+        <span class="lbl">nonfunctional</span><span class="trk"><span class="fil" style="width:9%"></span></span><span class="val">1</span>
       </div>
       <p>Packages <code>com.spartanlabs.testing.&lt;set&gt;.build.acceptance</code>. Only the gating set is on <code>check</code>; run the others with <code>./gradlew :acceptance-tests:e2eTest</code> and <code>:nonfunctionalTest</code>. Report: <code>build/reports/tests/&lt;task&gt;/index.html</code>.</p></div>
     <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
-      <ul><li>Unpublished and unversioned: it may change with any commit.</li><li>It tests the framework at the build's own version, <code>1.0.0-SNAPSHOT</code> today.</li><li>Compiled for Java 17 at Kotlin API version 2.4, as the harness is.</li><li><span class="gap">Gap: files do not show the framework's own signatures or that Maven Central accepts it; both wait for the first release.</span></li></ul></div>
+      <ul><li>Unpublished and unversioned: it may change with any commit.</li><li>It tests the framework at the build's own version, <code>1.0.0</code> today.</li><li>The README has to name the framework at that version, or its test fails.</li><li>Compiled for Java 17 at Kotlin API version 2.4, as the harness is.</li><li><span class="gap">Gap: files do not show the framework's own signatures or that Maven Central accepts it; both wait for the first release.</span></li></ul></div>
     <div class="guarantee-card"><h3>Thread safety</h3>
       <ul><li>Confined: each class builds its own workspaces, on the test's thread.</li><li>Safe to share: <code>AcceptanceRepositories</code> has no state, and <code>FrameworkFilesFixture</code> is immutable.</li><li>The two nested-build tasks take the build's one lock, so no two sets run nested builds at once.</li></ul></div>
     <div class="guarantee-card"><h3>Resources to close</h3>
-      <ul><li>Workspaces: each class closes its own when its tests end.</li><li>The nested daemons are TestKit's: they end by themselves.</li><li>The shared Gradle home stays. Filling it, every nested-build set of the repository together takes about 13 minutes and 1.5 GB.</li></ul></div>
+      <ul><li>Workspaces: each class closes its own when its tests end.</li><li>The nested daemons are TestKit's: they end by themselves.</li><li>The shared Gradle home stays. Filling it, every nested-build set of the repository together takes about half an hour on a fast connection, and 1.5 GB.</li></ul></div>
     <div class="guarantee-card"><h3>On your classpath</h3>
       <ul><li>Nothing for a consumer: no artifact is published.</li><li>Its own tests see the test harness and what that brings, TestKit and Gradle's API; no module of the framework is on their class path.</li></ul></div>
   </div>
@@ -866,7 +867,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   <div class="cards">
     <div class="card"><h3>Roadmap <small>1 item · 2026-12-23</small></h3>
       <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue</small> <span class="chainprog" data-landed="11" data-total="12"><span data-unit="done">The repository's own build</span><span data-unit="done">The TestKit harness</span><span data-unit="done">Continuous integration</span><span data-unit="done">The base plugin</span><span data-unit="done">The JVM library plugin</span><span data-unit="done">The publishing plugin: publication and API documentation</span><span data-unit="done">The published-output checks</span><span data-unit="done">The published version catalog</span><span data-unit="done">The markers module</span><span data-unit="done">The acceptance tests</span><span data-unit="done">The project site</span><span data-unit="todo">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
+        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue</small> <span class="chainprog" data-landed="11" data-total="12"><span data-unit="done">The repository's own build</span><span data-unit="done">The TestKit harness</span><span data-unit="done">Continuous integration</span><span data-unit="done">The base plugin</span><span data-unit="done">The JVM library plugin</span><span data-unit="done">The publishing plugin: publication and API documentation</span><span data-unit="done">The published-output checks</span><span data-unit="done">The published version catalog</span><span data-unit="done">The markers module</span><span data-unit="done">The acceptance tests</span><span data-unit="done">The project site</span><span data-unit="current">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
           <ul class="issues">
             <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">The acceptance tests</a></span><span class="tags"><span class="badge">closed</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14" target="_blank" rel="noopener">#14</a><span><a data-board="14">The first release</a></span><span class="tags"><span class="badge">open</span></span></li>
@@ -886,6 +887,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <li>Plans that shaped the system: <a data-issue="1">#1</a> — <a href="../../plans/1-jvm-build-framework/architecture.md">its architecture</a></li>
         <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12" target="_blank" rel="noopener">#12</a> <a data-board="12">The acceptance tests</a> — the issue board that built the module; <a href="../../plans/1-jvm-build-framework/12-acceptance-tests/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/12-acceptance-tests/consequences.md">its consequences and known gaps</a></li>
         <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/34" target="_blank" rel="noopener">#34</a> <a data-board="34">A library's own convention plugin cannot compile spartanBuild with the JVM library plugin alone</a> — the issue board that added the convention on the JVM library plugin's marker alone and held the scope of <code>build-base</code>; <a href="../../plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/final-implementation.md">as built</a></li>
+        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14" target="_blank" rel="noopener">#14</a> <a data-board="14">The first release</a> — the issue board that added the test that builds what the README shows; <a href="../../plans/1-jvm-build-framework/14-first-release/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/14-first-release/consequences.md">its consequences and known gaps</a></li>
         <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
       </ul></div>
   </div>
@@ -900,12 +902,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "acceptance-tests",
   "version": null,
-  "asIs": {"ref": "fix/issue-34-build-base-compile-scope", "sha": "c338af2", "date": "2026-12-23T18:48:40Z"},
-  "lastAmended": {"issue": 34, "title": "A library's own convention plugin cannot compile spartanBuild with the JVM library plugin alone", "sha": "c338af2"},
-  "written": {"sha": "c338af2"},
-  "consumers": {"computed": {"sha": "c338af2", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-23T19:12:11Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build and the nested-build test sets of"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the test sets of"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "4750232", "found": []}, {"repo": "KotlinBottools", "sha": "a782ccc", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "82820c1", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Maintainer", "rel": "Runs the test sets of"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
-  "figures": {"computed": {"sha": "c338af2", "from": "git"}, "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 13, "tests": 71}},
-  "figureStamps": [{"sha": "a74dbea", "date": "2026-12-23T02:35:36Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 12, "tests": 70}}, {"sha": "c338af2", "date": "2026-12-23T18:48:40Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 13, "tests": 71}}]
+  "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"},
+  "lastAmended": {"issue": 14, "title": "The first release", "sha": "eaa20ff"},
+  "written": {"sha": "eaa20ff"},
+  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T04:48:51Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build and the nested-build test sets of"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the test sets of"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "beedfda", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "2ee0d26", "found": []}, {"repo": ".dashboards", "sha": "c0064bc", "found": []}, {"repo": "MyGameTools", "sha": "2c3a718", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Maintainer", "rel": "Runs the test sets of"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "figures": {"computed": {"sha": "eaa20ff", "from": "git"}, "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 14, "tests": 81}},
+  "figureStamps": [{"sha": "a74dbea", "date": "2026-12-23T02:35:36Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 12, "tests": 70}}, {"sha": "c338af2", "date": "2026-12-23T18:48:40Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 13, "tests": 71}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 14, "tests": 81}}]
 }
 </script>
 
@@ -913,7 +915,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // acceptance-tests — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework fix/issue-34-build-base-compile-scope c338af2 (2026-12-23). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-14-first-release eaa20ff (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -935,6 +937,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 library = component "Library tests" "Build, publish, sign and resolve a library that applies the framework, and two with a convention plugin of their own." "end-to-end tests" "Internal"
                 roots = component "Root-script tests" "Which root build scripts a library of several modules can have, the base plugin alone, and two framework versions in one build." "end-to-end tests" "Internal"
                 cache = component "Cache and isolation tests" "The configuration cache stored and reused, and a publication under isolated projects." "nonfunctional tests" "Internal"
+                readme = component "README tests" "Build the library the README describes, its other form, and every other Kotlin block as a module's script, under the README's own settings." "end-to-end tests" "Internal"
             }
             rb = container "Repository build" "Configures the module, and gives nested-build tasks their lock and directories." "Included build"
             cat = container "Version catalog" "Published to its test repository; the sample libraries import it." "Gradle version catalog"
@@ -966,6 +969,11 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.at.roots -> repo.th "Run nested builds with"
         repo.at.cache -> repo.at.repos "Take the framework from"
         repo.at.cache -> repo.th "Run nested builds with"
+        repo.at.readme -> repo.at.repos "Take the framework from"
+        repo.at.readme -> repo.th "Read the README and run nested builds with"
+        repo.at.readme -> repo.cat "Import, as published"
+        repo.at.readme -> repo.jvm "Apply, as published"
+        repo.at.readme -> repo.pub "Apply, as published"
         repo.at.sample -> repo.at.repos "Takes the framework from"
         repo.at.sample -> repo.cat "Imports, as published"
         repo.at.sample -> repo.jvm "Applies, as published"
@@ -1199,7 +1207,9 @@ function parts(C,dir){
     sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({key,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({key,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
     ...(C.words?{words:C.words}:{})};
   const K=C.links, target=(a,is)=>relative(dir,boardFile(a.replace(/^at:/,""),is));
-  return {title:plainOf(C.header.name),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
+  /* the page's title, on the browser's tab: the board's name, and on a system board its repository's after it, which two boards of one name differ by */
+  const repoName=one&&K.repository?K.repository.split("/").pop():"";
+  return {title:plainOf(C.header.name)+(repoName?" · "+repoName:""),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
     links:{repository:K.repository||"",source:K.source||"",boards:Object.fromEntries(Object.entries(K.boards||{}).map(([n,a])=>[n,target(a,true)])),workBoard:{committed:K.workBoard?relative(dir,K.workBoard.replace(/^at:/,"")+"/index.html"):null,live:relative(dir,"docs/plans/.live/index.js")}}};
 }
 return {MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
@@ -1229,7 +1239,7 @@ const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"1":"../../plans/1-jvm-build-framework/dashboard.html","12":"../../plans/1-jvm-build-framework/12-acceptance-tests/dashboard.html","34":"../../plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/dashboard.html"};
+const BOARDS={"1":"../../plans/1-jvm-build-framework/dashboard.html","12":"../../plans/1-jvm-build-framework/12-acceptance-tests/dashboard.html","14":"../../plans/1-jvm-build-framework/14-first-release/dashboard.html","34":"../../plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/dashboard.html"};
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1283,13 +1293,13 @@ function arrowDefs(svg,id,color){ const d=mk("defs",{},svg); const m=mk("marker"
    words, taken from the content block (system/content.schema.json says what each field is). */
 const MODEL = {
   sides:{wire:"the module",server:"the framework's own files",client:"a library's builds",consumer:"a test class",external:"Gradle builds"},
-  c4:{script:"repo.at.script",gating:"repo.at.gating",repos:"repo.at.repos",files:"repo.at.files",modules:"repo.at.own",markers:"repo.at.own",catalog:"repo.at.own",sample:"repo.at.sample",conventions:"repo.at.library",release:"repo.at.library",convention:"repo.at.library",roots:"repo.at.roots",base:"repo.at.roots",versions:"repo.at.roots",cache:"repo.at.cache"},
+  c4:{script:"repo.at.script",gating:"repo.at.gating",repos:"repo.at.repos",files:"repo.at.files",modules:"repo.at.own",markers:"repo.at.own",catalog:"repo.at.own",sample:"repo.at.sample",conventions:"repo.at.library",release:"repo.at.library",convention:"repo.at.library",roots:"repo.at.roots",base:"repo.at.roots",versions:"repo.at.roots",cache:"repo.at.cache",readme:"repo.at.readme"},
   structure:{
-    h:560,
+    h:618,
     lanes:[["THE MODULE",40,34,"start"],["THE FRAMEWORK'S OWN FILES",360,34,"start"],["A LIBRARY'S BUILDS",680,34,"start"]],
     notes:[],
     nodes:[
-      {id:"script",side:"wire",vis:"pub",x:40,y:46,w:280,h:98,t:"Build script",s:["e2eTest · nonfunctionalTest · gatingTest","publishes the four modules first","hands the tests the version and","the repository's directory"],d:{role:"Makes each nested-build set depend on the four modules' publication to their test repositories, by the task's path, and take each repository as an input. It applies no publication convention.",vis:"public · Gradle script",files:["build.gradle.kts"],threads:["outer-build"]}},
+      {id:"script",side:"wire",vis:"pub",x:40,y:46,w:280,h:98,t:"Build script",s:["e2eTest · nonfunctionalTest · gatingTest","publishes the four modules first","hands the tests the version and","the repository's directory"],d:{role:"Makes each nested-build set depend on the four modules' publication to their test repositories, by the task's path, and take each repository as an input; the end-to-end set takes the README too. It applies no publication convention.",vis:"public · Gradle script",files:["build.gradle.kts"],threads:["outer-build"]}},
       {id:"gating",side:"wire",vis:"int",x:40,y:160,w:280,h:74,t:"Module checks",s:["the script's wiring, the root settings'","include, one folder for each set"],d:{role:"Fail the build when the module would no longer publish the four modules first, read their files or take part in the build. They run on check and start no build.",vis:"gating tests · two classes",files:["src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/AcceptanceModuleGatingTest.kt","src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/TestSetsGatingTest.kt"],threads:["test-thread"]}},
       {id:"repos",side:"wire",vis:"int",x:40,y:250,w:280,h:86,t:"AcceptanceRepositories",s:["the four test repositories as one source","the framework's group: from them alone","everything else: Maven Central"],d:{role:"Gives a sample build its repositories and the version to ask for. A test may add one more repository for the framework's group.",vis:"internal · object",files:["src/test/kotlin/com/spartanlabs/testing/support/acceptance/AcceptanceRepositories.kt"],threads:["test-thread"]}},
       {id:"files",side:"server",vis:"int",x:360,y:46,w:280,h:74,t:"FrameworkFilesFixture",s:["one published version, file by file","a snapshot's timestamp left out"],d:{role:"Finds a published file by its extension and classifier, under one name whether the version is a snapshot or a release. It also holds the ten POM entries Maven Central asks for.",vis:"internal · class",files:["src/test/kotlin/com/spartanlabs/testing/support/acceptance/FrameworkFilesFixture.kt"],threads:["test-thread"]}},
@@ -1303,7 +1313,8 @@ const MODEL = {
       {id:"roots",side:"client",vis:"int",x:680,y:320,w:280,h:50,t:"Root scripts",s:["thirteen cases: eight pass, five fail","(the Decision path tab)"],d:{role:"What the root script of a library with two modules may name. Two failures give the publishing plugin's own message; the other three do not name the cause.",vis:"end-to-end tests · 13",files:["src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/RootScriptsEndToEndTest.kt"],threads:["test-thread","nested-daemon"]}},
       {id:"base",side:"client",vis:"int",x:680,y:378,w:280,h:50,t:"Base plugin alone",s:["two modules, detekt under the library's","own configuration, and without it"],d:{role:"A library that applies the Kotlin plugin and the base plugin and nothing else of the framework.",vis:"end-to-end tests · 3",files:["src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/BasePluginEndToEndTest.kt"],threads:["test-thread","nested-daemon"]}},
       {id:"versions",side:"client",vis:"int",x:680,y:436,w:280,h:50,t:"Two framework versions",s:["a newer build-base in one build: refused,","with both versions named"],d:{role:"The newer build-base is made in the test from the published files and served from a fifth repository.",vis:"end-to-end test · 1",files:["src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/FrameworkVersionsEndToEndTest.kt"],threads:["test-thread","nested-daemon"]}},
-      {id:"cache",side:"client",vis:"int",x:680,y:494,w:280,h:50,t:"Cache and isolated projects",s:["the configuration cache stored and reused;","two modules published in isolation"],d:{role:"Two modules with one API reference at the root. None of the three builds reports a problem.",vis:"nonfunctional tests · 3",files:["src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/acceptance/ConfigurationCacheAndIsolatedProjectsNonFunctionalTest.kt"],threads:["test-thread","nested-daemon"]}}
+      {id:"cache",side:"client",vis:"int",x:680,y:494,w:280,h:50,t:"Cache and isolated projects",s:["the configuration cache stored and reused;","two modules published in isolation"],d:{role:"Two modules with one API reference at the root. None of the three builds reports a problem.",vis:"nonfunctional tests · 3",files:["src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/acceptance/ConfigurationCacheAndIsolatedProjectsNonFunctionalTest.kt"],threads:["test-thread","nested-daemon"]}},
+      {id:"readme",side:"client",vis:"int",x:680,y:552,w:280,h:50,t:"What the README shows",s:["the library it describes, its other form,","every other block as a module's script"],d:{role:"Builds each Kotlin block of the README under the README's own settings, with the framework from the four repositories by an init script. The library it describes passes build once its API is dumped. The README's prose, tables and shell commands are not tested.",vis:"end-to-end tests · 9",files:["src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/ReadmeSnippetsEndToEndTest.kt","src/test/kotlin/com/spartanlabs/testing/support/acceptance/ReadmeLibrary.kt"],threads:["test-thread","nested-daemon"]}}
     ]
   },
   words:{sends:"Hands on"},

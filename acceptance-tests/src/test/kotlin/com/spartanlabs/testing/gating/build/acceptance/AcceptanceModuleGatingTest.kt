@@ -20,7 +20,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  * test-set and nested-build conventions, in that order, and no publication convention, so the module is never
  * published; its end-to-end and nonfunctional sets publish the four framework-line modules to their test repositories
  * first, by each task's path, the same four the tests' repositories serve, read each test repository as an input and
- * receive the repository's root and the build's version as system properties; and the root settings include the module.
+ * receive the repository's root and the build's version as system properties; the end-to-end set reads the README as an
+ * input; and the root settings include the module.
  */
 class AcceptanceModuleGatingTest {
 
@@ -71,6 +72,13 @@ class AcceptanceModuleGatingTest {
             """systemProperty("${AcceptanceRepositories.VERSION_PROPERTY}", version.toString())""" in nestedBuildSets,
             nestedBuildSets,
         )
+    }
+
+    @JUnitTest
+    fun `the end-to-end set reads the README as an input`() {
+        val endToEndSet = script.substringAfter("""tasks.named<Test>("e2eTest")""", "").substringBefore("//endregion")
+
+        assertTrue("""inputs.file(repositoryDir.file("README.md"))""" in endToEndSet, script)
     }
 
     @JUnitTest

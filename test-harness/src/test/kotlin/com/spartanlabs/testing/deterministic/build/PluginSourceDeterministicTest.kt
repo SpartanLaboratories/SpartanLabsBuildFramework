@@ -23,7 +23,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Deterministic tests - [PluginSource]: what each of the two sources renders for a settings `repositories` block and for
  * a plugin request, the one `exclusiveContent` block of the published source with the union of its repositories' groups,
- * and the published sources and plugin requests it refuses.
+ * the init script that puts that block in front of a build's own repositories, and the published sources and plugin
+ * requests it refuses.
  */
 class PluginSourceDeterministicTest {
 
@@ -111,6 +112,42 @@ class PluginSourceDeterministicTest {
             source.repositoryStatements(),
         )
         assertEquals(listOf("g1", "g2", "g3"), source.groups.toList())
+    }
+
+    @JUnitTest
+    fun `published - the init script puts the block in front of a build's plugin and dependency repositories alone`() {
+        assertEquals(
+            //language=kotlin
+            """
+            |beforeSettings {
+            |    pluginManagement {
+            |        repositories {
+            |            exclusiveContent {
+            |                forRepositories(
+            |                    maven { name = "r1"; url = uri("file:///file-repositories/a/") },
+            |                )
+            |                filter {
+            |                    includeGroupAndSubgroups("g1")
+            |                }
+            |            }
+            |        }
+            |    }
+            |    dependencyResolutionManagement {
+            |        repositories {
+            |            exclusiveContent {
+            |                forRepositories(
+            |                    maven { name = "r1"; url = uri("file:///file-repositories/a/") },
+            |                )
+            |                filter {
+            |                    includeGroupAndSubgroups("g1")
+            |                }
+            |            }
+            |        }
+            |    }
+            |}
+            |""".trimMargin(),
+            published(FileRepository("r1", first, setOf("g1"))).initScript(),
+        )
     }
 
     @JUnitTest

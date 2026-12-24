@@ -1,5 +1,5 @@
 // acceptance-tests — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework fix/issue-34-build-base-compile-scope c338af2 (2026-12-23). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-14-first-release eaa20ff (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -21,6 +21,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 library = component "Library tests" "Build, publish, sign and resolve a library that applies the framework, and two with a convention plugin of their own." "end-to-end tests" "Internal"
                 roots = component "Root-script tests" "Which root build scripts a library of several modules can have, the base plugin alone, and two framework versions in one build." "end-to-end tests" "Internal"
                 cache = component "Cache and isolation tests" "The configuration cache stored and reused, and a publication under isolated projects." "nonfunctional tests" "Internal"
+                readme = component "README tests" "Build the library the README describes, its other form, and every other Kotlin block as a module's script, under the README's own settings." "end-to-end tests" "Internal"
             }
             rb = container "Repository build" "Configures the module, and gives nested-build tasks their lock and directories." "Included build"
             cat = container "Version catalog" "Published to its test repository; the sample libraries import it." "Gradle version catalog"
@@ -52,6 +53,11 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.at.roots -> repo.th "Run nested builds with"
         repo.at.cache -> repo.at.repos "Take the framework from"
         repo.at.cache -> repo.th "Run nested builds with"
+        repo.at.readme -> repo.at.repos "Take the framework from"
+        repo.at.readme -> repo.th "Read the README and run nested builds with"
+        repo.at.readme -> repo.cat "Import, as published"
+        repo.at.readme -> repo.jvm "Apply, as published"
+        repo.at.readme -> repo.pub "Apply, as published"
         repo.at.sample -> repo.at.repos "Takes the framework from"
         repo.at.sample -> repo.cat "Imports, as published"
         repo.at.sample -> repo.jvm "Applies, as published"

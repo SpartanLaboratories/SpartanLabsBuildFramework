@@ -30,9 +30,8 @@ public sealed interface PluginSource {
     public fun pluginRequest(id: String, apply: Boolean = true): String
 
     /**
-     * The plugins come from the classpath of the module under test: the nested build is run with
-     * `GradleRunner.withPluginClasspath()`, which reads the plugin-under-test metadata `java-gradle-plugin` generates,
-     * so a plugin is requested by its id alone and everything else resolves from Maven Central.
+     * The plugins come from the module under test, whose plugin-under-test classpath the nested build gets. A plugin is
+     * requested by its id alone, and everything else resolves from Maven Central.
      */
     public data object Injected : PluginSource {
         override val injectsClasspath: Boolean get() = true
@@ -47,8 +46,8 @@ public sealed interface PluginSource {
      *
      * The settings get one `exclusiveContent` block over every repository, filtered on the union of their groups (each
      * group with its subgroups, so a plugin's marker group under an implementation group is covered), then Maven
-     * Central, and never the Gradle Plugin Portal. One block, not one per repository: two blocks over one group exclude
-     * each other. A plugin whose id lies outside the listed groups is not served by the file repositories.
+     * Central, and never the Gradle Plugin Portal. A plugin whose id lies outside the listed groups is not served by the
+     * file repositories.
      *
      * A sample that uses this source declares no `buildscript { repositories { } }` in its build scripts: Gradle
      * rejects it beside `exclusiveContent` in `pluginManagement`.
@@ -74,7 +73,31 @@ public sealed interface PluginSource {
 
         override val injectsClasspath: Boolean get() = false
 
-        override fun repositoryStatements(): List<String> =
+        override fun repositoryStatements(): List<String> = exclusiveContent() + MAVEN_CENTRAL
+
+        /**
+         * A Gradle init script that puts the file repositories in front of the repositories a build names itself, for
+         * its plugins and for its dependencies: for a build whose settings are given, such as those a document shows.
+         * The script adds the `exclusiveContent` block of [repositoryStatements] and not Maven Central, which the
+         * settings have to name. A build takes it with `--init-script`.
+         *
+         * @return the script, ending with a line break.
+         */
+        public fun initScript(): String =
+            buildString {
+                appendLine("beforeSettings {")
+                listOf("pluginManagement", "dependencyResolutionManagement").forEach { section ->
+                    appendLine("    $section {")
+                    appendLine("        repositories {")
+                    exclusiveContent().forEach { appendLine("            $it") }
+                    appendLine("        }")
+                    appendLine("    }")
+                }
+                appendLine("}")
+            }
+
+        // The one block over every repository, line by line, that serves the groups from the file repositories alone.
+        private fun exclusiveContent(): List<String> =
             buildList {
                 add("exclusiveContent {")
                 add("    forRepositories(")
@@ -84,7 +107,6 @@ public sealed interface PluginSource {
                 groups.forEach { add("        includeGroupAndSubgroups(${kotlinString(it)})") }
                 add("    }")
                 add("}")
-                add(MAVEN_CENTRAL)
             }
 
         override fun pluginRequest(id: String, apply: Boolean): String =

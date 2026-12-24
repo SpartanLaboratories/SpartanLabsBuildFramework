@@ -3,32 +3,19 @@
 All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This repository follows the
-organization's [versioning standard](https://github.com/SpartanLaboratories/.github/blob/main/policy/version/README.md):
+organization's [versioning standard](https://github.com/SpartanLaboratories/.github/blob/main/policy/public-surface/versioning.md):
 `Major.Feature.MinorChange`, with an optional trailing letter for a bug fix.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-24
+
+The framework's first release: its three plugins and its version catalog. The
+[README](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md#applying-the-framework)
+says how a library applies them.
+
 ### Added
 
-- The repository's own build: the Gradle 9.7.1 wrapper; the two catalog files, `gradle/libs.versions.toml` and
-  `gradle/build.versions.toml`; the included `build-logic` with the conventions `buildframework.kotlin-jvm`,
-  `buildframework.plugin-module`, `buildframework.test-sets`, `buildframework.nested-build-tests` and
-  `buildframework.publication`, and its tests; the framework and markers version lines, both at `1.0.0-SNAPSHOT`; the
-  root Dokka aggregate and the branding files; the licence and `CONTRIBUTING.md`; the README's purpose paragraph and
-  its Status, Building and Licence sections.
-- `test-harness`, the unpublished TestKit harness (package `com.spartanlabs.testing.support.build`): project
-  workspaces, nested builds, sample projects with a plugin source that injects the framework's plugins or resolves
-  them from a file repository, readers for test reports, module metadata, POMs, resolution reports, class files and
-  this repository's own files, in-memory projects for component tests, and a throwaway signing key; its gating,
-  component and deterministic tests, nonfunctional tests of its security
-  controls (the environment scrub, the key kept out of the log, the refusal of external entities, the containment of a
-  sample in its workspace and of a workspace's deletion, the file repositories as the only source of the groups they
-  list, and the refusal of a repository declared in a project), a smoke test of a nested build on Gradle 9.7.1 with the
-  JDK 21 toolchain, and nested-build tests of `build-logic`'s conventions.
-- Continuous integration: `.github/workflows/ci.yml` runs the build, the API reference and the tests that start nested
-  builds on every push and pull request to `main`; the root project has a task for each test set that starts nested
-  builds, so a command can name a set that no module declares; a gating test checks the jobs' names, their commands and
-  that every action is pinned.
 - `build-base`, the base plugin `io.github.spartanlaboratories.build.base` (package `com.spartanlabs.build`): the
   settings `spartanBuild` with their defaults; the JDK toolchain; detekt, which comes with the module's Kotlin plugin,
   reads the framework's configuration under the library's own and has the type-resolving analysis of each JVM
@@ -41,7 +28,9 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   binary-compatibility validator; compiles Kotlin and Java for the Java floor of `spartanBuild`, and Kotlin at its
   language and API version, in explicit API mode; has `apiDump` and `apiCheck`, with dumps in `api/` that leave out what
   carries the library's own opt-in marker; gives the `test` source set the named test sets and the test dependencies;
-  and fails, when it is applied, on a `build-base` of another framework version.
+  and fails, when it is applied, on a `build-base` of another framework version. It has `build-base` in compile scope,
+  so a convention plugin in a library's own build logic compiles `spartanBuild { }` with this plugin's marker as its one
+  dependency (#34).
 - `build-publishing`, the publishing plugin `io.github.spartanlaboratories.build.publishing` (package
   `com.spartanlabs.build.publishing`): it applies the base plugin, Dokka 2.3.1 and the Maven publish plugin's base; adds
   the blocks `repository`, `pom`, `apiDocs` and `checks` to `spartanBuild`; publishes a Kotlin/JVM library to Maven
@@ -65,20 +54,45 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   framework added at the build's version under the aliases `build-base`, `build-jvm-library` and `build-publishing`, so
   a library takes the carried tools' versions and the framework's plugins from one pin; its tests pin the plugin entries
   and the alias set, every alias name being part of the framework's API from `1.0.0`.
+- `markers-core` 1.0.0, the first release of the organization's markers, which have a version line of their own:
+  [its changelog](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/markers-core/CHANGELOG.md#100---2026-12-24).
+- The README's account of how a library applies the framework: its settings, a module's script, the root script of a
+  library of several modules, a plugin the framework does not carry, the Gradle version and how releases are versioned.
+  An end-to-end test builds the library it describes and every other Kotlin snippet of the README, and a gating test
+  holds the versions they name to the build's.
+- The repository's own build: the Gradle 9.7.1 wrapper; the two catalog files, `gradle/libs.versions.toml` and
+  `gradle/build.versions.toml`; the included `build-logic` with its tests and its conventions, named `buildframework.`
+  and then `kotlin-jvm`, `plugin-module`, `multiplatform-library`, `markers-line`, `common-check`, `test-sets`,
+  `nested-build-tests` and `publication`; the framework and markers version lines; the root Dokka aggregate and the
+  branding files; the licence, `CONTRIBUTING.md` and the README.
+- `test-harness`, the unpublished TestKit harness (package `com.spartanlabs.testing.support.build`): project
+  workspaces, nested builds, sample projects with a plugin source that injects the framework's plugins or resolves
+  them from a file repository, readers for test reports, module metadata, POMs, resolution reports, class files and
+  this repository's own files, a reader of the Kotlin blocks of a Markdown document, in-memory projects for component
+  tests, and a throwaway signing key; its gating, component and deterministic tests, nonfunctional tests of its security
+  controls (the environment scrub, the key kept out of the log, the refusal of external entities, the containment of a
+  sample in its workspace and of a workspace's deletion, the file repositories as the only source of the groups they
+  list, and the refusal of a repository declared in a project), a smoke test of a nested build on Gradle 9.7.1 with the
+  JDK 21 toolchain, and nested-build tests of `build-logic`'s conventions.
+- Continuous integration: `.github/workflows/ci.yml` runs the build, the API reference and the tests that start nested
+  builds on every push and pull request to `main`; the root project has a task for each test set that starts nested
+  builds, so a command can name a set that no module declares; a gating test checks the jobs' names, their commands and
+  that every action is pinned.
 - `acceptance-tests`, the framework's unpublished acceptance tests, in the sets `gating`, `e2e` and `nonfunctional`:
   their nested-build sets publish the four framework-line modules to their test repositories first and take the
   framework from those files, as a library does. They check the plugin modules' jars, classes, POMs and plugin markers
   and the published catalog; a library that applies the plugins by alias from the catalog and gets every convention,
   publishes an unsigned snapshot and a signed release with its tag in each accepted form, and is resolved by a
   consumer; the thirteen root scripts a library of two modules can and cannot have; the base plugin in two modules;
-  two framework versions in one build; a library's own convention plugin; and the configuration cache and isolated
-  projects. With them `test-harness` gains the catalog reader `CatalogToml`, the readers of a repository's published
-  files and of a build's configuration-cache problems, `JarClasses.kotlinMetadataVersions`, and the
-  `dependencyResolutionStatements` parameter of `SampleProject.settings`, `singleProject` and `multiProject`.
-- The project site: `website/` holds the landing page (the framework's purpose and pre-release state, the CI badge, the
-  five modules with their planned plugin ids and coordinates, and links to the API reference, the repository and the
-  README), a not-found page and the site's assets; `.github/workflows/pages.yml` publishes it on GitHub Pages on each push
-  to `main` and on demand, with the aggregated API reference at `/api/`, the deploy permissions on the deploy job alone,
+  two framework versions in one build; a library's own convention plugin; the configuration cache and isolated
+  projects; and what the README shows. With them `test-harness` gains the catalog reader `CatalogToml`, the readers of a
+  repository's published files and of a build's configuration-cache problems, `JarClasses.kotlinMetadataVersions`, the
+  `dependencyResolutionStatements` parameter of `SampleProject.settings`, `singleProject` and `multiProject`, and the
+  init script of a published plugin source.
+- The project site: `website/` holds the landing page (the framework's purpose, the CI badge, the five modules with
+  their plugin ids and coordinates, and links to the releases, the API reference, the repository and the README), a
+  not-found page and the site's assets; `.github/workflows/pages.yml` publishes it on GitHub Pages on each push to
+  `main` and on demand, with the aggregated API reference at `/api/`, the deploy permissions on the deploy job alone,
   deployments that never cancel one another, and a failure when the rendered reference is missing or has no pages for a
   module with public API. The repository's Pages source is a repository setting, set by hand outside the tree.
   `build-logic` gains an integration test set, which runs the workflow's assembly script with bash on Linux, and a
@@ -87,28 +101,3 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   address, and no `@import` or `url(...)` in its styles), both off `check` and run by the root's tasks of those
   names; its gating tests check `pages.yml`, its assembly script line for line, and the pages' links, and its
   deterministic tests the readers and link rules those tests share.
-
-### Changed
-
-- The Spartan Laboratories logo, on the project site and the API reference, is the redrawn one.
-
-### Fixed
-
-- The `API docs (Dokka)` job no longer fails on the first request for a plugin version that no cache holds when Maven
-  Central answers it with a failure that clears within 30 seconds: `gradle.properties` sets Gradle's retries of a
-  failing repository to 5 tries from 2 seconds, where they were 3 from 1.
-- The integration tests of `build-publishing` that observe which tasks a sample build creates,
-  `BuildFeaturesIntegrationTest` and `ReleaseIntegrationTest`, no longer fail at times: they read a file that the
-  sample's script writes when Gradle creates a task, where they read a line the script printed, which Gradle's compiler
-  of Kotlin scripts can keep out of the build's output.
-- A publication to a module's `test` repository alone is no longer signed, at any version, whatever signing key the
-  machine holds (#32): the tests' publications were signed with the developer's own key at a snapshot version and failed
-  without one at a release version. A publication anywhere else, to Maven local or Maven Central, is signed as before,
-  its copies in the `test` repository included when both are in one build.
-- The POMs of the framework's own modules and plugin markers state an SCM connection over `https`, where they stated a
-  `git://` address that GitHub no longer serves, and the licence as `Apache-2.0`, with the `https` address of its text
-  and `repo` as its distribution (#33).
-- `build-jvm-library` publishes `build-base` in compile scope, so a convention plugin in a library's own build logic
-  compiles `spartanBuild { }` with the JVM library plugin's marker as its one dependency (#34).
-- An upload of the repository's own modules to Maven Central no longer releases them when the Gradle property
-  `mavenCentralAutomaticPublishing` or `SONATYPE_AUTOMATIC_RELEASE` is `true` (#36).

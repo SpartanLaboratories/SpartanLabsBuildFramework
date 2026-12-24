@@ -78,7 +78,7 @@ class AppliedPluginsComponentTest {
         val project = inMemoryProject(directory, PluginIds.PUBLISHING)
         with(project.repositorySettings) {
             url.set(project.unread())
-            defaultBranch.set(project.unread())
+            sourceRef.set(project.unread())
         }
         with(project.pomSettings) {
             listOf(

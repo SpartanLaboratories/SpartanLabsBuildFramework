@@ -1,5 +1,5 @@
 // project-site — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-13-project-site c53cc63 (2026-12-23). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-14-first-release eaa20ff (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -27,7 +27,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             }
             rb = container "Repository build" "Renders the API reference and runs the site's checks." "Included build and root scripts"
             ci = container "Continuous integration" "Runs the site's checks for every pull request." "GitHub Actions workflow"
-            modules = container "Published modules" "The plugins, the checks, the catalog and the markers." "Gradle plugins and libraries"
+            modules = container "Framework modules" "The plugins, the checks, the catalog and the markers." "Gradle plugins and libraries"
         }
         user -> github "Pushes to main, or starts the publication on"
         github -> repo.site.workflow "Starts"

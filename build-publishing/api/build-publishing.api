@@ -52,7 +52,7 @@ public abstract class com/spartanlabs/build/publishing/ReleaseMetadataSettings {
 }
 
 public abstract class com/spartanlabs/build/publishing/RepositorySettings {
-	public abstract fun getDefaultBranch ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSourceRef ()Lorg/gradle/api/provider/Property;
 	public abstract fun getUrl ()Lorg/gradle/api/provider/Property;
 }
 

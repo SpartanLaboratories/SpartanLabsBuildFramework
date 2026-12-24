@@ -108,11 +108,11 @@ public abstract class PomSettings @Inject internal constructor(
  *
  * Not for subclassing: Gradle creates the instance.
  */
-// A library could implement an interface, and a setting added later would break it.
+// Gradle generates the implementation of these abstract properties.
 @Suppress("AbstractClassCanBeInterface")
 @SpartanBuildDsl
 public abstract class LicenseSettings internal constructor() {
-    /** The licence's name, best its SPDX identifier. Default: `Apache-2.0`. */
+    /** The licence's name, preferably its SPDX identifier. Default: `Apache-2.0`. */
     public abstract val name: Property<String>
 
     /**
@@ -130,7 +130,7 @@ public abstract class LicenseSettings internal constructor() {
  *
  * Not for subclassing: Gradle creates the instance.
  */
-// A library could implement an interface, and a setting added later would break it.
+// Gradle generates the implementation of these abstract properties.
 @Suppress("AbstractClassCanBeInterface")
 @SpartanBuildDsl
 public abstract class DeveloperSettings internal constructor() {
@@ -155,7 +155,7 @@ public abstract class DeveloperSettings internal constructor() {
  *
  * Not for subclassing: Gradle creates the instance.
  */
-// A library could implement an interface, and a setting added later would break it.
+// Gradle generates the implementation of these abstract properties.
 @Suppress("AbstractClassCanBeInterface")
 @SpartanBuildDsl
 public abstract class OrganizationSettings internal constructor() {

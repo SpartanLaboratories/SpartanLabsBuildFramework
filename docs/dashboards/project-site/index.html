@@ -707,12 +707,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 </header>
 
 <section class="kpis" aria-label="Key figures">
-  <div class="kpi-tile"><div class="l">Source</div><div class="v">9 files</div><div class="s">997 lines · website/ and one workflow</div></div>
-  <div class="kpi-tile"><div class="l">Pages</div><div class="v">2</div><div class="s">hand-written, beside the generated API reference</div></div>
+  <div class="kpi-tile"><div class="l">Source</div><div class="v">9 files</div><div class="s">1,035 lines · website/ and one workflow</div></div>
+  <div class="kpi-tile"><div class="l">Hand-written pages</div><div class="v">2</div><div class="s">beside the generated API reference</div></div>
   <div class="kpi-tile"><div class="l">Threads</div><div class="v">none</div><div class="s">two runner processes, and a script in the browser</div></div>
   <div class="kpi-tile"><div class="l">Actions</div><div class="v">5</div><div class="s">each pinned to a commit</div></div>
   <div class="kpi-tile"><div class="l">Tests</div><div class="v">6 classes</div><div class="s">across 4 test sets of build-logic</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">1</div><div class="s">1 untyped</div></div>
+  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">2</div><div class="s">2 untyped</div></div>
 </section>
 
 <div class="tabs" role="tablist" aria-label="Views">
@@ -802,7 +802,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           <tr><td><code>/.nojekyll</code></td><td>the assembly</td><td>nothing; it makes GitHub Pages serve the files as they are</td></tr>
         </tbody></table></div>
       <div class="card ph2"><h3>Rules</h3>
-        <div class="callout"><b>The landing page names no version</b>, so a new version leaves it true. Its pre-release status stands in five places, which <code>website/README.md</code> lists.</div>
+        <div class="callout"><b>The landing page names no version</b> and does not say which are out, so neither a new version nor a release leaves it stale. It links to the releases page, which lists them.</div>
         <div class="callout"><b>A module is linked exactly when it has pages:</b> a module of the API reference with a public API has a link in the page's table, and no other module has.</div>
         <div class="callout"><b>The not-found page links by absolute path only</b>, because it is shown at any address.</div>
         <div class="callout"><b>No code or style comes from another origin.</b> A link or an image may; the build's status badge does.</div>
@@ -836,7 +836,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <span class="lbl">deterministic</span><span class="trk"><span class="fil" style="width:50%"></span></span><span class="val">1</span>
         <span class="lbl">integration</span><span class="trk"><span class="fil" style="width:50%"></span></span><span class="val">1</span>
       </div>
-      <p>42 tests in <code>build-logic</code>. The links, the workflow's text and the link rules are tested on the root <code>check</code>; the assembly, on Linux only, and the accessibility and origins of the pages in the root <code>integrationTest</code> and <code>nonfunctionalTest</code>. <span class="gap">No test runs site.js, reads the API reference's own pages, or measures contrast and focus order; the deployment is tested only by deploying.</span></p></div>
+      <p>43 tests in <code>build-logic</code>. The links, the workflow's text and the link rules are tested on the root <code>check</code>; the assembly, on Linux only, and the accessibility and origins of the pages in the root <code>integrationTest</code> and <code>nonfunctionalTest</code>. <span class="gap">No test runs site.js, reads the API reference's own pages, or measures contrast and focus order; the deployment is tested only by deploying.</span></p></div>
     <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
       <ul><li>No version: the site shows what <code>main</code> holds, and earlier API references are not kept.</li><li>The site's address and <code>/api/</code> are what the links of the not-found page and the sitemap rest on.</li><li>Each action is pinned to the commit of a release. <span class="gap">No tool moves the pins.</span></li></ul></div>
     <div class="guarantee-card"><h3>Thread safety</h3>
@@ -853,15 +853,17 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   <div class="cards">
     <div class="card"><h3>Roadmap <small>1 item · 2026-12-23</small></h3>
       <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue</small> <span class="chainprog" data-landed="10" data-total="12"><span data-unit="done">The repository's own build</span><span data-unit="done">The TestKit harness</span><span data-unit="done">Continuous integration</span><span data-unit="done">The base plugin</span><span data-unit="done">The JVM library plugin</span><span data-unit="done">The publishing plugin: publication and API documentation</span><span data-unit="done">The published-output checks</span><span data-unit="done">The published version catalog</span><span data-unit="done">The markers module</span><span data-unit="done">The acceptance tests</span><span data-unit="current">The project site</span><span data-unit="todo">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
+        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue</small> <span class="chainprog" data-landed="11" data-total="12"><span data-unit="done">The repository's own build</span><span data-unit="done">The TestKit harness</span><span data-unit="done">Continuous integration</span><span data-unit="done">The base plugin</span><span data-unit="done">The JVM library plugin</span><span data-unit="done">The publishing plugin: publication and API documentation</span><span data-unit="done">The published-output checks</span><span data-unit="done">The published version catalog</span><span data-unit="done">The markers module</span><span data-unit="done">The acceptance tests</span><span data-unit="done">The project site</span><span data-unit="current">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
           <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/13" target="_blank" rel="noopener">#13</a><span><a data-board="13">The project site</a></span><span class="tags"><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/13" target="_blank" rel="noopener">#13</a><span><a data-board="13">The project site</a></span><span class="tags"><span class="badge">closed</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14" target="_blank" rel="noopener">#14</a><span><a data-board="14">The first release</a></span><span class="tags"><span class="badge">open</span></span></li>
           </ul>
           <p class="more">10 more of its issues touch other systems.</p></li>
       </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>0 open · 2026-12-23</small></h3>
-      <p>No open issue outside the roadmap touches this system.</p></div>
+    <div class="card"><h3>Unscheduled issues <small>1 open · 2026-12-23</small></h3>
+      <ul class="issues">
+        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/60" target="_blank" rel="noopener">#60</a><span><a data-board="60">The word "SPARTAN" in the current logo cannot be read on the site's and the API reference's dark headers</a></span><span class="tags"><span class="badge">open</span></span></li>
+      </ul></div>
     <div class="card"><h3>Plans and documents</h3>
       <ul class="docs">
         <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/website/README.md" target="_blank" rel="noopener">The site's README</a> — its files, how it is published and how to look at it locally</li>
@@ -869,6 +871,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
         <li>Plans that shaped the system: <a data-issue="1">#1</a> — <a href="../../plans/1-jvm-build-framework/architecture.md">its architecture</a>, section 6.11</li>
         <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/13" target="_blank" rel="noopener">#13</a> <a data-board="13">The project site</a> — the issue board that built the site; <a href="../../plans/1-jvm-build-framework/13-project-site/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/13-project-site/consequences.md">its consequences and known gaps</a></li>
+        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14" target="_blank" rel="noopener">#14</a> <a data-board="14">The first release</a> — the issue board that took the pre-release wording off the landing page and corrected its dark header, <a data-issue="60">#60</a>; <a href="../../plans/1-jvm-build-framework/14-first-release/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/14-first-release/consequences.md">its consequences and known gaps</a></li>
         <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
       </ul></div>
   </div>
@@ -883,10 +886,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "project-site",
   "version": null,
-  "asIs": {"ref": "feat/issue-13-project-site", "sha": "c53cc63", "date": "2026-12-23T13:42:08Z"},
-  "lastAmended": {"issue": 13, "title": "The project site", "sha": "c53cc63"},
-  "written": {"sha": "c53cc63"},
-  "consumers": {"computed": {"sha": "c53cc63", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-23T14:59:20Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Checks the pages and the workflow of"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the checks of"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Compiles and runs"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs, in its build and set jobs"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "4750232", "found": []}, {"repo": "KotlinBottools", "sha": "a782ccc", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "cffb78f", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "softwareSystem", "name": "GitHub", "rel": "Starts"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
+  "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"},
+  "lastAmended": {"issue": 14, "title": "The first release", "sha": "eaa20ff"},
+  "written": {"sha": "eaa20ff"},
+  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T04:48:51Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Checks the pages and the workflow of"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the checks of"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Compiles and runs"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs, in its build and set jobs"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "beedfda", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "2ee0d26", "found": []}, {"repo": ".dashboards", "sha": "c0064bc", "found": []}, {"repo": "MyGameTools", "sha": "2c3a718", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "softwareSystem", "name": "GitHub", "rel": "Starts"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
 }
 </script>
 
@@ -894,7 +897,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // project-site — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-13-project-site c53cc63 (2026-12-23). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-14-first-release eaa20ff (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -922,7 +925,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             }
             rb = container "Repository build" "Renders the API reference and runs the site's checks." "Included build and root scripts"
             ci = container "Continuous integration" "Runs the site's checks for every pull request." "GitHub Actions workflow"
-            modules = container "Published modules" "The plugins, the checks, the catalog and the markers." "Gradle plugins and libraries"
+            modules = container "Framework modules" "The plugins, the checks, the catalog and the markers." "Gradle plugins and libraries"
         }
         user -> github "Pushes to main, or starts the publication on"
         github -> repo.site.workflow "Starts"
@@ -1180,7 +1183,9 @@ function parts(C,dir){
     sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({key,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({key,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
     ...(C.words?{words:C.words}:{})};
   const K=C.links, target=(a,is)=>relative(dir,boardFile(a.replace(/^at:/,""),is));
-  return {title:plainOf(C.header.name),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
+  /* the page's title, on the browser's tab: the board's name, and on a system board its repository's after it, which two boards of one name differ by */
+  const repoName=one&&K.repository?K.repository.split("/").pop():"";
+  return {title:plainOf(C.header.name)+(repoName?" · "+repoName:""),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
     links:{repository:K.repository||"",source:K.source||"",boards:Object.fromEntries(Object.entries(K.boards||{}).map(([n,a])=>[n,target(a,true)])),workBoard:{committed:K.workBoard?relative(dir,K.workBoard.replace(/^at:/,"")+"/index.html"):null,live:relative(dir,"docs/plans/.live/index.js")}}};
 }
 return {MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
@@ -1210,7 +1215,7 @@ const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"1":"../../plans/1-jvm-build-framework/dashboard.html","13":"../../plans/1-jvm-build-framework/13-project-site/dashboard.html"};
+const BOARDS={"1":"../../plans/1-jvm-build-framework/dashboard.html","13":"../../plans/1-jvm-build-framework/13-project-site/dashboard.html","14":"../../plans/1-jvm-build-framework/14-first-release/dashboard.html"};
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1271,9 +1276,9 @@ const MODEL = {
     notes:[{x:44,y:336,lines:["Published beside them: the logo of","docs/brand/, and the API reference that Dokka","renders with the organization's theme."]},{x:744,y:262,lines:["Until the repository's Pages source","is GitHub Actions, this job fails","and nothing is published."]}],
     nodes:[
       {id:"pages",side:"client",vis:"pub",container:true,x:40,y:20,w:300,h:290,t:"website/",s:"written by hand · no build step",d:{role:"The site's own files, published as they are. Its README, the maintainers' notes, stays out.",vis:"static files",files:["website"],threads:["page-script"]}},
-      {id:"landing",side:"client",vis:"pub",x:60,y:66,w:260,h:56,t:"Landing page",s:["the five modules, the build's status","and the way to the API reference"],d:{role:"Says what the framework is and that nothing is published yet, so it has no install instructions and names no version. Its table links the API reference of each module that has pages.",vis:"index.html",files:["website/index.html"],threads:["page-script"]}},
+      {id:"landing",side:"client",vis:"pub",x:60,y:66,w:260,h:56,t:"Landing page",s:["the five modules, the build's status","and the way to the API reference"],d:{role:"Says what the framework is, and links to the releases page, which lists the versions that are out, and to the README's account of how a library applies the framework. It names no version and has no install instructions of its own. Its table links the API reference of each module that has pages.",vis:"index.html",files:["website/index.html"],threads:["page-script"]}},
       {id:"notfound",side:"client",vis:"pub",x:60,y:134,w:260,h:44,t:"Not-found page",s:"shown at any address with no page",d:{role:"Leads home and to the API reference. GitHub Pages serves it at the address asked for, so its links are absolute, and search engines are told not to list it.",vis:"404.html",files:["website/404.html"]}},
-      {id:"style",side:"client",vis:"int",x:60,y:190,w:124,h:44,t:"styles.css",s:"dark and light",d:{role:"One stylesheet for both pages, in the colours of the API reference. On a phone the project's name wraps, so the menu button stays on screen.",vis:"stylesheet",files:["website/assets/styles.css"]}},
+      {id:"style",side:"client",vis:"int",x:60,y:190,w:124,h:44,t:"styles.css",s:"dark and light",d:{role:"One stylesheet for both pages, in the colours of the API reference. On a phone the project's name wraps, so the menu button stays on screen. The logo has a cream outline, so its navy word can be read on the dark header, and the links in the first paragraph are underlined.",vis:"stylesheet",files:["website/assets/styles.css"]}},
       {id:"script",side:"client",vis:"int",x:196,y:190,w:124,h:44,t:"site.js",s:"theme and menu",d:{role:"Switches the theme and remembers the choice, opens the menu on a phone and marks the section in view. It uses no library, and the page works without it.",vis:"script",files:["website/assets/site.js"],threads:["page-script"]}},
       {id:"crawl",side:"client",vis:"pub",x:60,y:246,w:260,h:44,t:"robots.txt · sitemap.xml",s:"the two addresses to index: / and /api/",d:{role:"Lets every crawler read the site and tells it where the site starts.",vis:"crawler files",files:["website/robots.txt","website/sitemap.xml"]}},
       {id:"workflow",side:"server",vis:"pub",container:true,x:360,y:20,w:600,h:396,t:"GitHub Pages",s:".github/workflows/pages.yml · two jobs, one after the other",d:{role:"Renders, assembles and publishes the site. No pull request runs it, and no merge waits on it.",vis:"workflow",files:[".github/workflows/pages.yml"],threads:["build-site","deploy"]}},
@@ -1282,15 +1287,15 @@ const MODEL = {
       {id:"token",side:"server",vis:"pub",x:760,y:66,w:180,h:50,t:"Read-only token",s:["contents: read; only the","deploy job may publish"],d:{role:"The rights to publish are given to the deploy job alone, which runs none of the repository's code.",vis:"permissions:",files:[".github/workflows/pages.yml"]}},
       {id:"build",side:"server",vis:"pub",container:true,x:380,y:134,w:340,h:264,t:"Build site",s:"job · 30 minutes",d:{role:"Makes the whole site in one place and hands it on; it cannot publish.",vis:"job build",files:[".github/workflows/pages.yml"],threads:["build-site"]}},
       {id:"setup",side:"server",vis:"int",x:400,y:180,w:300,h:40,t:"Set-up",s:"checkout · Temurin JDK 21 · Gradle's caching",d:{role:"The checkout stores no token. The three actions are pinned to releases, as ci.yml pins its own.",vis:"steps",files:[".github/workflows/pages.yml"]}},
-      {id:"render",side:"server",vis:"int",x:400,y:230,w:300,h:40,t:"dokkaGeneratePublicationHtml",s:"the API reference, aggregated at the root",d:{role:"Runs the repository build's one task for the API reference of all published modules with code.",vis:"step",files:[".github/workflows/pages.yml","build.gradle.kts"],threads:["build-site"]}},
+      {id:"render",side:"server",vis:"int",x:400,y:230,w:300,h:40,t:"dokkaGeneratePublicationHtml",s:"the API reference, aggregated at the root",d:{role:"Runs the repository build's one task for the API reference of the framework's modules with code.",vis:"step",files:[".github/workflows/pages.yml","build.gradle.kts"],threads:["build-site"]}},
       {id:"assemble",side:"server",vis:"int",x:400,y:280,w:300,h:54,t:"Assemble _site",s:["website/, the logo and the API reference;","fails when a module's pages are missing"],d:{role:"A module whose recorded public API is not empty must have its pages, so no link of the landing page is dead.",vis:"step · bash",files:[".github/workflows/pages.yml"],threads:["build-site"]}},
       {id:"upload",side:"server",vis:"int",x:400,y:344,w:300,h:40,t:"Upload the site",s:"one archive, files that start with a dot included",d:{role:"Hidden files are included, so .nojekyll reaches GitHub Pages and the files are served as they are.",vis:"step",files:[".github/workflows/pages.yml"],threads:["build-site"]}},
       {id:"deploy",side:"server",vis:"pub",x:740,y:134,w:200,h:100,t:"Deploy to GitHub Pages",s:["job · 15 minutes","only after Build site passed","publishes what it uploaded","and gives the site's address"],d:{role:"The one job with the rights to publish. It takes the uploaded site and nothing else. It needs the repository's Pages source to be GitHub Actions, a setting made by hand.",vis:"job deploy",files:[".github/workflows/pages.yml"],threads:["deploy"]}},
-      {id:"checks",side:"wire",vis:"int",container:true,x:40,y:436,w:920,h:138,t:"The site's checks",s:"in build-logic · 6 test classes, 42 tests",d:{role:"Six test classes of the repository's own build that read the site's files and its workflow. They run for every pull request, the workflow itself does not.",vis:"tests",files:["build-logic/src/test/kotlin/com/spartanlabs/testing"]}},
+      {id:"checks",side:"wire",vis:"int",container:true,x:40,y:436,w:920,h:138,t:"The site's checks",s:"in build-logic · 6 test classes, 43 tests",d:{role:"Six test classes of the repository's own build that read the site's files and its workflow. They run for every pull request, the workflow itself does not.",vis:"tests",files:["build-logic/src/test/kotlin/com/spartanlabs/testing"]}},
       {id:"links",side:"wire",vis:"int",x:60,y:486,w:205,h:68,t:"Links",s:["every link has its target;","a link exactly for each","module with pages"],d:{role:"Follows each link of both pages to a file the published site holds. The rules that decide it have their own tables of inputs and outputs. On check.",vis:"gating · deterministic",files:["build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ProjectSiteGatingTest.kt","build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/ProjectSitePagesDeterministicTest.kt"]}},
       {id:"text",side:"wire",vis:"int",x:280,y:486,w:205,h:68,t:"Workflow",s:["triggers, rights, queue and","the assembly script, line","for line"],d:{role:"Compares the workflow with what is expected, so a change of the script is made in two places on purpose. On check.",vis:"gating",files:["build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/PagesWorkflowGatingTest.kt"]}},
       {id:"run",side:"wire",vis:"int",x:500,y:486,w:205,h:68,t:"Assembly",s:["runs the script with bash on","a copy of the files; Linux","only, else skipped"],d:{role:"Checks what the assembled site holds, file by file, and the script's two failures. A stand-in takes the place of the rendered API reference. In the root integrationTest.",vis:"integration",files:["build-logic/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/PagesAssemblyIntegrationTest.kt"]}},
-      {id:"access",side:"wire",vis:"int",x:720,y:486,w:220,h:68,t:"Access and origins",s:["names, headings and zoom; no","code or style from elsewhere"],d:{role:"Reads the pages for what assistive technology and a phone need, and for anything loaded from another origin. In the root nonfunctionalTest.",vis:"nonfunctional",files:["build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/buildlogic/ProjectSiteAccessibilityNonFunctionalTest.kt","build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/buildlogic/ProjectSiteSecurityNonFunctionalTest.kt"]}}
+      {id:"access",side:"wire",vis:"int",x:720,y:486,w:220,h:68,t:"Access and origins",s:["names, headings, zoom, underlined","links; no code from elsewhere"],d:{role:"Reads the pages and the stylesheet for what assistive technology and a phone need, the underline of the links in running text among it, and for anything loaded from another origin. In the root nonfunctionalTest.",vis:"nonfunctional",files:["build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/buildlogic/ProjectSiteAccessibilityNonFunctionalTest.kt","build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/buildlogic/ProjectSiteSecurityNonFunctionalTest.kt"]}}
     ]
   },
   words:{sends:"Hands on"},
@@ -1328,7 +1333,7 @@ const MODEL = {
     steps:[
       {f:0,t:1,l:"push to main",n:"A merged pull request, for example."},
       {f:1,t:2,l:"start Build site",n:"Once no other publication is running."},
-      {f:2,t:2,l:"render",self:true,n:"The API reference of every published module with code, with the repository build's own task."},
+      {f:2,t:2,l:"render",self:true,n:"The API reference of the framework's modules with code, with the repository build's own task."},
       {f:2,t:2,l:"assemble",self:true,n:"website/ without its README, the logo, the API reference under api/ and an empty .nojekyll. Missing pages fail the job here."},
       {f:2,t:1,l:"upload the site",n:"One archive of the run."},
       {f:1,t:3,l:"start Deploy",n:"Only when Build site has passed."},

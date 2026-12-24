@@ -30,8 +30,12 @@ import org.gradle.api.plugins.ExtensionAware
  * A module that is not a Kotlin/JVM library, and one whose script makes a publication `maven` in another way, fails
  * with an `InvalidUserDataException` once its script has run. Beside a `build-base` of another framework version the
  * plugin fails when it is applied, with an `InvalidUserDataException` that names both versions. A build whose upload to
- * Maven Central could release the library without its own `publishAndReleaseToMavenCentral` fails with one before any
- * task runs.
+ * Maven Central could release the library without its own `publishAndReleaseToMavenCentral` fails with an
+ * `InvalidUserDataException` before any task runs.
+ *
+ * Security-sensitive: the signing key and the Maven Central credentials are Gradle properties, never committed.
+ * Without a key a `-SNAPSHOT` version is published unsigned, and publishing any other version fails. A version released
+ * to Maven Central cannot be changed or uploaded again.
  *
  * @param features Gradle's build features; the plugin reads whether isolated projects are on.
  */
@@ -50,7 +54,7 @@ internal class BuildPublishingPlugin @Inject constructor(private val features: B
         val pom = blocks.create("pom", PomSettings::class.java, target.mavenPublications)
         val apiDocs = blocks.create("apiDocs", ApiDocsSettings::class.java)
         val checks = blocks.create("checks", ChecksSettings::class.java)
-        repository.defaultBranch.convention(DEFAULT_BRANCH)
+        repository.sourceRef.convention(DEFAULT_SOURCE_REF)
         checks.loggingBackend.enabled.convention(true)
 
         target.configurePublication(pom, repository, features.isolatedProjects.active)
@@ -80,6 +84,6 @@ internal class BuildPublishingPlugin @Inject constructor(private val features: B
         )
 
         /** GitHub shows the default branch of a repository under this name, whatever the branch's own. */
-        const val DEFAULT_BRANCH = "HEAD"
+        const val DEFAULT_SOURCE_REF = "HEAD"
     }
 }
