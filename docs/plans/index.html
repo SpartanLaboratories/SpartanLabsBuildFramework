@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-23T21:16:31Z",
-  "asOf": "2026-12-23",
+  "generated": "2026-12-24T04:56:48Z",
+  "asOf": "2026-12-24",
   "tree": {
     "ref": "main",
-    "sha": "5b1b84b"
+    "sha": "eaa20ff"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -758,9 +758,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "11 of 12 units landed; #14 up next.",
+      "detail": "11 of 12 units landed; #14 in progress.",
       "since": "2026-12-06T23:41:43Z",
-      "updated": "2026-12-23T15:48:03Z",
+      "updated": "2026-12-23T21:46:19Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -780,12 +780,14 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "left": 0,
         "planned": false,
         "done": false,
-        "current": [],
-        "next": {
-          "issue": 14,
-          "slug": "first-release",
-          "blockedBy": []
-        },
+        "current": [
+          {
+            "issue": 14,
+            "slug": "first-release",
+            "step": "document"
+          }
+        ],
+        "next": null,
         "units": [
           {
             "n": 1,
@@ -857,7 +859,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "n": 12,
             "issue": 14,
             "name": "The first release",
-            "state": "todo"
+            "state": "current"
           }
         ]
       },
@@ -4733,6 +4735,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "parent": 1,
       "waitsOn": [
         {
+          "issue": 33,
+          "repo": "SpartanLaboratories/.github",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-23T22:04:52Z",
+          "build": "clear",
+          "locality": "local-organization"
+        },
+        {
           "issue": 13,
           "state": "CLOSED",
           "stateReason": "COMPLETED",
@@ -4874,22 +4885,191 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-jvm-build-framework/14-first-release/dashboard.html",
+      "folder": "1-jvm-build-framework/14-first-release/",
+      "branch": "feat/issue-14-first-release",
       "system": "repository-build",
-      "step": null,
-      "detail": "Filed as #14; its run has not started. It starts once #3, #4, #5, #6, #7, #8, #9, #10, #11, #12 and #13 have landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-24T02:59:19Z",
+      "updated": "2026-12-24T04:56:32Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T01:07:04Z",
+          "findings": {
+            "test": 8,
+            "code": 6
+          },
+          "severity": {
+            "minor": 4,
+            "other": 10
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/14-first-release/ca070e8d/tests/index.html",
+          "note": "Changes requested on 14 findings, 8 on the tests and 6 on the code, 4 of them minor; the 6 on the code are wordings, and neither the code nor the release's 32 files have a defect. They touch six Rows: the two version lines, how a library applies the framework, the test of the README's snippets, the first section of each CHANGELOG, the site's pre-release status, and the release to Maven Central. One of the gaps stays as a known gap: the README's blocks that name no file are only run with Gradle's `help` task, which shows that they compile and run and not that they do what the text around them says. The test check ran the ten test classes the change adds or amends, and all 86 tests passed (28 gating, 22 component, 2 integration, 28 deterministic, 6 end-to-end). The fixes are made, then Quality Review 2."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T02:11:20Z",
+          "findings": {
+            "test": 4,
+            "code": 3
+          },
+          "severity": {
+            "minor": 7,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-jvm-build-framework/14-first-release/949b5d33/tests/index.html",
+          "note": "Changes requested on 7 findings, all minor, 4 on the tests and 3 on the texts, and none in a published file. The README's snippet for a module with the Kotlin plugin alone needs its precondition stated, `CONTRIBUTING.md` lacks one exception, `consequences.md` is behind the build, and four tests can be tighter. They touch four Rows: how a library applies the framework, the test of the README's snippets, the site's pre-release status, and the settings surface. The test check ran the five test classes the fixes for Quality Review 1 added or changed, and all 57 tests passed (21 gating, 15 deterministic, 13 end-to-end, 8 non-functional). The findings are fixed in place, with no further review.",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Repository build",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-23T21:46:19Z",
+            "to": "2026-12-23T22:19:20Z",
+            "ms": 1981000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-23T22:23:02Z",
+            "to": "2026-12-23T22:24:22Z",
+            "ms": 80000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-12-23T22:24:22Z",
+            "to": "2026-12-23T22:50:30Z",
+            "ms": 1568000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 3",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-23T22:50:30Z",
+            "to": "2026-12-24T00:09:44Z",
+            "ms": 4754000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-24T00:09:44Z",
+            "to": "2026-12-24T00:11:09Z",
+            "ms": 85000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-24T00:11:09Z",
+            "to": "2026-12-24T00:45:56Z",
+            "ms": 2087000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T00:45:56Z",
+            "to": "2026-12-24T01:07:04Z",
+            "ms": 1268000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T01:07:04Z",
+            "to": "2026-12-24T01:51:27Z",
+            "ms": 2663000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T01:51:27Z",
+            "to": "2026-12-24T02:11:20Z",
+            "ms": 1193000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T02:11:20Z",
+            "to": "2026-12-24T02:59:19Z",
+            "ms": 2879000
+          }
+        ],
+        "activeMs": 18558000,
+        "untimed": 1,
+        "rows": 8,
+        "asBuilt": {
+          "as-planned": 1,
+          "amended": 4,
+          "partially-built": 2,
+          "pending": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T01:07:04Z",
+            "findings": {
+              "test": 8,
+              "code": 6
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T02:11:20Z",
+            "findings": {
+              "test": 4,
+              "code": 3
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-23T21:46:19Z",
+        "merged": null
+      },
       "group": "1",
       "order": 12
     },
@@ -5180,19 +5360,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     {
       "issue": 36,
       "title": "The framework's own publication can release on upload through a Gradle property",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-15",
       "parent": null,
       "waitsOn": [],
       "blocks": [],
       "board": "1-jvm-build-framework/3-repository-build/36-publication-auto-release/dashboard.html",
       "folder": "1-jvm-build-framework/3-repository-build/36-publication-auto-release/",
-      "branch": "fix/issue-36-publication-auto-release",
+      "branch": null,
       "system": "repository-build",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-23T20:44:01Z",
-      "updated": "2026-12-23T21:16:19Z",
+      "step": "landed",
+      "detail": "Landed in PR #58.",
+      "since": "2026-12-23T21:41:36Z",
+      "updated": "2026-12-23T21:41:36Z",
       "qa": [
         {
           "pass": 1,
@@ -5210,15 +5391,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": 3,
-      "landed": null,
+      "landed": {
+        "pr": 58,
+        "merge": "c52685fd29fd5b9b512c3f2d9253ab9e242e9b18",
+        "version": null,
+        "date": "2026-12-23"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Repository build",
       "run": {
         "visits": [
@@ -5257,14 +5443,41 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "from": "2026-12-23T20:40:30Z",
             "to": "2026-12-23T20:44:01Z",
             "ms": 211000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-23T20:44:01Z",
+            "to": "2026-12-23T21:20:13Z",
+            "ms": 2172000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-23T21:20:13Z",
+            "to": "2026-12-23T21:20:41Z",
+            "ms": 28000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-23T21:20:41Z",
+            "to": "2026-12-23T21:30:05Z",
+            "ms": 564000
           }
         ],
-        "activeMs": 852000,
+        "activeMs": 3616000,
         "untimed": 1,
         "rows": 5,
         "asBuilt": {
-          "as-planned": 4,
-          "pending": 1
+          "amended": 3,
+          "as-planned": 2
         },
         "qa": [
           {
@@ -5279,7 +5492,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-23T20:29:49Z",
-        "merged": null
+        "merged": "2026-12-23T21:30:05Z"
       },
       "group": "other",
       "order": 2
@@ -5657,6 +5870,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   ],
   "unscheduled": [
     {
+      "issue": 61,
+      "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
+      "labels": [],
+      "created": "2026-12-24",
+      "system": "repository-build"
+    },
+    {
+      "issue": 60,
+      "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
+      "labels": [],
+      "created": "2026-12-24",
+      "system": "project-site"
+    },
+    {
       "issue": 57,
       "title": "The framework's own build does not refuse a release of one module beside an upload of another",
       "labels": [],
@@ -5697,13 +5924,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "labels": [],
       "created": "2026-12-15",
       "system": "jvm-library-plugin"
-    },
-    {
-      "issue": 36,
-      "title": "The framework's own publication can release on upload through a Gradle property",
-      "labels": [],
-      "created": "2026-12-15",
-      "system": "repository-build"
     },
     {
       "issue": 35,
@@ -5943,7 +6163,7 @@ const LANDED_INTO_KEY=()=>ROWS.some(r=>landedInto(r))?`<span>${pill(STATUS.lande
    "1 of 11 landed · #47 in progress (Plan) · #62 up next", with a thin bar of units landed; "planned · 11 units" before any unit
    starts; "landed · 11 of 11" once all have landed. A unit whose run waits reads "waiting on you". A halted, escalated or cancelled
    tracking issue keeps its pill above the summary. A unit at its fix step is named by the route board.js records for it, "Correction"
-   or "Resolution" (GUIDANCE.md §11, "A run's step by its name where a line still showed its id"). */
+   or "Resolution" (GUIDANCE.md §4, "A qa pass is named "Quality Review N""). */
 const unitRunWord=u=>u.step==="halted"?"waiting on you":u.step==="escalated"?"escalated":u.step==="cancelled"?"run cancelled":`in progress${u.step?` (${esc(stepLabel(u.step,{route:u.route||null}))})`:""}`;
 function chainText(c){ const extra=[c.dropped?`${c.dropped} dropped`:"",c.deferred?`${c.deferred} deferred`:"",c.left?`${c.left} left for later`:""].filter(Boolean);
   if(c.done) return [`<b>landed</b> · ${c.landed} of ${c.total}`,...extra].join(" · ");
@@ -5988,7 +6208,7 @@ function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.c
 const relTo=(base,href)=>/^[a-z][a-z0-9+.-]*:/i.test(href)||href.startsWith("/")?href:base.replace(/[^/]*$/,"")+href;
 const relLink=b=>typeof b==="string"&&!!b.trim()&&!/^[a-z][a-z0-9+.-]*:/i.test(b)&&!/^[\\/]/.test(b);
 const hasLinks=()=>!!B.links&&typeof B.links==="object"&&!Array.isArray(B.links);
-/* the links' keys: repoBoard (GUIDANCE.md §11, "Boards, never pages"); a board written before reads repoPage alike */
+/* the links' keys: repoBoard (plan/RULES.md §5, "Its links"); a board written before reads repoPage alike */
 const linkOf=(L,k)=>L?(L[k]!==undefined?L[k]:L[{repoBoard:"repoPage"}[k]]):undefined;
 const sharedLink=k=>hasLinks()?(relLink(linkOf(B.links,k))?linkOf(B.links,k):null):({repoBoard:`${BASE}../dashboards/index.html`,readme:`${BASE}README.md`})[k]||null;
 const linkOr=(href,text)=>href?`<a href="${esc(href)}">${text}</a>`:text;
