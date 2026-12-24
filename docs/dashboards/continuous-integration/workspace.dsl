@@ -23,7 +23,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             }
             rb = container "Repository build" "What the jobs run; its gating set holds the workflow's own test." "Included build"
             th = container "Test harness" "Runs the nested builds of the sets' jobs." "Kotlin/JVM test module"
-            modules = container "Published modules" "The plugins, the checks, the catalog and the markers." "Gradle plugins and libraries"
+            modules = container "Framework modules" "The plugins, the checks, the catalog and the markers." "Gradle plugins and libraries"
             site = container "Project site" "The landing page and the API reference, published by a workflow of its own that no merge waits on." "Static site · GitHub Actions workflow"
         }
         user -> github "Pushes, or opens a pull request, to"

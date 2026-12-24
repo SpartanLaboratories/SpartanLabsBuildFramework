@@ -921,7 +921,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             }
             rb = container "Repository build" "What the jobs run; its gating set holds the workflow's own test." "Included build"
             th = container "Test harness" "Runs the nested builds of the sets' jobs." "Kotlin/JVM test module"
-            modules = container "Published modules" "The plugins, the checks, the catalog and the markers." "Gradle plugins and libraries"
+            modules = container "Framework modules" "The plugins, the checks, the catalog and the markers." "Gradle plugins and libraries"
             site = container "Project site" "The landing page and the API reference, published by a workflow of its own that no merge waits on." "Static site · GitHub Actions workflow"
         }
         user -> github "Pushes, or opens a pull request, to"
@@ -1175,7 +1175,9 @@ function parts(C,dir){
     sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({key,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({key,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
     ...(C.words?{words:C.words}:{})};
   const K=C.links, target=(a,is)=>relative(dir,boardFile(a.replace(/^at:/,""),is));
-  return {title:plainOf(C.header.name),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
+  /* the page's title, on the browser's tab: the board's name, and on a system board its repository's after it, which two boards of one name differ by */
+  const repoName=one&&K.repository?K.repository.split("/").pop():"";
+  return {title:plainOf(C.header.name)+(repoName?" · "+repoName:""),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
     links:{repository:K.repository||"",source:K.source||"",boards:Object.fromEntries(Object.entries(K.boards||{}).map(([n,a])=>[n,target(a,true)])),workBoard:{committed:K.workBoard?relative(dir,K.workBoard.replace(/^at:/,"")+"/index.html"):null,live:relative(dir,"docs/plans/.live/index.js")}}};
 }
 return {MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};

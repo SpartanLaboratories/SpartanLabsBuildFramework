@@ -1,6 +1,6 @@
 {
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "systems": [
     {
       "slug": "spartanlabsbuildframework",
@@ -8,13 +8,13 @@
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "The organization's build logic for JVM libraries: its own build, the version catalog, the test harness, continuous integration, the acceptance tests, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks, and the organization's markers are built, none published yet; the project site is built and live on GitHub Pages.",
+      "function": "The organization's build logic for JVM libraries: its own build, the version catalog, the test harness, continuous integration, the acceptance tests, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks, and the organization's markers are built, with both version lines at 1.0.0 and nothing on Maven Central yet; the project site is built and live on GitHub Pages.",
       "paths": [
         "."
       ],
       "version": null,
-      "asIs": {"ref": "fix/issue-36-publication-auto-release", "sha": "5b1b84b", "date": "2026-12-23T20:45:17Z"},
-      "lastAmended": {"issue": 36, "sha": "5b1b84b"},
+      "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"},
+      "lastAmended": {"issue": 14, "sha": "eaa20ff"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/",
@@ -48,7 +48,7 @@
       "c4": {
         "workspace.dsl": "repo.rb",
         "repository-build/workspace.dsl": "repo.rb"
-      }, "asIs": {"ref": "fix/issue-36-publication-auto-release", "sha": "5b1b84b", "date": "2026-12-23T20:45:17Z"}, "lastAmended": {"issue": 36, "sha": "5b1b84b"}
+      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}
     },
     {
       "slug": "version-catalog",
@@ -73,7 +73,7 @@
       "c4": {
         "workspace.dsl": "repo.cat",
         "version-catalog/workspace.dsl": "repo.cat"
-      }, "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "a74dbea", "date": "2026-12-23T02:35:36Z"}, "lastAmended": {"issue": 12, "sha": "5722716"}
+      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}, "version": "1.0.0"
     },
     {
       "slug": "base-plugin",
@@ -97,7 +97,7 @@
       "c4": {
         "workspace.dsl": "repo.base",
         "base-plugin/workspace.dsl": "repo.base"
-      }, "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"}, "lastAmended": {"issue": 8, "sha": "0f1217c"}
+      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}, "version": "1.0.0"
     },
     {
       "slug": "jvm-library-plugin",
@@ -121,7 +121,7 @@
       "c4": {
         "workspace.dsl": "repo.jvm",
         "jvm-library-plugin/workspace.dsl": "repo.jvm"
-      }, "asIs": {"ref": "fix/issue-34-build-base-compile-scope", "sha": "c338af2", "date": "2026-12-23T18:48:40Z"}, "lastAmended": {"issue": 34, "sha": "c338af2"}
+      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}, "version": "1.0.0"
     },
     {
       "slug": "publishing-plugin",
@@ -145,7 +145,7 @@
       "c4": {
         "workspace.dsl": "repo.pub",
         "publishing-plugin/workspace.dsl": "repo.pub"
-      }, "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"}, "lastAmended": {"issue": 9, "sha": "ac72455"}
+      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}, "version": "1.0.0"
     },
     {
       "slug": "published-output-checks",
@@ -205,7 +205,7 @@
       "c4": {
         "workspace.dsl": "repo.chk",
         "published-output-checks/workspace.dsl": "repo.chk"
-      }, "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"}, "lastAmended": {"issue": 9, "sha": "ac72455"}
+      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}, "version": "1.0.0"
     },
     {
       "slug": "markers",
@@ -230,7 +230,7 @@
       "c4": {
         "workspace.dsl": "repo.mk",
         "markers/workspace.dsl": "repo.mk"
-      }, "asIs": {"ref": "main", "sha": "aa4fb16", "date": "2026-12-22T18:58:41Z"}, "lastAmended": {"issue": 11, "sha": "787c617"}
+      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}, "version": "1.0.0"
     },
     {
       "slug": "test-harness",
@@ -239,7 +239,7 @@
       "parent": null,
       "status": "built",
       "visibility": "internal-repo",
-      "function": "Lets a test describe a sample build, run it as a nested build and read what it produced; unpublished.",
+      "function": "Lets a test describe a sample build, run it as a nested build and read what it produced, and read the Kotlin blocks of a document so a test can build them; unpublished.",
       "paths": [
         "test-harness/"
       ],
@@ -252,7 +252,7 @@
       "c4": {
         "workspace.dsl": "repo.th",
         "test-harness/workspace.dsl": "repo.th"
-      }, "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "a74dbea", "date": "2026-12-23T02:35:36Z"}, "lastAmended": {"issue": 12, "sha": "5722716"}
+      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}
     },
     {
       "slug": "acceptance-tests",
@@ -261,7 +261,7 @@
       "parent": null,
       "status": "built",
       "visibility": "internal-repo",
-      "function": "Proves the framework as a library consumes it, from the files its modules publish: nested builds of sample libraries that import the catalog and apply the plugins from file repositories, and tests that read the published files themselves; unpublished.",
+      "function": "Proves the framework as a library consumes it, from the files its modules publish: nested builds of sample libraries that import the catalog and apply the plugins from file repositories, tests that build what the README shows, and tests that read the published files themselves; unpublished.",
       "paths": [
         "acceptance-tests/"
       ],
@@ -274,7 +274,7 @@
       "c4": {
         "workspace.dsl": "repo.at",
         "acceptance-tests/workspace.dsl": "repo.at"
-      }, "asIs": {"ref": "fix/issue-34-build-base-compile-scope", "sha": "c338af2", "date": "2026-12-23T18:48:40Z"}, "lastAmended": {"issue": 34, "sha": "c338af2"}
+      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}
     },
     {
       "slug": "continuous-integration",
@@ -319,7 +319,7 @@
       "c4": {
         "workspace.dsl": "repo.site",
         "project-site/workspace.dsl": "repo.site"
-      }, "asIs": {"ref": "feat/issue-13-project-site", "sha": "c53cc63", "date": "2026-12-23T13:42:08Z"}, "lastAmended": {"issue": 13, "sha": "c53cc63"}
+      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}
     }
   ]
 }

@@ -1,5 +1,5 @@
 // test-harness — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-12-acceptance-tests a74dbea (2026-12-23). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-14-first-release eaa20ff (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -14,6 +14,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 source = component "PluginSource and FileRepository" "Where a sample gets the plugins under test: the module's own class path, or a file repository at one version." "sealed interface and data class" "Public"
                 key = component "ThrowawayPgpKey" "A signing key for one test run, handed to a sample as Gradle properties." "object" "Public"
                 text = component "Kotlin text" "Quotes a value as a Kotlin string literal for a generated script." "internal function" "Internal"
+                snippet = component "KotlinSnippet" "The Kotlin blocks of a Markdown document, each with its line, its heading and the scripts it names, so a test can build what the document shows." "data class" "Public"
                 // ---- run it ----
                 projects = component "ProjectWorkspace" "A directory of the harness's own for one test class; closing it deletes it as far as the system lets it." "class · AutoCloseable" "Public"
                 nested = component "NestedBuild" "Runs a build of a workspace through TestKit, in an environment with no Gradle project property from outside." "class" "Public"
@@ -41,6 +42,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.at -> repo.th.nested "Runs its sample libraries with"
         repo.at -> repo.th.source "Serves the framework from file repositories with"
         repo.at -> repo.th.readers "Reads the published files with"
+        repo.at -> repo.th.snippet "Reads the README's Kotlin blocks with"
         repo.th.nested -> repo.th.projects "Runs a build in"
         repo.th.nested -> repo.th.source "Injects the class path or not by"
         repo.th.nested -> central "Its builds resolve from"

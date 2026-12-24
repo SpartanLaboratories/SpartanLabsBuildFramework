@@ -1,5 +1,5 @@
 // markers — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework main aa4fb16 (2026-12-22). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-14-first-release eaa20ff (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -18,6 +18,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 // ---- the proofs ----
                 common = component "markers-core-commoncheck" "Compiles the shared sources for JavaScript, so they stay free of JVM-only API; runs and publishes nothing." "unpublished check module" "Internal"
                 consumers = component "Consumer proof" "Two Kotlin 2.2.0 modules in one nested build compile against the published files, one by the metadata and one by the POMs alone." "end-to-end test" "Internal"
+                files = component "Published-file test" "Reads the files both publications wrote, their checksums, sources, API pages and POM entries; it starts no build." "end-to-end test" "Internal"
             }
             rb = container "Repository build" "Configures both modules: the version line, the floors, the publications." "Included build"
             th = container "Test harness" "Runs the consumer proof and reads what it resolved." "Kotlin/JVM test module"
@@ -30,6 +31,9 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.mk.common -> repo.mk.annotation "Compiles for JavaScript"
         repo.mk.consumers -> repo.mk.root "Resolves, from the test repository"
         repo.mk.consumers -> repo.th "Runs its nested build with"
+        repo.mk.files -> repo.mk.root "Reads the files of"
+        repo.mk.files -> repo.mk.jvm "Reads the files of"
+        repo.mk.files -> repo.th "Reads jars and POMs with"
         repo.mk.root -> central "Is set to be uploaded to"
         repo.mk.jvm -> central "Is set to be uploaded to"
     }

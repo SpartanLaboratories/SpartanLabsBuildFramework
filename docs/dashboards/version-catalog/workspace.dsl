@@ -1,5 +1,5 @@
 // version-catalog — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-12-acceptance-tests a74dbea (2026-12-23). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-14-first-release eaa20ff (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -14,7 +14,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 // ---- the module ----
                 module = component "Catalog module" "build-catalog: imports the file, adds the framework's three plugins at the build's version and publishes the result." "Gradle version-catalog module" "Internal"
                 // ---- the published catalog ----
-                published = component "Published catalog" "The .toml a library imports: the file's entries and the three plugins, under alias names that are API from 1.0.0." "Maven artifact, toml packaging" "Public"
+                published = component "Published catalog" "The .toml a library imports: the file's entries and the three plugins, under alias names that are part of the framework's surface." "Maven artifact, toml packaging" "Public"
                 // ---- the module ----
                 guard = component "Alias and entry tests" "Compare the generated catalog, its POM and its metadata with the file and the plugin modules, and pin every alias name." "gating tests" "Internal"
             }

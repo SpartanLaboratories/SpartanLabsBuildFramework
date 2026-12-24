@@ -826,7 +826,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       </div>
       <p>Packages <code>com.spartanlabs.testing.&lt;set&gt;.build.catalog</code>, on <code>check</code>; run it with <code>./gradlew :build-catalog:gatingTest</code>. The published catalog itself is imported and read by the acceptance tests. Report: <code>build/reports/tests/index.html</code>.</p></div>
     <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
-      <ul><li>Version <code>1.0.0-SNAPSHOT</code>, the framework's line; nothing is released yet.</li><li>From <code>1.0.0</code> an alias removed or renamed is a major release, and a new alias a feature release.</li><li>The versions the entries hold are not promised: they move with the framework's releases.</li><li>Checked: the pinned alias lists in the gating set. There is no ABI dump, because there is no class.</li></ul></div>
+      <ul><li>Version <code>1.0.0</code>, the framework's line; nothing is released yet.</li><li>An alias removed or renamed is a major release, and a new alias a feature release: the coordinates and the alias names are the framework's surface.</li><li>The versions the entries hold are not promised: they move with the framework's releases.</li><li>Checked: the pinned alias lists in the gating set. There is no ABI dump, because there is no class.</li></ul></div>
     <div class="guarantee-card"><h3>Thread safety</h3>
       <ul><li>Immutable once Gradle has read it; every project of a build reads the same catalog.</li></ul></div>
     <div class="guarantee-card"><h3>Resources to close</h3>
@@ -839,19 +839,19 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <section class="context">
   <h2>Context</h2>
   <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-22</small></h3>
+    <div class="card"><h3>Roadmap <small>1 item · 2026-12-23</small></h3>
       <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue</small> <span class="chainprog" data-landed="9" data-total="12"><span data-unit="done">The repository's own build</span><span data-unit="done">The TestKit harness</span><span data-unit="done">Continuous integration</span><span data-unit="done">The base plugin</span><span data-unit="done">The JVM library plugin</span><span data-unit="done">The publishing plugin: publication and API documentation</span><span data-unit="done">The published-output checks</span><span data-unit="done">The published version catalog</span><span data-unit="done">The markers module</span><span data-unit="current">The acceptance tests</span><span data-unit="todo">The project site</span><span data-unit="todo">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
+        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue</small> <span class="chainprog" data-landed="11" data-total="12"><span data-unit="done">The repository's own build</span><span data-unit="done">The TestKit harness</span><span data-unit="done">Continuous integration</span><span data-unit="done">The base plugin</span><span data-unit="done">The JVM library plugin</span><span data-unit="done">The publishing plugin: publication and API documentation</span><span data-unit="done">The published-output checks</span><span data-unit="done">The published version catalog</span><span data-unit="done">The markers module</span><span data-unit="done">The acceptance tests</span><span data-unit="done">The project site</span><span data-unit="current">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
           <ul class="issues">
             <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/3" target="_blank" rel="noopener">#3</a><span><a data-board="3">The repository's own build</a></span><span class="tags"><span class="badge">closed</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8" target="_blank" rel="noopener">#8</a><span><a data-board="8">The publishing plugin: publication and API documentation</a></span><span class="tags"><span class="badge">closed</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/10" target="_blank" rel="noopener">#10</a><span><a data-board="10">The published version catalog</a></span><span class="tags"><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">The acceptance tests</a></span><span class="tags"><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">The acceptance tests</a></span><span class="tags"><span class="badge">closed</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14" target="_blank" rel="noopener">#14</a><span><a data-board="14">The first release</a></span><span class="tags"><span class="badge">open</span></span></li>
           </ul>
           <p class="more">7 more of its issues touch other systems.</p></li>
       </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>0 open · 2026-12-22</small></h3>
+    <div class="card"><h3>Unscheduled issues <small>0 open · 2026-12-23</small></h3>
       <p>No open issue outside the roadmap touches this system.</p></div>
     <div class="card"><h3>Plans and documents</h3>
       <ul class="docs">
@@ -863,6 +863,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8" target="_blank" rel="noopener">#8</a> <a data-board="8">The publishing plugin: publication and API documentation</a> — the issue board that moved Dokka to 2.3.1; <a href="../../plans/1-jvm-build-framework/8-publishing-plugin/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/8-publishing-plugin/consequences.md">its consequences and known gaps</a></li>
         <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/10" target="_blank" rel="noopener">#10</a> <a data-board="10">The published version catalog</a> — the issue board that built the module; <a href="../../plans/1-jvm-build-framework/10-published-version-catalog/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/10-published-version-catalog/consequences.md">its consequences and known gaps</a></li>
         <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12" target="_blank" rel="noopener">#12</a> <a data-board="12">The acceptance tests</a> — the issue board that proved the published catalog in a library and moved the tests' catalog reader to the test harness; <a href="../../plans/1-jvm-build-framework/12-acceptance-tests/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/12-acceptance-tests/consequences.md">its consequences and known gaps</a></li>
+        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14" target="_blank" rel="noopener">#14</a> <a data-board="14">The first release</a> — the issue board that took the framework's line to <code>1.0.0</code>; <a href="../../plans/1-jvm-build-framework/14-first-release/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/14-first-release/consequences.md">its consequences and known gaps</a></li>
         <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
       </ul></div>
   </div>
@@ -876,13 +877,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <script type="application/json" id="state">
 {
   "slug": "version-catalog",
-  "version": null,
-  "asIs": {"ref": "feat/issue-12-acceptance-tests", "sha": "a74dbea", "date": "2026-12-23T02:35:36Z"},
-  "lastAmended": {"issue": 12, "title": "The acceptance tests", "sha": "5722716"},
-  "written": {"sha": "a74dbea"},
-  "consumers": {"computed": {"sha": "a74dbea", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-23T02:39:18Z", "inside": [{"slug": "base-plugin", "element": "repo.base", "status": "built", "rel": "Takes its generated version constants from the catalog file"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Reads the catalog file as libs"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Imports the published catalog of"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build of"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Imports by its coordinates, and reads"}], "artifact": {"module": "build-catalog", "coordinates": "io.github.spartanlaboratories:build-catalog", "version": null, "unreleased": true, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "4750232", "found": []}, {"repo": "KotlinBottools", "sha": "a782ccc", "found": []}, {"repo": "SpartanGraphics", "sha": "15d77ee", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "a75ad0e", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Pins the framework's version through"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
-  "figures": {"computed": {"sha": "a74dbea", "from": "git"}, "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}},
-  "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 6, "tests": 40}}, {"sha": "a74dbea", "date": "2026-12-23T02:35:36Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}}]
+  "version": "1.0.0",
+  "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"},
+  "lastAmended": {"issue": 14, "title": "The first release", "sha": "eaa20ff"},
+  "written": {"sha": "eaa20ff"},
+  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T04:48:49Z", "inside": [{"slug": "base-plugin", "element": "repo.base", "status": "built", "rel": "Takes its generated version constants from the catalog file"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Reads the catalog file as libs"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Imports the published catalog of"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build of"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Imports by its coordinates, and reads"}], "artifact": {"module": "build-catalog", "coordinates": "io.github.spartanlaboratories:build-catalog", "version": "1.0.0", "unreleased": true, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "beedfda", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "2ee0d26", "found": []}, {"repo": ".dashboards", "sha": "c0064bc", "found": []}, {"repo": "MyGameTools", "sha": "2c3a718", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Pins the framework's version through"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "figures": {"computed": {"sha": "eaa20ff", "from": "git"}, "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}},
+  "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 6, "tests": 40}}, {"sha": "a74dbea", "date": "2026-12-23T02:35:36Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}}]
 }
 </script>
 
@@ -890,7 +891,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // version-catalog — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-12-acceptance-tests a74dbea (2026-12-23). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-14-first-release eaa20ff (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -905,7 +906,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 // ---- the module ----
                 module = component "Catalog module" "build-catalog: imports the file, adds the framework's three plugins at the build's version and publishes the result." "Gradle version-catalog module" "Internal"
                 // ---- the published catalog ----
-                published = component "Published catalog" "The .toml a library imports: the file's entries and the three plugins, under alias names that are API from 1.0.0." "Maven artifact, toml packaging" "Public"
+                published = component "Published catalog" "The .toml a library imports: the file's entries and the three plugins, under alias names that are part of the framework's surface." "Maven artifact, toml packaging" "Public"
                 // ---- the module ----
                 guard = component "Alias and entry tests" "Compare the generated catalog, its POM and its metadata with the file and the plugin modules, and pin every alias name." "gating tests" "Internal"
             }
@@ -1157,7 +1158,9 @@ function parts(C,dir){
     sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({key,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({key,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
     ...(C.words?{words:C.words}:{})};
   const K=C.links, target=(a,is)=>relative(dir,boardFile(a.replace(/^at:/,""),is));
-  return {title:plainOf(C.header.name),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
+  /* the page's title, on the browser's tab: the board's name, and on a system board its repository's after it, which two boards of one name differ by */
+  const repoName=one&&K.repository?K.repository.split("/").pop():"";
+  return {title:plainOf(C.header.name)+(repoName?" · "+repoName:""),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
     links:{repository:K.repository||"",source:K.source||"",boards:Object.fromEntries(Object.entries(K.boards||{}).map(([n,a])=>[n,target(a,true)])),workBoard:{committed:K.workBoard?relative(dir,K.workBoard.replace(/^at:/,"")+"/index.html"):null,live:relative(dir,"docs/plans/.live/index.js")}}};
 }
 return {MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
@@ -1187,7 +1190,7 @@ const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"1":"../../plans/1-jvm-build-framework/dashboard.html","3":"../../plans/1-jvm-build-framework/3-repository-build/dashboard.html","8":"../../plans/1-jvm-build-framework/8-publishing-plugin/dashboard.html","10":"../../plans/1-jvm-build-framework/10-published-version-catalog/dashboard.html","12":"../../plans/1-jvm-build-framework/12-acceptance-tests/dashboard.html"};
+const BOARDS={"1":"../../plans/1-jvm-build-framework/dashboard.html","3":"../../plans/1-jvm-build-framework/3-repository-build/dashboard.html","8":"../../plans/1-jvm-build-framework/8-publishing-plugin/dashboard.html","10":"../../plans/1-jvm-build-framework/10-published-version-catalog/dashboard.html","12":"../../plans/1-jvm-build-framework/12-acceptance-tests/dashboard.html","14":"../../plans/1-jvm-build-framework/14-first-release/dashboard.html"};
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1263,7 +1266,7 @@ const MODEL = {
     "test-jvm":{side:"client",kind:"process",daemon:false,created:"by gatingTest and test when they run",runs:"the module's tests, which read the generated files.",sends:[],note:"The generating tasks are inputs of the tests, so the files are there and a change of one reruns them."}
   },
   flows:[
-    {id:"change",label:"change",kicker:"DECISION PATH",runsOn:"test-jvm",foot:"checked by the module's tests, on check; the release rules apply from 1.0.0",
+    {id:"change",label:"change",kicker:"DECISION PATH",runsOn:"test-jvm",foot:"checked by the module's tests, on check; the release rules apply once 1.0.0 is released",
      controls:[{key:"what",label:"The change",def:"version",options:[["version","a version moves"],["add","an alias is added"],["drop","an alias is renamed or removed"],["clash","a plugin's alias is taken"]]},{key:"lists",label:"Pinned lists",def:"yes",options:[["yes","changed with it"],["no","not changed"]]}],
      names:{version:"a version moves",add:"an alias is added",drop:"an alias is renamed or removed",clash:"the file takes an alias of the framework's plugins"},
      nodes:{IN:{c:0,r:0,k:"p",t:["the file","changes"]},A:{c:1,r:0,k:"d",t:["does an alias","name change?"]},V:{c:2,r:0,k:"t",status:"good",t:["no promise moves:","any release"]},C:{c:2,r:1,k:"d",t:["one of the three","plugins' aliases?"]},X:{c:3,r:2,k:"t",lvl:"FAILS",status:"critical",t:["it would replace","the plugin"]},
