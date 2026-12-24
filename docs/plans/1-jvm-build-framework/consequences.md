@@ -113,9 +113,9 @@ the change in full are in [`architecture.md`](architecture.md#87-organization-ru
 | When | Rule or document | What changes |
 |---|---|---|
 | Before unit 4, `base-plugin`, lands | R-30 | A sentence: Gradle plugin and task code logs through Gradle's logger. |
-| Before the first release | R-25 | A sentence: build tooling that carries third-party tools is versioned by what a release does to its own surface. |
-| Before the first release | R-135 | A sentence: a repository with a second version line keeps that line's CHANGELOG in the line's module, and the root file names each of its releases with a link. |
-| Before the first release | The release process | A module's GitHub release opens with the module's own `CHANGELOG.md` when it has one. |
+| Before the first release | R-25 | A sentence: build tooling that carries third-party tools is versioned by what a release does to its own surface. **Closed** by [SpartanLaboratories/.github#35](https://github.com/SpartanLaboratories/.github/issues/35): R-150, which replaced R-25 here and in section 4, says it of every published library ([`architecture.md`](architecture.md#87-organization-rules-and-documents) section 8.7). |
+| Before the first release | R-135 | A sentence: a repository with a second version line keeps that line's CHANGELOG in the line's module, and the root file names each of its releases with a link. **Closed** by [SpartanLaboratories/.github#33](https://github.com/SpartanLaboratories/.github/issues/33). |
+| Before the first release | The release process | A module's GitHub release opens with the module's own `CHANGELOG.md` when it has one. **Closed** by [SpartanLaboratories/.github#33](https://github.com/SpartanLaboratories/.github/issues/33). |
 | Before the first library moves | The release process | A module published through the framework's publishing plugin, which declares no `coordinates(...)`, is recognised as published. |
 | When the first library moves | R-104 (R-1017, R-1018, R-1021) and its worked example | The module-level lines name the framework's publishing plugin; the root-level lines stay until F3. |
 | When WebTools' JVM modules move | R-134's worked example | Repointed at the framework's floor setting and check. |
@@ -157,6 +157,9 @@ Unit 10 `acceptance`, as built:
 
 Unit 11 `project-site`, as built:
 [`13-project-site/consequences.md`](13-project-site/consequences.md#4-sibling-units), section 4.
+
+Unit 12 `first-release`, as built:
+[`14-first-release/consequences.md`](14-first-release/consequences.md#4-sibling-units), section 4.
 
 What each unit gives the units after it, beyond the scope and blockers
 [`architecture.md`](architecture.md#11-decomposition) section 11 lists:
@@ -242,7 +245,8 @@ The known gaps of what is built are in section 8 of each landed unit's own file:
 [`9-published-output-checks`](9-published-output-checks/consequences.md#8-known-gaps),
 [`10-published-version-catalog`](10-published-version-catalog/consequences.md#8-known-gaps),
 [`11-markers`](11-markers/consequences.md#8-known-gaps),
-[`12-acceptance-tests`](12-acceptance-tests/consequences.md#8-known-gaps) and
-[`13-project-site`](13-project-site/consequences.md#8-known-gaps). What the design could not
+[`12-acceptance-tests`](12-acceptance-tests/consequences.md#8-known-gaps),
+[`13-project-site`](13-project-site/consequences.md#8-known-gaps) and
+[`14-first-release`](14-first-release/consequences.md#8-known-gaps). What the design could not
 establish is in its assumptions ([`architecture.md`](architecture.md#3-assumptions) section 3), each proved or disproved
 by the tests of the unit the table names, with what changes if it is false.

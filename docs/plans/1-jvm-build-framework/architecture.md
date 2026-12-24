@@ -899,16 +899,19 @@ Each row but the last is a cross-repository follow-up in `SpartanLaboratories/.g
 per-repository build logic stay true until a library moves; R-25, R-30, R-135 and the release process change before this
 work needs them, as their rows say.
 
+> **Corrected 2026-12-23 (#14 as built):** R-150 (Versioning) has replaced R-25, so R-25 reads as R-150 wherever this
+> document names it. The three changes the first release needed are made; the rows below say which.
+
 | Rule or document | What it says today | What happens |
 |---|---|---|
 | R-1091, in R-133 | A multiplatform library keeps its conventions in an included `build-logic` | Unchanged by this work: no multiplatform library can move before F1. This repository's own `build-logic` meets it for the markers. Revised with F1 |
 | R-134's worked example | Names WebTools' constant and its `verifyJavaFloor` | Repointed at the framework's floor setting and check once WebTools' JVM modules move |
 | R-104 (R-1017, R-1018, R-1021) and its worked example, MyGameTools | "In a build with a convention plugin for published modules, apply Dokka there"; every publishing convention sets the Dokka javadoc jar; the theme in each module | The module-level lines become "the framework's publishing plugin does this". The root-level lines (the aggregate, `apply false`) stay as they are until F3 |
 | R-12's paragraph on a build file moved onto shared build logic | Describes how such a move is proved | Unchanged; it governs how each library's move is verified |
-| R-25 | A version moves when a consumer would see a difference in an artifact's API, its behaviour, the dependencies it publishes or the artifact itself, and a breaking change is always a major release | Gains a sentence before the first release: build tooling that carries third-party tools is versioned by what a release does to its own surface (section 9); what a carried tool's move does to a consumer's own checks, or to the standard library a consumer publishes, does not make the release major |
+| R-25 | A version moves when a consumer would see a difference in an artifact's API, its behaviour, the dependencies it publishes or the artifact itself, and a breaking change is always a major release | Gains a sentence before the first release: build tooling that carries third-party tools is versioned by what a release does to its own surface (section 9); what a carried tool's move does to a consumer's own checks, or to the standard library a consumer publishes, does not make the release major. **Closed** by [SpartanLaboratories/.github#35](https://github.com/SpartanLaboratories/.github/issues/35), in a wider form: R-150, which replaced R-25, says of every published library that what a dependency's new version does to the library's own public surface decides how far the library's version moves. It lists no build tool's surface: the framework says what its own is (section 9) |
 | R-30 | All Kotlin code logs through kotlin-logging | Gains a sentence before `base-plugin` lands: Gradle plugin and task code logs through Gradle's logger (section 6.3) |
-| R-135 | Every repository keeps one `CHANGELOG.md` | Gains a sentence before the first release: a repository with a second version line keeps that line's CHANGELOG in the line's module, and the root file names each of its releases with a link |
-| The organization's release process | Identifies a published module as one that applies `com.vanniktech.maven.publish` and declares `coordinates(...)`, and opens each GitHub release with a section of the repository's `CHANGELOG.md` | Before the first release, opens a module's release with the module's own `CHANGELOG.md` when it has one, so a markers release reads `markers-core/CHANGELOG.md`. Before the first library moves, recognises a module published through the framework's publishing plugin, which applies the base plugin of `com.vanniktech.maven.publish` and declares no `coordinates(...)` |
+| R-135 | Every repository keeps one `CHANGELOG.md` | Gains a sentence before the first release: a repository with a second version line keeps that line's CHANGELOG in the line's module, and the root file names each of its releases with a link. **Closed** by [SpartanLaboratories/.github#33](https://github.com/SpartanLaboratories/.github/issues/33) |
+| The organization's release process | Identifies a published module as one that applies `com.vanniktech.maven.publish` and declares `coordinates(...)`, and opens each GitHub release with a section of the repository's `CHANGELOG.md` | Before the first release, opens a module's release with the module's own `CHANGELOG.md` when it has one, so a markers release reads `markers-core/CHANGELOG.md`. Before the first library moves, recognises a module published through the framework's publishing plugin, which applies the base plugin of `com.vanniktech.maven.publish` and declares no `coordinates(...)`. **Closed** for the change before the first release by [SpartanLaboratories/.github#33](https://github.com/SpartanLaboratories/.github/issues/33). The change before the first library moves is open |
 | Each library's `docs/dashboards/systems.json`, `CONTRIBUTING.md`, `README.md` | Name `build-logic` and its tasks | Rewritten in each library's move |
 
 ## 9. Extension and stability
@@ -958,6 +961,9 @@ every value a library might reasonably disagree with is a setting whose default 
   versions and what a library may see (R-135). A breaking change to the Experimental target seam is no major release
   (R-25). R-25 does not name build tooling that carries other tools; it gains a sentence for it (section 8.7). The
   markers line is versioned as any library is, by what a release does to the annotation and its coordinates.
+  > **Corrected 2026-12-23 (#14 as built):** the rule is R-150, which says this of every published library (section
+  > 8.7). The framework's own surface also holds the place of the API dump, the name of the release-tag property and
+  > the coordinates. [`README.md`](../../../README.md#how-releases-are-versioned) lists it for a library.
 
 ## 10. Alternatives considered
 
