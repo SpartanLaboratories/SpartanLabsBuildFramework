@@ -29,12 +29,12 @@ internal class GitHubRepository private constructor(
     /**
      * The address of a file or folder on GitHub.
      *
-     * @param branch a branch, a tag or a commit, or `HEAD` for the default branch.
+     * @param ref a branch, a tag or a commit, or `HEAD` for the default branch.
      * @param file the path from the repository's root, with `/` between its parts.
      * @return the address, with what a URL does not take escaped.
      */
-    fun source(branch: String, file: String): URI {
-        val address = URI("https", "github.com", "/$path/blob/$branch/$file", null).toString()
+    fun source(ref: String, file: String): URI {
+        val address = URI("https", "github.com", "/$path/blob/$ref/$file", null).toString()
         // The constructor leaves a letter outside ASCII as it is. toASCIIString() would first compose an accent with
         // its letter, and to git that is another path.
         return URI(address.replace(OUTSIDE_ASCII) { URLEncoder.encode(it.value, Charsets.UTF_8) })

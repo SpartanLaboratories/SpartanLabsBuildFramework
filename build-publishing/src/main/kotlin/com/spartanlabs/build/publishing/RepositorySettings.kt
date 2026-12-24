@@ -36,5 +36,5 @@ public abstract class RepositorySettings internal constructor() {
      * A branch moves on. The links of a released version then lead to the branch's present state, where a line may have
      * moved and a file may be gone.
      */
-    public abstract val defaultBranch: Property<String>
+    public abstract val sourceRef: Property<String>
 }

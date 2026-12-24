@@ -83,7 +83,7 @@ internal fun Project.linkSources(repository: RepositorySettings) {
     extensions.getByType(DokkaExtension::class.java).dokkaSourceSets.configureEach { set ->
         set.sourceLink { link ->
             link.localDirectory.set(sources)
-            link.remoteUrl.set(repository.defaultBranch.map { github.source(it, path) })
+            link.remoteUrl.set(repository.sourceRef.map { github.source(it, path) })
         }
     }
 }

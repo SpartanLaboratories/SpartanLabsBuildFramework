@@ -269,7 +269,7 @@ class ApiDocsComponentTest {
     fun `each source set links to its source on GitHub, at the default branch or the one set`() {
         mapOf(null to "HEAD", "v1.2.3" to "v1.2.3").forEach { (set, shown) ->
             val project = inMemoryLibrary(directory.resolve(shown))
-            set?.let(project.repositorySettings.defaultBranch::set)
+            set?.let(project.repositorySettings.sourceRef::set)
 
             val links = project.evaluated().dokka.dokkaSourceSets.map { it.sourceLinks.single() }
 

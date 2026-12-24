@@ -32,7 +32,7 @@ class SettingsBlocksIntegrationTest {
             |spartanBuild {
             |    repository {
             |        url = "https://github.com/SpartanLaboratories/Sample"
-            |        defaultBranch = "main"
+            |        sourceRef = "main"
             |    }
             |    pom {
             |        name = "Sample"

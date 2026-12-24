@@ -164,7 +164,7 @@ These three values are required. Every other setting has a default or is optiona
 | Setting | Default | What it says |
 |---|---|---|
 | `repository.url` | required | the library's repository on GitHub, `https://github.com/<owner>/<repository>` with nothing after it |
-| `repository.defaultBranch` | `HEAD`, GitHub's name for the default branch | the branch, tag or commit the API reference's source links lead to |
+| `repository.sourceRef` | `HEAD`, GitHub's name for the default branch | the branch, tag or commit the API reference's source links lead to |
 | `pom.name` | the project's name | the library's name |
 | `pom.description` | required | what the library does, in a sentence |
 | `pom.inceptionYear` | none | the year the library was begun |
