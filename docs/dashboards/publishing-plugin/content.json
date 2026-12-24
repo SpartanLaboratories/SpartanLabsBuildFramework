@@ -11,7 +11,7 @@
       {"id": "platform", "label": "platform", "value": "**Gradle plugin · Java 17**"},
       {"id": "plugin-id", "label": "plugin id", "value": "**io.github.spartanlaboratories.build.publishing**"},
       {"id": "module", "label": "module", "value": "**build-publishing**"},
-      {"id": "release", "label": "release", "value": "**none yet**"},
+      {"id": "release", "label": "release", "value": "**1.0.0 · 2026-12-24**"},
       {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
@@ -24,7 +24,7 @@
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
     {"id": "required-settings", "label": "Required settings", "value": "3", "note": "repository.url · pom.description · apiDocs.footer, or Dokka's own"},
     {"id": "tests", "label": "Tests", "value": "28 classes", "note": "across 4 test sets, the checks' apart"},
-    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "3 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "2 untyped"}
   ],
   "sides": {"server": "the settings", "client": "the publication", "wire": "the API reference", "consumer": "a library's build", "external": "outside the build"},
   "words": {"sends": "Hands on"},
@@ -695,7 +695,7 @@
           "id": "list",
           "kind": "list",
           "items": [
-            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; nothing is released yet."},
+            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; released on 2026-12-24."},
             {"id": "checked-on-check-api-build", "text": "Checked on `check`: `api/build-publishing.api`, which also holds the checks' settings."},
             {"id": "runs-on-gradle-9-with", "text": "Runs on Gradle 9 with Java 17 or newer; compiled at Kotlin 2.4."},
             {"id": "build-base-another-framework-version", "text": "A `build-base` of another framework version fails when the plugin is applied."}
@@ -756,7 +756,7 @@
             {"id": "carried-at-run-time-dokka", "text": "Carried at run time: Dokka and the Maven publish plugin, at the catalog's versions."},
             {
               "id": "consumed-by-libraries-this-organization",
-              "text": "Consumed by libraries of this organization only; none can resolve it before the first release."
+              "text": "Consumed by libraries of this organization only; they can resolve it from Maven Central."
             }
           ]
         }
@@ -779,7 +779,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
               "chain": {
-                "landed": 11,
+                "landed": 12,
                 "total": 12,
                 "units": [
                   {"name": "The repository's own build", "state": "done"},
@@ -793,10 +793,10 @@
                   {"name": "The markers module", "state": "done"},
                   {"name": "The acceptance tests", "state": "done"},
                   {"name": "The project site", "state": "done"},
-                  {"name": "The first release", "state": "current"}
+                  {"name": "The first release", "state": "done"}
                 ]
               },
-              "badges": [{"id": "open", "text": "open"}],
+              "badges": [{"id": "closed", "text": "closed"}],
               "holds": [
                 {
                   "id": "issues",
@@ -824,7 +824,7 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The first release",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
@@ -838,7 +838,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "2 open · 2026-12-23",
+      "sub": "2 open · 2026-12-24",
       "body": [
         {
           "id": "issues",

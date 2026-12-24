@@ -789,7 +789,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       {"id": "platform", "label": "platform", "value": "**Gradle plugin · Java 17**"},
       {"id": "plugin-id", "label": "plugin id", "value": "**io.github.spartanlaboratories.build.base**"},
       {"id": "module", "label": "module", "value": "**build-base**"},
-      {"id": "release", "label": "release", "value": "**none yet**"},
+      {"id": "release", "label": "release", "value": "**1.0.0 · 2026-12-24**"},
       {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
@@ -802,7 +802,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
     {"id": "settings", "label": "Settings", "value": "8", "note": "6 with a default, 2 optional"},
     {"id": "tests", "label": "Tests", "value": "19 classes", "note": "across 4 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "5", "note": "5 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "4", "note": "4 untyped"}
   ],
   "sides": {"server": "the settings", "client": "the target seam", "wire": "what the plugin does", "consumer": "a library's build script", "external": "another plugin"},
   "words": {"sends": "Hands on"},
@@ -1464,7 +1464,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "id": "list",
           "kind": "list",
           "items": [
-            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; nothing is released yet."},
+            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; released on 2026-12-24."},
             {"id": "checked-on-check-api-build", "text": "Checked on `check`: `api/build-base.api`, which leaves out what carries the opt-in marker."},
             {"id": "runs-on-gradle-9-with", "text": "Runs on Gradle 9 with Java 17 or newer; compiled at Kotlin 2.4."},
             {
@@ -1519,7 +1519,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             },
             {
               "id": "consumed-by-libraries-this-organization",
-              "text": "Consumed by libraries of this organization only; none can resolve it before the first release."
+              "text": "Consumed by libraries of this organization only; they can resolve it from Maven Central."
             }
           ]
         }
@@ -1542,7 +1542,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
               "chain": {
-                "landed": 11,
+                "landed": 12,
                 "total": 12,
                 "units": [
                   {"name": "The repository's own build", "state": "done"},
@@ -1556,10 +1556,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "The markers module", "state": "done"},
                   {"name": "The acceptance tests", "state": "done"},
                   {"name": "The project site", "state": "done"},
-                  {"name": "The first release", "state": "current"}
+                  {"name": "The first release", "state": "done"}
                 ]
               },
-              "badges": [{"id": "open", "text": "open"}],
+              "badges": [{"id": "closed", "text": "closed"}],
               "holds": [
                 {
                   "id": "issues",
@@ -1595,7 +1595,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The first release",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
@@ -1609,7 +1609,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "4 open · 2026-12-23",
+      "sub": "4 open · 2026-12-24",
       "body": [
         {
           "id": "issues",
@@ -1719,7 +1719,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   "lastAmended": {"issue": 14, "title": "The first release", "sha": "eaa20ff"},
   "written": {"sha": "eaa20ff"},
   "surface": {"computed": {"sha": "eaa20ff", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/", "modules": [{"module": "build-base", "explicitApi": true, "version": null, "dump": {"path": "build-base/api/build-base.api", "lines": 27, "classes": 5, "members": 12}}], "types": [{"name": "ExperimentalSpartanBuildApi", "kind": "annotation", "mods": "annotation", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/ExperimentalSpartanBuildApi.kt", "line": 24, "ref": "build-base/com.spartanlabs.build/-experimental-spartan-build-api/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "SpartanBuildDsl", "kind": "annotation", "mods": "annotation", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildDsl.kt", "line": 21, "ref": "build-base/com.spartanlabs.build/-spartan-build-dsl/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "SpartanBuildExtension", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildExtension.kt", "line": 37, "ref": "build-base/com.spartanlabs.build/-spartan-build-extension/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 9, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "javaFloor", "how": "abstract", "kind": "val", "protected": false, "line": 46}, {"name": "javaToolchain", "how": "abstract", "kind": "val", "protected": false, "line": 54}, {"name": "kotlinLanguageVersion", "how": "abstract", "kind": "val", "protected": false, "line": 62}, {"name": "kotlinApiVersion", "how": "abstract", "kind": "val", "protected": false, "line": 71}, {"name": "experimentalMarker", "how": "abstract", "kind": "val", "protected": false, "line": 82}, {"name": "testSets", "how": "abstract", "kind": "val", "protected": false, "line": 86}, {"name": "staticAnalysis", "how": "abstract", "kind": "val", "protected": false, "line": 99}]}, {"name": "SpartanBuildFramework", "kind": "object", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildFramework.kt", "line": 5, "ref": "build-base/com.spartanlabs.build/-spartan-build-framework/index.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 4, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "StaticAnalysisSettings", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/StaticAnalysisSettings.kt", "line": 15, "ref": "build-base/com.spartanlabs.build/-static-analysis-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [], "returnedBy": [{"member": "SpartanBuildExtension.getStaticAnalysis", "system": "base-plugin"}], "hooks": [{"name": "configFile", "how": "abstract", "kind": "val", "protected": false, "line": 22}]}, {"name": "registerTestSetTasks", "kind": "fun", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 33, "ref": "build-base/com.spartanlabs.build/register-test-set-tasks.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 32, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "addTestDependencies", "kind": "fun", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 67, "ref": "build-base/com.spartanlabs.build/add-test-dependencies.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 66, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "TestSetsSettings", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TestSetsSettings.kt", "line": 16, "ref": "build-base/com.spartanlabs.build/-test-sets-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "SpartanBuildExtension.getTestSets", "system": "base-plugin"}], "hooks": [{"name": "packageRoot", "how": "abstract", "kind": "val", "protected": false, "line": 23}, {"name": "packageSuffix", "how": "abstract", "kind": "val", "protected": false, "line": 31}]}], "functions": [{"name": "registerTestSetTasks", "kind": "fun", "system": "base-plugin", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 33, "inDump": false}, {"name": "addTestDependencies", "kind": "fun", "system": "base-plugin", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 67, "inDump": false}], "taken": []},
-  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T04:48:49Z", "inside": [{"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Depends on (api) and applies"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Depends on (api) and applies"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Tests, from its published files"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Applies"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Reads the compiler settings of"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Calls, with the test source set"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Compares its version with"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Applies"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Adds four blocks to"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Compares its version with"}], "artifact": {"module": "build-base", "coordinates": "io.github.spartanlaboratories:build-base", "version": "1.0.0", "unreleased": true, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "beedfda", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "2ee0d26", "found": []}, {"repo": ".dashboards", "sha": "c0064bc", "found": []}, {"repo": "MyGameTools", "sha": "2c3a718", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Sets the values of"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T05:48:26Z", "inside": [{"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Depends on (api) and applies"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Depends on (api) and applies"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Tests, from its published files"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Applies"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Reads the compiler settings of"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Calls, with the test source set"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Compares its version with"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Applies"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Adds four blocks to"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Compares its version with"}], "artifact": {"module": "build-base", "coordinates": "io.github.spartanlaboratories:build-base", "version": "1.0.0", "unreleased": false, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "2dd937d", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "208a1f2", "found": []}, {"repo": ".dashboards", "sha": "d0a3bd7", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Sets the values of"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
   "figures": {"computed": {"sha": "eaa20ff", "from": "git"}, "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}},
   "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}}]
 }

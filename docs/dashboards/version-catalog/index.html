@@ -789,7 +789,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       {"id": "platform", "label": "platform", "value": "**Gradle version catalog**"},
       {"id": "coordinates", "label": "coordinates", "value": "**io.github.spartanlaboratories:build-catalog**"},
       {"id": "packaging", "label": "packaging", "value": "**toml, no jar**"},
-      {"id": "release", "label": "release", "value": "**none yet**"},
+      {"id": "release", "label": "release", "value": "**1.0.0 · 2026-12-24**"},
       {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
@@ -802,7 +802,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
     {"id": "versions-libraries", "label": "Versions · libraries", "value": "7 · 3", "note": "all of them from the file"},
     {"id": "tests", "label": "Tests", "value": "5 classes", "note": "in one test set"},
-    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "1 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "0", "note": "none open"}
   ],
   "sides": {"server": "the catalog file", "client": "the module", "wire": "the published catalog", "consumer": "a library's build", "external": "Maven Central"},
   "words": {"sends": "Hands on"},
@@ -1047,7 +1047,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "label": "change",
           "kicker": "DECISION PATH",
           "runsOn": "test-jvm",
-          "foot": "checked by the module's tests, on check; the release rules apply once 1.0.0 is released",
+          "foot": "checked by the module's tests, on check; the release rules apply since 1.0.0, released 2026-12-24",
           "controls": [
             {
               "id": "what",
@@ -1177,7 +1177,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "from": "build-catalog",
             "to": "maven-central",
             "label": "publish the .toml",
-            "n": "Set up, and not done yet: Maven Central holds no release of the framework."
+            "n": "Done for 1.0.0 on 2026-12-24: Maven Central serves it."
           },
           {
             "id": "import-one-version",
@@ -1352,7 +1352,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "id": "list",
           "kind": "list",
           "items": [
-            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; nothing is released yet."},
+            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; released on 2026-12-24."},
             {
               "id": "alias-removed-or-renamed-is",
               "text": "An alias removed or renamed is a major release, and a new alias a feature release: the coordinates and the alias names are the framework's surface."
@@ -1397,7 +1397,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             {"id": "artifact-is-one-toml-file", "text": "The artifact is one `.toml` file, with no jar and no dependency of its own."},
             {
               "id": "consumed-by-libraries-this-organization",
-              "text": "Consumed by libraries of this organization only; none can resolve it before the first release."
+              "text": "Consumed by libraries of this organization only; they can resolve it from Maven Central."
             }
           ]
         }
@@ -1420,7 +1420,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
               "chain": {
-                "landed": 11,
+                "landed": 12,
                 "total": 12,
                 "units": [
                   {"name": "The repository's own build", "state": "done"},
@@ -1434,10 +1434,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "The markers module", "state": "done"},
                   {"name": "The acceptance tests", "state": "done"},
                   {"name": "The project site", "state": "done"},
-                  {"name": "The first release", "state": "current"}
+                  {"name": "The first release", "state": "done"}
                 ]
               },
-              "badges": [{"id": "open", "text": "open"}],
+              "badges": [{"id": "closed", "text": "closed"}],
               "holds": [
                 {
                   "id": "issues",
@@ -1481,7 +1481,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The first release",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
@@ -1495,7 +1495,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "0 open · 2026-12-23",
+      "sub": "0 open · 2026-12-24",
       "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
     },
     {
@@ -1574,7 +1574,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"},
   "lastAmended": {"issue": 14, "title": "The first release", "sha": "eaa20ff"},
   "written": {"sha": "eaa20ff"},
-  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T04:48:49Z", "inside": [{"slug": "base-plugin", "element": "repo.base", "status": "built", "rel": "Takes its generated version constants from the catalog file"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Reads the catalog file as libs"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Imports the published catalog of"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build of"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Imports by its coordinates, and reads"}], "artifact": {"module": "build-catalog", "coordinates": "io.github.spartanlaboratories:build-catalog", "version": "1.0.0", "unreleased": true, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "beedfda", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "2ee0d26", "found": []}, {"repo": ".dashboards", "sha": "c0064bc", "found": []}, {"repo": "MyGameTools", "sha": "2c3a718", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Pins the framework's version through"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T05:48:25Z", "inside": [{"slug": "base-plugin", "element": "repo.base", "status": "built", "rel": "Takes its generated version constants from the catalog file"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Reads the catalog file as libs"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Imports the published catalog of"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build of"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Imports by its coordinates, and reads"}], "artifact": {"module": "build-catalog", "coordinates": "io.github.spartanlaboratories:build-catalog", "version": "1.0.0", "unreleased": false, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "2dd937d", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "208a1f2", "found": []}, {"repo": ".dashboards", "sha": "d0a3bd7", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Pins the framework's version through"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
   "figures": {"computed": {"sha": "eaa20ff", "from": "git"}, "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}},
   "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 6, "tests": 40}}, {"sha": "a74dbea", "date": "2026-12-23T02:35:36Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}}]
 }
@@ -1591,7 +1591,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
 
     model {
         user = person "Library author" "Imports the catalog in a library's settings and applies the framework's plugins by alias."
-        central = softwareSystem "Maven Central" "Where the catalog is to be published." "External"
+        central = softwareSystem "Maven Central" "Where the catalog is published." "External"
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
             cat = container "Version catalog" "The single source of every version the conventions use, and its publication." "Gradle version catalog · framework line" {
                 // ---- the catalog file ----
@@ -1616,7 +1616,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.base -> repo.cat.file "Takes its generated version constants from the catalog file"
         repo.cat.module -> repo.cat.file "Imports"
         repo.cat.module -> repo.cat.published "Generates and publishes"
-        repo.cat.module -> central "Is set to upload to"
+        repo.cat.module -> central "Publishes the catalog to"
         repo.cat.module -> repo.base "Names the plugin id of"
         repo.cat.module -> repo.jvm "Names the plugin id of"
         repo.cat.module -> repo.pub "Names the plugin id of"

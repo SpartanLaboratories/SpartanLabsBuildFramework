@@ -24,7 +24,7 @@
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "one build-wide lock with one permit"},
     {"id": "catalog-files", "label": "Catalog files", "value": "2", "note": "one for libraries, one this repository's own"},
     {"id": "tests", "label": "Tests", "value": "31 classes", "note": "across 5 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "6", "note": "6 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "3 untyped"}
   ],
   "sides": {"server": "conventions", "client": "helpers", "wire": "root build and catalogs", "consumer": "a module's build script", "external": "outside the repository"},
   "words": {"sends": "Hands on"},
@@ -884,7 +884,7 @@
             },
             {
               "id": "it-sets-two-version-lines",
-              "text": "It sets two version lines, both at `1.0.0`, neither released yet: `version` for the framework, `markersVersion` for the markers."
+              "text": "It sets two version lines, both at `1.0.0`, both released on 2026-12-24: `version` for the framework, `markersVersion` for the markers."
             },
             {"id": "runs-on-gradle-9-7", "text": "Runs on Gradle 9.7.1 with the configuration cache on."}
           ]
@@ -960,7 +960,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
               "chain": {
-                "landed": 11,
+                "landed": 12,
                 "total": 12,
                 "units": [
                   {"name": "The repository's own build", "state": "done"},
@@ -974,10 +974,10 @@
                   {"name": "The markers module", "state": "done"},
                   {"name": "The acceptance tests", "state": "done"},
                   {"name": "The project site", "state": "done"},
-                  {"name": "The first release", "state": "current"}
+                  {"name": "The first release", "state": "done"}
                 ]
               },
-              "badges": [{"id": "open", "text": "open"}],
+              "badges": [{"id": "closed", "text": "closed"}],
               "holds": [
                 {
                   "id": "issues",
@@ -1069,7 +1069,7 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The first release",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
@@ -1083,7 +1083,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "5 open · 2026-12-23",
+      "sub": "3 open · 2026-12-24",
       "body": [
         {
           "id": "issues",
@@ -1110,22 +1110,6 @@
               "issue": 57,
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "The framework's own build does not refuse a release of one module beside an upload of another",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-60",
-              "issue": 60,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-61",
-              "issue": 61,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
               "board": true,
               "badges": [{"id": "open", "text": "open"}]
             }

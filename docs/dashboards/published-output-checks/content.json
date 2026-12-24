@@ -11,7 +11,7 @@
       {"id": "platform", "label": "platform", "value": "**Gradle tasks · Java 17**"},
       {"id": "module", "label": "module", "value": "**build-publishing**"},
       {"id": "registered-by", "label": "registered by", "value": "**the publishing plugin**"},
-      {"id": "release", "label": "release", "value": "**none yet**"},
+      {"id": "release", "label": "release", "value": "**1.0.0 · 2026-12-24**"},
       {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
@@ -786,7 +786,7 @@
           "id": "list",
           "kind": "list",
           "items": [
-            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line, with the publishing plugin's module; nothing is released yet."},
+            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line, with the publishing plugin's module; released on 2026-12-24."},
             {"id": "checked-on-check-settings-types", "text": "Checked on `check`: the settings types, in the module's API dump `api/build-publishing.api`."},
             {
               "id": "five-task-names-property-spartanbuild",
@@ -833,7 +833,7 @@
             {"id": "in-library-they-add-no", "text": "In a library they add no dependency: they only read what it publishes."},
             {
               "id": "consumed-by-libraries-this-organization",
-              "text": "Consumed by libraries of this organization only; none can resolve the module before the first release."
+              "text": "Consumed by libraries of this organization only; they can resolve its module from Maven Central."
             }
           ]
         }
@@ -856,7 +856,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
               "chain": {
-                "landed": 11,
+                "landed": 12,
                 "total": 12,
                 "units": [
                   {"name": "The repository's own build", "state": "done"},
@@ -870,10 +870,10 @@
                   {"name": "The markers module", "state": "done"},
                   {"name": "The acceptance tests", "state": "done"},
                   {"name": "The project site", "state": "done"},
-                  {"name": "The first release", "state": "current"}
+                  {"name": "The first release", "state": "done"}
                 ]
               },
-              "badges": [{"id": "open", "text": "open"}],
+              "badges": [{"id": "closed", "text": "closed"}],
               "holds": [
                 {
                   "id": "issues",
@@ -893,7 +893,7 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The first release",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
@@ -907,8 +907,23 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "0 open · 2026-12-23",
-      "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
+      "sub": "1 open · 2026-12-24",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-63",
+              "issue": 63,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "The umbrella-jar check does not notice a module folder that does not exist",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "plans-documents",

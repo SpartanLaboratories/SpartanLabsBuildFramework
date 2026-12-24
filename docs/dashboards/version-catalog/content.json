@@ -11,7 +11,7 @@
       {"id": "platform", "label": "platform", "value": "**Gradle version catalog**"},
       {"id": "coordinates", "label": "coordinates", "value": "**io.github.spartanlaboratories:build-catalog**"},
       {"id": "packaging", "label": "packaging", "value": "**toml, no jar**"},
-      {"id": "release", "label": "release", "value": "**none yet**"},
+      {"id": "release", "label": "release", "value": "**1.0.0 · 2026-12-24**"},
       {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
@@ -24,7 +24,7 @@
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
     {"id": "versions-libraries", "label": "Versions · libraries", "value": "7 · 3", "note": "all of them from the file"},
     {"id": "tests", "label": "Tests", "value": "5 classes", "note": "in one test set"},
-    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "1 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "0", "note": "none open"}
   ],
   "sides": {"server": "the catalog file", "client": "the module", "wire": "the published catalog", "consumer": "a library's build", "external": "Maven Central"},
   "words": {"sends": "Hands on"},
@@ -269,7 +269,7 @@
           "label": "change",
           "kicker": "DECISION PATH",
           "runsOn": "test-jvm",
-          "foot": "checked by the module's tests, on check; the release rules apply once 1.0.0 is released",
+          "foot": "checked by the module's tests, on check; the release rules apply since 1.0.0, released 2026-12-24",
           "controls": [
             {
               "id": "what",
@@ -399,7 +399,7 @@
             "from": "build-catalog",
             "to": "maven-central",
             "label": "publish the .toml",
-            "n": "Set up, and not done yet: Maven Central holds no release of the framework."
+            "n": "Done for 1.0.0 on 2026-12-24: Maven Central serves it."
           },
           {
             "id": "import-one-version",
@@ -574,7 +574,7 @@
           "id": "list",
           "kind": "list",
           "items": [
-            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; nothing is released yet."},
+            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; released on 2026-12-24."},
             {
               "id": "alias-removed-or-renamed-is",
               "text": "An alias removed or renamed is a major release, and a new alias a feature release: the coordinates and the alias names are the framework's surface."
@@ -619,7 +619,7 @@
             {"id": "artifact-is-one-toml-file", "text": "The artifact is one `.toml` file, with no jar and no dependency of its own."},
             {
               "id": "consumed-by-libraries-this-organization",
-              "text": "Consumed by libraries of this organization only; none can resolve it before the first release."
+              "text": "Consumed by libraries of this organization only; they can resolve it from Maven Central."
             }
           ]
         }
@@ -642,7 +642,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
               "chain": {
-                "landed": 11,
+                "landed": 12,
                 "total": 12,
                 "units": [
                   {"name": "The repository's own build", "state": "done"},
@@ -656,10 +656,10 @@
                   {"name": "The markers module", "state": "done"},
                   {"name": "The acceptance tests", "state": "done"},
                   {"name": "The project site", "state": "done"},
-                  {"name": "The first release", "state": "current"}
+                  {"name": "The first release", "state": "done"}
                 ]
               },
-              "badges": [{"id": "open", "text": "open"}],
+              "badges": [{"id": "closed", "text": "closed"}],
               "holds": [
                 {
                   "id": "issues",
@@ -703,7 +703,7 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The first release",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
@@ -717,7 +717,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "0 open · 2026-12-23",
+      "sub": "0 open · 2026-12-24",
       "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
     },
     {

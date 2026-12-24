@@ -789,7 +789,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       {"id": "platform", "label": "platform", "value": "**Kotlin Multiplatform · JVM**"},
       {"id": "coordinates", "label": "coordinates", "value": "**io.github.spartanlaboratories:markers-core**"},
       {"id": "floors", "label": "floors", "value": "**Java 11 · Kotlin 2.2.0**"},
-      {"id": "release", "label": "release", "value": "**none yet**"},
+      {"id": "release", "label": "release", "value": "**1.0.0 · 2026-12-24**"},
       {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
@@ -802,7 +802,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {"id": "threads", "label": "Threads", "value": "none", "note": "an annotation runs nothing"},
     {"id": "publications", "label": "Publications", "value": "2", "note": "markers-core · markers-core-jvm"},
     {"id": "tests", "label": "Tests", "value": "5 classes", "note": "across 3 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "2 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "1 untyped"}
   ],
   "sides": {"server": "the shared sources", "client": "the publications", "wire": "the proofs", "consumer": "a library's consumer", "external": "the test repository"},
   "words": {"sends": "Hands on"},
@@ -1025,7 +1025,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "label": "resolve",
           "kicker": "DECISION PATH",
           "runsOn": "",
-          "foot": "in the consumer's own build, once the markers are released",
+          "foot": "in the consumer's own build",
           "controls": [
             {"id": "reads", "label": "The consumer reads", "def": "meta", "options": [["meta", "Gradle's module metadata"], ["pom", "POMs alone"]]},
             {"id": "java", "label": "Its Java", "def": "11", "options": [["8", "8"], ["11", "11 or newer"]]},
@@ -1330,7 +1330,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "id": "list",
           "kind": "list",
           "items": [
-            {"id": "version-1-0-0-markers", "text": "Version `1.0.0`, the markers' own line; nothing is released yet."},
+            {"id": "version-1-0-0-markers", "text": "Version `1.0.0`, the markers' own line; released on 2026-12-24."},
             {
               "id": "name-package-targets-retention-coordinates",
               "text": "Name, package, targets, retention and coordinates are Stable Core: a change to one is a major release."
@@ -1363,7 +1363,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             {"id": "library-declares-markers-core-as", "text": "A library declares `markers-core` as `api`, because the annotation is on its own public API."},
             {
               "id": "consumed-by-libraries-this-organization",
-              "text": "Consumed by libraries of this organization only; none can resolve it before the first release."
+              "text": "Consumed by libraries of this organization only; they can resolve it from Maven Central."
             }
           ]
         }
@@ -1386,7 +1386,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
               "chain": {
-                "landed": 11,
+                "landed": 12,
                 "total": 12,
                 "units": [
                   {"name": "The repository's own build", "state": "done"},
@@ -1400,10 +1400,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "The markers module", "state": "done"},
                   {"name": "The acceptance tests", "state": "done"},
                   {"name": "The project site", "state": "done"},
-                  {"name": "The first release", "state": "current"}
+                  {"name": "The first release", "state": "done"}
                 ]
               },
-              "badges": [{"id": "open", "text": "open"}],
+              "badges": [{"id": "closed", "text": "closed"}],
               "holds": [
                 {
                   "id": "issues",
@@ -1423,7 +1423,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The first release",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
@@ -1437,7 +1437,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-23",
+      "sub": "1 open · 2026-12-24",
       "body": [
         {
           "id": "issues",
@@ -1517,7 +1517,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   "lastAmended": {"issue": 14, "title": "The first release", "sha": "eaa20ff"},
   "written": {"sha": "eaa20ff"},
   "surface": {"computed": {"sha": "eaa20ff", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/", "modules": [{"module": "markers-core", "explicitApi": true, "version": null, "dump": {"path": "markers-core/api/markers-core.api", "lines": 3, "classes": 1, "members": 0}}], "types": [{"name": "SupportedExtension", "kind": "annotation", "mods": "annotation", "system": "markers", "set": "commonMain", "file": "markers-core/src/commonMain/kotlin/com/spartanlabs/annotation/SupportedExtension.kt", "line": 20, "ref": "markers-core/com.spartanlabs.annotation/-supported-extension/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}], "functions": [], "taken": []},
-  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T04:48:50Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}], "artifact": {"module": "markers-core", "coordinates": "io.github.spartanlaboratories:markers-core", "version": "1.0.0", "unreleased": true, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "beedfda", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "2ee0d26", "found": []}, {"repo": ".dashboards", "sha": "c0064bc", "found": []}, {"repo": "MyGameTools", "sha": "2c3a718", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Annotates its seams with"}, {"kind": "person", "name": "Library consumer", "rel": "Compiles against, through a library's api dependency"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T05:48:26Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}], "artifact": {"module": "markers-core", "coordinates": "io.github.spartanlaboratories:markers-core", "version": "1.0.0", "unreleased": false, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "2dd937d", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "208a1f2", "found": []}, {"repo": ".dashboards", "sha": "d0a3bd7", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Annotates its seams with"}, {"kind": "person", "name": "Library consumer", "rel": "Compiles against, through a library's api dependency"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
   "figures": {"computed": {"sha": "eaa20ff", "from": "git"}, "source": {"files": 1, "lines": 20}, "types": {"public": 1, "internal": 0}, "seams": 0, "dump": {"lines": 3, "classes": 1, "members": 0}, "tests": {"classes": 5, "tests": 27}},
   "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 1, "lines": 20}, "types": {"public": 1, "internal": 0}, "seams": 0, "dump": {"lines": 3, "classes": 1, "members": 0}, "tests": {"classes": 4, "tests": 23}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 1, "lines": 20}, "types": {"public": 1, "internal": 0}, "seams": 0, "dump": {"lines": 3, "classes": 1, "members": 0}, "tests": {"classes": 5, "tests": 27}}]
 }
@@ -1535,7 +1535,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
     model {
         user = person "Library author" "Puts the annotation on a library's seams."
         reader = person "Library consumer" "Compiles against a library whose public API carries the annotation."
-        central = softwareSystem "Maven Central" "Where both publications are to go." "External"
+        central = softwareSystem "Maven Central" "Where both publications are served from." "External"
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
             mk = container "Markers" "Gives every library one @SupportedExtension, on a version line of its own." "Kotlin Multiplatform library · markers line" {
                 // ---- the shared sources ----
@@ -1562,8 +1562,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.mk.files -> repo.mk.root "Reads the files of"
         repo.mk.files -> repo.mk.jvm "Reads the files of"
         repo.mk.files -> repo.th "Reads jars and POMs with"
-        repo.mk.root -> central "Is set to be uploaded to"
-        repo.mk.jvm -> central "Is set to be uploaded to"
+        repo.mk.root -> central "Is published to"
+        repo.mk.jvm -> central "Is published to"
     }
 
     views {

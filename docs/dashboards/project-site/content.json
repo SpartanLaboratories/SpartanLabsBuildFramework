@@ -24,7 +24,7 @@
     {"id": "threads", "label": "Threads", "value": "none", "note": "two runner processes, and a script in the browser"},
     {"id": "actions", "label": "Actions", "value": "5", "note": "each pinned to a commit"},
     {"id": "tests", "label": "Tests", "value": "6 classes", "note": "across 4 test sets of build-logic"},
-    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "2 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "0", "note": "none open"}
   ],
   "sides": {"server": "the workflow", "client": "the pages", "wire": "the checks", "consumer": "a person", "external": "GitHub"},
   "words": {"sends": "Hands on"},
@@ -940,7 +940,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
               "chain": {
-                "landed": 11,
+                "landed": 12,
                 "total": 12,
                 "units": [
                   {"name": "The repository's own build", "state": "done"},
@@ -954,10 +954,10 @@
                   {"name": "The markers module", "state": "done"},
                   {"name": "The acceptance tests", "state": "done"},
                   {"name": "The project site", "state": "done"},
-                  {"name": "The first release", "state": "current"}
+                  {"name": "The first release", "state": "done"}
                 ]
               },
-              "badges": [{"id": "open", "text": "open"}],
+              "badges": [{"id": "closed", "text": "closed"}],
               "holds": [
                 {
                   "id": "issues",
@@ -977,7 +977,7 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The first release",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
@@ -991,23 +991,8 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-23",
-      "body": [
-        {
-          "id": "issues",
-          "kind": "issues",
-          "rows": [
-            {
-              "id": "spartanlabsbuildframework-60",
-              "issue": 60,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            }
-          ]
-        }
-      ]
+      "sub": "0 open · 2026-12-24",
+      "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
     },
     {
       "id": "plans-documents",

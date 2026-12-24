@@ -11,7 +11,7 @@
       {"id": "platform", "label": "platform", "value": "**Gradle plugin · Java 17**"},
       {"id": "plugin-id", "label": "plugin id", "value": "**io.github.spartanlaboratories.build.jvm-library**"},
       {"id": "module", "label": "module", "value": "**build-jvm-library**"},
-      {"id": "release", "label": "release", "value": "**none yet**"},
+      {"id": "release", "label": "release", "value": "**1.0.0 · 2026-12-24**"},
       {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
@@ -24,7 +24,7 @@
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
     {"id": "plugins-brought", "label": "Plugins brought", "value": "4", "note": "the base plugin, java-library, Kotlin JVM, the validator"},
     {"id": "tests", "label": "Tests", "value": "14 classes", "note": "across 4 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "4", "note": "4 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "3 untyped"}
   ],
   "sides": {"server": "the plugin", "client": "the value checks", "wire": "what it configures", "consumer": "a library's build script", "external": "another plugin"},
   "words": {"sends": "Hands on"},
@@ -605,7 +605,7 @@
           "id": "list",
           "kind": "list",
           "items": [
-            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; nothing is released yet."},
+            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; released on 2026-12-24."},
             {
               "id": "checked-on-check-api-build",
               "text": "Checked on `check`: `api/build-jvm-library.api`, which is empty and has to stay so until something is made public."
@@ -662,7 +662,7 @@
             },
             {
               "id": "consumed-by-libraries-this-organization",
-              "text": "Consumed by libraries of this organization only; none can resolve it before the first release."
+              "text": "Consumed by libraries of this organization only; they can resolve it from Maven Central."
             }
           ]
         }
@@ -685,7 +685,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
               "chain": {
-                "landed": 11,
+                "landed": 12,
                 "total": 12,
                 "units": [
                   {"name": "The repository's own build", "state": "done"},
@@ -699,10 +699,10 @@
                   {"name": "The markers module", "state": "done"},
                   {"name": "The acceptance tests", "state": "done"},
                   {"name": "The project site", "state": "done"},
-                  {"name": "The first release", "state": "current"}
+                  {"name": "The first release", "state": "done"}
                 ]
               },
-              "badges": [{"id": "open", "text": "open"}],
+              "badges": [{"id": "closed", "text": "closed"}],
               "holds": [
                 {
                   "id": "issues",
@@ -730,7 +730,7 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The first release",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
@@ -744,7 +744,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "3 open · 2026-12-23",
+      "sub": "3 open · 2026-12-24",
       "body": [
         {
           "id": "issues",

@@ -789,7 +789,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       {"id": "platform", "label": "platform", "value": "**Gradle plugin · Java 17**"},
       {"id": "plugin-id", "label": "plugin id", "value": "**io.github.spartanlaboratories.build.publishing**"},
       {"id": "module", "label": "module", "value": "**build-publishing**"},
-      {"id": "release", "label": "release", "value": "**none yet**"},
+      {"id": "release", "label": "release", "value": "**1.0.0 · 2026-12-24**"},
       {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
@@ -802,7 +802,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
     {"id": "required-settings", "label": "Required settings", "value": "3", "note": "repository.url · pom.description · apiDocs.footer, or Dokka's own"},
     {"id": "tests", "label": "Tests", "value": "28 classes", "note": "across 4 test sets, the checks' apart"},
-    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "3 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "2 untyped"}
   ],
   "sides": {"server": "the settings", "client": "the publication", "wire": "the API reference", "consumer": "a library's build", "external": "outside the build"},
   "words": {"sends": "Hands on"},
@@ -1473,7 +1473,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "id": "list",
           "kind": "list",
           "items": [
-            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; nothing is released yet."},
+            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; released on 2026-12-24."},
             {"id": "checked-on-check-api-build", "text": "Checked on `check`: `api/build-publishing.api`, which also holds the checks' settings."},
             {"id": "runs-on-gradle-9-with", "text": "Runs on Gradle 9 with Java 17 or newer; compiled at Kotlin 2.4."},
             {"id": "build-base-another-framework-version", "text": "A `build-base` of another framework version fails when the plugin is applied."}
@@ -1534,7 +1534,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             {"id": "carried-at-run-time-dokka", "text": "Carried at run time: Dokka and the Maven publish plugin, at the catalog's versions."},
             {
               "id": "consumed-by-libraries-this-organization",
-              "text": "Consumed by libraries of this organization only; none can resolve it before the first release."
+              "text": "Consumed by libraries of this organization only; they can resolve it from Maven Central."
             }
           ]
         }
@@ -1557,7 +1557,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
               "chain": {
-                "landed": 11,
+                "landed": 12,
                 "total": 12,
                 "units": [
                   {"name": "The repository's own build", "state": "done"},
@@ -1571,10 +1571,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "The markers module", "state": "done"},
                   {"name": "The acceptance tests", "state": "done"},
                   {"name": "The project site", "state": "done"},
-                  {"name": "The first release", "state": "current"}
+                  {"name": "The first release", "state": "done"}
                 ]
               },
-              "badges": [{"id": "open", "text": "open"}],
+              "badges": [{"id": "closed", "text": "closed"}],
               "holds": [
                 {
                   "id": "issues",
@@ -1602,7 +1602,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The first release",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
@@ -1616,7 +1616,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "2 open · 2026-12-23",
+      "sub": "2 open · 2026-12-24",
       "body": [
         {
           "id": "issues",
@@ -1710,7 +1710,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   "lastAmended": {"issue": 14, "title": "The first release", "sha": "eaa20ff"},
   "written": {"sha": "eaa20ff"},
   "surface": {"computed": {"sha": "eaa20ff", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/", "modules": [{"module": "build-publishing", "explicitApi": true, "version": null, "dump": {"path": "build-publishing/api/build-publishing.api", "lines": 62, "classes": 10, "members": 32}}], "types": [{"name": "ApiDocsSettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ApiDocsSettings.kt", "line": 24, "ref": "build-publishing/com.spartanlabs.build.publishing/-api-docs-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 3, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "styleSheets", "how": "abstract", "kind": "val", "protected": false, "line": 31}, {"name": "assets", "how": "abstract", "kind": "val", "protected": false, "line": 39}, {"name": "footer", "how": "abstract", "kind": "val", "protected": false, "line": 46}]}, {"name": "PomSettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PomSettings.kt", "line": 27, "ref": "build-publishing/com.spartanlabs.build.publishing/-pom-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 10, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "LicenseSettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PomSettings.kt", "line": 114, "ref": "build-publishing/com.spartanlabs.build.publishing/-license-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "PomSettings.getLicense", "system": "publishing-plugin"}], "hooks": [{"name": "name", "how": "abstract", "kind": "val", "protected": false, "line": 116}, {"name": "url", "how": "abstract", "kind": "val", "protected": false, "line": 122}]}, {"name": "DeveloperSettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PomSettings.kt", "line": 136, "ref": "build-publishing/com.spartanlabs.build.publishing/-developer-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 3, "implementers": [], "plugs": [], "returnedBy": [{"member": "PomSettings.getDeveloper", "system": "publishing-plugin"}], "hooks": [{"name": "id", "how": "abstract", "kind": "val", "protected": false, "line": 138}, {"name": "name", "how": "abstract", "kind": "val", "protected": false, "line": 144}, {"name": "url", "how": "abstract", "kind": "val", "protected": false, "line": 147}]}, {"name": "OrganizationSettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PomSettings.kt", "line": 161, "ref": "build-publishing/com.spartanlabs.build.publishing/-organization-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "PomSettings.getOrganization", "system": "publishing-plugin"}], "hooks": [{"name": "name", "how": "abstract", "kind": "val", "protected": false, "line": 163}, {"name": "url", "how": "abstract", "kind": "val", "protected": false, "line": 166}]}, {"name": "RepositorySettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/RepositorySettings.kt", "line": 24, "ref": "build-publishing/com.spartanlabs.build.publishing/-repository-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "url", "how": "abstract", "kind": "val", "protected": false, "line": 30}, {"name": "sourceRef", "how": "abstract", "kind": "val", "protected": false, "line": 39}]}], "functions": [], "taken": []},
-  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T04:48:50Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Tests, from its published files"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}, {"slug": "version-catalog", "element": "repo.cat", "status": "built", "rel": "Names, at the framework's version"}], "artifact": {"module": "build-publishing", "coordinates": "io.github.spartanlaboratories:build-publishing", "version": "1.0.0", "unreleased": true, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "beedfda", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "2ee0d26", "found": []}, {"repo": ".dashboards", "sha": "c0064bc", "found": []}, {"repo": "MyGameTools", "sha": "2c3a718", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Applies"}, {"kind": "person", "name": "Library author", "rel": "Sets"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T05:48:26Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Tests, from its published files"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}, {"slug": "version-catalog", "element": "repo.cat", "status": "built", "rel": "Names, at the framework's version"}], "artifact": {"module": "build-publishing", "coordinates": "io.github.spartanlaboratories:build-publishing", "version": "1.0.0", "unreleased": false, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "2dd937d", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "208a1f2", "found": []}, {"repo": ".dashboards", "sha": "d0a3bd7", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Applies"}, {"kind": "person", "name": "Library author", "rel": "Sets"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
   "figures": {"computed": {"sha": "eaa20ff", "from": "git"}, "source": {"files": 11, "lines": 917}, "types": {"public": 6, "internal": 3}, "seams": 6, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 25, "tests": 109}},
   "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 11, "lines": 904}, "types": {"public": 6, "internal": 3}, "seams": 6, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 25, "tests": 109}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 11, "lines": 917}, "types": {"public": 6, "internal": 3}, "seams": 6, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 25, "tests": 109}}]
 }

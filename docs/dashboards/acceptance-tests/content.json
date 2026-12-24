@@ -24,7 +24,7 @@
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "its tests wait for the builds they start"},
     {"id": "nested-builds", "label": "Nested builds", "value": "37", "note": "in 10 workspaces, one at a time"},
     {"id": "tests", "label": "Tests", "value": "14 classes", "note": "across 3 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "3 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "2 untyped"}
   ],
   "sides": {"wire": "the module", "server": "the framework's own files", "client": "a library's builds", "consumer": "a test class", "external": "Gradle builds"},
   "words": {"sends": "Hands on"},
@@ -884,7 +884,7 @@
             {"id": "compiled-for-java-17-at", "text": "Compiled for Java 17 at Kotlin API version 2.4, as the harness is."},
             {
               "id": "gap-files-do-not-show",
-              "text": "{gap|Gap: files do not show the framework's own signatures or that Maven Central accepts it; both wait for the first release.}"
+              "text": "{gap|Gap: the files the tests read do not show the framework's own signatures or that Maven Central accepts it; the release of `1.0.0` on 2026-12-24 showed both.}"
             }
           ]
         }
@@ -960,7 +960,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
               "chain": {
-                "landed": 11,
+                "landed": 12,
                 "total": 12,
                 "units": [
                   {"name": "The repository's own build", "state": "done"},
@@ -974,10 +974,10 @@
                   {"name": "The markers module", "state": "done"},
                   {"name": "The acceptance tests", "state": "done"},
                   {"name": "The project site", "state": "done"},
-                  {"name": "The first release", "state": "current"}
+                  {"name": "The first release", "state": "done"}
                 ]
               },
-              "badges": [{"id": "open", "text": "open"}],
+              "badges": [{"id": "closed", "text": "closed"}],
               "holds": [
                 {
                   "id": "issues",
@@ -997,7 +997,7 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The first release",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
@@ -1011,7 +1011,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "2 open · 2026-12-23",
+      "sub": "2 open · 2026-12-24",
       "body": [
         {
           "id": "issues",

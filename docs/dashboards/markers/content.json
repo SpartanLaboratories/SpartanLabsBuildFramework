@@ -11,7 +11,7 @@
       {"id": "platform", "label": "platform", "value": "**Kotlin Multiplatform · JVM**"},
       {"id": "coordinates", "label": "coordinates", "value": "**io.github.spartanlaboratories:markers-core**"},
       {"id": "floors", "label": "floors", "value": "**Java 11 · Kotlin 2.2.0**"},
-      {"id": "release", "label": "release", "value": "**none yet**"},
+      {"id": "release", "label": "release", "value": "**1.0.0 · 2026-12-24**"},
       {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
@@ -24,7 +24,7 @@
     {"id": "threads", "label": "Threads", "value": "none", "note": "an annotation runs nothing"},
     {"id": "publications", "label": "Publications", "value": "2", "note": "markers-core · markers-core-jvm"},
     {"id": "tests", "label": "Tests", "value": "5 classes", "note": "across 3 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "2 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "1 untyped"}
   ],
   "sides": {"server": "the shared sources", "client": "the publications", "wire": "the proofs", "consumer": "a library's consumer", "external": "the test repository"},
   "words": {"sends": "Hands on"},
@@ -247,7 +247,7 @@
           "label": "resolve",
           "kicker": "DECISION PATH",
           "runsOn": "",
-          "foot": "in the consumer's own build, once the markers are released",
+          "foot": "in the consumer's own build",
           "controls": [
             {"id": "reads", "label": "The consumer reads", "def": "meta", "options": [["meta", "Gradle's module metadata"], ["pom", "POMs alone"]]},
             {"id": "java", "label": "Its Java", "def": "11", "options": [["8", "8"], ["11", "11 or newer"]]},
@@ -552,7 +552,7 @@
           "id": "list",
           "kind": "list",
           "items": [
-            {"id": "version-1-0-0-markers", "text": "Version `1.0.0`, the markers' own line; nothing is released yet."},
+            {"id": "version-1-0-0-markers", "text": "Version `1.0.0`, the markers' own line; released on 2026-12-24."},
             {
               "id": "name-package-targets-retention-coordinates",
               "text": "Name, package, targets, retention and coordinates are Stable Core: a change to one is a major release."
@@ -585,7 +585,7 @@
             {"id": "library-declares-markers-core-as", "text": "A library declares `markers-core` as `api`, because the annotation is on its own public API."},
             {
               "id": "consumed-by-libraries-this-organization",
-              "text": "Consumed by libraries of this organization only; none can resolve it before the first release."
+              "text": "Consumed by libraries of this organization only; they can resolve it from Maven Central."
             }
           ]
         }
@@ -608,7 +608,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
               "chain": {
-                "landed": 11,
+                "landed": 12,
                 "total": 12,
                 "units": [
                   {"name": "The repository's own build", "state": "done"},
@@ -622,10 +622,10 @@
                   {"name": "The markers module", "state": "done"},
                   {"name": "The acceptance tests", "state": "done"},
                   {"name": "The project site", "state": "done"},
-                  {"name": "The first release", "state": "current"}
+                  {"name": "The first release", "state": "done"}
                 ]
               },
-              "badges": [{"id": "open", "text": "open"}],
+              "badges": [{"id": "closed", "text": "closed"}],
               "holds": [
                 {
                   "id": "issues",
@@ -645,7 +645,7 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The first release",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
@@ -659,7 +659,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-23",
+      "sub": "1 open · 2026-12-24",
       "body": [
         {
           "id": "issues",

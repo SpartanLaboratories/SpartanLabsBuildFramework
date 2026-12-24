@@ -802,7 +802,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "one build-wide lock with one permit"},
     {"id": "catalog-files", "label": "Catalog files", "value": "2", "note": "one for libraries, one this repository's own"},
     {"id": "tests", "label": "Tests", "value": "31 classes", "note": "across 5 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "6", "note": "6 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "3 untyped"}
   ],
   "sides": {"server": "conventions", "client": "helpers", "wire": "root build and catalogs", "consumer": "a module's build script", "external": "outside the repository"},
   "words": {"sends": "Hands on"},
@@ -1662,7 +1662,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             },
             {
               "id": "it-sets-two-version-lines",
-              "text": "It sets two version lines, both at `1.0.0`, neither released yet: `version` for the framework, `markersVersion` for the markers."
+              "text": "It sets two version lines, both at `1.0.0`, both released on 2026-12-24: `version` for the framework, `markersVersion` for the markers."
             },
             {"id": "runs-on-gradle-9-7", "text": "Runs on Gradle 9.7.1 with the configuration cache on."}
           ]
@@ -1738,7 +1738,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
               "chain": {
-                "landed": 11,
+                "landed": 12,
                 "total": 12,
                 "units": [
                   {"name": "The repository's own build", "state": "done"},
@@ -1752,10 +1752,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "The markers module", "state": "done"},
                   {"name": "The acceptance tests", "state": "done"},
                   {"name": "The project site", "state": "done"},
-                  {"name": "The first release", "state": "current"}
+                  {"name": "The first release", "state": "done"}
                 ]
               },
-              "badges": [{"id": "open", "text": "open"}],
+              "badges": [{"id": "closed", "text": "closed"}],
               "holds": [
                 {
                   "id": "issues",
@@ -1847,7 +1847,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The first release",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
@@ -1861,7 +1861,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "5 open · 2026-12-23",
+      "sub": "3 open · 2026-12-24",
       "body": [
         {
           "id": "issues",
@@ -1888,22 +1888,6 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "issue": 57,
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "The framework's own build does not refuse a release of one module beside an upload of another",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-60",
-              "issue": 60,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-61",
-              "issue": 61,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
               "board": true,
               "badges": [{"id": "open", "text": "open"}]
             }
@@ -2004,7 +1988,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"},
   "lastAmended": {"issue": 14, "title": "The first release", "sha": "eaa20ff"},
   "written": {"sha": "eaa20ff"},
-  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T04:48:49Z", "inside": [{"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the root set tasks of"}, {"slug": "project-site", "element": "repo.site", "status": "built", "rel": "Publishes the API reference aggregate of"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the test-set tasks of"}, {"slug": "spartanlabsbuildframework", "element": "repo.plugins", "status": "built", "rel": "Apply"}, {"slug": "spartanlabsbuildframework", "element": "repo.plugins", "status": "built", "rel": "Generate their version constants with"}, {"slug": "markers", "element": "repo.mk", "status": "built", "rel": "Applies"}, {"slug": "markers", "element": "repo.mk", "status": "built", "rel": "Its check module applies"}, {"slug": "test-harness", "element": "repo.th", "status": "built", "rel": "Applies"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Applies"}, {"slug": "version-catalog", "element": "repo.cat", "status": "built", "rel": "Its module applies"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "beedfda", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "2ee0d26", "found": []}, {"repo": ".dashboards", "sha": "c0064bc", "found": []}, {"repo": "MyGameTools", "sha": "2c3a718", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Maintainer", "rel": "Runs the build through"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
+  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T05:48:25Z", "inside": [{"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the root set tasks of"}, {"slug": "project-site", "element": "repo.site", "status": "built", "rel": "Publishes the API reference aggregate of"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the test-set tasks of"}, {"slug": "spartanlabsbuildframework", "element": "repo.plugins", "status": "built", "rel": "Apply"}, {"slug": "spartanlabsbuildframework", "element": "repo.plugins", "status": "built", "rel": "Generate their version constants with"}, {"slug": "markers", "element": "repo.mk", "status": "built", "rel": "Applies"}, {"slug": "markers", "element": "repo.mk", "status": "built", "rel": "Its check module applies"}, {"slug": "test-harness", "element": "repo.th", "status": "built", "rel": "Applies"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Applies"}, {"slug": "version-catalog", "element": "repo.cat", "status": "built", "rel": "Its module applies"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "2dd937d", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "208a1f2", "found": []}, {"repo": ".dashboards", "sha": "d0a3bd7", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Maintainer", "rel": "Runs the build through"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
 }
 </script>
 

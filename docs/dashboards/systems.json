@@ -8,7 +8,7 @@
       "kind": "repo",
       "parent": null,
       "status": "built",
-      "function": "The organization's build logic for JVM libraries: its own build, the version catalog, the test harness, continuous integration, the acceptance tests, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks, and the organization's markers are built, with both version lines at 1.0.0 and nothing on Maven Central yet; the project site is built and live on GitHub Pages.",
+      "function": "The organization's build logic for JVM libraries: its own build, the version catalog, the test harness, continuous integration, the acceptance tests, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks, and the organization's markers are built, with both version lines released at 1.0.0 on 2026-12-24 and served by Maven Central; the project site is built and live on GitHub Pages.",
       "paths": [
         "."
       ],
@@ -62,8 +62,7 @@
         "build-catalog/",
         "gradle/libs.versions.toml"
       ],
-      "published": null,
-      "unreleased": true,
+      "published": "1.0.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
@@ -86,8 +85,7 @@
       "paths": [
         "build-base/"
       ],
-      "published": null,
-      "unreleased": true,
+      "published": "1.0.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
@@ -110,8 +108,7 @@
       "paths": [
         "build-jvm-library/"
       ],
-      "published": null,
-      "unreleased": true,
+      "published": "1.0.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
@@ -134,8 +131,7 @@
       "paths": [
         "build-publishing/"
       ],
-      "published": null,
-      "unreleased": true,
+      "published": "1.0.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
@@ -194,8 +190,7 @@
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/UmbrellaJarsIntegrationTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/CheckSamples.kt"
       ],
-      "published": null,
-      "unreleased": true,
+      "published": "1.0.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
@@ -219,8 +214,7 @@
         "markers-core/",
         "markers-core-commoncheck/"
       ],
-      "published": null,
-      "unreleased": true,
+      "published": "1.0.0",
       "plannedBy": {
         "issue": 1,
         "architecture": "docs/plans/1-jvm-build-framework/architecture.md"
