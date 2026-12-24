@@ -74,7 +74,31 @@ public sealed interface PluginSource {
 
         override val injectsClasspath: Boolean get() = false
 
-        override fun repositoryStatements(): List<String> =
+        override fun repositoryStatements(): List<String> = exclusiveContent() + MAVEN_CENTRAL
+
+        /**
+         * A Gradle init script that puts the file repositories in front of the repositories a build names itself, for
+         * its plugins and for its dependencies: for a build whose settings are given, such as those a document shows.
+         * The script adds the `exclusiveContent` block of [repositoryStatements] and not Maven Central, which the
+         * settings have to name. A build takes it with `--init-script`.
+         *
+         * @return the script, ending with a line break.
+         */
+        public fun initScript(): String =
+            buildString {
+                appendLine("beforeSettings {")
+                listOf("pluginManagement", "dependencyResolutionManagement").forEach { section ->
+                    appendLine("    $section {")
+                    appendLine("        repositories {")
+                    exclusiveContent().forEach { appendLine("            $it") }
+                    appendLine("        }")
+                    appendLine("    }")
+                }
+                appendLine("}")
+            }
+
+        // The one block over every repository, line by line, that serves the groups from the file repositories alone.
+        private fun exclusiveContent(): List<String> =
             buildList {
                 add("exclusiveContent {")
                 add("    forRepositories(")
@@ -84,7 +108,6 @@ public sealed interface PluginSource {
                 groups.forEach { add("        includeGroupAndSubgroups(${kotlinString(it)})") }
                 add("    }")
                 add("}")
-                add(MAVEN_CENTRAL)
             }
 
         override fun pluginRequest(id: String, apply: Boolean): String =
