@@ -1,0 +1,1094 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "acceptance-tests",
+  "header": {
+    "trail": "[SpartanLabsBuildFramework](at:docs/dashboards) › acceptance-tests",
+    "name": "Acceptance tests",
+    "function": "Proves the framework as a library consumes it, from the files its modules publish: sample libraries import the catalog and apply the plugins from file repositories, and the published files themselves are read and checked.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Kotlin/JVM · Java 17**"},
+      {"id": "runs-on", "label": "runs on", "value": "**e2eTest · nonfunctionalTest · check**"},
+      {"id": "module", "label": "module", "value": "**acceptance-tests**"},
+      {"id": "published", "label": "published", "value": "**never**"},
+      {"id": "visibility", "label": "visibility", "value": "**internal · repo**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "0 files", "note": "tests only"},
+    {"id": "types", "label": "Types", "value": "0 public", "note": "tests only"},
+    {"id": "threads", "label": "Threads", "value": "none of its own", "note": "its tests wait for the builds they start"},
+    {"id": "nested-builds", "label": "Nested builds", "value": "37", "note": "in 10 workspaces, one at a time"},
+    {"id": "tests", "label": "Tests", "value": "14 classes", "note": "across 3 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "2 untyped"}
+  ],
+  "sides": {"wire": "the module", "server": "the framework's own files", "client": "a library's builds", "consumer": "a test class", "external": "Gradle builds"},
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of acceptance-tests",
+      "map": {
+        "h": 618,
+        "lanes": [
+          {"id": "module", "text": "THE MODULE", "at": {"x": 40, "y": 34}, "align": "start"},
+          {"id": "framework-s-own-files", "text": "THE FRAMEWORK'S OWN FILES", "at": {"x": 360, "y": 34}, "align": "start"},
+          {"id": "library-s-builds", "text": "A LIBRARY'S BUILDS", "at": {"x": 680, "y": 34}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "script",
+            "side": "wire",
+            "vis": "pub",
+            "x": 40,
+            "y": 46,
+            "w": 280,
+            "h": 98,
+            "t": "Build script",
+            "s": ["e2eTest · nonfunctionalTest · gatingTest", "publishes the four modules first", "hands the tests the version and", "the repository's directory"],
+            "d": {
+              "role": "Makes each nested-build set depend on the four modules' publication to their test repositories, by the task's path, and take each repository as an input; the end-to-end set takes the README too. It applies no publication convention.",
+              "vis": "public · Gradle script",
+              "files": ["build.gradle.kts"],
+              "threads": ["outer-build"]
+            }
+          },
+          {
+            "id": "gating",
+            "side": "wire",
+            "vis": "int",
+            "x": 40,
+            "y": 160,
+            "w": 280,
+            "h": 74,
+            "t": "Module checks",
+            "s": ["the script's wiring, the root settings'", "include, one folder for each set"],
+            "d": {
+              "role": "Fail the build when the module would no longer publish the four modules first, read their files or take part in the build. They run on check and start no build.",
+              "vis": "gating tests · two classes",
+              "files": [
+                "src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/AcceptanceModuleGatingTest.kt",
+                "src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/TestSetsGatingTest.kt"
+              ],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "repos",
+            "side": "wire",
+            "vis": "int",
+            "x": 40,
+            "y": 250,
+            "w": 280,
+            "h": 86,
+            "t": "AcceptanceRepositories",
+            "s": ["the four test repositories as one source", "the framework's group: from them alone", "everything else: Maven Central"],
+            "d": {
+              "role": "Gives a sample build its repositories and the version to ask for. A test may add one more repository for the framework's group.",
+              "vis": "internal · object",
+              "files": ["src/test/kotlin/com/spartanlabs/testing/support/acceptance/AcceptanceRepositories.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "files",
+            "side": "server",
+            "vis": "int",
+            "x": 360,
+            "y": 46,
+            "w": 280,
+            "h": 74,
+            "t": "FrameworkFilesFixture",
+            "s": ["one published version, file by file", "a snapshot's timestamp left out"],
+            "d": {
+              "role": "Finds a published file by its extension and classifier, under one name whether the version is a snapshot or a release. It also holds the ten POM entries Maven Central asks for.",
+              "vis": "internal · class",
+              "files": ["src/test/kotlin/com/spartanlabs/testing/support/acceptance/FrameworkFilesFixture.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "modules",
+            "side": "server",
+            "vis": "int",
+            "x": 360,
+            "y": 136,
+            "w": 280,
+            "h": 98,
+            "t": "Plugin modules' files",
+            "s": ["jar, sources, javadoc, POM, metadata", "checksums, and no signature", "Java 17 · Kotlin metadata 2.4.0", "dependencies, as published"],
+            "d": {
+              "role": "Reads what build-base, build-jvm-library and build-publishing publish, and holds it to what the publication checks ask of a library. Every dependency is held to its scope in the POM and to the variants that name it in the module metadata: build-base is in compile scope in both plugins built on it.",
+              "vis": "end-to-end tests · 14",
+              "files": ["src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/PluginModuleFilesEndToEndTest.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "markers",
+            "side": "server",
+            "vis": "int",
+            "x": 360,
+            "y": 250,
+            "w": 280,
+            "h": 74,
+            "t": "Plugin marker artifacts",
+            "s": ["a POM alone, for each plugin id", "one dependency: the implementation"],
+            "d": {
+              "role": "The artifact Gradle looks up when a script names a plugin by its id. Every group in the four repositories is the namespace or one of its subgroups.",
+              "vis": "end-to-end tests · 4",
+              "files": ["src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/MarkerArtifactsEndToEndTest.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "catalog",
+            "side": "server",
+            "vis": "int",
+            "x": 360,
+            "y": 340,
+            "w": 280,
+            "h": 74,
+            "t": "Published catalog",
+            "s": ["a .toml, its POM and its metadata, no jar", "three plugins and five tools, exactly"],
+            "d": {
+              "role": "Compares the published catalog with the repository's own version file and with the build's version.",
+              "vis": "end-to-end tests · 5",
+              "files": ["src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/PublishedCatalogEndToEndTest.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "sample",
+            "side": "client",
+            "vis": "int",
+            "x": 680,
+            "y": 46,
+            "w": 280,
+            "h": 86,
+            "t": "LibrarySample",
+            "s": ["a library with every setting its own", "catalog imported by its coordinates", "both plugins applied by alias"],
+            "d": {
+              "role": "One module that also holds what each convention has to act on: a detekt violation, a declaration behind an opt-in marker, a test in the set's package and one outside it.",
+              "vis": "internal · object",
+              "files": ["src/test/kotlin/com/spartanlabs/testing/support/acceptance/LibrarySample.kt"],
+              "threads": ["test-thread", "nested-daemon"]
+            }
+          },
+          {
+            "id": "conventions",
+            "side": "client",
+            "vis": "int",
+            "x": 680,
+            "y": 146,
+            "w": 280,
+            "h": 50,
+            "t": "A library's conventions",
+            "s": ["compiling, ABI, detekt, tests, POM,", "API reference and the output checks"],
+            "d": {
+              "role": "The framework's acceptance: a library that applies the JVM library and publishing plugins by alias gets every convention, with its own settings.",
+              "vis": "end-to-end tests · 13",
+              "files": ["src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/LibraryConventionsEndToEndTest.kt"],
+              "threads": ["test-thread", "nested-daemon", "library-tests"]
+            }
+          },
+          {
+            "id": "release",
+            "side": "client",
+            "vis": "int",
+            "x": 680,
+            "y": 204,
+            "w": 280,
+            "h": 50,
+            "t": "A library's release",
+            "s": ["snapshot unsigned, release signed,", "release tag checked, consumer resolves it"],
+            "d": {
+              "role": "Publishes the library to a repository of its own, signs the release with a key made for the test, and resolves it from a second build.",
+              "vis": "end-to-end tests · 7",
+              "files": ["src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/LibraryReleaseEndToEndTest.kt"],
+              "threads": ["test-thread", "nested-daemon"]
+            }
+          },
+          {
+            "id": "convention",
+            "side": "client",
+            "vis": "int",
+            "x": 680,
+            "y": 262,
+            "w": 280,
+            "h": 50,
+            "t": "A library's own convention",
+            "s": ["a convention plugin in its build logic,", "on one framework plugin's marker alone"],
+            "d": {
+              "role": "The library's included build has one dependency, the marker of one framework plugin. With the publishing plugin's, the POM and the API reference carry the values the convention sets; with the JVM library plugin's, the classes are for the Java release it sets.",
+              "vis": "end-to-end tests · 3, in two classes",
+              "files": [
+                "src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/LibraryConventionEndToEndTest.kt",
+                "src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/JvmLibraryConventionEndToEndTest.kt",
+                "src/test/kotlin/com/spartanlabs/testing/support/acceptance/BuildLogic.kt"
+              ],
+              "threads": ["test-thread", "nested-daemon"]
+            }
+          },
+          {
+            "id": "roots",
+            "side": "client",
+            "vis": "int",
+            "x": 680,
+            "y": 320,
+            "w": 280,
+            "h": 50,
+            "t": "Root scripts",
+            "s": ["thirteen cases: eight pass, five fail", "(the Decision path tab)"],
+            "d": {
+              "role": "What the root script of a library with two modules may name. Two failures give the publishing plugin's own message; the other three do not name the cause.",
+              "vis": "end-to-end tests · 13",
+              "files": ["src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/RootScriptsEndToEndTest.kt"],
+              "threads": ["test-thread", "nested-daemon"]
+            }
+          },
+          {
+            "id": "base",
+            "side": "client",
+            "vis": "int",
+            "x": 680,
+            "y": 378,
+            "w": 280,
+            "h": 50,
+            "t": "Base plugin alone",
+            "s": ["two modules, detekt under the library's", "own configuration, and without it"],
+            "d": {
+              "role": "A library that applies the Kotlin plugin and the base plugin and nothing else of the framework.",
+              "vis": "end-to-end tests · 3",
+              "files": ["src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/BasePluginEndToEndTest.kt"],
+              "threads": ["test-thread", "nested-daemon"]
+            }
+          },
+          {
+            "id": "versions",
+            "side": "client",
+            "vis": "int",
+            "x": 680,
+            "y": 436,
+            "w": 280,
+            "h": 50,
+            "t": "Two framework versions",
+            "s": ["a newer build-base in one build: refused,", "with both versions named"],
+            "d": {
+              "role": "The newer build-base is made in the test from the published files and served from a fifth repository.",
+              "vis": "end-to-end test · 1",
+              "files": ["src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/FrameworkVersionsEndToEndTest.kt"],
+              "threads": ["test-thread", "nested-daemon"]
+            }
+          },
+          {
+            "id": "cache",
+            "side": "client",
+            "vis": "int",
+            "x": 680,
+            "y": 494,
+            "w": 280,
+            "h": 50,
+            "t": "Cache and isolated projects",
+            "s": ["the configuration cache stored and reused;", "two modules published in isolation"],
+            "d": {
+              "role": "Two modules with one API reference at the root. None of the three builds reports a problem.",
+              "vis": "nonfunctional tests · 3",
+              "files": ["src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/acceptance/ConfigurationCacheAndIsolatedProjectsNonFunctionalTest.kt"],
+              "threads": ["test-thread", "nested-daemon"]
+            }
+          },
+          {
+            "id": "readme",
+            "side": "client",
+            "vis": "int",
+            "x": 680,
+            "y": 552,
+            "w": 280,
+            "h": 50,
+            "t": "What the README shows",
+            "s": ["the library it describes, its other form,", "every other block as a module's script"],
+            "d": {
+              "role": "Builds each Kotlin block of the README under the README's own settings, with the framework from the four repositories by an init script. The library it describes passes build once its API is dumped. The README's prose, tables and shell commands are not tested.",
+              "vis": "end-to-end tests · 9",
+              "files": [
+                "src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/ReadmeSnippetsEndToEndTest.kt",
+                "src/test/kotlin/com/spartanlabs/testing/support/acceptance/ReadmeLibrary.kt"
+              ],
+              "threads": ["test-thread", "nested-daemon"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "public-module", "mark": {"side": "wire", "visibility": "public"}, "text": "public · the module"},
+        {"id": "internal-module", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · the module"},
+        {"id": "internal-framework-s-own-files", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · the framework's own files"},
+        {"id": "internal-library-s-builds", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · a library's builds"},
+        {"id": "standalone-outside-stack", "mark": {"shape": "standalone"}, "text": "standalone, outside the stack"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "script": "repo.at.script",
+        "gating": "repo.at.gating",
+        "repos": "repo.at.repos",
+        "files": "repo.at.files",
+        "modules": "repo.at.own",
+        "markers": "repo.at.own",
+        "catalog": "repo.at.own",
+        "sample": "repo.at.sample",
+        "conventions": "repo.at.library",
+        "release": "repo.at.library",
+        "convention": "repo.at.library",
+        "roots": "repo.at.roots",
+        "base": "repo.at.roots",
+        "versions": "repo.at.roots",
+        "cache": "repo.at.cache",
+        "readme": "repo.at.readme"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "The module starts no thread: the outer build runs its tests, and each sample library builds in its own processes.",
+      "groups": [
+        {"id": "outer-build", "title": "The outer build", "threads": ["outer-build", "test-thread"]},
+        {"id": "library-s-build", "title": "A library's build", "threads": ["nested-daemon", "library-tests"]}
+      ],
+      "threads": [
+        {
+          "name": "outer-build",
+          "side": "wire",
+          "kind": "process",
+          "daemon": false,
+          "created": "by the command that runs the set, or by the set's CI job",
+          "runs": "the four modules' publication to their test repositories, then the set's test task.",
+          "sends": ["the repository's directory and the build's version, to the test process"],
+          "note": "Within one run of the repository's build, the nested-build tasks of all modules take turns.",
+          "start": {"kind": "eager", "word": "eager"},
+          "short": "publishes the framework to files",
+          "shown": "outer build"
+        },
+        {
+          "name": "test-thread",
+          "side": "wire",
+          "kind": "thread of the set's test process",
+          "daemon": false,
+          "created": "by the test engine",
+          "runs": "each class's builds, once, before its first test; then the checks of what was written.",
+          "sends": ["the sample's build, to TestKit"],
+          "note": "It waits while a nested build runs.",
+          "start": {"kind": "eager", "word": "eager"},
+          "short": "reads files, waits for builds",
+          "shown": "test thread"
+        },
+        {
+          "name": "nested-daemon",
+          "side": "client",
+          "kind": "process",
+          "daemon": true,
+          "created": "by TestKit, at the first nested build; later builds may reuse it",
+          "runs": "the sample library's build, on the outer build's Gradle, with the framework resolved from the four repositories.",
+          "sends": [],
+          "note": "No plugin class path is injected into it.",
+          "start": {"kind": "lazy", "word": "lazy"},
+          "short": "the sample library's build",
+          "shown": "nested daemon"
+        },
+        {
+          "name": "library-tests",
+          "side": "client",
+          "kind": "process",
+          "daemon": false,
+          "created": "by the sample library's own gating task",
+          "runs": "the library's gating test; its report shows that the class in the set's package ran and the one outside it did not.",
+          "sends": [],
+          "note": "",
+          "start": {"kind": "cond", "word": "if it tests"},
+          "short": "the sample library's own gating set",
+          "shown": "library's test JVM"
+        }
+      ],
+      "after": [
+        {
+          "id": "who-does-what",
+          "title": "Who does what",
+          "lede": "Which of them does each kind of work.",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "matrix",
+              "wide": true,
+              "columns": [
+                {"id": "work", "text": "Work"},
+                {"id": "outer-build", "text": "outer build"},
+                {"id": "test-thread", "text": "test thread"},
+                {"id": "nested-daemon", "text": "nested daemon"},
+                {"id": "library-s-test-jvm", "text": "library's test JVM"}
+              ],
+              "rows": [
+                {"id": "publish-four-modules-to-files", "cells": ["Publish the four modules to files", "{dot}", "", "", ""]},
+                {"id": "read-framework-s-own-files", "cells": ["Read the framework's own files", "", "{dot}", "", ""]},
+                {"id": "resolve-plugins-catalog", "cells": ["Resolve the plugins and the catalog", "", "", "{dot}", ""]},
+                {"id": "build-publish-sample-library", "cells": ["Build and publish the sample library", "", "", "{dot}", ""]},
+                {"id": "run-sample-library-s-tests", "cells": ["Run the sample library's tests", "", "", "", "{dot}"]},
+                {"id": "check-what-library-s-build", "cells": ["Check what the library's build wrote", "", "{dot}", "", ""]}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "module", "mark": {"thread": "wire"}, "text": "the module"},
+        {"id": "library-s-builds", "mark": {"thread": "client"}, "text": "a library's builds"},
+        {"id": "created-at-start-up", "mark": {"start": "eager", "word": "eager"}, "text": "created at start-up"},
+        {"id": "created-on-first-use", "mark": {"start": "lazy", "word": "lazy"}, "text": "created on first use"},
+        {"id": "only-under-condition", "mark": {"start": "cond", "word": "if …"}, "text": "only under a condition"},
+        {"id": "planned-not-built", "mark": {"start": "planned", "word": "planned"}, "text": "planned, not built"},
+        {"id": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Which root script a library can have",
+      "lede": "Pick what the root build script names; the modules apply the framework's plugins by alias.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "root",
+          "label": "root script",
+          "kicker": "DECISION PATH",
+          "runsOn": "nested-daemon",
+          "foot": "“fails, cause not named” is today's behaviour, held as it is: the build fails and neither of the framework's messages appears",
+          "controls": [
+            {"id": "jvm", "label": "The root names the JVM library plugin", "def": "yes", "options": [["yes", "yes"], ["no", "no"]]},
+            {
+              "id": "also",
+              "label": "It also names",
+              "def": "none",
+              "options": [
+                ["none", "nothing"],
+                ["pub", "the publishing plugin"],
+                ["both", "that and Dokka"],
+                ["dokka", "Dokka"],
+                ["base", "the base plugin"],
+                ["old", "Kotlin 2.2.0"],
+                ["cat", "the catalog's Kotlin"]
+              ]
+            },
+            {"id": "mod", "label": "The module is", "def": "kotlin", "options": [["kotlin", "Kotlin/JVM"], ["java", "plain Java"]]}
+          ],
+          "names": {"yes": "the JVM library plugin at the root", "no": "no JVM library plugin at the root"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a library", "is configured"]},
+            "K": {"c": 1, "r": 0, "k": "d", "t": ["a Kotlin/JVM", "module?"]},
+            "KR": {"c": 2, "r": 2, "k": "t", "lvl": "REFUSED", "status": "serious", "t": ["the module is", "of another kind"]},
+            "T": {"c": 2, "r": 0, "k": "d", "t": ["a root script the", "tests build?"]},
+            "U": {"c": 3, "r": 2, "k": "t", "status": "neutral", "t": ["not tested", ""]},
+            "J": {"c": 3, "r": 0, "k": "d", "t": ["names the JVM", "library plugin?"]},
+            "P1": {"c": 4, "r": 1, "k": "t", "status": "good", "t": ["the library", "builds"]},
+            "O": {"c": 4, "r": 0, "k": "d", "t": ["nothing, or the", "catalog's Kotlin?"]},
+            "P2": {"c": 5, "r": 1, "k": "t", "status": "good", "t": ["the library", "builds"]},
+            "D": {"c": 5, "r": 0, "k": "d", "t": ["is it Dokka?", ""]},
+            "DR": {"c": 6, "r": 0, "k": "t", "lvl": "REFUSED", "status": "serious", "t": ["it says what", "to name"]},
+            "F": {"c": 6, "r": 1, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["fails, cause", "not named"]}
+          },
+          "edges": [
+            ["IN", "K"],
+            ["K", "KR", "no"],
+            ["K", "T", "yes"],
+            ["T", "U", "no"],
+            ["T", "J", "yes"],
+            ["J", "P1", "yes"],
+            ["J", "O", "no"],
+            ["O", "P2", "yes"],
+            ["O", "D", "no"],
+            ["D", "DR", "yes"],
+            ["D", "F", "no"]
+          ],
+          "paths": [
+            {
+              "id": "yes-none-pub-dokka-base",
+              "when": {"jvm": "yes", "also": ["none", "pub", "dokka", "base"], "mod": "kotlin"},
+              "path": ["IN", "K", "T", "J", "P1"],
+              "outcome": "Both modules compile and make their POM and API reference.",
+              "irrelevant": []
+            },
+            {
+              "id": "java",
+              "when": {"mod": "java"},
+              "path": ["IN", "K", "KR"],
+              "outcome": "The publishing plugin refuses the module: it is not a Kotlin/JVM library. The build has no Kotlin plugin at all, and no missing class is reported.",
+              "irrelevant": ["jvm", "also"]
+            },
+            {
+              "id": "yes-both-kotlin",
+              "when": {"jvm": "yes", "also": "both", "mod": "kotlin"},
+              "path": ["IN", "K", "T", "J", "P1"],
+              "outcome": "Both modules build, and the root's API reference holds the pages of both.",
+              "irrelevant": []
+            },
+            {
+              "id": "yes-old-kotlin",
+              "when": {"jvm": "yes", "also": "old", "mod": "kotlin"},
+              "path": ["IN", "K", "T", "J", "P1"],
+              "outcome": "Both modules build: beside the JVM library plugin, the older Kotlin plugin does no harm.",
+              "irrelevant": []
+            },
+            {
+              "id": "yes-cat-kotlin",
+              "when": {"jvm": "yes", "also": "cat", "mod": "kotlin"},
+              "path": ["IN", "K", "T", "U"],
+              "outcome": "None of the thirteen cases builds this root script, so nothing is claimed for it.",
+              "irrelevant": []
+            },
+            {
+              "id": "no-none-kotlin",
+              "when": {"jvm": "no", "also": "none", "mod": "kotlin"},
+              "path": ["IN", "K", "T", "J", "O", "P2"],
+              "outcome": "Both modules build: the root script need not name a plugin at all.",
+              "irrelevant": []
+            },
+            {
+              "id": "no-pub-base-old-kotlin",
+              "when": {"jvm": "no", "also": ["pub", "base", "old"], "mod": "kotlin"},
+              "path": ["IN", "K", "T", "J", "O", "D", "F"],
+              "outcome": "The build fails in the modules, after the root script ran, and neither of the framework's own messages says why.",
+              "irrelevant": []
+            },
+            {
+              "id": "no-both-kotlin",
+              "when": {"jvm": "no", "also": "both", "mod": "kotlin"},
+              "path": ["IN", "K", "T", "U"],
+              "outcome": "None of the thirteen cases builds this root script, so nothing is claimed for it.",
+              "irrelevant": []
+            },
+            {
+              "id": "no-dokka-kotlin",
+              "when": {"jvm": "no", "also": "dokka", "mod": "kotlin"},
+              "path": ["IN", "K", "T", "J", "O", "D", "DR"],
+              "outcome": "The publishing plugin refuses: Dokka cannot see the module's Kotlin plugin, so the API reference would be empty. The message says to name the framework's plugins beside Dokka.",
+              "irrelevant": []
+            },
+            {
+              "id": "no-cat-kotlin",
+              "when": {"jvm": "no", "also": "cat", "mod": "kotlin"},
+              "path": ["IN", "K", "T", "J", "O", "P2"],
+              "outcome": "Both modules build: the catalog's own Kotlin version at the root is enough.",
+              "irrelevant": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "One acceptance run",
+      "lede": "From the framework's sources to a library built from its files: step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "outer-build", "n": "outer build", "side": "wire"},
+          {"id": "four-modules", "n": "four modules", "side": "server"},
+          {"id": "test-repositories", "n": "test repositories", "side": "server"},
+          {"id": "test-class", "n": "a test class", "side": "consumer"},
+          {"id": "librarysample", "n": "LibrarySample", "side": "client"},
+          {"id": "nested-build", "n": "nested build", "side": "external"}
+        ],
+        "steps": [
+          {
+            "id": "publish-by-task-path",
+            "from": "outer-build",
+            "to": "four-modules",
+            "label": "publish, by task path",
+            "n": "The set's task depends on each module's publication to its test repository; no module reads another's model."
+          },
+          {
+            "id": "empty-then-publish",
+            "from": "four-modules",
+            "to": "test-repositories",
+            "label": "empty, then publish",
+            "n": "The base plugin, the JVM library plugin, the publishing plugin and the catalog, unsigned, with checksums."
+          },
+          {
+            "id": "run-set",
+            "from": "outer-build",
+            "to": "test-class",
+            "label": "run the set",
+            "n": "The test process gets the repository's directory and the build's version."
+          },
+          {
+            "id": "describe-library",
+            "from": "test-class",
+            "to": "librarysample",
+            "label": "describe the library",
+            "n": "A script that applies the two plugins by alias, with a value of its own for every setting."
+          },
+          {
+            "id": "files-sample",
+            "from": "librarysample",
+            "to": "test-class",
+            "label": "files of the sample",
+            "ret": true,
+            "n": "Its settings name the four repositories for the framework's group, then Maven Central, and import the catalog."
+          },
+          {
+            "id": "build-check",
+            "from": "test-class",
+            "to": "nested-build",
+            "label": "build(\"check\", …)",
+            "n": "Before the class's first test; the test's thread waits."
+          },
+          {
+            "id": "catalog-plugins",
+            "from": "nested-build",
+            "to": "test-repositories",
+            "label": "catalog and plugins",
+            "n": "Asked for by their coordinates and ids, as a library would."
+          },
+          {
+            "id": "published-files",
+            "from": "test-repositories",
+            "to": "nested-build",
+            "label": "published files",
+            "ret": true,
+            "n": "The only place the framework comes from: no class path is injected."
+          },
+          {
+            "id": "outcome-output",
+            "from": "nested-build",
+            "to": "test-class",
+            "label": "outcome and output",
+            "ret": true,
+            "n": "An outcome other than the expected one fails the class."
+          },
+          {
+            "id": "read-what-it-wrote",
+            "from": "test-class",
+            "to": "test-class",
+            "label": "read what it wrote",
+            "self": true,
+            "n": "Classes, API dump, POM, module metadata, test report, API reference: each file is read with the test harness."
+          },
+          {
+            "id": "compare-with-its-settings",
+            "from": "test-class",
+            "to": "test-class",
+            "label": "compare with its settings",
+            "self": true,
+            "n": "The library's own values must be there, not the framework's defaults."
+          },
+          {"id": "close-workspace", "from": "test-class", "to": "test-class", "label": "close the workspace", "self": true, "n": "After the class's last test."}
+        ],
+        "phases": [
+          {"id": "publish", "label": "PUBLISH", "from": "publish-by-task-path", "to": "run-set"},
+          {"id": "build-library", "label": "BUILD A LIBRARY", "from": "describe-library", "to": "outcome-output"},
+          {"id": "check", "label": "CHECK", "from": "read-what-it-wrote", "to": "close-workspace"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "What happens before the tests, the builds each class starts, and the rules that keep the proof honest.",
+      "cards": [
+        {
+          "id": "before-tests",
+          "title": "Before the tests",
+          "sub": "each run of a nested-build set",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "empty-four-test-repositories", "text": "empty the four test repositories"},
+                {"id": "publish-four-modules-to-them", "text": "publish the four modules to them"},
+                {"id": "start-set-s-test-process", "text": "start the set's test process"}
+              ]
+            },
+            {
+              "id": "files-are-unsigned-at-every",
+              "kind": "note",
+              "text": "The files are **unsigned at every version**. Each repository is an input of the set, so a change to a published file runs the set again."
+            }
+          ]
+        },
+        {
+          "id": "builds-each-class-starts",
+          "title": "Builds each class starts",
+          "phase": "run",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"id": "tests", "text": "Tests"}, {"id": "builds", "text": "Builds"}],
+              "rows": [
+                {"id": "root-scripts", "cells": ["Root scripts", "13"]},
+                {"id": "library-s-release", "cells": ["A library's release", "7, in two workspaces"]},
+                {"id": "library-s-conventions", "cells": ["A library's conventions", "4"]},
+                {"id": "what-readme-shows", "cells": ["What the README shows", "4"]},
+                {"id": "base-plugin-alone", "cells": ["The base plugin alone", "3"]},
+                {"id": "configuration-cache-isolated-projects", "cells": ["Configuration cache, isolated projects", "3"]},
+                {"id": "library-s-own-convention-plugin", "cells": ["A library's own convention plugin, two classes", "2"]},
+                {"id": "two-framework-versions", "cells": ["Two framework versions", "1"]},
+                {"id": "framework-s-own-files-three", "cells": ["The framework's own files, three classes", "none"]}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "no-plugin-comes-from-class",
+              "kind": "note",
+              "text": "**No plugin comes from a class path.** Each build that applies the framework takes it from file repositories, and its group from nowhere else."
+            },
+            {
+              "id": "no-test-writes-version-out",
+              "kind": "note",
+              "text": "**No test writes the version out.** The build's own version reaches the tests as a system property."
+            },
+            {
+              "id": "failing-case-is-tied-to",
+              "kind": "note",
+              "text": "**A failing case is tied to its cause.** For the four root scripts that fail in the modules, a file shows that the root script ran, so its plugins had resolved."
+            }
+          ]
+        },
+        {
+          "id": "after-class",
+          "title": "After a class",
+          "phase": "stop",
+          "body": [
+            {
+              "id": "its-workspaces-are-closed-deleted",
+              "kind": "note",
+              "text": "**Its workspaces are closed** and deleted, as far as the system lets it; `clean` removes what stays."
+            },
+            {
+              "id": "test-repositories-stay-under-each",
+              "kind": "note",
+              "text": "**The test repositories stay** under each module's `build/test-repo` until the next publication empties them."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-publish", "mark": {"phase": "start"}, "text": "start · publish"},
+        {"id": "run-builds-their-rules", "mark": {"phase": "run"}, "text": "run · the builds and their rules"},
+        {"id": "stop-clean-up", "mark": {"phase": "stop"}, "text": "stop · clean up"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "build-that-does-not-end",
+              "text": "A build that does not end as expected fails every test of its class: the builds run once, before the class's first test."
+            },
+            {
+              "id": "outside-e2etest-nonfunctionaltest-support-code",
+              "text": "Outside `e2eTest` and `nonfunctionalTest` the support code throws `IllegalStateException` and names the missing property."
+            },
+            {
+              "id": "tests-retry-nothing-repository-that",
+              "text": "The tests retry nothing: a repository that refuses a sample build's download fails the class."
+            },
+            {"id": "set-ends-after-30-minutes", "text": "A set ends after 30 minutes."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "none-nothing-depends-on-module", "text": "None: nothing depends on the module {badge|no tier: unpublished}"},
+            {
+              "id": "new-module-framework-s-line",
+              "text": "A new module of the framework's line joins two lists of four names: the build script's and `AcceptanceRepositories.MODULES`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "14 classes",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"id": "e2e", "name": "e2e", "count": 11, "text": "11"},
+            {"id": "gating", "name": "gating", "count": 2, "text": "2"},
+            {"id": "nonfunctional", "name": "nonfunctional", "count": 1, "text": "1"}
+          ]
+        },
+        {
+          "id": "packages-com-spartanlabs-testing-set",
+          "kind": "text",
+          "text": "Packages `com.spartanlabs.testing.<set>.build.acceptance`. Only the gating set is on `check`; run the others with `./gradlew :acceptance-tests:e2eTest` and `:nonfunctionalTest`. Report: `build/reports/tests/<task>/index.html`."
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "unpublished-unversioned-it-may-change", "text": "Unpublished and unversioned: it may change with any commit."},
+            {"id": "it-tests-framework-at-build", "text": "It tests the framework at the build's own version, `1.0.0` today."},
+            {"id": "readme-has-to-name-framework", "text": "The README has to name the framework at that version, or its test fails."},
+            {"id": "compiled-for-java-17-at", "text": "Compiled for Java 17 at Kotlin API version 2.4, as the harness is."},
+            {
+              "id": "gap-files-do-not-show",
+              "text": "{gap|Gap: the files the tests read do not show the framework's own signatures or that Maven Central accepts it; the release of `1.0.0` on 2026-12-24 showed both.}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "confined-each-class-builds-its", "text": "Confined: each class builds its own workspaces, on the test's thread."},
+            {
+              "id": "safe-to-share-acceptancerepositories-has",
+              "text": "Safe to share: `AcceptanceRepositories` has no state, and `FrameworkFilesFixture` is immutable."
+            },
+            {"id": "two-nested-build-tasks-take", "text": "The two nested-build tasks take the build's one lock, so no two sets run nested builds at once."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "workspaces-each-class-closes-its", "text": "Workspaces: each class closes its own when its tests end."},
+            {"id": "nested-daemons-are-testkit-s", "text": "The nested daemons are TestKit's: they end by themselves."},
+            {
+              "id": "shared-gradle-home-stays-filling",
+              "text": "The shared Gradle home stays. Filling it, every nested-build set of the repository together takes about half an hour on a fast connection, and 1.5 GB."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "nothing-for-consumer-no-artifact", "text": "Nothing for a consumer: no artifact is published."},
+            {
+              "id": "its-own-tests-see-test",
+              "text": "Its own tests see the test harness and what that brings, TestKit and Gradle's API; no module of the framework is on their class path."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-23",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 12,
+                "total": 12,
+                "units": [
+                  {"name": "The repository's own build", "state": "done"},
+                  {"name": "The TestKit harness", "state": "done"},
+                  {"name": "Continuous integration", "state": "done"},
+                  {"name": "The base plugin", "state": "done"},
+                  {"name": "The JVM library plugin", "state": "done"},
+                  {"name": "The publishing plugin: publication and API documentation", "state": "done"},
+                  {"name": "The published-output checks", "state": "done"},
+                  {"name": "The published version catalog", "state": "done"},
+                  {"name": "The markers module", "state": "done"},
+                  {"name": "The acceptance tests", "state": "done"},
+                  {"name": "The project site", "state": "done"},
+                  {"name": "The first release", "state": "done"}
+                ]
+              },
+              "badges": [{"id": "closed", "text": "closed"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartanlabsbuildframework-12",
+                      "issue": 12,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The acceptance tests",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-14",
+                      "issue": 14,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The first release",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    }
+                  ]
+                },
+                {"id": "10-more-its-issues-touch", "kind": "text", "text": "10 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "2 open · 2026-12-24",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-23",
+              "issue": 23,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "test-harness and acceptance-tests built by the latest release",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-46",
+              "issue": 46,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "readme-testing-what-module-proves",
+              "text": "[README, Testing](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md#testing) — what the module proves and how long its sets take"
+            },
+            {
+              "id": "contributing-how-nested-build-sets",
+              "text": "[CONTRIBUTING](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/CONTRIBUTING.md) — how the nested-build sets are run and what they need"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {
+              "id": "plans-that-shaped-system-1",
+              "text": "Plans that shaped the system: [#1](issue:1) — [its architecture](file:docs/plans/1-jvm-build-framework/architecture.md)"
+            },
+            {
+              "id": "12-acceptance-tests-issue-board",
+              "text": "[#12](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12) [The acceptance tests](board:12) — the issue board that built the module; [as built](file:docs/plans/1-jvm-build-framework/12-acceptance-tests/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/12-acceptance-tests/consequences.md)"
+            },
+            {
+              "id": "34-library-s-own-convention",
+              "text": "[#34](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/34) [A library's own convention plugin cannot compile spartanBuild with the JVM library plugin alone](board:34) — the issue board that added the convention on the JVM library plugin's marker alone and held the scope of `build-base`; [as built](file:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/final-implementation.md)"
+            },
+            {
+              "id": "14-first-release-issue-board",
+              "text": "[#14](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14) [The first release](board:14) — the issue board that added the test that builds what the README shows; [as built](file:docs/plans/1-jvm-build-framework/14-first-release/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/14-first-release/consequences.md)"
+            },
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
+    "source": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/acceptance-tests/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-jvm-build-framework",
+      "12": "at:docs/plans/1-jvm-build-framework/12-acceptance-tests",
+      "14": "at:docs/plans/1-jvm-build-framework/14-first-release",
+      "34": "at:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope"
+    }
+  }
+}

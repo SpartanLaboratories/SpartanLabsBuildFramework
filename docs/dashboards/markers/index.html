@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="template" content="templates/state/system.html">
-<title>Markers · SpartanLabsBuildFramework</title>
+<title>State board</title>
 <script>/* the theme switch's choice (GUIDANCE.md §1, Themes) and the inspector switch's (§6, "The inspector switch"), applied before the first paint; none chosen: the system setting, the inspector shown */try{var t=localStorage.getItem("dashboards-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("dashboards-inspector")==="hidden")document.documentElement.dataset.inspector="hidden"}catch(e){}</script>
 <style>
 /* Layout: header band → KPI strip → tabbed stage with a sticky side inspector → guarantee cards → Context cards → provenance footer.
@@ -689,53 +689,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 </head>
 <body>
 <div class="page">
-<header>
-  <div class="crumbs"><a href="../index.html">SpartanLabsBuildFramework</a> › markers</div>
-  <h1>Markers</h1>
-  <p class="function">Gives every library of the organization one @SupportedExtension, the annotation that marks a seam of the Supported Extension tier, on a version line of its own and readable from Java 11 and Kotlin 2.2.0 on.</p>
-  <div class="chips">
-    <span class="chip" id="chip-version" hidden></span>
-    <span class="chip"><span class="ck">platform</span> <b>Kotlin Multiplatform · JVM</b></span>
-    <span class="chip"><span class="ck">coordinates</span> <b>io.github.spartanlaboratories:markers-core</b></span>
-    <span class="chip"><span class="ck">floors</span> <b>Java 11 · Kotlin 2.2.0</b></span>
-    <span class="chip"><span class="ck">release</span> <b>none yet</b></span>
-    <span class="chip"><span class="ck">visibility</span> <b>internal · org</b></span>
-    <span class="chip" id="chip-asis" hidden></span>
-    <span class="chip" id="chip-written" hidden></span>
-    <span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>
-  </div>
-</header>
+<template data-content="header"></template>
+<template data-content="figures"></template>
 
-<section class="kpis" aria-label="Key figures">
-  <div class="kpi-tile"><div class="l">Source</div><div class="v">1 file</div><div class="s">20 lines · one package</div></div>
-  <div class="kpi-tile"><div class="l">Types</div><div class="v">1 public</div><div class="s">0 internal</div></div>
-  <div class="kpi-tile"><div class="l">Threads</div><div class="v">none</div><div class="s">an annotation runs nothing</div></div>
-  <div class="kpi-tile"><div class="l">Publications</div><div class="v">2</div><div class="s">markers-core · markers-core-jvm</div></div>
-  <div class="kpi-tile"><div class="l">Tests</div><div class="v">5 classes</div><div class="s">across 3 test sets</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">2</div><div class="s">2 untyped</div></div>
-</section>
-
-<div class="tabs" role="tablist" aria-label="Views">
-  <button class="tab" role="tab" id="t-structure" aria-controls="p-structure" aria-selected="true">Structure</button>
-  <button class="tab model" role="tab" id="t-c4" aria-controls="p-c4" aria-selected="false">C4 model</button>
-  <button class="tab" role="tab" id="t-threads" aria-controls="p-threads" aria-selected="false">Threads</button>
-  <button class="tab" role="tab" id="t-datagrams" aria-controls="p-datagrams" aria-selected="false">Decision path</button>
-  <button class="tab" role="tab" id="t-reliable" aria-controls="p-reliable" aria-selected="false">Sequence</button>
-  <button class="tab" role="tab" id="t-lifecycles" aria-controls="p-lifecycles" aria-selected="false">Lifecycles</button>
-</div>
+<div class="tabs" role="tablist" aria-label="Views"><template data-content="tabs"></template></div>
 
 <div class="stage">
 <div>
   <section class="view" role="tabpanel" id="p-structure" aria-labelledby="t-structure">
-    <h2>Component map</h2>
-    <p class="lede">Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.</p>
-    <svg id="svg-structure" viewBox="0 0 1000 612" role="img" aria-label="Component map of markers"></svg>
-    <div class="legend"><span><i class="pub srv"></i>public · the shared sources</span><span><i class="pub cli"></i>public · the publications</span><span><i class="wir"></i>internal · the proofs</span><span><i class="std"></i>standalone, outside the stack</span><span><i class="pln"></i>planned, not built</span></div>
+    <template data-content="structure-head"></template>
+    <template data-content="structure-map"></template>
+    <template data-content="structure-legend"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-c4" aria-labelledby="t-c4" hidden>
     <h2>C4 model <small style="font:11px var(--mono);color:var(--muted);font-weight:400">rendered from workspace.dsl at load</small></h2>
-    <p class="lede">Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.</p>
+    <template data-content="c4-lede"></template>
     <div class="c4wrap">
       <nav class="ladder" id="c4-ladder" aria-label="C4 levels"></nav>
       <div class="c4main">
@@ -748,66 +717,41 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   </section>
 
   <section class="view" role="tabpanel" id="p-threads" aria-labelledby="t-threads" hidden>
-    <h2>Thread inventory</h2>
-    <p class="lede">The markers have no thread: an annotation runs nothing. What is listed runs when the module is built.</p>
-    <div class="threads">
-      <div class="tside"><h3>The shared sources</h3>
-        <div class="thread server" data-t="consumer" tabindex="0" role="button"><span class="n">consumer</span><span class="pill cond">never</span><span class="r">no code of the markers runs in a consumer</span></div>
-      </div>
-      <div class="tside"><h3>The proofs, in this repository's build</h3>
-        <div class="thread wire" data-t="task-worker" tabindex="0" role="button"><span class="n">task worker</span><span class="pill lazy">lazy</span><span class="r">the compile tasks, for the JVM and JavaScript</span></div>
-        <div class="thread wire" data-t="nested-build" tabindex="0" role="button"><span class="n">nested build</span><span class="pill cond">if e2eTest</span><span class="r">the two consumers of the proof</span></div>
-      </div>
-    </div>
-    <div class="legend"><span><i class="bs"></i>the shared sources</span><span><i class="bc"></i>the publications</span><span><i class="bw"></i>the proofs</span><span><span class="pill eager">eager</span>created at start-up</span><span><span class="pill lazy">lazy</span>created on first use</span><span><span class="pill cond">if …</span>only under a condition</span><span><span class="pill planned">planned</span>planned, not built</span></div>
+    <template data-content="threads-head"></template>
+    <template data-content="threads-groups"></template>
+    <template data-content="threads-legend"></template>
+    <template data-content="threads-after"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-datagrams" aria-labelledby="t-datagrams" hidden>
-    <h2>How a build finds the class</h2>
-    <p class="lede">Pick how the consumer reads a dependency, its Kotlin compiler and its Java.</p>
+    <template data-content="datagrams-head"></template>
     <div class="ctl" id="flow-ctl"></div>
     <p class="outcome" id="outcome"></p>
-    <svg id="svg-flow" viewBox="0 0 980 580" role="img" aria-label="Decision path"></svg>
+    <template data-content="datagrams-path"></template>
     <!-- generated from the flow on screen: its shapes, the status its ends take (each status colour with its glyph and its level's word), lit and faded, planned -->
     <div class="legend" id="flow-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-reliable" aria-labelledby="t-reliable" hidden>
-    <h2>The consumer proof</h2>
-    <p class="lede">How the end-to-end test shows that both ways of resolving work: step through it, or click any message.</p>
+    <template data-content="reliable-head"></template>
     <div class="ctl">
       <button class="btn" id="seq-prev">‹ prev</button>
       <button class="btn" id="seq-next">next ›</button>
       <button class="btn" id="seq-play" aria-pressed="false">play</button>
       <span id="seq-pos" style="font:12px var(--mono);color:var(--muted)"></span>
     </div>
-    <svg id="svg-seq" viewBox="0 0 1000 600" role="img" aria-label="Sequence diagram"></svg>
+    <template data-content="reliable-steps"></template>
     <!-- generated: the lifeline owners present (their side's hue, as on Structure and Threads), the line encodings, planned -->
     <div class="legend" id="seq-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-lifecycles" aria-labelledby="t-lifecycles" hidden>
-    <h2>Lifecycles and invariants</h2>
-    <p class="lede">How the publications are made, what they promise, and which check guards each promise.</p>
-    <div class="lgrid">
-      <div class="card ph1"><h3>How a publication is made</h3>
-        <ol class="steps"><li>the version of the markers' line</li><li>Java 11 classes at Kotlin 2.3</li><li>the API dump compared</li><li>POMs and module metadata</li><li>the root POM made to depend on the JVM artifact</li></ol></div>
-      <div class="card ph2"><h3>What is promised, and what checks it</h3>
-        <table class="tbl"><thead><tr><th>Promise</th><th>Checked by</th></tr></thead><tbody>
-          <tr><td>name, package, binary shape</td><td>the API dump, on <code>check</code></td></tr>
-          <tr><td>targets, retention</td><td>the component set, on <code>check</code></td></tr>
-          <tr><td>coordinates and the root's one dependency</td><td>the gating set, on <code>check</code></td></tr>
-          <tr><td>Java 11 classes, read by Kotlin 2.2.0</td><td>the end-to-end set, off <code>check</code></td></tr>
-          <tr><td>the files Maven Central asks for</td><td>the end-to-end set, off <code>check</code></td></tr>
-          <tr><td>no JVM-only API in the shared sources</td><td><code>markers-core-commoncheck</code>, on its own <code>check</code></td></tr>
-        </tbody></table></div>
-      <div class="card ph2"><h3>Rules</h3>
-        <div class="callout"><b>A floor moves only in a major release</b> of the markers' line: the Java release, or the oldest Kotlin compiler that reads the classes.</div>
-        <div class="callout"><b>The annotation is in the class file and not at run time:</b> its retention is binary, so reflection cannot read it.</div>
-        <div class="callout"><b>Its line is its own.</b> <code>markersVersion</code> and the module's own changelog move apart from the framework's.</div></div>
-    </div>
-    <div class="legend"><span><i class="ph1"></i>start · creation</span><span><i class="ph2"></i>run · steady state and its rules</span><span><i class="ph3"></i>stop · teardown</span><span><i class="pln"></i>planned, not built</span></div>
+    <template data-content="lifecycles-head"></template>
+    <template data-content="lifecycles-cards"></template>
+    <template data-content="lifecycles-legend"></template>
   </section>
+
+<template data-content="own-tabs"></template>
 </div>
 
 <aside class="inspector" id="inspector" aria-live="polite">
@@ -818,60 +762,750 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 
 <section class="guarantees" aria-label="Guarantees">
   <h2>Guarantees</h2>
-  <div class="guarantee-cards">
-    <div class="guarantee-card"><h3>Failure model</h3>
-      <ul><li>Nothing can fail at run time: the annotation has no code.</li><li>A consumer below a floor fails when it compiles: a Kotlin compiler older than 2.2.0 cannot read the class metadata, and a build for a Java older than 11 finds no variant.</li></ul></div>
-    <div class="guarantee-card"><h3>Extension points</h3>
-      <ul><li><code>@SupportedExtension</code>: put it on a class, a function, a property, a constructor or a type alias <span class="badge">Stable Core</span></li><li>Nothing here is to be implemented or subclassed.</li></ul></div>
-    <div class="guarantee-card"><h3>Test sets <small>5 classes</small></h3>
-      <div class="bars" role="table" aria-label="Test classes per test set">
-        <span class="lbl">gating</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">2</span>
-        <span class="lbl">component</span><span class="trk"><span class="fil" style="width:50%"></span></span><span class="val">1</span>
-        <span class="lbl">e2e</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">2</span>
-      </div>
-      <p>Packages <code>com.spartanlabs.testing.&lt;set&gt;.annotation</code>; run one set with <code>./gradlew :markers-core:gatingTest</code>. The e2e set publishes to a local test repository first and is not on <code>check</code>. Report: <code>build/reports/tests/index.html</code>.</p></div>
-    <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
-      <ul><li>Version <code>1.0.0</code>, the markers' own line; nothing is released yet.</li><li>Name, package, targets, retention and coordinates are Stable Core: a change to one is a major release.</li><li>Checked on <code>check</code>: <code>api/markers-core.api</code>.</li><li>Floors: Java 11, and a Kotlin 2.2.0 compiler.</li></ul></div>
-    <div class="guarantee-card"><h3>Thread safety</h3>
-      <ul><li>Nothing to share: the annotation holds no state.</li></ul></div>
-    <div class="guarantee-card"><h3>Resources to close</h3>
-      <ul><li>Nothing to close.</li></ul></div>
-    <div class="guarantee-card"><h3>On your classpath</h3>
-      <ul><li><code>org.jetbrains.kotlin:kotlin-stdlib:2.3.0</code>, the one dependency; a consumer's newer one wins.</li><li>A library declares <code>markers-core</code> as <code>api</code>, because the annotation is on its own public API.</li><li>Consumed by libraries of this organization only; none can resolve it before the first release.</li></ul></div>
-  </div>
+  <div class="guarantee-cards"><template data-content="guarantees"></template></div>
 </section>
 
 <section class="context">
   <h2>Context</h2>
-  <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-23</small></h3>
-      <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue</small> <span class="chainprog" data-landed="11" data-total="12"><span data-unit="done">The repository's own build</span><span data-unit="done">The TestKit harness</span><span data-unit="done">Continuous integration</span><span data-unit="done">The base plugin</span><span data-unit="done">The JVM library plugin</span><span data-unit="done">The publishing plugin: publication and API documentation</span><span data-unit="done">The published-output checks</span><span data-unit="done">The published version catalog</span><span data-unit="done">The markers module</span><span data-unit="done">The acceptance tests</span><span data-unit="done">The project site</span><span data-unit="current">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
-          <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/11" target="_blank" rel="noopener">#11</a><span><a data-board="11">The markers module</a></span><span class="tags"><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14" target="_blank" rel="noopener">#14</a><span><a data-board="14">The first release</a></span><span class="tags"><span class="badge">open</span></span></li>
-          </ul>
-          <p class="more">10 more of its issues touch other systems.</p></li>
-      </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>1 open · 2026-12-23</small></h3>
-      <ul class="issues">
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/20" target="_blank" rel="noopener">#20</a><span><a data-board="20">JavaScript and Wasm targets for the markers</a></span><span class="tags"><span class="badge">open</span></span></li>
-      </ul></div>
-    <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs">
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md#the-markers" target="_blank" rel="noopener">README, The markers</a> — how a library depends on them and what they promise</li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/markers-core/CHANGELOG.md" target="_blank" rel="noopener">the markers' changelog</a> — their own version line</li>
-        <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
-        <li>Plans that shaped the system: <a data-issue="1">#1</a> — <a href="../../plans/1-jvm-build-framework/architecture.md">its architecture</a></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/11" target="_blank" rel="noopener">#11</a> <a data-board="11">The markers module</a> — the issue board that built both modules; <a href="../../plans/1-jvm-build-framework/11-markers/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/11-markers/consequences.md">its consequences and known gaps</a></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14" target="_blank" rel="noopener">#14</a> <a data-board="14">The first release</a> — the issue board that took the markers' line to <code>1.0.0</code> and added the test of the published files; <a href="../../plans/1-jvm-build-framework/14-first-release/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/14-first-release/consequences.md">its consequences and known gaps</a></li>
-        <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
-      </ul></div>
-  </div>
+  <div class="cards"><template data-content="context"></template></div>
 </section>
 
-<footer>Corresponds to <code>workspace.dsl</code>. Code is authoritative on any conflict.</footer>
+<footer><template data-content="footer"></template></footer>
 </div>
+
+<!-- The board's content: a verbatim copy of content.json beside the board (scripts/embed.js content.json index.html content), from which
+     everything the page says that its other blocks do not hold is drawn (system/RULES.md §2, "The content of a board, as data"). -->
+<script type="application/json" id="content">
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "markers",
+  "header": {
+    "trail": "[SpartanLabsBuildFramework](at:docs/dashboards) › markers",
+    "name": "Markers",
+    "function": "Gives every library of the organization one @SupportedExtension, the annotation that marks a seam of the Supported Extension tier, on a version line of its own and readable from Java 11 and Kotlin 2.2.0 on.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Kotlin Multiplatform · JVM**"},
+      {"id": "coordinates", "label": "coordinates", "value": "**io.github.spartanlaboratories:markers-core**"},
+      {"id": "floors", "label": "floors", "value": "**Java 11 · Kotlin 2.2.0**"},
+      {"id": "release", "label": "release", "value": "**1.0.0 · 2026-12-24**"},
+      {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "1 file", "note": "20 lines · one package"},
+    {"id": "types", "label": "Types", "value": "1 public", "note": "0 internal"},
+    {"id": "threads", "label": "Threads", "value": "none", "note": "an annotation runs nothing"},
+    {"id": "publications", "label": "Publications", "value": "2", "note": "markers-core · markers-core-jvm"},
+    {"id": "tests", "label": "Tests", "value": "5 classes", "note": "across 3 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "1 untyped"}
+  ],
+  "sides": {"server": "the shared sources", "client": "the publications", "wire": "the proofs", "consumer": "a library's consumer", "external": "the test repository"},
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of markers",
+      "map": {
+        "h": 380,
+        "lanes": [
+          {"id": "one-shared-source", "text": "ONE SHARED SOURCE", "at": {"x": 40, "y": 34}, "align": "start"},
+          {"id": "two-publications", "text": "TWO PUBLICATIONS", "at": {"x": 370, "y": 34}, "align": "start"},
+          {"id": "three-proofs", "text": "THREE PROOFS", "at": {"x": 700, "y": 34}, "align": "start"}
+        ],
+        "notes": [
+          {
+            "id": "one-target-today-jvm-generaltools",
+            "at": {"x": 44, "y": 196},
+            "lines": ["One target today, the JVM. GeneralTools keeps", "its own copy of the annotation, because it uses", "it in shared code."]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "annotation",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 46,
+            "w": 290,
+            "h": 120,
+            "t": "@SupportedExtension",
+            "s": ["com.spartanlabs.annotation", "on a class, function, property,", "constructor or type alias", "binary retention · documented · no opt-in"],
+            "d": {
+              "role": "Marks an extension point for a likely but non-core need, which consumers may implement or call. A declaration that carries it changes incompatibly only in a major release, as Stable Core does.",
+              "vis": "public · annotation class",
+              "files": ["markers-core/src/commonMain/kotlin/com/spartanlabs/annotation/SupportedExtension.kt", "markers-core/api/markers-core.api"]
+            }
+          },
+          {
+            "id": "root",
+            "side": "client",
+            "vis": "pub",
+            "x": 370,
+            "y": 46,
+            "w": 290,
+            "h": 100,
+            "t": "markers-core",
+            "s": ["what a library depends on", "module metadata: go to the JVM variants", "POM: one dependency, the JVM artifact", "no classes a JVM build reads"],
+            "d": {
+              "role": "The root publication of the multiplatform library. A Gradle build follows its metadata. A build that reads only POMs follows the one dependency the repository's publication convention writes there; Kotlin alone would write none.",
+              "vis": "public · Maven publication",
+              "files": ["markers-core/build.gradle.kts"],
+              "threads": ["task-worker"]
+            }
+          },
+          {
+            "id": "jvm",
+            "side": "client",
+            "vis": "pub",
+            "x": 370,
+            "y": 176,
+            "w": 290,
+            "h": 100,
+            "t": "markers-core-jvm",
+            "s": ["the classes: Java 11, class file 55", "Kotlin language and API version 2.3", "org.gradle.jvm.version = 11", "depends on kotlin-stdlib 2.3.0"],
+            "d": {
+              "role": "What ends up on a class path. Both floors come from the repository build's multiplatform-library convention.",
+              "vis": "public · Maven publication",
+              "files": ["markers-core/build.gradle.kts"],
+              "threads": ["task-worker"]
+            }
+          },
+          {
+            "id": "common",
+            "side": "wire",
+            "vis": "int",
+            "x": 700,
+            "y": 46,
+            "w": 260,
+            "h": 100,
+            "t": "markers-core-commoncheck",
+            "s": ["compiles the same source for JavaScript", "runs nothing, publishes nothing", "fails first if the source is not there"],
+            "d": {
+              "role": "Keeps the shared source free of JVM-only API while the library has the JVM as its one target. It has no source of its own and downloads no JavaScript runtime.",
+              "vis": "unpublished module",
+              "files": ["markers-core-commoncheck/build.gradle.kts"],
+              "threads": ["task-worker"]
+            }
+          },
+          {
+            "id": "consumers",
+            "side": "wire",
+            "vis": "int",
+            "x": 700,
+            "y": 176,
+            "w": 260,
+            "h": 100,
+            "t": "The consumer proof",
+            "s": ["publishes to build/test-repo, then", "builds two Kotlin 2.2.0 modules:", "one reads the metadata,", "one only the POMs"],
+            "d": {
+              "role": "One nested build with every warning an error. Each consumer has to resolve one jar of markers-core-jvm and the standard library 2.3.0 and no other, and its own class has to name the annotation.",
+              "vis": "end-to-end test",
+              "files": [
+                "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/e2e/annotation/MarkersConsumersEndToEndTest.kt",
+                "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/support/annotation/MarkersConsumers.kt"
+              ],
+              "threads": ["nested-build"]
+            }
+          },
+          {
+            "id": "files",
+            "side": "wire",
+            "vis": "int",
+            "x": 700,
+            "y": 290,
+            "w": 260,
+            "h": 74,
+            "t": "The files' proof",
+            "s": ["eleven files, each with its checksums;", "sources, API pages, and the POM", "entries Maven Central asks for"],
+            "d": {
+              "role": "Reads what both publications wrote to build/test-repo, file by file, and starts no build. The JVM sources jar holds the shared source and the root one only its manifest; both javadoc jars hold the annotation's page.",
+              "vis": "end-to-end test",
+              "files": ["markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/e2e/annotation/MarkersFilesEndToEndTest.kt"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "public-shared-sources", "mark": {"side": "server", "visibility": "public"}, "text": "public · the shared sources"},
+        {"id": "public-publications", "mark": {"side": "client", "visibility": "public"}, "text": "public · the publications"},
+        {"id": "internal-proofs", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · the proofs"},
+        {"id": "standalone-outside-stack", "mark": {"shape": "standalone"}, "text": "standalone, outside the stack"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "annotation": "repo.mk.annotation",
+        "root": "repo.mk.root",
+        "jvm": "repo.mk.jvm",
+        "common": "repo.mk.common",
+        "consumers": "repo.mk.consumers",
+        "files": "repo.mk.files"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "The markers have no thread: an annotation runs nothing. What is listed runs when the module is built.",
+      "groups": [
+        {"id": "shared-sources", "title": "The shared sources", "threads": ["consumer"]},
+        {"id": "proofs-in-this-repository-s", "title": "The proofs, in this repository's build", "threads": ["task-worker", "nested-build"]}
+      ],
+      "threads": [
+        {
+          "name": "consumer",
+          "side": "server",
+          "kind": "none",
+          "daemon": false,
+          "created": "never: an annotation starts nothing and has no code to run",
+          "runs": "nothing. The compiler reads the class, and nothing loads it at run time unless other code asks for it.",
+          "sends": [],
+          "note": "",
+          "start": {"kind": "cond", "word": "never"},
+          "short": "no code of the markers runs in a consumer"
+        },
+        {
+          "name": "task-worker",
+          "side": "wire",
+          "kind": "Gradle's task workers",
+          "daemon": false,
+          "created": "by Gradle, when a scheduled task has to run",
+          "runs": "the compilation for the JVM, the one for JavaScript, the API dump, the POMs and the metadata.",
+          "sends": ["the publications, to a repository"],
+          "note": "",
+          "start": {"kind": "lazy", "word": "lazy"},
+          "short": "the compile tasks, for the JVM and JavaScript",
+          "shown": "task worker"
+        },
+        {
+          "name": "nested-build",
+          "side": "wire",
+          "kind": "process",
+          "daemon": false,
+          "created": "by the end-to-end test, through the test harness",
+          "runs": "one Gradle build of the two consumer modules, against the files published to build/test-repo.",
+          "sends": [],
+          "note": "It takes its turn with every other nested build of the repository.",
+          "start": {"kind": "cond", "word": "if e2eTest"},
+          "short": "the two consumers of the proof",
+          "shown": "nested build"
+        }
+      ],
+      "legend": [
+        {"id": "shared-sources", "mark": {"thread": "server"}, "text": "the shared sources"},
+        {"id": "publications", "mark": {"thread": "client"}, "text": "the publications"},
+        {"id": "proofs", "mark": {"thread": "wire"}, "text": "the proofs"},
+        {"id": "created-at-start-up", "mark": {"start": "eager", "word": "eager"}, "text": "created at start-up"},
+        {"id": "created-on-first-use", "mark": {"start": "lazy", "word": "lazy"}, "text": "created on first use"},
+        {"id": "only-under-condition", "mark": {"start": "cond", "word": "if …"}, "text": "only under a condition"},
+        {"id": "planned-not-built", "mark": {"start": "planned", "word": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "How a build finds the class",
+      "lede": "Pick how the consumer reads a dependency, its Kotlin compiler and its Java.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "resolve",
+          "label": "resolve",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "in the consumer's own build",
+          "controls": [
+            {"id": "reads", "label": "The consumer reads", "def": "meta", "options": [["meta", "Gradle's module metadata"], ["pom", "POMs alone"]]},
+            {"id": "java", "label": "Its Java", "def": "11", "options": [["8", "8"], ["11", "11 or newer"]]},
+            {"id": "kotlin", "label": "Its Kotlin compiler", "def": "22", "options": [["21", "2.1"], ["22", "2.2.0 or newer"], ["none", "none: Java only"]]}
+          ],
+          "names": {"meta": "a Gradle build", "pom": "a Maven build, or one that reads only POMs"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["depends on", "markers-core"]},
+            "Q": {"c": 1, "r": 0, "k": "d", "t": ["module metadata", "read?"]},
+            "J": {"c": 2, "r": 0, "k": "d", "t": ["Java 11", "or newer?"]},
+            "X": {"c": 3, "r": 1, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["no variant", "for Java 8"]},
+            "P": {"c": 2, "r": 2, "k": "p", "t": ["the root POM's", "one dependency"]},
+            "A": {"c": 3, "r": 0, "k": "p", "t": ["markers-core-jvm,", "kotlin-stdlib 2.3.0"]},
+            "JP": {"c": 3, "r": 2, "k": "d", "t": ["Java 11", "or newer?"]},
+            "XP": {"c": 4, "r": 3, "k": "t", "lvl": "FAILS", "status": "serious", "t": ["resolves, but the", "class is too new"]},
+            "K": {"c": 4, "r": 0, "k": "d", "t": ["Kotlin 2.2.0 or", "newer, or none?"]},
+            "F": {"c": 5, "r": 1, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["metadata the", "compiler can't read"]},
+            "OK": {"c": 5, "r": 0, "k": "t", "status": "good", "t": ["compiles", "against it"]}
+          },
+          "edges": [
+            ["IN", "Q"],
+            ["Q", "J", "yes"],
+            ["Q", "P", "no"],
+            ["J", "X", "no"],
+            ["J", "A", "yes"],
+            ["P", "JP"],
+            ["JP", "XP", "no"],
+            ["JP", "K", "yes"],
+            ["A", "K"],
+            ["K", "F", "no"],
+            ["K", "OK", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "meta-8",
+              "when": {"reads": "meta", "java": "8"},
+              "path": ["IN", "Q", "J", "X"],
+              "outcome": "The variants declare Java 11, so Gradle refuses the dependency when it resolves it.",
+              "irrelevant": ["kotlin"]
+            },
+            {
+              "id": "meta-11-21",
+              "when": {"reads": "meta", "java": "11", "kotlin": "21"},
+              "path": ["IN", "Q", "J", "A", "K", "F"],
+              "outcome": "The class metadata is of version 2.3, which a Kotlin 2.2.0 compiler still reads and an older one does not.",
+              "irrelevant": []
+            },
+            {
+              "id": "meta-11-22-none",
+              "when": {"reads": "meta", "java": "11", "kotlin": ["22", "none"]},
+              "path": ["IN", "Q", "J", "A", "K", "OK"],
+              "outcome": "The metadata sends the build to markers-core-jvm.",
+              "irrelevant": []
+            },
+            {
+              "id": "pom-8",
+              "when": {"reads": "pom", "java": "8"},
+              "path": ["IN", "Q", "P", "JP", "XP"],
+              "outcome": "A POM says nothing of the Java release, so the build resolves, and a Java 8 compiler cannot read the class.",
+              "irrelevant": ["kotlin"]
+            },
+            {
+              "id": "pom-11-21",
+              "when": {"reads": "pom", "java": "11", "kotlin": "21"},
+              "path": ["IN", "Q", "P", "JP", "K", "F"],
+              "outcome": "The class metadata is of version 2.3, which a Kotlin 2.2.0 compiler still reads and an older one does not.",
+              "irrelevant": []
+            },
+            {
+              "id": "pom-11-22-none",
+              "when": {"reads": "pom", "java": "11", "kotlin": ["22", "none"]},
+              "path": ["IN", "Q", "P", "JP", "K", "OK"],
+              "outcome": "The root POM's one dependency brings markers-core-jvm.",
+              "irrelevant": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "The consumer proof",
+      "lede": "How the end-to-end test shows that both ways of resolving work: step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "e2etest", "n": "e2eTest", "side": "wire"},
+          {"id": "markers-core", "n": "markers-core", "side": "client"},
+          {"id": "build-test-repo", "n": "build/test-repo", "side": "external"},
+          {"id": "test-harness", "n": "test harness", "side": "wire"},
+          {"id": "by-metadata", "n": "by metadata", "side": "consumer"},
+          {"id": "by-pom-alone", "n": "by POM alone", "side": "consumer"}
+        ],
+        "steps": [
+          {
+            "id": "publish-first",
+            "from": "e2etest",
+            "to": "markers-core",
+            "label": "publish first",
+            "n": "The task depends on the publication, so the proof reads what this build makes."
+          },
+          {
+            "id": "both-publications",
+            "from": "markers-core",
+            "to": "build-test-repo",
+            "label": "both publications",
+            "n": "Into an emptied directory, unsigned."
+          },
+          {
+            "id": "one-sample-two-modules",
+            "from": "e2etest",
+            "to": "test-harness",
+            "label": "one sample, two modules",
+            "n": "Written into a workspace of its own and run as one nested build, for Java 11 with every warning an error."
+          },
+          {
+            "id": "markers-core-module",
+            "from": "by-metadata",
+            "to": "build-test-repo",
+            "label": "markers-core.module",
+            "n": "The first consumer resolves the variant jvmApiElements-published of markers-core-jvm."
+          },
+          {
+            "id": "markers-core-pom",
+            "from": "by-pom-alone",
+            "to": "build-test-repo",
+            "label": "markers-core.pom",
+            "n": "The second reads no module metadata and reaches markers-core-jvm through the root POM."
+          },
+          {
+            "id": "both-compiled-by-kotlin-2",
+            "from": "by-pom-alone",
+            "to": "test-harness",
+            "label": "both compiled by Kotlin 2.2.0",
+            "ret": true,
+            "n": "The build succeeding is part of the proof."
+          },
+          {
+            "id": "jars-resolution-reports",
+            "from": "test-harness",
+            "to": "e2etest",
+            "label": "jars and resolution reports",
+            "ret": true,
+            "n": "What each consumer resolved, read back from the files the build wrote."
+          },
+          {
+            "id": "one-jar-one-standard-library",
+            "from": "e2etest",
+            "to": "e2etest",
+            "label": "one jar, one standard library, Java 11 classes",
+            "self": true,
+            "n": "And each consumer's class names the annotation."
+          }
+        ],
+        "phases": [
+          {"id": "publish", "label": "PUBLISH", "from": "publish-first", "to": "both-publications"},
+          {"id": "build", "label": "BUILD", "from": "one-sample-two-modules", "to": "both-compiled-by-kotlin-2"},
+          {"id": "check", "label": "CHECK", "from": "jars-resolution-reports", "to": "one-jar-one-standard-library"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "How the publications are made, what they promise, and which check guards each promise.",
+      "cards": [
+        {
+          "id": "how-publication-is-made",
+          "title": "How a publication is made",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "version-markers-line", "text": "the version of the markers' line"},
+                {"id": "java-11-classes-at-kotlin", "text": "Java 11 classes at Kotlin 2.3"},
+                {"id": "api-dump-compared", "text": "the API dump compared"},
+                {"id": "poms-module-metadata", "text": "POMs and module metadata"},
+                {"id": "root-pom-made-to-depend", "text": "the root POM made to depend on the JVM artifact"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "what-is-promised-what-checks",
+          "title": "What is promised, and what checks it",
+          "phase": "run",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"id": "promise", "text": "Promise"}, {"id": "checked-by", "text": "Checked by"}],
+              "rows": [
+                {"id": "name-package-binary-shape", "cells": ["name, package, binary shape", "the API dump, on `check`"]},
+                {"id": "targets-retention", "cells": ["targets, retention", "the component set, on `check`"]},
+                {"id": "coordinates-root-s-one-dependency", "cells": ["coordinates and the root's one dependency", "the gating set, on `check`"]},
+                {"id": "java-11-classes-read-by", "cells": ["Java 11 classes, read by Kotlin 2.2.0", "the end-to-end set, off `check`"]},
+                {"id": "files-maven-central-asks-for", "cells": ["the files Maven Central asks for", "the end-to-end set, off `check`"]},
+                {"id": "no-jvm-only-api-in", "cells": ["no JVM-only API in the shared sources", "`markers-core-commoncheck`, on its own `check`"]}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "floor-moves-only-in-major",
+              "kind": "note",
+              "text": "**A floor moves only in a major release** of the markers' line: the Java release, or the oldest Kotlin compiler that reads the classes."
+            },
+            {
+              "id": "annotation-is-in-class-file",
+              "kind": "note",
+              "text": "**The annotation is in the class file and not at run time:** its retention is binary, so reflection cannot read it."
+            },
+            {
+              "id": "its-line-is-its-own",
+              "kind": "note",
+              "text": "**Its line is its own.** `markersVersion` and the module's own changelog move apart from the framework's."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"},
+        {"id": "stop-teardown", "mark": {"phase": "stop"}, "text": "stop · teardown"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "nothing-can-fail-at-run", "text": "Nothing can fail at run time: the annotation has no code."},
+            {
+              "id": "consumer-below-floor-fails-when",
+              "text": "A consumer below a floor fails when it compiles: a Kotlin compiler older than 2.2.0 cannot read the class metadata, and a build for a Java older than 11 finds no variant."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "supportedextension-put-it-on-class",
+              "text": "`@SupportedExtension`: put it on a class, a function, a property, a constructor or a type alias {badge|Stable Core}"
+            },
+            {"id": "nothing-here-is-to-be", "text": "Nothing here is to be implemented or subclassed."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "5 classes",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"id": "gating", "name": "gating", "count": 2, "text": "2"},
+            {"id": "component", "name": "component", "count": 1, "text": "1"},
+            {"id": "e2e", "name": "e2e", "count": 2, "text": "2"}
+          ]
+        },
+        {
+          "id": "packages-com-spartanlabs-testing-set",
+          "kind": "text",
+          "text": "Packages `com.spartanlabs.testing.<set>.annotation`; run one set with `./gradlew :markers-core:gatingTest`. The e2e set publishes to a local test repository first and is not on `check`. Report: `build/reports/tests/index.html`."
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "version-1-0-0-markers", "text": "Version `1.0.0`, the markers' own line; released on 2026-12-24."},
+            {
+              "id": "name-package-targets-retention-coordinates",
+              "text": "Name, package, targets, retention and coordinates are Stable Core: a change to one is a major release."
+            },
+            {"id": "checked-on-check-api-markers", "text": "Checked on `check`: `api/markers-core.api`."},
+            {"id": "floors-java-11-kotlin-2", "text": "Floors: Java 11, and a Kotlin 2.2.0 compiler."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-share-annotation-holds", "text": "Nothing to share: the annotation holds no state."}]}]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-close", "text": "Nothing to close."}]}]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "org-jetbrains-kotlin-kotlin-stdlib", "text": "`org.jetbrains.kotlin:kotlin-stdlib:2.3.0`, the one dependency; a consumer's newer one wins."},
+            {"id": "library-declares-markers-core-as", "text": "A library declares `markers-core` as `api`, because the annotation is on its own public API."},
+            {
+              "id": "consumed-by-libraries-this-organization",
+              "text": "Consumed by libraries of this organization only; they can resolve it from Maven Central."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-23",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 12,
+                "total": 12,
+                "units": [
+                  {"name": "The repository's own build", "state": "done"},
+                  {"name": "The TestKit harness", "state": "done"},
+                  {"name": "Continuous integration", "state": "done"},
+                  {"name": "The base plugin", "state": "done"},
+                  {"name": "The JVM library plugin", "state": "done"},
+                  {"name": "The publishing plugin: publication and API documentation", "state": "done"},
+                  {"name": "The published-output checks", "state": "done"},
+                  {"name": "The published version catalog", "state": "done"},
+                  {"name": "The markers module", "state": "done"},
+                  {"name": "The acceptance tests", "state": "done"},
+                  {"name": "The project site", "state": "done"},
+                  {"name": "The first release", "state": "done"}
+                ]
+              },
+              "badges": [{"id": "closed", "text": "closed"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartanlabsbuildframework-11",
+                      "issue": 11,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The markers module",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-14",
+                      "issue": 14,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The first release",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    }
+                  ]
+                },
+                {"id": "10-more-its-issues-touch", "kind": "text", "text": "10 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "1 open · 2026-12-24",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-20",
+              "issue": 20,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "JavaScript and Wasm targets for the markers",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "readme-markers-how-library-depends",
+              "text": "[README, The markers](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md#the-markers) — how a library depends on them and what they promise"
+            },
+            {
+              "id": "markers-changelog-their-own-version",
+              "text": "[the markers' changelog](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/markers-core/CHANGELOG.md) — their own version line"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {
+              "id": "plans-that-shaped-system-1",
+              "text": "Plans that shaped the system: [#1](issue:1) — [its architecture](file:docs/plans/1-jvm-build-framework/architecture.md)"
+            },
+            {
+              "id": "11-markers-module-issue-board",
+              "text": "[#11](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/11) [The markers module](board:11) — the issue board that built both modules; [as built](file:docs/plans/1-jvm-build-framework/11-markers/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/11-markers/consequences.md)"
+            },
+            {
+              "id": "14-first-release-issue-board",
+              "text": "[#14](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14) [The first release](board:14) — the issue board that took the markers' line to `1.0.0` and added the test of the published files; [as built](file:docs/plans/1-jvm-build-framework/14-first-release/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/14-first-release/consequences.md)"
+            },
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
+    "source": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-jvm-build-framework",
+      "11": "at:docs/plans/1-jvm-build-framework/11-markers",
+      "14": "at:docs/plans/1-jvm-build-framework/14-first-release"
+    }
+  }
+}
+</script>
 
 <!-- The board's state. A verbatim copy of state.json beside the board (scripts/embed.js state.json index.html state): its stamp, version and
      last amendment, which apply-state.js restamps on a feature branch and at the landing (system/RULES.md §10). -->
@@ -883,7 +1517,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   "lastAmended": {"issue": 14, "title": "The first release", "sha": "eaa20ff"},
   "written": {"sha": "eaa20ff"},
   "surface": {"computed": {"sha": "eaa20ff", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/", "modules": [{"module": "markers-core", "explicitApi": true, "version": null, "dump": {"path": "markers-core/api/markers-core.api", "lines": 3, "classes": 1, "members": 0}}], "types": [{"name": "SupportedExtension", "kind": "annotation", "mods": "annotation", "system": "markers", "set": "commonMain", "file": "markers-core/src/commonMain/kotlin/com/spartanlabs/annotation/SupportedExtension.kt", "line": 20, "ref": "markers-core/com.spartanlabs.annotation/-supported-extension/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}], "functions": [], "taken": []},
-  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T04:48:50Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}], "artifact": {"module": "markers-core", "coordinates": "io.github.spartanlaboratories:markers-core", "version": "1.0.0", "unreleased": true, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "beedfda", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "2ee0d26", "found": []}, {"repo": ".dashboards", "sha": "c0064bc", "found": []}, {"repo": "MyGameTools", "sha": "2c3a718", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Annotates its seams with"}, {"kind": "person", "name": "Library consumer", "rel": "Compiles against, through a library's api dependency"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T05:48:26Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}], "artifact": {"module": "markers-core", "coordinates": "io.github.spartanlaboratories:markers-core", "version": "1.0.0", "unreleased": false, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "2dd937d", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "208a1f2", "found": []}, {"repo": ".dashboards", "sha": "d0a3bd7", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Annotates its seams with"}, {"kind": "person", "name": "Library consumer", "rel": "Compiles against, through a library's api dependency"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
   "figures": {"computed": {"sha": "eaa20ff", "from": "git"}, "source": {"files": 1, "lines": 20}, "types": {"public": 1, "internal": 0}, "seams": 0, "dump": {"lines": 3, "classes": 1, "members": 0}, "tests": {"classes": 5, "tests": 27}},
   "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 1, "lines": 20}, "types": {"public": 1, "internal": 0}, "seams": 0, "dump": {"lines": 3, "classes": 1, "members": 0}, "tests": {"classes": 4, "tests": 23}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 1, "lines": 20}, "types": {"public": 1, "internal": 0}, "seams": 0, "dump": {"lines": 3, "classes": 1, "members": 0}, "tests": {"classes": 5, "tests": 27}}]
 }
@@ -901,7 +1535,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
     model {
         user = person "Library author" "Puts the annotation on a library's seams."
         reader = person "Library consumer" "Compiles against a library whose public API carries the annotation."
-        central = softwareSystem "Maven Central" "Where both publications are to go." "External"
+        central = softwareSystem "Maven Central" "Where both publications are served from." "External"
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
             mk = container "Markers" "Gives every library one @SupportedExtension, on a version line of its own." "Kotlin Multiplatform library · markers line" {
                 // ---- the shared sources ----
@@ -928,8 +1562,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.mk.files -> repo.mk.root "Reads the files of"
         repo.mk.files -> repo.mk.jvm "Reads the files of"
         repo.mk.files -> repo.th "Reads jars and POMs with"
-        repo.mk.root -> central "Is set to be uploaded to"
-        repo.mk.jvm -> central "Is set to be uploaded to"
+        repo.mk.root -> central "Is published to"
+        repo.mk.jvm -> central "Is published to"
     }
 
     views {
@@ -982,6 +1616,8 @@ const day=v=>{ const s=String(v==null?"":v).trim(), u=STAMP_RE.test(s)&&utcIso(s
    system/scripts/contentlib.js runs this same text to read and check a board: the marks of a text and the look-up of a decision path stand
    here once. A board that keeps its content as HTML has no content block and none of those places, and none of this applies to it. */
 const boardContent=(()=>{
+/* the form of the content this text draws (system/content.schema.json); a check reads it here, on the page */
+const FORM="state-board/2";
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k), q=v=>JSON.stringify(v), list=v=>v==null?[]:[].concat(v);
 const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"), A=s=>E(s).replace(/"/g,"&quot;");
 /* ----- A marked text ----- */
@@ -1040,7 +1676,7 @@ const wordsOf=R=>R.map(r=>r.text||r.code||wordsOf(r.bold||r.stress||r.words||[])
 const plainText=s=>wordsOf(parseText(s));
 /* ----- A decision path ----- */
 /* the state every combination of a flow's controls gives, and the line of its paths a state takes: the first whose `when` matches, or null */
-const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.key]:o[0]}))),[{}]);
+const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.id]:o[0]}))),[{}]);
 const takes=(line,s)=>Object.entries(line.when).every(([k,v])=>list(v).includes(s[k]));
 const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
 /* ----- Links ----- */
@@ -1048,12 +1684,12 @@ const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
    board's is dashboard.html, any other's index.html */
 function relative(dir,to){ const a=dir.split("/").filter(Boolean), b=to.split("/"); let k=0; while(k<a.length&&k<b.length-1&&a[k]===b[k]) k++; return "../".repeat(a.length-k)+b.slice(k).join("/"); }
 const boardFile=(t,issue)=>{ const [p,...f]=t.split("#"); return `${p}/${issue||/^docs\/plans\/[^/]/.test(p)?"dashboard":"index"}.html${f.length?"#"+f.join("#"):""}`; };
-const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.key}`;
+const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.slug}`;
 
 /* the parts of the board of content C, standing in the folder `dir` of its repository */
 function parts(C,dir){
   dir=dir==null?folderOf(C):dir;
-  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.key===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
+  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.id===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
   const cls=(...L)=>{ const c=L.filter(Boolean).join(" "); return c?` class="${c}"`:""; }, tied=x=>(x.part?` data-part="${A(x.part)}"`:"");
   const maps={};
   /* a text's HTML; one whose marks do not read is shown as it is written (contentlib.js refuses it) */
@@ -1098,11 +1734,11 @@ function parts(C,dir){
   /* boxes and lines at their places: a box is a system's, in its colour, or a third party's, neutral; a line of scope api is thick, one of
      scope implementation thin. bodyMaps(), below, gives a box its entry in the inspector */
   const edge=(b,t)=>{ const cx=b.at.x+b.size.width/2, cy=b.at.y+b.size.height/2, dx=t.at.x+t.size.width/2-cx, dy=t.at.y+t.size.height/2-cy; if(!dx&&!dy) return [cx,cy]; const k=Math.min(Math.abs(b.size.width/2/(dx||1e-9)),Math.abs(b.size.height/2/(dy||1e-9))); return [cx+dx*k,cy+dy*k].map(v=>Math.round(v*100)/100); };
-  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.key===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
+  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.id===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
     return `<div class="scroll"><svg class="body-map" data-map="${A(at)}" viewBox="0 0 ${b.size.width} ${b.size.height}" role="img" aria-label="${A(b.label)}">${arrow(id)}`
       +b.lines.map(l=>{ const [ax,ay]=edge(box(l.from),box(l.to)), [bx,by]=edge(box(l.to),box(l.from)), mx=(ax+bx)/2, my=(ay+by)/2, w=l.label?l.label.length*5.4+10:0;
         return `<g${cls("ddep",l.scope==="implementation"?"impl":l.scope,far(l)&&"planned")}><path d="M${ax},${ay} L${bx},${by}" marker-end="url(#${id})"/>${l.label?`<rect class="lbg" x="${mx-w/2}" y="${my-7}" width="${w}" height="13" rx="6"/><text x="${mx}" y="${my+3}" text-anchor="middle">${E(l.label)}</text>`:""}</g>`; }).join("")
-      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.key)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
+      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.id)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
       +list(b.notes).map(n=>label(n,"note")).join("")+`</svg></div>`; };
   const BLOCK={
     text:b=>`<p${cls({more:"more",remark:"note"}[b.role])}>${rich(b.text)}</p>`,
@@ -1111,49 +1747,49 @@ function parts(C,dir){
     documents:b=>`<ul class="docs">${b.items.map(x=>`<li>${rich(x.text)}</li>`).join("")}</ul>`,
     steps:b=>`<ol class="steps">${b.items.map(x=>`<li${cls(PH[x.phase],x.planned&&"planned")}${tied(x)}>${rich(x.text)}</li>`).join("")}</ol>`,
     issues:b=>`<ul class="issues">${b.rows.map(r=>`<li>${issue(r)}</li>`).join("")}</ul>`,
-    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.key)}</li>`).join("")}</ol>`,
+    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.id)}</li>`).join("")}</ol>`,
     table,bars,states,map};
-  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.key)).join("");
-  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.key)}</div>`;
+  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.id)).join("");
+  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.id)}</div>`;
 
   /* ----- Legends ----- */
   const mark=m=>m.start?`<span class="pill ${m.start}">${rich(m.word)}</span>`:`<i${cls(...(m.side?[m.visibility==="public"&&"pub",SIDE[m.side],m.state==="planned"&&"pln"]:[PH[m.phase]||BAR[m.thread]||{dot:"dot",standalone:"std"}[m.shape]||(m.state==="planned"?"pln":"")]))}></i>`;
   const entries=t=>list(t.legend).map(l=>`<span>${mark(l.mark)}${rich(l.text)}</span>`).join("");
   /* a Legend of the board's own entries; `more` marks one bodyKeys(), below, completes from what its Tab draws */
-  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.key}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
+  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.id}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
 
   /* ----- The Tabs ----- */
   const T=tab("threads"), byName=Object.fromEntries(list(T.threads).map(t=>[t.name,t]));
   const thread=t=>`<div${cls("thread",!t.plainRow&&t.side,t.planned&&"planned")}${t.sys?` data-sys="${A(t.sys)}"`:""}${tied(t)} data-t="${A(t.name)}" tabindex="0" role="button"><span class="n">${t.shown!=null?rich(t.shown):E(t.name)}</span>${t.start?`<span class="pill ${t.start.kind}">${rich(t.start.word)}</span>`:""}<span class="r">${rich(t.short)}</span></div>`;
-  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.key)).join("")}</div>`;
-  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.key);
+  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.id)).join("")}</div>`;
+  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.id);
   const svg=(id,h,t)=>`<svg id="${id}" viewBox="0 0 ${h}" role="img" aria-label="${A(t.alt!=null?t.alt:plainOf(t.title||t.label||""))}"></svg>`;
   const plainOf=s=>{ try{ return plainText(s); }catch(e){ return s; } };
   const S=tab("structure"), M=S.map||{}, L=tab("lifecycles");
-  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.key));
+  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.id));
   const CHIP={version:'<span class="chip" id="chip-version" hidden></span>',asis:'<span class="chip" id="chip-asis" hidden></span>',written:'<span class="chip" id="chip-written" hidden></span>',model:'<span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>',systems:'<span class="chip"><span class="ck">systems</span> <b id="sys-count">…</b></span>'};
   const slots={
     header:`<header><div class="crumbs">${rich(C.header.trail)}</div><h1>${rich(C.header.name)}</h1><p class="function">${rich(C.header.function)}</p><div class="chips">${C.header.chips.map(c=>c.from?CHIP[c.from]:`<span${cls("chip",c.wide&&"wide")}${c.status?` data-sys-status="${A(c.status)}"`:""}><span class="ck">${rich(c.label)}</span> ${rich(c.value)}</span>`).join("")}</div></header>`,
     figures:C.figures?`<section class="kpis" aria-label="Key figures">${C.figures.map(f=>`<div class="kpi-tile"><div class="l">${rich(f.label)}</div><div class="v">${rich(f.value)}</div>${f.note!=null?`<div class="s">${rich(f.note)}</div>`:""}${f.bar?`<div class="seg-bar" aria-hidden="true">${f.bar.map(b=>`<i style="width:${b.share}%;background:var(--${b.tone})"></i>`).join("")}</div>`:""}</div>`).join("")}</section>`:"",
-    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.key==="c4"&&"model")} role="tab" id="t-${t.key}" aria-controls="p-${t.key}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
+    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.id==="c4"&&"model")} role="tab" id="t-${t.id}" aria-controls="p-${t.id}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
     "structure-map":svg("svg-structure",one?`1000 ${M.h||612}`:`1000 ${M.height||330}`,S), "structure-legend":legend(S),
     "c4-lede":tab("c4").lede!=null?lede(tab("c4")):"",
     "threads-groups":`<div class="threads">${list(T.groups).map(group).join("")}</div>`, "threads-legend":legend(T), "threads-after":list(T.after).map(under).join(""),
     "datagrams-path":svg("svg-flow",one?"980 580":"980 300",tab("datagrams")), "reliable-steps":svg("svg-seq",one?"1000 600":"1000 300",tab("reliable")),
-    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,key:"lifecycles"},!one&&"systems"),
-    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.key}" aria-labelledby="t-${t.key}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.key)}${legend(t,"all")}</section>`).join(""),
+    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,id:"lifecycles"},!one&&"systems"),
+    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.id}" aria-labelledby="t-${t.id}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.id)}${legend(t,"all")}</section>`).join(""),
     guarantees:C.guarantees.map(c=>card(c,"guarantee-card","guarantees")).join(""), context:C.context.map(c=>card(c,"card","context")).join(""), footer:rich(C.footer)};
-  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.key?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
+  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.id?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
 
   /* ----- What the renderers read: MODEL, the links, what the inspector says on a Tab ----- */
   const lines=T.threads?Object.fromEntries(T.threads.map(({name,short,shown,start,plainRow,...x})=>[name,one&&!x.sends?{...x,sends:[]}:x])):{};
-  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.key===k);
-  const NONE=[{key:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{key:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
+  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.id===k);
+  const NONE=[{id:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{id:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
   const model={sides:C.sides,
     structure:{...M,lanes:list(M.lanes).map(l=>[l.text,l.at.x,l.at.y,...(l.align?[l.align]:[])]),notes:list(M.notes).map(n=>({x:n.at.x,y:n.at.y,lines:n.lines})),nodes:list(M.nodes),...(one?{}:{deps:list(M.deps)})},
     c4:tab("c4").elements||{},threads:lines,
-    flows:(tab("datagrams").flows||NONE).map(f=>{ const {key,label,paths,...x}=f; return {id:key,label,...x,paths:paths.map(({key:k,...p})=>p),rules:s=>litPath(f,s)}; }),
-    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({key,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({key,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
+    flows:(tab("datagrams").flows||NONE).map(f=>{ return {...f,controls:f.controls.map(({id,...c})=>({key:id,...c})),paths:f.paths.map(({id,...p})=>p),rules:s=>litPath(f,s)}; }),
+    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({id,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({id,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
     ...(C.words?{words:C.words}:{})};
   const K=C.links, target=(a,is)=>relative(dir,boardFile(a.replace(/^at:/,""),is));
   /* the page's title, on the browser's tab: the board's name, and on a system board its repository's after it, which two boards of one name differ by */
@@ -1161,7 +1797,7 @@ function parts(C,dir){
   return {title:plainOf(C.header.name)+(repoName?" · "+repoName:""),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
     links:{repository:K.repository||"",source:K.source||"",boards:Object.fromEntries(Object.entries(K.boards||{}).map(([n,a])=>[n,target(a,true)])),workBoard:{committed:K.workBoard?relative(dir,K.workBoard.replace(/^at:/,"")+"/index.html"):null,live:relative(dir,"docs/plans/.live/index.js")}}};
 }
-return {MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
+return {FORM,MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
 })();
 /* The board drawn from its content block before anything below reads the page: the places filled, a Tab the content leaves out hidden with
    its Panel. CONTENT is what the renderers take from it: MODEL, the links, the boxes of the maps, what the inspector says on a Tab. */
@@ -1173,8 +1809,8 @@ const CONTENT=(()=>{ const e=document.getElementById("content"), none={slots:{},
 function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]").forEach(t=>{ const u=STAMP_RE.test(t.getAttribute("datetime"))&&utcIso(t.getAttribute("datetime")); if(!u||t.dataset.local) return;
   t.dataset.local="1"; t.title=`${u} (UTC)`; t.textContent=new Date(u).toLocaleString(undefined,LOCAL_FMT); }); }
 window.addEventListener("DOMContentLoaded",()=>localizeTimes());
-const REPO="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework";
-const SRC=REPO+"/blob/main/"; // every d.files entry links under here
+const REPO=CONTENT.links.repository;
+const SRC=CONTENT.links.source; // fill: every d.files entry links under here
 const NS="http://www.w3.org/2000/svg";
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const txt=(p,x,y,lines,cls,anchor,dy)=>{const t=mk("text",{x,y,class:cls||"","text-anchor":anchor||"start"},p);(Array.isArray(lines)?lines:[lines]).forEach((l,i)=>{const s=mk("tspan",{x,dy:i?(dy||12):0},t);s.textContent=l;});return t;};
@@ -1188,7 +1824,7 @@ const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"1":"../../plans/1-jvm-build-framework/dashboard.html","11":"../../plans/1-jvm-build-framework/11-markers/dashboard.html","14":"../../plans/1-jvm-build-framework/14-first-release/dashboard.html"};
+const BOARDS=CONTENT.links.boards; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1199,7 +1835,7 @@ const boardOf=n=>(LIVE_BOARDS&&LIVE_BOARDS.get(String(n)))||(Object.prototype.ha
    marker, docs/plans/.live/index.js, which board.js --live writes in each checkout. A link to the repository work board opens the live view when
    its marker loads (the board on this machine), else the committed one, else stays plain text: the hand-written
    <a data-workboard>repository work board</a>, and the Plans card's line the renderer adds when the board has none. */
-const WORK_BOARD={"committed":"../../plans/index.html","live":"../../plans/.live/index.js"};
+const WORK_BOARD=CONTENT.links.workBoard; // fill: the repository work board relative to this board, on this one line: {"committed": "../../plans/index.html" or null, "live": "../../plans/.live/index.js"}
 /* A live marker (plan/RULES.md §5): a script in the git-ignored docs/plans/.live/ that sets one key of window.DASHBOARDS_LIVE; cb gets
    its value, or null when the marker is not there (a published copy, another clone, no live view on this machine). */
 function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.createElement("script"); sc.src=src+(src.includes("?")?"&":"?")+"t="+Date.now();
@@ -1241,55 +1877,7 @@ function arrowDefs(svg,id,color){ const d=mk("defs",{},svg); const m=mk("marker"
    What the renderers below draw: the map, the C4 elements its boxes are, the threads, the decision paths, the sequence and the board's own
    words, taken from the content block (system/content.schema.json says what each field is). */
 const MODEL = {
-  sides:{server:"the shared sources",client:"the publications",wire:"the proofs",consumer:"a library's consumer",external:"the test repository"},
-  c4:{annotation:"repo.mk.annotation",root:"repo.mk.root",jvm:"repo.mk.jvm",common:"repo.mk.common",consumers:"repo.mk.consumers",files:"repo.mk.files"},
-  structure:{
-    h:380,
-    lanes:[["ONE SHARED SOURCE",40,34,"start"],["TWO PUBLICATIONS",370,34,"start"],["THREE PROOFS",700,34,"start"]],
-    notes:[{x:44,y:196,lines:["One target today, the JVM. GeneralTools keeps","its own copy of the annotation, because it uses","it in shared code."]}],
-    nodes:[
-      {id:"annotation",side:"server",vis:"pub",x:40,y:46,w:290,h:120,t:"@SupportedExtension",s:["com.spartanlabs.annotation","on a class, function, property,","constructor or type alias","binary retention · documented · no opt-in"],d:{role:"Marks an extension point for a likely but non-core need, which consumers may implement or call. A declaration that carries it changes incompatibly only in a major release, as Stable Core does.",vis:"public · annotation class",files:["markers-core/src/commonMain/kotlin/com/spartanlabs/annotation/SupportedExtension.kt","markers-core/api/markers-core.api"]}},
-      {id:"root",side:"client",vis:"pub",x:370,y:46,w:290,h:100,t:"markers-core",s:["what a library depends on","module metadata: go to the JVM variants","POM: one dependency, the JVM artifact","no classes a JVM build reads"],d:{role:"The root publication of the multiplatform library. A Gradle build follows its metadata. A build that reads only POMs follows the one dependency the repository's publication convention writes there; Kotlin alone would write none.",vis:"public · Maven publication",files:["markers-core/build.gradle.kts"],threads:["task-worker"]}},
-      {id:"jvm",side:"client",vis:"pub",x:370,y:176,w:290,h:100,t:"markers-core-jvm",s:["the classes: Java 11, class file 55","Kotlin language and API version 2.3","org.gradle.jvm.version = 11","depends on kotlin-stdlib 2.3.0"],d:{role:"What ends up on a class path. Both floors come from the repository build's multiplatform-library convention.",vis:"public · Maven publication",files:["markers-core/build.gradle.kts"],threads:["task-worker"]}},
-      {id:"common",side:"wire",vis:"int",x:700,y:46,w:260,h:100,t:"markers-core-commoncheck",s:["compiles the same source for JavaScript","runs nothing, publishes nothing","fails first if the source is not there"],d:{role:"Keeps the shared source free of JVM-only API while the library has the JVM as its one target. It has no source of its own and downloads no JavaScript runtime.",vis:"unpublished module",files:["markers-core-commoncheck/build.gradle.kts"],threads:["task-worker"]}},
-      {id:"consumers",side:"wire",vis:"int",x:700,y:176,w:260,h:100,t:"The consumer proof",s:["publishes to build/test-repo, then","builds two Kotlin 2.2.0 modules:","one reads the metadata,","one only the POMs"],d:{role:"One nested build with every warning an error. Each consumer has to resolve one jar of markers-core-jvm and the standard library 2.3.0 and no other, and its own class has to name the annotation.",vis:"end-to-end test",files:["markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/e2e/annotation/MarkersConsumersEndToEndTest.kt","markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/support/annotation/MarkersConsumers.kt"],threads:["nested-build"]}},
-      {id:"files",side:"wire",vis:"int",x:700,y:290,w:260,h:74,t:"The files' proof",s:["eleven files, each with its checksums;","sources, API pages, and the POM","entries Maven Central asks for"],d:{role:"Reads what both publications wrote to build/test-repo, file by file, and starts no build. The JVM sources jar holds the shared source and the root one only its manifest; both javadoc jars hold the annotation's page.",vis:"end-to-end test",files:["markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/e2e/annotation/MarkersFilesEndToEndTest.kt"]}}
-    ]
-  },
-  words:{sends:"Hands on"},
-  threads:{
-    "consumer":{side:"server",kind:"none",daemon:false,created:"never: an annotation starts nothing and has no code to run",runs:"nothing. The compiler reads the class, and nothing loads it at run time unless other code asks for it.",sends:[],note:""},
-    "task-worker":{side:"wire",kind:"Gradle's task workers",daemon:false,created:"by Gradle, when a scheduled task has to run",runs:"the compilation for the JVM, the one for JavaScript, the API dump, the POMs and the metadata.",sends:["the publications, to a repository"],note:""},
-    "nested-build":{side:"wire",kind:"process",daemon:false,created:"by the end-to-end test, through the test harness",runs:"one Gradle build of the two consumer modules, against the files published to build/test-repo.",sends:[],note:"It takes its turn with every other nested build of the repository."}
-  },
-  flows:[
-    {id:"resolve",label:"resolve",kicker:"DECISION PATH",runsOn:"",foot:"in the consumer's own build, once the markers are released",
-     controls:[{key:"reads",label:"The consumer reads",def:"meta",options:[["meta","Gradle's module metadata"],["pom","POMs alone"]]},{key:"java",label:"Its Java",def:"11",options:[["8","8"],["11","11 or newer"]]},{key:"kotlin",label:"Its Kotlin compiler",def:"22",options:[["21","2.1"],["22","2.2.0 or newer"],["none","none: Java only"]]}],
-     names:{meta:"a Gradle build",pom:"a Maven build, or one that reads only POMs"},
-     nodes:{IN:{c:0,r:0,k:"p",t:["depends on","markers-core"]},Q:{c:1,r:0,k:"d",t:["module metadata","read?"]},J:{c:2,r:0,k:"d",t:["Java 11","or newer?"]},X:{c:3,r:1,k:"t",lvl:"FAILS",status:"critical",t:["no variant","for Java 8"]},P:{c:2,r:2,k:"p",t:["the root POM's","one dependency"]},A:{c:3,r:0,k:"p",t:["markers-core-jvm,","kotlin-stdlib 2.3.0"]},
-            JP:{c:3,r:2,k:"d",t:["Java 11","or newer?"]},XP:{c:4,r:3,k:"t",lvl:"FAILS",status:"serious",t:["resolves, but the","class is too new"]},K:{c:4,r:0,k:"d",t:["Kotlin 2.2.0 or","newer, or none?"]},F:{c:5,r:1,k:"t",lvl:"FAILS",status:"critical",t:["metadata the","compiler can't read"]},OK:{c:5,r:0,k:"t",status:"good",t:["compiles","against it"]}},
-     edges:[["IN","Q"],["Q","J","yes"],["Q","P","no"],["J","X","no"],["J","A","yes"],["P","JP"],["JP","XP","no"],["JP","K","yes"],["A","K"],["K","F","no"],["K","OK","yes"]],
-     rules(s){ const p=["IN","Q"], R=(outcome,irrelevant)=>({path:p,outcome,irrelevant:irrelevant||[]});
-       if(s.reads==="meta"){ p.push("J"); if(s.java==="8"){ p.push("X"); return R("The variants declare Java 11, so Gradle refuses the dependency when it resolves it.",["kotlin"]); } p.push("A"); }
-       else { p.push("P","JP"); if(s.java==="8"){ p.push("XP"); return R("A POM says nothing of the Java release, so the build resolves, and a Java 8 compiler cannot read the class.",["kotlin"]); } }
-       p.push("K"); if(s.kotlin==="21"){ p.push("F"); return R("The class metadata is of version 2.3, which a Kotlin 2.2.0 compiler still reads and an older one does not."); }
-       p.push("OK"); return R(s.reads==="meta"?"The metadata sends the build to markers-core-jvm.":"The root POM's one dependency brings markers-core-jvm."); }}
-  ],
-  sequence:{
-    kicker:"SEQUENCE",
-    lifelines:[{n:"e2eTest",side:"wire"},{n:"markers-core",side:"client"},{n:"build/test-repo",side:"external"},{n:"test harness",side:"wire"},{n:"by metadata",side:"consumer"},{n:"by POM alone",side:"consumer"}],
-    phases:[["PUBLISH",0,1],["BUILD",2,5],["CHECK",6,7]],
-    steps:[
-      {f:0,t:1,l:"publish first",n:"The task depends on the publication, so the proof reads what this build makes."},
-      {f:1,t:2,l:"both publications",n:"Into an emptied directory, unsigned."},
-      {f:0,t:3,l:"one sample, two modules",n:"Written into a workspace of its own and run as one nested build, for Java 11 with every warning an error."},
-      {f:4,t:2,l:"markers-core.module",n:"The first consumer resolves the variant jvmApiElements-published of markers-core-jvm."},
-      {f:5,t:2,l:"markers-core.pom",n:"The second reads no module metadata and reaches markers-core-jvm through the root POM."},
-      {f:5,t:3,l:"both compiled by Kotlin 2.2.0",ret:true,n:"The build succeeding is part of the proof."},
-      {f:3,t:0,l:"jars and resolution reports",ret:true,n:"What each consumer resolved, read back from the files the build wrote."},
-      {f:0,t:0,l:"one jar, one standard library, Java 11 classes",self:true,n:"And each consumer's class names the annotation."}
-    ]
-  }
+  ...CONTENT.model
 };
 
 /* =========================================================================
@@ -1846,9 +2434,9 @@ sectionKeys();
 /* ---------- What a Tab of the board's own draws (content.json, a Tab with a body) ----------
    A map's boxes in the inspector, and the Legends completed from what their Panel draws: the systems, what a map's boxes and lines are, how
    far an input is checked, a gap, planned. A board that keeps its content as HTML has none of these. */
-function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.key===k), list=(L,f)=>L.map(f).join("<br>");
+function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.id===k), list=(L,f)=>L.map(f).join("<br>");
   const SCOPE={api:"api: on the consumer's compile classpath",implementation:"implementation: at runtime only"}, line=(l,k,a)=>`${a} <b>${esc(box(l[k]).name)}</b>${l.scope?" — "+SCOPE[l.scope]:l.label?" — "+esc(l.label):""}`;
-  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.key), inn=m.lines.filter(l=>l.to===x.key);
+  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.id), inn=m.lines.filter(l=>l.to===x.id);
     const go=()=>{ svg.querySelectorAll(".dnode").forEach(y=>y.classList.toggle("sel",y===g));
       inspect(`<div class="kicker">${x.outside?"OUTSIDE THE REPOSITORY":"SYSTEM"}${x.planned?" · PLANNED":""}</div><div class="name">${esc(x.name)}</div><div class="vis">${esc(x.sub)}</div><p>${esc(x.detail)}</p><dl>${out.length?`<dt>Depends on</dt><dd>${list(out,l=>line(l,"to","→"))}</dd>`:""}${inn.length?`<dt>Used by</dt><dd>${list(inn,l=>line(l,"from","←"))}</dd>`:""}</dl>`); };
     g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); }); }); }
@@ -2513,7 +3101,7 @@ addDisplayPlaces();
 
 /* ---------- Tabs ---------- */
 const tabs=[...document.querySelectorAll(".tab")];
-const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>"};
+const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>",...CONTENT.hints};
 displayIdle(DEFAULT_INSPECT);
 function show(id){
   tabs.forEach(t=>{ const on=t.id===id; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute("aria-controls")).hidden=!on; });

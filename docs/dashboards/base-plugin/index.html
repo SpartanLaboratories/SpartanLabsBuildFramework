@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="template" content="templates/state/system.html">
-<title>Base plugin · SpartanLabsBuildFramework</title>
+<title>State board</title>
 <script>/* the theme switch's choice (GUIDANCE.md §1, Themes) and the inspector switch's (§6, "The inspector switch"), applied before the first paint; none chosen: the system setting, the inspector shown */try{var t=localStorage.getItem("dashboards-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("dashboards-inspector")==="hidden")document.documentElement.dataset.inspector="hidden"}catch(e){}</script>
 <style>
 /* Layout: header band → KPI strip → tabbed stage with a sticky side inspector → guarantee cards → Context cards → provenance footer.
@@ -689,53 +689,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 </head>
 <body>
 <div class="page">
-<header>
-  <div class="crumbs"><a href="../index.html">SpartanLabsBuildFramework</a> › base-plugin</div>
-  <h1>Base plugin</h1>
-  <p class="function">Holds the settings that describe a library, spartanBuild, makes its Java toolchain the default of Gradle's own, brings detekt to a Kotlin module, and gives the plugins that bring a Kotlin target the named test sets and the test dependencies.</p>
-  <div class="chips">
-    <span class="chip" id="chip-version" hidden></span>
-    <span class="chip"><span class="ck">platform</span> <b>Gradle plugin · Java 17</b></span>
-    <span class="chip"><span class="ck">plugin id</span> <b>io.github.spartanlaboratories.build.base</b></span>
-    <span class="chip"><span class="ck">module</span> <b>build-base</b></span>
-    <span class="chip"><span class="ck">release</span> <b>none yet</b></span>
-    <span class="chip"><span class="ck">visibility</span> <b>internal · org</b></span>
-    <span class="chip" id="chip-asis" hidden></span>
-    <span class="chip" id="chip-written" hidden></span>
-    <span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>
-  </div>
-</header>
+<template data-content="header"></template>
+<template data-content="figures"></template>
 
-<section class="kpis" aria-label="Key figures">
-  <div class="kpi-tile"><div class="l">Source</div><div class="v">12 files</div><div class="s">591 lines · one package</div></div>
-  <div class="kpi-tile"><div class="l">Types</div><div class="v">6 public</div><div class="s">4 internal</div></div>
-  <div class="kpi-tile"><div class="l">Threads</div><div class="v">none of its own</div><div class="s">Gradle's configuration thread and task workers</div></div>
-  <div class="kpi-tile"><div class="l">Settings</div><div class="v">8</div><div class="s">6 with a default, 2 optional</div></div>
-  <div class="kpi-tile"><div class="l">Tests</div><div class="v">19 classes</div><div class="s">across 4 test sets</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">5</div><div class="s">5 untyped</div></div>
-</section>
-
-<div class="tabs" role="tablist" aria-label="Views">
-  <button class="tab" role="tab" id="t-structure" aria-controls="p-structure" aria-selected="true">Structure</button>
-  <button class="tab model" role="tab" id="t-c4" aria-controls="p-c4" aria-selected="false">C4 model</button>
-  <button class="tab" role="tab" id="t-threads" aria-controls="p-threads" aria-selected="false">Threads</button>
-  <button class="tab" role="tab" id="t-datagrams" aria-controls="p-datagrams" aria-selected="false">Decision path</button>
-  <button class="tab" role="tab" id="t-reliable" aria-controls="p-reliable" aria-selected="false">Sequence</button>
-  <button class="tab" role="tab" id="t-lifecycles" aria-controls="p-lifecycles" aria-selected="false">Lifecycles</button>
-</div>
+<div class="tabs" role="tablist" aria-label="Views"><template data-content="tabs"></template></div>
 
 <div class="stage">
 <div>
   <section class="view" role="tabpanel" id="p-structure" aria-labelledby="t-structure">
-    <h2>Component map</h2>
-    <p class="lede">Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.</p>
-    <svg id="svg-structure" viewBox="0 0 1000 612" role="img" aria-label="Component map of base-plugin"></svg>
-    <div class="legend"><span><i class="pub srv"></i>public · the settings</span><span><i class="pub cli"></i>public · the target seam</span><span><i class="cli"></i>internal · the target seam</span><span><i class="wir"></i>internal · what the plugin does</span><span><i class="std"></i>standalone, outside the stack</span><span><i class="pln"></i>planned, not built</span></div>
+    <template data-content="structure-head"></template>
+    <template data-content="structure-map"></template>
+    <template data-content="structure-legend"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-c4" aria-labelledby="t-c4" hidden>
     <h2>C4 model <small style="font:11px var(--mono);color:var(--muted);font-weight:400">rendered from workspace.dsl at load</small></h2>
-    <p class="lede">Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.</p>
+    <template data-content="c4-lede"></template>
     <div class="c4wrap">
       <nav class="ladder" id="c4-ladder" aria-label="C4 levels"></nav>
       <div class="c4main">
@@ -748,63 +717,41 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   </section>
 
   <section class="view" role="tabpanel" id="p-threads" aria-labelledby="t-threads" hidden>
-    <h2>Thread inventory</h2>
-    <p class="lede">The plugin starts no thread. It runs on the threads Gradle gives a build.</p>
-    <div class="threads">
-      <div class="tside"><h3>While the module is configured</h3>
-        <div class="thread wire" data-t="configuration" tabindex="0" role="button"><span class="n">configuration</span><span class="pill eager">eager</span><span class="r">the plugin, the script, the seam</span></div>
-      </div>
-      <div class="tside"><h3>While tasks run</h3>
-        <div class="thread wire" data-t="task-worker" tabindex="0" role="button"><span class="n">task worker</span><span class="pill lazy">lazy</span><span class="r">writeDetektBaselineConfig, detekt's tasks</span></div>
-        <div class="thread client" data-t="test-jvm" tabindex="0" role="button"><span class="n">test JVM</span><span class="pill lazy">lazy</span><span class="r">the tests of one named set</span></div>
-      </div>
-    </div>
-    <div class="legend"><span><i class="bs"></i>the settings</span><span><i class="bc"></i>the target seam</span><span><i class="bw"></i>what the plugin does</span><span><span class="pill eager">eager</span>created at start-up</span><span><span class="pill lazy">lazy</span>created on first use</span><span><span class="pill cond">if …</span>only under a condition</span><span><span class="pill planned">planned</span>planned, not built</span></div>
+    <template data-content="threads-head"></template>
+    <template data-content="threads-groups"></template>
+    <template data-content="threads-legend"></template>
+    <template data-content="threads-after"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-datagrams" aria-labelledby="t-datagrams" hidden>
-    <h2>What the base plugin brings to a module</h2>
-    <p class="lede">Pick the module's Kotlin plugin and whether the library has a detekt file of its own.</p>
+    <template data-content="datagrams-head"></template>
     <div class="ctl" id="flow-ctl"></div>
     <p class="outcome" id="outcome"></p>
-    <svg id="svg-flow" viewBox="0 0 980 580" role="img" aria-label="Decision path"></svg>
+    <template data-content="datagrams-path"></template>
     <!-- generated from the flow on screen: its shapes, the status its ends take (each status colour with its glyph and its level's word), lit and faded, planned -->
     <div class="legend" id="flow-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-reliable" aria-labelledby="t-reliable" hidden>
-    <h2>From apply to the first set task</h2>
-    <p class="lede">How a library's module gets its settings, detekt and test sets: step through it, or click any message.</p>
+    <template data-content="reliable-head"></template>
     <div class="ctl">
       <button class="btn" id="seq-prev">‹ prev</button>
       <button class="btn" id="seq-next">next ›</button>
       <button class="btn" id="seq-play" aria-pressed="false">play</button>
       <span id="seq-pos" style="font:12px var(--mono);color:var(--muted)"></span>
     </div>
-    <svg id="svg-seq" viewBox="0 0 1000 600" role="img" aria-label="Sequence diagram"></svg>
+    <template data-content="reliable-steps"></template>
     <!-- generated: the lifeline owners present (their side's hue, as on Structure and Threads), the line encodings, planned -->
     <div class="legend" id="seq-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-lifecycles" aria-labelledby="t-lifecycles" hidden>
-    <h2>Lifecycles and invariants</h2>
-    <p class="lede">What happens when the plugin is applied, when each setting is read, and what is final after that.</p>
-    <div class="lgrid">
-      <div class="card ph1"><h3>When it is applied <small>no setting is read here</small></h3>
-        <ol class="steps"><li>create <code>spartanBuild</code></li><li>set the defaults</li><li>make <code>javaToolchain</code> the default of Gradle's toolchain, once <code>java-base</code> is there</li><li>wait for a Kotlin plugin: detekt, then the analyses on <code>check</code></li></ol></div>
-      <div class="card ph1"><h3>Defaults</h3>
-        <table class="tbl"><thead><tr><th>Setting</th><th>Default</th></tr></thead><tbody>
-          <tr><td><code>javaFloor</code></td><td>11</td></tr><tr><td><code>javaToolchain</code></td><td>21</td></tr><tr><td><code>kotlinLanguageVersion</code></td><td>2.5</td></tr><tr><td><code>kotlinApiVersion</code></td><td>none: the language version</td></tr><tr><td><code>experimentalMarker</code></td><td>none</td></tr><tr><td><code>testSets.packageRoot</code></td><td><code>com.spartanlabs.testing</code></td></tr><tr><td><code>testSets.packageSuffix</code></td><td>none</td></tr><tr><td><code>staticAnalysis.configFile</code></td><td><code>config/detekt/detekt.yml</code>, if it exists</td></tr>
-        </tbody></table></div>
-      <div class="card ph2"><h3>Rules</h3>
-        <div class="callout"><b>Three settings are final once read:</b> <code>javaToolchain</code>, <code>packageRoot</code> and <code>packageSuffix</code>. Setting one later fails the build; any other setting raises no error, and only what reads it afterwards sees the new value.</div>
-        <div class="callout"><b>The later detekt file wins</b>, rule by rule: detekt's defaults, the framework's overrides, the library's own.</div>
-        <div class="callout"><b>A script's own value wins.</b> The toolchain setting is a default, so <code>java { toolchain { … } }</code> or <code>jvmToolchain(…)</code> overrides it.</div></div>
-      <div class="card ph3"><h3>What stays after a build</h3>
-        <div class="callout">Two files under <code>build/spartan-build/</code>: the framework's detekt configuration, written by a task so that a build reusing the configuration cache after <code>clean</code> has it, and <code>detekt-defaults.yml</code> when <code>detektGenerateConfig</code> ran. <code>clean</code> removes both.</div></div>
-    </div>
-    <div class="legend"><span><i class="ph1"></i>start · creation</span><span><i class="ph2"></i>run · steady state and its rules</span><span><i class="ph3"></i>stop · teardown</span><span><i class="pln"></i>planned, not built</span></div>
+    <template data-content="lifecycles-head"></template>
+    <template data-content="lifecycles-cards"></template>
+    <template data-content="lifecycles-legend"></template>
   </section>
+
+<template data-content="own-tabs"></template>
 </div>
 
 <aside class="inspector" id="inspector" aria-live="polite">
@@ -815,67 +762,952 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 
 <section class="guarantees" aria-label="Guarantees">
   <h2>Guarantees</h2>
-  <div class="guarantee-cards">
-    <div class="guarantee-card"><h3>Failure model</h3>
-      <ul><li>A wrong setting fails the build that needs it, with an <code>InvalidUserDataException</code> that names the setting.</li><li>Thrown by the seam: <code>UnknownDomainObjectException</code> without the base plugin or the configuration, <code>InvalidUserDataException</code> on a second call.</li><li>A named test set with no tests passes; a missing detekt file that was named fails detekt.</li><li>Nothing is retried.</li></ul></div>
-    <div class="guarantee-card"><h3>Extension points</h3>
-      <ul><li><code>registerTestSetTasks</code>, <code>addTestDependencies</code>: for a plugin that brings a Kotlin target <span class="badge">Experimental · @ExperimentalSpartanBuildApi</span></li><li><code>SpartanBuildFramework.version</code>: its name and type stay until 2.0.0 <span class="badge">Experimental · @ExperimentalSpartanBuildApi</span></li><li>The settings types are abstract, but only Gradle creates them: their constructors are internal and their KDoc says not for subclassing.</li><li>The README counts the settings and their defaults as the framework's surface: a release that breaks one is a major release.</li><li><span class="gap">Gap: the KDoc states no tier for the settings types.</span></li></ul></div>
-    <div class="guarantee-card"><h3>Test sets <small>19 classes</small></h3>
-      <div class="bars" role="table" aria-label="Test classes per test set">
-        <span class="lbl">integration</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">7</span>
-        <span class="lbl">component</span><span class="trk"><span class="fil" style="width:86%"></span></span><span class="val">6</span>
-        <span class="lbl">gating</span><span class="trk"><span class="fil" style="width:71%"></span></span><span class="val">5</span>
-        <span class="lbl">deterministic</span><span class="trk"><span class="fil" style="width:14%"></span></span><span class="val">1</span>
-      </div>
-      <p>Packages <code>com.spartanlabs.testing.&lt;set&gt;.build</code>; run one set with <code>./gradlew :build-base:gatingTest</code>. The integration set runs nested builds and is not on <code>check</code>. Report: <code>build/reports/tests/index.html</code>. The Tests figure above counts the classes with a plain test; one here has only parameterized ones.</p></div>
-    <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
-      <ul><li>Version <code>1.0.0</code>, the framework's line; nothing is released yet.</li><li>Checked on <code>check</code>: <code>api/build-base.api</code>, which leaves out what carries the opt-in marker.</li><li>Runs on Gradle 9 with Java 17 or newer; compiled at Kotlin 2.4.</li><li>The framework's plugins work together at one version only, and a mix fails when it is applied.</li></ul></div>
-    <div class="guarantee-card"><h3>Thread safety</h3>
-      <ul><li>The settings are set on the thread that evaluates the script and read there or later, through Gradle's providers.</li><li>The seam is called while the project is configured, on the thread that configures it.</li><li>One settings object for each project; none is shared between projects.</li></ul></div>
-    <div class="guarantee-card"><h3>Resources to close</h3>
-      <ul><li>Nothing to close: the plugin opens no file, process or connection that outlives a task.</li></ul></div>
-    <div class="guarantee-card"><h3>On your classpath</h3>
-      <ul><li>No <code>api</code> dependency: a consumer of the module inherits nothing to compile against.</li><li>The plugin carries detekt at the catalog's version at run time; it does not bring the Kotlin plugin.</li><li>Consumed by libraries of this organization only; none can resolve it before the first release.</li></ul></div>
-  </div>
+  <div class="guarantee-cards"><template data-content="guarantees"></template></div>
 </section>
 
 <section class="context">
   <h2>Context</h2>
-  <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-23</small></h3>
-      <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue</small> <span class="chainprog" data-landed="11" data-total="12"><span data-unit="done">The repository's own build</span><span data-unit="done">The TestKit harness</span><span data-unit="done">Continuous integration</span><span data-unit="done">The base plugin</span><span data-unit="done">The JVM library plugin</span><span data-unit="done">The publishing plugin: publication and API documentation</span><span data-unit="done">The published-output checks</span><span data-unit="done">The published version catalog</span><span data-unit="done">The markers module</span><span data-unit="done">The acceptance tests</span><span data-unit="done">The project site</span><span data-unit="current">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
-          <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/6" target="_blank" rel="noopener">#6</a><span><a data-board="6">The base plugin</a></span><span class="tags"><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/7" target="_blank" rel="noopener">#7</a><span><a data-board="7">The JVM library plugin</a></span><span class="tags"><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8" target="_blank" rel="noopener">#8</a><span><a data-board="8">The publishing plugin: publication and API documentation</a></span><span class="tags"><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14" target="_blank" rel="noopener">#14</a><span><a data-board="14">The first release</a></span><span class="tags"><span class="badge">open</span></span></li>
-          </ul>
-          <p class="more">8 more of its issues touch other systems.</p></li>
-      </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>4 open · 2026-12-23</small></h3>
-      <ul class="issues">
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/15" target="_blank" rel="noopener">#15</a><span><a data-board="15">The multiplatform library plugin</a></span><span class="tags"><span class="badge">open</span></span></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/21" target="_blank" rel="noopener">#21</a><span><a data-board="21">Values shared by a library's modules</a></span><span class="tags"><span class="badge">open</span></span></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/35" target="_blank" rel="noopener">#35</a><span><a data-board="35">The gating sets of build-base and build-jvm-library test no behaviour of their plugin</a></span><span class="tags"><span class="badge">open</span></span></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/38" target="_blank" rel="noopener">#38</a><span><a data-board="38">test-harness's in-memory project helper is tested in build-base, because the harness's test JVMs bind logback</a></span><span class="tags"><span class="badge">open</span></span></li>
-      </ul></div>
-    <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs">
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md#the-base-plugin" target="_blank" rel="noopener">README, The base plugin</a> — every setting and what a script can still override</li>
-        <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
-        <li>Plans that shaped the system: <a data-issue="1">#1</a> — <a href="../../plans/1-jvm-build-framework/architecture.md">its architecture</a></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/6" target="_blank" rel="noopener">#6</a> <a data-board="6">The base plugin</a> — the issue board that built the plugin; <a href="../../plans/1-jvm-build-framework/6-base-plugin/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/6-base-plugin/consequences.md">its consequences and known gaps</a></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/7" target="_blank" rel="noopener">#7</a> <a data-board="7">The JVM library plugin</a> — the issue board that left the Kotlin API version without a default; <a href="../../plans/1-jvm-build-framework/7-jvm-library-plugin/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/7-jvm-library-plugin/consequences.md">its consequences and known gaps</a></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8" target="_blank" rel="noopener">#8</a> <a data-board="8">The publishing plugin: publication and API documentation</a> — the issue board that let the DSL marker mark a type; <a href="../../plans/1-jvm-build-framework/8-publishing-plugin/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/8-publishing-plugin/consequences.md">its consequences and known gaps</a></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14" target="_blank" rel="noopener">#14</a> <a data-board="14">The first release</a> — the issue board that took the framework's line to <code>1.0.0</code> and wrote what a release may change; <a href="../../plans/1-jvm-build-framework/14-first-release/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/14-first-release/consequences.md">its consequences and known gaps</a></li>
-        <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
-      </ul></div>
-  </div>
+  <div class="cards"><template data-content="context"></template></div>
 </section>
 
-<footer>Corresponds to <code>workspace.dsl</code>. Code is authoritative on any conflict.</footer>
+<footer><template data-content="footer"></template></footer>
 </div>
+
+<!-- The board's content: a verbatim copy of content.json beside the board (scripts/embed.js content.json index.html content), from which
+     everything the page says that its other blocks do not hold is drawn (system/RULES.md §2, "The content of a board, as data"). -->
+<script type="application/json" id="content">
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "base-plugin",
+  "header": {
+    "trail": "[SpartanLabsBuildFramework](at:docs/dashboards) › base-plugin",
+    "name": "Base plugin",
+    "function": "Holds the settings that describe a library, spartanBuild, makes its Java toolchain the default of Gradle's own, brings detekt to a Kotlin module, and gives the plugins that bring a Kotlin target the named test sets and the test dependencies.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Gradle plugin · Java 17**"},
+      {"id": "plugin-id", "label": "plugin id", "value": "**io.github.spartanlaboratories.build.base**"},
+      {"id": "module", "label": "module", "value": "**build-base**"},
+      {"id": "release", "label": "release", "value": "**1.0.0 · 2026-12-24**"},
+      {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "12 files", "note": "591 lines · one package"},
+    {"id": "types", "label": "Types", "value": "6 public", "note": "4 internal"},
+    {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
+    {"id": "settings", "label": "Settings", "value": "8", "note": "6 with a default, 2 optional"},
+    {"id": "tests", "label": "Tests", "value": "19 classes", "note": "across 4 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "4", "note": "4 untyped"}
+  ],
+  "sides": {"server": "the settings", "client": "the target seam", "wire": "what the plugin does", "consumer": "a library's build script", "external": "another plugin"},
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of base-plugin",
+      "map": {
+        "h": 470,
+        "lanes": [
+          {"id": "what-build-script-sets", "text": "WHAT A BUILD SCRIPT SETS", "at": {"x": 40, "y": 34}, "align": "start"},
+          {"id": "what-plugin-does", "text": "WHAT THE PLUGIN DOES", "at": {"x": 40, "y": 234}, "align": "start"},
+          {"id": "what-another-plugin-calls", "text": "WHAT ANOTHER PLUGIN CALLS", "at": {"x": 540, "y": 34}, "align": "start"}
+        ],
+        "notes": [
+          {
+            "id": "seam-version-are-experimental-they",
+            "at": {"x": 556, "y": 396},
+            "lines": ["The seam and the version are experimental: they may change in a", "minor release, and the API dump leaves them out."]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "ext",
+            "side": "server",
+            "vis": "pub",
+            "container": true,
+            "x": 40,
+            "y": 46,
+            "w": 460,
+            "h": 160,
+            "t": "SpartanBuildExtension",
+            "s": "spartanBuild { … } · the library in eight settings",
+            "d": {
+              "role": "The settings that describe a library to every plugin of the framework: javaFloor, javaToolchain, kotlinLanguageVersion, kotlinApiVersion and experimentalMarker, and the two blocks below. The other plugins read it, and the publishing plugin adds four blocks of its own to it.",
+              "vis": "public · abstract class, created by Gradle",
+              "files": ["SpartanBuildExtension.kt"],
+              "threads": ["configuration", "task-worker"]
+            }
+          },
+          {
+            "id": "sets",
+            "side": "server",
+            "vis": "pub",
+            "x": 60,
+            "y": 100,
+            "w": 200,
+            "h": 50,
+            "t": "TestSetsSettings",
+            "s": ["testSets { packageRoot,", "packageSuffix }"],
+            "d": {
+              "role": "Where the library's tests are: each named set is the classes of one package, <packageRoot>.<set>, or <packageRoot>.<set>.<packageSuffix>. A value that is not a package name fails when a set's task is created.",
+              "vis": "public · abstract class",
+              "files": ["TestSetsSettings.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "analysis",
+            "side": "server",
+            "vis": "pub",
+            "x": 280,
+            "y": 100,
+            "w": 200,
+            "h": 50,
+            "t": "StaticAnalysisSettings",
+            "s": ["staticAnalysis { configFile }"],
+            "d": {
+              "role": "The library's own detekt configuration, layered over the framework's; it needs only the rules it changes.",
+              "vis": "public · abstract class",
+              "files": ["StaticAnalysisSettings.kt"],
+              "threads": ["configuration", "task-worker"]
+            }
+          },
+          {
+            "id": "marker",
+            "side": "server",
+            "vis": "pub",
+            "x": 60,
+            "y": 160,
+            "w": 420,
+            "h": 34,
+            "t": "SpartanBuildDsl",
+            "s": "DSL marker: a nested block cannot name an outer setting by accident",
+            "d": {
+              "role": "Marks each settings type, and a type of Gradle's own where a block hands one to a script, as the publishing plugin does with the POM.",
+              "vis": "public · annotation",
+              "files": ["SpartanBuildDsl.kt"]
+            }
+          },
+          {
+            "id": "plugin",
+            "side": "wire",
+            "vis": "int",
+            "x": 40,
+            "y": 246,
+            "w": 460,
+            "h": 50,
+            "t": "BuildBasePlugin",
+            "s": ["creates the extension, sets its defaults, sets the toolchain's default,", "then waits for a Kotlin plugin"],
+            "d": {
+              "role": "The entry behind the plugin id io.github.spartanlaboratories.build.base. It reads no setting while it is applied and applies no Kotlin plugin itself.",
+              "vis": "internal · Plugin<Project>",
+              "files": ["BuildBasePlugin.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "detekt",
+            "side": "wire",
+            "vis": "int",
+            "x": 40,
+            "y": 316,
+            "w": 220,
+            "h": 50,
+            "t": "applyDetekt",
+            "s": ["detekt, with three layers", "of configuration"],
+            "d": {
+              "role": "Applies detekt and sets its configuration files: the framework's first and the library's last, over detekt's own defaults. It also sends detektGenerateConfig to the build directory, so it never overwrites a file the analysis reads.",
+              "vis": "internal · function",
+              "files": ["DetektConvention.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "compilations",
+            "side": "wire",
+            "vis": "int",
+            "x": 280,
+            "y": 316,
+            "w": 220,
+            "h": 50,
+            "t": "CompilationAnalysis",
+            "s": ["type-resolving detekt tasks,", "on check"],
+            "d": {
+              "role": "detekt puts only its plain task on check, and that one has no class path, so a rule that needs types never runs there. This joins the task of each JVM compilation instead. It is the only code that names types of the Kotlin plugin, and Gradle loads it only where one is applied.",
+              "vis": "internal · object",
+              "files": ["CompilationAnalysis.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "writer",
+            "side": "wire",
+            "vis": "int",
+            "x": 40,
+            "y": 386,
+            "w": 460,
+            "h": 50,
+            "t": "WriteDetektBaselineConfig",
+            "s": ["writes the framework's detekt file from its jar to", "build/spartan-build/detekt-baseline.yml"],
+            "d": {
+              "role": "A cacheable task, not the plugin, writes the file, so a build that reuses the configuration cache after clean still has it. The framework's configuration has one override: a coroutine's swallowed cancellation is reported.",
+              "vis": "internal · task type",
+              "files": ["WriteDetektBaselineConfig.kt"],
+              "threads": ["task-worker"]
+            }
+          },
+          {
+            "id": "seam",
+            "side": "client",
+            "vis": "pub",
+            "x": 540,
+            "y": 46,
+            "w": 420,
+            "h": 70,
+            "t": "registerTestSetTasks · addTestDependencies",
+            "s": ["seven tasks over a target's test classes, gatingTest to uatTest;", "JUnit 5, kotlin.test and logback for its test configurations"],
+            "d": {
+              "role": "The target seam. The base plugin knows neither where a target's test classes are nor what its configurations are called, so the plugin that brings the target says so. No set task is on check, whose test runs every class; a set without tests passes.",
+              "vis": "public · experimental extension functions",
+              "files": ["TargetSeam.kt"],
+              "threads": ["configuration", "test-jvm"]
+            }
+          },
+          {
+            "id": "testset",
+            "side": "client",
+            "vis": "int",
+            "x": 540,
+            "y": 136,
+            "w": 420,
+            "h": 50,
+            "t": "TestSet",
+            "s": ["gating · component · integration · deterministic · e2e ·", "nonfunctional · uat, and each set's package pattern"],
+            "d": {
+              "role": "The seven sets, the name of each one's task and the filter that selects it. Each segment of a package setting has to be a Java identifier, because a pattern that selects nothing would pass.",
+              "vis": "internal · enum",
+              "files": ["TestSet.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "framework",
+            "side": "client",
+            "vis": "pub",
+            "x": 540,
+            "y": 246,
+            "w": 420,
+            "h": 50,
+            "t": "SpartanBuildFramework",
+            "s": ["version: the framework version of this build-base"],
+            "d": {
+              "role": "What the other plugins compare with their own version before anything else, so a mix of versions fails with a message that names both.",
+              "vis": "public · experimental object",
+              "files": ["SpartanBuildFramework.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "optin",
+            "side": "client",
+            "vis": "pub",
+            "x": 540,
+            "y": 316,
+            "w": 420,
+            "h": 50,
+            "t": "ExperimentalSpartanBuildApi",
+            "s": ["opt-in marker: a call without @OptIn does not compile"],
+            "d": {
+              "role": "Marks what a plugin built on this one calls and no library's script needs. The annotation stays when nothing carries it any more, so an opt-in keeps compiling.",
+              "vis": "public · annotation",
+              "files": ["ExperimentalSpartanBuildApi.kt"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "public-settings", "mark": {"side": "server", "visibility": "public"}, "text": "public · the settings"},
+        {"id": "public-target-seam", "mark": {"side": "client", "visibility": "public"}, "text": "public · the target seam"},
+        {"id": "internal-target-seam", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · the target seam"},
+        {"id": "internal-what-plugin-does", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · what the plugin does"},
+        {"id": "standalone-outside-stack", "mark": {"shape": "standalone"}, "text": "standalone, outside the stack"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "ext": "repo.base.ext",
+        "sets": "repo.base.sets",
+        "analysis": "repo.base.analysis",
+        "marker": "repo.base.marker",
+        "seam": "repo.base.seam",
+        "framework": "repo.base.framework",
+        "optin": "repo.base.optin",
+        "testset": "repo.base.testset",
+        "plugin": "repo.base.plugin",
+        "detekt": "repo.base.detekt",
+        "writer": "repo.base.writer",
+        "compilations": "repo.base.compilations"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "The plugin starts no thread. It runs on the threads Gradle gives a build.",
+      "groups": [
+        {"id": "while-module-is-configured", "title": "While the module is configured", "threads": ["configuration"]},
+        {"id": "while-tasks-run", "title": "While tasks run", "threads": ["task-worker", "test-jvm"]}
+      ],
+      "threads": [
+        {
+          "name": "configuration",
+          "side": "wire",
+          "kind": "Gradle's configuration thread",
+          "daemon": false,
+          "created": "by Gradle, when the module is configured; not at all when the configuration cache is reused",
+          "runs": "the plugin's apply, the library's script with its spartanBuild block, the reactions to the Java and Kotlin plugins, and the seam's two functions.",
+          "sends": ["the registered tasks, to Gradle"],
+          "note": "A test set's package is read here, when the set's task is created.",
+          "start": {"kind": "eager", "word": "eager"},
+          "short": "the plugin, the script, the seam"
+        },
+        {
+          "name": "task-worker",
+          "side": "wire",
+          "kind": "Gradle's task workers",
+          "daemon": false,
+          "created": "by Gradle, when a scheduled task has to run",
+          "runs": "writeDetektBaselineConfig, which writes one file, and detekt's own tasks, which read it with the library's file.",
+          "sends": [],
+          "note": "",
+          "start": {"kind": "lazy", "word": "lazy"},
+          "short": "writeDetektBaselineConfig, detekt's tasks",
+          "shown": "task worker"
+        },
+        {
+          "name": "test-jvm",
+          "side": "client",
+          "kind": "process",
+          "daemon": false,
+          "created": "by each set task when it runs",
+          "runs": "the tests of the set's package in the library, on the JUnit Platform.",
+          "sends": [],
+          "note": "Started by Gradle's own Test task; this plugin only registers and configures it.",
+          "start": {"kind": "lazy", "word": "lazy"},
+          "short": "the tests of one named set",
+          "shown": "test JVM"
+        }
+      ],
+      "legend": [
+        {"id": "settings", "mark": {"thread": "server"}, "text": "the settings"},
+        {"id": "target-seam", "mark": {"thread": "client"}, "text": "the target seam"},
+        {"id": "what-plugin-does", "mark": {"thread": "wire"}, "text": "what the plugin does"},
+        {"id": "created-at-start-up", "mark": {"start": "eager", "word": "eager"}, "text": "created at start-up"},
+        {"id": "created-on-first-use", "mark": {"start": "lazy", "word": "lazy"}, "text": "created on first use"},
+        {"id": "only-under-condition", "mark": {"start": "cond", "word": "if …"}, "text": "only under a condition"},
+        {"id": "planned-not-built", "mark": {"start": "planned", "word": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "What the base plugin brings to a module",
+      "lede": "Pick the module's Kotlin plugin and whether the library has a detekt file of its own.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "kotlin",
+          "label": "module",
+          "kicker": "DECISION PATH",
+          "runsOn": "configuration",
+          "foot": "decided while the module is configured, whatever the order of the plugins",
+          "controls": [
+            {"id": "plugin", "label": "Kotlin plugin", "def": "jvm", "options": [["jvm", "Kotlin JVM"], ["mpp", "Multiplatform"], ["none", "none"]]},
+            {"id": "file", "label": "Library's detekt file", "def": "no", "options": [["yes", "there"], ["no", "none"]]}
+          ],
+          "names": {"jvm": "a module with the Kotlin JVM plugin", "mpp": "a module with Kotlin Multiplatform", "none": "a module without Kotlin"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["the base plugin", "is applied"]},
+            "S": {"c": 1, "r": 0, "k": "p", "t": ["settings and", "toolchain default"]},
+            "K": {"c": 2, "r": 0, "k": "d", "t": ["a Kotlin plugin", "applied?"]},
+            "NO": {"c": 3, "r": 2, "k": "t", "status": "neutral", "t": ["settings only,", "no detekt"]},
+            "J": {"c": 3, "r": 0, "k": "p", "t": ["detekt<Compilation>", "on check"]},
+            "M": {"c": 3, "r": 1, "k": "p", "t": ["the same, for each", "JVM target"]},
+            "F": {"c": 4, "r": 0, "k": "d", "t": ["the library's own", "detekt file?"]},
+            "T3": {"c": 5, "r": 0, "k": "t", "status": "good", "t": ["three layers,", "the library's last"]},
+            "T2": {"c": 5, "r": 1, "k": "t", "status": "good", "t": ["two layers,", "framework's last"]}
+          },
+          "edges": [
+            ["IN", "S"],
+            ["S", "K"],
+            ["K", "J", "JVM"],
+            ["K", "M", "multi"],
+            ["K", "NO", "none"],
+            ["J", "F"],
+            ["M", "F"],
+            ["F", "T3", "there"],
+            ["F", "T2", "none"]
+          ],
+          "paths": [
+            {
+              "id": "jvm-yes",
+              "when": {"plugin": "jvm", "file": "yes"},
+              "path": ["IN", "S", "K", "J", "F", "T3"],
+              "outcome": "detekt runs its defaults, the framework's overrides and the library's own file; where two set a rule, the later wins.",
+              "irrelevant": []
+            },
+            {
+              "id": "jvm-no",
+              "when": {"plugin": "jvm", "file": "no"},
+              "path": ["IN", "S", "K", "J", "F", "T2"],
+              "outcome": "detekt runs its defaults with the framework's overrides.",
+              "irrelevant": []
+            },
+            {
+              "id": "mpp-yes",
+              "when": {"plugin": "mpp", "file": "yes"},
+              "path": ["IN", "S", "K", "M", "F", "T3"],
+              "outcome": "detekt runs its defaults, the framework's overrides and the library's own file; where two set a rule, the later wins.",
+              "irrelevant": []
+            },
+            {
+              "id": "mpp-no",
+              "when": {"plugin": "mpp", "file": "no"},
+              "path": ["IN", "S", "K", "M", "F", "T2"],
+              "outcome": "detekt runs its defaults with the framework's overrides.",
+              "irrelevant": []
+            },
+            {
+              "id": "none",
+              "when": {"plugin": "none"},
+              "path": ["IN", "S", "K", "NO"],
+              "outcome": "The module has the settings and the toolchain's default; detekt cannot run without the Kotlin plugin and is not applied.",
+              "irrelevant": ["file"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "From apply to the first set task",
+      "lede": "How a library's module gets its settings, detekt and test sets: step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "build-script", "n": "build script", "side": "consumer"},
+          {"id": "target-plugin", "n": "target plugin", "side": "external"},
+          {"id": "buildbaseplugin", "n": "BuildBasePlugin", "side": "wire"},
+          {"id": "spartanbuild", "n": "spartanBuild", "side": "server"},
+          {"id": "detekt", "n": "detekt", "side": "external"},
+          {"id": "target-seam", "n": "target seam", "side": "client"},
+          {"id": "gatingtest", "n": "gatingTest", "side": "client"}
+        ],
+        "steps": [
+          {
+            "id": "apply-library",
+            "from": "build-script",
+            "to": "target-plugin",
+            "label": "apply the library",
+            "n": "The script applies the plugin that brings the Kotlin target, for a JVM library the JVM library plugin."
+          },
+          {
+            "id": "apply-base",
+            "from": "target-plugin",
+            "to": "buildbaseplugin",
+            "label": "apply base",
+            "n": "That plugin first compares the framework versions, then applies this one."
+          },
+          {
+            "id": "create-with-defaults",
+            "from": "buildbaseplugin",
+            "to": "spartanbuild",
+            "label": "create, with defaults",
+            "n": "spartanBuild exists from here on, for the script and for the other plugins. No setting is read."
+          },
+          {
+            "id": "kotlin-plugin-applied",
+            "from": "target-plugin",
+            "to": "buildbaseplugin",
+            "label": "Kotlin plugin applied",
+            "n": "The base plugin reacts to it, whenever it comes."
+          },
+          {
+            "id": "apply-layer-files",
+            "from": "buildbaseplugin",
+            "to": "detekt",
+            "label": "apply, layer the files",
+            "n": "detekt is applied with the framework's configuration and, where there is one, the library's; the analysis of each JVM compilation joins check."
+          },
+          {
+            "id": "registertestsettasks-addtestdependencies",
+            "from": "target-plugin",
+            "to": "target-seam",
+            "label": "registerTestSetTasks, addTestDependencies",
+            "n": "With the target's test classes, class path and configuration names. Seven tasks are registered, none on check."
+          },
+          {
+            "id": "spartanbuild",
+            "from": "build-script",
+            "to": "spartanbuild",
+            "label": "spartanBuild { … }",
+            "n": "The script sets the library's values. Their order, and that of the plugins, does not matter."
+          },
+          {"id": "gradlew-gatingtest", "from": "build-script", "to": "gatingtest", "label": "./gradlew gatingTest", "n": "Gradle now creates the task."},
+          {
+            "id": "packageroot-packagesuffix",
+            "from": "gatingtest",
+            "to": "spartanbuild",
+            "label": "packageRoot, packageSuffix",
+            "n": "Read here, and final from here on: a script that sets one of them later fails."
+          },
+          {
+            "id": "set-s-tests-ran-none",
+            "from": "gatingtest",
+            "to": "build-script",
+            "label": "the set's tests ran; none is a pass",
+            "ret": true,
+            "n": "The set's name stays valid in every module, so an empty set passes."
+          }
+        ],
+        "phases": [
+          {"id": "apply", "label": "APPLY", "from": "apply-library", "to": "registertestsettasks-addtestdependencies"},
+          {"id": "script", "label": "SCRIPT", "from": "spartanbuild", "to": "spartanbuild"},
+          {"id": "run", "label": "RUN", "from": "gradlew-gatingtest", "to": "set-s-tests-ran-none"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "What happens when the plugin is applied, when each setting is read, and what is final after that.",
+      "cards": [
+        {
+          "id": "when-it-is-applied",
+          "title": "When it is applied",
+          "sub": "no setting is read here",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "create-spartanbuild", "text": "create `spartanBuild`"},
+                {"id": "set-defaults", "text": "set the defaults"},
+                {"id": "make-javatoolchain-default-gradle-s", "text": "make `javaToolchain` the default of Gradle's toolchain, once `java-base` is there"},
+                {"id": "wait-for-kotlin-plugin-detekt", "text": "wait for a Kotlin plugin: detekt, then the analyses on `check`"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "defaults",
+          "title": "Defaults",
+          "phase": "start",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"id": "setting", "text": "Setting"}, {"id": "default", "text": "Default"}],
+              "rows": [
+                {"id": "javafloor", "cells": ["`javaFloor`", "11"]},
+                {"id": "javatoolchain", "cells": ["`javaToolchain`", "21"]},
+                {"id": "kotlinlanguageversion", "cells": ["`kotlinLanguageVersion`", "2.5"]},
+                {"id": "kotlinapiversion", "cells": ["`kotlinApiVersion`", "none: the language version"]},
+                {"id": "experimentalmarker", "cells": ["`experimentalMarker`", "none"]},
+                {"id": "testsets-packageroot", "cells": ["`testSets.packageRoot`", "`com.spartanlabs.testing`"]},
+                {"id": "testsets-packagesuffix", "cells": ["`testSets.packageSuffix`", "none"]},
+                {"id": "staticanalysis-configfile", "cells": ["`staticAnalysis.configFile`", "`config/detekt/detekt.yml`, if it exists"]}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "three-settings-are-final-once",
+              "kind": "note",
+              "text": "**Three settings are final once read:** `javaToolchain`, `packageRoot` and `packageSuffix`. Setting one later fails the build; any other setting raises no error, and only what reads it afterwards sees the new value."
+            },
+            {
+              "id": "later-detekt-file-wins-rule",
+              "kind": "note",
+              "text": "**The later detekt file wins**, rule by rule: detekt's defaults, the framework's overrides, the library's own."
+            },
+            {
+              "id": "script-s-own-value-wins",
+              "kind": "note",
+              "text": "**A script's own value wins.** The toolchain setting is a default, so `java { toolchain { … } }` or `jvmToolchain(…)` overrides it."
+            }
+          ]
+        },
+        {
+          "id": "what-stays-after-build",
+          "title": "What stays after a build",
+          "phase": "stop",
+          "body": [
+            {
+              "id": "two-files-under-build-spartan",
+              "kind": "note",
+              "text": "Two files under `build/spartan-build/`: the framework's detekt configuration, written by a task so that a build reusing the configuration cache after `clean` has it, and `detekt-defaults.yml` when `detektGenerateConfig` ran. `clean` removes both."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"},
+        {"id": "stop-teardown", "mark": {"phase": "stop"}, "text": "stop · teardown"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "wrong-setting-fails-build-that",
+              "text": "A wrong setting fails the build that needs it, with an `InvalidUserDataException` that names the setting."
+            },
+            {
+              "id": "thrown-by-seam-unknowndomainobjectexception-without",
+              "text": "Thrown by the seam: `UnknownDomainObjectException` without the base plugin or the configuration, `InvalidUserDataException` on a second call."
+            },
+            {"id": "named-test-set-with-no", "text": "A named test set with no tests passes; a missing detekt file that was named fails detekt."},
+            {"id": "nothing-is-retried", "text": "Nothing is retried."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "registertestsettasks-addtestdependencies-for-plugin-that",
+              "text": "`registerTestSetTasks`, `addTestDependencies`: for a plugin that brings a Kotlin target {badge|Experimental · @ExperimentalSpartanBuildApi}"
+            },
+            {
+              "id": "spartanbuildframework-version-its-name-type",
+              "text": "`SpartanBuildFramework.version`: its name and type stay until 2.0.0 {badge|Experimental · @ExperimentalSpartanBuildApi}"
+            },
+            {
+              "id": "settings-types-are-abstract-but",
+              "text": "The settings types are abstract, but only Gradle creates them: their constructors are internal and their KDoc says not for subclassing."
+            },
+            {
+              "id": "readme-counts-settings-their-defaults",
+              "text": "The README counts the settings and their defaults as the framework's surface: a release that breaks one is a major release."
+            },
+            {"id": "gap-kdoc-states-no-tier", "text": "{gap|Gap: the KDoc states no tier for the settings types.}"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "19 classes",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"id": "integration", "name": "integration", "count": 7, "text": "7"},
+            {"id": "component", "name": "component", "count": 6, "text": "6"},
+            {"id": "gating", "name": "gating", "count": 5, "text": "5"},
+            {"id": "deterministic", "name": "deterministic", "count": 1, "text": "1"}
+          ]
+        },
+        {
+          "id": "packages-com-spartanlabs-testing-set",
+          "kind": "text",
+          "text": "Packages `com.spartanlabs.testing.<set>.build`; run one set with `./gradlew :build-base:gatingTest`. The integration set runs nested builds and is not on `check`. Report: `build/reports/tests/index.html`. The Tests figure above counts the classes with a plain test; one here has only parameterized ones."
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; released on 2026-12-24."},
+            {"id": "checked-on-check-api-build", "text": "Checked on `check`: `api/build-base.api`, which leaves out what carries the opt-in marker."},
+            {"id": "runs-on-gradle-9-with", "text": "Runs on Gradle 9 with Java 17 or newer; compiled at Kotlin 2.4."},
+            {
+              "id": "framework-s-plugins-work-together",
+              "text": "The framework's plugins work together at one version only, and a mix fails when it is applied."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "settings-are-set-on-thread",
+              "text": "The settings are set on the thread that evaluates the script and read there or later, through Gradle's providers."
+            },
+            {"id": "seam-is-called-while-project", "text": "The seam is called while the project is configured, on the thread that configures it."},
+            {"id": "one-settings-object-for-each", "text": "One settings object for each project; none is shared between projects."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "nothing-to-close-plugin-opens", "text": "Nothing to close: the plugin opens no file, process or connection that outlives a task."}]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "no-api-dependency-consumer-module", "text": "No `api` dependency: a consumer of the module inherits nothing to compile against."},
+            {
+              "id": "plugin-carries-detekt-at-catalog",
+              "text": "The plugin carries detekt at the catalog's version at run time; it does not bring the Kotlin plugin."
+            },
+            {
+              "id": "consumed-by-libraries-this-organization",
+              "text": "Consumed by libraries of this organization only; they can resolve it from Maven Central."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-23",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 12,
+                "total": 12,
+                "units": [
+                  {"name": "The repository's own build", "state": "done"},
+                  {"name": "The TestKit harness", "state": "done"},
+                  {"name": "Continuous integration", "state": "done"},
+                  {"name": "The base plugin", "state": "done"},
+                  {"name": "The JVM library plugin", "state": "done"},
+                  {"name": "The publishing plugin: publication and API documentation", "state": "done"},
+                  {"name": "The published-output checks", "state": "done"},
+                  {"name": "The published version catalog", "state": "done"},
+                  {"name": "The markers module", "state": "done"},
+                  {"name": "The acceptance tests", "state": "done"},
+                  {"name": "The project site", "state": "done"},
+                  {"name": "The first release", "state": "done"}
+                ]
+              },
+              "badges": [{"id": "closed", "text": "closed"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartanlabsbuildframework-6",
+                      "issue": 6,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The base plugin",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-7",
+                      "issue": 7,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The JVM library plugin",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The publishing plugin: publication and API documentation",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-14",
+                      "issue": 14,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The first release",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    }
+                  ]
+                },
+                {"id": "8-more-its-issues-touch", "kind": "text", "text": "8 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "4 open · 2026-12-24",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-15",
+              "issue": 15,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "The multiplatform library plugin",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-21",
+              "issue": 21,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "Values shared by a library's modules",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-35",
+              "issue": 35,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "The gating sets of build-base and build-jvm-library test no behaviour of their plugin",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-38",
+              "issue": 38,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "test-harness's in-memory project helper is tested in build-base, because the harness's test JVMs bind logback",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "readme-base-plugin-every-setting",
+              "text": "[README, The base plugin](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md#the-base-plugin) — every setting and what a script can still override"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {
+              "id": "plans-that-shaped-system-1",
+              "text": "Plans that shaped the system: [#1](issue:1) — [its architecture](file:docs/plans/1-jvm-build-framework/architecture.md)"
+            },
+            {
+              "id": "6-base-plugin-issue-board",
+              "text": "[#6](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/6) [The base plugin](board:6) — the issue board that built the plugin; [as built](file:docs/plans/1-jvm-build-framework/6-base-plugin/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/6-base-plugin/consequences.md)"
+            },
+            {
+              "id": "7-jvm-library-plugin-issue",
+              "text": "[#7](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/7) [The JVM library plugin](board:7) — the issue board that left the Kotlin API version without a default; [as built](file:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/consequences.md)"
+            },
+            {
+              "id": "8-publishing-plugin-publication-api",
+              "text": "[#8](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8) [The publishing plugin: publication and API documentation](board:8) — the issue board that let the DSL marker mark a type; [as built](file:docs/plans/1-jvm-build-framework/8-publishing-plugin/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/8-publishing-plugin/consequences.md)"
+            },
+            {
+              "id": "14-first-release-issue-board",
+              "text": "[#14](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14) [The first release](board:14) — the issue board that took the framework's line to `1.0.0` and wrote what a release may change; [as built](file:docs/plans/1-jvm-build-framework/14-first-release/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/14-first-release/consequences.md)"
+            },
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
+    "source": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/build-base/src/main/kotlin/com/spartanlabs/build/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-jvm-build-framework",
+      "6": "at:docs/plans/1-jvm-build-framework/6-base-plugin",
+      "7": "at:docs/plans/1-jvm-build-framework/7-jvm-library-plugin",
+      "8": "at:docs/plans/1-jvm-build-framework/8-publishing-plugin",
+      "14": "at:docs/plans/1-jvm-build-framework/14-first-release"
+    }
+  }
+}
+</script>
 
 <!-- The board's state. A verbatim copy of state.json beside the board (scripts/embed.js state.json index.html state): its stamp, version and
      last amendment, which apply-state.js restamps on a feature branch and at the landing (system/RULES.md §10). -->
@@ -887,7 +1719,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   "lastAmended": {"issue": 14, "title": "The first release", "sha": "eaa20ff"},
   "written": {"sha": "eaa20ff"},
   "surface": {"computed": {"sha": "eaa20ff", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/", "modules": [{"module": "build-base", "explicitApi": true, "version": null, "dump": {"path": "build-base/api/build-base.api", "lines": 27, "classes": 5, "members": 12}}], "types": [{"name": "ExperimentalSpartanBuildApi", "kind": "annotation", "mods": "annotation", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/ExperimentalSpartanBuildApi.kt", "line": 24, "ref": "build-base/com.spartanlabs.build/-experimental-spartan-build-api/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "SpartanBuildDsl", "kind": "annotation", "mods": "annotation", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildDsl.kt", "line": 21, "ref": "build-base/com.spartanlabs.build/-spartan-build-dsl/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "SpartanBuildExtension", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildExtension.kt", "line": 37, "ref": "build-base/com.spartanlabs.build/-spartan-build-extension/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 9, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "javaFloor", "how": "abstract", "kind": "val", "protected": false, "line": 46}, {"name": "javaToolchain", "how": "abstract", "kind": "val", "protected": false, "line": 54}, {"name": "kotlinLanguageVersion", "how": "abstract", "kind": "val", "protected": false, "line": 62}, {"name": "kotlinApiVersion", "how": "abstract", "kind": "val", "protected": false, "line": 71}, {"name": "experimentalMarker", "how": "abstract", "kind": "val", "protected": false, "line": 82}, {"name": "testSets", "how": "abstract", "kind": "val", "protected": false, "line": 86}, {"name": "staticAnalysis", "how": "abstract", "kind": "val", "protected": false, "line": 99}]}, {"name": "SpartanBuildFramework", "kind": "object", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildFramework.kt", "line": 5, "ref": "build-base/com.spartanlabs.build/-spartan-build-framework/index.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 4, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "StaticAnalysisSettings", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/StaticAnalysisSettings.kt", "line": 15, "ref": "build-base/com.spartanlabs.build/-static-analysis-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [], "returnedBy": [{"member": "SpartanBuildExtension.getStaticAnalysis", "system": "base-plugin"}], "hooks": [{"name": "configFile", "how": "abstract", "kind": "val", "protected": false, "line": 22}]}, {"name": "registerTestSetTasks", "kind": "fun", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 33, "ref": "build-base/com.spartanlabs.build/register-test-set-tasks.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 32, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "addTestDependencies", "kind": "fun", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 67, "ref": "build-base/com.spartanlabs.build/add-test-dependencies.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 66, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "TestSetsSettings", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TestSetsSettings.kt", "line": 16, "ref": "build-base/com.spartanlabs.build/-test-sets-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "SpartanBuildExtension.getTestSets", "system": "base-plugin"}], "hooks": [{"name": "packageRoot", "how": "abstract", "kind": "val", "protected": false, "line": 23}, {"name": "packageSuffix", "how": "abstract", "kind": "val", "protected": false, "line": 31}]}], "functions": [{"name": "registerTestSetTasks", "kind": "fun", "system": "base-plugin", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 33, "inDump": false}, {"name": "addTestDependencies", "kind": "fun", "system": "base-plugin", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 67, "inDump": false}], "taken": []},
-  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T04:48:49Z", "inside": [{"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Depends on (api) and applies"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Depends on (api) and applies"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Tests, from its published files"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Applies"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Reads the compiler settings of"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Calls, with the test source set"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Compares its version with"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Applies"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Adds four blocks to"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Compares its version with"}], "artifact": {"module": "build-base", "coordinates": "io.github.spartanlaboratories:build-base", "version": "1.0.0", "unreleased": true, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "beedfda", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "2ee0d26", "found": []}, {"repo": ".dashboards", "sha": "c0064bc", "found": []}, {"repo": "MyGameTools", "sha": "2c3a718", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Sets the values of"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T05:48:26Z", "inside": [{"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Depends on (api) and applies"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Depends on (api) and applies"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Tests, from its published files"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Applies"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Reads the compiler settings of"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Calls, with the test source set"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Compares its version with"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Applies"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Adds four blocks to"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Compares its version with"}], "artifact": {"module": "build-base", "coordinates": "io.github.spartanlaboratories:build-base", "version": "1.0.0", "unreleased": false, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "2dd937d", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "208a1f2", "found": []}, {"repo": ".dashboards", "sha": "d0a3bd7", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Sets the values of"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
   "figures": {"computed": {"sha": "eaa20ff", "from": "git"}, "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}},
   "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}}]
 }
@@ -1005,6 +1837,8 @@ const day=v=>{ const s=String(v==null?"":v).trim(), u=STAMP_RE.test(s)&&utcIso(s
    system/scripts/contentlib.js runs this same text to read and check a board: the marks of a text and the look-up of a decision path stand
    here once. A board that keeps its content as HTML has no content block and none of those places, and none of this applies to it. */
 const boardContent=(()=>{
+/* the form of the content this text draws (system/content.schema.json); a check reads it here, on the page */
+const FORM="state-board/2";
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k), q=v=>JSON.stringify(v), list=v=>v==null?[]:[].concat(v);
 const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"), A=s=>E(s).replace(/"/g,"&quot;");
 /* ----- A marked text ----- */
@@ -1063,7 +1897,7 @@ const wordsOf=R=>R.map(r=>r.text||r.code||wordsOf(r.bold||r.stress||r.words||[])
 const plainText=s=>wordsOf(parseText(s));
 /* ----- A decision path ----- */
 /* the state every combination of a flow's controls gives, and the line of its paths a state takes: the first whose `when` matches, or null */
-const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.key]:o[0]}))),[{}]);
+const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.id]:o[0]}))),[{}]);
 const takes=(line,s)=>Object.entries(line.when).every(([k,v])=>list(v).includes(s[k]));
 const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
 /* ----- Links ----- */
@@ -1071,12 +1905,12 @@ const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
    board's is dashboard.html, any other's index.html */
 function relative(dir,to){ const a=dir.split("/").filter(Boolean), b=to.split("/"); let k=0; while(k<a.length&&k<b.length-1&&a[k]===b[k]) k++; return "../".repeat(a.length-k)+b.slice(k).join("/"); }
 const boardFile=(t,issue)=>{ const [p,...f]=t.split("#"); return `${p}/${issue||/^docs\/plans\/[^/]/.test(p)?"dashboard":"index"}.html${f.length?"#"+f.join("#"):""}`; };
-const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.key}`;
+const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.slug}`;
 
 /* the parts of the board of content C, standing in the folder `dir` of its repository */
 function parts(C,dir){
   dir=dir==null?folderOf(C):dir;
-  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.key===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
+  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.id===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
   const cls=(...L)=>{ const c=L.filter(Boolean).join(" "); return c?` class="${c}"`:""; }, tied=x=>(x.part?` data-part="${A(x.part)}"`:"");
   const maps={};
   /* a text's HTML; one whose marks do not read is shown as it is written (contentlib.js refuses it) */
@@ -1121,11 +1955,11 @@ function parts(C,dir){
   /* boxes and lines at their places: a box is a system's, in its colour, or a third party's, neutral; a line of scope api is thick, one of
      scope implementation thin. bodyMaps(), below, gives a box its entry in the inspector */
   const edge=(b,t)=>{ const cx=b.at.x+b.size.width/2, cy=b.at.y+b.size.height/2, dx=t.at.x+t.size.width/2-cx, dy=t.at.y+t.size.height/2-cy; if(!dx&&!dy) return [cx,cy]; const k=Math.min(Math.abs(b.size.width/2/(dx||1e-9)),Math.abs(b.size.height/2/(dy||1e-9))); return [cx+dx*k,cy+dy*k].map(v=>Math.round(v*100)/100); };
-  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.key===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
+  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.id===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
     return `<div class="scroll"><svg class="body-map" data-map="${A(at)}" viewBox="0 0 ${b.size.width} ${b.size.height}" role="img" aria-label="${A(b.label)}">${arrow(id)}`
       +b.lines.map(l=>{ const [ax,ay]=edge(box(l.from),box(l.to)), [bx,by]=edge(box(l.to),box(l.from)), mx=(ax+bx)/2, my=(ay+by)/2, w=l.label?l.label.length*5.4+10:0;
         return `<g${cls("ddep",l.scope==="implementation"?"impl":l.scope,far(l)&&"planned")}><path d="M${ax},${ay} L${bx},${by}" marker-end="url(#${id})"/>${l.label?`<rect class="lbg" x="${mx-w/2}" y="${my-7}" width="${w}" height="13" rx="6"/><text x="${mx}" y="${my+3}" text-anchor="middle">${E(l.label)}</text>`:""}</g>`; }).join("")
-      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.key)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
+      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.id)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
       +list(b.notes).map(n=>label(n,"note")).join("")+`</svg></div>`; };
   const BLOCK={
     text:b=>`<p${cls({more:"more",remark:"note"}[b.role])}>${rich(b.text)}</p>`,
@@ -1134,49 +1968,49 @@ function parts(C,dir){
     documents:b=>`<ul class="docs">${b.items.map(x=>`<li>${rich(x.text)}</li>`).join("")}</ul>`,
     steps:b=>`<ol class="steps">${b.items.map(x=>`<li${cls(PH[x.phase],x.planned&&"planned")}${tied(x)}>${rich(x.text)}</li>`).join("")}</ol>`,
     issues:b=>`<ul class="issues">${b.rows.map(r=>`<li>${issue(r)}</li>`).join("")}</ul>`,
-    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.key)}</li>`).join("")}</ol>`,
+    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.id)}</li>`).join("")}</ol>`,
     table,bars,states,map};
-  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.key)).join("");
-  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.key)}</div>`;
+  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.id)).join("");
+  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.id)}</div>`;
 
   /* ----- Legends ----- */
   const mark=m=>m.start?`<span class="pill ${m.start}">${rich(m.word)}</span>`:`<i${cls(...(m.side?[m.visibility==="public"&&"pub",SIDE[m.side],m.state==="planned"&&"pln"]:[PH[m.phase]||BAR[m.thread]||{dot:"dot",standalone:"std"}[m.shape]||(m.state==="planned"?"pln":"")]))}></i>`;
   const entries=t=>list(t.legend).map(l=>`<span>${mark(l.mark)}${rich(l.text)}</span>`).join("");
   /* a Legend of the board's own entries; `more` marks one bodyKeys(), below, completes from what its Tab draws */
-  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.key}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
+  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.id}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
 
   /* ----- The Tabs ----- */
   const T=tab("threads"), byName=Object.fromEntries(list(T.threads).map(t=>[t.name,t]));
   const thread=t=>`<div${cls("thread",!t.plainRow&&t.side,t.planned&&"planned")}${t.sys?` data-sys="${A(t.sys)}"`:""}${tied(t)} data-t="${A(t.name)}" tabindex="0" role="button"><span class="n">${t.shown!=null?rich(t.shown):E(t.name)}</span>${t.start?`<span class="pill ${t.start.kind}">${rich(t.start.word)}</span>`:""}<span class="r">${rich(t.short)}</span></div>`;
-  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.key)).join("")}</div>`;
-  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.key);
+  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.id)).join("")}</div>`;
+  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.id);
   const svg=(id,h,t)=>`<svg id="${id}" viewBox="0 0 ${h}" role="img" aria-label="${A(t.alt!=null?t.alt:plainOf(t.title||t.label||""))}"></svg>`;
   const plainOf=s=>{ try{ return plainText(s); }catch(e){ return s; } };
   const S=tab("structure"), M=S.map||{}, L=tab("lifecycles");
-  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.key));
+  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.id));
   const CHIP={version:'<span class="chip" id="chip-version" hidden></span>',asis:'<span class="chip" id="chip-asis" hidden></span>',written:'<span class="chip" id="chip-written" hidden></span>',model:'<span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>',systems:'<span class="chip"><span class="ck">systems</span> <b id="sys-count">…</b></span>'};
   const slots={
     header:`<header><div class="crumbs">${rich(C.header.trail)}</div><h1>${rich(C.header.name)}</h1><p class="function">${rich(C.header.function)}</p><div class="chips">${C.header.chips.map(c=>c.from?CHIP[c.from]:`<span${cls("chip",c.wide&&"wide")}${c.status?` data-sys-status="${A(c.status)}"`:""}><span class="ck">${rich(c.label)}</span> ${rich(c.value)}</span>`).join("")}</div></header>`,
     figures:C.figures?`<section class="kpis" aria-label="Key figures">${C.figures.map(f=>`<div class="kpi-tile"><div class="l">${rich(f.label)}</div><div class="v">${rich(f.value)}</div>${f.note!=null?`<div class="s">${rich(f.note)}</div>`:""}${f.bar?`<div class="seg-bar" aria-hidden="true">${f.bar.map(b=>`<i style="width:${b.share}%;background:var(--${b.tone})"></i>`).join("")}</div>`:""}</div>`).join("")}</section>`:"",
-    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.key==="c4"&&"model")} role="tab" id="t-${t.key}" aria-controls="p-${t.key}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
+    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.id==="c4"&&"model")} role="tab" id="t-${t.id}" aria-controls="p-${t.id}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
     "structure-map":svg("svg-structure",one?`1000 ${M.h||612}`:`1000 ${M.height||330}`,S), "structure-legend":legend(S),
     "c4-lede":tab("c4").lede!=null?lede(tab("c4")):"",
     "threads-groups":`<div class="threads">${list(T.groups).map(group).join("")}</div>`, "threads-legend":legend(T), "threads-after":list(T.after).map(under).join(""),
     "datagrams-path":svg("svg-flow",one?"980 580":"980 300",tab("datagrams")), "reliable-steps":svg("svg-seq",one?"1000 600":"1000 300",tab("reliable")),
-    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,key:"lifecycles"},!one&&"systems"),
-    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.key}" aria-labelledby="t-${t.key}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.key)}${legend(t,"all")}</section>`).join(""),
+    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,id:"lifecycles"},!one&&"systems"),
+    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.id}" aria-labelledby="t-${t.id}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.id)}${legend(t,"all")}</section>`).join(""),
     guarantees:C.guarantees.map(c=>card(c,"guarantee-card","guarantees")).join(""), context:C.context.map(c=>card(c,"card","context")).join(""), footer:rich(C.footer)};
-  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.key?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
+  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.id?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
 
   /* ----- What the renderers read: MODEL, the links, what the inspector says on a Tab ----- */
   const lines=T.threads?Object.fromEntries(T.threads.map(({name,short,shown,start,plainRow,...x})=>[name,one&&!x.sends?{...x,sends:[]}:x])):{};
-  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.key===k);
-  const NONE=[{key:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{key:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
+  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.id===k);
+  const NONE=[{id:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{id:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
   const model={sides:C.sides,
     structure:{...M,lanes:list(M.lanes).map(l=>[l.text,l.at.x,l.at.y,...(l.align?[l.align]:[])]),notes:list(M.notes).map(n=>({x:n.at.x,y:n.at.y,lines:n.lines})),nodes:list(M.nodes),...(one?{}:{deps:list(M.deps)})},
     c4:tab("c4").elements||{},threads:lines,
-    flows:(tab("datagrams").flows||NONE).map(f=>{ const {key,label,paths,...x}=f; return {id:key,label,...x,paths:paths.map(({key:k,...p})=>p),rules:s=>litPath(f,s)}; }),
-    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({key,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({key,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
+    flows:(tab("datagrams").flows||NONE).map(f=>{ return {...f,controls:f.controls.map(({id,...c})=>({key:id,...c})),paths:f.paths.map(({id,...p})=>p),rules:s=>litPath(f,s)}; }),
+    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({id,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({id,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
     ...(C.words?{words:C.words}:{})};
   const K=C.links, target=(a,is)=>relative(dir,boardFile(a.replace(/^at:/,""),is));
   /* the page's title, on the browser's tab: the board's name, and on a system board its repository's after it, which two boards of one name differ by */
@@ -1184,7 +2018,7 @@ function parts(C,dir){
   return {title:plainOf(C.header.name)+(repoName?" · "+repoName:""),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
     links:{repository:K.repository||"",source:K.source||"",boards:Object.fromEntries(Object.entries(K.boards||{}).map(([n,a])=>[n,target(a,true)])),workBoard:{committed:K.workBoard?relative(dir,K.workBoard.replace(/^at:/,"")+"/index.html"):null,live:relative(dir,"docs/plans/.live/index.js")}}};
 }
-return {MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
+return {FORM,MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
 })();
 /* The board drawn from its content block before anything below reads the page: the places filled, a Tab the content leaves out hidden with
    its Panel. CONTENT is what the renderers take from it: MODEL, the links, the boxes of the maps, what the inspector says on a Tab. */
@@ -1196,8 +2030,8 @@ const CONTENT=(()=>{ const e=document.getElementById("content"), none={slots:{},
 function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]").forEach(t=>{ const u=STAMP_RE.test(t.getAttribute("datetime"))&&utcIso(t.getAttribute("datetime")); if(!u||t.dataset.local) return;
   t.dataset.local="1"; t.title=`${u} (UTC)`; t.textContent=new Date(u).toLocaleString(undefined,LOCAL_FMT); }); }
 window.addEventListener("DOMContentLoaded",()=>localizeTimes());
-const REPO="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework";
-const SRC=REPO+"/blob/main/build-base/src/main/kotlin/com/spartanlabs/build/"; // every d.files entry links under here
+const REPO=CONTENT.links.repository;
+const SRC=CONTENT.links.source; // fill: every d.files entry links under here
 const NS="http://www.w3.org/2000/svg";
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const txt=(p,x,y,lines,cls,anchor,dy)=>{const t=mk("text",{x,y,class:cls||"","text-anchor":anchor||"start"},p);(Array.isArray(lines)?lines:[lines]).forEach((l,i)=>{const s=mk("tspan",{x,dy:i?(dy||12):0},t);s.textContent=l;});return t;};
@@ -1211,7 +2045,7 @@ const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"1":"../../plans/1-jvm-build-framework/dashboard.html","6":"../../plans/1-jvm-build-framework/6-base-plugin/dashboard.html","7":"../../plans/1-jvm-build-framework/7-jvm-library-plugin/dashboard.html","8":"../../plans/1-jvm-build-framework/8-publishing-plugin/dashboard.html","14":"../../plans/1-jvm-build-framework/14-first-release/dashboard.html"};
+const BOARDS=CONTENT.links.boards; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1222,7 +2056,7 @@ const boardOf=n=>(LIVE_BOARDS&&LIVE_BOARDS.get(String(n)))||(Object.prototype.ha
    marker, docs/plans/.live/index.js, which board.js --live writes in each checkout. A link to the repository work board opens the live view when
    its marker loads (the board on this machine), else the committed one, else stays plain text: the hand-written
    <a data-workboard>repository work board</a>, and the Plans card's line the renderer adds when the board has none. */
-const WORK_BOARD={"committed":"../../plans/index.html","live":"../../plans/.live/index.js"};
+const WORK_BOARD=CONTENT.links.workBoard; // fill: the repository work board relative to this board, on this one line: {"committed": "../../plans/index.html" or null, "live": "../../plans/.live/index.js"}
 /* A live marker (plan/RULES.md §5): a script in the git-ignored docs/plans/.live/ that sets one key of window.DASHBOARDS_LIVE; cb gets
    its value, or null when the marker is not there (a published copy, another clone, no live view on this machine). */
 function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.createElement("script"); sc.src=src+(src.includes("?")?"&":"?")+"t="+Date.now();
@@ -1264,63 +2098,7 @@ function arrowDefs(svg,id,color){ const d=mk("defs",{},svg); const m=mk("marker"
    What the renderers below draw: the map, the C4 elements its boxes are, the threads, the decision paths, the sequence and the board's own
    words, taken from the content block (system/content.schema.json says what each field is). */
 const MODEL = {
-  sides:{server:"the settings",client:"the target seam",wire:"what the plugin does",consumer:"a library's build script",external:"another plugin"},
-  c4:{ext:"repo.base.ext",sets:"repo.base.sets",analysis:"repo.base.analysis",marker:"repo.base.marker",seam:"repo.base.seam",framework:"repo.base.framework",optin:"repo.base.optin",testset:"repo.base.testset",plugin:"repo.base.plugin",detekt:"repo.base.detekt",writer:"repo.base.writer",compilations:"repo.base.compilations"},
-  structure:{
-    h:470,
-    lanes:[["WHAT A BUILD SCRIPT SETS",40,34,"start"],["WHAT THE PLUGIN DOES",40,234,"start"],["WHAT ANOTHER PLUGIN CALLS",540,34,"start"]],
-    notes:[{x:556,y:396,lines:["The seam and the version are experimental: they may change in a","minor release, and the API dump leaves them out."]}],
-    nodes:[
-      {id:"ext",side:"server",vis:"pub",container:true,x:40,y:46,w:460,h:160,t:"SpartanBuildExtension",s:"spartanBuild { … } · the library in eight settings",d:{role:"The settings that describe a library to every plugin of the framework: javaFloor, javaToolchain, kotlinLanguageVersion, kotlinApiVersion and experimentalMarker, and the two blocks below. The other plugins read it, and the publishing plugin adds four blocks of its own to it.",vis:"public · abstract class, created by Gradle",files:["SpartanBuildExtension.kt"],threads:["configuration","task-worker"]}},
-      {id:"sets",side:"server",vis:"pub",x:60,y:100,w:200,h:50,t:"TestSetsSettings",s:["testSets { packageRoot,","packageSuffix }"],d:{role:"Where the library's tests are: each named set is the classes of one package, <packageRoot>.<set>, or <packageRoot>.<set>.<packageSuffix>. A value that is not a package name fails when a set's task is created.",vis:"public · abstract class",files:["TestSetsSettings.kt"],threads:["configuration"]}},
-      {id:"analysis",side:"server",vis:"pub",x:280,y:100,w:200,h:50,t:"StaticAnalysisSettings",s:["staticAnalysis { configFile }"],d:{role:"The library's own detekt configuration, layered over the framework's; it needs only the rules it changes.",vis:"public · abstract class",files:["StaticAnalysisSettings.kt"],threads:["configuration","task-worker"]}},
-      {id:"marker",side:"server",vis:"pub",x:60,y:160,w:420,h:34,t:"SpartanBuildDsl",s:"DSL marker: a nested block cannot name an outer setting by accident",d:{role:"Marks each settings type, and a type of Gradle's own where a block hands one to a script, as the publishing plugin does with the POM.",vis:"public · annotation",files:["SpartanBuildDsl.kt"]}},
-      {id:"plugin",side:"wire",vis:"int",x:40,y:246,w:460,h:50,t:"BuildBasePlugin",s:["creates the extension, sets its defaults, sets the toolchain's default,","then waits for a Kotlin plugin"],d:{role:"The entry behind the plugin id io.github.spartanlaboratories.build.base. It reads no setting while it is applied and applies no Kotlin plugin itself.",vis:"internal · Plugin<Project>",files:["BuildBasePlugin.kt"],threads:["configuration"]}},
-      {id:"detekt",side:"wire",vis:"int",x:40,y:316,w:220,h:50,t:"applyDetekt",s:["detekt, with three layers","of configuration"],d:{role:"Applies detekt and sets its configuration files: the framework's first and the library's last, over detekt's own defaults. It also sends detektGenerateConfig to the build directory, so it never overwrites a file the analysis reads.",vis:"internal · function",files:["DetektConvention.kt"],threads:["configuration"]}},
-      {id:"compilations",side:"wire",vis:"int",x:280,y:316,w:220,h:50,t:"CompilationAnalysis",s:["type-resolving detekt tasks,","on check"],d:{role:"detekt puts only its plain task on check, and that one has no class path, so a rule that needs types never runs there. This joins the task of each JVM compilation instead. It is the only code that names types of the Kotlin plugin, and Gradle loads it only where one is applied.",vis:"internal · object",files:["CompilationAnalysis.kt"],threads:["configuration"]}},
-      {id:"writer",side:"wire",vis:"int",x:40,y:386,w:460,h:50,t:"WriteDetektBaselineConfig",s:["writes the framework's detekt file from its jar to","build/spartan-build/detekt-baseline.yml"],d:{role:"A cacheable task, not the plugin, writes the file, so a build that reuses the configuration cache after clean still has it. The framework's configuration has one override: a coroutine's swallowed cancellation is reported.",vis:"internal · task type",files:["WriteDetektBaselineConfig.kt"],threads:["task-worker"]}},
-      {id:"seam",side:"client",vis:"pub",x:540,y:46,w:420,h:70,t:"registerTestSetTasks · addTestDependencies",s:["seven tasks over a target's test classes, gatingTest to uatTest;","JUnit 5, kotlin.test and logback for its test configurations"],d:{role:"The target seam. The base plugin knows neither where a target's test classes are nor what its configurations are called, so the plugin that brings the target says so. No set task is on check, whose test runs every class; a set without tests passes.",vis:"public · experimental extension functions",files:["TargetSeam.kt"],threads:["configuration","test-jvm"]}},
-      {id:"testset",side:"client",vis:"int",x:540,y:136,w:420,h:50,t:"TestSet",s:["gating · component · integration · deterministic · e2e ·","nonfunctional · uat, and each set's package pattern"],d:{role:"The seven sets, the name of each one's task and the filter that selects it. Each segment of a package setting has to be a Java identifier, because a pattern that selects nothing would pass.",vis:"internal · enum",files:["TestSet.kt"],threads:["configuration"]}},
-      {id:"framework",side:"client",vis:"pub",x:540,y:246,w:420,h:50,t:"SpartanBuildFramework",s:["version: the framework version of this build-base"],d:{role:"What the other plugins compare with their own version before anything else, so a mix of versions fails with a message that names both.",vis:"public · experimental object",files:["SpartanBuildFramework.kt"],threads:["configuration"]}},
-      {id:"optin",side:"client",vis:"pub",x:540,y:316,w:420,h:50,t:"ExperimentalSpartanBuildApi",s:["opt-in marker: a call without @OptIn does not compile"],d:{role:"Marks what a plugin built on this one calls and no library's script needs. The annotation stays when nothing carries it any more, so an opt-in keeps compiling.",vis:"public · annotation",files:["ExperimentalSpartanBuildApi.kt"]}}
-    ]
-  },
-  words:{sends:"Hands on"},
-  threads:{
-    "configuration":{side:"wire",kind:"Gradle's configuration thread",daemon:false,created:"by Gradle, when the module is configured; not at all when the configuration cache is reused",runs:"the plugin's apply, the library's script with its spartanBuild block, the reactions to the Java and Kotlin plugins, and the seam's two functions.",sends:["the registered tasks, to Gradle"],note:"A test set's package is read here, when the set's task is created."},
-    "task-worker":{side:"wire",kind:"Gradle's task workers",daemon:false,created:"by Gradle, when a scheduled task has to run",runs:"writeDetektBaselineConfig, which writes one file, and detekt's own tasks, which read it with the library's file.",sends:[],note:""},
-    "test-jvm":{side:"client",kind:"process",daemon:false,created:"by each set task when it runs",runs:"the tests of the set's package in the library, on the JUnit Platform.",sends:[],note:"Started by Gradle's own Test task; this plugin only registers and configures it."}
-  },
-  flows:[
-    {id:"kotlin",label:"module",kicker:"DECISION PATH",runsOn:"configuration",foot:"decided while the module is configured, whatever the order of the plugins",
-     controls:[{key:"plugin",label:"Kotlin plugin",def:"jvm",options:[["jvm","Kotlin JVM"],["mpp","Multiplatform"],["none","none"]]},{key:"file",label:"Library's detekt file",def:"no",options:[["yes","there"],["no","none"]]}],
-     names:{jvm:"a module with the Kotlin JVM plugin",mpp:"a module with Kotlin Multiplatform",none:"a module without Kotlin"},
-     nodes:{IN:{c:0,r:0,k:"p",t:["the base plugin","is applied"]},S:{c:1,r:0,k:"p",t:["settings and","toolchain default"]},K:{c:2,r:0,k:"d",t:["a Kotlin plugin","applied?"]},NO:{c:3,r:2,k:"t",status:"neutral",t:["settings only,","no detekt"]},
-            J:{c:3,r:0,k:"p",t:["detekt<Compilation>","on check"]},M:{c:3,r:1,k:"p",t:["the same, for each","JVM target"]},F:{c:4,r:0,k:"d",t:["the library's own","detekt file?"]},T3:{c:5,r:0,k:"t",status:"good",t:["three layers,","the library's last"]},T2:{c:5,r:1,k:"t",status:"good",t:["two layers,","framework's last"]}},
-     edges:[["IN","S"],["S","K"],["K","J","JVM"],["K","M","multi"],["K","NO","none"],["J","F"],["M","F"],["F","T3","there"],["F","T2","none"]],
-     rules(s){ const p=["IN","S","K"], R=(outcome,irrelevant)=>({path:p,outcome,irrelevant:irrelevant||[]});
-       if(s.plugin==="none"){ p.push("NO"); return R("The module has the settings and the toolchain's default; detekt cannot run without the Kotlin plugin and is not applied.",["file"]); }
-       p.push(s.plugin==="jvm"?"J":"M","F");
-       if(s.file==="yes"){ p.push("T3"); return R("detekt runs its defaults, the framework's overrides and the library's own file; where two set a rule, the later wins."); }
-       p.push("T2"); return R("detekt runs its defaults with the framework's overrides."); }}
-  ],
-  sequence:{
-    kicker:"SEQUENCE",
-    lifelines:[{n:"build script",side:"consumer"},{n:"target plugin",side:"external"},{n:"BuildBasePlugin",side:"wire"},{n:"spartanBuild",side:"server"},{n:"detekt",side:"external"},{n:"target seam",side:"client"},{n:"gatingTest",side:"client"}],
-    phases:[["APPLY",0,5],["SCRIPT",6,6],["RUN",7,9]],
-    steps:[
-      {f:0,t:1,l:"apply the library",n:"The script applies the plugin that brings the Kotlin target, for a JVM library the JVM library plugin."},
-      {f:1,t:2,l:"apply base",n:"That plugin first compares the framework versions, then applies this one."},
-      {f:2,t:3,l:"create, with defaults",n:"spartanBuild exists from here on, for the script and for the other plugins. No setting is read."},
-      {f:1,t:2,l:"Kotlin plugin applied",n:"The base plugin reacts to it, whenever it comes."},
-      {f:2,t:4,l:"apply, layer the files",n:"detekt is applied with the framework's configuration and, where there is one, the library's; the analysis of each JVM compilation joins check."},
-      {f:1,t:5,l:"registerTestSetTasks, addTestDependencies",n:"With the target's test classes, class path and configuration names. Seven tasks are registered, none on check."},
-      {f:0,t:3,l:"spartanBuild { … }",n:"The script sets the library's values. Their order, and that of the plugins, does not matter."},
-      {f:0,t:6,l:"./gradlew gatingTest",n:"Gradle now creates the task."},
-      {f:6,t:3,l:"packageRoot, packageSuffix",n:"Read here, and final from here on: a script that sets one of them later fails."},
-      {f:6,t:0,l:"the set's tests ran; none is a pass",ret:true,n:"The set's name stays valid in every module, so an empty set passes."}
-    ]
-  }
+  ...CONTENT.model
 };
 
 /* =========================================================================
@@ -1877,9 +2655,9 @@ sectionKeys();
 /* ---------- What a Tab of the board's own draws (content.json, a Tab with a body) ----------
    A map's boxes in the inspector, and the Legends completed from what their Panel draws: the systems, what a map's boxes and lines are, how
    far an input is checked, a gap, planned. A board that keeps its content as HTML has none of these. */
-function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.key===k), list=(L,f)=>L.map(f).join("<br>");
+function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.id===k), list=(L,f)=>L.map(f).join("<br>");
   const SCOPE={api:"api: on the consumer's compile classpath",implementation:"implementation: at runtime only"}, line=(l,k,a)=>`${a} <b>${esc(box(l[k]).name)}</b>${l.scope?" — "+SCOPE[l.scope]:l.label?" — "+esc(l.label):""}`;
-  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.key), inn=m.lines.filter(l=>l.to===x.key);
+  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.id), inn=m.lines.filter(l=>l.to===x.id);
     const go=()=>{ svg.querySelectorAll(".dnode").forEach(y=>y.classList.toggle("sel",y===g));
       inspect(`<div class="kicker">${x.outside?"OUTSIDE THE REPOSITORY":"SYSTEM"}${x.planned?" · PLANNED":""}</div><div class="name">${esc(x.name)}</div><div class="vis">${esc(x.sub)}</div><p>${esc(x.detail)}</p><dl>${out.length?`<dt>Depends on</dt><dd>${list(out,l=>line(l,"to","→"))}</dd>`:""}${inn.length?`<dt>Used by</dt><dd>${list(inn,l=>line(l,"from","←"))}</dd>`:""}</dl>`); };
     g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); }); }); }
@@ -2544,7 +3322,7 @@ addDisplayPlaces();
 
 /* ---------- Tabs ---------- */
 const tabs=[...document.querySelectorAll(".tab")];
-const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>"};
+const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>",...CONTENT.hints};
 displayIdle(DEFAULT_INSPECT);
 function show(id){
   tabs.forEach(t=>{ const on=t.id===id; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute("aria-controls")).hidden=!on; });

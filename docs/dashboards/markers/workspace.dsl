@@ -7,7 +7,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
     model {
         user = person "Library author" "Puts the annotation on a library's seams."
         reader = person "Library consumer" "Compiles against a library whose public API carries the annotation."
-        central = softwareSystem "Maven Central" "Where both publications are to go." "External"
+        central = softwareSystem "Maven Central" "Where both publications are served from." "External"
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
             mk = container "Markers" "Gives every library one @SupportedExtension, on a version line of its own." "Kotlin Multiplatform library · markers line" {
                 // ---- the shared sources ----
@@ -34,8 +34,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.mk.files -> repo.mk.root "Reads the files of"
         repo.mk.files -> repo.mk.jvm "Reads the files of"
         repo.mk.files -> repo.th "Reads jars and POMs with"
-        repo.mk.root -> central "Is set to be uploaded to"
-        repo.mk.jvm -> central "Is set to be uploaded to"
+        repo.mk.root -> central "Is published to"
+        repo.mk.jvm -> central "Is published to"
     }
 
     views {

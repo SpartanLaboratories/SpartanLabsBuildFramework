@@ -1,0 +1,787 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "version-catalog",
+  "header": {
+    "trail": "[SpartanLabsBuildFramework](at:docs/dashboards) › version-catalog",
+    "name": "Version catalog",
+    "function": "The single source of every version the framework's conventions use, and its publication: one catalog file this repository's build reads, and a module that publishes it with the framework's three plugins added.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Gradle version catalog**"},
+      {"id": "coordinates", "label": "coordinates", "value": "**io.github.spartanlaboratories:build-catalog**"},
+      {"id": "packaging", "label": "packaging", "value": "**toml, no jar**"},
+      {"id": "release", "label": "release", "value": "**1.0.0 · 2026-12-24**"},
+      {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "2 files", "note": "the catalog file, 24 lines · the module's script, 84"},
+    {"id": "entries-published", "label": "Entries published", "value": "8 plugins", "note": "3 of the framework, 5 of the tools it carries"},
+    {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
+    {"id": "versions-libraries", "label": "Versions · libraries", "value": "7 · 3", "note": "all of them from the file"},
+    {"id": "tests", "label": "Tests", "value": "5 classes", "note": "in one test set"},
+    {"id": "open-issues", "label": "Open issues", "value": "0", "note": "none open"}
+  ],
+  "sides": {"server": "the catalog file", "client": "the module", "wire": "the published catalog", "consumer": "a library's build", "external": "Maven Central"},
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of version-catalog",
+      "map": {
+        "h": 400,
+        "lanes": [
+          {"id": "one-source", "text": "ONE SOURCE", "at": {"x": 40, "y": 34}, "align": "start"},
+          {"id": "its-publication", "text": "ITS PUBLICATION", "at": {"x": 360, "y": 34}, "align": "start"},
+          {"id": "what-library-imports", "text": "WHAT A LIBRARY IMPORTS", "at": {"x": 680, "y": 34}, "align": "start"}
+        ],
+        "notes": [
+          {
+            "id": "also-read-by-this-repository",
+            "at": {"x": 44, "y": 250},
+            "lines": ["Also read by this repository's own build, as libs,", "so the framework is built with the versions it", "publishes."]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "file",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 46,
+            "w": 270,
+            "h": 170,
+            "t": "gradle/libs.versions.toml",
+            "s": [
+              "7 versions: Kotlin, Dokka, detekt,",
+              "the validator, the Maven publish plugin,",
+              "JUnit, logback",
+              "5 plugins",
+              "3 libraries, for a library's tests"
+            ],
+            "d": {
+              "role": "The versions the framework's conventions use, and nothing else. Every alias name in it is part of the published catalog's API.",
+              "vis": "public · catalog file",
+              "files": ["gradle/libs.versions.toml"],
+              "threads": ["settings"]
+            }
+          },
+          {
+            "id": "module",
+            "side": "client",
+            "vis": "int",
+            "x": 360,
+            "y": 46,
+            "w": 270,
+            "h": 90,
+            "t": "build-catalog",
+            "s": ["imports the file, adds the three plugins", "at the build's version, publishes a .toml", "no main source, no jar, no API reference"],
+            "d": {
+              "role": "A module of the framework line whose script is all there is to it. The Kotlin plugin is applied for its tests alone and adds nothing to the publication.",
+              "vis": "module",
+              "files": ["build-catalog/build.gradle.kts"],
+              "threads": ["task-worker"]
+            }
+          },
+          {
+            "id": "guard",
+            "side": "client",
+            "vis": "int",
+            "x": 360,
+            "y": 156,
+            "w": 270,
+            "h": 90,
+            "t": "The module's tests",
+            "s": ["generated catalog = file + three plugins", "ids = the plugin modules' own", "alias names = the pinned lists"],
+            "d": {
+              "role": "Read the catalog, the POM and the module metadata this build generates. A changed alias fails here until the pinned lists are changed with it, so no name of the catalog's API moves unnoticed.",
+              "vis": "test classes, gating set",
+              "files": ["build-catalog/build.gradle.kts"],
+              "threads": ["test-jvm"]
+            }
+          },
+          {
+            "id": "published",
+            "side": "wire",
+            "vis": "pub",
+            "container": true,
+            "x": 680,
+            "y": 46,
+            "w": 280,
+            "h": 320,
+            "t": "build-catalog-<version>.toml",
+            "s": "imported by a library's settings",
+            "d": {
+              "role": "What a library pins: one version for the framework's plugins and for the tools they carry. It is imported in the settings under a name the library chooses.",
+              "vis": "public · Maven artifact",
+              "files": ["build-catalog/build.gradle.kts", "gradle/libs.versions.toml"],
+              "threads": ["settings"]
+            }
+          },
+          {
+            "id": "own",
+            "side": "wire",
+            "vis": "pub",
+            "x": 700,
+            "y": 100,
+            "w": 240,
+            "h": 70,
+            "t": "The framework's plugins",
+            "s": ["build-base", "build-jvm-library", "build-publishing"],
+            "d": {
+              "role": "Added in the module's script, because their version is the build's own, which the file cannot carry.",
+              "vis": "public · three aliases",
+              "files": ["build-catalog/build.gradle.kts"]
+            }
+          },
+          {
+            "id": "tools",
+            "side": "wire",
+            "vis": "pub",
+            "x": 700,
+            "y": 182,
+            "w": 240,
+            "h": 94,
+            "t": "The tools' plugins",
+            "s": ["kotlin-jvm · dokka · detekt", "binary-compatibility-validator", "vanniktech-maven-publish"],
+            "d": {
+              "role": "The plugins the framework carries, for a root script that names one of them with apply false.",
+              "vis": "public · five aliases",
+              "files": ["gradle/libs.versions.toml"]
+            }
+          },
+          {
+            "id": "libs",
+            "side": "wire",
+            "vis": "pub",
+            "x": 700,
+            "y": 288,
+            "w": 240,
+            "h": 62,
+            "t": "Libraries for tests",
+            "s": ["junit-bom · kotlin-test-junit5", "logback-classic"],
+            "d": {
+              "role": "What the JVM library plugin gives a library's tests anyway, for a module that is configured without it.",
+              "vis": "public · three aliases",
+              "files": ["gradle/libs.versions.toml"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "public-catalog-file", "mark": {"side": "server", "visibility": "public"}, "text": "public · the catalog file"},
+        {"id": "public-module", "mark": {"side": "client", "visibility": "public"}, "text": "public · the module"},
+        {"id": "internal-module", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · the module"},
+        {"id": "public-published-catalog", "mark": {"side": "wire", "visibility": "public"}, "text": "public · the published catalog"},
+        {"id": "standalone-outside-stack", "mark": {"shape": "standalone"}, "text": "standalone, outside the stack"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "file": "repo.cat.file",
+        "module": "repo.cat.module",
+        "guard": "repo.cat.guard",
+        "published": "repo.cat.published",
+        "own": "repo.cat.published",
+        "tools": "repo.cat.published",
+        "libs": "repo.cat.published"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "The catalog starts no thread: it is data, read and written on the threads Gradle gives a build.",
+      "groups": [
+        {"id": "reading-file", "title": "Reading the file", "threads": ["settings"]},
+        {"id": "making-published-catalog", "title": "Making the published catalog", "threads": ["task-worker", "test-jvm"]}
+      ],
+      "threads": [
+        {
+          "name": "settings",
+          "side": "server",
+          "kind": "Gradle's settings evaluation",
+          "daemon": false,
+          "created": "by Gradle, at the start of each build",
+          "runs": "reads the file as libs in this repository; in a library, resolves and reads the published catalog.",
+          "sends": ["the alias accessors, to every build script"],
+          "note": "",
+          "start": {"kind": "eager", "word": "eager"},
+          "short": "libs, and a library's import"
+        },
+        {
+          "name": "task-worker",
+          "side": "client",
+          "kind": "Gradle's task workers",
+          "daemon": false,
+          "created": "by Gradle, when a scheduled task has to run",
+          "runs": "generateCatalogAsToml, and the generation of the POM and the module metadata; the publish tasks.",
+          "sends": ["the .toml, to a Maven repository"],
+          "note": "",
+          "start": {"kind": "lazy", "word": "lazy"},
+          "short": "generateCatalogAsToml, the POM, the metadata",
+          "shown": "task worker"
+        },
+        {
+          "name": "test-jvm",
+          "side": "client",
+          "kind": "process",
+          "daemon": false,
+          "created": "by gatingTest and test when they run",
+          "runs": "the module's tests, which read the generated files.",
+          "sends": [],
+          "note": "The generating tasks are inputs of the tests, so the files are there and a change of one reruns them.",
+          "start": {"kind": "lazy", "word": "lazy"},
+          "short": "the module's tests",
+          "shown": "test JVM"
+        }
+      ],
+      "legend": [
+        {"id": "catalog-file", "mark": {"thread": "server"}, "text": "the catalog file"},
+        {"id": "module", "mark": {"thread": "client"}, "text": "the module"},
+        {"id": "published-catalog", "mark": {"thread": "wire"}, "text": "the published catalog"},
+        {"id": "created-at-start-up", "mark": {"start": "eager", "word": "eager"}, "text": "created at start-up"},
+        {"id": "created-on-first-use", "mark": {"start": "lazy", "word": "lazy"}, "text": "created on first use"},
+        {"id": "only-under-condition", "mark": {"start": "cond", "word": "if …"}, "text": "only under a condition"},
+        {"id": "planned-not-built", "mark": {"start": "planned", "word": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "What a change of the file means",
+      "lede": "Pick what changes in the file; the path shows what the build and a release make of it.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "change",
+          "label": "change",
+          "kicker": "DECISION PATH",
+          "runsOn": "test-jvm",
+          "foot": "checked by the module's tests, on check; the release rules apply since 1.0.0, released 2026-12-24",
+          "controls": [
+            {
+              "id": "what",
+              "label": "The change",
+              "def": "version",
+              "options": [["version", "a version moves"], ["add", "an alias is added"], ["drop", "an alias is renamed or removed"], ["clash", "a plugin's alias is taken"]]
+            },
+            {"id": "lists", "label": "Pinned lists", "def": "yes", "options": [["yes", "changed with it"], ["no", "not changed"]]}
+          ],
+          "names": {
+            "version": "a version moves",
+            "add": "an alias is added",
+            "drop": "an alias is renamed or removed",
+            "clash": "the file takes an alias of the framework's plugins"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["the file", "changes"]},
+            "A": {"c": 1, "r": 0, "k": "d", "t": ["does an alias", "name change?"]},
+            "V": {"c": 2, "r": 0, "k": "t", "status": "good", "t": ["no promise moves:", "any release"]},
+            "C": {"c": 2, "r": 1, "k": "d", "t": ["one of the three", "plugins' aliases?"]},
+            "X": {"c": 3, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["it would replace", "the plugin"]},
+            "L": {"c": 3, "r": 1, "k": "d", "t": ["pinned lists", "changed too?"]},
+            "F": {"c": 4, "r": 2, "k": "t", "lvl": "FAILS", "status": "warning", "t": ["the alias set is", "not the pinned one"]},
+            "N": {"c": 4, "r": 1, "k": "d", "t": ["a new name, or", "an old one gone?"]},
+            "M": {"c": 5, "r": 1, "k": "t", "status": "good", "t": ["a feature", "release"]},
+            "J": {"c": 5, "r": 2, "k": "t", "status": "serious", "t": ["a major", "release"]}
+          },
+          "edges": [
+            ["IN", "A"],
+            ["A", "V", "no"],
+            ["A", "C", "yes"],
+            ["C", "X", "yes"],
+            ["C", "L", "no"],
+            ["L", "F", "no"],
+            ["L", "N", "yes"],
+            ["N", "M", "new"],
+            ["N", "J", "gone"]
+          ],
+          "paths": [
+            {
+              "id": "version",
+              "when": {"what": "version"},
+              "path": ["IN", "A", "V"],
+              "outcome": "The versions the entries hold are not promised, so they move with the framework's releases.",
+              "irrelevant": ["lists"]
+            },
+            {
+              "id": "add-yes",
+              "when": {"what": "add", "lists": "yes"},
+              "path": ["IN", "A", "C", "L", "N", "M"],
+              "outcome": "From 1.0.0, a new alias is a feature release.",
+              "irrelevant": []
+            },
+            {
+              "id": "add-drop-no",
+              "when": {"what": ["add", "drop"], "lists": "no"},
+              "path": ["IN", "A", "C", "L", "F"],
+              "outcome": "The build fails until the pinned lists are changed, so an API change is always a deliberate one.",
+              "irrelevant": []
+            },
+            {
+              "id": "drop-yes",
+              "when": {"what": "drop", "lists": "yes"},
+              "path": ["IN", "A", "C", "L", "N", "J"],
+              "outcome": "From 1.0.0, a library's script would no longer compile, so this is a major release.",
+              "irrelevant": []
+            },
+            {
+              "id": "clash",
+              "when": {"what": "clash"},
+              "path": ["IN", "A", "C", "X"],
+              "outcome": "The build fails: Gradle itself would only warn while the file's entry replaced the framework's plugin.",
+              "irrelevant": ["lists"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "From the file to a library's build script",
+      "lede": "How one version line reaches a library: step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "catalog-file", "n": "catalog file", "side": "server"},
+          {"id": "build-catalog", "n": "build-catalog", "side": "client"},
+          {"id": "module-tests", "n": "module tests", "side": "client"},
+          {"id": "maven-central", "n": "Maven Central", "side": "external"},
+          {"id": "library-settings", "n": "library settings", "side": "consumer"},
+          {"id": "library-script", "n": "library script", "side": "consumer"}
+        ],
+        "steps": [
+          {
+            "id": "import-file",
+            "from": "build-catalog",
+            "to": "catalog-file",
+            "label": "import the file",
+            "n": "The module reads the same file the repository's own build reads as libs."
+          },
+          {
+            "id": "add-framework-s-three-plugins",
+            "from": "build-catalog",
+            "to": "build-catalog",
+            "label": "add the framework's three plugins",
+            "self": true,
+            "n": "Each at the build's own version."
+          },
+          {
+            "id": "catalog-pom-module",
+            "from": "build-catalog",
+            "to": "module-tests",
+            "label": "catalog, POM, module",
+            "n": "Generated by the tasks the tests depend on."
+          },
+          {
+            "id": "same-entries-pinned-aliases",
+            "from": "module-tests",
+            "to": "catalog-file",
+            "label": "same entries, pinned aliases?",
+            "n": "The generated catalog is compared with the file, with the plugin modules' ids and with the pinned alias lists."
+          },
+          {
+            "id": "publish-toml",
+            "from": "build-catalog",
+            "to": "maven-central",
+            "label": "publish the .toml",
+            "n": "Done for 1.0.0 on 2026-12-24: Maven Central serves it."
+          },
+          {
+            "id": "import-one-version",
+            "from": "library-settings",
+            "to": "maven-central",
+            "label": "import one version",
+            "n": "versionCatalogs { create(\"spartan\") { from(…) } }: the library's one pin of the framework."
+          },
+          {
+            "id": "accessors",
+            "from": "library-settings",
+            "to": "library-script",
+            "label": "accessors",
+            "n": "Every script of the library sees the aliases under the name it chose."
+          },
+          {
+            "id": "apply-plugin-by-its-alias",
+            "from": "library-script",
+            "to": "library-script",
+            "label": "apply a plugin by its alias",
+            "self": true,
+            "n": "alias(spartan.plugins.build.jvm.library): the plugin is applied at the framework's version, which the script never states."
+          }
+        ],
+        "phases": [
+          {"id": "check", "label": "CHECK", "from": "import-file", "to": "same-entries-pinned-aliases"},
+          {"id": "release", "label": "RELEASE", "from": "publish-toml", "to": "publish-toml"},
+          {"id": "library", "label": "LIBRARY", "from": "import-one-version", "to": "apply-plugin-by-its-alias"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "How the file becomes the published catalog, which entries come from where, and what the names promise.",
+      "cards": [
+        {
+          "id": "how-it-is-made",
+          "title": "How it is made",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "import-gradle-libs-versions-toml", "text": "import `gradle/libs.versions.toml`"},
+                {"id": "add-build-base", "text": "add `build-base`"},
+                {"id": "add-build-jvm-library", "text": "add `build-jvm-library`"},
+                {"id": "add-build-publishing", "text": "add `build-publishing`"},
+                {"id": "generatecatalogastoml", "text": "`generateCatalogAsToml`"},
+                {"id": "pom-module-metadata", "text": "POM and module metadata"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "what-it-holds",
+          "title": "What it holds",
+          "phase": "run",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"id": "alias", "text": "Alias"}, {"id": "entry", "text": "Entry"}, {"id": "version", "text": "Version"}],
+              "rows": [
+                {
+                  "id": "build-base-build-jvm-library",
+                  "cells": ["`build-base`, `build-jvm-library`, `build-publishing`", "the framework's plugins", "the build's own"]
+                },
+                {"id": "kotlin-jvm", "cells": ["`kotlin-jvm`", "plugin", "2.5.0"]},
+                {"id": "dokka", "cells": ["`dokka`", "plugin", "2.3.1"]},
+                {"id": "detekt", "cells": ["`detekt`", "plugin", "2.0.0-alpha.7"]},
+                {"id": "binary-compatibility-validator", "cells": ["`binary-compatibility-validator`", "plugin", "0.18.2"]},
+                {"id": "vanniktech-maven-publish", "cells": ["`vanniktech-maven-publish`", "plugin", "0.37.0"]},
+                {"id": "junit-bom", "cells": ["`junit-bom`", "library", "5.14.5"]},
+                {"id": "kotlin-test-junit5", "cells": ["`kotlin-test-junit5`", "library", "2.5.0"]},
+                {"id": "logback-classic", "cells": ["`logback-classic`", "library", "1.6.8"]}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "file-may-not-take-one",
+              "kind": "note",
+              "text": "**The file may not take one of the three plugins' aliases.** Gradle would let the file's entry replace the added one with only a warning, so the module's tests fail the build instead."
+            },
+            {
+              "id": "entry-only-this-repository-needs",
+              "kind": "note",
+              "text": "**An entry only this repository needs** goes in `gradle/build.versions.toml`, which is never published."
+            },
+            {
+              "id": "each-plugin-s-version-is",
+              "kind": "note",
+              "text": "**Each plugin's version is on its entry**, not behind a version alias, so the published version table is the file's."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"},
+        {"id": "stop-teardown", "mark": {"phase": "stop"}, "text": "stop · teardown"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "wrong-catalog-fails-this-repository",
+              "text": "A wrong catalog fails this repository's build, in the module's tests, before it can be published."
+            },
+            {
+              "id": "library-that-names-alias-catalog",
+              "text": "A library that names an alias the catalog lacks gets Gradle's own error, when its script is compiled."
+            },
+            {"id": "nothing-is-retried-by-catalog", "text": "Nothing is retried by the catalog: a library's import is Gradle's own resolution."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "alias-names-what-library-s", "text": "The alias names: what a library's scripts are written against {badge|Stable Core from 1.0.0}"},
+            {
+              "id": "library-imports-catalog-under-name",
+              "text": "A library imports the catalog under a name of its own choosing and may override a version in its settings, as with any Gradle catalog."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "5 classes",
+      "body": [
+        {"id": "bars", "kind": "bars", "label": "Test classes per test set", "rows": [{"id": "gating", "name": "gating", "count": 5, "text": "5"}]},
+        {
+          "id": "packages-com-spartanlabs-testing-set",
+          "kind": "text",
+          "text": "Packages `com.spartanlabs.testing.<set>.build.catalog`, on `check`; run it with `./gradlew :build-catalog:gatingTest`. The published catalog itself is imported and read by the acceptance tests. Report: `build/reports/tests/index.html`."
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; released on 2026-12-24."},
+            {
+              "id": "alias-removed-or-renamed-is",
+              "text": "An alias removed or renamed is a major release, and a new alias a feature release: the coordinates and the alias names are the framework's surface."
+            },
+            {"id": "versions-entries-hold-are-not", "text": "The versions the entries hold are not promised: they move with the framework's releases."},
+            {
+              "id": "checked-pinned-alias-lists-in",
+              "text": "Checked: the pinned alias lists in the gating set. There is no ABI dump, because there is no class."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "immutable-once-gradle-has-read", "text": "Immutable once Gradle has read it; every project of a build reads the same catalog."}]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-close", "text": "Nothing to close."}]}]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "nothing-importing-catalog-adds-no",
+              "text": "Nothing: importing the catalog adds no dependency. Only the aliases a script uses are resolved."
+            },
+            {"id": "artifact-is-one-toml-file", "text": "The artifact is one `.toml` file, with no jar and no dependency of its own."},
+            {
+              "id": "consumed-by-libraries-this-organization",
+              "text": "Consumed by libraries of this organization only; they can resolve it from Maven Central."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-23",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 12,
+                "total": 12,
+                "units": [
+                  {"name": "The repository's own build", "state": "done"},
+                  {"name": "The TestKit harness", "state": "done"},
+                  {"name": "Continuous integration", "state": "done"},
+                  {"name": "The base plugin", "state": "done"},
+                  {"name": "The JVM library plugin", "state": "done"},
+                  {"name": "The publishing plugin: publication and API documentation", "state": "done"},
+                  {"name": "The published-output checks", "state": "done"},
+                  {"name": "The published version catalog", "state": "done"},
+                  {"name": "The markers module", "state": "done"},
+                  {"name": "The acceptance tests", "state": "done"},
+                  {"name": "The project site", "state": "done"},
+                  {"name": "The first release", "state": "done"}
+                ]
+              },
+              "badges": [{"id": "closed", "text": "closed"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartanlabsbuildframework-3",
+                      "issue": 3,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The repository's own build",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The publishing plugin: publication and API documentation",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-10",
+                      "issue": 10,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The published version catalog",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-12",
+                      "issue": 12,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The acceptance tests",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-14",
+                      "issue": 14,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The first release",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    }
+                  ]
+                },
+                {"id": "7-more-its-issues-touch", "kind": "text", "text": "7 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "0 open · 2026-12-24",
+      "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "readme-version-catalog-how-library",
+              "text": "[README, The version catalog](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md#the-version-catalog) — how a library imports it, and every alias"
+            },
+            {
+              "id": "contributing-how-entry-is-changed",
+              "text": "[CONTRIBUTING](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/CONTRIBUTING.md) — how an entry is changed here"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {
+              "id": "plans-that-shaped-system-1",
+              "text": "Plans that shaped the system: [#1](issue:1) — [its architecture](file:docs/plans/1-jvm-build-framework/architecture.md)"
+            },
+            {
+              "id": "3-repository-s-own-build",
+              "text": "[#3](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/3) [The repository's own build](board:3) — the issue board that laid the file; [as built](file:docs/plans/1-jvm-build-framework/3-repository-build/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/3-repository-build/consequences.md)"
+            },
+            {
+              "id": "8-publishing-plugin-publication-api",
+              "text": "[#8](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8) [The publishing plugin: publication and API documentation](board:8) — the issue board that moved Dokka to 2.3.1; [as built](file:docs/plans/1-jvm-build-framework/8-publishing-plugin/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/8-publishing-plugin/consequences.md)"
+            },
+            {
+              "id": "10-published-version-catalog-issue",
+              "text": "[#10](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/10) [The published version catalog](board:10) — the issue board that built the module; [as built](file:docs/plans/1-jvm-build-framework/10-published-version-catalog/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/10-published-version-catalog/consequences.md)"
+            },
+            {
+              "id": "12-acceptance-tests-issue-board",
+              "text": "[#12](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12) [The acceptance tests](board:12) — the issue board that proved the published catalog in a library and moved the tests' catalog reader to the test harness; [as built](file:docs/plans/1-jvm-build-framework/12-acceptance-tests/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/12-acceptance-tests/consequences.md)"
+            },
+            {
+              "id": "14-first-release-issue-board",
+              "text": "[#14](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14) [The first release](board:14) — the issue board that took the framework's line to `1.0.0`; [as built](file:docs/plans/1-jvm-build-framework/14-first-release/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/14-first-release/consequences.md)"
+            },
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
+    "source": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-jvm-build-framework",
+      "3": "at:docs/plans/1-jvm-build-framework/3-repository-build",
+      "8": "at:docs/plans/1-jvm-build-framework/8-publishing-plugin",
+      "10": "at:docs/plans/1-jvm-build-framework/10-published-version-catalog",
+      "12": "at:docs/plans/1-jvm-build-framework/12-acceptance-tests",
+      "14": "at:docs/plans/1-jvm-build-framework/14-first-release"
+    }
+  }
+}

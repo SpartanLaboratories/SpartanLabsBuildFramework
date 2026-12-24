@@ -6,7 +6,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
 
     model {
         user = person "Library author" "Imports the catalog in a library's settings and applies the framework's plugins by alias."
-        central = softwareSystem "Maven Central" "Where the catalog is to be published." "External"
+        central = softwareSystem "Maven Central" "Where the catalog is published." "External"
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
             cat = container "Version catalog" "The single source of every version the conventions use, and its publication." "Gradle version catalog · framework line" {
                 // ---- the catalog file ----
@@ -31,7 +31,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.base -> repo.cat.file "Takes its generated version constants from the catalog file"
         repo.cat.module -> repo.cat.file "Imports"
         repo.cat.module -> repo.cat.published "Generates and publishes"
-        repo.cat.module -> central "Is set to upload to"
+        repo.cat.module -> central "Publishes the catalog to"
         repo.cat.module -> repo.base "Names the plugin id of"
         repo.cat.module -> repo.jvm "Names the plugin id of"
         repo.cat.module -> repo.pub "Names the plugin id of"

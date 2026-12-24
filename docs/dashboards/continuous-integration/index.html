@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="template" content="templates/state/system.html">
-<title>Continuous integration · SpartanLabsBuildFramework</title>
+<title>State board</title>
 <script>/* the theme switch's choice (GUIDANCE.md §1, Themes) and the inspector switch's (§6, "The inspector switch"), applied before the first paint; none chosen: the system setting, the inspector shown */try{var t=localStorage.getItem("dashboards-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("dashboards-inspector")==="hidden")document.documentElement.dataset.inspector="hidden"}catch(e){}</script>
 <style>
 /* Layout: header band → KPI strip → tabbed stage with a sticky side inspector → guarantee cards → Context cards → provenance footer.
@@ -689,53 +689,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 </head>
 <body>
 <div class="page">
-<header>
-  <div class="crumbs"><a href="../index.html">SpartanLabsBuildFramework</a> › continuous-integration</div>
-  <h1>Continuous integration</h1>
-  <p class="function">Runs the build, the API reference and the nested-build tests for every push and pull request to main, and gives main the three checks a merge needs.</p>
-  <div class="chips">
-    <span class="chip" id="chip-version" hidden></span>
-    <span class="chip"><span class="ck">platform</span> <b>GitHub Actions</b></span>
-    <span class="chip"><span class="ck">runner</span> <b>ubuntu-latest · JDK 21</b></span>
-    <span class="chip"><span class="ck">workflow</span> <b>ci.yml</b></span>
-    <span class="chip"><span class="ck">token</span> <b>contents: read</b></span>
-    <span class="chip"><span class="ck">visibility</span> <b>internal · repo</b></span>
-    <span class="chip" id="chip-asis" hidden></span>
-    <span class="chip" id="chip-written" hidden></span>
-    <span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>
-  </div>
-</header>
+<template data-content="header"></template>
+<template data-content="figures"></template>
 
-<section class="kpis" aria-label="Key figures">
-  <div class="kpi-tile"><div class="l">Source</div><div class="v">1 file</div><div class="s">106 lines · ci.yml</div></div>
-  <div class="kpi-tile"><div class="l">Jobs</div><div class="v">6</div><div class="s">five side by side, then one; three are required checks</div></div>
-  <div class="kpi-tile"><div class="l">Threads</div><div class="v">none</div><div class="s">six runner processes</div></div>
-  <div class="kpi-tile"><div class="l">Actions</div><div class="v">4</div><div class="s">each pinned to a commit</div></div>
-  <div class="kpi-tile"><div class="l">Tests</div><div class="v">1 class</div><div class="s">in the gating set of build-logic</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">1</div><div class="s">1 untyped</div></div>
-</section>
-
-<div class="tabs" role="tablist" aria-label="Views">
-  <button class="tab" role="tab" id="t-structure" aria-controls="p-structure" aria-selected="true">Structure</button>
-  <button class="tab model" role="tab" id="t-c4" aria-controls="p-c4" aria-selected="false">C4 model</button>
-  <button class="tab" role="tab" id="t-threads" aria-controls="p-threads" aria-selected="false">Threads</button>
-  <button class="tab" role="tab" id="t-datagrams" aria-controls="p-datagrams" aria-selected="false">Decision path</button>
-  <button class="tab" role="tab" id="t-reliable" aria-controls="p-reliable" aria-selected="false">Sequence</button>
-  <button class="tab" role="tab" id="t-lifecycles" aria-controls="p-lifecycles" aria-selected="false">Lifecycles</button>
-</div>
+<div class="tabs" role="tablist" aria-label="Views"><template data-content="tabs"></template></div>
 
 <div class="stage">
 <div>
   <section class="view" role="tabpanel" id="p-structure" aria-labelledby="t-structure">
-    <h2>Component map</h2>
-    <p class="lede">Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.</p>
-    <svg id="svg-structure" viewBox="0 0 1000 612" role="img" aria-label="Component map of continuous-integration"></svg>
-    <div class="legend"><span><i class="pub srv"></i>public · the workflow</span><span><i class="pub cli"></i>public · the jobs</span><span><i class="wir"></i>internal · their steps</span><span><i class="std"></i>standalone, outside the stack</span><span><i class="pln"></i>planned, not built</span></div>
+    <template data-content="structure-head"></template>
+    <template data-content="structure-map"></template>
+    <template data-content="structure-legend"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-c4" aria-labelledby="t-c4" hidden>
     <h2>C4 model <small style="font:11px var(--mono);color:var(--muted);font-weight:400">rendered from workspace.dsl at load</small></h2>
-    <p class="lede">Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.</p>
+    <template data-content="c4-lede"></template>
     <div class="c4wrap">
       <nav class="ladder" id="c4-ladder" aria-label="C4 levels"></nav>
       <div class="c4main">
@@ -748,73 +717,41 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   </section>
 
   <section class="view" role="tabpanel" id="p-threads" aria-labelledby="t-threads" hidden>
-    <h2>Thread inventory</h2>
-    <p class="lede">The workflow has no thread. Each job is a machine of its own, started by GitHub.</p>
-    <div class="threads">
-      <div class="tside"><h3>Five jobs, side by side</h3>
-        <div class="thread client" data-t="build" tabindex="0" role="button"><span class="n">Build</span><span class="pill eager">eager</span><span class="r">./gradlew build</span></div>
-        <div class="thread client" data-t="docs" tabindex="0" role="button"><span class="n">API docs</span><span class="pill eager">eager</span><span class="r">./gradlew dokkaGeneratePublicationHtml</span></div>
-        <div class="thread client" data-t="nested-builds" tabindex="0" role="button"><span class="n">Nested builds ×3</span><span class="pill eager">eager</span><span class="r">one nested-build set in each: integrationTest, e2eTest, nonfunctionalTest</span></div>
-      </div>
-      <div class="tside"><h3>After the three sets</h3>
-        <div class="thread client" data-t="plugin-tests" tabindex="0" role="button"><span class="n">Plugin tests</span><span class="pill cond">if the sets ended</span><span class="r">passes only when every set passed</span></div>
-      </div>
-      <div class="tside"><h3>At the end of a job</h3>
-        <div class="thread wire" data-t="upload" tabindex="0" role="button"><span class="n">report upload</span><span class="pill cond">if failed</span><span class="r">the reports of the failed job</span></div>
-      </div>
-    </div>
-    <div class="legend"><span><i class="bs"></i>the workflow</span><span><i class="bc"></i>the jobs</span><span><i class="bw"></i>their steps</span><span><span class="pill eager">eager</span>created at start-up</span><span><span class="pill lazy">lazy</span>created on first use</span><span><span class="pill cond">if …</span>only under a condition</span><span><span class="pill planned">planned</span>planned, not built</span></div>
+    <template data-content="threads-head"></template>
+    <template data-content="threads-groups"></template>
+    <template data-content="threads-legend"></template>
+    <template data-content="threads-after"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-datagrams" aria-labelledby="t-datagrams" hidden>
-    <h2>What a push starts, and what a merge needs</h2>
-    <p class="lede">Pick the event and how the jobs end.</p>
+    <template data-content="datagrams-head"></template>
     <div class="ctl" id="flow-ctl"></div>
     <p class="outcome" id="outcome"></p>
-    <svg id="svg-flow" viewBox="0 0 980 580" role="img" aria-label="Decision path"></svg>
+    <template data-content="datagrams-path"></template>
     <!-- generated from the flow on screen: its shapes, the status its ends take (each status colour with its glyph and its level's word), lit and faded, planned -->
     <div class="legend" id="flow-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-reliable" aria-labelledby="t-reliable" hidden>
-    <h2>A pull request, from push to merge</h2>
-    <p class="lede">Step through it, or click any message.</p>
+    <template data-content="reliable-head"></template>
     <div class="ctl">
       <button class="btn" id="seq-prev">‹ prev</button>
       <button class="btn" id="seq-next">next ›</button>
       <button class="btn" id="seq-play" aria-pressed="false">play</button>
       <span id="seq-pos" style="font:12px var(--mono);color:var(--muted)"></span>
     </div>
-    <svg id="svg-seq" viewBox="0 0 1000 600" role="img" aria-label="Sequence diagram"></svg>
+    <template data-content="reliable-steps"></template>
     <!-- generated: the lifeline owners present (their side's hue, as on Structure and Threads), the line encodings, planned -->
     <div class="legend" id="seq-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-lifecycles" aria-labelledby="t-lifecycles" hidden>
-    <h2>Lifecycles and invariants</h2>
-    <p class="lede">How a run starts and ends, what its jobs run, and the rules the workflow keeps.</p>
-    <div class="lgrid">
-      <div class="card ph1"><h3>Start of a job that runs Gradle</h3>
-        <ol class="steps"><li>a fresh Linux runner</li><li>checkout, storing no token</li><li>JDK 21</li><li>Gradle's caching action</li><li>the Gradle command</li></ol></div>
-      <div class="card ph2"><h3>The jobs</h3>
-        <table class="tbl"><thead><tr><th>Job</th><th>Runs</th><th>Limit</th><th>Keeps on failure</th></tr></thead><tbody>
-          <tr><td>Build (gradlew build)</td><td><code>build</code></td><td>30 minutes</td><td><code>build-reports</code></td></tr>
-          <tr><td>API docs (Dokka)</td><td><code>dokkaGeneratePublicationHtml</code></td><td>30 minutes</td><td>nothing</td></tr>
-          <tr><td>Nested builds (&lt;set&gt;), three jobs</td><td>one each: <code>integrationTest</code>, <code>e2eTest</code>, <code>nonfunctionalTest</code></td><td>60 minutes each</td><td><code>plugin-test-reports-&lt;set&gt;</code></td></tr>
-          <tr><td>Plugin tests (TestKit), after them</td><td>no Gradle: compares the sets' result with success</td><td>5 minutes</td><td>nothing</td></tr>
-        </tbody></table></div>
-      <div class="card ph2"><h3>Rules</h3>
-        <div class="callout"><b>Three names are a contract.</b> The ruleset on <code>main</code> requires Build (gradlew build), API docs (Dokka) and Plugin tests (TestKit) by name, so one of them is renamed only together with the ruleset.</div>
-        <div class="callout"><b>Nothing can skip a required check.</b> A workflow a path filter skips leaves its checks pending, and a skipped job reports success; so there is no filter, and Plugin tests (TestKit) always runs, even after a failed set.</div>
-        <div class="callout"><b>A command names a task, never a module</b>, so a new module joins without a change here.</div>
-        <div class="callout"><b>Two of the sets' jobs also check the project site:</b> its assembly with <code>integrationTest</code>, its accessibility and origins with <code>nonfunctionalTest</code>. Its links and its workflow are checked by Build (gradlew build).</div>
-        <div class="callout"><b>One failing set does not hide another:</b> each set has a job of its own, and none is ended when another fails.</div></div>
-      <div class="card ph3"><h3>End of a run</h3>
-        <div class="callout"><b>A newer push to a pull request ends the older run.</b> Every other run is alone in its group, so each push to <code>main</code> runs to its end.</div>
-        <div class="callout"><b>A nested build that hangs</b> ends with its test task after 30 minutes, half the job's limit, so the reports are still uploaded.</div></div>
-    </div>
-    <div class="legend"><span><i class="ph1"></i>start · creation</span><span><i class="ph2"></i>run · steady state and its rules</span><span><i class="ph3"></i>stop · teardown</span><span><i class="pln"></i>planned, not built</span></div>
+    <template data-content="lifecycles-head"></template>
+    <template data-content="lifecycles-cards"></template>
+    <template data-content="lifecycles-legend"></template>
   </section>
+
+<template data-content="own-tabs"></template>
 </div>
 
 <aside class="inspector" id="inspector" aria-live="polite">
@@ -825,60 +762,980 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 
 <section class="guarantees" aria-label="Guarantees">
   <h2>Guarantees</h2>
-  <div class="guarantee-cards">
-    <div class="guarantee-card"><h3>Failure model</h3>
-      <ul><li>A failing command fails its job, and the job's check on the commit or pull request.</li><li>The build, the API docs and each set report alone, and none waits for another. Plugin tests (TestKit) waits for the three sets and passes only when all of them did.</li><li>Retried inside: only what Gradle asks of a repository again, by the repository build's settings. No job is started again by itself.</li></ul></div>
-    <div class="guarantee-card"><h3>Extension points</h3>
-      <ul><li>None. The workflow takes no input and is not called by another.</li></ul></div>
-    <div class="guarantee-card"><h3>Test sets <small>1 class</small></h3>
-      <div class="bars" role="table" aria-label="Test classes per test set">
-        <span class="lbl">gating</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">1</span>
-      </div>
-      <p>One class, <code>WorkflowsGatingTest</code> in <code>build-logic</code>, runs on the root <code>check</code>: its 13 tests compare the jobs' names, their commands and the whole of the job that sums up the sets with what is expected, and require every action to be pinned, those of the project site's workflow too. <span class="gap">None compares the names with the ruleset.</span></p></div>
-    <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
-      <ul><li>No version: the workflow is what stands on the branch it runs for.</li><li>Three job names are what <code>main</code>'s ruleset requires; those of the sets' jobs are not among them.</li><li>Each action is pinned to the commit of a release; the Gradle action stays on its version 5.</li></ul></div>
-    <div class="guarantee-card"><h3>Thread safety</h3>
-      <ul><li>The jobs share Gradle's cache, which the caching action saves and restores, and the sets' result, which Plugin tests (TestKit) reads.</li><li>At most one run for each pull request is alive; runs of <code>main</code> may overlap.</li></ul></div>
-    <div class="guarantee-card"><h3>Resources to close</h3>
-      <ul><li>Nothing: GitHub removes the runner when its job ends.</li><li>Uploaded reports stay as long as the repository's setting keeps them.</li></ul></div>
-    <div class="guarantee-card"><h3>On your classpath</h3>
-      <ul><li>Nothing: no artifact is published, and no job writes to the repository.</li><li>Used only by this repository.</li></ul></div>
-  </div>
+  <div class="guarantee-cards"><template data-content="guarantees"></template></div>
 </section>
 
 <section class="context">
   <h2>Context</h2>
-  <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-23</small></h3>
-      <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue</small> <span class="chainprog" data-landed="10" data-total="12"><span data-unit="done">The repository's own build</span><span data-unit="done">The TestKit harness</span><span data-unit="done">Continuous integration</span><span data-unit="done">The base plugin</span><span data-unit="done">The JVM library plugin</span><span data-unit="done">The publishing plugin: publication and API documentation</span><span data-unit="done">The published-output checks</span><span data-unit="done">The published version catalog</span><span data-unit="done">The markers module</span><span data-unit="done">The acceptance tests</span><span data-unit="current">The project site</span><span data-unit="todo">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
-          <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/5" target="_blank" rel="noopener">#5</a><span><a data-board="5">Continuous integration</a></span><span class="tags"><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">The acceptance tests</a></span><span class="tags"><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/13" target="_blank" rel="noopener">#13</a><span><a data-board="13">The project site</a></span><span class="tags"><span class="badge">open</span></span></li>
-          </ul>
-          <p class="more">9 more of its issues touch other systems.</p></li>
-      </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>1 open · 2026-12-23</small></h3>
-      <ul class="issues">
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/46" target="_blank" rel="noopener">#46</a><span><a data-board="46">CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central</a></span><span class="tags"><span class="badge">open</span></span></li>
-      </ul></div>
-    <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs">
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/CONTRIBUTING.md#continuous-integration" target="_blank" rel="noopener">CONTRIBUTING, Continuous integration</a> — the jobs, their names and how a pin is moved</li>
-        <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
-        <li>Plans that shaped the system: <a data-issue="1">#1</a> — <a href="../../plans/1-jvm-build-framework/architecture.md">its architecture</a></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/5" target="_blank" rel="noopener">#5</a> <a data-board="5">Continuous integration</a> — the issue board that built the workflow; <a href="../../plans/1-jvm-build-framework/5-ci/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/5-ci/consequences.md">its consequences and known gaps</a></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/42" target="_blank" rel="noopener">#42</a> <a data-board="42">CI's API docs job fails to resolve the Dokka 2.3.1 plugin from Maven Central</a> — the issue board that made the API docs job's plugin requests survive a failing repository; <a href="../../plans/42-ci-api-docs-dokka-plugin-resolution/final-implementation.md">as built</a>, <a href="../../plans/42-ci-api-docs-dokka-plugin-resolution/consequences.md">its consequences and known gaps</a></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12" target="_blank" rel="noopener">#12</a> <a data-board="12">The acceptance tests</a> — the issue board that gave each nested-build set a job of its own; <a href="../../plans/1-jvm-build-framework/12-acceptance-tests/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/12-acceptance-tests/consequences.md">its consequences and known gaps</a></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/13" target="_blank" rel="noopener">#13</a> <a data-board="13">The project site</a> — the issue board that built the project site, whose checks two of the sets' jobs run; <a href="../../plans/1-jvm-build-framework/13-project-site/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/13-project-site/consequences.md">its consequences and known gaps</a></li>
-        <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
-      </ul></div>
-  </div>
+  <div class="cards"><template data-content="context"></template></div>
 </section>
 
-<footer>Corresponds to <code>workspace.dsl</code>. Code is authoritative on any conflict.</footer>
+<footer><template data-content="footer"></template></footer>
 </div>
+
+<!-- The board's content: a verbatim copy of content.json beside the board (scripts/embed.js content.json index.html content), from which
+     everything the page says that its other blocks do not hold is drawn (system/RULES.md §2, "The content of a board, as data"). -->
+<script type="application/json" id="content">
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "continuous-integration",
+  "header": {
+    "trail": "[SpartanLabsBuildFramework](at:docs/dashboards) › continuous-integration",
+    "name": "Continuous integration",
+    "function": "Runs the build, the API reference and the nested-build tests for every push and pull request to main, and gives main the three checks a merge needs.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**GitHub Actions**"},
+      {"id": "runner", "label": "runner", "value": "**ubuntu-latest · JDK 21**"},
+      {"id": "workflow", "label": "workflow", "value": "**ci.yml**"},
+      {"id": "token", "label": "token", "value": "**contents: read**"},
+      {"id": "visibility", "label": "visibility", "value": "**internal · repo**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "1 file", "note": "106 lines · ci.yml"},
+    {"id": "jobs", "label": "Jobs", "value": "6", "note": "five side by side, then one; three are required checks"},
+    {"id": "threads", "label": "Threads", "value": "none", "note": "six runner processes"},
+    {"id": "actions", "label": "Actions", "value": "4", "note": "each pinned to a commit"},
+    {"id": "tests", "label": "Tests", "value": "1 class", "note": "in the gating set of build-logic"},
+    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "1 untyped"}
+  ],
+  "sides": {"server": "the workflow", "client": "the jobs", "wire": "their steps", "consumer": "a contributor", "external": "GitHub"},
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of continuous-integration",
+      "map": {
+        "h": 542,
+        "lanes": [],
+        "notes": [
+          {"id": "nothing-is-kept-warning-dokka", "at": {"x": 384, "y": 344}, "lines": ["Nothing is kept: a warning of Dokka", "is in the job's log."]},
+          {
+            "id": "runs-after-three-sets-whatever",
+            "at": {"x": 430, "y": 470},
+            "lines": ["Runs after the three sets, whatever", "they gave, and starts no build."]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "workflow",
+            "side": "server",
+            "vis": "pub",
+            "container": true,
+            "x": 40,
+            "y": 20,
+            "w": 920,
+            "h": 502,
+            "t": "CI",
+            "s": ".github/workflows/ci.yml · five jobs side by side, then one that sums up three of them",
+            "d": {
+              "role": "The workflow whose checks a merge needs; the project site has one of its own, which no merge waits on. It has no path filter, because a check that never reports would block a merge. A skipped job would count as passed, so the one condition on a job, that of Plugin tests, makes it run always.",
+              "vis": "workflow",
+              "files": [".github/workflows/ci.yml"],
+              "threads": ["build", "docs", "nested-builds", "plugin-tests"]
+            }
+          },
+          {
+            "id": "triggers",
+            "side": "server",
+            "vis": "pub",
+            "x": 60,
+            "y": 66,
+            "w": 280,
+            "h": 50,
+            "t": "Triggers",
+            "s": ["push and pull request to main; by hand,", "for a branch without a pull request"],
+            "d": {"role": "A run by hand checks a branch early. It satisfies no required check.", "vis": "on:", "files": [".github/workflows/ci.yml"]}
+          },
+          {
+            "id": "group",
+            "side": "server",
+            "vis": "pub",
+            "x": 360,
+            "y": 66,
+            "w": 280,
+            "h": 50,
+            "t": "One run for each pull request",
+            "s": ["a newer push ends the older run;", "a push to main always runs to its end"],
+            "d": {
+              "role": "Runs are grouped by the pull request's number, and any other run is alone in its group.",
+              "vis": "concurrency:",
+              "files": [".github/workflows/ci.yml"]
+            }
+          },
+          {
+            "id": "token",
+            "side": "server",
+            "vis": "pub",
+            "x": 660,
+            "y": 66,
+            "w": 280,
+            "h": 50,
+            "t": "Read-only token",
+            "s": ["contents: read; no step after the", "checkout holds it"],
+            "d": {
+              "role": "No job writes to the repository, and the checkout does not store the token.",
+              "vis": "permissions:",
+              "files": [".github/workflows/ci.yml"]
+            }
+          },
+          {
+            "id": "build",
+            "side": "client",
+            "vis": "pub",
+            "container": true,
+            "x": 60,
+            "y": 140,
+            "w": 280,
+            "h": 290,
+            "t": "Build (gradlew build)",
+            "s": "required check · 30 minutes",
+            "d": {
+              "role": "Every module's compilation, API check, static analysis and the tests that start no nested build, with build-logic's own.",
+              "vis": "job build",
+              "files": [".github/workflows/ci.yml"],
+              "threads": ["build", "upload"]
+            }
+          },
+          {
+            "id": "docs",
+            "side": "client",
+            "vis": "pub",
+            "container": true,
+            "x": 360,
+            "y": 140,
+            "w": 280,
+            "h": 290,
+            "t": "API docs (Dokka)",
+            "s": "required check · 30 minutes",
+            "d": {
+              "role": "The API reference of the three plugins and the markers, which is not on check: a public declaration without documentation fails here.",
+              "vis": "job docs",
+              "files": [".github/workflows/ci.yml"],
+              "threads": ["docs"]
+            }
+          },
+          {
+            "id": "sets",
+            "side": "client",
+            "vis": "pub",
+            "container": true,
+            "x": 660,
+            "y": 140,
+            "w": 280,
+            "h": 290,
+            "t": "Nested builds (<set>)",
+            "s": "one job for each set · 60 minutes each",
+            "d": {
+              "role": "The sets that build sample libraries with the plugins and conventions, each in a job of its own; one that fails ends no other. They need the network and are not on check. Their own checks are not required: Plugin tests (TestKit) stands for them.",
+              "vis": "job nested-build-set · matrix",
+              "files": [".github/workflows/ci.yml"],
+              "threads": ["nested-builds", "upload"]
+            }
+          },
+          {
+            "id": "tests",
+            "side": "client",
+            "vis": "pub",
+            "x": 660,
+            "y": 446,
+            "w": 280,
+            "h": 56,
+            "t": "Plugin tests (TestKit)",
+            "s": ["required check · 5 minutes", "passes only when every set passed"],
+            "d": {
+              "role": "One check for the three sets, under the name the ruleset requires. It runs even when a set failed, because a skipped job would count as passed.",
+              "vis": "job plugin-tests",
+              "files": [".github/workflows/ci.yml"],
+              "threads": ["plugin-tests"]
+            }
+          },
+          {
+            "id": "setup",
+            "side": "wire",
+            "vis": "int",
+            "x": 80,
+            "y": 192,
+            "w": 840,
+            "h": 44,
+            "t": "Set-up, the same in each job that runs Gradle",
+            "s": "checkout · Temurin JDK 21, because the build downloads no toolchain · Gradle's caching action",
+            "d": {
+              "role": "Three actions, each pinned to a release's commit. The runner's own JDK is not a 21.",
+              "vis": "steps",
+              "files": [".github/workflows/ci.yml"]
+            }
+          },
+          {
+            "id": "run1",
+            "side": "wire",
+            "vis": "int",
+            "x": 80,
+            "y": 252,
+            "w": 240,
+            "h": 56,
+            "t": "./gradlew build",
+            "s": ["also publishes nothing and signs", "nothing"],
+            "d": {"role": "Runs the root build once, for every module.", "vis": "step", "files": [".github/workflows/ci.yml"], "threads": ["build"]}
+          },
+          {
+            "id": "run2",
+            "side": "wire",
+            "vis": "int",
+            "x": 380,
+            "y": 252,
+            "w": 240,
+            "h": 56,
+            "t": "dokkaGeneratePublicationHtml",
+            "s": ["each module's reference and the", "aggregate at the root"],
+            "d": {"role": "A warning fails it.", "vis": "step", "files": [".github/workflows/ci.yml"], "threads": ["docs"]}
+          },
+          {
+            "id": "run3",
+            "side": "wire",
+            "vis": "int",
+            "x": 680,
+            "y": 252,
+            "w": 240,
+            "h": 56,
+            "t": "./gradlew with one set",
+            "s": ["one of integrationTest, e2eTest", "and nonfunctionalTest"],
+            "d": {
+              "role": "Gradle runs a named task in every module that has it, so the command names no module. At the root, integrationTest and nonfunctionalTest also run build-logic's sets of those names, which check the project site. A task that fails does not stop the set's tasks in other modules.",
+              "vis": "step",
+              "files": [".github/workflows/ci.yml"],
+              "threads": ["nested-builds"]
+            }
+          },
+          {
+            "id": "up1",
+            "side": "wire",
+            "vis": "int",
+            "x": 80,
+            "y": 326,
+            "w": 240,
+            "h": 56,
+            "t": "Upload build-reports",
+            "s": ["only when the job fails"],
+            "d": {"role": "The report directories of the root and of each module.", "vis": "step", "files": [".github/workflows/ci.yml"], "threads": ["upload"]}
+          },
+          {
+            "id": "up3",
+            "side": "wire",
+            "vis": "int",
+            "x": 680,
+            "y": 326,
+            "w": 240,
+            "h": 56,
+            "t": "Upload plugin-test-reports",
+            "s": ["only when the job fails;", "an archive for each set"],
+            "d": {"role": "Each module's test reports and test results.", "vis": "step", "files": [".github/workflows/ci.yml"], "threads": ["upload"]}
+          }
+        ]
+      },
+      "legend": [
+        {"id": "public-workflow", "mark": {"side": "server", "visibility": "public"}, "text": "public · the workflow"},
+        {"id": "public-jobs", "mark": {"side": "client", "visibility": "public"}, "text": "public · the jobs"},
+        {"id": "internal-their-steps", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · their steps"},
+        {"id": "standalone-outside-stack", "mark": {"shape": "standalone"}, "text": "standalone, outside the stack"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "workflow": "repo.ci.workflow",
+        "triggers": "repo.ci.workflow",
+        "group": "repo.ci.workflow",
+        "token": "repo.ci.workflow",
+        "build": "repo.ci.build",
+        "docs": "repo.ci.docs",
+        "sets": "repo.ci.sets",
+        "tests": "repo.ci.tests",
+        "setup": "repo.ci.setup",
+        "run1": "repo.ci.build",
+        "run2": "repo.ci.docs",
+        "run3": "repo.ci.sets",
+        "up1": "repo.ci.reports",
+        "up3": "repo.ci.reports"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "The workflow has no thread. Each job is a machine of its own, started by GitHub.",
+      "groups": [
+        {"id": "five-jobs-side-by-side", "title": "Five jobs, side by side", "threads": ["build", "docs", "nested-builds"]},
+        {"id": "after-three-sets", "title": "After the three sets", "threads": ["plugin-tests"]},
+        {"id": "at-end-job", "title": "At the end of a job", "threads": ["upload"]}
+      ],
+      "threads": [
+        {
+          "name": "build",
+          "side": "client",
+          "kind": "runner",
+          "daemon": false,
+          "created": "by GitHub at once when a run starts",
+          "runs": "the set-up steps and ./gradlew build.",
+          "sends": ["the check Build (gradlew build)"],
+          "note": "Ends after 30 minutes at the latest.",
+          "start": {"kind": "eager", "word": "eager"},
+          "short": "./gradlew build",
+          "shown": "Build"
+        },
+        {
+          "name": "docs",
+          "side": "client",
+          "kind": "runner",
+          "daemon": false,
+          "created": "by GitHub at once when a run starts",
+          "runs": "the set-up steps and the generation of the API reference.",
+          "sends": ["the check API docs (Dokka)"],
+          "note": "Ends after 30 minutes at the latest.",
+          "start": {"kind": "eager", "word": "eager"},
+          "short": "./gradlew dokkaGeneratePublicationHtml",
+          "shown": "API docs"
+        },
+        {
+          "name": "nested-builds",
+          "side": "client",
+          "kind": "runner",
+          "daemon": false,
+          "created": "by GitHub at once when a run starts, one for each of the three sets",
+          "runs": "the set-up steps and one nested-build set, one nested-build task at a time.",
+          "sends": ["the check Nested builds (<set>), which no merge waits on", "its result, to Plugin tests"],
+          "note": "Ends after 60 minutes at the latest; each test task after 30.",
+          "start": {"kind": "eager", "word": "eager"},
+          "short": "one nested-build set in each: integrationTest, e2eTest, nonfunctionalTest",
+          "shown": "Nested builds ×3"
+        },
+        {
+          "name": "plugin-tests",
+          "side": "client",
+          "kind": "runner",
+          "daemon": false,
+          "created": "by GitHub once the three nested-build jobs have ended, whatever they gave",
+          "runs": "one comparison: the sets' result with success. It checks nothing out and starts no Gradle.",
+          "sends": ["the check Plugin tests (TestKit)"],
+          "note": "Ends after 5 minutes at the latest.",
+          "start": {"kind": "cond", "word": "if the sets ended"},
+          "short": "passes only when every set passed",
+          "shown": "Plugin tests"
+        },
+        {
+          "name": "upload",
+          "side": "wire",
+          "kind": "last step of a job",
+          "daemon": false,
+          "created": "only when an earlier step of the build or of a set's job has failed",
+          "runs": "the upload of that job's reports.",
+          "sends": ["one archive, to the run's page"],
+          "note": "",
+          "start": {"kind": "cond", "word": "if failed"},
+          "short": "the reports of the failed job",
+          "shown": "report upload"
+        }
+      ],
+      "legend": [
+        {"id": "workflow", "mark": {"thread": "server"}, "text": "the workflow"},
+        {"id": "jobs", "mark": {"thread": "client"}, "text": "the jobs"},
+        {"id": "their-steps", "mark": {"thread": "wire"}, "text": "their steps"},
+        {"id": "created-at-start-up", "mark": {"start": "eager", "word": "eager"}, "text": "created at start-up"},
+        {"id": "created-on-first-use", "mark": {"start": "lazy", "word": "lazy"}, "text": "created on first use"},
+        {"id": "only-under-condition", "mark": {"start": "cond", "word": "if …"}, "text": "only under a condition"},
+        {"id": "planned-not-built", "mark": {"start": "planned", "word": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "What a push starts, and what a merge needs",
+      "lede": "Pick the event and how the jobs end.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "event",
+          "label": "event",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "decided by GitHub, from the workflow and the ruleset on main",
+          "controls": [
+            {
+              "id": "event",
+              "label": "What happens",
+              "def": "pr",
+              "options": [["pr", "a push to a pull request"], ["main", "a push to main"], ["hand", "started by hand"], ["branch", "a push to another branch"]]
+            },
+            {"id": "older", "label": "An older run", "def": "no", "options": [["no", "none"], ["yes", "still running"]]},
+            {
+              "id": "jobs",
+              "label": "The jobs",
+              "def": "pass",
+              "options": [["pass", "all pass"], ["set", "a nested-build set fails"], ["fail", "another job fails"]]
+            }
+          ],
+          "names": {"pr": "a push to a pull request", "main": "a push to main", "hand": "started by hand", "branch": "a push to another branch"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["something happens", "in the repository"]},
+            "T": {"c": 1, "r": 0, "k": "d", "t": ["a trigger of", "the workflow?"]},
+            "NO": {"c": 2, "r": 2, "k": "t", "status": "neutral", "t": ["no run", ""]},
+            "O": {"c": 2, "r": 0, "k": "d", "t": ["older run of the", "pull request?"]},
+            "C": {"c": 3, "r": 1, "k": "p", "t": ["the older run", "is ended"]},
+            "J": {"c": 4, "r": 0, "k": "d", "t": ["do all the", "jobs pass?"]},
+            "X": {"c": 5, "r": 2, "k": "t", "lvl": "FAILED", "status": "critical", "t": ["a red check, and", "the reports"]},
+            "P": {"c": 5, "r": 0, "k": "d", "t": ["a pull request", "to main?"]},
+            "OK": {"c": 6, "r": 0, "k": "t", "status": "good", "t": ["may be merged", ""]},
+            "SEEN": {"c": 6, "r": 1, "k": "t", "status": "good", "t": ["green, and no", "merge waits on it"]}
+          },
+          "edges": [
+            ["IN", "T"],
+            ["T", "NO", "no"],
+            ["T", "O", "yes"],
+            ["O", "C", "yes"],
+            ["O", "J", "no"],
+            ["C", "J"],
+            ["J", "X", "no"],
+            ["J", "P", "yes"],
+            ["P", "OK", "yes"],
+            ["P", "SEEN", "no"]
+          ],
+          "paths": [
+            {
+              "id": "pr-no-pass",
+              "when": {"event": "pr", "older": "no", "jobs": "pass"},
+              "path": ["IN", "T", "O", "J", "P", "OK"],
+              "outcome": "All three required checks have passed.",
+              "irrelevant": []
+            },
+            {
+              "id": "pr-no-set",
+              "when": {"event": "pr", "older": "no", "jobs": "set"},
+              "path": ["IN", "T", "O", "J", "X"],
+              "outcome": "The other sets still run to their end. Then Plugin tests (TestKit) fails, and the pull request cannot be merged until it passes.",
+              "irrelevant": []
+            },
+            {
+              "id": "pr-no-fail",
+              "when": {"event": "pr", "older": "no", "jobs": "fail"},
+              "path": ["IN", "T", "O", "J", "X"],
+              "outcome": "The pull request cannot be merged until the check passes.",
+              "irrelevant": []
+            },
+            {
+              "id": "pr-yes-pass",
+              "when": {"event": "pr", "older": "yes", "jobs": "pass"},
+              "path": ["IN", "T", "O", "C", "J", "P", "OK"],
+              "outcome": "All three required checks have passed.",
+              "irrelevant": []
+            },
+            {
+              "id": "pr-yes-set",
+              "when": {"event": "pr", "older": "yes", "jobs": "set"},
+              "path": ["IN", "T", "O", "C", "J", "X"],
+              "outcome": "The other sets still run to their end. Then Plugin tests (TestKit) fails, and the pull request cannot be merged until it passes.",
+              "irrelevant": []
+            },
+            {
+              "id": "pr-yes-fail",
+              "when": {"event": "pr", "older": "yes", "jobs": "fail"},
+              "path": ["IN", "T", "O", "C", "J", "X"],
+              "outcome": "The pull request cannot be merged until the check passes.",
+              "irrelevant": []
+            },
+            {
+              "id": "main-pass",
+              "when": {"event": "main", "jobs": "pass"},
+              "path": ["IN", "T", "O", "J", "P", "SEEN"],
+              "outcome": "main is known to pass at this commit.",
+              "irrelevant": ["older"]
+            },
+            {
+              "id": "main-hand-set",
+              "when": {"event": ["main", "hand"], "jobs": "set"},
+              "path": ["IN", "T", "O", "J", "X"],
+              "outcome": "The other sets still run to their end. Then Plugin tests (TestKit) fails, and the commit carries the failed check.",
+              "irrelevant": ["older"]
+            },
+            {
+              "id": "main-hand-fail",
+              "when": {"event": ["main", "hand"], "jobs": "fail"},
+              "path": ["IN", "T", "O", "J", "X"],
+              "outcome": "The commit carries a failed check.",
+              "irrelevant": ["older"]
+            },
+            {
+              "id": "hand-pass",
+              "when": {"event": "hand", "jobs": "pass"},
+              "path": ["IN", "T", "O", "J", "P", "SEEN"],
+              "outcome": "The branch is known to pass; the run satisfies no required check.",
+              "irrelevant": ["older"]
+            },
+            {
+              "id": "branch",
+              "when": {"event": "branch"},
+              "path": ["IN", "T", "NO"],
+              "outcome": "Without a pull request a branch is not checked; the workflow can be started for it by hand.",
+              "irrelevant": ["older", "jobs"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "A pull request, from push to merge",
+      "lede": "Step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "contributor", "n": "contributor", "side": "consumer"},
+          {"id": "github", "n": "GitHub", "side": "external"},
+          {"id": "ci-workflow", "n": "CI workflow", "side": "server"},
+          {"id": "build", "n": "Build", "side": "client"},
+          {"id": "api-docs", "n": "API docs", "side": "client"},
+          {"id": "nested-builds-3", "n": "Nested builds ×3", "side": "client"},
+          {"id": "plugin-tests", "n": "Plugin tests", "side": "client"}
+        ],
+        "steps": [
+          {"id": "push", "from": "contributor", "to": "github", "label": "push", "n": "A commit on a pull request to main."},
+          {"id": "end-older-run", "from": "github", "to": "ci-workflow", "label": "end the older run", "n": "If one of the same pull request is still running."},
+          {"id": "start-run", "from": "github", "to": "ci-workflow", "label": "start a run", "n": "On the pull request merged with main."},
+          {
+            "id": "gradlew-build",
+            "from": "ci-workflow",
+            "to": "build",
+            "label": "gradlew build",
+            "n": "The build, the API docs and the three sets start at once, each on a runner of its own."
+          },
+          {"id": "api-reference", "from": "ci-workflow", "to": "api-docs", "label": "the API reference", "n": "The same set-up steps, and a cache of its own."},
+          {
+            "id": "one-set-in-each-job",
+            "from": "ci-workflow",
+            "to": "nested-builds-3",
+            "label": "one set in each job",
+            "n": "integrationTest, e2eTest and nonfunctionalTest; one that fails ends no other."
+          },
+          {
+            "id": "check",
+            "from": "api-docs",
+            "to": "github",
+            "label": "check",
+            "ret": true,
+            "n": "Each job reports its own check as it ends; the order is not fixed."
+          },
+          {"id": "check-2", "from": "build", "to": "github", "label": "check", "ret": true, "n": "A failing build uploads its reports first."},
+          {
+            "id": "check-3",
+            "from": "nested-builds-3",
+            "to": "github",
+            "label": "check",
+            "ret": true,
+            "n": "One for each set, none of them required. A failing set uploads its test reports first."
+          },
+          {
+            "id": "sets-result",
+            "from": "nested-builds-3",
+            "to": "plugin-tests",
+            "label": "the sets' result",
+            "n": "Once all three have ended, whatever they gave."
+          },
+          {"id": "check-4", "from": "plugin-tests", "to": "github", "label": "check", "ret": true, "n": "It passes only when every set did."},
+          {"id": "merge", "from": "contributor", "to": "github", "label": "merge", "n": "Allowed once the three required checks have passed."}
+        ],
+        "phases": [
+          {"id": "push", "label": "PUSH", "from": "push", "to": "start-run"},
+          {"id": "jobs", "label": "JOBS", "from": "gradlew-build", "to": "check-4"},
+          {"id": "merge", "label": "MERGE", "from": "merge", "to": "merge"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "How a run starts and ends, what its jobs run, and the rules the workflow keeps.",
+      "cards": [
+        {
+          "id": "start-job-that-runs-gradle",
+          "title": "Start of a job that runs Gradle",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "fresh-linux-runner", "text": "a fresh Linux runner"},
+                {"id": "checkout-storing-no-token", "text": "checkout, storing no token"},
+                {"id": "jdk-21", "text": "JDK 21"},
+                {"id": "gradle-s-caching-action", "text": "Gradle's caching action"},
+                {"id": "gradle-command", "text": "the Gradle command"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "jobs",
+          "title": "The jobs",
+          "phase": "run",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [
+                {"id": "job", "text": "Job"},
+                {"id": "runs", "text": "Runs"},
+                {"id": "limit", "text": "Limit"},
+                {"id": "keeps-on-failure", "text": "Keeps on failure"}
+              ],
+              "rows": [
+                {"id": "build-gradlew-build", "cells": ["Build (gradlew build)", "`build`", "30 minutes", "`build-reports`"]},
+                {"id": "api-docs-dokka", "cells": ["API docs (Dokka)", "`dokkaGeneratePublicationHtml`", "30 minutes", "nothing"]},
+                {
+                  "id": "nested-builds-set-three-jobs",
+                  "cells": [
+                    "Nested builds (<set>), three jobs",
+                    "one each: `integrationTest`, `e2eTest`, `nonfunctionalTest`",
+                    "60 minutes each",
+                    "`plugin-test-reports-<set>`"
+                  ]
+                },
+                {
+                  "id": "plugin-tests-testkit-after-them",
+                  "cells": ["Plugin tests (TestKit), after them", "no Gradle: compares the sets' result with success", "5 minutes", "nothing"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "three-names-are-contract-ruleset",
+              "kind": "note",
+              "text": "**Three names are a contract.** The ruleset on `main` requires Build (gradlew build), API docs (Dokka) and Plugin tests (TestKit) by name, so one of them is renamed only together with the ruleset."
+            },
+            {
+              "id": "nothing-can-skip-required-check",
+              "kind": "note",
+              "text": "**Nothing can skip a required check.** A workflow a path filter skips leaves its checks pending, and a skipped job reports success; so there is no filter, and Plugin tests (TestKit) always runs, even after a failed set."
+            },
+            {
+              "id": "command-names-task-never-module",
+              "kind": "note",
+              "text": "**A command names a task, never a module**, so a new module joins without a change here."
+            },
+            {
+              "id": "two-sets-jobs-also-check",
+              "kind": "note",
+              "text": "**Two of the sets' jobs also check the project site:** its assembly with `integrationTest`, its accessibility and origins with `nonfunctionalTest`. Its links and its workflow are checked by Build (gradlew build)."
+            },
+            {
+              "id": "one-failing-set-does-not",
+              "kind": "note",
+              "text": "**One failing set does not hide another:** each set has a job of its own, and none is ended when another fails."
+            }
+          ]
+        },
+        {
+          "id": "end-run",
+          "title": "End of a run",
+          "phase": "stop",
+          "body": [
+            {
+              "id": "newer-push-to-pull-request",
+              "kind": "note",
+              "text": "**A newer push to a pull request ends the older run.** Every other run is alone in its group, so each push to `main` runs to its end."
+            },
+            {
+              "id": "nested-build-that-hangs-ends",
+              "kind": "note",
+              "text": "**A nested build that hangs** ends with its test task after 30 minutes, half the job's limit, so the reports are still uploaded."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"},
+        {"id": "stop-teardown", "mark": {"phase": "stop"}, "text": "stop · teardown"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "failing-command-fails-its-job", "text": "A failing command fails its job, and the job's check on the commit or pull request."},
+            {
+              "id": "build-api-docs-each-set",
+              "text": "The build, the API docs and each set report alone, and none waits for another. Plugin tests (TestKit) waits for the three sets and passes only when all of them did."
+            },
+            {
+              "id": "retried-inside-only-what-gradle",
+              "text": "Retried inside: only what Gradle asks of a repository again, by the repository build's settings. No job is started again by itself."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "none-workflow-takes-no-input", "text": "None. The workflow takes no input and is not called by another."}]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "1 class",
+      "body": [
+        {"id": "bars", "kind": "bars", "label": "Test classes per test set", "rows": [{"id": "gating", "name": "gating", "count": 1, "text": "1"}]},
+        {
+          "id": "one-class-workflowsgatingtest-in-build",
+          "kind": "text",
+          "text": "One class, `WorkflowsGatingTest` in `build-logic`, runs on the root `check`: its 13 tests compare the jobs' names, their commands and the whole of the job that sums up the sets with what is expected, and require every action to be pinned, those of the project site's workflow too. {gap|None compares the names with the ruleset.}"
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "no-version-workflow-is-what", "text": "No version: the workflow is what stands on the branch it runs for."},
+            {"id": "three-job-names-are-what", "text": "Three job names are what `main`'s ruleset requires; those of the sets' jobs are not among them."},
+            {"id": "each-action-is-pinned-to", "text": "Each action is pinned to the commit of a release; the Gradle action stays on its version 5."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "jobs-share-gradle-s-cache",
+              "text": "The jobs share Gradle's cache, which the caching action saves and restores, and the sets' result, which Plugin tests (TestKit) reads."
+            },
+            {"id": "at-most-one-run-for", "text": "At most one run for each pull request is alive; runs of `main` may overlap."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "nothing-github-removes-runner-when", "text": "Nothing: GitHub removes the runner when its job ends."},
+            {"id": "uploaded-reports-stay-as-long", "text": "Uploaded reports stay as long as the repository's setting keeps them."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "nothing-no-artifact-is-published", "text": "Nothing: no artifact is published, and no job writes to the repository."},
+            {"id": "used-only-by-this-repository", "text": "Used only by this repository."}
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-23",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 12,
+                "total": 12,
+                "units": [
+                  {"name": "The repository's own build", "state": "done"},
+                  {"name": "The TestKit harness", "state": "done"},
+                  {"name": "Continuous integration", "state": "done"},
+                  {"name": "The base plugin", "state": "done"},
+                  {"name": "The JVM library plugin", "state": "done"},
+                  {"name": "The publishing plugin: publication and API documentation", "state": "done"},
+                  {"name": "The published-output checks", "state": "done"},
+                  {"name": "The published version catalog", "state": "done"},
+                  {"name": "The markers module", "state": "done"},
+                  {"name": "The acceptance tests", "state": "done"},
+                  {"name": "The project site", "state": "done"},
+                  {"name": "The first release", "state": "done"}
+                ]
+              },
+              "badges": [{"id": "closed", "text": "closed"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartanlabsbuildframework-5",
+                      "issue": 5,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "Continuous integration",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-12",
+                      "issue": 12,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The acceptance tests",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-13",
+                      "issue": 13,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The project site",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    }
+                  ]
+                },
+                {"id": "9-more-its-issues-touch", "kind": "text", "text": "9 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "1 open · 2026-12-24",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-46",
+              "issue": 46,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "contributing-continuous-integration-jobs-their",
+              "text": "[CONTRIBUTING, Continuous integration](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/CONTRIBUTING.md#continuous-integration) — the jobs, their names and how a pin is moved"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {
+              "id": "plans-that-shaped-system-1",
+              "text": "Plans that shaped the system: [#1](issue:1) — [its architecture](file:docs/plans/1-jvm-build-framework/architecture.md)"
+            },
+            {
+              "id": "5-continuous-integration-issue-board",
+              "text": "[#5](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/5) [Continuous integration](board:5) — the issue board that built the workflow; [as built](file:docs/plans/1-jvm-build-framework/5-ci/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/5-ci/consequences.md)"
+            },
+            {
+              "id": "42-ci-s-api-docs",
+              "text": "[#42](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/42) [CI's API docs job fails to resolve the Dokka 2.3.1 plugin from Maven Central](board:42) — the issue board that made the API docs job's plugin requests survive a failing repository; [as built](file:docs/plans/42-ci-api-docs-dokka-plugin-resolution/final-implementation.md), [its consequences and known gaps](file:docs/plans/42-ci-api-docs-dokka-plugin-resolution/consequences.md)"
+            },
+            {
+              "id": "12-acceptance-tests-issue-board",
+              "text": "[#12](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12) [The acceptance tests](board:12) — the issue board that gave each nested-build set a job of its own; [as built](file:docs/plans/1-jvm-build-framework/12-acceptance-tests/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/12-acceptance-tests/consequences.md)"
+            },
+            {
+              "id": "13-project-site-issue-board",
+              "text": "[#13](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/13) [The project site](board:13) — the issue board that built the project site, whose checks two of the sets' jobs run; [as built](file:docs/plans/1-jvm-build-framework/13-project-site/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/13-project-site/consequences.md)"
+            },
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
+    "source": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-jvm-build-framework",
+      "5": "at:docs/plans/1-jvm-build-framework/5-ci",
+      "12": "at:docs/plans/1-jvm-build-framework/12-acceptance-tests",
+      "13": "at:docs/plans/1-jvm-build-framework/13-project-site",
+      "42": "at:docs/plans/42-ci-api-docs-dokka-plugin-resolution"
+    }
+  }
+}
+</script>
 
 <!-- The board's state. A verbatim copy of state.json beside the board (scripts/embed.js state.json index.html state): its stamp, version and
      last amendment, which apply-state.js restamps on a feature branch and at the landing (system/RULES.md §10). -->
@@ -1001,6 +1858,8 @@ const day=v=>{ const s=String(v==null?"":v).trim(), u=STAMP_RE.test(s)&&utcIso(s
    system/scripts/contentlib.js runs this same text to read and check a board: the marks of a text and the look-up of a decision path stand
    here once. A board that keeps its content as HTML has no content block and none of those places, and none of this applies to it. */
 const boardContent=(()=>{
+/* the form of the content this text draws (system/content.schema.json); a check reads it here, on the page */
+const FORM="state-board/2";
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k), q=v=>JSON.stringify(v), list=v=>v==null?[]:[].concat(v);
 const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"), A=s=>E(s).replace(/"/g,"&quot;");
 /* ----- A marked text ----- */
@@ -1059,7 +1918,7 @@ const wordsOf=R=>R.map(r=>r.text||r.code||wordsOf(r.bold||r.stress||r.words||[])
 const plainText=s=>wordsOf(parseText(s));
 /* ----- A decision path ----- */
 /* the state every combination of a flow's controls gives, and the line of its paths a state takes: the first whose `when` matches, or null */
-const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.key]:o[0]}))),[{}]);
+const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.id]:o[0]}))),[{}]);
 const takes=(line,s)=>Object.entries(line.when).every(([k,v])=>list(v).includes(s[k]));
 const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
 /* ----- Links ----- */
@@ -1067,12 +1926,12 @@ const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
    board's is dashboard.html, any other's index.html */
 function relative(dir,to){ const a=dir.split("/").filter(Boolean), b=to.split("/"); let k=0; while(k<a.length&&k<b.length-1&&a[k]===b[k]) k++; return "../".repeat(a.length-k)+b.slice(k).join("/"); }
 const boardFile=(t,issue)=>{ const [p,...f]=t.split("#"); return `${p}/${issue||/^docs\/plans\/[^/]/.test(p)?"dashboard":"index"}.html${f.length?"#"+f.join("#"):""}`; };
-const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.key}`;
+const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.slug}`;
 
 /* the parts of the board of content C, standing in the folder `dir` of its repository */
 function parts(C,dir){
   dir=dir==null?folderOf(C):dir;
-  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.key===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
+  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.id===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
   const cls=(...L)=>{ const c=L.filter(Boolean).join(" "); return c?` class="${c}"`:""; }, tied=x=>(x.part?` data-part="${A(x.part)}"`:"");
   const maps={};
   /* a text's HTML; one whose marks do not read is shown as it is written (contentlib.js refuses it) */
@@ -1117,11 +1976,11 @@ function parts(C,dir){
   /* boxes and lines at their places: a box is a system's, in its colour, or a third party's, neutral; a line of scope api is thick, one of
      scope implementation thin. bodyMaps(), below, gives a box its entry in the inspector */
   const edge=(b,t)=>{ const cx=b.at.x+b.size.width/2, cy=b.at.y+b.size.height/2, dx=t.at.x+t.size.width/2-cx, dy=t.at.y+t.size.height/2-cy; if(!dx&&!dy) return [cx,cy]; const k=Math.min(Math.abs(b.size.width/2/(dx||1e-9)),Math.abs(b.size.height/2/(dy||1e-9))); return [cx+dx*k,cy+dy*k].map(v=>Math.round(v*100)/100); };
-  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.key===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
+  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.id===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
     return `<div class="scroll"><svg class="body-map" data-map="${A(at)}" viewBox="0 0 ${b.size.width} ${b.size.height}" role="img" aria-label="${A(b.label)}">${arrow(id)}`
       +b.lines.map(l=>{ const [ax,ay]=edge(box(l.from),box(l.to)), [bx,by]=edge(box(l.to),box(l.from)), mx=(ax+bx)/2, my=(ay+by)/2, w=l.label?l.label.length*5.4+10:0;
         return `<g${cls("ddep",l.scope==="implementation"?"impl":l.scope,far(l)&&"planned")}><path d="M${ax},${ay} L${bx},${by}" marker-end="url(#${id})"/>${l.label?`<rect class="lbg" x="${mx-w/2}" y="${my-7}" width="${w}" height="13" rx="6"/><text x="${mx}" y="${my+3}" text-anchor="middle">${E(l.label)}</text>`:""}</g>`; }).join("")
-      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.key)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
+      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.id)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
       +list(b.notes).map(n=>label(n,"note")).join("")+`</svg></div>`; };
   const BLOCK={
     text:b=>`<p${cls({more:"more",remark:"note"}[b.role])}>${rich(b.text)}</p>`,
@@ -1130,49 +1989,49 @@ function parts(C,dir){
     documents:b=>`<ul class="docs">${b.items.map(x=>`<li>${rich(x.text)}</li>`).join("")}</ul>`,
     steps:b=>`<ol class="steps">${b.items.map(x=>`<li${cls(PH[x.phase],x.planned&&"planned")}${tied(x)}>${rich(x.text)}</li>`).join("")}</ol>`,
     issues:b=>`<ul class="issues">${b.rows.map(r=>`<li>${issue(r)}</li>`).join("")}</ul>`,
-    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.key)}</li>`).join("")}</ol>`,
+    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.id)}</li>`).join("")}</ol>`,
     table,bars,states,map};
-  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.key)).join("");
-  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.key)}</div>`;
+  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.id)).join("");
+  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.id)}</div>`;
 
   /* ----- Legends ----- */
   const mark=m=>m.start?`<span class="pill ${m.start}">${rich(m.word)}</span>`:`<i${cls(...(m.side?[m.visibility==="public"&&"pub",SIDE[m.side],m.state==="planned"&&"pln"]:[PH[m.phase]||BAR[m.thread]||{dot:"dot",standalone:"std"}[m.shape]||(m.state==="planned"?"pln":"")]))}></i>`;
   const entries=t=>list(t.legend).map(l=>`<span>${mark(l.mark)}${rich(l.text)}</span>`).join("");
   /* a Legend of the board's own entries; `more` marks one bodyKeys(), below, completes from what its Tab draws */
-  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.key}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
+  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.id}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
 
   /* ----- The Tabs ----- */
   const T=tab("threads"), byName=Object.fromEntries(list(T.threads).map(t=>[t.name,t]));
   const thread=t=>`<div${cls("thread",!t.plainRow&&t.side,t.planned&&"planned")}${t.sys?` data-sys="${A(t.sys)}"`:""}${tied(t)} data-t="${A(t.name)}" tabindex="0" role="button"><span class="n">${t.shown!=null?rich(t.shown):E(t.name)}</span>${t.start?`<span class="pill ${t.start.kind}">${rich(t.start.word)}</span>`:""}<span class="r">${rich(t.short)}</span></div>`;
-  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.key)).join("")}</div>`;
-  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.key);
+  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.id)).join("")}</div>`;
+  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.id);
   const svg=(id,h,t)=>`<svg id="${id}" viewBox="0 0 ${h}" role="img" aria-label="${A(t.alt!=null?t.alt:plainOf(t.title||t.label||""))}"></svg>`;
   const plainOf=s=>{ try{ return plainText(s); }catch(e){ return s; } };
   const S=tab("structure"), M=S.map||{}, L=tab("lifecycles");
-  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.key));
+  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.id));
   const CHIP={version:'<span class="chip" id="chip-version" hidden></span>',asis:'<span class="chip" id="chip-asis" hidden></span>',written:'<span class="chip" id="chip-written" hidden></span>',model:'<span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>',systems:'<span class="chip"><span class="ck">systems</span> <b id="sys-count">…</b></span>'};
   const slots={
     header:`<header><div class="crumbs">${rich(C.header.trail)}</div><h1>${rich(C.header.name)}</h1><p class="function">${rich(C.header.function)}</p><div class="chips">${C.header.chips.map(c=>c.from?CHIP[c.from]:`<span${cls("chip",c.wide&&"wide")}${c.status?` data-sys-status="${A(c.status)}"`:""}><span class="ck">${rich(c.label)}</span> ${rich(c.value)}</span>`).join("")}</div></header>`,
     figures:C.figures?`<section class="kpis" aria-label="Key figures">${C.figures.map(f=>`<div class="kpi-tile"><div class="l">${rich(f.label)}</div><div class="v">${rich(f.value)}</div>${f.note!=null?`<div class="s">${rich(f.note)}</div>`:""}${f.bar?`<div class="seg-bar" aria-hidden="true">${f.bar.map(b=>`<i style="width:${b.share}%;background:var(--${b.tone})"></i>`).join("")}</div>`:""}</div>`).join("")}</section>`:"",
-    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.key==="c4"&&"model")} role="tab" id="t-${t.key}" aria-controls="p-${t.key}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
+    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.id==="c4"&&"model")} role="tab" id="t-${t.id}" aria-controls="p-${t.id}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
     "structure-map":svg("svg-structure",one?`1000 ${M.h||612}`:`1000 ${M.height||330}`,S), "structure-legend":legend(S),
     "c4-lede":tab("c4").lede!=null?lede(tab("c4")):"",
     "threads-groups":`<div class="threads">${list(T.groups).map(group).join("")}</div>`, "threads-legend":legend(T), "threads-after":list(T.after).map(under).join(""),
     "datagrams-path":svg("svg-flow",one?"980 580":"980 300",tab("datagrams")), "reliable-steps":svg("svg-seq",one?"1000 600":"1000 300",tab("reliable")),
-    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,key:"lifecycles"},!one&&"systems"),
-    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.key}" aria-labelledby="t-${t.key}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.key)}${legend(t,"all")}</section>`).join(""),
+    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,id:"lifecycles"},!one&&"systems"),
+    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.id}" aria-labelledby="t-${t.id}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.id)}${legend(t,"all")}</section>`).join(""),
     guarantees:C.guarantees.map(c=>card(c,"guarantee-card","guarantees")).join(""), context:C.context.map(c=>card(c,"card","context")).join(""), footer:rich(C.footer)};
-  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.key?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
+  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.id?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
 
   /* ----- What the renderers read: MODEL, the links, what the inspector says on a Tab ----- */
   const lines=T.threads?Object.fromEntries(T.threads.map(({name,short,shown,start,plainRow,...x})=>[name,one&&!x.sends?{...x,sends:[]}:x])):{};
-  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.key===k);
-  const NONE=[{key:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{key:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
+  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.id===k);
+  const NONE=[{id:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{id:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
   const model={sides:C.sides,
     structure:{...M,lanes:list(M.lanes).map(l=>[l.text,l.at.x,l.at.y,...(l.align?[l.align]:[])]),notes:list(M.notes).map(n=>({x:n.at.x,y:n.at.y,lines:n.lines})),nodes:list(M.nodes),...(one?{}:{deps:list(M.deps)})},
     c4:tab("c4").elements||{},threads:lines,
-    flows:(tab("datagrams").flows||NONE).map(f=>{ const {key,label,paths,...x}=f; return {id:key,label,...x,paths:paths.map(({key:k,...p})=>p),rules:s=>litPath(f,s)}; }),
-    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({key,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({key,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
+    flows:(tab("datagrams").flows||NONE).map(f=>{ return {...f,controls:f.controls.map(({id,...c})=>({key:id,...c})),paths:f.paths.map(({id,...p})=>p),rules:s=>litPath(f,s)}; }),
+    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({id,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({id,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
     ...(C.words?{words:C.words}:{})};
   const K=C.links, target=(a,is)=>relative(dir,boardFile(a.replace(/^at:/,""),is));
   /* the page's title, on the browser's tab: the board's name, and on a system board its repository's after it, which two boards of one name differ by */
@@ -1180,7 +2039,7 @@ function parts(C,dir){
   return {title:plainOf(C.header.name)+(repoName?" · "+repoName:""),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
     links:{repository:K.repository||"",source:K.source||"",boards:Object.fromEntries(Object.entries(K.boards||{}).map(([n,a])=>[n,target(a,true)])),workBoard:{committed:K.workBoard?relative(dir,K.workBoard.replace(/^at:/,"")+"/index.html"):null,live:relative(dir,"docs/plans/.live/index.js")}}};
 }
-return {MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
+return {FORM,MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
 })();
 /* The board drawn from its content block before anything below reads the page: the places filled, a Tab the content leaves out hidden with
    its Panel. CONTENT is what the renderers take from it: MODEL, the links, the boxes of the maps, what the inspector says on a Tab. */
@@ -1192,8 +2051,8 @@ const CONTENT=(()=>{ const e=document.getElementById("content"), none={slots:{},
 function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]").forEach(t=>{ const u=STAMP_RE.test(t.getAttribute("datetime"))&&utcIso(t.getAttribute("datetime")); if(!u||t.dataset.local) return;
   t.dataset.local="1"; t.title=`${u} (UTC)`; t.textContent=new Date(u).toLocaleString(undefined,LOCAL_FMT); }); }
 window.addEventListener("DOMContentLoaded",()=>localizeTimes());
-const REPO="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework";
-const SRC=REPO+"/blob/main/"; // every d.files entry links under here
+const REPO=CONTENT.links.repository;
+const SRC=CONTENT.links.source; // fill: every d.files entry links under here
 const NS="http://www.w3.org/2000/svg";
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const txt=(p,x,y,lines,cls,anchor,dy)=>{const t=mk("text",{x,y,class:cls||"","text-anchor":anchor||"start"},p);(Array.isArray(lines)?lines:[lines]).forEach((l,i)=>{const s=mk("tspan",{x,dy:i?(dy||12):0},t);s.textContent=l;});return t;};
@@ -1207,7 +2066,7 @@ const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"1":"../../plans/1-jvm-build-framework/dashboard.html","5":"../../plans/1-jvm-build-framework/5-ci/dashboard.html","12":"../../plans/1-jvm-build-framework/12-acceptance-tests/dashboard.html","13":"../../plans/1-jvm-build-framework/13-project-site/dashboard.html","42":"../../plans/42-ci-api-docs-dokka-plugin-resolution/dashboard.html"};
+const BOARDS=CONTENT.links.boards; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1218,7 +2077,7 @@ const boardOf=n=>(LIVE_BOARDS&&LIVE_BOARDS.get(String(n)))||(Object.prototype.ha
    marker, docs/plans/.live/index.js, which board.js --live writes in each checkout. A link to the repository work board opens the live view when
    its marker loads (the board on this machine), else the committed one, else stays plain text: the hand-written
    <a data-workboard>repository work board</a>, and the Plans card's line the renderer adds when the board has none. */
-const WORK_BOARD={"committed":"../../plans/index.html","live":"../../plans/.live/index.js"};
+const WORK_BOARD=CONTENT.links.workBoard; // fill: the repository work board relative to this board, on this one line: {"committed": "../../plans/index.html" or null, "live": "../../plans/.live/index.js"}
 /* A live marker (plan/RULES.md §5): a script in the git-ignored docs/plans/.live/ that sets one key of window.DASHBOARDS_LIVE; cb gets
    its value, or null when the marker is not there (a published copy, another clone, no live view on this machine). */
 function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.createElement("script"); sc.src=src+(src.includes("?")?"&":"?")+"t="+Date.now();
@@ -1260,70 +2119,7 @@ function arrowDefs(svg,id,color){ const d=mk("defs",{},svg); const m=mk("marker"
    What the renderers below draw: the map, the C4 elements its boxes are, the threads, the decision paths, the sequence and the board's own
    words, taken from the content block (system/content.schema.json says what each field is). */
 const MODEL = {
-  sides:{server:"the workflow",client:"the jobs",wire:"their steps",consumer:"a contributor",external:"GitHub"},
-  c4:{workflow:"repo.ci.workflow",triggers:"repo.ci.workflow",group:"repo.ci.workflow",token:"repo.ci.workflow",build:"repo.ci.build",docs:"repo.ci.docs",sets:"repo.ci.sets",tests:"repo.ci.tests",setup:"repo.ci.setup",run1:"repo.ci.build",run2:"repo.ci.docs",run3:"repo.ci.sets",up1:"repo.ci.reports",up3:"repo.ci.reports"},
-  structure:{
-    h:542,
-    lanes:[],
-    notes:[{x:384,y:344,lines:["Nothing is kept: a warning of Dokka","is in the job's log."]},{x:430,y:470,lines:["Runs after the three sets, whatever","they gave, and starts no build."]}],
-    nodes:[
-      {id:"workflow",side:"server",vis:"pub",container:true,x:40,y:20,w:920,h:502,t:"CI",s:".github/workflows/ci.yml · five jobs side by side, then one that sums up three of them",d:{role:"The workflow whose checks a merge needs; the project site has one of its own, which no merge waits on. It has no path filter, because a check that never reports would block a merge. A skipped job would count as passed, so the one condition on a job, that of Plugin tests, makes it run always.",vis:"workflow",files:[".github/workflows/ci.yml"],threads:["build","docs","nested-builds","plugin-tests"]}},
-      {id:"triggers",side:"server",vis:"pub",x:60,y:66,w:280,h:50,t:"Triggers",s:["push and pull request to main; by hand,","for a branch without a pull request"],d:{role:"A run by hand checks a branch early. It satisfies no required check.",vis:"on:",files:[".github/workflows/ci.yml"]}},
-      {id:"group",side:"server",vis:"pub",x:360,y:66,w:280,h:50,t:"One run for each pull request",s:["a newer push ends the older run;","a push to main always runs to its end"],d:{role:"Runs are grouped by the pull request's number, and any other run is alone in its group.",vis:"concurrency:",files:[".github/workflows/ci.yml"]}},
-      {id:"token",side:"server",vis:"pub",x:660,y:66,w:280,h:50,t:"Read-only token",s:["contents: read; no step after the","checkout holds it"],d:{role:"No job writes to the repository, and the checkout does not store the token.",vis:"permissions:",files:[".github/workflows/ci.yml"]}},
-      {id:"build",side:"client",vis:"pub",container:true,x:60,y:140,w:280,h:290,t:"Build (gradlew build)",s:"required check · 30 minutes",d:{role:"Every module's compilation, API check, static analysis and the tests that start no nested build, with build-logic's own.",vis:"job build",files:[".github/workflows/ci.yml"],threads:["build","upload"]}},
-      {id:"docs",side:"client",vis:"pub",container:true,x:360,y:140,w:280,h:290,t:"API docs (Dokka)",s:"required check · 30 minutes",d:{role:"The API reference of the three plugins and the markers, which is not on check: a public declaration without documentation fails here.",vis:"job docs",files:[".github/workflows/ci.yml"],threads:["docs"]}},
-      {id:"sets",side:"client",vis:"pub",container:true,x:660,y:140,w:280,h:290,t:"Nested builds (<set>)",s:"one job for each set · 60 minutes each",d:{role:"The sets that build sample libraries with the plugins and conventions, each in a job of its own; one that fails ends no other. They need the network and are not on check. Their own checks are not required: Plugin tests (TestKit) stands for them.",vis:"job nested-build-set · matrix",files:[".github/workflows/ci.yml"],threads:["nested-builds","upload"]}},
-      {id:"tests",side:"client",vis:"pub",x:660,y:446,w:280,h:56,t:"Plugin tests (TestKit)",s:["required check · 5 minutes","passes only when every set passed"],d:{role:"One check for the three sets, under the name the ruleset requires. It runs even when a set failed, because a skipped job would count as passed.",vis:"job plugin-tests",files:[".github/workflows/ci.yml"],threads:["plugin-tests"]}},
-      {id:"setup",side:"wire",vis:"int",x:80,y:192,w:840,h:44,t:"Set-up, the same in each job that runs Gradle",s:"checkout · Temurin JDK 21, because the build downloads no toolchain · Gradle's caching action",d:{role:"Three actions, each pinned to a release's commit. The runner's own JDK is not a 21.",vis:"steps",files:[".github/workflows/ci.yml"]}},
-      {id:"run1",side:"wire",vis:"int",x:80,y:252,w:240,h:56,t:"./gradlew build",s:["also publishes nothing and signs","nothing"],d:{role:"Runs the root build once, for every module.",vis:"step",files:[".github/workflows/ci.yml"],threads:["build"]}},
-      {id:"run2",side:"wire",vis:"int",x:380,y:252,w:240,h:56,t:"dokkaGeneratePublicationHtml",s:["each module's reference and the","aggregate at the root"],d:{role:"A warning fails it.",vis:"step",files:[".github/workflows/ci.yml"],threads:["docs"]}},
-      {id:"run3",side:"wire",vis:"int",x:680,y:252,w:240,h:56,t:"./gradlew with one set",s:["one of integrationTest, e2eTest","and nonfunctionalTest"],d:{role:"Gradle runs a named task in every module that has it, so the command names no module. At the root, integrationTest and nonfunctionalTest also run build-logic's sets of those names, which check the project site. A task that fails does not stop the set's tasks in other modules.",vis:"step",files:[".github/workflows/ci.yml"],threads:["nested-builds"]}},
-      {id:"up1",side:"wire",vis:"int",x:80,y:326,w:240,h:56,t:"Upload build-reports",s:["only when the job fails"],d:{role:"The report directories of the root and of each module.",vis:"step",files:[".github/workflows/ci.yml"],threads:["upload"]}},
-      {id:"up3",side:"wire",vis:"int",x:680,y:326,w:240,h:56,t:"Upload plugin-test-reports",s:["only when the job fails;","an archive for each set"],d:{role:"Each module's test reports and test results.",vis:"step",files:[".github/workflows/ci.yml"],threads:["upload"]}}
-    ]
-  },
-  words:{sends:"Hands on"},
-  threads:{
-    "build":{side:"client",kind:"runner",daemon:false,created:"by GitHub at once when a run starts",runs:"the set-up steps and ./gradlew build.",sends:["the check Build (gradlew build)"],note:"Ends after 30 minutes at the latest."},
-    "docs":{side:"client",kind:"runner",daemon:false,created:"by GitHub at once when a run starts",runs:"the set-up steps and the generation of the API reference.",sends:["the check API docs (Dokka)"],note:"Ends after 30 minutes at the latest."},
-    "nested-builds":{side:"client",kind:"runner",daemon:false,created:"by GitHub at once when a run starts, one for each of the three sets",runs:"the set-up steps and one nested-build set, one nested-build task at a time.",sends:["the check Nested builds (<set>), which no merge waits on","its result, to Plugin tests"],note:"Ends after 60 minutes at the latest; each test task after 30."},
-    "plugin-tests":{side:"client",kind:"runner",daemon:false,created:"by GitHub once the three nested-build jobs have ended, whatever they gave",runs:"one comparison: the sets' result with success. It checks nothing out and starts no Gradle.",sends:["the check Plugin tests (TestKit)"],note:"Ends after 5 minutes at the latest."},
-    "upload":{side:"wire",kind:"last step of a job",daemon:false,created:"only when an earlier step of the build or of a set's job has failed",runs:"the upload of that job's reports.",sends:["one archive, to the run's page"],note:""}
-  },
-  flows:[
-    {id:"event",label:"event",kicker:"DECISION PATH",runsOn:"",foot:"decided by GitHub, from the workflow and the ruleset on main",
-     controls:[{key:"event",label:"What happens",def:"pr",options:[["pr","a push to a pull request"],["main","a push to main"],["hand","started by hand"],["branch","a push to another branch"]]},{key:"older",label:"An older run",def:"no",options:[["no","none"],["yes","still running"]]},{key:"jobs",label:"The jobs",def:"pass",options:[["pass","all pass"],["set","a nested-build set fails"],["fail","another job fails"]]}],
-     names:{pr:"a push to a pull request",main:"a push to main",hand:"started by hand",branch:"a push to another branch"},
-     nodes:{IN:{c:0,r:0,k:"p",t:["something happens","in the repository"]},T:{c:1,r:0,k:"d",t:["a trigger of","the workflow?"]},NO:{c:2,r:2,k:"t",status:"neutral",t:["no run",""]},O:{c:2,r:0,k:"d",t:["older run of the","pull request?"]},C:{c:3,r:1,k:"p",t:["the older run","is ended"]},J:{c:4,r:0,k:"d",t:["do all the","jobs pass?"]},X:{c:5,r:2,k:"t",lvl:"FAILED",status:"critical",t:["a red check, and","the reports"]},P:{c:5,r:0,k:"d",t:["a pull request","to main?"]},OK:{c:6,r:0,k:"t",status:"good",t:["may be merged",""]},SEEN:{c:6,r:1,k:"t",status:"good",t:["green, and no","merge waits on it"]}},
-     edges:[["IN","T"],["T","NO","no"],["T","O","yes"],["O","C","yes"],["O","J","no"],["C","J"],["J","X","no"],["J","P","yes"],["P","OK","yes"],["P","SEEN","no"]],
-     rules(s){ const p=["IN","T"], R=(outcome,irrelevant)=>({path:p,outcome,irrelevant:irrelevant||[]});
-       if(s.event==="branch"){ p.push("NO"); return R("Without a pull request a branch is not checked; the workflow can be started for it by hand.",["older","jobs"]); }
-       p.push("O"); if(s.event==="pr"&&s.older==="yes") p.push("C"); p.push("J"); const irr=s.event==="pr"?[]:["older"];
-       if(s.jobs==="set"){ p.push("X"); return R("The other sets still run to their end. Then Plugin tests (TestKit) fails, "+(s.event==="pr"?"and the pull request cannot be merged until it passes.":"and the commit carries the failed check."),irr); }
-       if(s.jobs==="fail"){ p.push("X"); return R(s.event==="pr"?"The pull request cannot be merged until the check passes.":"The commit carries a failed check.",irr); }
-       p.push("P"); if(s.event==="pr"){ p.push("OK"); return R("All three required checks have passed.",irr); }
-       p.push("SEEN"); return R(s.event==="hand"?"The branch is known to pass; the run satisfies no required check.":"main is known to pass at this commit.",irr); }}
-  ],
-  sequence:{
-    kicker:"SEQUENCE",
-    lifelines:[{n:"contributor",side:"consumer"},{n:"GitHub",side:"external"},{n:"CI workflow",side:"server"},{n:"Build",side:"client"},{n:"API docs",side:"client"},{n:"Nested builds ×3",side:"client"},{n:"Plugin tests",side:"client"}],
-    phases:[["PUSH",0,2],["JOBS",3,10],["MERGE",11,11]],
-    steps:[
-      {f:0,t:1,l:"push",n:"A commit on a pull request to main."},
-      {f:1,t:2,l:"end the older run",n:"If one of the same pull request is still running."},
-      {f:1,t:2,l:"start a run",n:"On the pull request merged with main."},
-      {f:2,t:3,l:"gradlew build",n:"The build, the API docs and the three sets start at once, each on a runner of its own."},
-      {f:2,t:4,l:"the API reference",n:"The same set-up steps, and a cache of its own."},
-      {f:2,t:5,l:"one set in each job",n:"integrationTest, e2eTest and nonfunctionalTest; one that fails ends no other."},
-      {f:4,t:1,l:"check",ret:true,n:"Each job reports its own check as it ends; the order is not fixed."},
-      {f:3,t:1,l:"check",ret:true,n:"A failing build uploads its reports first."},
-      {f:5,t:1,l:"check",ret:true,n:"One for each set, none of them required. A failing set uploads its test reports first."},
-      {f:5,t:6,l:"the sets' result",n:"Once all three have ended, whatever they gave."},
-      {f:6,t:1,l:"check",ret:true,n:"It passes only when every set did."},
-      {f:0,t:1,l:"merge",n:"Allowed once the three required checks have passed."}
-    ]
-  }
+  ...CONTENT.model
 };
 
 /* =========================================================================
@@ -1880,9 +2676,9 @@ sectionKeys();
 /* ---------- What a Tab of the board's own draws (content.json, a Tab with a body) ----------
    A map's boxes in the inspector, and the Legends completed from what their Panel draws: the systems, what a map's boxes and lines are, how
    far an input is checked, a gap, planned. A board that keeps its content as HTML has none of these. */
-function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.key===k), list=(L,f)=>L.map(f).join("<br>");
+function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.id===k), list=(L,f)=>L.map(f).join("<br>");
   const SCOPE={api:"api: on the consumer's compile classpath",implementation:"implementation: at runtime only"}, line=(l,k,a)=>`${a} <b>${esc(box(l[k]).name)}</b>${l.scope?" — "+SCOPE[l.scope]:l.label?" — "+esc(l.label):""}`;
-  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.key), inn=m.lines.filter(l=>l.to===x.key);
+  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.id), inn=m.lines.filter(l=>l.to===x.id);
     const go=()=>{ svg.querySelectorAll(".dnode").forEach(y=>y.classList.toggle("sel",y===g));
       inspect(`<div class="kicker">${x.outside?"OUTSIDE THE REPOSITORY":"SYSTEM"}${x.planned?" · PLANNED":""}</div><div class="name">${esc(x.name)}</div><div class="vis">${esc(x.sub)}</div><p>${esc(x.detail)}</p><dl>${out.length?`<dt>Depends on</dt><dd>${list(out,l=>line(l,"to","→"))}</dd>`:""}${inn.length?`<dt>Used by</dt><dd>${list(inn,l=>line(l,"from","←"))}</dd>`:""}</dl>`); };
     g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); }); }); }
@@ -2547,7 +3343,7 @@ addDisplayPlaces();
 
 /* ---------- Tabs ---------- */
 const tabs=[...document.querySelectorAll(".tab")];
-const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>"};
+const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>",...CONTENT.hints};
 displayIdle(DEFAULT_INSPECT);
 function show(id){
   tabs.forEach(t=>{ const on=t.id===id; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute("aria-controls")).hidden=!on; });
