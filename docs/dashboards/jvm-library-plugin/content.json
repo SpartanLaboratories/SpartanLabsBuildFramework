@@ -1,0 +1,836 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "jvm-library-plugin",
+  "header": {
+    "trail": "[SpartanLabsBuildFramework](at:docs/dashboards) › jvm-library-plugin",
+    "name": "JVM library plugin",
+    "function": "Makes a module a Kotlin/JVM library of the organization: applies the base plugin, Kotlin/JVM and the binary-compatibility check, hands the settings of spartanBuild to the compilers and the check, and gives the tests their named sets.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Gradle plugin · Java 17**"},
+      {"id": "plugin-id", "label": "plugin id", "value": "**io.github.spartanlaboratories.build.jvm-library**"},
+      {"id": "module", "label": "module", "value": "**build-jvm-library**"},
+      {"id": "release", "label": "release", "value": "**none yet**"},
+      {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "3 files", "note": "206 lines · one package"},
+    {"id": "types", "label": "Types", "value": "0 public", "note": "1 internal"},
+    {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
+    {"id": "plugins-brought", "label": "Plugins brought", "value": "4", "note": "the base plugin, java-library, Kotlin JVM, the validator"},
+    {"id": "tests", "label": "Tests", "value": "14 classes", "note": "across 4 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "4", "note": "4 untyped"}
+  ],
+  "sides": {"server": "the plugin", "client": "the value checks", "wire": "what it configures", "consumer": "a library's build script", "external": "another plugin"},
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of jvm-library-plugin",
+      "map": {
+        "h": 420,
+        "lanes": [
+          {"id": "what-library-names", "text": "WHAT A LIBRARY NAMES", "at": {"x": 40, "y": 34}, "align": "start"},
+          {"id": "plugin", "text": "THE PLUGIN", "at": {"x": 40, "y": 124}, "align": "start"},
+          {"id": "checks-its-values", "text": "CHECKS OF ITS VALUES", "at": {"x": 660, "y": 34}, "align": "start"}
+        ],
+        "notes": [
+          {
+            "id": "every-value-is-provider-it",
+            "at": {"x": 676, "y": 330},
+            "lines": ["Every value is a provider: it is read, and", "checked, when a task needs it."]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "id",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 46,
+            "w": 580,
+            "h": 44,
+            "t": "io.github.spartanlaboratories.build.jvm-library",
+            "s": "the plugin id, or the catalog's alias build-jvm-library",
+            "d": {
+              "role": "The one name a library uses. The module has no public declaration, so its API dump is empty. A library's own build logic depends on this id's marker, which brings build-base in compile scope, so a convention plugin there compiles spartanBuild.",
+              "vis": "public · plugin id",
+              "files": ["build.gradle.kts", "api/build-jvm-library.api"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "plugin",
+            "side": "server",
+            "vis": "int",
+            "container": true,
+            "x": 40,
+            "y": 136,
+            "w": 580,
+            "h": 250,
+            "t": "BuildJvmLibraryPlugin",
+            "s": "applies base, java-library, Kotlin JVM and the validator, then configures them",
+            "d": {
+              "role": "Checks the framework version before anything else, because a build-base of another version may lack what the rest calls. It then applies its four plugins in order and hands them the settings of spartanBuild as defaults, reading none of them itself.",
+              "vis": "internal · Plugin<Project>",
+              "files": ["src/main/kotlin/com/spartanlabs/build/jvm/BuildJvmLibraryPlugin.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "compilers",
+            "side": "wire",
+            "vis": "int",
+            "x": 60,
+            "y": 184,
+            "w": 540,
+            "h": 56,
+            "t": "configureCompilers",
+            "s": ["explicit API mode · language and API version · jvmTarget", "-Xjdk-release on each Kotlin task · release on each Java task"],
+            "d": {
+              "role": "Makes javaFloor the bytecode level of the Kotlin target and lets everything else follow it: each Kotlin task limits the Java API to its own level, and each Java task's release follows the target. Gradle publishes that release as org.gradle.jvm.version of the library's variants.",
+              "vis": "internal · part of the plugin",
+              "files": ["src/main/kotlin/com/spartanlabs/build/jvm/BuildJvmLibraryPlugin.kt"],
+              "threads": ["configuration", "task-worker"]
+            }
+          },
+          {
+            "id": "api",
+            "side": "wire",
+            "vis": "int",
+            "x": 60,
+            "y": 252,
+            "w": 260,
+            "h": 56,
+            "t": "excludeMarkedApi",
+            "s": ["the library's opt-in marker", "joins the validator's own list"],
+            "d": {
+              "role": "The validator's extension holds plain values, which cannot follow a setting, so the marker is set on its task. Markers a script adds to the extension are kept.",
+              "vis": "internal · part of the plugin",
+              "files": ["src/main/kotlin/com/spartanlabs/build/jvm/BuildJvmLibraryPlugin.kt"],
+              "threads": ["configuration", "task-worker"]
+            }
+          },
+          {
+            "id": "tests",
+            "side": "wire",
+            "vis": "int",
+            "x": 340,
+            "y": 252,
+            "w": 260,
+            "h": 56,
+            "t": "addTestSets",
+            "s": ["the test source set, through", "the base plugin's target seam"],
+            "d": {
+              "role": "Calls registerTestSetTasks and addTestDependencies of the base plugin once, with the source set test. The class path is read when a task needs it, so what a script adds to it later is there too.",
+              "vis": "internal · part of the plugin",
+              "files": ["src/main/kotlin/com/spartanlabs/build/jvm/BuildJvmLibraryPlugin.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "version",
+            "side": "client",
+            "vis": "int",
+            "x": 660,
+            "y": 46,
+            "w": 300,
+            "h": 56,
+            "t": "checkFrameworkVersion",
+            "s": ["the build-base beside it is of the", "same framework version, or it fails"],
+            "d": {
+              "role": "Compares the version compiled into this module with the one of the build-base on the class path. The framework's plugins work together at one version only.",
+              "vis": "internal · function returning Result",
+              "files": ["src/main/kotlin/com/spartanlabs/build/jvm/FrameworkVersion.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "values",
+            "side": "client",
+            "vis": "int",
+            "x": 660,
+            "y": 136,
+            "w": 300,
+            "h": 70,
+            "t": "jvmTarget · kotlinVersion · annotationName",
+            "s": ["a floor from 11 to the newest known,", "a version the Kotlin plugin knows,", "a name with its package"],
+            "d": {
+              "role": "Each takes one setting's value and gives the tool's own, or a failure whose message names the setting, which the tools' own messages do not.",
+              "vis": "internal · functions returning Result",
+              "files": ["src/main/kotlin/com/spartanlabs/build/jvm/SettingValues.kt"],
+              "threads": ["configuration", "task-worker"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "public-plugin", "mark": {"side": "server", "visibility": "public"}, "text": "public · the plugin"},
+        {"id": "internal-plugin", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · the plugin"},
+        {"id": "internal-value-checks", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · the value checks"},
+        {"id": "internal-what-it-configures", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · what it configures"},
+        {"id": "standalone-outside-stack", "mark": {"shape": "standalone"}, "text": "standalone, outside the stack"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "id": "repo.jvm.id",
+        "plugin": "repo.jvm.plugin",
+        "version": "repo.jvm.version",
+        "values": "repo.jvm.values",
+        "compilers": "repo.jvm.compilers",
+        "api": "repo.jvm.api",
+        "tests": "repo.jvm.tests"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "The plugin starts no thread. It runs on the threads Gradle gives a build.",
+      "groups": [
+        {"id": "while-module-is-configured", "title": "While the module is configured", "threads": ["configuration"]},
+        {"id": "while-tasks-run", "title": "While tasks run", "threads": ["task-worker"]}
+      ],
+      "threads": [
+        {
+          "name": "configuration",
+          "side": "server",
+          "kind": "Gradle's configuration thread",
+          "daemon": false,
+          "created": "by Gradle, when the module is configured; not at all when the configuration cache is reused",
+          "runs": "the plugin's apply and the reactions it registers; the settings' values, where the configuration cache stores them or another script asks for them.",
+          "sends": ["the configured tasks, to Gradle"],
+          "note": "",
+          "start": {"kind": "eager", "word": "eager"},
+          "short": "the plugin's apply and its reactions"
+        },
+        {
+          "name": "task-worker",
+          "side": "wire",
+          "kind": "Gradle's task workers",
+          "daemon": false,
+          "created": "by Gradle, when a scheduled task has to run",
+          "runs": "the Kotlin and Java compile tasks, apiBuild, which writes the module's API, and apiCheck, which compares it with the committed file.",
+          "sends": [],
+          "note": "The Kotlin compiler's own processes are the Kotlin plugin's.",
+          "start": {"kind": "lazy", "word": "lazy"},
+          "short": "the compile tasks, apiBuild and apiCheck",
+          "shown": "task worker"
+        }
+      ],
+      "legend": [
+        {"id": "plugin", "mark": {"thread": "server"}, "text": "the plugin"},
+        {"id": "value-checks", "mark": {"thread": "client"}, "text": "the value checks"},
+        {"id": "what-it-configures", "mark": {"thread": "wire"}, "text": "what it configures"},
+        {"id": "created-at-start-up", "mark": {"start": "eager", "word": "eager"}, "text": "created at start-up"},
+        {"id": "created-on-first-use", "mark": {"start": "lazy", "word": "lazy"}, "text": "created on first use"},
+        {"id": "only-under-condition", "mark": {"start": "cond", "word": "if …"}, "text": "only under a condition"},
+        {"id": "planned-not-built", "mark": {"start": "planned", "word": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "What a Java floor does to a build",
+      "lede": "Pick the floor and what the build runs.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "floor",
+          "label": "floor",
+          "kicker": "DECISION PATH",
+          "runsOn": "task-worker",
+          "foot": "javaFloor is read when a task needs it",
+          "controls": [
+            {"id": "run", "label": "The build runs", "def": "check", "options": [["help", "help"], ["compile", "classes"], ["check", "check"]]},
+            {"id": "floor", "label": "javaFloor", "def": "17", "options": [["8", "8"], ["17", "17"], ["24", "24"]]},
+            {"id": "same", "label": "Public API", "def": "same", "options": [["same", "as in the dump"], ["new", "changed"]]}
+          ],
+          "names": {"help": "help", "compile": "classes", "check": "check"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["the build", "starts"]},
+            "N": {"c": 1, "r": 0, "k": "d", "t": ["does a task need", "the floor?"]},
+            "H": {"c": 2, "r": 2, "k": "t", "status": "good", "t": ["runs, the value", "is never read"]},
+            "V": {"c": 2, "r": 0, "k": "d", "t": ["11 to the newest", "known release?"]},
+            "X": {"c": 3, "r": 1, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["message names", "javaFloor"]},
+            "C": {"c": 3, "r": 0, "k": "p", "t": ["Kotlin and Java", "compile for it"]},
+            "A": {"c": 4, "r": 0, "k": "d", "t": ["does apiBuild", "run?"]},
+            "L": {"c": 5, "r": 2, "k": "t", "status": "good", "t": ["compiled for", "that release"]},
+            "R": {"c": 5, "r": 0, "k": "d", "t": ["22 or", "below?"]},
+            "ASM": {"c": 6, "r": 1, "k": "t", "lvl": "FAILS", "status": "serious", "t": ["the validator reads", "no such class"]},
+            "D": {"c": 6, "r": 0, "k": "d", "t": ["same as", "the dump?"]},
+            "OK": {"c": 7, "r": 0, "k": "t", "status": "good", "t": ["check", "passes"]},
+            "CH": {"c": 7, "r": 1, "k": "t", "lvl": "FAILS", "status": "warning", "t": ["apiCheck asks", "for a new dump"]}
+          },
+          "edges": [
+            ["IN", "N"],
+            ["N", "H", "no"],
+            ["N", "V", "yes"],
+            ["V", "X", "no"],
+            ["V", "C", "yes"],
+            ["C", "A"],
+            ["A", "L", "no"],
+            ["A", "R", "yes"],
+            ["R", "ASM", "no"],
+            ["R", "D", "yes"],
+            ["D", "OK", "yes"],
+            ["D", "CH", "no"]
+          ],
+          "paths": [
+            {
+              "id": "help",
+              "when": {"run": "help"},
+              "path": ["IN", "N", "H"],
+              "outcome": "Nothing reads the setting, so even a wrong value does not stop this build.",
+              "irrelevant": ["floor", "same"]
+            },
+            {
+              "id": "compile-check-8",
+              "when": {"run": ["compile", "check"], "floor": "8"},
+              "path": ["IN", "N", "V", "X"],
+              "outcome": "8 is below 11, the oldest floor a library may have: the build fails and names the setting.",
+              "irrelevant": ["same"]
+            },
+            {
+              "id": "compile-17-24",
+              "when": {"run": "compile", "floor": ["17", "24"]},
+              "path": ["IN", "N", "V", "C", "A", "L"],
+              "outcome": "The classes are for that release, and no newer Java API can be used.",
+              "irrelevant": ["same"]
+            },
+            {
+              "id": "check-17-same",
+              "when": {"run": "check", "floor": "17", "same": "same"},
+              "path": ["IN", "N", "V", "C", "A", "R", "D", "OK"],
+              "outcome": "The library compiles and its API is the one in the committed dump.",
+              "irrelevant": []
+            },
+            {
+              "id": "check-17-new",
+              "when": {"run": "check", "floor": "17", "same": "new"},
+              "path": ["IN", "N", "V", "C", "A", "R", "D", "CH"],
+              "outcome": "The API differs from the committed dump: apiDump records the change.",
+              "irrelevant": []
+            },
+            {
+              "id": "check-24",
+              "when": {"run": "check", "floor": "24"},
+              "path": ["IN", "N", "V", "C", "A", "R", "ASM"],
+              "outcome": "With a toolchain that new the library compiles, but the validator reads classes up to Java 22, so apiBuild fails until the script gives it a newer ASM.",
+              "irrelevant": ["same"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "From apply to a compiled library",
+      "lede": "How the settings reach the compilers: step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "build-script", "n": "build script", "side": "consumer"},
+          {"id": "plugin", "n": "the plugin", "side": "server"},
+          {"id": "value-checks", "n": "value checks", "side": "client"},
+          {"id": "base-plugin", "n": "base plugin", "side": "external"},
+          {"id": "kotlin-java", "n": "Kotlin and Java", "side": "wire"},
+          {"id": "validator", "n": "validator", "side": "wire"}
+        ],
+        "steps": [
+          {
+            "id": "apply-plugin",
+            "from": "build-script",
+            "to": "plugin",
+            "label": "apply the plugin",
+            "n": "By its id, or by the alias build-jvm-library of the published catalog."
+          },
+          {
+            "id": "same-framework",
+            "from": "plugin",
+            "to": "value-checks",
+            "label": "same framework?",
+            "n": "checkFrameworkVersion comes first: a build-base of another version may lack what follows."
+          },
+          {"id": "apply-base", "from": "plugin", "to": "base-plugin", "label": "apply base", "n": "spartanBuild exists from here on. java-library follows."},
+          {
+            "id": "apply-kotlin-jvm-set-defaults",
+            "from": "plugin",
+            "to": "kotlin-java",
+            "label": "apply Kotlin JVM, set defaults",
+            "n": "The settings are handed over as providers. Explicit API mode is turned on unless the build has chosen a mode."
+          },
+          {
+            "id": "apply-validator",
+            "from": "plugin",
+            "to": "validator",
+            "label": "apply the validator",
+            "n": "apiCheck is on check; the task that builds the dump gets the library's marker."
+          },
+          {
+            "id": "call-target-seam",
+            "from": "plugin",
+            "to": "base-plugin",
+            "label": "call the target seam",
+            "n": "With the source set test, its class path and its configurations: the named test sets and the test dependencies."
+          },
+          {"id": "applied", "from": "plugin", "to": "build-script", "label": "applied", "ret": true, "n": "No setting has been read."},
+          {
+            "id": "spartanbuild-javafloor-17",
+            "from": "build-script",
+            "to": "base-plugin",
+            "label": "spartanBuild { javaFloor = 17 }",
+            "n": "The script sets the library's values. A value it sets in Kotlin's own block wins over them."
+          },
+          {"id": "gradlew-check", "from": "build-script", "to": "kotlin-java", "label": "./gradlew check", "n": "The compile tasks need the values now."},
+          {
+            "id": "floor-versions-valid",
+            "from": "kotlin-java",
+            "to": "value-checks",
+            "label": "floor and versions valid?",
+            "n": "A wrong value fails here, with a message that names the setting."
+          },
+          {
+            "id": "compile-for-java-17",
+            "from": "kotlin-java",
+            "to": "kotlin-java",
+            "label": "compile for Java 17",
+            "self": true,
+            "n": "Bytecode, Java API limit and the published org.gradle.jvm.version agree."
+          },
+          {
+            "id": "compare-api",
+            "from": "validator",
+            "to": "validator",
+            "label": "compare the API",
+            "self": true,
+            "n": "The public API of the compiled classes is compared with api/<project>.api."
+          }
+        ],
+        "phases": [
+          {"id": "apply", "label": "APPLY", "from": "apply-plugin", "to": "applied"},
+          {"id": "script", "label": "SCRIPT", "from": "spartanbuild-javafloor-17", "to": "spartanbuild-javafloor-17"},
+          {"id": "build", "label": "BUILD", "from": "gradlew-check", "to": "compare-api"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "The order in which the plugin applies and configures, who wins when a script sets a value itself, and the two limits.",
+      "cards": [
+        {
+          "id": "when-it-is-applied",
+          "title": "When it is applied",
+          "sub": "no setting is read here",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "framework-version-check", "text": "the framework version check"},
+                {"id": "base-plugin", "text": "the base plugin"},
+                {"id": "java-library", "text": "`java-library`"},
+                {"id": "kotlin-jvm-plugin", "text": "the Kotlin JVM plugin"},
+                {"id": "binary-compatibility-validator", "text": "the binary-compatibility validator"},
+                {"id": "compilers", "text": "compilers"},
+                {"id": "api-check", "text": "API check"},
+                {"id": "test-sets", "text": "test sets"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "which-value-wins",
+          "title": "Which value wins",
+          "phase": "run",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"id": "value", "text": "Value"}, {"id": "comes-from", "text": "Comes from"}, {"id": "overridden-by", "text": "Overridden by"}],
+              "rows": [
+                {"id": "language-api-version", "cells": ["language and API version", "`spartanBuild`", "`compilerOptions` in Kotlin's own block"]},
+                {"id": "bytecode-level", "cells": ["bytecode level", "`javaFloor`", "`jvmTarget` there, or on a compile task"]},
+                {"id": "java-api-limit", "cells": ["Java API limit", "each Kotlin task's own `jvmTarget`", "nothing: it follows it"]},
+                {"id": "java-s-release", "cells": ["Java's `release`", "the target's `jvmTarget`", "`options.release` on the Java compile task"]},
+                {"id": "explicit-api-mode", "cells": ["explicit API mode", "on", "a mode the build chose before or after"]}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "value-is-checked-when-task",
+              "kind": "note",
+              "text": "**A value is checked when a task needs it.** A wrong floor or version fails a build that compiles; a wrong marker only one that runs `apiBuild`; `help` still runs."
+            },
+            {
+              "id": "two-releases-must-agree-kotlin",
+              "kind": "note",
+              "text": "**Two releases must agree.** The Kotlin plugin fails a build where a source set's `jvmTarget` and its Java task's `release` differ."
+            },
+            {
+              "id": "new-library-runs-apidump-once",
+              "kind": "note",
+              "text": "**A new library runs `apiDump` once** and commits the file: `apiCheck` fails until it exists."
+            }
+          ]
+        },
+        {
+          "id": "two-limits-both-validator-s",
+          "title": "Two limits, both the validator's",
+          "body": [
+            {
+              "id": "no-library-below-library-core",
+              "kind": "note",
+              "text": "**No library below a library.** `:core` and `:core:extra`, both with the plugin, fail while they are configured."
+            },
+            {
+              "id": "floor-above-22-compiles-then",
+              "kind": "note",
+              "text": "**A floor above 22** compiles, and then `apiBuild` fails until the script gives the validator a newer ASM."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"},
+        {"id": "stop-teardown", "mark": {"phase": "stop"}, "text": "stop · teardown"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "setting-that-is-not-valid",
+              "text": "A setting that is not valid fails every build that needs it, with an `InvalidUserDataException` that names the setting."
+            },
+            {
+              "id": "build-base-another-framework-version",
+              "text": "A `build-base` of another framework version fails when the plugin is applied, naming both versions."
+            },
+            {"id": "inside-value-checks-return-kotlin", "text": "Inside, the value checks return `kotlin.Result`; the plugin throws what they hold."},
+            {
+              "id": "floor-above-building-jdk-or",
+              "text": "A floor above the building JDK, or a Kotlin version the compiler dropped, fails in the compiler's own words."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "none-every-class-is-internal",
+              "text": "None: every class is internal. A library reaches the module by its plugin id and through `spartanBuild`."
+            },
+            {
+              "id": "library-s-own-convention-plugin",
+              "text": "A library's own convention plugin can apply it and set `spartanBuild`, with this plugin's marker as its one dependency. One that also uses `kotlin { }` or `apiValidation { }` needs that plugin's marker too."
+            },
+            {
+              "id": "readme-counts-plugin-id-as",
+              "text": "The README counts the plugin id as the framework's surface: a release that breaks it is a major release. {gap|Gap: no document names its stability tier.}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "14 classes",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"id": "integration", "name": "integration", "count": 5, "text": "5"},
+            {"id": "component", "name": "component", "count": 4, "text": "4"},
+            {"id": "gating", "name": "gating", "count": 3, "text": "3"},
+            {"id": "deterministic", "name": "deterministic", "count": 2, "text": "2"}
+          ]
+        },
+        {
+          "id": "packages-com-spartanlabs-testing-set",
+          "kind": "text",
+          "text": "Packages `com.spartanlabs.testing.<set>.build.jvm`; run one set with `./gradlew :build-jvm-library:gatingTest`. The integration set builds sample libraries and is not on `check`. The gating set holds the scope of each dependency in the published POM. Report: `build/reports/tests/index.html`."
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; nothing is released yet."},
+            {
+              "id": "checked-on-check-api-build",
+              "text": "Checked on `check`: `api/build-jvm-library.api`, which is empty and has to stay so until something is made public."
+            },
+            {"id": "runs-on-gradle-9-with", "text": "Runs on Gradle 9 with Java 17 or newer; compiled at Kotlin 2.4."},
+            {"id": "libraries-it-makes-have-floor", "text": "The libraries it makes have a floor of Java 11 or newer."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "plugin-has-no-state-beyond",
+              "text": "The plugin has no state beyond its project, and Gradle applies it on the thread that configures that project."
+            },
+            {"id": "settings-are-read-through-gradle", "text": "The settings are read through Gradle's providers, on that thread or on a task's."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "nothing-to-close-plugin-opens", "text": "Nothing to close: the plugin opens nothing that outlives a task."}]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "io-github-spartanlaboratories-build-base",
+              "text": "`io.github.spartanlaboratories:build-base`, the same version, in compile scope: a library's own convention plugin compiles against `spartanBuild`."
+            },
+            {
+              "id": "carried-at-run-time-kotlin",
+              "text": "Carried at run time: the Kotlin JVM plugin and the validator, at the catalog's versions, so a root script needs no line for either."
+            },
+            {
+              "id": "consumed-by-libraries-this-organization",
+              "text": "Consumed by libraries of this organization only; none can resolve it before the first release."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-23",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 11,
+                "total": 12,
+                "units": [
+                  {"name": "The repository's own build", "state": "done"},
+                  {"name": "The TestKit harness", "state": "done"},
+                  {"name": "Continuous integration", "state": "done"},
+                  {"name": "The base plugin", "state": "done"},
+                  {"name": "The JVM library plugin", "state": "done"},
+                  {"name": "The publishing plugin: publication and API documentation", "state": "done"},
+                  {"name": "The published-output checks", "state": "done"},
+                  {"name": "The published version catalog", "state": "done"},
+                  {"name": "The markers module", "state": "done"},
+                  {"name": "The acceptance tests", "state": "done"},
+                  {"name": "The project site", "state": "done"},
+                  {"name": "The first release", "state": "current"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartanlabsbuildframework-7",
+                      "issue": 7,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The JVM library plugin",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The publishing plugin: publication and API documentation",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-14",
+                      "issue": 14,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The first release",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {"id": "9-more-its-issues-touch", "kind": "text", "text": "9 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "3 open · 2026-12-23",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-19",
+              "issue": 19,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "The Kotlin Gradle plugin's own ABI validation",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-35",
+              "issue": 35,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "The gating sets of build-base and build-jvm-library test no behaviour of their plugin",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-37",
+              "issue": 37,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "With isolated projects, the JVM library plugin fails in a root project with any project below it",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "readme-jvm-library-plugin-what",
+              "text": "[README, The JVM library plugin](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md#the-jvm-library-plugin) — what it does with each setting, what a script can still set, and its limits"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {
+              "id": "plans-that-shaped-system-1",
+              "text": "Plans that shaped the system: [#1](issue:1) — [its architecture](file:docs/plans/1-jvm-build-framework/architecture.md)"
+            },
+            {
+              "id": "7-jvm-library-plugin-issue",
+              "text": "[#7](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/7) [The JVM library plugin](board:7) — the issue board that built the plugin; [as built](file:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/consequences.md)"
+            },
+            {
+              "id": "8-publishing-plugin-publication-api",
+              "text": "[#8](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8) [The publishing plugin: publication and API documentation](board:8) — the issue board that moved its tests onto the shared in-memory project and repository-file helpers; [as built](file:docs/plans/1-jvm-build-framework/8-publishing-plugin/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/8-publishing-plugin/consequences.md)"
+            },
+            {
+              "id": "34-library-s-own-convention",
+              "text": "[#34](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/34) [A library's own convention plugin cannot compile spartanBuild with the JVM library plugin alone](board:34) — the issue board that put `build-base` in compile scope; [as built](file:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/final-implementation.md)"
+            },
+            {
+              "id": "14-first-release-issue-board",
+              "text": "[#14](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14) [The first release](board:14) — the issue board that took the framework's line to `1.0.0` and wrote what a release may change; [as built](file:docs/plans/1-jvm-build-framework/14-first-release/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/14-first-release/consequences.md)"
+            },
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
+    "source": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/build-jvm-library/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-jvm-build-framework",
+      "7": "at:docs/plans/1-jvm-build-framework/7-jvm-library-plugin",
+      "8": "at:docs/plans/1-jvm-build-framework/8-publishing-plugin",
+      "14": "at:docs/plans/1-jvm-build-framework/14-first-release",
+      "34": "at:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope"
+    }
+  }
+}

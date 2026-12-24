@@ -1,0 +1,931 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "base-plugin",
+  "header": {
+    "trail": "[SpartanLabsBuildFramework](at:docs/dashboards) › base-plugin",
+    "name": "Base plugin",
+    "function": "Holds the settings that describe a library, spartanBuild, makes its Java toolchain the default of Gradle's own, brings detekt to a Kotlin module, and gives the plugins that bring a Kotlin target the named test sets and the test dependencies.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Gradle plugin · Java 17**"},
+      {"id": "plugin-id", "label": "plugin id", "value": "**io.github.spartanlaboratories.build.base**"},
+      {"id": "module", "label": "module", "value": "**build-base**"},
+      {"id": "release", "label": "release", "value": "**none yet**"},
+      {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "12 files", "note": "591 lines · one package"},
+    {"id": "types", "label": "Types", "value": "6 public", "note": "4 internal"},
+    {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
+    {"id": "settings", "label": "Settings", "value": "8", "note": "6 with a default, 2 optional"},
+    {"id": "tests", "label": "Tests", "value": "19 classes", "note": "across 4 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "5", "note": "5 untyped"}
+  ],
+  "sides": {"server": "the settings", "client": "the target seam", "wire": "what the plugin does", "consumer": "a library's build script", "external": "another plugin"},
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of base-plugin",
+      "map": {
+        "h": 470,
+        "lanes": [
+          {"id": "what-build-script-sets", "text": "WHAT A BUILD SCRIPT SETS", "at": {"x": 40, "y": 34}, "align": "start"},
+          {"id": "what-plugin-does", "text": "WHAT THE PLUGIN DOES", "at": {"x": 40, "y": 234}, "align": "start"},
+          {"id": "what-another-plugin-calls", "text": "WHAT ANOTHER PLUGIN CALLS", "at": {"x": 540, "y": 34}, "align": "start"}
+        ],
+        "notes": [
+          {
+            "id": "seam-version-are-experimental-they",
+            "at": {"x": 556, "y": 396},
+            "lines": ["The seam and the version are experimental: they may change in a", "minor release, and the API dump leaves them out."]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "ext",
+            "side": "server",
+            "vis": "pub",
+            "container": true,
+            "x": 40,
+            "y": 46,
+            "w": 460,
+            "h": 160,
+            "t": "SpartanBuildExtension",
+            "s": "spartanBuild { … } · the library in eight settings",
+            "d": {
+              "role": "The settings that describe a library to every plugin of the framework: javaFloor, javaToolchain, kotlinLanguageVersion, kotlinApiVersion and experimentalMarker, and the two blocks below. The other plugins read it, and the publishing plugin adds four blocks of its own to it.",
+              "vis": "public · abstract class, created by Gradle",
+              "files": ["SpartanBuildExtension.kt"],
+              "threads": ["configuration", "task-worker"]
+            }
+          },
+          {
+            "id": "sets",
+            "side": "server",
+            "vis": "pub",
+            "x": 60,
+            "y": 100,
+            "w": 200,
+            "h": 50,
+            "t": "TestSetsSettings",
+            "s": ["testSets { packageRoot,", "packageSuffix }"],
+            "d": {
+              "role": "Where the library's tests are: each named set is the classes of one package, <packageRoot>.<set>, or <packageRoot>.<set>.<packageSuffix>. A value that is not a package name fails when a set's task is created.",
+              "vis": "public · abstract class",
+              "files": ["TestSetsSettings.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "analysis",
+            "side": "server",
+            "vis": "pub",
+            "x": 280,
+            "y": 100,
+            "w": 200,
+            "h": 50,
+            "t": "StaticAnalysisSettings",
+            "s": ["staticAnalysis { configFile }"],
+            "d": {
+              "role": "The library's own detekt configuration, layered over the framework's; it needs only the rules it changes.",
+              "vis": "public · abstract class",
+              "files": ["StaticAnalysisSettings.kt"],
+              "threads": ["configuration", "task-worker"]
+            }
+          },
+          {
+            "id": "marker",
+            "side": "server",
+            "vis": "pub",
+            "x": 60,
+            "y": 160,
+            "w": 420,
+            "h": 34,
+            "t": "SpartanBuildDsl",
+            "s": "DSL marker: a nested block cannot name an outer setting by accident",
+            "d": {
+              "role": "Marks each settings type, and a type of Gradle's own where a block hands one to a script, as the publishing plugin does with the POM.",
+              "vis": "public · annotation",
+              "files": ["SpartanBuildDsl.kt"]
+            }
+          },
+          {
+            "id": "plugin",
+            "side": "wire",
+            "vis": "int",
+            "x": 40,
+            "y": 246,
+            "w": 460,
+            "h": 50,
+            "t": "BuildBasePlugin",
+            "s": ["creates the extension, sets its defaults, sets the toolchain's default,", "then waits for a Kotlin plugin"],
+            "d": {
+              "role": "The entry behind the plugin id io.github.spartanlaboratories.build.base. It reads no setting while it is applied and applies no Kotlin plugin itself.",
+              "vis": "internal · Plugin<Project>",
+              "files": ["BuildBasePlugin.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "detekt",
+            "side": "wire",
+            "vis": "int",
+            "x": 40,
+            "y": 316,
+            "w": 220,
+            "h": 50,
+            "t": "applyDetekt",
+            "s": ["detekt, with three layers", "of configuration"],
+            "d": {
+              "role": "Applies detekt and sets its configuration files: the framework's first and the library's last, over detekt's own defaults. It also sends detektGenerateConfig to the build directory, so it never overwrites a file the analysis reads.",
+              "vis": "internal · function",
+              "files": ["DetektConvention.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "compilations",
+            "side": "wire",
+            "vis": "int",
+            "x": 280,
+            "y": 316,
+            "w": 220,
+            "h": 50,
+            "t": "CompilationAnalysis",
+            "s": ["type-resolving detekt tasks,", "on check"],
+            "d": {
+              "role": "detekt puts only its plain task on check, and that one has no class path, so a rule that needs types never runs there. This joins the task of each JVM compilation instead. It is the only code that names types of the Kotlin plugin, and Gradle loads it only where one is applied.",
+              "vis": "internal · object",
+              "files": ["CompilationAnalysis.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "writer",
+            "side": "wire",
+            "vis": "int",
+            "x": 40,
+            "y": 386,
+            "w": 460,
+            "h": 50,
+            "t": "WriteDetektBaselineConfig",
+            "s": ["writes the framework's detekt file from its jar to", "build/spartan-build/detekt-baseline.yml"],
+            "d": {
+              "role": "A cacheable task, not the plugin, writes the file, so a build that reuses the configuration cache after clean still has it. The framework's configuration has one override: a coroutine's swallowed cancellation is reported.",
+              "vis": "internal · task type",
+              "files": ["WriteDetektBaselineConfig.kt"],
+              "threads": ["task-worker"]
+            }
+          },
+          {
+            "id": "seam",
+            "side": "client",
+            "vis": "pub",
+            "x": 540,
+            "y": 46,
+            "w": 420,
+            "h": 70,
+            "t": "registerTestSetTasks · addTestDependencies",
+            "s": ["seven tasks over a target's test classes, gatingTest to uatTest;", "JUnit 5, kotlin.test and logback for its test configurations"],
+            "d": {
+              "role": "The target seam. The base plugin knows neither where a target's test classes are nor what its configurations are called, so the plugin that brings the target says so. No set task is on check, whose test runs every class; a set without tests passes.",
+              "vis": "public · experimental extension functions",
+              "files": ["TargetSeam.kt"],
+              "threads": ["configuration", "test-jvm"]
+            }
+          },
+          {
+            "id": "testset",
+            "side": "client",
+            "vis": "int",
+            "x": 540,
+            "y": 136,
+            "w": 420,
+            "h": 50,
+            "t": "TestSet",
+            "s": ["gating · component · integration · deterministic · e2e ·", "nonfunctional · uat, and each set's package pattern"],
+            "d": {
+              "role": "The seven sets, the name of each one's task and the filter that selects it. Each segment of a package setting has to be a Java identifier, because a pattern that selects nothing would pass.",
+              "vis": "internal · enum",
+              "files": ["TestSet.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "framework",
+            "side": "client",
+            "vis": "pub",
+            "x": 540,
+            "y": 246,
+            "w": 420,
+            "h": 50,
+            "t": "SpartanBuildFramework",
+            "s": ["version: the framework version of this build-base"],
+            "d": {
+              "role": "What the other plugins compare with their own version before anything else, so a mix of versions fails with a message that names both.",
+              "vis": "public · experimental object",
+              "files": ["SpartanBuildFramework.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "optin",
+            "side": "client",
+            "vis": "pub",
+            "x": 540,
+            "y": 316,
+            "w": 420,
+            "h": 50,
+            "t": "ExperimentalSpartanBuildApi",
+            "s": ["opt-in marker: a call without @OptIn does not compile"],
+            "d": {
+              "role": "Marks what a plugin built on this one calls and no library's script needs. The annotation stays when nothing carries it any more, so an opt-in keeps compiling.",
+              "vis": "public · annotation",
+              "files": ["ExperimentalSpartanBuildApi.kt"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "public-settings", "mark": {"side": "server", "visibility": "public"}, "text": "public · the settings"},
+        {"id": "public-target-seam", "mark": {"side": "client", "visibility": "public"}, "text": "public · the target seam"},
+        {"id": "internal-target-seam", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · the target seam"},
+        {"id": "internal-what-plugin-does", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · what the plugin does"},
+        {"id": "standalone-outside-stack", "mark": {"shape": "standalone"}, "text": "standalone, outside the stack"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "ext": "repo.base.ext",
+        "sets": "repo.base.sets",
+        "analysis": "repo.base.analysis",
+        "marker": "repo.base.marker",
+        "seam": "repo.base.seam",
+        "framework": "repo.base.framework",
+        "optin": "repo.base.optin",
+        "testset": "repo.base.testset",
+        "plugin": "repo.base.plugin",
+        "detekt": "repo.base.detekt",
+        "writer": "repo.base.writer",
+        "compilations": "repo.base.compilations"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "The plugin starts no thread. It runs on the threads Gradle gives a build.",
+      "groups": [
+        {"id": "while-module-is-configured", "title": "While the module is configured", "threads": ["configuration"]},
+        {"id": "while-tasks-run", "title": "While tasks run", "threads": ["task-worker", "test-jvm"]}
+      ],
+      "threads": [
+        {
+          "name": "configuration",
+          "side": "wire",
+          "kind": "Gradle's configuration thread",
+          "daemon": false,
+          "created": "by Gradle, when the module is configured; not at all when the configuration cache is reused",
+          "runs": "the plugin's apply, the library's script with its spartanBuild block, the reactions to the Java and Kotlin plugins, and the seam's two functions.",
+          "sends": ["the registered tasks, to Gradle"],
+          "note": "A test set's package is read here, when the set's task is created.",
+          "start": {"kind": "eager", "word": "eager"},
+          "short": "the plugin, the script, the seam"
+        },
+        {
+          "name": "task-worker",
+          "side": "wire",
+          "kind": "Gradle's task workers",
+          "daemon": false,
+          "created": "by Gradle, when a scheduled task has to run",
+          "runs": "writeDetektBaselineConfig, which writes one file, and detekt's own tasks, which read it with the library's file.",
+          "sends": [],
+          "note": "",
+          "start": {"kind": "lazy", "word": "lazy"},
+          "short": "writeDetektBaselineConfig, detekt's tasks",
+          "shown": "task worker"
+        },
+        {
+          "name": "test-jvm",
+          "side": "client",
+          "kind": "process",
+          "daemon": false,
+          "created": "by each set task when it runs",
+          "runs": "the tests of the set's package in the library, on the JUnit Platform.",
+          "sends": [],
+          "note": "Started by Gradle's own Test task; this plugin only registers and configures it.",
+          "start": {"kind": "lazy", "word": "lazy"},
+          "short": "the tests of one named set",
+          "shown": "test JVM"
+        }
+      ],
+      "legend": [
+        {"id": "settings", "mark": {"thread": "server"}, "text": "the settings"},
+        {"id": "target-seam", "mark": {"thread": "client"}, "text": "the target seam"},
+        {"id": "what-plugin-does", "mark": {"thread": "wire"}, "text": "what the plugin does"},
+        {"id": "created-at-start-up", "mark": {"start": "eager", "word": "eager"}, "text": "created at start-up"},
+        {"id": "created-on-first-use", "mark": {"start": "lazy", "word": "lazy"}, "text": "created on first use"},
+        {"id": "only-under-condition", "mark": {"start": "cond", "word": "if …"}, "text": "only under a condition"},
+        {"id": "planned-not-built", "mark": {"start": "planned", "word": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "What the base plugin brings to a module",
+      "lede": "Pick the module's Kotlin plugin and whether the library has a detekt file of its own.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "kotlin",
+          "label": "module",
+          "kicker": "DECISION PATH",
+          "runsOn": "configuration",
+          "foot": "decided while the module is configured, whatever the order of the plugins",
+          "controls": [
+            {"id": "plugin", "label": "Kotlin plugin", "def": "jvm", "options": [["jvm", "Kotlin JVM"], ["mpp", "Multiplatform"], ["none", "none"]]},
+            {"id": "file", "label": "Library's detekt file", "def": "no", "options": [["yes", "there"], ["no", "none"]]}
+          ],
+          "names": {"jvm": "a module with the Kotlin JVM plugin", "mpp": "a module with Kotlin Multiplatform", "none": "a module without Kotlin"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["the base plugin", "is applied"]},
+            "S": {"c": 1, "r": 0, "k": "p", "t": ["settings and", "toolchain default"]},
+            "K": {"c": 2, "r": 0, "k": "d", "t": ["a Kotlin plugin", "applied?"]},
+            "NO": {"c": 3, "r": 2, "k": "t", "status": "neutral", "t": ["settings only,", "no detekt"]},
+            "J": {"c": 3, "r": 0, "k": "p", "t": ["detekt<Compilation>", "on check"]},
+            "M": {"c": 3, "r": 1, "k": "p", "t": ["the same, for each", "JVM target"]},
+            "F": {"c": 4, "r": 0, "k": "d", "t": ["the library's own", "detekt file?"]},
+            "T3": {"c": 5, "r": 0, "k": "t", "status": "good", "t": ["three layers,", "the library's last"]},
+            "T2": {"c": 5, "r": 1, "k": "t", "status": "good", "t": ["two layers,", "framework's last"]}
+          },
+          "edges": [
+            ["IN", "S"],
+            ["S", "K"],
+            ["K", "J", "JVM"],
+            ["K", "M", "multi"],
+            ["K", "NO", "none"],
+            ["J", "F"],
+            ["M", "F"],
+            ["F", "T3", "there"],
+            ["F", "T2", "none"]
+          ],
+          "paths": [
+            {
+              "id": "jvm-yes",
+              "when": {"plugin": "jvm", "file": "yes"},
+              "path": ["IN", "S", "K", "J", "F", "T3"],
+              "outcome": "detekt runs its defaults, the framework's overrides and the library's own file; where two set a rule, the later wins.",
+              "irrelevant": []
+            },
+            {
+              "id": "jvm-no",
+              "when": {"plugin": "jvm", "file": "no"},
+              "path": ["IN", "S", "K", "J", "F", "T2"],
+              "outcome": "detekt runs its defaults with the framework's overrides.",
+              "irrelevant": []
+            },
+            {
+              "id": "mpp-yes",
+              "when": {"plugin": "mpp", "file": "yes"},
+              "path": ["IN", "S", "K", "M", "F", "T3"],
+              "outcome": "detekt runs its defaults, the framework's overrides and the library's own file; where two set a rule, the later wins.",
+              "irrelevant": []
+            },
+            {
+              "id": "mpp-no",
+              "when": {"plugin": "mpp", "file": "no"},
+              "path": ["IN", "S", "K", "M", "F", "T2"],
+              "outcome": "detekt runs its defaults with the framework's overrides.",
+              "irrelevant": []
+            },
+            {
+              "id": "none",
+              "when": {"plugin": "none"},
+              "path": ["IN", "S", "K", "NO"],
+              "outcome": "The module has the settings and the toolchain's default; detekt cannot run without the Kotlin plugin and is not applied.",
+              "irrelevant": ["file"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "From apply to the first set task",
+      "lede": "How a library's module gets its settings, detekt and test sets: step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "build-script", "n": "build script", "side": "consumer"},
+          {"id": "target-plugin", "n": "target plugin", "side": "external"},
+          {"id": "buildbaseplugin", "n": "BuildBasePlugin", "side": "wire"},
+          {"id": "spartanbuild", "n": "spartanBuild", "side": "server"},
+          {"id": "detekt", "n": "detekt", "side": "external"},
+          {"id": "target-seam", "n": "target seam", "side": "client"},
+          {"id": "gatingtest", "n": "gatingTest", "side": "client"}
+        ],
+        "steps": [
+          {
+            "id": "apply-library",
+            "from": "build-script",
+            "to": "target-plugin",
+            "label": "apply the library",
+            "n": "The script applies the plugin that brings the Kotlin target, for a JVM library the JVM library plugin."
+          },
+          {
+            "id": "apply-base",
+            "from": "target-plugin",
+            "to": "buildbaseplugin",
+            "label": "apply base",
+            "n": "That plugin first compares the framework versions, then applies this one."
+          },
+          {
+            "id": "create-with-defaults",
+            "from": "buildbaseplugin",
+            "to": "spartanbuild",
+            "label": "create, with defaults",
+            "n": "spartanBuild exists from here on, for the script and for the other plugins. No setting is read."
+          },
+          {
+            "id": "kotlin-plugin-applied",
+            "from": "target-plugin",
+            "to": "buildbaseplugin",
+            "label": "Kotlin plugin applied",
+            "n": "The base plugin reacts to it, whenever it comes."
+          },
+          {
+            "id": "apply-layer-files",
+            "from": "buildbaseplugin",
+            "to": "detekt",
+            "label": "apply, layer the files",
+            "n": "detekt is applied with the framework's configuration and, where there is one, the library's; the analysis of each JVM compilation joins check."
+          },
+          {
+            "id": "registertestsettasks-addtestdependencies",
+            "from": "target-plugin",
+            "to": "target-seam",
+            "label": "registerTestSetTasks, addTestDependencies",
+            "n": "With the target's test classes, class path and configuration names. Seven tasks are registered, none on check."
+          },
+          {
+            "id": "spartanbuild",
+            "from": "build-script",
+            "to": "spartanbuild",
+            "label": "spartanBuild { … }",
+            "n": "The script sets the library's values. Their order, and that of the plugins, does not matter."
+          },
+          {"id": "gradlew-gatingtest", "from": "build-script", "to": "gatingtest", "label": "./gradlew gatingTest", "n": "Gradle now creates the task."},
+          {
+            "id": "packageroot-packagesuffix",
+            "from": "gatingtest",
+            "to": "spartanbuild",
+            "label": "packageRoot, packageSuffix",
+            "n": "Read here, and final from here on: a script that sets one of them later fails."
+          },
+          {
+            "id": "set-s-tests-ran-none",
+            "from": "gatingtest",
+            "to": "build-script",
+            "label": "the set's tests ran; none is a pass",
+            "ret": true,
+            "n": "The set's name stays valid in every module, so an empty set passes."
+          }
+        ],
+        "phases": [
+          {"id": "apply", "label": "APPLY", "from": "apply-library", "to": "registertestsettasks-addtestdependencies"},
+          {"id": "script", "label": "SCRIPT", "from": "spartanbuild", "to": "spartanbuild"},
+          {"id": "run", "label": "RUN", "from": "gradlew-gatingtest", "to": "set-s-tests-ran-none"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "What happens when the plugin is applied, when each setting is read, and what is final after that.",
+      "cards": [
+        {
+          "id": "when-it-is-applied",
+          "title": "When it is applied",
+          "sub": "no setting is read here",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "create-spartanbuild", "text": "create `spartanBuild`"},
+                {"id": "set-defaults", "text": "set the defaults"},
+                {"id": "make-javatoolchain-default-gradle-s", "text": "make `javaToolchain` the default of Gradle's toolchain, once `java-base` is there"},
+                {"id": "wait-for-kotlin-plugin-detekt", "text": "wait for a Kotlin plugin: detekt, then the analyses on `check`"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "defaults",
+          "title": "Defaults",
+          "phase": "start",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"id": "setting", "text": "Setting"}, {"id": "default", "text": "Default"}],
+              "rows": [
+                {"id": "javafloor", "cells": ["`javaFloor`", "11"]},
+                {"id": "javatoolchain", "cells": ["`javaToolchain`", "21"]},
+                {"id": "kotlinlanguageversion", "cells": ["`kotlinLanguageVersion`", "2.5"]},
+                {"id": "kotlinapiversion", "cells": ["`kotlinApiVersion`", "none: the language version"]},
+                {"id": "experimentalmarker", "cells": ["`experimentalMarker`", "none"]},
+                {"id": "testsets-packageroot", "cells": ["`testSets.packageRoot`", "`com.spartanlabs.testing`"]},
+                {"id": "testsets-packagesuffix", "cells": ["`testSets.packageSuffix`", "none"]},
+                {"id": "staticanalysis-configfile", "cells": ["`staticAnalysis.configFile`", "`config/detekt/detekt.yml`, if it exists"]}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "three-settings-are-final-once",
+              "kind": "note",
+              "text": "**Three settings are final once read:** `javaToolchain`, `packageRoot` and `packageSuffix`. Setting one later fails the build; any other setting raises no error, and only what reads it afterwards sees the new value."
+            },
+            {
+              "id": "later-detekt-file-wins-rule",
+              "kind": "note",
+              "text": "**The later detekt file wins**, rule by rule: detekt's defaults, the framework's overrides, the library's own."
+            },
+            {
+              "id": "script-s-own-value-wins",
+              "kind": "note",
+              "text": "**A script's own value wins.** The toolchain setting is a default, so `java { toolchain { … } }` or `jvmToolchain(…)` overrides it."
+            }
+          ]
+        },
+        {
+          "id": "what-stays-after-build",
+          "title": "What stays after a build",
+          "phase": "stop",
+          "body": [
+            {
+              "id": "two-files-under-build-spartan",
+              "kind": "note",
+              "text": "Two files under `build/spartan-build/`: the framework's detekt configuration, written by a task so that a build reusing the configuration cache after `clean` has it, and `detekt-defaults.yml` when `detektGenerateConfig` ran. `clean` removes both."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"},
+        {"id": "stop-teardown", "mark": {"phase": "stop"}, "text": "stop · teardown"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "wrong-setting-fails-build-that",
+              "text": "A wrong setting fails the build that needs it, with an `InvalidUserDataException` that names the setting."
+            },
+            {
+              "id": "thrown-by-seam-unknowndomainobjectexception-without",
+              "text": "Thrown by the seam: `UnknownDomainObjectException` without the base plugin or the configuration, `InvalidUserDataException` on a second call."
+            },
+            {"id": "named-test-set-with-no", "text": "A named test set with no tests passes; a missing detekt file that was named fails detekt."},
+            {"id": "nothing-is-retried", "text": "Nothing is retried."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "registertestsettasks-addtestdependencies-for-plugin-that",
+              "text": "`registerTestSetTasks`, `addTestDependencies`: for a plugin that brings a Kotlin target {badge|Experimental · @ExperimentalSpartanBuildApi}"
+            },
+            {
+              "id": "spartanbuildframework-version-its-name-type",
+              "text": "`SpartanBuildFramework.version`: its name and type stay until 2.0.0 {badge|Experimental · @ExperimentalSpartanBuildApi}"
+            },
+            {
+              "id": "settings-types-are-abstract-but",
+              "text": "The settings types are abstract, but only Gradle creates them: their constructors are internal and their KDoc says not for subclassing."
+            },
+            {
+              "id": "readme-counts-settings-their-defaults",
+              "text": "The README counts the settings and their defaults as the framework's surface: a release that breaks one is a major release."
+            },
+            {"id": "gap-kdoc-states-no-tier", "text": "{gap|Gap: the KDoc states no tier for the settings types.}"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "19 classes",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"id": "integration", "name": "integration", "count": 7, "text": "7"},
+            {"id": "component", "name": "component", "count": 6, "text": "6"},
+            {"id": "gating", "name": "gating", "count": 5, "text": "5"},
+            {"id": "deterministic", "name": "deterministic", "count": 1, "text": "1"}
+          ]
+        },
+        {
+          "id": "packages-com-spartanlabs-testing-set",
+          "kind": "text",
+          "text": "Packages `com.spartanlabs.testing.<set>.build`; run one set with `./gradlew :build-base:gatingTest`. The integration set runs nested builds and is not on `check`. Report: `build/reports/tests/index.html`. The Tests figure above counts the classes with a plain test; one here has only parameterized ones."
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; nothing is released yet."},
+            {"id": "checked-on-check-api-build", "text": "Checked on `check`: `api/build-base.api`, which leaves out what carries the opt-in marker."},
+            {"id": "runs-on-gradle-9-with", "text": "Runs on Gradle 9 with Java 17 or newer; compiled at Kotlin 2.4."},
+            {
+              "id": "framework-s-plugins-work-together",
+              "text": "The framework's plugins work together at one version only, and a mix fails when it is applied."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "settings-are-set-on-thread",
+              "text": "The settings are set on the thread that evaluates the script and read there or later, through Gradle's providers."
+            },
+            {"id": "seam-is-called-while-project", "text": "The seam is called while the project is configured, on the thread that configures it."},
+            {"id": "one-settings-object-for-each", "text": "One settings object for each project; none is shared between projects."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "nothing-to-close-plugin-opens", "text": "Nothing to close: the plugin opens no file, process or connection that outlives a task."}]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "no-api-dependency-consumer-module", "text": "No `api` dependency: a consumer of the module inherits nothing to compile against."},
+            {
+              "id": "plugin-carries-detekt-at-catalog",
+              "text": "The plugin carries detekt at the catalog's version at run time; it does not bring the Kotlin plugin."
+            },
+            {
+              "id": "consumed-by-libraries-this-organization",
+              "text": "Consumed by libraries of this organization only; none can resolve it before the first release."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-23",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 11,
+                "total": 12,
+                "units": [
+                  {"name": "The repository's own build", "state": "done"},
+                  {"name": "The TestKit harness", "state": "done"},
+                  {"name": "Continuous integration", "state": "done"},
+                  {"name": "The base plugin", "state": "done"},
+                  {"name": "The JVM library plugin", "state": "done"},
+                  {"name": "The publishing plugin: publication and API documentation", "state": "done"},
+                  {"name": "The published-output checks", "state": "done"},
+                  {"name": "The published version catalog", "state": "done"},
+                  {"name": "The markers module", "state": "done"},
+                  {"name": "The acceptance tests", "state": "done"},
+                  {"name": "The project site", "state": "done"},
+                  {"name": "The first release", "state": "current"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartanlabsbuildframework-6",
+                      "issue": 6,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The base plugin",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-7",
+                      "issue": 7,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The JVM library plugin",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The publishing plugin: publication and API documentation",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-14",
+                      "issue": 14,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The first release",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {"id": "8-more-its-issues-touch", "kind": "text", "text": "8 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "4 open · 2026-12-23",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-15",
+              "issue": 15,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "The multiplatform library plugin",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-21",
+              "issue": 21,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "Values shared by a library's modules",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-35",
+              "issue": 35,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "The gating sets of build-base and build-jvm-library test no behaviour of their plugin",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-38",
+              "issue": 38,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "test-harness's in-memory project helper is tested in build-base, because the harness's test JVMs bind logback",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "readme-base-plugin-every-setting",
+              "text": "[README, The base plugin](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md#the-base-plugin) — every setting and what a script can still override"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {
+              "id": "plans-that-shaped-system-1",
+              "text": "Plans that shaped the system: [#1](issue:1) — [its architecture](file:docs/plans/1-jvm-build-framework/architecture.md)"
+            },
+            {
+              "id": "6-base-plugin-issue-board",
+              "text": "[#6](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/6) [The base plugin](board:6) — the issue board that built the plugin; [as built](file:docs/plans/1-jvm-build-framework/6-base-plugin/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/6-base-plugin/consequences.md)"
+            },
+            {
+              "id": "7-jvm-library-plugin-issue",
+              "text": "[#7](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/7) [The JVM library plugin](board:7) — the issue board that left the Kotlin API version without a default; [as built](file:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/consequences.md)"
+            },
+            {
+              "id": "8-publishing-plugin-publication-api",
+              "text": "[#8](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8) [The publishing plugin: publication and API documentation](board:8) — the issue board that let the DSL marker mark a type; [as built](file:docs/plans/1-jvm-build-framework/8-publishing-plugin/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/8-publishing-plugin/consequences.md)"
+            },
+            {
+              "id": "14-first-release-issue-board",
+              "text": "[#14](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14) [The first release](board:14) — the issue board that took the framework's line to `1.0.0` and wrote what a release may change; [as built](file:docs/plans/1-jvm-build-framework/14-first-release/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/14-first-release/consequences.md)"
+            },
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
+    "source": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/build-base/src/main/kotlin/com/spartanlabs/build/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-jvm-build-framework",
+      "6": "at:docs/plans/1-jvm-build-framework/6-base-plugin",
+      "7": "at:docs/plans/1-jvm-build-framework/7-jvm-library-plugin",
+      "8": "at:docs/plans/1-jvm-build-framework/8-publishing-plugin",
+      "14": "at:docs/plans/1-jvm-build-framework/14-first-release"
+    }
+  }
+}

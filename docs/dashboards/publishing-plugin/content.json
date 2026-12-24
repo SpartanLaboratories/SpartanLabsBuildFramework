@@ -1,0 +1,922 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "publishing-plugin",
+  "header": {
+    "trail": "[SpartanLabsBuildFramework](at:docs/dashboards) › publishing-plugin",
+    "name": "Publishing plugin",
+    "function": "Publishes a Kotlin/JVM library module signed to Maven Central, with its sources, its POM and its API reference, from four blocks it adds to spartanBuild, and registers the published-output checks.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Gradle plugin · Java 17**"},
+      {"id": "plugin-id", "label": "plugin id", "value": "**io.github.spartanlaboratories.build.publishing**"},
+      {"id": "module", "label": "module", "value": "**build-publishing**"},
+      {"id": "release", "label": "release", "value": "**none yet**"},
+      {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "11 files", "note": "917 lines · one package, the checks' files apart"},
+    {"id": "types", "label": "Types", "value": "6 public", "note": "3 internal"},
+    {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
+    {"id": "required-settings", "label": "Required settings", "value": "3", "note": "repository.url · pom.description · apiDocs.footer, or Dokka's own"},
+    {"id": "tests", "label": "Tests", "value": "28 classes", "note": "across 4 test sets, the checks' apart"},
+    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "3 untyped"}
+  ],
+  "sides": {"server": "the settings", "client": "the publication", "wire": "the API reference", "consumer": "a library's build", "external": "outside the build"},
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of publishing-plugin",
+      "map": {
+        "h": 500,
+        "lanes": [
+          {"id": "what-build-script-sets", "text": "WHAT A BUILD SCRIPT SETS", "at": {"x": 40, "y": 34}, "align": "start"},
+          {"id": "what-plugin-does-with-it", "text": "WHAT THE PLUGIN DOES WITH IT", "at": {"x": 420, "y": 34}, "align": "start"}
+        ],
+        "notes": [
+          {
+            "id": "fourth-block-checks-holds-settings",
+            "at": {"x": 44, "y": 440},
+            "lines": ["The fourth block, checks, holds the settings of the", "published-output checks, which have a board of their own."]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "repository",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 46,
+            "w": 320,
+            "h": 62,
+            "t": "repository { … } · RepositorySettings",
+            "s": ["url (required)", "sourceRef: HEAD"],
+            "d": {
+              "role": "The library's address on GitHub, https://github.com/<owner>/<repository>. The POM's address, its SCM entries and the source links of the API reference follow from it. sourceRef is the branch, tag or commit those links lead to; HEAD is the default branch.",
+              "vis": "public · abstract class",
+              "files": ["RepositorySettings.kt"],
+              "threads": ["configuration", "task-worker"]
+            }
+          },
+          {
+            "id": "pom",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 124,
+            "w": 320,
+            "h": 98,
+            "t": "pom { … } · PomSettings",
+            "s": [
+              "description (required) · name · inceptionYear",
+              "license { } · developer { } · organization { }",
+              "customize { }: the rest of Gradle's POM",
+              "defaults: Apache-2.0, the organization's developer"
+            ],
+            "d": {
+              "role": "What the POM says of the library. The licence and the developer have the organization's defaults; a library with others sets them whole. customize opens Gradle's own POM for what the settings do not cover.",
+              "vis": "public · abstract class, with LicenseSettings, DeveloperSettings and OrganizationSettings",
+              "files": ["PomSettings.kt"],
+              "threads": ["configuration", "task-worker"]
+            }
+          },
+          {
+            "id": "apiDocs",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 238,
+            "w": 320,
+            "h": 74,
+            "t": "apiDocs { … } · ApiDocsSettings",
+            "s": ["footer (required, or Dokka's own footerMessage)", "styleSheets: docs/dokka/styles", "assets: docs/brand"],
+            "d": {
+              "role": "The look of the API reference: the style sheets and the files they refer to, by default those the organization's repositories keep at these paths, and the text at the foot of every page.",
+              "vis": "public · abstract class",
+              "files": ["ApiDocsSettings.kt"],
+              "threads": ["configuration", "task-worker"]
+            }
+          },
+          {
+            "id": "id",
+            "side": "client",
+            "vis": "pub",
+            "x": 420,
+            "y": 46,
+            "w": 540,
+            "h": 44,
+            "t": "io.github.spartanlaboratories.build.publishing",
+            "s": "the plugin id, or the catalog's alias build-publishing",
+            "d": {
+              "role": "What a library names to publish, beside the JVM library plugin and in either order.",
+              "vis": "public · plugin id",
+              "files": ["BuildPublishingPlugin.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "plugin",
+            "side": "client",
+            "vis": "int",
+            "container": true,
+            "x": 420,
+            "y": 106,
+            "w": 540,
+            "h": 366,
+            "t": "BuildPublishingPlugin",
+            "s": "applies base, Dokka and the Maven publish plugin's base; reads nothing while applied",
+            "d": {
+              "role": "Checks the framework version, applies its three plugins, adds the blocks to spartanBuild, then configures the publication, the API reference and the checks. What depends on the whole script waits for its end.",
+              "vis": "internal · Plugin<Project>",
+              "files": ["BuildPublishingPlugin.kt", "FrameworkVersion.kt", "RequiredSetting.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "publication",
+            "side": "client",
+            "vis": "int",
+            "x": 440,
+            "y": 156,
+            "w": 500,
+            "h": 84,
+            "t": "The publication maven",
+            "s": [
+              "jar · sources jar · the API reference as the javadoc jar · POM · signatures",
+              "publishToMavenCentral uploads, publishAndRelease… releases",
+              "an upload another module's release would release fails first"
+            ],
+            "d": {
+              "role": "Makes the library's one publication at the project's name, group and version, signs it, fills the POM from the settings, and puts the generation of the POM on check. When the task graph is ready it refuses a build whose upload could be released by accident.",
+              "vis": "internal · functions",
+              "files": ["Publication.kt"],
+              "threads": ["configuration", "graph-ready", "task-worker"]
+            }
+          },
+          {
+            "id": "supported",
+            "side": "client",
+            "vis": "int",
+            "x": 440,
+            "y": 254,
+            "w": 500,
+            "h": 56,
+            "t": "Is this module a Kotlin/JVM library?",
+            "s": ["multiplatform, Gradle plugin, version catalog and platform modules are refused,", "and one whose Kotlin plugin Dokka cannot see"],
+            "d": {
+              "role": "Runs once the script has. Dokka reads a module's sources through the Kotlin plugin; where its class loader does not see that plugin the reference would be empty, so the build fails and says which lines the root script needs.",
+              "vis": "internal · function",
+              "files": ["SupportedModule.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "docs",
+            "side": "wire",
+            "vis": "int",
+            "x": 440,
+            "y": 324,
+            "w": 500,
+            "h": 56,
+            "t": "The API reference",
+            "s": ["Dokka: a warning fails it, an undocumented declaration is one,", "at the Kotlin versions the library compiles at"],
+            "d": {
+              "role": "Gives Dokka the theme and the footer, reads the sources at the compiler's own language and API version, and puts the generation on check. Its output is the javadoc jar.",
+              "vis": "internal · functions",
+              "files": ["ApiDocs.kt", "KotlinVersions.kt"],
+              "threads": ["configuration", "task-worker"]
+            }
+          },
+          {
+            "id": "links",
+            "side": "wire",
+            "vis": "int",
+            "x": 440,
+            "y": 394,
+            "w": 500,
+            "h": 56,
+            "t": "GitHubRepository",
+            "s": ["one reading of repository.url, for the POM's SCM entries", "and the link from each declaration to its source"],
+            "d": {
+              "role": "Parses the address once, or fails naming the setting. A module whose sources are outside the settings directory gets no source links.",
+              "vis": "internal · type",
+              "files": ["GitHubRepository.kt"],
+              "threads": ["configuration", "task-worker"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "public-settings", "mark": {"side": "server", "visibility": "public"}, "text": "public · the settings"},
+        {"id": "public-publication", "mark": {"side": "client", "visibility": "public"}, "text": "public · the publication"},
+        {"id": "internal-publication", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · the publication"},
+        {"id": "internal-api-reference", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · the API reference"},
+        {"id": "standalone-outside-stack", "mark": {"shape": "standalone"}, "text": "standalone, outside the stack"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "id": "repo.pub.id",
+        "plugin": "repo.pub.plugin",
+        "repository": "repo.pub.repository",
+        "pom": "repo.pub.pom",
+        "apiDocs": "repo.pub.apiDocs",
+        "publication": "repo.pub.publication",
+        "supported": "repo.pub.supported",
+        "docs": "repo.pub.docs",
+        "links": "repo.pub.links"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "The plugin starts no thread. It runs on the threads Gradle gives a build.",
+      "groups": [
+        {"id": "while-module-is-configured", "title": "While the module is configured", "threads": ["configuration", "graph-ready"]},
+        {"id": "while-tasks-run", "title": "While tasks run", "threads": ["task-worker"]}
+      ],
+      "threads": [
+        {
+          "name": "configuration",
+          "side": "client",
+          "kind": "Gradle's configuration thread",
+          "daemon": false,
+          "created": "by Gradle, when the module is configured; not at all when the configuration cache is reused",
+          "runs": "the plugin's apply, the library's script, then the module check, the publication, the source links and the organization, after the script has run.",
+          "sends": ["the configured tasks, to Gradle"],
+          "note": "",
+          "start": {"kind": "eager", "word": "eager"},
+          "short": "the plugin, and two steps after the script"
+        },
+        {
+          "name": "graph-ready",
+          "side": "client",
+          "kind": "Gradle's task graph listener",
+          "daemon": false,
+          "created": "registered while the plugin is applied; acts only on a build that uploads this module without releasing it",
+          "runs": "one decision: may this upload go? A refusal stops the build before any task runs.",
+          "sends": [],
+          "note": "The decision is on the Decision path tab.",
+          "start": {"kind": "cond", "word": "if uploading"},
+          "short": "the guard of an upload without a release",
+          "shown": "graph ready"
+        },
+        {
+          "name": "task-worker",
+          "side": "wire",
+          "kind": "Gradle's task workers",
+          "daemon": false,
+          "created": "by Gradle, when a scheduled task has to run",
+          "runs": "the POM's generation, Dokka, the jars, signing and the publish tasks.",
+          "sends": ["the signed files, to Maven Central"],
+          "note": "Dokka's and the upload's own threads are those plugins'.",
+          "start": {"kind": "lazy", "word": "lazy"},
+          "short": "the POM, Dokka, signing, the upload",
+          "shown": "task worker"
+        }
+      ],
+      "legend": [
+        {"id": "settings", "mark": {"thread": "server"}, "text": "the settings"},
+        {"id": "publication", "mark": {"thread": "client"}, "text": "the publication"},
+        {"id": "api-reference", "mark": {"thread": "wire"}, "text": "the API reference"},
+        {"id": "created-at-start-up", "mark": {"start": "eager", "word": "eager"}, "text": "created at start-up"},
+        {"id": "created-on-first-use", "mark": {"start": "lazy", "word": "lazy"}, "text": "created on first use"},
+        {"id": "only-under-condition", "mark": {"start": "cond", "word": "if …"}, "text": "only under a condition"},
+        {"id": "planned-not-built", "mark": {"start": "planned", "word": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Whether an upload may go",
+      "lede": "Pick the task, the version and what else the build does.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "upload",
+          "label": "upload",
+          "kicker": "DECISION PATH",
+          "runsOn": "graph-ready",
+          "foot": "the release guard runs when the task graph is ready; signing when its task runs",
+          "controls": [
+            {"id": "task", "label": "The build runs", "def": "up", "options": [["up", "publishToMavenCentral"], ["rel", "publishAndRelease…"]]},
+            {"id": "ver", "label": "Version", "def": "rel", "options": [["snap", "-SNAPSHOT"], ["rel", "a release"]]},
+            {
+              "id": "other",
+              "label": "Beside it",
+              "def": "alone",
+              "options": [["alone", "nothing else"], ["releases", "another module's release"], ["isolated", "isolated projects, more modules"]]
+            },
+            {"id": "key", "label": "Signing key", "def": "yes", "options": [["yes", "held"], ["no", "none"]]}
+          ],
+          "names": {"up": "publishToMavenCentral", "rel": "publishAndReleaseToMavenCentral"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["the task graph", "is ready"]},
+            "T": {"c": 1, "r": 0, "k": "d", "t": ["released by", "this build?"]},
+            "S": {"c": 2, "r": 1, "k": "d", "t": ["-SNAPSHOT", "version?"]},
+            "O": {"c": 3, "r": 1, "k": "d", "t": ["a release of", "another module?"]},
+            "X": {"c": 4, "r": 3, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["it would release", "this one too"]},
+            "I": {"c": 4, "r": 1, "k": "d", "t": ["can it see the", "other modules?"]},
+            "Y": {"c": 5, "r": 2, "k": "t", "lvl": "FAILS", "status": "serious", "t": ["it cannot rule", "that out"]},
+            "K": {"c": 5, "r": 0, "k": "d", "t": ["signing key", "held?"]},
+            "N": {"c": 6, "r": 1, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["a release must", "be signed"]},
+            "R": {"c": 6, "r": 0, "k": "d", "t": ["which task?", ""]},
+            "G": {"c": 7, "r": 0, "k": "t", "status": "good", "t": ["released, once", "validated"]},
+            "U": {"c": 7, "r": 1, "k": "t", "status": "good", "t": ["uploaded, waits", "for a release"]},
+            "Z": {"c": 3, "r": 2, "k": "t", "status": "good", "t": ["to Central's", "snapshots"]}
+          },
+          "edges": [
+            ["IN", "T"],
+            ["T", "K", "yes"],
+            ["T", "S", "no"],
+            ["S", "Z", "yes"],
+            ["S", "O", "no"],
+            ["O", "X", "yes"],
+            ["O", "I", "no"],
+            ["I", "Y", "no"],
+            ["I", "K", "yes"],
+            ["K", "N", "no"],
+            ["K", "R", "yes"],
+            ["R", "G", "release"],
+            ["R", "U", "upload"]
+          ],
+          "paths": [
+            {
+              "id": "up-snap",
+              "when": {"task": "up", "ver": "snap"},
+              "path": ["IN", "T", "S", "Z"],
+              "outcome": "A snapshot goes to Central's repository of snapshots and is no part of a deployment; without a key it is unsigned.",
+              "irrelevant": ["other", "key"]
+            },
+            {
+              "id": "up-rel-alone-yes",
+              "when": {"task": "up", "ver": "rel", "other": "alone", "key": "yes"},
+              "path": ["IN", "T", "S", "O", "I", "K", "R", "U"],
+              "outcome": "Uploaded and validated by Central, and not released.",
+              "irrelevant": []
+            },
+            {
+              "id": "up-rel-alone-no",
+              "when": {"task": "up", "ver": "rel", "other": "alone", "key": "no"},
+              "path": ["IN", "T", "S", "O", "I", "K", "N"],
+              "outcome": "Publishing a version other than a snapshot fails without a signing key.",
+              "irrelevant": []
+            },
+            {
+              "id": "up-rel-releases",
+              "when": {"task": "up", "ver": "rel", "other": "releases"},
+              "path": ["IN", "T", "S", "O", "X"],
+              "outcome": "The build fails before any task: its modules are one deployment, and releasing one releases them all.",
+              "irrelevant": ["key"]
+            },
+            {
+              "id": "up-rel-isolated",
+              "when": {"task": "up", "ver": "rel", "other": "isolated"},
+              "path": ["IN", "T", "S", "O", "I", "Y"],
+              "outcome": "With isolated projects the plugin cannot see the other modules' tasks, so it refuses the upload.",
+              "irrelevant": ["key"]
+            },
+            {
+              "id": "rel-snap",
+              "when": {"task": "rel", "ver": "snap"},
+              "path": ["IN", "T", "K", "R", "G"],
+              "outcome": "A snapshot goes to Central's repository of snapshots, where there is nothing to release.",
+              "irrelevant": ["other", "key"]
+            },
+            {
+              "id": "rel-rel-yes",
+              "when": {"task": "rel", "ver": "rel", "key": "yes"},
+              "path": ["IN", "T", "K", "R", "G"],
+              "outcome": "Uploaded, validated and released, with every other module this build uploads.",
+              "irrelevant": ["other"]
+            },
+            {
+              "id": "rel-rel-no",
+              "when": {"task": "rel", "ver": "rel", "key": "no"},
+              "path": ["IN", "T", "K", "N"],
+              "outcome": "Publishing a version other than a snapshot fails without a signing key.",
+              "irrelevant": ["other"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "From apply to a release on Maven Central",
+      "lede": "Step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "build-script", "n": "build script", "side": "consumer"},
+          {"id": "plugin", "n": "the plugin", "side": "client"},
+          {"id": "spartanbuild", "n": "spartanBuild", "side": "server"},
+          {"id": "api-reference", "n": "API reference", "side": "wire"},
+          {"id": "publication", "n": "publication", "side": "client"},
+          {"id": "checks", "n": "checks", "side": "external"},
+          {"id": "maven-central", "n": "Maven Central", "side": "external"}
+        ],
+        "steps": [
+          {
+            "id": "apply-plugin",
+            "from": "build-script",
+            "to": "plugin",
+            "label": "apply the plugin",
+            "n": "Beside the JVM library plugin, in either order. The framework version is checked first."
+          },
+          {
+            "id": "add-four-blocks",
+            "from": "plugin",
+            "to": "spartanbuild",
+            "label": "add four blocks",
+            "n": "repository, pom, apiDocs and checks open beside the base plugin's own settings."
+          },
+          {
+            "id": "register-five-checks",
+            "from": "plugin",
+            "to": "checks",
+            "label": "register the five checks",
+            "n": "Once the Kotlin JVM plugin is applied; the checks have a board of their own."
+          },
+          {
+            "id": "url-description-footer",
+            "from": "build-script",
+            "to": "spartanbuild",
+            "label": "url, description, footer",
+            "n": "The three required values. A missing one fails only a build that needs it."
+          },
+          {
+            "id": "is-it-kotlin-jvm-library",
+            "from": "plugin",
+            "to": "plugin",
+            "label": "is it a Kotlin/JVM library?",
+            "self": true,
+            "n": "After the script has run, when the plugins it applies are known."
+          },
+          {
+            "id": "make-publication-maven",
+            "from": "plugin",
+            "to": "publication",
+            "label": "make the publication maven",
+            "n": "The jar, the sources jar and the API reference as the javadoc jar, at the project's coordinates."
+          },
+          {
+            "id": "publishandreleasetomavencentral",
+            "from": "build-script",
+            "to": "publication",
+            "label": "publishAndReleaseToMavenCentral",
+            "n": "With the account and the signing key as Gradle properties, from the user's Gradle home or the environment."
+          },
+          {
+            "id": "generate",
+            "from": "publication",
+            "to": "api-reference",
+            "label": "generate",
+            "n": "Dokka renders the reference; a warning, such as an undocumented declaration, fails it."
+          },
+          {
+            "id": "pom-from-settings",
+            "from": "publication",
+            "to": "spartanbuild",
+            "label": "POM from the settings",
+            "n": "The address, the description, the licence, the developer and the SCM entries."
+          },
+          {
+            "id": "metadata-fit-to-go",
+            "from": "publication",
+            "to": "checks",
+            "label": "metadata fit to go?",
+            "n": "verifyReleasableMetadata runs before every publication; its failure stops the upload."
+          },
+          {"id": "upload-signed", "from": "publication", "to": "maven-central", "label": "upload, signed", "n": "All modules of the build as one deployment."},
+          {
+            "id": "validated-released",
+            "from": "maven-central",
+            "to": "publication",
+            "label": "validated, released",
+            "ret": true,
+            "n": "The task waits for Central's validation, 15 minutes unless SONATYPE_CLOSE_TIMEOUT_SECONDS says otherwise."
+          }
+        ],
+        "phases": [
+          {"id": "apply", "label": "APPLY", "from": "apply-plugin", "to": "register-five-checks"},
+          {"id": "script", "label": "SCRIPT", "from": "url-description-footer", "to": "make-publication-maven"},
+          {"id": "release", "label": "RELEASE", "from": "publishandreleasetomavencentral", "to": "validated-released"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "What happens while the plugin is applied and after the script, when a missing value fails, and what an upload may do.",
+      "cards": [
+        {
+          "id": "when-it-is-applied",
+          "title": "When it is applied",
+          "sub": "no setting is read here",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "framework-version-check", "text": "the framework version check"},
+                {"id": "base-plugin", "text": "the base plugin"},
+                {"id": "dokka", "text": "Dokka"},
+                {"id": "base-maven-publish-plugin", "text": "the base of the Maven publish plugin"},
+                {"id": "four-blocks-on-spartanbuild", "text": "four blocks on `spartanBuild`"},
+                {"id": "publication-s-defaults", "text": "the publication's defaults"},
+                {"id": "api-reference", "text": "the API reference"},
+                {"id": "checks", "text": "the checks"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "once-script-has-run",
+          "title": "Once the script has run",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "is-module-kotlin-jvm-library", "text": "is the module a Kotlin/JVM library?"},
+                {"id": "make-publication-maven", "text": "make the publication `maven`"},
+                {"id": "link-sources", "text": "link the sources"},
+                {"id": "name-organization-in-pom", "text": "name the organization in the POM"}
+              ]
+            },
+            {"id": "another-plugin-s-order-does", "kind": "note", "text": "Another plugin's order does not matter: each of these waits for the script's end."}
+          ]
+        },
+        {
+          "id": "when-missing-value-fails",
+          "title": "When a missing value fails",
+          "phase": "run",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"id": "setting", "text": "Setting"}, {"id": "fails", "text": "Fails"}],
+              "rows": [
+                {"id": "repository-url-pom-description", "cells": ["`repository.url`, `pom.description`", "a build that generates the POM, `check` among them"]},
+                {
+                  "id": "apidocs-footer-unless-dokka-s",
+                  "cells": ["`apiDocs.footer`, unless Dokka's own `footerMessage` is set", "a build that generates the API reference, `check` among them"]
+                },
+                {"id": "signing-key", "cells": ["a signing key", "publishing any version but a `-SNAPSHOT`"]}
+              ]
+            },
+            {"id": "build-that-compiles-or-runs", "kind": "note", "text": "A build that compiles or runs the tests needs none of them."}
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "upload-is-not-release-publishtomavencentral",
+              "kind": "note",
+              "text": "**An upload is not a release.** `publishToMavenCentral` uploads and never releases, whatever Gradle property is set; `publishAndReleaseToMavenCentral` releases and waits until Central has validated, 15 minutes unless `SONATYPE_CLOSE_TIMEOUT_SECONDS` says otherwise. A build that fails at the end of that wait may still be published."
+            },
+            {
+              "id": "one-build-is-one-deployment",
+              "kind": "note",
+              "text": "**One build is one deployment.** A release of any module releases all of it, so a build that releases one module and only uploads another fails before a task runs."
+            },
+            {
+              "id": "script-s-own-value-wins",
+              "kind": "note",
+              "text": "**A script's own value wins** in Dokka's block and on the POM; a licence or developer added there comes beside the plugin's."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"},
+        {"id": "stop-teardown", "mark": {"phase": "stop"}, "text": "stop · teardown"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "missing-or-malformed-setting-fails",
+              "text": "A missing or malformed setting fails only the builds that need it, with an `InvalidUserDataException` that names the setting."
+            },
+            {
+              "id": "once-script-has-run-module",
+              "text": "Once the script has run: a module that is not a Kotlin/JVM library, or whose Kotlin plugin Dokka cannot see."
+            },
+            {"id": "when-task-graph-is-ready", "text": "When the task graph is ready: an upload another module's release would release."},
+            {"id": "dokka-warning-fails-api-reference", "text": "A Dokka warning fails the API reference. Nothing is retried by the plugin."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "pom-customize-rest-gradle-s", "text": "`pom.customize { … }`: the rest of Gradle's own POM, for what the settings do not cover"},
+            {
+              "id": "settings-types-are-abstract-but",
+              "text": "The settings types are abstract, but only Gradle creates them: their constructors are internal and their KDoc says not for subclassing."
+            },
+            {
+              "id": "readme-counts-settings-their-defaults",
+              "text": "The README counts the settings and their defaults as the framework's surface: a release that breaks one is a major release."
+            },
+            {"id": "gap-kdoc-states-no-tier", "text": "{gap|Gap: the KDoc states no tier for the settings types.}"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "28 classes",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"id": "integration", "name": "integration", "count": 9, "text": "9"},
+            {"id": "gating", "name": "gating", "count": 8, "text": "8"},
+            {"id": "deterministic", "name": "deterministic", "count": 6, "text": "6"},
+            {"id": "component", "name": "component", "count": 5, "text": "5"}
+          ]
+        },
+        {
+          "id": "packages-com-spartanlabs-testing-set",
+          "kind": "text",
+          "text": "Packages `com.spartanlabs.testing.<set>.build.publishing`, shared with the checks, whose classes are on their own board. The integration set is not on `check`. Report: `build/reports/tests/index.html`. The Tests figure above counts the classes with a plain test; three here have only parameterized ones."
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; nothing is released yet."},
+            {"id": "checked-on-check-api-build", "text": "Checked on `check`: `api/build-publishing.api`, which also holds the checks' settings."},
+            {"id": "runs-on-gradle-9-with", "text": "Runs on Gradle 9 with Java 17 or newer; compiled at Kotlin 2.4."},
+            {"id": "build-base-another-framework-version", "text": "A `build-base` of another framework version fails when the plugin is applied."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "settings-are-set-on-thread",
+              "text": "The settings are set on the thread that evaluates the script and read there or later, through Gradle's providers."
+            },
+            {"id": "one-set-settings-for-each", "text": "One set of settings for each project; none is shared between projects."},
+            {
+              "id": "with-isolated-projects-plugin-cannot",
+              "text": "With isolated projects the plugin cannot see another module's tasks, so an upload without a release fails in any build of more than one project."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "nothing-to-close-plugin-opens",
+              "text": "Nothing to close: the plugin opens no connection of its own; the upload is the Maven publish plugin's."
+            },
+            {"id": "upload-that-is-not-released", "text": "An upload that is not released stays on Central's side as a deployment to release or drop there."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "io-github-spartanlaboratories-build-base",
+              "text": "`io.github.spartanlaboratories:build-base`, the same version: its types are in this module's public settings, so a library's own convention plugin compiles against `spartanBuild`."
+            },
+            {"id": "carried-at-run-time-dokka", "text": "Carried at run time: Dokka and the Maven publish plugin, at the catalog's versions."},
+            {
+              "id": "consumed-by-libraries-this-organization",
+              "text": "Consumed by libraries of this organization only; none can resolve it before the first release."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-23",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 11,
+                "total": 12,
+                "units": [
+                  {"name": "The repository's own build", "state": "done"},
+                  {"name": "The TestKit harness", "state": "done"},
+                  {"name": "Continuous integration", "state": "done"},
+                  {"name": "The base plugin", "state": "done"},
+                  {"name": "The JVM library plugin", "state": "done"},
+                  {"name": "The publishing plugin: publication and API documentation", "state": "done"},
+                  {"name": "The published-output checks", "state": "done"},
+                  {"name": "The published version catalog", "state": "done"},
+                  {"name": "The markers module", "state": "done"},
+                  {"name": "The acceptance tests", "state": "done"},
+                  {"name": "The project site", "state": "done"},
+                  {"name": "The first release", "state": "current"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartanlabsbuildframework-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The publishing plugin: publication and API documentation",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-9",
+                      "issue": 9,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The published-output checks",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-14",
+                      "issue": 14,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The first release",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {"id": "9-more-its-issues-touch", "kind": "text", "text": "9 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "2 open · 2026-12-23",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-15",
+              "issue": 15,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "The multiplatform library plugin",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-22",
+              "issue": 22,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "The organization's Dokka theme shipped with the framework",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "readme-publishing-plugin-every-setting",
+              "text": "[README, The publishing plugin](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md#the-publishing-plugin) — every setting, what is published and how a release is made"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {
+              "id": "plans-that-shaped-system-1",
+              "text": "Plans that shaped the system: [#1](issue:1) — [its architecture](file:docs/plans/1-jvm-build-framework/architecture.md)"
+            },
+            {
+              "id": "8-publishing-plugin-publication-api",
+              "text": "[#8](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8) [The publishing plugin: publication and API documentation](board:8) — the issue board that built the plugin; [as built](file:docs/plans/1-jvm-build-framework/8-publishing-plugin/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/8-publishing-plugin/consequences.md)"
+            },
+            {
+              "id": "9-published-output-checks-issue",
+              "text": "[#9](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/9) [The published-output checks](board:9) — the issue board that gave the block checks its settings; [as built](file:docs/plans/1-jvm-build-framework/9-published-output-checks/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/9-published-output-checks/consequences.md)"
+            },
+            {
+              "id": "40-buildfeaturesintegrationtest-s-first-build",
+              "text": "[#40](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/40) [BuildFeaturesIntegrationTest's first build at times prints none of its scripts' lines](board:40) — the issue board that made the integration tests read the tasks a build creates from files; [as built](file:docs/plans/40-build-features-test-first-build-output/final-implementation.md), [its consequences and known gaps](file:docs/plans/40-build-features-test-first-build-output/consequences.md)"
+            },
+            {
+              "id": "14-first-release-issue-board",
+              "text": "[#14](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14) [The first release](board:14) — the issue board that took the framework's line to `1.0.0`, named the setting `repository.sourceRef` and wrote how long a release waits; [as built](file:docs/plans/1-jvm-build-framework/14-first-release/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/14-first-release/consequences.md)"
+            },
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
+    "source": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-jvm-build-framework",
+      "8": "at:docs/plans/1-jvm-build-framework/8-publishing-plugin",
+      "9": "at:docs/plans/1-jvm-build-framework/9-published-output-checks",
+      "14": "at:docs/plans/1-jvm-build-framework/14-first-release",
+      "40": "at:docs/plans/40-build-features-test-first-build-output"
+    }
+  }
+}

@@ -1,0 +1,1217 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "repository-build",
+  "header": {
+    "trail": "[SpartanLabsBuildFramework](at:docs/dashboards) › repository-build",
+    "name": "Repository build",
+    "function": "Configures this repository's own modules from one source of versions, without the framework's plugins: an included, unpublished build with eight conventions, and the root scripts that tie the modules together.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Gradle Kotlin DSL · included build**"},
+      {"id": "wrapper", "label": "wrapper", "value": "**Gradle 9.7.1**"},
+      {"id": "toolchain", "label": "toolchain", "value": "**JDK 21**"},
+      {"id": "published", "label": "published", "value": "**never**"},
+      {"id": "visibility", "label": "visibility", "value": "**internal · repo**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "16 files", "note": "1,096 lines · 8 convention scripts, 8 Kotlin files"},
+    {"id": "conventions", "label": "Conventions", "value": "8", "note": "applied by id, buildframework.\\*"},
+    {"id": "threads", "label": "Threads", "value": "none of its own", "note": "one build-wide lock with one permit"},
+    {"id": "catalog-files", "label": "Catalog files", "value": "2", "note": "one for libraries, one this repository's own"},
+    {"id": "tests", "label": "Tests", "value": "31 classes", "note": "across 5 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "6", "note": "6 untyped"}
+  ],
+  "sides": {"server": "conventions", "client": "helpers", "wire": "root build and catalogs", "consumer": "a module's build script", "external": "outside the repository"},
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of repository-build",
+      "map": {
+        "h": 560,
+        "lanes": [
+          {"id": "root-build", "text": "ROOT BUILD", "at": {"x": 40, "y": 34}, "align": "start"},
+          {"id": "kind-module-one-four", "text": "THE KIND OF A MODULE · ONE OF FOUR", "at": {"x": 40, "y": 154}, "align": "start"},
+          {"id": "what-module-adds", "text": "WHAT A MODULE ADDS", "at": {"x": 40, "y": 274}, "align": "start"},
+          {"id": "helpers-conventions-share", "text": "HELPERS THE CONVENTIONS SHARE", "at": {"x": 40, "y": 394}, "align": "start"}
+        ],
+        "notes": [
+          {
+            "id": "module-applies-one-kind-then",
+            "at": {"x": 620, "y": 62},
+            "lines": ["A module applies one kind, then what it needs", "of the row below, in the order of the", "Lifecycles tab."]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "root",
+            "side": "wire",
+            "vis": "pub",
+            "x": 40,
+            "y": 46,
+            "w": 270,
+            "h": 56,
+            "t": "Root scripts",
+            "s": ["settings · build · gradle.properties", "eight modules, one repository"],
+            "d": {
+              "role": "Includes build-logic and the eight modules, resolves from Maven Central alone, sets the two version lines and how long a release waits for Maven Central's validation, aggregates the API reference of the three plugins and the markers with a warning failing it, keeps the names of the three nested-build set tasks valid at the root, has two of them run build-logic's sets of those names, and puts build-logic's own check on the root check.",
+              "vis": "root build",
+              "files": ["settings.gradle.kts", "build.gradle.kts", "gradle.properties"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "buildcat",
+            "side": "wire",
+            "vis": "int",
+            "x": 330,
+            "y": 46,
+            "w": 250,
+            "h": 56,
+            "t": "Build catalog file",
+            "s": ["gradle/build.versions.toml · buildLibs", "never published"],
+            "d": {
+              "role": "The versions only this repository's build needs: kotlin-logging, slf4j, kotlinx-serialization, Bouncy Castle and the standard library the markers promise. The versions the framework's conventions use are in the version catalog's file, which the catalog's module publishes.",
+              "vis": "catalog file",
+              "files": ["gradle/build.versions.toml"]
+            }
+          },
+          {
+            "id": "plugin",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 166,
+            "w": 220,
+            "h": 56,
+            "t": "plugin-module",
+            "s": ["Gradle plugin · Java 17 · Kotlin 2.4", "explicit API · API dump · detekt"],
+            "d": {
+              "role": "java-gradle-plugin with the Kotlin JVM plugin, compiled on the toolchain for Gradle's embedded Kotlin and Java 17, the standard library compileOnly because Gradle supplies it. What carries the framework's opt-in marker is left out of the API dump.",
+              "vis": "convention id buildframework.plugin-module",
+              "files": ["build-logic/src/main/kotlin/buildframework.plugin-module.gradle.kts"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "mpp",
+            "side": "server",
+            "vis": "pub",
+            "x": 280,
+            "y": 166,
+            "w": 220,
+            "h": 56,
+            "t": "multiplatform-library",
+            "s": ["jvm() only · Java 11 · Kotlin 2.3", "explicit API · API dump · detekt"],
+            "d": {
+              "role": "A Kotlin Multiplatform library with one target, the JVM: Java 11 classes and a class metadata version a Kotlin 2.2.0 compiler reads, with the standard library it promises as an api dependency. Its tests resolve at the toolchain's level.",
+              "vis": "convention id buildframework.multiplatform-library",
+              "files": ["build-logic/src/main/kotlin/buildframework.multiplatform-library.gradle.kts"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "kotlin",
+            "side": "server",
+            "vis": "pub",
+            "x": 520,
+            "y": 166,
+            "w": 200,
+            "h": 56,
+            "t": "kotlin-jvm",
+            "s": ["unpublished Kotlin/JVM module", "toolchain and standard library"],
+            "d": {
+              "role": "The Kotlin JVM plugin on the JDK 21 toolchain with the standard library. It adds no detekt, no explicit API mode and no API check.",
+              "vis": "convention id buildframework.kotlin-jvm",
+              "files": ["build-logic/src/main/kotlin/buildframework.kotlin-jvm.gradle.kts"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "common",
+            "side": "server",
+            "vis": "pub",
+            "x": 740,
+            "y": 166,
+            "w": 220,
+            "h": 56,
+            "t": "common-check",
+            "s": ["shared sources, for JavaScript", "compiles, runs nothing"],
+            "d": {
+              "role": "The convention of a module named <library>-commoncheck: compiles that library's src/commonMain/kotlin for JavaScript, so the shared sources stay free of JVM-only API. It downloads no Node.js and publishes nothing.",
+              "vis": "convention id buildframework.common-check",
+              "files": ["build-logic/src/main/kotlin/buildframework.common-check.gradle.kts"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "sets",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 286,
+            "w": 220,
+            "h": 56,
+            "t": "test-sets",
+            "s": ["testSets { declare(…) }", "one task for each declared set"],
+            "d": {
+              "role": "Creates the extension testSets for the test sources of the module's kind, test or jvmTest, and adds JUnit 5 with kotlin.test. On a multiplatform module it also registers the task test, which runs jvmTest.",
+              "vis": "convention id buildframework.test-sets",
+              "files": ["build-logic/src/main/kotlin/buildframework.test-sets.gradle.kts"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "nested",
+            "side": "server",
+            "vis": "pub",
+            "x": 280,
+            "y": 286,
+            "w": 220,
+            "h": 56,
+            "t": "nested-build-tests",
+            "s": ["one lock · two directories", "30-minute timeout"],
+            "d": {
+              "role": "Configures the tasks integrationTest, e2eTest and nonfunctionalTest of a module, whichever plugin registers them: the build's one lock, the TestKit home and the module's projects directory as system properties, and a timeout.",
+              "vis": "convention id buildframework.nested-build-tests",
+              "files": ["build-logic/src/main/kotlin/buildframework.nested-build-tests.gradle.kts"],
+              "threads": ["configuration", "testKitHomeLock"]
+            }
+          },
+          {
+            "id": "line",
+            "side": "server",
+            "vis": "pub",
+            "x": 520,
+            "y": 286,
+            "w": 200,
+            "h": 56,
+            "t": "markers-line",
+            "s": ["version = markersVersion", "before publication"],
+            "d": {
+              "role": "Puts a module on the markers' version line. It fails when the publication convention is already applied, because that one reads the version once.",
+              "vis": "convention id buildframework.markers-line",
+              "files": ["build-logic/src/main/kotlin/buildframework.markers-line.gradle.kts"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "publication",
+            "side": "server",
+            "vis": "pub",
+            "x": 740,
+            "y": 286,
+            "w": 220,
+            "h": 56,
+            "t": "publication",
+            "s": ["Maven Central, signed, with a POM", "and a test repository"],
+            "d": {
+              "role": "Publishes by the module's kind: a Gradle plugin, a version catalog or a multiplatform library; a module of none of these has no publication. Dokka makes the javadoc jar of the first and the last. An upload to Maven Central releases nothing, whatever Gradle property is set; publishAndReleaseToMavenCentral releases, once Central has validated the upload. It adds the file repository build/test-repo, which the tests resolve from.",
+              "vis": "convention id buildframework.publication",
+              "files": ["build-logic/src/main/kotlin/buildframework.publication.gradle.kts"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "setsExt",
+            "side": "client",
+            "vis": "int",
+            "x": 40,
+            "y": 406,
+            "w": 220,
+            "h": 50,
+            "t": "TestSet · TestSetsExtension",
+            "s": ["six sets, three start nested builds", "registers the set tasks"],
+            "d": {
+              "role": "TestSet names the six sets that run under Gradle, their task names and packages, and which start nested builds. The extension registers a set's task at once and lets the kind's test task select only the sets that start none.",
+              "vis": "enum and extension",
+              "files": [
+                "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestSet.kt",
+                "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestSetsExtension.kt"
+              ],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "lock",
+            "side": "client",
+            "vis": "int",
+            "x": 280,
+            "y": 406,
+            "w": 220,
+            "h": 50,
+            "t": "TestKitHomeLock",
+            "s": ["build service, one permit", "shared by every module"],
+            "d": {
+              "role": "The nested-build tasks share one TestKit home. Gradle runs tasks side by side, and several nested daemons would contend for that home, so each task takes this service and they run one after another.",
+              "vis": "build service testKitHomeLock",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestKitHomeLock.kt"],
+              "threads": ["testKitHomeLock"]
+            }
+          },
+          {
+            "id": "defaults",
+            "side": "client",
+            "vis": "int",
+            "x": 740,
+            "y": 406,
+            "w": 220,
+            "h": 50,
+            "t": "PublicationDefaults",
+            "s": ["POM · theme · root POM", "test repository · signing"],
+            "d": {
+              "role": "The organization's POM entries, the same for every publication: the repository's address, the inception year, the licence Apache-2.0 at the https address of its text with the distribution repo, the developer, and the SCM entries, whose connection reads over https without an account and whose developer connection writes over ssh. Then the Dokka theme with a warning failing it, the multiplatform root POM made to depend on the JVM artifact, the test repository and the decision whether a build signs: only one that publishes the module to the test repository alone leaves signing off.",
+              "vis": "functions",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/buildlogic/PublicationDefaults.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "constants",
+            "side": "client",
+            "vis": "int",
+            "x": 520,
+            "y": 406,
+            "w": 200,
+            "h": 50,
+            "t": "RepositoryBuild",
+            "s": ["floors · paths · names · timeout"],
+            "d": {
+              "role": "The constants the conventions share: the JDK 21 toolchain, the Java floors 17 and 11, the markers' Kotlin version, the paths under the root, the property names the test harness reads and the 30-minute timeout.",
+              "vis": "object",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/buildlogic/RepositoryBuild.kt"]
+            }
+          },
+          {
+            "id": "versions",
+            "side": "client",
+            "vis": "int",
+            "x": 40,
+            "y": 476,
+            "w": 340,
+            "h": 50,
+            "t": "GenerateBuildVersions · marker() · notation()",
+            "s": ["writes a plugin module's version constants", "a catalog entry's coordinates"],
+            "d": {
+              "role": "A plugin at work in a library's build has neither this repository's catalogs nor its properties, so its module generates BuildVersions, an internal object of string constants, from them. marker() and notation() turn a catalog entry into its coordinates.",
+              "vis": "task type and functions",
+              "files": [
+                "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/GenerateBuildVersions.kt",
+                "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/CatalogNotations.kt"
+              ],
+              "threads": ["task-worker"]
+            }
+          },
+          {
+            "id": "shared",
+            "side": "client",
+            "vis": "int",
+            "x": 400,
+            "y": 476,
+            "w": 320,
+            "h": 50,
+            "t": "VerifySharedSources",
+            "s": ["fails when the shared sources are not there"],
+            "d": {
+              "role": "Runs before a check module's compilation, so a wrong path cannot pass as a compilation with nothing to compile.",
+              "vis": "task type",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/buildlogic/VerifySharedSources.kt"],
+              "threads": ["task-worker"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "public-conventions", "mark": {"side": "server", "visibility": "public"}, "text": "public · conventions"},
+        {"id": "internal-helpers", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · helpers"},
+        {"id": "public-root-build-catalogs", "mark": {"side": "wire", "visibility": "public"}, "text": "public · root build and catalogs"},
+        {"id": "internal-root-build-catalogs", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · root build and catalogs"},
+        {"id": "standalone-outside-stack", "mark": {"shape": "standalone"}, "text": "standalone, outside the stack"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "root": "repo.rb.root",
+        "buildcat": "repo.rb.buildcat",
+        "plugin": "repo.rb.plugin",
+        "mpp": "repo.rb.mpp",
+        "kotlin": "repo.rb.kotlin",
+        "common": "repo.rb.common",
+        "sets": "repo.rb.sets",
+        "nested": "repo.rb.nested",
+        "line": "repo.rb.line",
+        "publication": "repo.rb.publication",
+        "setsExt": "repo.rb.setsExt",
+        "lock": "repo.rb.lock",
+        "defaults": "repo.rb.defaults",
+        "constants": "repo.rb.constants",
+        "versions": "repo.rb.versions",
+        "shared": "repo.rb.shared"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "The build starts no thread. Its code runs on Gradle's threads, and its tests in processes Gradle starts.",
+      "groups": [
+        {"id": "conventions", "title": "Conventions", "threads": ["configuration", "test-jvm"]},
+        {"id": "helpers", "title": "Helpers", "threads": ["task-worker", "testKitHomeLock"]}
+      ],
+      "threads": [
+        {
+          "name": "configuration",
+          "side": "server",
+          "kind": "Gradle's configuration thread",
+          "daemon": false,
+          "created": "by Gradle, for every build that has no stored configuration to reuse",
+          "runs": "settings.gradle.kts, the root script, and each module's script with the conventions it applies; the build stores the result in the configuration cache.",
+          "sends": ["the registered tasks, to Gradle's task graph"],
+          "note": "Whether a build signs is decided once, when the task graph is ready.",
+          "start": {"kind": "eager", "word": "eager"},
+          "short": "the root scripts and each module's conventions"
+        },
+        {
+          "name": "task-worker",
+          "side": "client",
+          "kind": "Gradle's task workers",
+          "daemon": false,
+          "created": "by Gradle, when a scheduled task has to run",
+          "runs": "GenerateBuildVersions.generate, whose result can come from the build cache, and VerifySharedSources.verify.",
+          "sends": ["BuildVersions.kt, to the module's compilation"],
+          "note": "",
+          "start": {"kind": "lazy", "word": "lazy"},
+          "short": "GenerateBuildVersions, VerifySharedSources",
+          "shown": "task worker"
+        },
+        {
+          "name": "testKitHomeLock",
+          "side": "client",
+          "kind": "build service",
+          "daemon": false,
+          "created": "registered by the first module that applies nested-build-tests; used only when one of its three tasks runs",
+          "runs": "nothing: it holds one permit, which a nested-build task keeps while it runs.",
+          "sends": [],
+          "note": "The processes of a nested build are the test harness's.",
+          "start": {"kind": "cond", "word": "if nested"},
+          "short": "one nested-build task at a time"
+        },
+        {
+          "name": "test-jvm",
+          "side": "server",
+          "kind": "process",
+          "daemon": false,
+          "created": "by each Test task of build-logic when it runs: gatingTest, componentTest, deterministicTest, test, integrationTest and nonfunctionalTest",
+          "runs": "that task's test classes on the JUnit Platform, in an environment with no ORG_GRADLE_PROJECT_ variable, so no signing key or credential reaches a test.",
+          "sends": [],
+          "note": "The marker BUILDFRAMEWORK_TEST_ENVIRONMENT tells the tests that the filter ran.",
+          "start": {"kind": "lazy", "word": "lazy"},
+          "short": "the conventions' own tests",
+          "shown": "test JVM"
+        }
+      ],
+      "legend": [
+        {"id": "conventions", "mark": {"thread": "server"}, "text": "conventions"},
+        {"id": "helpers", "mark": {"thread": "client"}, "text": "helpers"},
+        {"id": "root-build-catalogs", "mark": {"thread": "wire"}, "text": "root build and catalogs"},
+        {"id": "created-at-start-up", "mark": {"start": "eager", "word": "eager"}, "text": "created at start-up"},
+        {"id": "created-on-first-use", "mark": {"start": "lazy", "word": "lazy"}, "text": "created on first use"},
+        {"id": "only-under-condition", "mark": {"start": "cond", "word": "if …"}, "text": "only under a condition"},
+        {"id": "planned-not-built", "mark": {"start": "planned", "word": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "How a module is published",
+      "lede": "Pick what the module is and where the build publishes it.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "publish",
+          "label": "publication",
+          "kicker": "DECISION PATH",
+          "runsOn": "configuration",
+          "foot": "decided while the module is configured; signing when the task graph is ready",
+          "controls": [
+            {
+              "id": "kind",
+              "label": "The module is",
+              "def": "plugin",
+              "options": [["plugin", "a Gradle plugin"], ["catalog", "a version catalog"], ["mpp", "multiplatform"], ["jvm", "plain Kotlin/JVM"]]
+            },
+            {"id": "to", "label": "Published to", "def": "test", "options": [["test", "the test repository"], ["central", "Maven Central"]]},
+            {"id": "version", "label": "Version", "def": "snap", "options": [["snap", "-SNAPSHOT"], ["rel", "a release"]]},
+            {"id": "key", "label": "Signing key", "def": "no", "options": [["yes", "held"], ["no", "none"]]}
+          ],
+          "names": {"plugin": "a Gradle plugin module", "catalog": "a version catalog module", "mpp": "a multiplatform library", "jvm": "a plain Kotlin/JVM module"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["publication", "is applied"]},
+            "K": {"c": 1, "r": 0, "k": "d", "t": ["which kind", "of module?"]},
+            "P": {"c": 2, "r": 0, "k": "p", "t": ["plugin and marker,", "Dokka's javadoc jar"]},
+            "C": {"c": 2, "r": 1, "k": "p", "t": ["the .toml alone,", "no jar"]},
+            "M": {"c": 2, "r": 2, "k": "p", "t": ["Dokka javadoc jar,", "root POM → JVM"]},
+            "NONE": {"c": 2, "r": 3, "k": "t", "status": "neutral", "t": ["no publication"]},
+            "W": {"c": 3, "r": 0, "k": "d", "t": ["the test repository", "alone?"]},
+            "U": {"c": 4, "r": 1, "k": "t", "lvl": "UNSIGNED", "status": "good", "t": ["written to", "build/test-repo"]},
+            "S": {"c": 4, "r": 0, "k": "d", "t": ["signing key", "held?"]},
+            "OK": {"c": 5, "r": 0, "k": "t", "lvl": "SIGNED", "status": "good", "t": ["uploaded,", "signed"]},
+            "V": {"c": 5, "r": 1, "k": "d", "t": ["-SNAPSHOT", "version?"]},
+            "SN": {"c": 6, "r": 1, "k": "t", "lvl": "UNSIGNED", "status": "warning", "t": ["uploaded", "unsigned"]},
+            "F": {"c": 6, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["no key for", "a release"]}
+          },
+          "edges": [
+            ["IN", "K"],
+            ["K", "P", "plugin"],
+            ["K", "C", "catalog"],
+            ["K", "M", "multi"],
+            ["K", "NONE", "other"],
+            ["P", "W"],
+            ["C", "W"],
+            ["M", "W"],
+            ["W", "U", "yes"],
+            ["W", "S", "no"],
+            ["S", "OK", "yes"],
+            ["S", "V", "no"],
+            ["V", "SN", "yes"],
+            ["V", "F", "no"]
+          ],
+          "paths": [
+            {
+              "id": "plugin-test",
+              "when": {"kind": "plugin", "to": "test"},
+              "path": ["IN", "K", "P", "W", "U"],
+              "outcome": "Written to the module's own file repository, emptied first, and left unsigned whatever key the machine holds.",
+              "irrelevant": ["version", "key"]
+            },
+            {
+              "id": "plugin-central-yes",
+              "when": {"kind": "plugin", "to": "central", "key": "yes"},
+              "path": ["IN", "K", "P", "W", "S", "OK"],
+              "outcome": "Uploaded with every file signed. The upload alone releases nothing: publishAndReleaseToMavenCentral does.",
+              "irrelevant": ["version"]
+            },
+            {
+              "id": "plugin-central-snap-no",
+              "when": {"kind": "plugin", "to": "central", "version": "snap", "key": "no"},
+              "path": ["IN", "K", "P", "W", "S", "V", "SN"],
+              "outcome": "A snapshot needs no signature, so it is uploaded without one.",
+              "irrelevant": []
+            },
+            {
+              "id": "plugin-central-rel-no",
+              "when": {"kind": "plugin", "to": "central", "version": "rel", "key": "no"},
+              "path": ["IN", "K", "P", "W", "S", "V", "F"],
+              "outcome": "A release version requires a signature: the build fails without a key.",
+              "irrelevant": []
+            },
+            {
+              "id": "catalog-test",
+              "when": {"kind": "catalog", "to": "test"},
+              "path": ["IN", "K", "C", "W", "U"],
+              "outcome": "Written to the module's own file repository, emptied first, and left unsigned whatever key the machine holds.",
+              "irrelevant": ["version", "key"]
+            },
+            {
+              "id": "catalog-central-yes",
+              "when": {"kind": "catalog", "to": "central", "key": "yes"},
+              "path": ["IN", "K", "C", "W", "S", "OK"],
+              "outcome": "Uploaded with every file signed. The upload alone releases nothing: publishAndReleaseToMavenCentral does.",
+              "irrelevant": ["version"]
+            },
+            {
+              "id": "catalog-central-snap-no",
+              "when": {"kind": "catalog", "to": "central", "version": "snap", "key": "no"},
+              "path": ["IN", "K", "C", "W", "S", "V", "SN"],
+              "outcome": "A snapshot needs no signature, so it is uploaded without one.",
+              "irrelevant": []
+            },
+            {
+              "id": "catalog-central-rel-no",
+              "when": {"kind": "catalog", "to": "central", "version": "rel", "key": "no"},
+              "path": ["IN", "K", "C", "W", "S", "V", "F"],
+              "outcome": "A release version requires a signature: the build fails without a key.",
+              "irrelevant": []
+            },
+            {
+              "id": "mpp-test",
+              "when": {"kind": "mpp", "to": "test"},
+              "path": ["IN", "K", "M", "W", "U"],
+              "outcome": "Written to the module's own file repository, emptied first, and left unsigned whatever key the machine holds.",
+              "irrelevant": ["version", "key"]
+            },
+            {
+              "id": "mpp-central-yes",
+              "when": {"kind": "mpp", "to": "central", "key": "yes"},
+              "path": ["IN", "K", "M", "W", "S", "OK"],
+              "outcome": "Uploaded with every file signed. The upload alone releases nothing: publishAndReleaseToMavenCentral does.",
+              "irrelevant": ["version"]
+            },
+            {
+              "id": "mpp-central-snap-no",
+              "when": {"kind": "mpp", "to": "central", "version": "snap", "key": "no"},
+              "path": ["IN", "K", "M", "W", "S", "V", "SN"],
+              "outcome": "A snapshot needs no signature, so it is uploaded without one.",
+              "irrelevant": []
+            },
+            {
+              "id": "mpp-central-rel-no",
+              "when": {"kind": "mpp", "to": "central", "version": "rel", "key": "no"},
+              "path": ["IN", "K", "M", "W", "S", "V", "F"],
+              "outcome": "A release version requires a signature: the build fails without a key.",
+              "irrelevant": []
+            },
+            {
+              "id": "jvm",
+              "when": {"kind": "jvm"},
+              "path": ["IN", "K", "NONE"],
+              "outcome": "The convention knows no publication for a module of this kind, so none is made.",
+              "irrelevant": ["to", "version", "key"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "A module declares its test sets",
+      "lede": "From the first applied convention to the set's task: step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "module-script", "n": "module script", "side": "consumer"},
+          {"id": "plugin-module", "n": "plugin-module", "side": "server"},
+          {"id": "test-sets", "n": "test-sets", "side": "server"},
+          {"id": "testsets", "n": "testSets", "side": "client"},
+          {"id": "nested-build-tests", "n": "nested-build-tests", "side": "server"},
+          {"id": "testkithomelock", "n": "testKitHomeLock", "side": "client"}
+        ],
+        "steps": [
+          {
+            "id": "apply-kind",
+            "from": "module-script",
+            "to": "plugin-module",
+            "label": "apply the kind",
+            "n": "plugins { id(\"buildframework.plugin-module\") }: the kind brings the Kotlin and Java plugins, and with them the source set test."
+          },
+          {
+            "id": "apply-test-sets",
+            "from": "module-script",
+            "to": "test-sets",
+            "label": "apply test-sets",
+            "n": "The convention creates the extension testSets and gives it the test source set of the kind, with the JUnit dependencies from the generated BuildVersions."
+          },
+          {
+            "id": "apply-nested-build-tests",
+            "from": "module-script",
+            "to": "nested-build-tests",
+            "label": "apply nested-build-tests",
+            "n": "Registers the build's one lock, or takes the one another module registered, and configures the three task names whether or not they exist yet."
+          },
+          {
+            "id": "declare-gating-integration",
+            "from": "module-script",
+            "to": "testsets",
+            "label": "declare(GATING, INTEGRATION)",
+            "n": "A set declared twice, or a module without test sources, fails here and registers nothing."
+          },
+          {
+            "id": "register-gatingtest-integrationtest",
+            "from": "testsets",
+            "to": "testsets",
+            "label": "register gatingTest and integrationTest",
+            "self": true,
+            "n": "One Test task for each set, over the package com.spartanlabs.testing.<set>; it fails when no test matches. Set tasks are not on check."
+          },
+          {
+            "id": "test-selects-gating-only",
+            "from": "testsets",
+            "to": "plugin-module",
+            "label": "test selects gating only",
+            "n": "The kind's own test task, which check runs, selects the declared sets that start no nested build."
+          },
+          {
+            "id": "lock-paths-timeout",
+            "from": "nested-build-tests",
+            "to": "testsets",
+            "label": "lock, paths, timeout",
+            "n": "integrationTest gets the lock, two system properties for the test harness and a 30-minute timeout."
+          },
+          {
+            "id": "integrationtest-takes-permit",
+            "from": "module-script",
+            "to": "testkithomelock",
+            "label": "integrationTest takes the permit",
+            "n": "When the task runs, Gradle holds it back until no nested-build task of any module runs."
+          },
+          {
+            "id": "permit-back-when-it-ends",
+            "from": "testkithomelock",
+            "to": "module-script",
+            "label": "permit back when it ends",
+            "ret": true,
+            "n": "The next module's nested-build task may start."
+          }
+        ],
+        "phases": [
+          {"id": "apply", "label": "APPLY", "from": "apply-kind", "to": "apply-nested-build-tests"},
+          {"id": "declare", "label": "DECLARE", "from": "declare-gating-integration", "to": "lock-paths-timeout"},
+          {"id": "run", "label": "RUN", "from": "integrationtest-takes-permit", "to": "permit-back-when-it-ends"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "The order a module applies its conventions in, what a build does at the graph, and the rules the conventions enforce.",
+      "cards": [
+        {
+          "id": "order-in-module-s-script",
+          "title": "Order in a module's script",
+          "sub": "later conventions read what earlier ones set",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "markers-line-on-markers-module", "text": "markers-line, on a markers module"},
+                {"id": "kind-plugin-module-multiplatform-library", "text": "the kind: plugin-module, multiplatform-library or kotlin-jvm"},
+                {"id": "test-sets", "text": "test-sets"},
+                {"id": "nested-build-tests", "text": "nested-build-tests"},
+                {"id": "publication", "text": "publication"}
+              ]
+            },
+            {
+              "id": "two-orders-are-enforced-markers",
+              "kind": "note",
+              "text": "**Two orders are enforced.** `markers-line` after `publication` fails, because the publication reads the version once; `testSets { declare(…) }` before a kind is applied fails, because there are no test sources."
+            }
+          ]
+        },
+        {
+          "id": "what-each-kind-compiles-for",
+          "title": "What each kind compiles for",
+          "phase": "start",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [
+                {"id": "kind", "text": "Kind"},
+                {"id": "kotlin", "text": "Kotlin"},
+                {"id": "java", "text": "Java"},
+                {"id": "checked-on-check", "text": "Checked on `check`"}
+              ],
+              "rows": [
+                {"id": "plugin-module", "cells": ["plugin-module", "language and API 2.4", "17", "explicit API, API dump, detekt per compilation"]},
+                {
+                  "id": "multiplatform-library",
+                  "cells": ["multiplatform-library", "language and API 2.3", "11", "explicit API, API dump, detekt per JVM compilation"]
+                },
+                {"id": "kotlin-jvm", "cells": ["kotlin-jvm", "the Kotlin plugin's own", "21, the toolchain's", "the module's tests"]},
+                {"id": "common-check", "cells": ["common-check", "language and API 2.3", "none: JavaScript", "the shared sources compile"]}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules-while-it-runs",
+          "title": "Rules while it runs",
+          "phase": "run",
+          "body": [
+            {
+              "id": "one-nested-build-task-at",
+              "kind": "note",
+              "text": "**One nested-build task at a time.** `integrationTest`, `e2eTest` and `nonfunctionalTest` of every module take the one permit of `testKitHomeLock`, and each ends after 30 minutes. `build-logic`'s own two sets start no nested build and take no permit."
+            },
+            {
+              "id": "one-repository-root-build-resolves",
+              "kind": "note",
+              "text": "**One repository.** The root build resolves from Maven Central alone, and a repository a project declares fails the build."
+            },
+            {"id": "no-toolchain-is-downloaded-jdk", "kind": "note", "text": "**No toolchain is downloaded.** A JDK 21 must be on the machine."},
+            {
+              "id": "failing-repository-is-asked-again",
+              "kind": "note",
+              "text": "**A failing repository is asked again**, 5 tries that wait 2, 4, 8 and 16 seconds."
+            }
+          ]
+        },
+        {
+          "id": "what-publication-leaves",
+          "title": "What a publication leaves",
+          "phase": "stop",
+          "body": [
+            {
+              "id": "test-repository-starts-empty-deletetestrepository",
+              "kind": "note",
+              "text": "**The test repository starts empty.** `deleteTestRepository` runs before each publication to `build/test-repo`, so no earlier snapshot stays beside the new one."
+            },
+            {
+              "id": "test-publication-is-unsigned-signing",
+              "kind": "note",
+              "text": "**A test publication is unsigned.** The signing tasks are skipped in a build that publishes the module only there; any other destination signs all of its publications."
+            },
+            {
+              "id": "upload-is-not-release-publishtomavencentral",
+              "kind": "note",
+              "text": "**An upload is not a release.** `publishToMavenCentral` releases nothing, whatever Gradle property is set. `publishAndReleaseToMavenCentral` releases, once Maven Central has validated the upload, and waits up to an hour for that: `SONATYPE_CLOSE_TIMEOUT_SECONDS` in `gradle.properties`."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"},
+        {"id": "stop-teardown", "mark": {"phase": "stop"}, "text": "stop · teardown"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "every-failure-is-gradle-build", "text": "Every failure is a Gradle build failure; nothing returns a `Result`."},
+            {
+              "id": "at-configuration-set-declared-twice",
+              "text": "At configuration: a set declared twice, or before the module has test sources (`InvalidUserDataException`); `markers-line` after `publication`, or with no `markersVersion`; a check module whose name does not end in `-commoncheck`."
+            },
+            {
+              "id": "at-execution-verifysharedsources-on-directory",
+              "text": "At execution: `VerifySharedSources` on a directory with no Kotlin file; a declared set with no matching test."
+            },
+            {
+              "id": "retried-inside-only-requests-to",
+              "text": "Retried inside: only requests to a repository that answers with a server error, a timeout or \"too many requests\"."
+            },
+            {
+              "id": "known-gap-build-that-releases",
+              "text": "{gap|Known gap: a build that releases one module to Maven Central releases every module it uploads; nothing refuses such a build.}"
+            },
+            {
+              "id": "known-gap-wait-for-maven",
+              "text": "{gap|Known gap: the wait for Maven Central's validation ends after an hour. The build then fails, and the version is still published if it passes.}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "eight-convention-ids-applied-by", "text": "The eight convention ids, applied by the repository's modules {badge|no tier: unpublished}"},
+            {
+              "id": "testsets-declare-one-extension-module",
+              "text": "`testSets { declare(…) }`, the one extension a module configures {badge|no tier: unpublished}"
+            },
+            {"id": "no-open-class-or-interface", "text": "No open class or interface is offered to a consumer outside the repository."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "31 classes",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"id": "component", "name": "component", "count": 13, "text": "13"},
+            {"id": "gating", "name": "gating", "count": 10, "text": "10"},
+            {"id": "deterministic", "name": "deterministic", "count": 5, "text": "5"},
+            {"id": "nonfunctional", "name": "nonfunctional", "count": 2, "text": "2"},
+            {"id": "integration", "name": "integration", "count": 1, "text": "1"}
+          ]
+        },
+        {
+          "id": "packages-com-spartanlabs-testing-set",
+          "kind": "text",
+          "text": "Packages `com.spartanlabs.testing.<set>.buildlogic`; the root `check` runs the component, gating and deterministic sets, and the root `integrationTest` and `nonfunctionalTest` the other two. Six of the classes check the project site. A component test holds that no Gradle property makes an upload a release. How the conventions behave in a real build is tested in the test harness. Report: `build/reports/tests/index.html` of `build-logic`."
+        },
+        {
+          "id": "known-gap-no-test-compares",
+          "kind": "text",
+          "text": "{gap|Known gap: no test compares the organization's entries in a plugin marker's POM. Those of the catalog, a plugin's own artifact and a multiplatform library are compared one by one.}"
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "unpublished-unversioned-convention-may-change",
+              "text": "Unpublished and unversioned: a convention may change with any commit, together with the modules that apply it."
+            },
+            {
+              "id": "checked-gating-set-compares-catalogs",
+              "text": "Checked: the gating set compares the catalogs, the root files, the convention ids and the workflows with what the conventions expect, and follows the project site's links. It also holds the README's coordinates and the two changelogs to the versions in `gradle.properties`."
+            },
+            {
+              "id": "it-sets-two-version-lines",
+              "text": "It sets two version lines, both at `1.0.0`, neither released yet: `version` for the framework, `markersVersion` for the markers."
+            },
+            {"id": "runs-on-gradle-9-7", "text": "Runs on Gradle 9.7.1 with the configuration cache on."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "conventions-run-on-gradle-s",
+              "text": "Conventions run on Gradle's configuration thread of their project; `TestSetsExtension` is confined to it."
+            },
+            {
+              "id": "testkithomelock-is-one-service-for",
+              "text": "`testKitHomeLock` is one service for the whole build, registered by whichever module comes first."
+            },
+            {
+              "id": "not-yet-documented-whether-conventions",
+              "text": "{gap|Not yet documented: whether the conventions support Gradle's isolated projects as a whole; single places avoid reading another project.}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "nothing-to-close-gradle-owns", "text": "Nothing to close: Gradle owns every task and service."},
+            {"id": "build-testkit-home-at-root", "text": "`build/testkit/home` at the root and `build/testkit/projects` in each module stay until `clean`."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "nothing-no-artifact-is-published", "text": "Nothing: no artifact is published, and the build sets no group, so no consumer can resolve it."},
+            {"id": "used-only-inside-this-repository", "text": "Used only inside this repository, by its eight modules."}
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-23",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 11,
+                "total": 12,
+                "units": [
+                  {"name": "The repository's own build", "state": "done"},
+                  {"name": "The TestKit harness", "state": "done"},
+                  {"name": "Continuous integration", "state": "done"},
+                  {"name": "The base plugin", "state": "done"},
+                  {"name": "The JVM library plugin", "state": "done"},
+                  {"name": "The publishing plugin: publication and API documentation", "state": "done"},
+                  {"name": "The published-output checks", "state": "done"},
+                  {"name": "The published version catalog", "state": "done"},
+                  {"name": "The markers module", "state": "done"},
+                  {"name": "The acceptance tests", "state": "done"},
+                  {"name": "The project site", "state": "done"},
+                  {"name": "The first release", "state": "current"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartanlabsbuildframework-3",
+                      "issue": 3,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The repository's own build",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-4",
+                      "issue": 4,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The TestKit harness",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-5",
+                      "issue": 5,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "Continuous integration",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-6",
+                      "issue": 6,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The base plugin",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-7",
+                      "issue": 7,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The JVM library plugin",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The publishing plugin: publication and API documentation",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-10",
+                      "issue": 10,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The published version catalog",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-11",
+                      "issue": 11,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The markers module",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-12",
+                      "issue": 12,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The acceptance tests",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-13",
+                      "issue": 13,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The project site",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-14",
+                      "issue": 14,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The first release",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {"id": "1-more-its-issues-touch", "kind": "text", "text": "1 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "5 open · 2026-12-23",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-39",
+              "issue": 39,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "The publication convention's Kotlin/JVM branch does not name its Javadoc jar",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-56",
+              "issue": 56,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "The publication convention gives a Gradle plugin module without Kotlin a javadoc jar of a Dokka task it never registers",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-57",
+              "issue": 57,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "The framework's own build does not refuse a release of one module beside an upload of another",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-60",
+              "issue": 60,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-61",
+              "issue": 61,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "contributing-how-module-is-added",
+              "text": "[CONTRIBUTING](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/CONTRIBUTING.md) — how a module is added, tested and published here"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {
+              "id": "plans-that-shaped-system-1",
+              "text": "Plans that shaped the system: [#1](issue:1) — [its architecture](file:docs/plans/1-jvm-build-framework/architecture.md)"
+            },
+            {
+              "id": "3-repository-s-own-build",
+              "text": "[#3](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/3) [The repository's own build](board:3) — the issue board that built the conventions, the catalogs' reading and the root scripts; [as built](file:docs/plans/1-jvm-build-framework/3-repository-build/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/3-repository-build/consequences.md)"
+            },
+            {
+              "id": "42-ci-s-api-docs",
+              "text": "[#42](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/42) [CI's API docs job fails to resolve the Dokka 2.3.1 plugin from Maven Central](board:42) — the issue board that widened the retries of a failing repository; [as built](file:docs/plans/42-ci-api-docs-dokka-plugin-resolution/final-implementation.md), [its consequences and known gaps](file:docs/plans/42-ci-api-docs-dokka-plugin-resolution/consequences.md)"
+            },
+            {
+              "id": "11-markers-module-issue-board",
+              "text": "[#11](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/11) [The markers module](board:11) — the issue board that added the multiplatform-library, markers-line and common-check conventions and left test publications unsigned; [as built](file:docs/plans/1-jvm-build-framework/11-markers/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/11-markers/consequences.md)"
+            },
+            {
+              "id": "12-acceptance-tests-issue-board",
+              "text": "[#12](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12) [The acceptance tests](board:12) — the issue board that added the module acceptance-tests to the build; [as built](file:docs/plans/1-jvm-build-framework/12-acceptance-tests/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/12-acceptance-tests/consequences.md)"
+            },
+            {
+              "id": "13-project-site-issue-board",
+              "text": "[#13](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/13) [The project site](board:13) — the issue board that added two test sets to build-logic, the project site's checks among them; [as built](file:docs/plans/1-jvm-build-framework/13-project-site/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/13-project-site/consequences.md)"
+            },
+            {
+              "id": "33-framework-s-own-poms",
+              "text": "[#33](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/33) [The framework's own POMs state a git:// address that GitHub no longer serves](board:33) — the issue board that put the licence and the SCM connection of the repository's own POMs in their present forms; [as built](file:docs/plans/1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/final-implementation.md), [the known gap it leaves](file:docs/plans/1-jvm-build-framework/3-repository-build/consequences.md#8-known-gaps)"
+            },
+            {
+              "id": "36-framework-s-own-publication",
+              "text": "[#36](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/36) [The framework's own publication can release on upload through a Gradle property](board:36) — the issue board that stopped Gradle properties making an upload a release, or a release skip Maven Central's validation; [as built](file:docs/plans/1-jvm-build-framework/3-repository-build/36-publication-auto-release/final-implementation.md), [the known gaps it leaves](file:docs/plans/1-jvm-build-framework/3-repository-build/consequences.md#8-known-gaps)"
+            },
+            {
+              "id": "14-first-release-issue-board",
+              "text": "[#14](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14) [The first release](board:14) — the issue board that took both version lines to `1.0.0`, set the wait of a release and corrected the API reference's dark header, [#60](issue:60) and [#61](issue:61); [as built](file:docs/plans/1-jvm-build-framework/14-first-release/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/14-first-release/consequences.md)"
+            },
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
+    "source": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-jvm-build-framework",
+      "3": "at:docs/plans/1-jvm-build-framework/3-repository-build",
+      "4": "at:docs/plans/1-jvm-build-framework/4-test-harness",
+      "5": "at:docs/plans/1-jvm-build-framework/5-ci",
+      "6": "at:docs/plans/1-jvm-build-framework/6-base-plugin",
+      "7": "at:docs/plans/1-jvm-build-framework/7-jvm-library-plugin",
+      "8": "at:docs/plans/1-jvm-build-framework/8-publishing-plugin",
+      "10": "at:docs/plans/1-jvm-build-framework/10-published-version-catalog",
+      "11": "at:docs/plans/1-jvm-build-framework/11-markers",
+      "12": "at:docs/plans/1-jvm-build-framework/12-acceptance-tests",
+      "13": "at:docs/plans/1-jvm-build-framework/13-project-site",
+      "14": "at:docs/plans/1-jvm-build-framework/14-first-release",
+      "33": "at:docs/plans/1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence",
+      "36": "at:docs/plans/1-jvm-build-framework/3-repository-build/36-publication-auto-release",
+      "42": "at:docs/plans/42-ci-api-docs-dokka-plugin-resolution"
+    }
+  }
+}
