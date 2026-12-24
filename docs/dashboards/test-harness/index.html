@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="template" content="templates/state/system.html">
-<title>Test harness · SpartanLabsBuildFramework</title>
+<title>State board</title>
 <script>/* the theme switch's choice (GUIDANCE.md §1, Themes) and the inspector switch's (§6, "The inspector switch"), applied before the first paint; none chosen: the system setting, the inspector shown */try{var t=localStorage.getItem("dashboards-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("dashboards-inspector")==="hidden")document.documentElement.dataset.inspector="hidden"}catch(e){}</script>
 <style>
 /* Layout: header band → KPI strip → tabbed stage with a sticky side inspector → guarantee cards → Context cards → provenance footer.
@@ -689,53 +689,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 </head>
 <body>
 <div class="page">
-<header>
-  <div class="crumbs"><a href="../index.html">SpartanLabsBuildFramework</a> › test-harness</div>
-  <h1>Test harness</h1>
-  <p class="function">Lets a test describe a sample build, run it as a nested build and read what it produced, so this repository's plugins and conventions are tested in real builds.</p>
-  <div class="chips">
-    <span class="chip" id="chip-version" hidden></span>
-    <span class="chip"><span class="ck">platform</span> <b>Kotlin/JVM · Java 17</b></span>
-    <span class="chip"><span class="ck">runs on</span> <b>Gradle TestKit, the outer build's Gradle</b></span>
-    <span class="chip"><span class="ck">module</span> <b>test-harness</b></span>
-    <span class="chip"><span class="ck">published</span> <b>never</b></span>
-    <span class="chip"><span class="ck">visibility</span> <b>internal · repo</b></span>
-    <span class="chip" id="chip-asis" hidden></span>
-    <span class="chip" id="chip-written" hidden></span>
-    <span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>
-  </div>
-</header>
+<template data-content="header"></template>
+<template data-content="figures"></template>
 
-<section class="kpis" aria-label="Key figures">
-  <div class="kpi-tile"><div class="l">Source</div><div class="v">18 files</div><div class="s">2,166 lines · one package</div></div>
-  <div class="kpi-tile"><div class="l">Types</div><div class="v">13 public</div><div class="s">1 internal</div></div>
-  <div class="kpi-tile"><div class="l">Threads</div><div class="v">none of its own</div><div class="s">it blocks the test's thread and starts build processes</div></div>
-  <div class="kpi-tile"><div class="l">Readers</div><div class="v">6</div><div class="s">catalogs, jars, metadata, POMs, resolution, test reports</div></div>
-  <div class="kpi-tile"><div class="l">Tests</div><div class="v">47 classes</div><div class="s">across 5 test sets</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">6</div><div class="s">6 untyped</div></div>
-</section>
-
-<div class="tabs" role="tablist" aria-label="Views">
-  <button class="tab" role="tab" id="t-structure" aria-controls="p-structure" aria-selected="true">Structure</button>
-  <button class="tab model" role="tab" id="t-c4" aria-controls="p-c4" aria-selected="false">C4 model</button>
-  <button class="tab" role="tab" id="t-threads" aria-controls="p-threads" aria-selected="false">Threads</button>
-  <button class="tab" role="tab" id="t-datagrams" aria-controls="p-datagrams" aria-selected="false">Decision path</button>
-  <button class="tab" role="tab" id="t-reliable" aria-controls="p-reliable" aria-selected="false">Sequence</button>
-  <button class="tab" role="tab" id="t-lifecycles" aria-controls="p-lifecycles" aria-selected="false">Lifecycles</button>
-</div>
+<div class="tabs" role="tablist" aria-label="Views"><template data-content="tabs"></template></div>
 
 <div class="stage">
 <div>
   <section class="view" role="tabpanel" id="p-structure" aria-labelledby="t-structure">
-    <h2>Component map</h2>
-    <p class="lede">Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.</p>
-    <svg id="svg-structure" viewBox="0 0 1000 612" role="img" aria-label="Component map of test-harness"></svg>
-    <div class="legend"><span><i class="pub srv"></i>public · describe a build</span><span><i class="srv"></i>internal · describe a build</span><span><i class="pub cli"></i>public · run it</span><span><i class="pub wir"></i>public · read what it made</span><span><i class="wir"></i>internal · read what it made</span><span><i class="std"></i>standalone, outside the stack</span><span><i class="pln"></i>planned, not built</span></div>
+    <template data-content="structure-head"></template>
+    <template data-content="structure-map"></template>
+    <template data-content="structure-legend"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-c4" aria-labelledby="t-c4" hidden>
     <h2>C4 model <small style="font:11px var(--mono);color:var(--muted);font-weight:400">rendered from workspace.dsl at load</small></h2>
-    <p class="lede">Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.</p>
+    <template data-content="c4-lede"></template>
     <div class="c4wrap">
       <nav class="ladder" id="c4-ladder" aria-label="C4 levels"></nav>
       <div class="c4main">
@@ -748,82 +717,41 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   </section>
 
   <section class="view" role="tabpanel" id="p-threads" aria-labelledby="t-threads" hidden>
-    <h2>Thread inventory</h2>
-    <p class="lede">The harness starts no thread. A nested build runs in processes of its own while the test's thread waits.</p>
-    <div class="threads">
-      <div class="tside"><h3>In the test's process</h3>
-        <div class="thread server" data-t="test-thread" tabindex="0" role="button"><span class="n">test thread</span><span class="pill eager">eager</span><span class="r">writing, waiting, reading</span></div>
-      </div>
-      <div class="tside"><h3>Processes it starts</h3>
-        <div class="thread client" data-t="nested-daemon" tabindex="0" role="button"><span class="n">nested daemon</span><span class="pill lazy">lazy</span><span class="r">the sample's build, on the outer Gradle</span></div>
-        <div class="thread client" data-t="sample-jvms" tabindex="0" role="button"><span class="n">sample's JVMs</span><span class="pill cond">if it tests</span><span class="r">the sample's own test tasks</span></div>
-      </div>
-    </div>
-    <div class="legend"><span><i class="bs"></i>describe a build</span><span><i class="bc"></i>run it</span><span><i class="bw"></i>read what it made</span><span><span class="pill eager">eager</span>created at start-up</span><span><span class="pill lazy">lazy</span>created on first use</span><span><span class="pill cond">if …</span>only under a condition</span><span><span class="pill planned">planned</span>planned, not built</span><span><i class="dot"></i>does the work (table below)</span></div>
-    <h2 style="margin-top:16px">Who does what</h2>
-    <p class="lede">Which of them does each kind of work.</p>
-    <div class="scroll"><table class="matrix">
-      <thead><tr><th>Work</th><th>test thread</th><th>nested daemon</th><th>sample's JVMs</th></tr></thead>
-      <tbody>
-        <tr><td>Write the sample's files</td><td><span class="dot"></span></td><td></td><td></td></tr>
-        <tr><td>Configure and build the sample</td><td></td><td><span class="dot"></span></td><td></td></tr>
-        <tr><td>Run the sample's tests</td><td></td><td></td><td><span class="dot"></span></td></tr>
-        <tr><td>Download what the sample resolves</td><td></td><td><span class="dot"></span></td><td></td></tr>
-        <tr><td>Read jars, POMs, metadata and reports</td><td><span class="dot"></span></td><td></td><td></td></tr>
-        <tr><td>Delete the workspace</td><td><span class="dot"></span></td><td></td><td></td></tr>
-      </tbody>
-    </table></div>
+    <template data-content="threads-head"></template>
+    <template data-content="threads-groups"></template>
+    <template data-content="threads-legend"></template>
+    <template data-content="threads-after"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-datagrams" aria-labelledby="t-datagrams" hidden>
-    <h2>Which tool a test needs</h2>
-    <p class="lede">Pick what the test has to see and where the plugin under test comes from.</p>
+    <template data-content="datagrams-head"></template>
     <div class="ctl" id="flow-ctl"></div>
     <p class="outcome" id="outcome"></p>
-    <svg id="svg-flow" viewBox="0 0 980 580" role="img" aria-label="Decision path"></svg>
+    <template data-content="datagrams-path"></template>
     <!-- generated from the flow on screen: its shapes, the status its ends take (each status colour with its glyph and its level's word), lit and faded, planned -->
     <div class="legend" id="flow-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-reliable" aria-labelledby="t-reliable" hidden>
-    <h2>One nested build</h2>
-    <p class="lede">From the sample to the test's assertions: step through it, or click any message.</p>
+    <template data-content="reliable-head"></template>
     <div class="ctl">
       <button class="btn" id="seq-prev">‹ prev</button>
       <button class="btn" id="seq-next">next ›</button>
       <button class="btn" id="seq-play" aria-pressed="false">play</button>
       <span id="seq-pos" style="font:12px var(--mono);color:var(--muted)"></span>
     </div>
-    <svg id="svg-seq" viewBox="0 0 1000 600" role="img" aria-label="Sequence diagram"></svg>
+    <template data-content="reliable-steps"></template>
     <!-- generated: the lifeline owners present (their side's hue, as on Structure and Threads), the line encodings, planned -->
     <div class="legend" id="seq-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-lifecycles" aria-labelledby="t-lifecycles" hidden>
-    <h2>Lifecycles and invariants</h2>
-    <p class="lede">The life of a workspace, what a nested build is given and kept from, and the rules a test follows.</p>
-    <div class="lgrid">
-      <div class="card ph1"><h3>A workspace's life <small>one for each test class</small></h3>
-        <ol class="steps"><li>create, before the class's tests</li><li>write the sample</li><li>run its builds</li><li>read their output</li><li>close, after the class's tests</li></ol>
-        <div class="callout">Its directory is <code>p-&lt;label&gt;-&lt;eight characters&gt;</code> under the module's <code>build/testkit/projects</code>. A name already in use is a failure, never a shared directory.</div></div>
-      <div class="card ph2"><h3>What a nested build gets</h3>
-        <table class="tbl"><thead><tr><th>Part</th><th>Value</th></tr></thead><tbody>
-          <tr><td>Gradle</td><td>the outer build's; no other is downloaded</td></tr>
-          <tr><td>JDK</td><td>the test process's own</td></tr>
-          <tr><td>Gradle home</td><td>one for the whole outer build, <code>build/testkit/home</code></td></tr>
-          <tr><td>Environment</td><td>the test's, without every <code>ORG_GRADLE_PROJECT_</code> variable</td></tr>
-          <tr><td>Time limit</td><td>the calling task's 30 minutes; the harness has none</td></tr>
-        </tbody></table></div>
-      <div class="card ph2"><h3>Rules</h3>
-        <div class="callout"><b>Files are the evidence, not the build's printed lines.</b> The readers read jars, metadata, POMs, reports and test results from disk.</div>
-        <div class="callout"><b>Nested builds run one at a time</b> over all modules, by the repository build's lock; the harness itself does not guard it.</div>
-        <div class="callout"><b>A key is never on a command line or in a log.</b> It is written only into the sample's <code>gradle.properties</code>.</div></div>
-      <div class="card ph3"><h3>Closing a workspace</h3>
-        <div class="callout"><b>Best effort, and it never throws.</b> A file a daemon still holds, on Windows, stays, with a warning in the log; <code>clean</code> removes it.</div>
-        <div class="callout"><b>Links are deleted, never followed</b>, so nothing outside the workspace is touched.</div></div>
-    </div>
-    <div class="legend"><span><i class="ph1"></i>start · creation</span><span><i class="ph2"></i>run · steady state and its rules</span><span><i class="ph3"></i>stop · teardown</span><span><i class="pln"></i>planned, not built</span></div>
+    <template data-content="lifecycles-head"></template>
+    <template data-content="lifecycles-cards"></template>
+    <template data-content="lifecycles-legend"></template>
   </section>
+
+<template data-content="own-tabs"></template>
 </div>
 
 <aside class="inspector" id="inspector" aria-live="polite">
@@ -834,73 +762,1141 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 
 <section class="guarantees" aria-label="Guarantees">
   <h2>Guarantees</h2>
-  <div class="guarantee-cards">
-    <div class="guarantee-card"><h3>Failure model</h3>
-      <ul><li>Creating or writing a workspace, and every reader, returns <code>kotlin.Result</code>.</li><li>Thrown: a wrong argument (<code>IllegalArgumentException</code>), and TestKit's own error when a build does not end as expected; its message holds the whole output.</li><li>Closing a workspace never throws: it logs a warning.</li><li>Nothing is retried.</li></ul></div>
-    <div class="guarantee-card"><h3>Extension points</h3>
-      <ul><li><code>PluginSource</code> is sealed: the two ways to serve the plugins are all there are <span class="badge">no tier: unpublished</span></li><li><code>NestedBuild.runner</code> hands out TestKit's own runner, for what the harness does not set <span class="badge">no tier: unpublished</span></li></ul></div>
-    <div class="guarantee-card"><h3>Test sets <small>47 classes</small></h3>
-      <div class="bars" role="table" aria-label="Test classes per test set">
-        <span class="lbl">component</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">14</span>
-        <span class="lbl">deterministic</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">14</span>
-        <span class="lbl">nonfunctional</span><span class="trk"><span class="fil" style="width:71%"></span></span><span class="val">10</span>
-        <span class="lbl">integration</span><span class="trk"><span class="fil" style="width:43%"></span></span><span class="val">6</span>
-        <span class="lbl">gating</span><span class="trk"><span class="fil" style="width:21%"></span></span><span class="val">3</span>
-      </div>
-      <p>Packages <code>com.spartanlabs.testing.&lt;set&gt;</code>, by what they test: <code>build</code> and <code>harness</code> the harness itself, <code>buildlogic</code> this repository's conventions in real builds. The integration and nonfunctional sets are not on <code>check</code>. Report: <code>build/reports/tests/index.html</code>.</p></div>
-    <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
-      <ul><li>Unpublished and unversioned: it may change with any commit, together with the tests that use it.</li><li>No API dump: its API is not checked.</li><li>Compiled for Java 17, as the plugin modules are, so their tests can resolve it, and at Kotlin API version 2.4, Gradle's own.</li></ul></div>
-    <div class="guarantee-card"><h3>Thread safety</h3>
-      <ul><li>Safe to share: <code>SampleProject</code>, <code>PluginSource</code>, the parsed readers and a workspace are immutable.</li><li>Confined: a <code>NestedBuild</code> belongs to one thread.</li><li>Every call runs, and blocks, on the caller's thread.</li></ul></div>
-    <div class="guarantee-card"><h3>Resources to close</h3>
-      <ul><li><code>ProjectWorkspace</code> is <code>AutoCloseable</code>: a test class closes it when its tests end; what stays is removed by <code>clean</code>.</li><li>The nested daemons are TestKit's: they end by themselves.</li><li>The shared Gradle home stays, so the next run does not download it again.</li></ul></div>
-    <div class="guarantee-card"><h3>On your classpath</h3>
-      <ul><li><code>gradleTestKit()</code>, an <code>api</code> dependency: TestKit's types are in the harness's signatures, and it brings Gradle's API, Groovy and Gradle's own standard library, 2.4.0, onto a test's class path.</li><li>Used only by the tests of this repository's modules; no artifact is published.</li></ul></div>
-  </div>
+  <div class="guarantee-cards"><template data-content="guarantees"></template></div>
 </section>
 
 <section class="context">
   <h2>Context</h2>
-  <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-23</small></h3>
-      <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">JVM build framework: convention plugins, version catalog and the organization's markers</a> <small>tracking issue</small> <span class="chainprog" data-landed="11" data-total="12"><span data-unit="done">The repository's own build</span><span data-unit="done">The TestKit harness</span><span data-unit="done">Continuous integration</span><span data-unit="done">The base plugin</span><span data-unit="done">The JVM library plugin</span><span data-unit="done">The publishing plugin: publication and API documentation</span><span data-unit="done">The published-output checks</span><span data-unit="done">The published version catalog</span><span data-unit="done">The markers module</span><span data-unit="done">The acceptance tests</span><span data-unit="done">The project site</span><span data-unit="current">The first release</span></span></span><span class="tags"><span class="badge">open</span></span></div>
-          <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/4" target="_blank" rel="noopener">#4</a><span><a data-board="4">The TestKit harness</a></span><span class="tags"><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/6" target="_blank" rel="noopener">#6</a><span><a data-board="6">The base plugin</a></span><span class="tags"><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8" target="_blank" rel="noopener">#8</a><span><a data-board="8">The publishing plugin: publication and API documentation</a></span><span class="tags"><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/11" target="_blank" rel="noopener">#11</a><span><a data-board="11">The markers module</a></span><span class="tags"><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">The acceptance tests</a></span><span class="tags"><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14" target="_blank" rel="noopener">#14</a><span><a data-board="14">The first release</a></span><span class="tags"><span class="badge">open</span></span></li>
-          </ul>
-          <p class="more">6 more of its issues touch other systems.</p></li>
-      </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>5 open · 2026-12-23</small></h3>
-      <ul class="issues">
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/23" target="_blank" rel="noopener">#23</a><span><a data-board="23">test-harness and acceptance-tests built by the latest release</a></span><span class="tags"><span class="badge">open</span></span></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/26" target="_blank" rel="noopener">#26</a><span><a data-board="26">test-harness: a directory value that is not a path throws instead of giving a failed Result</a></span><span class="tags"><span class="badge">open</span></span></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/27" target="_blank" rel="noopener">#27</a><span><a data-board="27">test-harness: ProjectWorkspace.close() hides an Error raised while it deletes</a></span><span class="tags"><span class="badge">open</span></span></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/38" target="_blank" rel="noopener">#38</a><span><a data-board="38">test-harness's in-memory project helper is tested in build-base, because the harness's test JVMs bind logback</a></span><span class="tags"><span class="badge">open</span></span></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/46" target="_blank" rel="noopener">#46</a><span><a data-board="46">CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central</a></span><span class="tags"><span class="badge">open</span></span></li>
-      </ul></div>
-    <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs">
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING</a> — how the nested-build sets are run and what they need</li>
-        <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
-        <li>Plans that shaped the system: <a data-issue="1">#1</a> — <a href="../../plans/1-jvm-build-framework/architecture.md">its architecture</a></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/4" target="_blank" rel="noopener">#4</a> <a data-board="4">The TestKit harness</a> — the issue board that built the harness; <a href="../../plans/1-jvm-build-framework/4-test-harness/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/4-test-harness/consequences.md">its consequences and known gaps</a></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/6" target="_blank" rel="noopener">#6</a> <a data-board="6">The base plugin</a> — the issue board that compiled it for Java 17; <a href="../../plans/1-jvm-build-framework/6-base-plugin/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/6-base-plugin/consequences.md">its consequences and known gaps</a></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8" target="_blank" rel="noopener">#8</a> <a data-board="8">The publishing plugin: publication and API documentation</a> — the issue board that added the in-memory project and the repository-file helpers; <a href="../../plans/1-jvm-build-framework/8-publishing-plugin/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/8-publishing-plugin/consequences.md">its consequences and known gaps</a></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/11" target="_blank" rel="noopener">#11</a> <a data-board="11">The markers module</a> — the issue board that extended its tests to the multiplatform conventions; <a href="../../plans/1-jvm-build-framework/11-markers/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/11-markers/consequences.md">its consequences and known gaps</a></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12" target="_blank" rel="noopener">#12</a> <a data-board="12">The acceptance tests</a> — the issue board that gave it the catalog reader, the published-file and build-output helpers and the Kotlin metadata versions of a jar; <a href="../../plans/1-jvm-build-framework/12-acceptance-tests/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/12-acceptance-tests/consequences.md">its consequences and known gaps</a></li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14" target="_blank" rel="noopener">#14</a> <a data-board="14">The first release</a> — the issue board that gave it the reader of a document's Kotlin blocks and the init script of its published plugins; <a href="../../plans/1-jvm-build-framework/14-first-release/final-implementation.md">as built</a>, <a href="../../plans/1-jvm-build-framework/14-first-release/consequences.md">its consequences and known gaps</a></li>
-        <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
-      </ul></div>
-  </div>
+  <div class="cards"><template data-content="context"></template></div>
 </section>
 
-<footer>Corresponds to <code>workspace.dsl</code>. Code is authoritative on any conflict.</footer>
+<footer><template data-content="footer"></template></footer>
 </div>
+
+<!-- The board's content: a verbatim copy of content.json beside the board (scripts/embed.js content.json index.html content), from which
+     everything the page says that its other blocks do not hold is drawn (system/RULES.md §2, "The content of a board, as data"). -->
+<script type="application/json" id="content">
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "test-harness",
+  "header": {
+    "trail": "[SpartanLabsBuildFramework](at:docs/dashboards) › test-harness",
+    "name": "Test harness",
+    "function": "Lets a test describe a sample build, run it as a nested build and read what it produced, so this repository's plugins and conventions are tested in real builds.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Kotlin/JVM · Java 17**"},
+      {"id": "runs-on", "label": "runs on", "value": "**Gradle TestKit, the outer build's Gradle**"},
+      {"id": "module", "label": "module", "value": "**test-harness**"},
+      {"id": "published", "label": "published", "value": "**never**"},
+      {"id": "visibility", "label": "visibility", "value": "**internal · repo**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "18 files", "note": "2,166 lines · one package"},
+    {"id": "types", "label": "Types", "value": "13 public", "note": "1 internal"},
+    {"id": "threads", "label": "Threads", "value": "none of its own", "note": "it blocks the test's thread and starts build processes"},
+    {"id": "readers", "label": "Readers", "value": "6", "note": "catalogs, jars, metadata, POMs, resolution, test reports"},
+    {"id": "tests", "label": "Tests", "value": "47 classes", "note": "across 5 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "6", "note": "6 untyped"}
+  ],
+  "sides": {"server": "describe a build", "client": "run it", "wire": "read what it made", "consumer": "a test", "external": "the nested build"},
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of test-harness",
+      "map": {
+        "h": 545,
+        "lanes": [
+          {"id": "describe-build", "text": "DESCRIBE A BUILD", "at": {"x": 40, "y": 34}, "align": "start"},
+          {"id": "run-it", "text": "RUN IT", "at": {"x": 370, "y": 34}, "align": "start"},
+          {"id": "read-what-it-made", "text": "READ WHAT IT MADE", "at": {"x": 690, "y": 34}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "sample",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 46,
+            "w": 290,
+            "h": 98,
+            "t": "SampleProject",
+            "s": ["every file of a build, by path", "factories: settings, one project, several", "withFile, under, withGradleProperty,", "withResolutionReport"],
+            "d": {
+              "role": "An immutable value: each function returns a new sample and touches no disk. It holds no plugin id, version or task name; the scripts are the caller's text. Its settings take more statements for the dependency resolution, such as the import of a published catalog.",
+              "vis": "public · class",
+              "files": ["SampleProject.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "source",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 160,
+            "w": 290,
+            "h": 86,
+            "t": "PluginSource · FileRepository",
+            "s": ["Injected: the module's own class path", "Published: file repositories at one version,", "in one exclusive block, never the Portal"],
+            "d": {
+              "role": "Decides the repositories in the sample's settings, how its script asks for a plugin and whether the build gets the class path of the plugin under test. For a build whose settings are given, such as those a document shows, Published writes an init script that puts its repositories in front of the ones the build names.",
+              "vis": "public · sealed interface and data class",
+              "files": ["PluginSource.kt", "FileRepository.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "key",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 262,
+            "w": 290,
+            "h": 74,
+            "t": "ThrowawayPgpKey",
+            "s": ["a signing key for one run, as", "Gradle properties of the sample"],
+            "d": {
+              "role": "Lets a nested build sign at a release version, so a test can check the signatures. The key is generated for the run and used nowhere else.",
+              "vis": "public · object",
+              "files": ["ThrowawayPgpKey.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "text",
+            "side": "server",
+            "vis": "int",
+            "x": 40,
+            "y": 352,
+            "w": 290,
+            "h": 44,
+            "t": "kotlinString",
+            "s": "a value as a Kotlin string literal",
+            "d": {
+              "role": "Escapes a value for the generated scripts, so a Windows path or a dollar sign stays what it is.",
+              "vis": "internal · function",
+              "files": ["KotlinText.kt"]
+            }
+          },
+          {
+            "id": "snippet",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 412,
+            "w": 290,
+            "h": 98,
+            "t": "KotlinSnippet",
+            "s": [
+              "the Kotlin blocks of a Markdown document",
+              "each with its line and its heading",
+              "the scripts of a block that names files",
+              "a loose count, to show a block left out"
+            ],
+            "d": {
+              "role": "Reads what a document shows, so a test can build it: a block that names its files gives a sample its scripts. A block that is not closed fails the reading, naming its line.",
+              "vis": "public · data class",
+              "files": ["KotlinSnippet.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "workspace",
+            "side": "client",
+            "vis": "pub",
+            "x": 370,
+            "y": 46,
+            "w": 280,
+            "h": 98,
+            "t": "ProjectWorkspace",
+            "s": ["a directory for one test class", "create · write · resolve · close"],
+            "d": {
+              "role": "Holds the generated build, or several. It is created under the directory the repository build's convention names, and closing it deletes it as far as the system lets it.",
+              "vis": "public · AutoCloseable",
+              "files": ["ProjectWorkspace.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "nested",
+            "side": "client",
+            "vis": "pub",
+            "x": 370,
+            "y": 160,
+            "w": 280,
+            "h": 98,
+            "t": "NestedBuild",
+            "s": ["build · buildAndFail · run", "the outer build's Gradle, one shared home,", "no ORG_GRADLE_PROJECT_ variable"],
+            "d": {
+              "role": "Runs one build through TestKit and waits for it. A Gradle project property from the outer environment, a release job's signing key for one, never reaches the nested build.",
+              "vis": "public · class",
+              "files": ["NestedBuild.kt"],
+              "threads": ["test-thread", "nested-daemon"]
+            }
+          },
+          {
+            "id": "memory",
+            "side": "client",
+            "vis": "pub",
+            "x": 370,
+            "y": 274,
+            "w": 280,
+            "h": 74,
+            "t": "inMemoryProject",
+            "s": ["a project in the test's own process,", "with plugins applied by id"],
+            "d": {
+              "role": "For a test that looks at what a plugin configures and needs no build. The machine's own Gradle home is never read.",
+              "vis": "public · function",
+              "files": ["InMemoryProjects.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "readers",
+            "side": "wire",
+            "vis": "pub",
+            "container": true,
+            "x": 690,
+            "y": 46,
+            "w": 280,
+            "h": 325,
+            "t": "Output readers",
+            "s": "independent of the code under test",
+            "d": {
+              "role": "Each reads one kind of file a build writes and shares no code with what it checks.",
+              "vis": "public · six types",
+              "files": ["CatalogToml.kt", "JarClasses.kt", "ModuleMetadata.kt", "PomFile.kt", "ResolutionReport.kt", "TestReports.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "jar",
+            "side": "wire",
+            "vis": "pub",
+            "x": 706,
+            "y": 92,
+            "w": 248,
+            "h": 38,
+            "t": "JarClasses",
+            "s": "entries, class-file and Kotlin versions",
+            "d": {
+              "role": "The entries of a jar, the class-file version of each class, and the metadata version of each class Kotlin compiled.",
+              "vis": "public · object",
+              "files": ["JarClasses.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "meta",
+            "side": "wire",
+            "vis": "pub",
+            "x": 706,
+            "y": 137,
+            "w": 248,
+            "h": 38,
+            "t": "ModuleMetadata",
+            "s": "variants, attributes, dependencies",
+            "d": {
+              "role": "Gradle's module metadata: each variant with its attributes, capabilities, dependencies and files.",
+              "vis": "public · class",
+              "files": ["ModuleMetadata.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "pom",
+            "side": "wire",
+            "vis": "pub",
+            "x": 706,
+            "y": 182,
+            "w": 248,
+            "h": 38,
+            "t": "PomFile",
+            "s": "a POM's texts and dependencies",
+            "d": {
+              "role": "Any element of a POM by its path, and its dependency list. A file with a document type declaration is refused.",
+              "vis": "public · class",
+              "files": ["PomFile.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "resolution",
+            "side": "wire",
+            "vis": "pub",
+            "x": 706,
+            "y": 227,
+            "w": 248,
+            "h": 38,
+            "t": "ResolutionReport",
+            "s": "what a sample's class path resolved to",
+            "d": {
+              "role": "The variants and files Gradle chose for one configuration, from the lines the report script wrote.",
+              "vis": "public · class",
+              "files": ["ResolutionReport.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "reports",
+            "side": "wire",
+            "vis": "pub",
+            "x": 706,
+            "y": 272,
+            "w": 248,
+            "h": 38,
+            "t": "TestReports",
+            "s": "the test classes that really ran",
+            "d": {
+              "role": "Read from the JUnit XML files, because a set's task may end well with nothing selected.",
+              "vis": "public · object",
+              "files": ["TestReports.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "catalog",
+            "side": "wire",
+            "vis": "pub",
+            "x": 706,
+            "y": 317,
+            "w": 248,
+            "h": 38,
+            "t": "CatalogToml",
+            "s": "a version catalog's tables and aliases",
+            "d": {
+              "role": "Reads a catalog as this repository writes it and as Gradle generates it, to one shape. It is no check of all of TOML: a form it does not know fails, naming the line.",
+              "vis": "public · class",
+              "files": ["CatalogToml.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "script",
+            "side": "wire",
+            "vis": "int",
+            "x": 690,
+            "y": 391,
+            "w": 280,
+            "h": 50,
+            "t": "resolution-report.gradle.kts",
+            "s": ["a task a sample applies to write down", "what it resolved"],
+            "d": {
+              "role": "A resource of the harness that a sample gets with withResolutionReport.",
+              "vis": "internal · Gradle script",
+              "files": ["ResolutionReport.kt"],
+              "threads": ["nested-daemon"]
+            }
+          },
+          {
+            "id": "listing",
+            "side": "wire",
+            "vis": "pub",
+            "x": 370,
+            "y": 364,
+            "w": 280,
+            "h": 77,
+            "t": "PublishedFiles · BuildOutput",
+            "s": ["the files of one published version, with", "or without checksums; the problems a", "build's output reports"],
+            "d": {
+              "role": "Small functions over a repository's directory and a build's output: where one version of a module lies, the names of its files, and each report of a configuration-cache problem.",
+              "vis": "public · four functions",
+              "files": ["PublishedFiles.kt", "BuildOutput.kt"],
+              "threads": ["test-thread"]
+            }
+          },
+          {
+            "id": "repofiles",
+            "side": "wire",
+            "vis": "pub",
+            "x": 370,
+            "y": 461,
+            "w": 600,
+            "h": 50,
+            "t": "repositoryDirectory · catalogVersion",
+            "s": ["the repository's own files, for a test that compares what was built with them"],
+            "d": {
+              "role": "The root of the repository whose tests run, and a version of the published catalog's file, by its key.",
+              "vis": "public · property and function",
+              "files": ["RepositoryFiles.kt"],
+              "threads": ["test-thread"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "public-describe-build", "mark": {"side": "server", "visibility": "public"}, "text": "public · describe a build"},
+        {"id": "internal-describe-build", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · describe a build"},
+        {"id": "public-run-it", "mark": {"side": "client", "visibility": "public"}, "text": "public · run it"},
+        {"id": "public-read-what-it-made", "mark": {"side": "wire", "visibility": "public"}, "text": "public · read what it made"},
+        {"id": "internal-read-what-it-made", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · read what it made"},
+        {"id": "standalone-outside-stack", "mark": {"shape": "standalone"}, "text": "standalone, outside the stack"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "sample": "repo.th.sample",
+        "source": "repo.th.source",
+        "snippet": "repo.th.snippet",
+        "key": "repo.th.key",
+        "text": "repo.th.text",
+        "workspace": "repo.th.projects",
+        "nested": "repo.th.nested",
+        "memory": "repo.th.memory",
+        "readers": "repo.th.readers",
+        "jar": "repo.th.readers",
+        "meta": "repo.th.readers",
+        "pom": "repo.th.readers",
+        "resolution": "repo.th.readers",
+        "reports": "repo.th.readers",
+        "catalog": "repo.th.readers",
+        "listing": "repo.th.readers",
+        "script": "repo.th.script",
+        "repofiles": "repo.th.repofiles"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "The harness starts no thread. A nested build runs in processes of its own while the test's thread waits.",
+      "groups": [
+        {"id": "in-test-s-process", "title": "In the test's process", "threads": ["test-thread"]},
+        {"id": "processes-it-starts", "title": "Processes it starts", "threads": ["nested-daemon", "sample-jvms"]}
+      ],
+      "threads": [
+        {
+          "name": "test-thread",
+          "side": "server",
+          "kind": "the test's own thread",
+          "daemon": false,
+          "created": "by the test engine",
+          "runs": "every call of the harness: it writes the sample, waits for the nested build to end and reads the output.",
+          "sends": ["the build's arguments, to TestKit"],
+          "note": "Nothing of the harness runs in the background.",
+          "start": {"kind": "eager", "word": "eager"},
+          "short": "writing, waiting, reading",
+          "shown": "test thread"
+        },
+        {
+          "name": "nested-daemon",
+          "side": "client",
+          "kind": "process",
+          "daemon": true,
+          "created": "by TestKit, at the first nested build; later builds may reuse it",
+          "runs": "the sample's build, on the Gradle of the outer build and the test process's JDK, with the shared Gradle home.",
+          "sends": [],
+          "note": "On Windows it can hold a file of the workspace open after the build.",
+          "start": {"kind": "lazy", "word": "lazy"},
+          "short": "the sample's build, on the outer Gradle",
+          "shown": "nested daemon"
+        },
+        {
+          "name": "sample-jvms",
+          "side": "client",
+          "kind": "process",
+          "daemon": false,
+          "created": "by a test task of the sample, when a build runs one",
+          "runs": "the sample's tests; which classes ran is read from their reports.",
+          "sends": [],
+          "note": "",
+          "start": {"kind": "cond", "word": "if it tests"},
+          "short": "the sample's own test tasks",
+          "shown": "sample's JVMs"
+        }
+      ],
+      "after": [
+        {
+          "id": "who-does-what",
+          "title": "Who does what",
+          "lede": "Which of them does each kind of work.",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "matrix",
+              "wide": true,
+              "columns": [
+                {"id": "work", "text": "Work"},
+                {"id": "test-thread", "text": "test thread"},
+                {"id": "nested-daemon", "text": "nested daemon"},
+                {"id": "sample-s-jvms", "text": "sample's JVMs"}
+              ],
+              "rows": [
+                {"id": "write-sample-s-files", "cells": ["Write the sample's files", "{dot}", "", ""]},
+                {"id": "configure-build-sample", "cells": ["Configure and build the sample", "", "{dot}", ""]},
+                {"id": "run-sample-s-tests", "cells": ["Run the sample's tests", "", "", "{dot}"]},
+                {"id": "download-what-sample-resolves", "cells": ["Download what the sample resolves", "", "{dot}", ""]},
+                {"id": "read-jars-poms-metadata-reports", "cells": ["Read jars, POMs, metadata and reports", "{dot}", "", ""]},
+                {"id": "delete-workspace", "cells": ["Delete the workspace", "{dot}", "", ""]}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "describe-build", "mark": {"thread": "server"}, "text": "describe a build"},
+        {"id": "run-it", "mark": {"thread": "client"}, "text": "run it"},
+        {"id": "read-what-it-made", "mark": {"thread": "wire"}, "text": "read what it made"},
+        {"id": "created-at-start-up", "mark": {"start": "eager", "word": "eager"}, "text": "created at start-up"},
+        {"id": "created-on-first-use", "mark": {"start": "lazy", "word": "lazy"}, "text": "created on first use"},
+        {"id": "only-under-condition", "mark": {"start": "cond", "word": "if …"}, "text": "only under a condition"},
+        {"id": "planned-not-built", "mark": {"start": "planned", "word": "planned"}, "text": "planned, not built"},
+        {"id": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Which tool a test needs",
+      "lede": "Pick what the test has to see and where the plugin under test comes from.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "tool",
+          "label": "tool",
+          "kicker": "DECISION PATH",
+          "runsOn": "test-thread",
+          "foot": "the test author's choice; the harness enforces only what each type needs",
+          "controls": [
+            {
+              "id": "see",
+              "label": "The test looks at",
+              "def": "files",
+              "options": [["config", "what a plugin configures"], ["files", "what a build writes"], ["fail", "how a build fails"]]
+            },
+            {"id": "from", "label": "The plugin comes from", "def": "here", "options": [["here", "the module under test"], ["published", "published files"]]},
+            {"id": "task", "label": "Run by", "def": "nested", "options": [["nested", "a nested-build task"], ["plain", "test"]]}
+          ],
+          "names": {"config": "what a plugin configures", "files": "what a build writes", "fail": "how a build fails"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a test needs", "Gradle"]},
+            "Q": {"c": 1, "r": 0, "k": "d", "t": ["does it need a", "real build?"]},
+            "M": {"c": 2, "r": 2, "k": "t", "status": "good", "t": ["inMemoryProject,", "in any set"]},
+            "W": {"c": 2, "r": 0, "k": "d", "t": ["run by a nested-", "build task?"]},
+            "X": {"c": 3, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["no directory for", "the workspace"]},
+            "S": {"c": 3, "r": 0, "k": "d", "t": ["plugin from this", "module?"]},
+            "I": {"c": 4, "r": 0, "k": "p", "t": ["Injected", "class path"]},
+            "P": {"c": 4, "r": 1, "k": "p", "t": ["Published at", "one version"]},
+            "E": {"c": 5, "r": 0, "k": "d", "t": ["is it meant", "to fail?"]},
+            "R": {"c": 6, "r": 0, "k": "t", "status": "good", "t": ["build, then", "a reader"]},
+            "F": {"c": 6, "r": 1, "k": "t", "status": "good", "t": ["buildAndFail,", "its output"]}
+          },
+          "edges": [
+            ["IN", "Q"],
+            ["Q", "M", "no"],
+            ["Q", "W", "yes"],
+            ["W", "X", "no"],
+            ["W", "S", "yes"],
+            ["S", "I", "yes"],
+            ["S", "P", "no"],
+            ["I", "E"],
+            ["P", "E"],
+            ["E", "R", "no"],
+            ["E", "F", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "config",
+              "when": {"see": "config"},
+              "path": ["IN", "Q", "M"],
+              "outcome": "An in-memory project shows what a plugin configures, in the test's own process.",
+              "irrelevant": ["from", "task"]
+            },
+            {
+              "id": "files-here-nested",
+              "when": {"see": "files", "from": "here", "task": "nested"},
+              "path": ["IN", "Q", "W", "S", "I", "E", "R"],
+              "outcome": "build runs the sample, and a reader tells what it wrote.",
+              "irrelevant": []
+            },
+            {
+              "id": "files-fail-plain",
+              "when": {"see": ["files", "fail"], "task": "plain"},
+              "path": ["IN", "Q", "W", "X"],
+              "outcome": "The property that names the projects directory is set only on integrationTest, e2eTest and nonfunctionalTest, so creating a workspace fails and says so.",
+              "irrelevant": ["from"]
+            },
+            {
+              "id": "files-published-nested",
+              "when": {"see": "files", "from": "published", "task": "nested"},
+              "path": ["IN", "Q", "W", "S", "P", "E", "R"],
+              "outcome": "build runs the sample, and a reader tells what it wrote.",
+              "irrelevant": []
+            },
+            {
+              "id": "fail-here-nested",
+              "when": {"see": "fail", "from": "here", "task": "nested"},
+              "path": ["IN", "Q", "W", "S", "I", "E", "F"],
+              "outcome": "buildAndFail returns the output; a build that succeeds fails the test.",
+              "irrelevant": []
+            },
+            {
+              "id": "fail-published-nested",
+              "when": {"see": "fail", "from": "published", "task": "nested"},
+              "path": ["IN", "Q", "W", "S", "P", "E", "F"],
+              "outcome": "buildAndFail returns the output; a build that succeeds fails the test.",
+              "irrelevant": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "One nested build",
+      "lede": "From the sample to the test's assertions: step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "test", "n": "a test", "side": "consumer"},
+          {"id": "sampleproject", "n": "SampleProject", "side": "server"},
+          {"id": "projectworkspace", "n": "ProjectWorkspace", "side": "client"},
+          {"id": "nestedbuild", "n": "NestedBuild", "side": "client"},
+          {"id": "nested-daemon", "n": "nested daemon", "side": "external"},
+          {"id": "reader", "n": "a reader", "side": "wire"}
+        ],
+        "steps": [
+          {
+            "id": "create-label",
+            "from": "test",
+            "to": "projectworkspace",
+            "label": "create(label)",
+            "n": "A new, empty directory for the test class, or a failed Result that says why."
+          },
+          {
+            "id": "describe-build",
+            "from": "test",
+            "to": "sampleproject",
+            "label": "describe the build",
+            "n": "Settings, scripts, properties and sources, as text."
+          },
+          {"id": "write-sample", "from": "test", "to": "projectworkspace", "label": "write(sample)", "n": "UTF-8 files under the workspace."},
+          {
+            "id": "build-check",
+            "from": "test",
+            "to": "nestedbuild",
+            "label": "build(\"check\")",
+            "n": "The test's thread waits from here until the build ends."
+          },
+          {
+            "id": "scrub-environment",
+            "from": "nestedbuild",
+            "to": "nestedbuild",
+            "label": "scrub the environment",
+            "self": true,
+            "n": "Every ORG_GRADLE_PROJECT_ variable is left out; the rest goes through."
+          },
+          {
+            "id": "start-through-testkit",
+            "from": "nestedbuild",
+            "to": "nested-daemon",
+            "label": "start through TestKit",
+            "n": "On the outer build's Gradle, with the shared home; the plugin class path is injected if the sample asks for it."
+          },
+          {
+            "id": "result-its-output",
+            "from": "nested-daemon",
+            "to": "test",
+            "label": "the result and its output",
+            "ret": true,
+            "n": "A build that fails throws, with the whole output in the message."
+          },
+          {
+            "id": "parse-file",
+            "from": "test",
+            "to": "reader",
+            "label": "parse(file)",
+            "n": "A jar, a POM, module metadata, a resolution report or test results, from the workspace."
+          },
+          {
+            "id": "what-build-wrote",
+            "from": "reader",
+            "to": "test",
+            "label": "what the build wrote",
+            "ret": true,
+            "n": "A Result: a missing or malformed file is a failure with its reason."
+          },
+          {"id": "close", "from": "test", "to": "projectworkspace", "label": "close()", "n": "After the class's last test."}
+        ],
+        "phases": [
+          {"id": "describe", "label": "DESCRIBE", "from": "create-label", "to": "write-sample"},
+          {"id": "run", "label": "RUN", "from": "build-check", "to": "result-its-output"},
+          {"id": "read", "label": "READ", "from": "parse-file", "to": "what-build-wrote"},
+          {"id": "close", "label": "CLOSE", "from": "close", "to": "close"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "The life of a workspace, what a nested build is given and kept from, and the rules a test follows.",
+      "cards": [
+        {
+          "id": "workspace-s-life",
+          "title": "A workspace's life",
+          "sub": "one for each test class",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "create-before-class-s-tests", "text": "create, before the class's tests"},
+                {"id": "write-sample", "text": "write the sample"},
+                {"id": "run-its-builds", "text": "run its builds"},
+                {"id": "read-their-output", "text": "read their output"},
+                {"id": "close-after-class-s-tests", "text": "close, after the class's tests"}
+              ]
+            },
+            {
+              "id": "its-directory-is-p-label",
+              "kind": "note",
+              "text": "Its directory is `p-<label>-<eight characters>` under the module's `build/testkit/projects`. A name already in use is a failure, never a shared directory."
+            }
+          ]
+        },
+        {
+          "id": "what-nested-build-gets",
+          "title": "What a nested build gets",
+          "phase": "run",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"id": "part", "text": "Part"}, {"id": "value", "text": "Value"}],
+              "rows": [
+                {"id": "gradle", "cells": ["Gradle", "the outer build's; no other is downloaded"]},
+                {"id": "jdk", "cells": ["JDK", "the test process's own"]},
+                {"id": "gradle-home", "cells": ["Gradle home", "one for the whole outer build, `build/testkit/home`"]},
+                {"id": "environment", "cells": ["Environment", "the test's, without every `ORG_GRADLE_PROJECT_` variable"]},
+                {"id": "time-limit", "cells": ["Time limit", "the calling task's 30 minutes; the harness has none"]}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "files-are-evidence-not-build",
+              "kind": "note",
+              "text": "**Files are the evidence, not the build's printed lines.** The readers read jars, metadata, POMs, reports and test results from disk."
+            },
+            {
+              "id": "nested-builds-run-one-at",
+              "kind": "note",
+              "text": "**Nested builds run one at a time** over all modules, by the repository build's lock; the harness itself does not guard it."
+            },
+            {
+              "id": "key-is-never-on-command",
+              "kind": "note",
+              "text": "**A key is never on a command line or in a log.** It is written only into the sample's `gradle.properties`."
+            }
+          ]
+        },
+        {
+          "id": "closing-workspace",
+          "title": "Closing a workspace",
+          "phase": "stop",
+          "body": [
+            {
+              "id": "best-effort-it-never-throws",
+              "kind": "note",
+              "text": "**Best effort, and it never throws.** A file a daemon still holds, on Windows, stays, with a warning in the log; `clean` removes it."
+            },
+            {
+              "id": "links-are-deleted-never-followed",
+              "kind": "note",
+              "text": "**Links are deleted, never followed**, so nothing outside the workspace is touched."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"},
+        {"id": "stop-teardown", "mark": {"phase": "stop"}, "text": "stop · teardown"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "creating-or-writing-workspace-every", "text": "Creating or writing a workspace, and every reader, returns `kotlin.Result`."},
+            {
+              "id": "thrown-wrong-argument-illegalargumentexception-testkit",
+              "text": "Thrown: a wrong argument (`IllegalArgumentException`), and TestKit's own error when a build does not end as expected; its message holds the whole output."
+            },
+            {"id": "closing-workspace-never-throws-it", "text": "Closing a workspace never throws: it logs a warning."},
+            {"id": "nothing-is-retried", "text": "Nothing is retried."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "pluginsource-is-sealed-two-ways",
+              "text": "`PluginSource` is sealed: the two ways to serve the plugins are all there are {badge|no tier: unpublished}"
+            },
+            {
+              "id": "nestedbuild-runner-hands-out-testkit",
+              "text": "`NestedBuild.runner` hands out TestKit's own runner, for what the harness does not set {badge|no tier: unpublished}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "47 classes",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"id": "component", "name": "component", "count": 14, "text": "14"},
+            {"id": "deterministic", "name": "deterministic", "count": 14, "text": "14"},
+            {"id": "nonfunctional", "name": "nonfunctional", "count": 10, "text": "10"},
+            {"id": "integration", "name": "integration", "count": 6, "text": "6"},
+            {"id": "gating", "name": "gating", "count": 3, "text": "3"}
+          ]
+        },
+        {
+          "id": "packages-com-spartanlabs-testing-set",
+          "kind": "text",
+          "text": "Packages `com.spartanlabs.testing.<set>`, by what they test: `build` and `harness` the harness itself, `buildlogic` this repository's conventions in real builds. The integration and nonfunctional sets are not on `check`. Report: `build/reports/tests/index.html`."
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "unpublished-unversioned-it-may-change",
+              "text": "Unpublished and unversioned: it may change with any commit, together with the tests that use it."
+            },
+            {"id": "no-api-dump-its-api", "text": "No API dump: its API is not checked."},
+            {
+              "id": "compiled-for-java-17-as",
+              "text": "Compiled for Java 17, as the plugin modules are, so their tests can resolve it, and at Kotlin API version 2.4, Gradle's own."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "safe-to-share-sampleproject-pluginsource",
+              "text": "Safe to share: `SampleProject`, `PluginSource`, the parsed readers and a workspace are immutable."
+            },
+            {"id": "confined-nestedbuild-belongs-to-one", "text": "Confined: a `NestedBuild` belongs to one thread."},
+            {"id": "every-call-runs-blocks-on", "text": "Every call runs, and blocks, on the caller's thread."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "projectworkspace-is-autocloseable-test-class",
+              "text": "`ProjectWorkspace` is `AutoCloseable`: a test class closes it when its tests end; what stays is removed by `clean`."
+            },
+            {"id": "nested-daemons-are-testkit-s", "text": "The nested daemons are TestKit's: they end by themselves."},
+            {"id": "shared-gradle-home-stays-so", "text": "The shared Gradle home stays, so the next run does not download it again."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "gradletestkit-api-dependency-testkit-s",
+              "text": "`gradleTestKit()`, an `api` dependency: TestKit's types are in the harness's signatures, and it brings Gradle's API, Groovy and Gradle's own standard library, 2.4.0, onto a test's class path."
+            },
+            {"id": "used-only-by-tests-this", "text": "Used only by the tests of this repository's modules; no artifact is published."}
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-23",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "[JVM build framework: convention plugins, version catalog and the organization's markers](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 11,
+                "total": 12,
+                "units": [
+                  {"name": "The repository's own build", "state": "done"},
+                  {"name": "The TestKit harness", "state": "done"},
+                  {"name": "Continuous integration", "state": "done"},
+                  {"name": "The base plugin", "state": "done"},
+                  {"name": "The JVM library plugin", "state": "done"},
+                  {"name": "The publishing plugin: publication and API documentation", "state": "done"},
+                  {"name": "The published-output checks", "state": "done"},
+                  {"name": "The published version catalog", "state": "done"},
+                  {"name": "The markers module", "state": "done"},
+                  {"name": "The acceptance tests", "state": "done"},
+                  {"name": "The project site", "state": "done"},
+                  {"name": "The first release", "state": "current"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartanlabsbuildframework-4",
+                      "issue": 4,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The TestKit harness",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-6",
+                      "issue": 6,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The base plugin",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The publishing plugin: publication and API documentation",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-11",
+                      "issue": 11,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The markers module",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-12",
+                      "issue": 12,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The acceptance tests",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-14",
+                      "issue": 14,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The first release",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {"id": "6-more-its-issues-touch", "kind": "text", "text": "6 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "5 open · 2026-12-23",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "spartanlabsbuildframework-23",
+              "issue": 23,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "test-harness and acceptance-tests built by the latest release",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-26",
+              "issue": 26,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "test-harness: a directory value that is not a path throws instead of giving a failed Result",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-27",
+              "issue": 27,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "test-harness: ProjectWorkspace.close() hides an Error raised while it deletes",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-38",
+              "issue": 38,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "test-harness's in-memory project helper is tested in build-base, because the harness's test JVMs bind logback",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-46",
+              "issue": 46,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "contributing-how-nested-build-sets",
+              "text": "[CONTRIBUTING](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/CONTRIBUTING.md) — how the nested-build sets are run and what they need"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {
+              "id": "plans-that-shaped-system-1",
+              "text": "Plans that shaped the system: [#1](issue:1) — [its architecture](file:docs/plans/1-jvm-build-framework/architecture.md)"
+            },
+            {
+              "id": "4-testkit-harness-issue-board",
+              "text": "[#4](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/4) [The TestKit harness](board:4) — the issue board that built the harness; [as built](file:docs/plans/1-jvm-build-framework/4-test-harness/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/4-test-harness/consequences.md)"
+            },
+            {
+              "id": "6-base-plugin-issue-board",
+              "text": "[#6](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/6) [The base plugin](board:6) — the issue board that compiled it for Java 17; [as built](file:docs/plans/1-jvm-build-framework/6-base-plugin/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/6-base-plugin/consequences.md)"
+            },
+            {
+              "id": "8-publishing-plugin-publication-api",
+              "text": "[#8](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/8) [The publishing plugin: publication and API documentation](board:8) — the issue board that added the in-memory project and the repository-file helpers; [as built](file:docs/plans/1-jvm-build-framework/8-publishing-plugin/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/8-publishing-plugin/consequences.md)"
+            },
+            {
+              "id": "11-markers-module-issue-board",
+              "text": "[#11](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/11) [The markers module](board:11) — the issue board that extended its tests to the multiplatform conventions; [as built](file:docs/plans/1-jvm-build-framework/11-markers/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/11-markers/consequences.md)"
+            },
+            {
+              "id": "12-acceptance-tests-issue-board",
+              "text": "[#12](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/12) [The acceptance tests](board:12) — the issue board that gave it the catalog reader, the published-file and build-output helpers and the Kotlin metadata versions of a jar; [as built](file:docs/plans/1-jvm-build-framework/12-acceptance-tests/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/12-acceptance-tests/consequences.md)"
+            },
+            {
+              "id": "14-first-release-issue-board",
+              "text": "[#14](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14) [The first release](board:14) — the issue board that gave it the reader of a document's Kotlin blocks and the init script of its published plugins; [as built](file:docs/plans/1-jvm-build-framework/14-first-release/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/14-first-release/consequences.md)"
+            },
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
+    "source": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-jvm-build-framework",
+      "4": "at:docs/plans/1-jvm-build-framework/4-test-harness",
+      "6": "at:docs/plans/1-jvm-build-framework/6-base-plugin",
+      "8": "at:docs/plans/1-jvm-build-framework/8-publishing-plugin",
+      "11": "at:docs/plans/1-jvm-build-framework/11-markers",
+      "12": "at:docs/plans/1-jvm-build-framework/12-acceptance-tests",
+      "14": "at:docs/plans/1-jvm-build-framework/14-first-release"
+    }
+  }
+}
+</script>
 
 <!-- The board's state. A verbatim copy of state.json beside the board (scripts/embed.js state.json index.html state): its stamp, version and
      last amendment, which apply-state.js restamps on a feature branch and at the landing (system/RULES.md §10). -->
@@ -1221,8 +2217,8 @@ const CONTENT=(()=>{ const e=document.getElementById("content"), none={slots:{},
 function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]").forEach(t=>{ const u=STAMP_RE.test(t.getAttribute("datetime"))&&utcIso(t.getAttribute("datetime")); if(!u||t.dataset.local) return;
   t.dataset.local="1"; t.title=`${u} (UTC)`; t.textContent=new Date(u).toLocaleString(undefined,LOCAL_FMT); }); }
 window.addEventListener("DOMContentLoaded",()=>localizeTimes());
-const REPO="https://github.com/SpartanLaboratories/SpartanLabsBuildFramework";
-const SRC=REPO+"/blob/main/test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/"; // every d.files entry links under here
+const REPO=CONTENT.links.repository;
+const SRC=CONTENT.links.source; // fill: every d.files entry links under here
 const NS="http://www.w3.org/2000/svg";
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const txt=(p,x,y,lines,cls,anchor,dy)=>{const t=mk("text",{x,y,class:cls||"","text-anchor":anchor||"start"},p);(Array.isArray(lines)?lines:[lines]).forEach((l,i)=>{const s=mk("tspan",{x,dy:i?(dy||12):0},t);s.textContent=l;});return t;};
@@ -1236,7 +2232,7 @@ const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"1":"../../plans/1-jvm-build-framework/dashboard.html","4":"../../plans/1-jvm-build-framework/4-test-harness/dashboard.html","6":"../../plans/1-jvm-build-framework/6-base-plugin/dashboard.html","8":"../../plans/1-jvm-build-framework/8-publishing-plugin/dashboard.html","11":"../../plans/1-jvm-build-framework/11-markers/dashboard.html","12":"../../plans/1-jvm-build-framework/12-acceptance-tests/dashboard.html","14":"../../plans/1-jvm-build-framework/14-first-release/dashboard.html"};
+const BOARDS=CONTENT.links.boards; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1247,7 +2243,7 @@ const boardOf=n=>(LIVE_BOARDS&&LIVE_BOARDS.get(String(n)))||(Object.prototype.ha
    marker, docs/plans/.live/index.js, which board.js --live writes in each checkout. A link to the repository work board opens the live view when
    its marker loads (the board on this machine), else the committed one, else stays plain text: the hand-written
    <a data-workboard>repository work board</a>, and the Plans card's line the renderer adds when the board has none. */
-const WORK_BOARD={"committed":"../../plans/index.html","live":"../../plans/.live/index.js"};
+const WORK_BOARD=CONTENT.links.workBoard; // fill: the repository work board relative to this board, on this one line: {"committed": "../../plans/index.html" or null, "live": "../../plans/.live/index.js"}
 /* A live marker (plan/RULES.md §5): a script in the git-ignored docs/plans/.live/ that sets one key of window.DASHBOARDS_LIVE; cb gets
    its value, or null when the marker is not there (a published copy, another clone, no live view on this machine). */
 function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.createElement("script"); sc.src=src+(src.includes("?")?"&":"?")+"t="+Date.now();
@@ -1289,69 +2285,7 @@ function arrowDefs(svg,id,color){ const d=mk("defs",{},svg); const m=mk("marker"
    What the renderers below draw: the map, the C4 elements its boxes are, the threads, the decision paths, the sequence and the board's own
    words, taken from the content block (system/content.schema.json says what each field is). */
 const MODEL = {
-  sides:{server:"describe a build",client:"run it",wire:"read what it made",consumer:"a test",external:"the nested build"},
-  c4:{sample:"repo.th.sample",source:"repo.th.source",snippet:"repo.th.snippet",key:"repo.th.key",text:"repo.th.text",workspace:"repo.th.projects",nested:"repo.th.nested",memory:"repo.th.memory",readers:"repo.th.readers",jar:"repo.th.readers",meta:"repo.th.readers",pom:"repo.th.readers",resolution:"repo.th.readers",reports:"repo.th.readers",catalog:"repo.th.readers",listing:"repo.th.readers",script:"repo.th.script",repofiles:"repo.th.repofiles"},
-  structure:{
-    h:545,
-    lanes:[["DESCRIBE A BUILD",40,34,"start"],["RUN IT",370,34,"start"],["READ WHAT IT MADE",690,34,"start"]],
-    notes:[],
-    nodes:[
-      {id:"sample",side:"server",vis:"pub",x:40,y:46,w:290,h:98,t:"SampleProject",s:["every file of a build, by path","factories: settings, one project, several","withFile, under, withGradleProperty,","withResolutionReport"],d:{role:"An immutable value: each function returns a new sample and touches no disk. It holds no plugin id, version or task name; the scripts are the caller's text. Its settings take more statements for the dependency resolution, such as the import of a published catalog.",vis:"public · class",files:["SampleProject.kt"],threads:["test-thread"]}},
-      {id:"source",side:"server",vis:"pub",x:40,y:160,w:290,h:86,t:"PluginSource · FileRepository",s:["Injected: the module's own class path","Published: file repositories at one version,","in one exclusive block, never the Portal"],d:{role:"Decides the repositories in the sample's settings, how its script asks for a plugin and whether the build gets the class path of the plugin under test. For a build whose settings are given, such as those a document shows, Published writes an init script that puts its repositories in front of the ones the build names.",vis:"public · sealed interface and data class",files:["PluginSource.kt","FileRepository.kt"],threads:["test-thread"]}},
-      {id:"key",side:"server",vis:"pub",x:40,y:262,w:290,h:74,t:"ThrowawayPgpKey",s:["a signing key for one run, as","Gradle properties of the sample"],d:{role:"Lets a nested build sign at a release version, so a test can check the signatures. The key is generated for the run and used nowhere else.",vis:"public · object",files:["ThrowawayPgpKey.kt"],threads:["test-thread"]}},
-      {id:"text",side:"server",vis:"int",x:40,y:352,w:290,h:44,t:"kotlinString",s:"a value as a Kotlin string literal",d:{role:"Escapes a value for the generated scripts, so a Windows path or a dollar sign stays what it is.",vis:"internal · function",files:["KotlinText.kt"]}},
-      {id:"snippet",side:"server",vis:"pub",x:40,y:412,w:290,h:98,t:"KotlinSnippet",s:["the Kotlin blocks of a Markdown document","each with its line and its heading","the scripts of a block that names files","a loose count, to show a block left out"],d:{role:"Reads what a document shows, so a test can build it: a block that names its files gives a sample its scripts. A block that is not closed fails the reading, naming its line.",vis:"public · data class",files:["KotlinSnippet.kt"],threads:["test-thread"]}},
-      {id:"workspace",side:"client",vis:"pub",x:370,y:46,w:280,h:98,t:"ProjectWorkspace",s:["a directory for one test class","create · write · resolve · close"],d:{role:"Holds the generated build, or several. It is created under the directory the repository build's convention names, and closing it deletes it as far as the system lets it.",vis:"public · AutoCloseable",files:["ProjectWorkspace.kt"],threads:["test-thread"]}},
-      {id:"nested",side:"client",vis:"pub",x:370,y:160,w:280,h:98,t:"NestedBuild",s:["build · buildAndFail · run","the outer build's Gradle, one shared home,","no ORG_GRADLE_PROJECT_ variable"],d:{role:"Runs one build through TestKit and waits for it. A Gradle project property from the outer environment, a release job's signing key for one, never reaches the nested build.",vis:"public · class",files:["NestedBuild.kt"],threads:["test-thread","nested-daemon"]}},
-      {id:"memory",side:"client",vis:"pub",x:370,y:274,w:280,h:74,t:"inMemoryProject",s:["a project in the test's own process,","with plugins applied by id"],d:{role:"For a test that looks at what a plugin configures and needs no build. The machine's own Gradle home is never read.",vis:"public · function",files:["InMemoryProjects.kt"],threads:["test-thread"]}},
-      {id:"readers",side:"wire",vis:"pub",container:true,x:690,y:46,w:280,h:325,t:"Output readers",s:"independent of the code under test",d:{role:"Each reads one kind of file a build writes and shares no code with what it checks.",vis:"public · six types",files:["CatalogToml.kt","JarClasses.kt","ModuleMetadata.kt","PomFile.kt","ResolutionReport.kt","TestReports.kt"],threads:["test-thread"]}},
-      {id:"jar",side:"wire",vis:"pub",x:706,y:92,w:248,h:38,t:"JarClasses",s:"entries, class-file and Kotlin versions",d:{role:"The entries of a jar, the class-file version of each class, and the metadata version of each class Kotlin compiled.",vis:"public · object",files:["JarClasses.kt"],threads:["test-thread"]}},
-      {id:"meta",side:"wire",vis:"pub",x:706,y:137,w:248,h:38,t:"ModuleMetadata",s:"variants, attributes, dependencies",d:{role:"Gradle's module metadata: each variant with its attributes, capabilities, dependencies and files.",vis:"public · class",files:["ModuleMetadata.kt"],threads:["test-thread"]}},
-      {id:"pom",side:"wire",vis:"pub",x:706,y:182,w:248,h:38,t:"PomFile",s:"a POM's texts and dependencies",d:{role:"Any element of a POM by its path, and its dependency list. A file with a document type declaration is refused.",vis:"public · class",files:["PomFile.kt"],threads:["test-thread"]}},
-      {id:"resolution",side:"wire",vis:"pub",x:706,y:227,w:248,h:38,t:"ResolutionReport",s:"what a sample's class path resolved to",d:{role:"The variants and files Gradle chose for one configuration, from the lines the report script wrote.",vis:"public · class",files:["ResolutionReport.kt"],threads:["test-thread"]}},
-      {id:"reports",side:"wire",vis:"pub",x:706,y:272,w:248,h:38,t:"TestReports",s:"the test classes that really ran",d:{role:"Read from the JUnit XML files, because a set's task may end well with nothing selected.",vis:"public · object",files:["TestReports.kt"],threads:["test-thread"]}},
-      {id:"catalog",side:"wire",vis:"pub",x:706,y:317,w:248,h:38,t:"CatalogToml",s:"a version catalog's tables and aliases",d:{role:"Reads a catalog as this repository writes it and as Gradle generates it, to one shape. It is no check of all of TOML: a form it does not know fails, naming the line.",vis:"public · class",files:["CatalogToml.kt"],threads:["test-thread"]}},
-      {id:"script",side:"wire",vis:"int",x:690,y:391,w:280,h:50,t:"resolution-report.gradle.kts",s:["a task a sample applies to write down","what it resolved"],d:{role:"A resource of the harness that a sample gets with withResolutionReport.",vis:"internal · Gradle script",files:["ResolutionReport.kt"],threads:["nested-daemon"]}},
-      {id:"listing",side:"wire",vis:"pub",x:370,y:364,w:280,h:77,t:"PublishedFiles · BuildOutput",s:["the files of one published version, with","or without checksums; the problems a","build's output reports"],d:{role:"Small functions over a repository's directory and a build's output: where one version of a module lies, the names of its files, and each report of a configuration-cache problem.",vis:"public · four functions",files:["PublishedFiles.kt","BuildOutput.kt"],threads:["test-thread"]}},
-      {id:"repofiles",side:"wire",vis:"pub",x:370,y:461,w:600,h:50,t:"repositoryDirectory · catalogVersion",s:["the repository's own files, for a test that compares what was built with them"],d:{role:"The root of the repository whose tests run, and a version of the published catalog's file, by its key.",vis:"public · property and function",files:["RepositoryFiles.kt"],threads:["test-thread"]}}
-    ]
-  },
-  words:{sends:"Hands on"},
-  threads:{
-    "test-thread":{side:"server",kind:"the test's own thread",daemon:false,created:"by the test engine",runs:"every call of the harness: it writes the sample, waits for the nested build to end and reads the output.",sends:["the build's arguments, to TestKit"],note:"Nothing of the harness runs in the background."},
-    "nested-daemon":{side:"client",kind:"process",daemon:true,created:"by TestKit, at the first nested build; later builds may reuse it",runs:"the sample's build, on the Gradle of the outer build and the test process's JDK, with the shared Gradle home.",sends:[],note:"On Windows it can hold a file of the workspace open after the build."},
-    "sample-jvms":{side:"client",kind:"process",daemon:false,created:"by a test task of the sample, when a build runs one",runs:"the sample's tests; which classes ran is read from their reports.",sends:[],note:""}
-  },
-  flows:[
-    {id:"tool",label:"tool",kicker:"DECISION PATH",runsOn:"test-thread",foot:"the test author's choice; the harness enforces only what each type needs",
-     controls:[{key:"see",label:"The test looks at",def:"files",options:[["config","what a plugin configures"],["files","what a build writes"],["fail","how a build fails"]]},{key:"from",label:"The plugin comes from",def:"here",options:[["here","the module under test"],["published","published files"]]},{key:"task",label:"Run by",def:"nested",options:[["nested","a nested-build task"],["plain","test"]]}],
-     names:{config:"what a plugin configures",files:"what a build writes",fail:"how a build fails"},
-     nodes:{IN:{c:0,r:0,k:"p",t:["a test needs","Gradle"]},Q:{c:1,r:0,k:"d",t:["does it need a","real build?"]},M:{c:2,r:2,k:"t",status:"good",t:["inMemoryProject,","in any set"]},W:{c:2,r:0,k:"d",t:["run by a nested-","build task?"]},X:{c:3,r:2,k:"t",lvl:"FAILS",status:"critical",t:["no directory for","the workspace"]},S:{c:3,r:0,k:"d",t:["plugin from this","module?"]},I:{c:4,r:0,k:"p",t:["Injected","class path"]},P:{c:4,r:1,k:"p",t:["Published at","one version"]},E:{c:5,r:0,k:"d",t:["is it meant","to fail?"]},R:{c:6,r:0,k:"t",status:"good",t:["build, then","a reader"]},F:{c:6,r:1,k:"t",status:"good",t:["buildAndFail,","its output"]}},
-     edges:[["IN","Q"],["Q","M","no"],["Q","W","yes"],["W","X","no"],["W","S","yes"],["S","I","yes"],["S","P","no"],["I","E"],["P","E"],["E","R","no"],["E","F","yes"]],
-     rules(s){ const p=["IN","Q"], R=(outcome,irrelevant)=>({path:p,outcome,irrelevant:irrelevant||[]});
-       if(s.see==="config"){ p.push("M"); return R("An in-memory project shows what a plugin configures, in the test's own process.",["from","task"]); }
-       p.push("W"); if(s.task==="plain"){ p.push("X"); return R("The property that names the projects directory is set only on integrationTest, e2eTest and nonfunctionalTest, so creating a workspace fails and says so.",["from"]); }
-       p.push("S",s.from==="here"?"I":"P","E");
-       if(s.see==="fail"){ p.push("F"); return R("buildAndFail returns the output; a build that succeeds fails the test."); }
-       p.push("R"); return R("build runs the sample, and a reader tells what it wrote."); }}
-  ],
-  sequence:{
-    kicker:"SEQUENCE",
-    lifelines:[{n:"a test",side:"consumer"},{n:"SampleProject",side:"server"},{n:"ProjectWorkspace",side:"client"},{n:"NestedBuild",side:"client"},{n:"nested daemon",side:"external"},{n:"a reader",side:"wire"}],
-    phases:[["DESCRIBE",0,2],["RUN",3,6],["READ",7,8],["CLOSE",9,9]],
-    steps:[
-      {f:0,t:2,l:"create(label)",n:"A new, empty directory for the test class, or a failed Result that says why."},
-      {f:0,t:1,l:"describe the build",n:"Settings, scripts, properties and sources, as text."},
-      {f:0,t:2,l:"write(sample)",n:"UTF-8 files under the workspace."},
-      {f:0,t:3,l:"build(\"check\")",n:"The test's thread waits from here until the build ends."},
-      {f:3,t:3,l:"scrub the environment",self:true,n:"Every ORG_GRADLE_PROJECT_ variable is left out; the rest goes through."},
-      {f:3,t:4,l:"start through TestKit",n:"On the outer build's Gradle, with the shared home; the plugin class path is injected if the sample asks for it."},
-      {f:4,t:0,l:"the result and its output",ret:true,n:"A build that fails throws, with the whole output in the message."},
-      {f:0,t:5,l:"parse(file)",n:"A jar, a POM, module metadata, a resolution report or test results, from the workspace."},
-      {f:5,t:0,l:"what the build wrote",ret:true,n:"A Result: a missing or malformed file is a failure with its reason."},
-      {f:0,t:2,l:"close()",n:"After the class's last test."}
-    ]
-  }
+  ...CONTENT.model
 };
 
 /* =========================================================================
@@ -2575,7 +3509,7 @@ addDisplayPlaces();
 
 /* ---------- Tabs ---------- */
 const tabs=[...document.querySelectorAll(".tab")];
-const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>"};
+const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>",...CONTENT.hints};
 displayIdle(DEFAULT_INSPECT);
 function show(id){
   tabs.forEach(t=>{ const on=t.id===id; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute("aria-controls")).hidden=!on; });
