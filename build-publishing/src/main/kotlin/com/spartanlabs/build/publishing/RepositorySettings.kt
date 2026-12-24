@@ -18,7 +18,7 @@ import org.gradle.api.provider.Property
  *
  * Not for subclassing: Gradle creates the instance.
  */
-// A library could implement an interface, and a setting added later would break it.
+// Gradle generates the implementation of these abstract properties.
 @Suppress("AbstractClassCanBeInterface")
 @SpartanBuildDsl
 public abstract class RepositorySettings internal constructor() {

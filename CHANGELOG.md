@@ -8,7 +8,7 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-12-23
+## [1.0.0] - 2026-12-24
 
 The framework's first release: its three plugins and its version catalog. The
 [README](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md#applying-the-framework)
@@ -55,7 +55,7 @@ says how a library applies them.
   a library takes the carried tools' versions and the framework's plugins from one pin; its tests pin the plugin entries
   and the alias set, every alias name being part of the framework's API from `1.0.0`.
 - `markers-core` 1.0.0, the first release of the organization's markers, which have a version line of their own:
-  [its changelog](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/markers-core/CHANGELOG.md#100---2026-12-23).
+  [its changelog](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/markers-core/CHANGELOG.md#100---2026-12-24).
 - The README's account of how a library applies the framework: its settings, a module's script, the root script of a
   library of several modules, a plugin the framework does not carry, the Gradle version and how releases are versioned.
   An end-to-end test builds the library it describes and every other Kotlin snippet of the README, and a gating test

@@ -10,7 +10,7 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-12-23
+## [1.0.0] - 2026-12-24
 
 The first release of the organization's markers. The
 [README](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md#the-markers) says how a

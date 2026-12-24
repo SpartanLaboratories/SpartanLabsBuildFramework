@@ -53,6 +53,7 @@ class ReadmeSnippetsEndToEndTest {
     private lateinit var otherForms: Map<Int, BuildResult>
     private lateinit var fragments: BuildResult
 
+    //region the nested builds
     @BeforeAll
     fun buildWhatTheReadmeShows() {
         workspace = ProjectWorkspace.create("rm").getOrThrow()
@@ -85,6 +86,9 @@ class ReadmeSnippetsEndToEndTest {
         assertEquals(TaskOutcome.SUCCESS, result.task(task)?.outcome, "$where\n${result.output}")
     }
 
+    //endregion
+
+    //region reading the README
     @JUnitTest
     fun `the README shows the library's three scripts, another form of it and pieces of scripts`() {
         assertEquals(listOf("settings.gradle.kts", "core/build.gradle.kts", "build.gradle.kts"), readme.documentedFiles)
@@ -103,6 +107,7 @@ class ReadmeSnippetsEndToEndTest {
 
     @JUnitTest
     fun `a script the README shows for stats is the one stats gets`() {
+        //language=Markdown
         val without = """
             |```kotlin
             |// settings.gradle.kts
@@ -112,7 +117,9 @@ class ReadmeSnippetsEndToEndTest {
             |// the script of core
             |```
             |""".trimMargin()
-        val with = without + """
+        val with = without +
+            //language=Markdown
+            """
             |```kotlin
             |// stats/build.gradle.kts
             |// the script of stats
@@ -137,6 +144,9 @@ class ReadmeSnippetsEndToEndTest {
         }
     }
 
+    //endregion
+
+    //region what Gradle makes of the README
     @JUnitTest
     fun `the documented library builds once its API is dumped`() {
         ReadmeLibrary.MODULES.forEach { module ->
@@ -179,6 +189,7 @@ class ReadmeSnippetsEndToEndTest {
             assertSucceeded(fragments, ":${readme.moduleOf(fragment)}:help", where)
         }
     }
+    //endregion
 
     private companion object {
         const val INIT_SCRIPT = "framework.init.gradle.kts"

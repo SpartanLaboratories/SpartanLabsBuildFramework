@@ -18,7 +18,7 @@ import org.gradle.api.provider.Property
  *
  * Not for subclassing: Gradle creates the instance.
  */
-// A library could implement an interface, and a setting added later would break it.
+// Gradle generates the implementation of these abstract properties.
 @Suppress("AbstractClassCanBeInterface")
 @SpartanBuildDsl
 public abstract class ApiDocsSettings internal constructor() {
@@ -32,15 +32,16 @@ public abstract class ApiDocsSettings internal constructor() {
 
     /**
      * The files the style sheets refer to, such as the logo, copied to the pages' `images` folder. Default: the files
-     * in `docs/brand` of the settings directory, and none when the folder is missing.
+     * in `docs/brand` of the settings directory, by name, and none when the folder is missing.
      *
      * `from` adds to the default; `setFrom` and an assignment replace it.
      */
     public abstract val assets: ConfigurableFileCollection
 
     /**
-     * The text at the foot of every page. It may hold HTML, for example `&copy; 2026 Spartan Laboratories`. Required:
-     * without it the API reference is not generated, and the failure names this setting.
+     * The text at the foot of every page. It may hold HTML, for example `&copy; 2026 Spartan Laboratories`. Required
+     * unless Dokka's own `footerMessage` is set, which wins over this setting: with neither, the API reference is not
+     * generated, and the failure names this setting.
      */
     public abstract val footer: Property<String>
 }

@@ -2,8 +2,7 @@
 // (buildframework.*), with the helpers they share and their own tests. The build is never published and sets no group.
 
 plugins {
-    // kotlin-dsl is safe here: this is a separate included build compiled on the build-script
-    // classpath, not a library module (it is never published and never on a module's runtime).
+    // Compiles the `.gradle.kts` files under src/main/kotlin into plugins, with the Kotlin that Gradle embeds.
     `kotlin-dsl`
 }
 
@@ -106,6 +105,10 @@ fun Provider<MinimalExternalModuleDependency>.notation(): Provider<String> =
             .joinToString(":")
     }
 
+/**
+ * Generates `BuildVersions.kt`, the notations of the libraries the conventions add to a module, into a source directory
+ * of `main`.
+ */
 val generateBuildVersions = tasks.register<GenerateBuildVersions>("generateBuildVersions") {
     description = "Writes BuildVersions.kt, the versions the conventions add to a module, from the two catalog files."
     constants.put("JUNIT_BOM", libs.junit.bom.notation())
@@ -131,9 +134,11 @@ kotlin {
 // tests, so an empty run means a broken filter or a lost test class. The integration set's tests run on Linux alone,
 // and elsewhere are reported as skipped, which is not an empty run.
 
-// Read by the gating, integration and nonfunctional tests: the repository root, whose catalogs, properties, scripts,
-// workflows, .gitattributes and .gitignore, README and changelogs, branding files, Dokka styles, project site and API
-// dumps they read.
+/**
+ * The absolute path of the repository's root, for the gating, integration and nonfunctional tests, which read its
+ * catalogs, properties, scripts, workflows, `.gitattributes` and `.gitignore`, README and changelogs, branding files,
+ * Dokka styles, project site and API dumps.
+ */
 val repositoryDir: String = layout.projectDirectory.asFile.parentFile.absolutePath
 
 /**
@@ -230,10 +235,9 @@ tasks.named<Test>("test") {
 // so a release job's signing key or Central credentials would change what the publishing plugin does there.
 // Security-sensitive: it also keeps those secrets out of the test JVMs, their reports and their logs. The copy is
 // made at execution, so the build script never reads the environment and the environment is no configuration-cache
-// input. The canary ORG_GRADLE_PROJECT_buildframeworkCanary, added before the copy, must not survive it, and the marker
-// BUILDFRAMEWORK_TEST_ENVIRONMENT, added after it, shows the filter ran; TestEnvironmentGatingTest and
-// TestEnvironmentComponentTest read both. Both are added here, at execution: added at configuration, they would make
-// the task copy the environment then.
+// input. The canary ORG_GRADLE_PROJECT_buildframeworkCanary is added before the copy and must not survive it; the
+// marker BUILDFRAMEWORK_TEST_ENVIRONMENT is added after it and shows the filter ran. Both are added at execution, and
+// TestEnvironmentGatingTest and TestEnvironmentComponentTest read both.
 tasks.withType<Test>().configureEach {
     doFirst {
         val test = this as Test

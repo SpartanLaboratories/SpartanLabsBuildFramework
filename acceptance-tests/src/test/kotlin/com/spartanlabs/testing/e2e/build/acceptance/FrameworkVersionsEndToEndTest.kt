@@ -143,6 +143,7 @@ class FrameworkVersionsEndToEndTest {
             |}
             |""".trimMargin(),
         )
+        // Java 17, the level of the framework's own classes.
         val compiled = ToolProvider.getSystemJavaCompiler()
             .run(null, null, null, "--release", "17", "-d", classes.toString(), source.toString())
         assertEquals(0, compiled)

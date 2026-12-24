@@ -117,6 +117,7 @@ class PluginSourceDeterministicTest {
     @JUnitTest
     fun `published - the init script puts the block in front of a build's plugin and dependency repositories alone`() {
         assertEquals(
+            //language=kotlin
             """
             |beforeSettings {
             |    pluginManagement {

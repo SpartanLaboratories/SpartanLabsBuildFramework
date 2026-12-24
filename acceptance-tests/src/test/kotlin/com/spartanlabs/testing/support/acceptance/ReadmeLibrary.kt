@@ -18,9 +18,9 @@ import com.spartanlabs.testing.support.build.SampleProject
  * - A block that names no file is a piece of a module's script ([withFragments]).
  *
  * The README shows the script of `core` and says that `stats` has the same, so `stats` gets it as long as no block of
- * the README names a script of its own. The README shows no other file: each module gets one documented public
- * function, the build the harness's `gradle.properties`, and the folders the root script takes its style sheets and its
- * logo from one file each, [STYLE_SHEET] and [BRAND_ASSET].
+ * the README names a script of its own. The README shows no other file, so the sample adds what the build needs: one
+ * documented public function in each module, the harness's `gradle.properties`, and one file in each folder the root
+ * script reads, [STYLE_SHEET] for the style sheets and [BRAND_ASSET] for the logo.
  *
  * Every sample is an immutable value, and nothing here reads or writes a file.
  *
@@ -32,6 +32,7 @@ internal class ReadmeLibrary(readme: String) {
 
     private val snippets: List<KotlinSnippet> = KotlinSnippet.parse(readme).getOrThrow()
 
+    // A block that names a file an earlier block has named is another form of the library, and adds none of its files.
     private val scripts: Map<String, String> = snippets.fold(emptyMap()) { files, snippet ->
         if (snippet.scripts.keys.any(files::containsKey)) files else files + snippet.scripts
     }
@@ -100,8 +101,12 @@ internal class ReadmeLibrary(readme: String) {
         internal const val BRAND_ASSET: String = "mark.svg"
 
         private val ASSETS: Map<String, String> = mapOf(
-            "docs/dokka/styles/$STYLE_SHEET" to ":root { --sample: 0; }\n",
-            "docs/brand/$BRAND_ASSET" to """<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>""" + "\n",
+            "docs/dokka/styles/$STYLE_SHEET" to
+                //language=CSS
+                ":root { --sample: 0; }\n",
+            "docs/brand/$BRAND_ASSET" to
+                //language=XML
+                """<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>""" + "\n",
         )
 
         // Each module's one source file, which passes the framework's explicit API mode and detekt.

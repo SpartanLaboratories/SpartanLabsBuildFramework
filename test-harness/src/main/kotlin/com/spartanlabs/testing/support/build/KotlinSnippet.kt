@@ -82,6 +82,7 @@ public data class KotlinSnippet(val line: Int, val heading: String, val text: St
                     val end = (index + 1..lines.lastIndex).firstOrNull { closes(lines[it], backticks) }
                     requireNotNull(end) { "line ${index + 1}: the block is not closed" }
                     if (language in LANGUAGES) {
+                        // Each line loses the opening fence's indentation, or as much of it as the line has.
                         val text = lines.subList(index + 1, end)
                             .joinToString("") { it.drop(it.commonPrefixWith(indentation).length) + "\n" }
                         snippets += KotlinSnippet(index + 1, heading, text)

@@ -341,7 +341,7 @@ These three values are required. Every other setting has a default or is optiona
 | `pom.organization.name`, `pom.organization.url` | none | the organization behind the library |
 | `apiDocs.styleSheets` | the `.css` files in `docs/dokka/styles` at the root, if there are any | the style sheets of the API reference |
 | `apiDocs.assets` | the files in `docs/brand` at the root, if there are any | the files the style sheets refer to, such as the logo |
-| `apiDocs.footer` | required | the text at the foot of every page, which may hold HTML |
+| `apiDocs.footer` | required, unless Dokka's own `footerMessage` is set | the text at the foot of every page, which may hold HTML |
 | `checks.loggingBackend.enabled` | `true` | whether `check` runs the logging-backend check |
 | `checks.loggingBackend.additionalBarredModules` | none | the modules, as `group:module`, that the logging-backend check bars beside the framework's own |
 | `checks.releaseMetadata.strictPins` | none | each module, as `group:module`, that the library pins with `strictly`, to the version it pins; a value may be a provider |
@@ -402,7 +402,7 @@ both; a build that compiles or runs the tests makes neither.
   off is not part of `check`; run by its name, it is skipped and builds nothing it would read.
 - **The release tag** is the Gradle property `spartanBuild.releaseTag`, which a release passes, as in
   `./gradlew publishAndReleaseToMavenCentral -PspartanBuild.releaseTag=v1.0.0`. The release-metadata check accepts the
-  version, `v` and the version, or the library's name, `-` and the version, such as `sample-1.0.0`. Any other tag, an
+  version, `v` and the version, or the library's artifactId, `-` and the version, such as `sample-1.0.0`. Any other tag, an
   empty one included, fails it, and without the property it compares no tag. The third form is for a build that runs
   one module's check alone, `./gradlew :sample:verifyReleasableMetadata -PspartanBuild.releaseTag=sample-1.0.0`: in a
   build of several modules each module compares the tag with its own name. A build with another tag reuses the

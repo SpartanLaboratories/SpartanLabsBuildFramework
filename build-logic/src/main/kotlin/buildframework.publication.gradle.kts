@@ -26,7 +26,8 @@ import com.vanniktech.maven.publish.VersionCatalog
 // another version line sets `version` before applying this convention, as `buildframework.markers-line` does.
 // An upload to Maven Central releases nothing; `publishAndReleaseToMavenCentral` releases.
 // The release is the irreversible step: a version released to Maven Central cannot be changed or uploaded again.
-// A release needs, never committed: the Central credentials and a signing key, as Gradle properties.
+// Security-sensitive: a release needs the Central credentials and a signing key, both as Gradle properties and never
+// committed.
 
 plugins {
     id("com.vanniktech.maven.publish.base")

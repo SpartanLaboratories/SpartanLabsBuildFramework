@@ -23,6 +23,12 @@ internal const val API_REFERENCE_TASK = "dokkaGeneratePublicationHtml"
  * it read the sources at the Kotlin versions the library compiles at, and makes `check` generate the reference. What a
  * script sets on Dokka itself wins.
  *
+ * Where a script gives no value of its own, the style sheets are the `.css` files in `docs/dokka/styles` and the assets
+ * the files in `docs/brand`, both folders of the settings directory, each in name order.
+ *
+ * A task that generates pages fails with an `InvalidUserDataException` that names `apiDocs.footer` when neither that
+ * setting nor Dokka's own footer has a value.
+ *
  * @param settings the block `apiDocs`; it gets its defaults here.
  */
 internal fun Project.configureApiDocs(settings: ApiDocsSettings) {
@@ -69,10 +75,9 @@ private fun requireFooter(task: DokkaGenerateTask) {
  * Links every declaration of the API reference to its source on GitHub. It is for a module whose script has run: it
  * reads the repository's address.
  *
- * Without a valid address there are no links, and the POM says what is wrong with the address: a link whose address
- * fails would fail every build that stores the configuration cache. A module whose sources are not in the settings
- * directory, which is taken for the root of the repository, has no links either: their place in the repository is not
- * known.
+ * Without a valid address there are no links; generating the POM reports what is wrong with the address. A module whose
+ * sources are not in the settings directory, which is taken for the root of the repository, has no links either: their
+ * place in the repository is not known.
  *
  * @param repository the block `repository`.
  */

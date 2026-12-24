@@ -78,7 +78,9 @@ class ApiDocsComponentTest {
     /**
      * Writes a file of the settings directory, which is the in-memory project's own.
      *
-     * @param library the directory of the library in the test's own; the test's own by default.
+     * @param path the file's path in the settings directory.
+     * @param library the directory the library was made in, as a path from the test's own directory, which is the
+     *   default.
      */
     private fun write(path: String, library: String = ".") {
         directory.resolve("$library/project/$path").apply { parentFile.mkdirs() }.writeText("")

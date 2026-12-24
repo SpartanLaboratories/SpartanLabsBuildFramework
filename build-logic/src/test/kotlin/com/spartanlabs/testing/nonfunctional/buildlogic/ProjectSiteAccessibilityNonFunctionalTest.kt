@@ -27,11 +27,11 @@ import org.junit.jupiter.api.Test as JUnitTest
  * the header's brand shrink on a phone's width, so the menu button stays on screen, and underlines the links in the
  * hero's lede, which their colour alone does not set apart from its text.
  *
- * No HTML parser is on the test classpath, so the pages are read by their shape, with regular expressions. The test
- * starts no build and needs no network.
+ * The test starts no build and needs no network.
  */
 class ProjectSiteAccessibilityNonFunctionalTest {
 
+    //region reading a page
     // The text of [html] that a screen reader reads: without the elements marked aria-hidden="true", without the tags,
     // and with each entity that stands for white space read as a space.
     private fun spokenText(html: String): String = html
@@ -55,7 +55,9 @@ class ProjectSiteAccessibilityNonFunctionalTest {
             .firstOrNull { id in attributeValues(it.value, "id") } ?: return null
         return text.substring(tag.range.last + 1).substringBefore("</${tag.groupValues[1]}")
     }
+    //endregion
 
+    //region the pages
     @JUnitTest
     fun `each page declares its language and has exactly one main element`() {
         forEachProjectSitePage { name, text ->
@@ -141,7 +143,9 @@ class ProjectSiteAccessibilityNonFunctionalTest {
             assertTrue(maximum == null || maximum >= 2, "$name: viewport $content limits zoom")
         }
     }
+    //endregion
 
+    //region the stylesheet
     @JUnitTest
     fun `the stylesheet lets the header's brand shrink at a phone's width, so the menu button stays on screen`() {
         // A Windows checkout may end lines with CRLF; the carriage returns go, so the patterns see LF alone.
@@ -186,6 +190,7 @@ class ProjectSiteAccessibilityNonFunctionalTest {
         // WCAG 2.2 success criterion 1.4.1 asks for a cue other than colour.
         assertEquals("underline", decorations.lastOrNull(), "the text-decoration of .lede a, rule by rule: $decorations")
     }
+    //endregion
 
     private companion object {
         // The width of a common phone's screen, in CSS pixels.

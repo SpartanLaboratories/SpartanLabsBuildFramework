@@ -10,7 +10,7 @@ import java.net.URI
 import java.net.URLEncoder
 //endregion
 
-/** A repository on GitHub, with the addresses a library's publication states. */
+/** A repository on GitHub, with the addresses a library's publication states: an immutable value, made only by [of]. */
 internal class GitHubRepository private constructor(
     /** The address of the repository's page, without a slash at its end. */
     val url: String,
@@ -29,14 +29,17 @@ internal class GitHubRepository private constructor(
     /**
      * The address of a file or folder on GitHub.
      *
-     * @param ref a branch, a tag or a commit, or `HEAD` for the default branch.
-     * @param file the path from the repository's root, with `/` between its parts.
-     * @return the address, with what a URL does not take escaped.
+     * @param ref a branch, a tag or a commit, or `HEAD`, GitHub's name for the default branch; not escaped.
+     * @param file the path from the repository's root, with `/` between its parts; not escaped.
+     * @return the address, `https://github.com/<owner>/<repository>/blob/<ref>/<file>`. In `ref` and `file`, each
+     *   character that the path of a URL does not take as it is, such as a space, `%`, `?`, `#` or a letter outside
+     *   ASCII, is percent-encoded in UTF-8.
      */
     fun source(ref: String, file: String): URI {
         val address = URI("https", "github.com", "/$path/blob/$ref/$file", null).toString()
-        // The constructor leaves a letter outside ASCII as it is. toASCIIString() would first compose an accent with
-        // its letter, and to git that is another path.
+        // The constructor escapes the ASCII characters a path does not take and leaves a letter outside ASCII as it is.
+        // That letter is escaped here, character for character: to git, a letter with its accent and the same letter
+        // followed by a combining accent are two paths.
         return URI(address.replace(OUTSIDE_ASCII) { URLEncoder.encode(it.value, Charsets.UTF_8) })
     }
 

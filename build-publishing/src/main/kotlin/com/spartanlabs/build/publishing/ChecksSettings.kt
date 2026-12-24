@@ -24,7 +24,7 @@ import org.gradle.api.tasks.Nested
  *
  * Not for subclassing: Gradle creates the instance.
  */
-// A library could implement an interface, and a setting added later would break it.
+// Gradle generates the implementation of these abstract properties.
 @Suppress("AbstractClassCanBeInterface")
 @SpartanBuildDsl
 public abstract class ChecksSettings internal constructor() {
@@ -78,7 +78,7 @@ public abstract class ChecksSettings internal constructor() {
  *
  * Not for subclassing: Gradle creates the instance.
  */
-// A library could implement an interface, and a setting added later would break it.
+// Gradle generates the implementation of these abstract properties.
 @Suppress("AbstractClassCanBeInterface")
 @SpartanBuildDsl
 public abstract class LoggingBackendSettings internal constructor() {
@@ -97,16 +97,16 @@ public abstract class LoggingBackendSettings internal constructor() {
 
 /**
  * The settings of the release-metadata check, which fails when the library's module metadata is not fit to publish:
- * when its version is not the published one, when a release depends on a snapshot, when a strict pin is missing, and
- * when the release tag in the Gradle property `spartanBuild.releaseTag` is none of the published version, `v` and that
- * version, and the library's name, `-` and that version.
+ * when its version is not the published one, when a release depends on a snapshot, when a strict pin is missing, when
+ * it has no library variant to check, and when the release tag in the Gradle property `spartanBuild.releaseTag` is none
+ * of the published version, `v` and that version, and the module's artifactId, `-` and that version.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.
  *
  * Not for subclassing: Gradle creates the instance.
  */
-// A library could implement an interface, and a setting added later would break it.
+// Gradle generates the implementation of these abstract properties.
 @Suppress("AbstractClassCanBeInterface")
 @SpartanBuildDsl
 public abstract class ReleaseMetadataSettings internal constructor() {
@@ -128,7 +128,7 @@ public abstract class ReleaseMetadataSettings internal constructor() {
  *
  * Not for subclassing: Gradle creates the instance.
  */
-// A library could implement an interface, and a setting added later would break it.
+// Gradle generates the implementation of these abstract properties.
 @Suppress("AbstractClassCanBeInterface")
 @SpartanBuildDsl
 public abstract class UmbrellaJarsSettings internal constructor() {

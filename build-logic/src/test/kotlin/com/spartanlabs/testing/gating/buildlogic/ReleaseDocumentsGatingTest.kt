@@ -72,7 +72,7 @@ class ReleaseDocumentsGatingTest {
         val root = readRepositoryFile("CHANGELOG.md")
 
         releases("markers-core/CHANGELOG.md").forEach { heading ->
-            // GitHub's anchor for a heading: its text in lower case without its punctuation, hyphens aside, and with a
+            // GitHub's anchor for a heading: its text in lower case, the punctuation dropped except hyphens, and a
             // hyphen for each space.
             //language=RegExp
             val anchor = heading.lowercase().replace(Regex("""[^a-z0-9 -]"""), "").replace(' ', '-')
