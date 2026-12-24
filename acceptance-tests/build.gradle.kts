@@ -69,6 +69,15 @@ listOf("e2eTest", "nonfunctionalTest").forEach { name ->
 }
 //endregion
 
+//region the README the end-to-end set builds
+// One end-to-end class builds the Kotlin the README shows, so the README is an input of that set: a change to it reruns
+// the set.
+tasks.named<Test>("e2eTest") {
+    inputs.file(repositoryDir.file("README.md")).withPropertyName("readme")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+}
+//endregion
+
 //region the repository files the gating tests read
 // The gating tests read this build script, the root settings and the set folders of the module's test sources, so the
 // repository directory reaches gatingTest and test, the two tasks that run them, and those files are inputs of both. A
