@@ -211,28 +211,33 @@ class WorkflowsGatingTest {
     }
 
     @JUnitTest
-    fun `the init script names Google's mirror and puts it before Central in both of the settings' containers`() {
-        // The script's statements, one a line, without its comments, so a line that is commented out counts as missing.
+    fun `the init script is, statement for statement, the one that puts Google's mirror before Central`() {
+        // Every line of the script but its comments and blank lines, in order: a statement that is changed, dropped,
+        // commented out, moved or added fails here and not first in a CI job. A change to the script changes this copy.
         val statements = readRepositoryFile(".github/gradle/maven-central-mirror.init.gradle.kts").lines()
             .map { it.trim() }.filterNot { it.isEmpty() || it.startsWith("//") }
 
-        // Whole statements, so a mistyped address fails here and not first in a CI job.
-        listOf(
-            "val mirrorUrl = \"https://maven-central.storage-download.googleapis.com/maven2/\"",
-            "val behindTheMirror = setOf(\"https://repo.maven.apache.org/maven2/\", \"https://plugins.gradle.org/m2\")",
-            "System.setProperty(\"buildframework.central.mirror\", mirrorUrl)",
-        ).forEach { assertTrue(it in statements, "the script lacks: $it") }
-        // The block that runs on the settings, from its first line to the script's end.
-        assertEquals(
-            listOf(
-                "settingsEvaluated {",
-                "if (pluginManagement.repositories.isEmpty()) pluginManagement.repositories.gradlePluginPortal()",
-                "pluginManagement.repositories.askTheMirrorFirst()",
-                "dependencyResolutionManagement.repositories.askTheMirrorFirst()",
-                "}",
-            ),
-            statements.dropWhile { it != "settingsEvaluated {" },
-        )
+        //language=kotlin
+        val expected = """
+            val mirrorUrl = "https://maven-central.storage-download.googleapis.com/maven2/"
+            val behindTheMirror = setOf("https://repo.maven.apache.org/maven2/", "https://plugins.gradle.org/m2")
+            System.setProperty("buildframework.central.mirror", mirrorUrl)
+            fun RepositoryHandler.askTheMirrorFirst() {
+                if (filterIsInstance<MavenArtifactRepository>().none { it.url.toString() in behindTheMirror }) return
+                val mirror = maven {
+                    name = "GoogleCentralMirror"
+                    url = uri(mirrorUrl)
+                }
+                remove(mirror)
+                addFirst(mirror)
+            }
+            settingsEvaluated {
+                if (pluginManagement.repositories.isEmpty()) pluginManagement.repositories.gradlePluginPortal()
+                pluginManagement.repositories.askTheMirrorFirst()
+                dependencyResolutionManagement.repositories.askTheMirrorFirst()
+            }
+            """.trimIndent().lines().map { it.trim() }
+        assertEquals(expected, statements)
     }
 
     @JUnitTest
