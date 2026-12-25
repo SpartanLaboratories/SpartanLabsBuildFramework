@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Nested builds maven central 429",
   "issueTitle": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
   "function": "Maven Central refuses the CI jobs' requests for rate, and the jobs have nowhere else to get their dependencies. The nested builds of the plugin tests start from an empty Gradle home and download everything they resolve in each run; on `main`, two runs failed at `Plugin tests (TestKit)` with HTTP 429, on 2026-12-20 and 2026-12-24. The `API docs (Dokka)` job, which starts no nested build, failed on the same answer once, on 2026-12-22. The fix the issue proposes: let the builds resolve from the machine, through a shared read-only dependency cache or a repository mirror, or, as a smaller step, retry once a set that failed only on a 429. A bug fix to continuous integration.",
-  "status": "planned",
+  "status": "building",
   "sized": "2026-12-25T16:52:29Z",
   "parent": null,
   "fixOf": {
@@ -18,7 +18,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     "title": "Continuous integration",
     "board": "../dashboard.html"
   },
-  "branch": null,
+  "branch": "fix/issue-46-testkit-maven-central-429",
   "baseline": {
     "ref": "main",
     "sha": "5ef76dd68df79b1b0e955bc1a527a2975a114a3c",
@@ -36,10 +36,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "branch",
-    "since": "2026-12-25T17:23:43Z",
-    "updated": "2026-12-25T17:23:43Z",
-    "detail": "The plan has every build of a continuous integration job ask Google's mirror of Maven Central first, through a Gradle init script.",
+    "step": "qa",
+    "since": "2026-12-25T17:35:30Z",
+    "updated": "2026-12-25T17:35:30Z",
+    "detail": "Quality Review 1 running.",
     "steps": [
       "sizing",
       "plan",
@@ -52,17 +52,34 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [],
+    "current": [
+      "built"
+    ],
     "questions": [],
     "research": null,
     "interview": [],
     "plan": null,
-    "stages": [],
+    "stages": [
+      {
+        "id": "fix",
+        "name": "The mirror script, the workflow step and their tests, test-first",
+        "state": "done",
+        "rows": [
+          "nested-build-downloads",
+          "job-downloads",
+          "workflow-test"
+        ],
+        "started": "2026-12-25T17:28:00Z",
+        "finished": "2026-12-25T17:34:54Z",
+        "report": "The regression tests failed before the fix and pass after it. The check on hosted runners comes with the pull request."
+      }
+    ],
     "remediation": null,
     "open": [],
     "event": {
-      "name": "plan-accepted",
-      "at": "2026-12-25T17:23:43Z"
+      "name": "qa-pass",
+      "at": "2026-12-25T17:35:30Z",
+      "note": "Quality Review 1: running"
     },
     "history": {
       "sizing": [
@@ -118,10 +135,61 @@ window.dashboardLive&&window.dashboardLive("plan",
             "since": "2026-12-25T16:52:29Z"
           }
         }
+      ],
+      "branch": [
+        {
+          "since": "2026-12-25T17:23:43Z",
+          "ended": "2026-12-25T17:28:00Z",
+          "endedBy": "branch-cut",
+          "to": "implementation",
+          "event": {
+            "name": "plan-accepted",
+            "at": "2026-12-25T17:23:43Z"
+          },
+          "detail": "The plan has every build of a continuous integration job ask Google's mirror of Maven Central first, through a Gradle init script.",
+          "branch": "fix/issue-46-testkit-maven-central-429"
+        }
+      ],
+      "implementation": [
+        {
+          "since": "2026-12-25T17:28:00Z",
+          "ended": "2026-12-25T17:35:30Z",
+          "endedBy": "qa-pass",
+          "to": "qa",
+          "event": {
+            "name": "implementation-stage",
+            "at": "2026-12-25T17:34:54Z",
+            "note": "fix reported done; Quality Review next"
+          },
+          "detail": "The regression tests failed before the fix and pass after it. The check on hosted runners comes with the pull request.",
+          "stages": [
+            {
+              "id": "fix",
+              "name": "The mirror script, the workflow step and their tests, test-first",
+              "state": "done",
+              "rows": [
+                "nested-build-downloads",
+                "job-downloads",
+                "workflow-test"
+              ],
+              "started": "2026-12-25T17:28:00Z",
+              "finished": "2026-12-25T17:34:54Z",
+              "report": "The regression tests failed before the fix and pass after it. The check on hosted runners comes with the pull request."
+            }
+          ]
+        }
       ]
     },
     "next": null,
-    "qa": [],
+    "qa": [
+      {
+        "pass": 1,
+        "verdict": "running",
+        "date": "2026-12-25",
+        "at": "2026-12-25T17:35:30Z",
+        "findings": {}
+      }
+    ],
     "qaMax": 3,
     "waitingOn": null,
     "resume": null,
@@ -197,6 +265,21 @@ window.dashboardLive&&window.dashboardLive("plan",
       "column": "verdict",
       "label": "Plan accepted",
       "ref": "plan.md"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Branch `fix/issue-46-testkit-maven-central-429` cut; implementation starts at fix"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Implementation done (1 stage); Quality Review next"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Quality Review 1: running"
     }
   ],
   "rows": [
@@ -221,7 +304,29 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "../plan.md#51-the-workflow"
       },
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The nested builds' home got the init script in every CI job that runs Gradle, so their settings list Google's mirror before Maven Central and the Plugin Portal.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Maven Central and the Plugin Portal stayed in the list, behind the mirror, for what it does not hold.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The script, `maven-central-mirror.init.gradle.kts`, changed only the repositories the settings name; a build script's own stayed as written.",
+            "state": "as-planned"
+          },
+          {
+            "text": "In `build`, `docs` and `nested-build-set`, the step directly before the Gradle command copied the script into `build/testkit/home/init.d`.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          ".github/gradle/maven-central-mirror.init.gradle.kts",
+          ".github/workflows/ci.yml"
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -356,7 +461,20 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/46"
       },
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The same step copied the script into `~/.gradle/init.d`, the home of the job's own build and of `build-logic`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`pages.yml`, the site's workflow, was left as it was, on Maven Central alone.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          ".github/workflows/ci.yml"
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -449,7 +567,41 @@ window.dashboardLive&&window.dashboardLive("plan",
         "source": "the code at the baseline"
       },
       "asBuilt": {
-        "state": "pending"
+        "state": "amended",
+        "statements": [
+          {
+            "text": "A new test in `WorkflowsGatingTest` compared the line before each of the three Gradle commands with the whole step, both homes in it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The same test checked that `TestKitHomeLock.kt` sets `build/testkit/home`, the home the step names.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`MavenCentralMirrorIntegrationTest` asserted the order of the repositories in two tests, each with an offline nested build of its own sample.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`MavenCentralMirrorIntegrationTest` starts two offline nested builds, not one (plan section 3, item 3). Section 4 asks for two samples with different settings, and a build has one settings file, so each sample is a build of its own. The comment above the test sets in `build-logic/build.gradle.kts` says one nested build a test.",
+              "hash": "0ebf0d624358"
+            }
+          }
+        ],
+        "files": [
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/WorkflowsGatingTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/MavenCentralMirrorIntegrationTest.kt",
+          "build-logic/build.gradle.kts"
+        ],
+        "changes": [
+          {
+            "what": "The mirror script's test starts two offline nested builds, one for each sample project, where the plan says one.",
+            "why": "The two samples need different settings, and a build has one settings file.",
+            "when": "The mirror script, the workflow step and their tests",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -557,7 +709,20 @@ window.dashboardLive&&window.dashboardLive("plan",
         "source": "the code at the baseline"
       },
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The Continuous integration section gained a bullet: CI's builds ask the mirror first, and a new job that runs Gradle takes the same step.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The table's row for `:build-logic:integrationTest` now says that only the assembly script's tests are limited to Linux, and that the init script's tests start offline nested builds on any system.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "CONTRIBUTING.md"
+        ]
       },
       "options": [
         {
@@ -716,7 +881,31 @@ window.dashboardLive&&window.dashboardLive("plan",
     "source": "plan.md §1, §3 to §6",
     "link": "plan.md#5-risks"
   },
-  "tests": null,
+  "tests": {
+    "base": "6ad55579116c1645a3a08b4d923590d8ea284681",
+    "updated": "2026-12-25T17:34:54Z",
+    "added": [
+      {
+        "class": "com.spartanlabs.testing.integration.buildlogic.MavenCentralMirrorIntegrationTest",
+        "module": "build-logic",
+        "testSet": "integration",
+        "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/MavenCentralMirrorIntegrationTest.kt",
+        "tests": 2,
+        "stage": "fix"
+      }
+    ],
+    "amended": [
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.WorkflowsGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/WorkflowsGatingTest.kt",
+        "tests": 1,
+        "stage": "fix"
+      }
+    ],
+    "relevant": []
+  },
   "roadmap": null,
   "followUps": [
     {

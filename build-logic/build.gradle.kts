@@ -126,13 +126,13 @@ kotlin {
 
 //region build-logic's own test sets
 // build-logic's tests follow the organization's test sets: one package per set,
-// com.spartanlabs.testing.<set>.buildlogic, and one task per set that has tests. build-logic starts no nested build, so
-// it has no e2e task. Its integration set runs the Pages workflow's assembly script with bash, and its nonfunctional
-// set holds the project site's accessibility checks and the check that it loads no code or style from another origin;
-// as in every module both are off `check`, `test` selects neither, and the root's tasks of those names run them. A
-// build cannot apply its own conventions, so the tasks are registered here. Each fails on an empty run: every set has
-// tests, so an empty run means a broken filter or a lost test class. The integration set's tests run on Linux alone,
-// and elsewhere are reported as skipped, which is not an empty run.
+// com.spartanlabs.testing.<set>.buildlogic, and one task per set that has tests. There is no e2e task. The integration
+// set runs the Pages workflow's assembly script with bash, on Linux alone and elsewhere reported as skipped, and tests
+// the init script that puts a mirror of Maven Central first in CI's builds, with one offline nested build a test, in a
+// TestKit directory of its own. The nonfunctional set holds the project site's accessibility checks and the check that
+// it loads no code or style from another origin. As in every module both are off `check`, `test` selects neither, and
+// the root's tasks of those names run them. A build cannot apply its own conventions, so the tasks are registered here.
+// Each fails on an empty run: every set has tests, so an empty run means a broken filter or a lost test class.
 
 /**
  * The absolute path of the repository's root, for the gating, integration and nonfunctional tests, which read its
@@ -161,6 +161,7 @@ fun Test.readsRepositoryFiles() {
         fileTree("../docs/brand"),
         fileTree("../docs/dokka/styles"),
         fileTree("../.github/workflows"),
+        "../.github/gradle/maven-central-mirror.init.gradle.kts",
         // The project site: its files, which the site's tests read and the assembly test copies, and the API dump of each
         // module of the root Dokka aggregate, which tells whether the module renders pages. A module that joins the
         // aggregate adds its dump here.
@@ -204,8 +205,9 @@ registerBuildLogicTestSetTask(
 )
 registerBuildLogicTestSetTask(
     "integration",
-    "Integration - the Pages workflow's assembly script, run with bash on copies of the repository's files. Linux " +
-        "only; off check, and the root's integrationTest runs it.",
+    "Integration - the Pages workflow's assembly script, run with bash on copies of the repository's files, on Linux " +
+        "only, and the init script that puts a mirror of Maven Central first, applied by an offline nested build. Off " +
+        "check; the root's integrationTest runs it.",
 ).configure { readsRepositoryFiles() }
 registerBuildLogicTestSetTask(
     "deterministic",

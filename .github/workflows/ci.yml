@@ -40,6 +40,10 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+      # Maven Central limits the addresses that hosted runners share and answers 429, which fails a build. The init script
+      # makes the builds of each Gradle home it is installed in ask Google's mirror of Maven Central first: ~/.gradle
+      # serves the job's own build and build-logic, build/testkit/home the nested builds.
+      - run: for home in ~/.gradle build/testkit/home; do install -D -m 644 -t "$home/init.d" .github/gradle/maven-central-mirror.init.gradle.kts; done
       - run: ./gradlew build --stacktrace
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -62,6 +66,8 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+      # The mirror of Maven Central comes first, for the reason given in the job build.
+      - run: for home in ~/.gradle build/testkit/home; do install -D -m 644 -t "$home/init.d" .github/gradle/maven-central-mirror.init.gradle.kts; done
       - run: ./gradlew dokkaGeneratePublicationHtml --stacktrace
 
   # Every test set that starts nested builds, each in a job of its own, by its task's name and never by a module's path,
@@ -85,6 +91,8 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+      # The mirror of Maven Central comes first, for the reason given in the job build.
+      - run: for home in ~/.gradle build/testkit/home; do install -D -m 644 -t "$home/init.d" .github/gradle/maven-central-mirror.init.gradle.kts; done
       - run: ./gradlew ${{ matrix.set }} --continue --stacktrace
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -29,8 +29,9 @@ import org.junit.jupiter.api.Test as JUnitTest
  * job of a set may last twice as long as one nested-build task, and `contents: read` is the only permission. In every
  * workflow file each action is pinned to a commit, with its release beside it, and `setup-gradle` is at a v5 release.
  *
- * The Gradle commands of `ci.yml` are three, and `--stacktrace` and `--continue` are their only options. Only a newer
- * push to a pull request cancels a run, never a push to `main`.
+ * The Gradle commands of `ci.yml` are three, and `--stacktrace` and `--continue` are their only options. The step
+ * directly before each installs the init script that makes the job's builds and their nested builds ask a mirror of Maven
+ * Central first. Only a newer push to a pull request cancels a run, never a push to `main`.
  */
 class WorkflowsGatingTest {
 
@@ -193,6 +194,19 @@ class WorkflowsGatingTest {
         val options = inEachJob(Regex("""\./gradlew (.+)""")).flatMap { it.split(" ") }.filter { it.startsWith("-") }
 
         assertEquals(setOf("--stacktrace", "--continue"), options.toSet())
+    }
+
+    @JUnitTest
+    fun `the step before each Gradle command installs the mirror's init script in both Gradle homes`() {
+        // The step whole. ~/.gradle is the home of the job's own build, build/testkit/home that of its nested builds.
+        val step = "for home in ~/.gradle build/testkit/home; do install -D -m 644 -t \"\$home/init.d\" " +
+            ".github/gradle/maven-central-mirror.init.gradle.kts; done"
+
+        //language=RegExp
+        assertEquals(List(3) { step }, inEachJob(Regex("""(?m)^ {6}- run: (.+)\n {6}- run: \./gradlew """)))
+        // The nested builds' home, as the convention that sets it names it.
+        val homeSource = readRepositoryFile("build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestKitHomeLock.kt")
+        assertTrue("dir(\"build/testkit/home\")" in homeSource)
     }
 
     @JUnitTest
