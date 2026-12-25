@@ -27,14 +27,18 @@ class MarkersConsumersGatingTest {
     fun `each consumer takes CI's mirror ahead of Maven Central`() {
         // The scripts are read, never run, so the repository and the version are placeholders.
         val sample = MarkersConsumers.sample(URI("file:///markers"), "0.0.0")
+        // The whole line, so one that is commented out, or that reads the address and adds no repository, fails.
+        val statement = """providers.systemProperty("buildframework.central.mirror").orNull""" +
+            "?.let { mirror -> maven { url = uri(mirror) } }"
 
         listOf(MarkersConsumers.METADATA, MarkersConsumers.POM_ONLY).forEach { consumer ->
             val script = sample.files.getValue("$consumer/${SampleProject.BUILD_SCRIPT_FILE}")
-            val mirror = script.indexOf("""providers.systemProperty("buildframework.central.mirror")""")
+            val lines = script.lines().map { it.trim() }
+            val mirror = lines.indexOf(statement)
 
-            // indexOf gives -1 for a text the script lacks.
-            assertTrue(mirror >= 0, "$consumer does not read the mirror's address:\n$script")
-            assertTrue(mirror < script.indexOf("mavenCentral()"), "$consumer asks Maven Central first:\n$script")
+            // indexOf gives -1 for a line the script lacks.
+            assertTrue(mirror >= 0, "$consumer does not add CI's mirror:\n$script")
+            assertTrue(mirror < lines.indexOf("mavenCentral()"), "$consumer asks Maven Central first:\n$script")
         }
     }
 }
