@@ -23,8 +23,8 @@
     {"id": "types", "label": "Types", "value": "1 public", "note": "0 internal"},
     {"id": "threads", "label": "Threads", "value": "none", "note": "an annotation runs nothing"},
     {"id": "publications", "label": "Publications", "value": "2", "note": "markers-core · markers-core-jvm"},
-    {"id": "tests", "label": "Tests", "value": "5 classes", "note": "across 3 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "1 untyped"}
+    {"id": "tests", "label": "Tests", "value": "6 classes", "note": "across 3 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "2 untyped"}
   ],
   "sides": {"server": "the shared sources", "client": "the publications", "wire": "the proofs", "consumer": "a library's consumer", "external": "the test repository"},
   "words": {"sends": "Hands on"},
@@ -128,7 +128,7 @@
             "t": "The consumer proof",
             "s": ["publishes to build/test-repo, then", "builds two Kotlin 2.2.0 modules:", "one reads the metadata,", "one only the POMs"],
             "d": {
-              "role": "One nested build with every warning an error. Each consumer has to resolve one jar of markers-core-jvm and the standard library 2.3.0 and no other, and its own class has to name the annotation.",
+              "role": "One nested build with every warning an error. Each consumer has to resolve one jar of markers-core-jvm and the standard library 2.3.0 and no other, and its own class has to name the annotation. On CI both ask the workflow's mirror of Maven Central before Maven Central, by the address in the system property buildframework.central.mirror.",
               "vis": "end-to-end test",
               "files": [
                 "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/e2e/annotation/MarkersConsumersEndToEndTest.kt",
@@ -525,14 +525,14 @@
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "5 classes",
+      "sub": "6 classes",
       "body": [
         {
           "id": "bars",
           "kind": "bars",
           "label": "Test classes per test set",
           "rows": [
-            {"id": "gating", "name": "gating", "count": 2, "text": "2"},
+            {"id": "gating", "name": "gating", "count": 3, "text": "3"},
             {"id": "component", "name": "component", "count": 1, "text": "1"},
             {"id": "e2e", "name": "e2e", "count": 2, "text": "2"}
           ]
@@ -540,7 +540,7 @@
         {
           "id": "packages-com-spartanlabs-testing-set",
           "kind": "text",
-          "text": "Packages `com.spartanlabs.testing.<set>.annotation`; run one set with `./gradlew :markers-core:gatingTest`. The e2e set publishes to a local test repository first and is not on `check`. Report: `build/reports/tests/index.html`."
+          "text": "Packages `com.spartanlabs.testing.<set>.annotation`; run one set with `./gradlew :markers-core:gatingTest`. One gating class reads the consumer proof's build scripts and holds that each asks CI's mirror before Maven Central. The e2e set publishes to a local test repository first and is not on `check`. Report: `build/reports/tests/index.html`."
         }
       ]
     },
@@ -596,7 +596,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "1 item · 2026-12-23",
+      "sub": "2 items · 2026-12-25",
       "body": [
         {
           "id": "roadmap",
@@ -651,6 +651,80 @@
                 },
                 {"id": "10-more-its-issues-touch", "kind": "text", "text": "10 more of its issues touch other systems.", "role": "more"}
               ]
+            },
+            {
+              "id": "spartanlabsbuildframework-65",
+              "issue": 65,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
+              "chain": {
+                "landed": 0,
+                "total": 31,
+                "units": [
+                  {"name": "CI's dependency resolution", "state": "current"},
+                  {"name": "The framework built by its own release", "state": "todo"},
+                  {"name": "This build's release guard", "state": "todo"},
+                  {"name": "The release process and the publishing plugin", "state": "todo"},
+                  {"name": "Umbrella check: a folder that does not exist", "state": "todo"},
+                  {"name": "The JVM library plugin under isolated projects", "state": "todo"},
+                  {"name": "KotlinBottools onto the framework", "state": "todo"},
+                  {"name": "The Kotlin a library promises its consumers", "state": "todo"},
+                  {"name": "Test fixtures of a published module", "state": "todo"},
+                  {"name": "WebTools: the JVM modules", "state": "todo"},
+                  {"name": "MyGameTools onto the framework", "state": "todo"},
+                  {"name": "The Gradle the framework is tested on", "state": "todo"},
+                  {"name": "The multiplatform library plugin", "state": "todo"},
+                  {"name": "The markers for JavaScript and Wasm", "state": "todo"},
+                  {"name": "GeneralTools 3.0.0 onto the framework", "state": "todo"},
+                  {"name": "SpartanGraphics onto the framework", "state": "todo"},
+                  {"name": "WebTools: the multiplatform modules", "state": "todo"},
+                  {"name": "The organization's Dokka theme", "state": "todo"},
+                  {"name": "Values a library's modules share", "state": "todo"},
+                  {"name": "The root of a multi-module library", "state": "todo"},
+                  {"name": "A settings plugin", "state": "todo"},
+                  {"name": "Conventions for a JVM application", "state": "todo"},
+                  {"name": "Harness: a directory that is not a path", "state": "todo"},
+                  {"name": "Harness: an Error hidden by close()", "state": "todo"},
+                  {"name": "The in-memory project helper's tests", "state": "todo"},
+                  {"name": "A smoke test of behaviour in the gating sets", "state": "todo"},
+                  {"name": "System types on the state board", "state": "todo"},
+                  {"name": "How Gradle plugin code logs", "state": "todo"},
+                  {"name": "The framework's card on the organization's page", "state": "todo"},
+                  {"name": "MyGameServer's compiler", "state": "todo"},
+                  {"name": "MyGameClient's compiler", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartanlabsbuildframework-46",
+                      "issue": 46,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-20",
+                      "issue": 20,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "JavaScript and Wasm targets for the markers",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "29-more-its-issues-touch",
+                  "kind": "text",
+                  "text": "29 more of its issues touch other systems, or are other repositories'.",
+                  "role": "more"
+                }
+              ]
             }
           ]
         }
@@ -659,23 +733,8 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-24",
-      "body": [
-        {
-          "id": "issues",
-          "kind": "issues",
-          "rows": [
-            {
-              "id": "spartanlabsbuildframework-20",
-              "issue": 20,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "JavaScript and Wasm targets for the markers",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            }
-          ]
-        }
-      ]
+      "sub": "0 open · 2026-12-25",
+      "body": [{"id": "none", "kind": "text", "text": "None: a roadmap item claims every open issue that touches the system."}]
     },
     {
       "id": "plans-documents",
@@ -707,6 +766,10 @@
               "text": "[#14](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14) [The first release](board:14) — the issue board that took the markers' line to `1.0.0` and added the test of the published files; [as built](file:docs/plans/1-jvm-build-framework/14-first-release/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/14-first-release/consequences.md)"
             },
             {
+              "id": "46-mirror-maven-central-issue",
+              "text": "[#46](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/46) [CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central](board:46) — the issue board that made the consumer proof ask CI's mirror of Maven Central first; [as built](file:docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/final-implementation.md), [the known gaps it leaves](file:docs/plans/1-jvm-build-framework/5-ci/consequences.md#8-known-gaps)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -723,7 +786,9 @@
     "boards": {
       "1": "at:docs/plans/1-jvm-build-framework",
       "11": "at:docs/plans/1-jvm-build-framework/11-markers",
-      "14": "at:docs/plans/1-jvm-build-framework/14-first-release"
+      "14": "at:docs/plans/1-jvm-build-framework/14-first-release",
+      "46": "at:docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429",
+      "65": "at:docs/plans/65-roadmap-after-1-0-0"
     }
   }
 }

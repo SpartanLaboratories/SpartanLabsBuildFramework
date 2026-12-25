@@ -1384,41 +1384,41 @@ span.wait-chip.st-closed{border-color:var(--muted)}
 @media (max-width:640px){.rows-by-stage-frame{display:none}.rows-by-stage-list{display:block}}
 /* slot s06 end */
 /* slot s07 begin */
-/* The change's lines by folder on an issue board (As built's fourth sub-Tab, asBuilt.footprint): a partition of folders, each a Cell as wide as the
+/* The change's lines by folder on an issue board (As built's fourth sub-Tab, asBuilt.footprint): the footprint PartitionBar, each folder a part as wide as the
    lines changed under it; a system's slot for code, tests and ABI dumps where the system has a colour on the board (a wash of it, its slot as the
-   Cell's top edge, the text in ink so it reads in both themes), muted for several systems or none, neutral for documents, build files and boards;
+   part's top edge, the text in ink so it reads in both themes), muted for several systems or none, neutral for documents, build files and boards;
    the selection outlined in ink; nothing dashed (nothing in it is planned), no status colour */
 .fold-figure{margin:6px 0 14px;min-width:0}
 .fold-figure .lede{margin:0 0 6px}
 .fold-facts{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px;font-size:12.5px;color:var(--ink-2)}
 .fold-facts b{color:var(--ink);font-weight:600}
 .fold-note{margin:0 0 8px;font-size:13px;color:var(--ink-2)}
-.fold-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
-.kind-chip{appearance:none;font:600 12.5px/1.2 var(--sans);padding:4px 8px;border:1px solid var(--ink-2);border-radius:2px;background:var(--surface);color:var(--ink-2);cursor:pointer;max-width:100%;overflow-wrap:anywhere}
-.kind-chip small{font-weight:500;font-size:11px;margin-left:5px;color:var(--muted)}
-.kind-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
-.kind-chip[aria-pressed="true"] small{color:var(--surface);opacity:.8}
-.kind-chip:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.fold-kinds{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.kind-togglebutton{appearance:none;font:600 12.5px/1.2 var(--sans);padding:4px 8px;border:1px solid var(--ink-2);border-radius:2px;background:var(--surface);color:var(--ink-2);cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.kind-togglebutton small{font-weight:500;font-size:11px;margin-left:5px;color:var(--muted)}
+.kind-togglebutton[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.kind-togglebutton[aria-pressed="true"] small{color:var(--surface);opacity:.8}
+.kind-togglebutton:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .fold-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin:0 0 6px;font:600 13px/1.3 var(--sans);overflow-wrap:anywhere;min-width:0}
 .fold-crumbs .crumb-button{appearance:none;border:0;background:none;color:var(--link);font:inherit;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .fold-crumbs .crumb-button[aria-current="true"]{text-decoration:none;color:var(--ink);cursor:default}
 .fold-crumbs .crumb-button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .fold-frame{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
 .fold-svg{display:block}
-.fold-svg .fold-cell{cursor:pointer}
-.fold-svg .fold-cell rect.fill{stroke:var(--surface);stroke-width:1.5}
-.fold-svg .fold-cell.lit rect.fill{fill:color-mix(in srgb,var(--c) 26%,var(--surface))}
-.fold-svg .fold-cell.lit rect.edge{fill:var(--c)}
-.fold-svg .fold-cell.muted rect.fill{fill:color-mix(in srgb,var(--muted) 24%,var(--surface))}
-.fold-svg .fold-cell.muted rect.edge{fill:var(--muted)}
-.fold-svg .fold-cell.neutral rect.fill{fill:var(--surface-2);stroke:var(--line)}
-.fold-svg .fold-cell.neutral rect.edge{fill:none}
-.fold-svg .fold-cell text{font:600 12px var(--sans);fill:var(--ink);pointer-events:none}
-.fold-svg .fold-cell text.n2{font:500 10.5px var(--sans);fill:var(--ink-2)}
-.fold-svg .fold-cell:focus{outline:none}
-.fold-svg .fold-cell:focus-visible rect.fill{stroke:var(--focus);stroke-width:3}
-.fold-svg .fold-cell.reach rect.fill{stroke:var(--ink-2);stroke-width:2}
-.fold-svg .fold-cell.sel rect.fill{stroke:var(--ink);stroke-width:3}
+.fold-svg .fold-part{cursor:pointer}
+.fold-svg .fold-part rect.fill{stroke:var(--surface);stroke-width:1.5}
+.fold-svg .fold-part.lit rect.fill{fill:color-mix(in srgb,var(--c) 26%,var(--surface))}
+.fold-svg .fold-part.lit rect.edge{fill:var(--c)}
+.fold-svg .fold-part.muted rect.fill{fill:color-mix(in srgb,var(--muted) 24%,var(--surface))}
+.fold-svg .fold-part.muted rect.edge{fill:var(--muted)}
+.fold-svg .fold-part.neutral rect.fill{fill:var(--surface-2);stroke:var(--line)}
+.fold-svg .fold-part.neutral rect.edge{fill:none}
+.fold-svg .fold-part text{font:600 12px var(--sans);fill:var(--ink);pointer-events:none}
+.fold-svg .fold-part text.n2{font:500 10.5px var(--sans);fill:var(--ink-2)}
+.fold-svg .fold-part:focus{outline:none}
+.fold-svg .fold-part:focus-visible rect.fill{stroke:var(--focus);stroke-width:3}
+.fold-svg .fold-part.reach rect.fill{stroke:var(--ink-2);stroke-width:2}
+.fold-svg .fold-part.sel rect.fill{stroke:var(--ink);stroke-width:3}
 .fold-list{display:none;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .fold-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;padding:6px 2px;border-bottom:1px solid var(--hair);font-size:13px;min-width:0}
 .fold-row button{appearance:none;background:none;border:0;color:var(--ink);font:inherit;text-align:left;padding:0;cursor:pointer;overflow-wrap:anywhere;min-width:0}
@@ -1770,7 +1770,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "title": "JVM build framework",
   "issueTitle": "JVM build framework: convention plugins, version catalog and the organization's markers",
   "function": "Every library in the organization builds its own Gradle build-logic: KotlinBottools, WebTools and MyGameTools each carry their own library and publishing convention plugins, and KotlinBottools and WebTools each carry their own Java-floor scan, so the organization's build policy is implemented again in each repository. This work makes this repository the organization's build framework for JVM libraries, published on Maven Central under `io.github.spartanlaboratories` and applied by a library at a pinned version: a base convention plugin (the Java floor, the toolchain, detekt and the named test sets), a JVM library plugin on it (Kotlin/JVM, explicit API mode, the binary-compatibility check), a publishing plugin (Dokka and its javadoc jar, the sources jar, signing, the POM and the Maven Central publication), a published version catalog, and a module of the organization's markers such as `@SupportedExtension`, made generic from KotlinBottools' `build-logic`. A tracking issue: its architecture decides its units; the multiplatform plugin and moving each library onto the framework follow in issues of their own.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-06T17:42:56Z",
   "parent": null,
   "fixOf": null,
@@ -1780,7 +1780,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "sha": "5227d773615548941deb432a02527befcbfd74a7",
     "date": "2026-12-06"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "5fc744224ed08e6628a91b07e572bf2cb39b1ee8",
+    "merge": "5fc744224ed08e6628a91b07e572bf2cb39b1ee8",
+    "pr": 62,
+    "date": "2026-12-24",
+    "at": "2026-12-24T05:10:04Z"
+  },
   "systems": [
     {
       "slug": "repository-build",
@@ -1872,10 +1878,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "wip": {
-    "step": "implementation",
-    "since": "2026-12-06T23:41:43Z",
-    "updated": "2026-12-23T21:46:19Z",
-    "detail": "11 of 12 units landed; #14 in progress.",
+    "step": "landed",
+    "since": "2026-12-24T05:10:04Z",
+    "updated": "2026-12-24T05:29:43Z",
+    "detail": "Landed: 12 of 12 units, the last #14 in PR #62.",
     "steps": [
       "sizing",
       "interview",
@@ -1888,9 +1894,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "implementation",
       "landed"
     ],
-    "current": [
-      "first-release.built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -2057,9 +2061,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       }
     ],
     "event": {
-      "name": "sub-issues-filed",
-      "at": "2026-12-06T23:13:46Z",
-      "note": "final: filing done"
+      "name": "landed",
+      "at": "2026-12-24T05:29:43Z",
+      "note": "#14, its last unit, landed in PR #62"
     },
     "history": {
       "sizing": [
@@ -3000,6 +3004,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "total": 12
           }
         }
+      ],
+      "implementation": [
+        {
+          "since": "2026-12-06T23:41:43Z",
+          "ended": "2026-12-24T05:10:04Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "sub-issues-filed",
+            "at": "2026-12-06T23:13:46Z",
+            "note": "final: filing done"
+          },
+          "detail": "12 of 12 units landed."
+        }
       ]
     },
     "next": null,
@@ -3237,6 +3255,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-06",
       "ref": "architecture.md",
       "note": "The architecture final: twelve units in landing order, each with its scope and blockers (§11), every open point of the research settled, and how this repository's own modules are built after the first release ruled (§5, follow-up F10). Its consequences are in consequences.md."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-24",
+      "ref": "PR #62",
+      "note": "merged as 5fc7442"
     }
   ],
   "trail": [
@@ -3615,6 +3640,17 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-23",
       "column": "built",
       "label": "#14 started"
+    },
+    {
+      "date": "2026-12-24",
+      "column": "built",
+      "label": "#14 landed"
+    },
+    {
+      "date": "2026-12-24",
+      "column": "built",
+      "label": "Landed: every unit, the last #14 in PR #62, merge 5fc7442",
+      "ref": "PR #62"
     }
   ],
   "rows": [
@@ -6940,7 +6976,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#9-extension-and-stability",
               "heading": "9. Extension and stability",
               "paragraph": "The framework is a library of build logic, so R-132 applies to it in this form: the conventions are the mechanism, and every value a library might reasonably disagree with is a setting whose default is the organization's.",
-              "hash": "88dd80112119"
+              "hash": "80f4867f689a"
             }
           },
           {
@@ -16687,1203 +16723,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         "board": "14-first-release/dashboard.html",
         "folder": "14-first-release/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-24T02:59:19Z",
-          "updated": "2026-12-24T04:58:28Z",
-          "detail": "Document: 7 of 7 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-24",
-              "at": "2026-12-24T01:07:04Z",
-              "findings": {
-                "test": 8,
-                "code": 6
-              },
-              "severity": {
-                "minor": 4,
-                "other": 10
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/14-first-release/ca070e8d/tests/index.html",
-              "note": "Changes requested on 14 findings, 8 on the tests and 6 on the code, 4 of them minor; the 6 on the code are wordings, and neither the code nor the release's 32 files have a defect. They touch six Rows: the two version lines, how a library applies the framework, the test of the README's snippets, the first section of each CHANGELOG, the site's pre-release status, and the release to Maven Central. One of the gaps stays as a known gap: the README's blocks that name no file are only run with Gradle's `help` task, which shows that they compile and run and not that they do what the text around them says. The test check ran the ten test classes the change adds or amends, and all 86 tests passed (28 gating, 22 component, 2 integration, 28 deterministic, 6 end-to-end). The fixes are made, then Quality Review 2."
-            },
-            {
-              "pass": 2,
-              "verdict": "changes-requested",
-              "date": "2026-12-24",
-              "at": "2026-12-24T02:11:20Z",
-              "findings": {
-                "test": 4,
-                "code": 3
-              },
-              "severity": {
-                "minor": 7,
-                "other": 0
-              },
-              "route": "on-the-spot",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-jvm-build-framework/14-first-release/949b5d33/tests/index.html",
-              "note": "Changes requested on 7 findings, all minor, 4 on the tests and 3 on the texts, and none in a published file. The README's snippet for a module with the Kotlin plugin alone needs its precondition stated, `CONTRIBUTING.md` lacks one exception, `consequences.md` is behind the build, and four tests can be tighter. They touch four Rows: how a library applies the framework, the test of the README's snippets, the site's pre-release status, and the settings surface. The test check ran the five test classes the fixes for Quality Review 1 added or changed, and all 57 tests passed (21 gating, 15 deterministic, 13 end-to-end, 8 non-functional). The findings are fixed in place, with no further review."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-14-first-release",
-          "event": {
-            "name": "document",
-            "at": "2026-12-24T04:58:28Z",
-            "note": "7 of 7 stages done"
-          },
-          "asked": [
-            {
-              "step": "plan",
-              "text": "What should the setting repository.defaultBranch be called when it freezes?",
-              "options": [
-                "repository.sourceRef",
-                "repository.ref",
-                "Keep defaultBranch"
-              ],
-              "answer": "`repository.sourceRef`",
-              "asked": "2026-12-23T22:19:20Z",
-              "answered": "2026-12-23T22:23:02Z"
-            },
-            {
-              "step": "plan",
-              "text": "Do the other names under review freeze as they are?",
-              "options": [
-                "Keep all",
-                "Rename checks, releaseMetadata and umbrellaJars.modules",
-                "Rename only umbrellaJars.modules to moduleDirectories"
-              ],
-              "answer": "Yes, all of them stay.",
-              "asked": "2026-12-23T22:19:20Z",
-              "answered": "2026-12-23T22:23:02Z"
-            },
-            {
-              "step": "plan",
-              "text": "How much does the README's root block of a library of several modules cover?",
-              "options": [
-                "Only the lines the build needs",
-                "Those and the API reference over the modules",
-                "Everything issue #17 lists"
-              ],
-              "answer": "The plugins and the API reference over the modules.",
-              "asked": "2026-12-23T22:19:20Z",
-              "answered": "2026-12-23T22:23:02Z"
-            },
-            {
-              "step": "plan",
-              "text": "What do the first 1.0.0 changelog sections hold?",
-              "options": [
-                "Rename the heading and correct what became untrue",
-                "Also remove the Fixed groups",
-                "Rewrite each section as a short account of the published artifacts"
-              ],
-              "answer": "They drop their Fixed groups; what a library can see moves into Added.",
-              "asked": "2026-12-23T22:19:20Z",
-              "answered": "2026-12-23T22:23:02Z"
-            },
-            {
-              "step": "plan",
-              "text": "Does the landing wait for SpartanLaboratories/.github#35?",
-              "options": [
-                "Wait",
-                "Do not wait"
-              ],
-              "answer": "No. That issue has landed since.",
-              "asked": "2026-12-23T22:19:20Z",
-              "answered": "2026-12-23T22:23:02Z"
-            }
-          ],
-          "stages": [
-            {
-              "id": "rename",
-              "name": "The renamed setting",
-              "state": "done",
-              "rows": [
-                "settings-surface"
-              ],
-              "brief": "The setting that says what the source links lead to carries the name it keeps.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "rename-setting",
-                  "name": "Rename the setting and what reads it",
-                  "state": "done",
-                  "finished": "2026-12-24T00:14:38Z"
-                },
-                {
-                  "id": "rename-dump",
-                  "name": "Write the API dump",
-                  "state": "done",
-                  "finished": "2026-12-24T00:14:48Z"
-                }
-              ],
-              "started": "2026-12-24T00:11:09Z",
-              "finished": "2026-12-24T00:15:23Z",
-              "report": "`repository.defaultBranch` is `repository.sourceRef`, with its convention's constant, the function that builds the link, three tests, the README's row and the API dump, which `apiDump` wrote with one changed line. `:build-publishing:check` passes."
-            },
-            {
-              "id": "harness",
-              "name": "The harness's reader and init script",
-              "state": "done",
-              "rows": [
-                "snippet-test"
-              ],
-              "brief": "The test harness reads a document's Kotlin blocks and puts file repositories in front of a build's own.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "harness-snippets",
-                  "name": "Read a document's Kotlin blocks",
-                  "state": "done",
-                  "finished": "2026-12-24T00:15:35Z"
-                },
-                {
-                  "id": "harness-init",
-                  "name": "Make a plugin source's init script",
-                  "state": "done",
-                  "finished": "2026-12-24T00:15:51Z"
-                }
-              ],
-              "started": "2026-12-24T00:15:23Z",
-              "finished": "2026-12-24T00:15:51Z",
-              "report": "`KotlinSnippet` reads the Kotlin blocks of a Markdown document and the scripts of a block that names its files, and `PluginSource.Published.initScript` puts the file repositories in front of a build's own. `:test-harness:check` passes, with 13 tests of the reader and 15 of the plugin source."
-            },
-            {
-              "id": "readme",
-              "name": "The README's account",
-              "state": "done",
-              "rows": [
-                "readme-account",
-                "settings-surface"
-              ],
-              "brief": "The README says how a library applies the framework.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "readme-section",
-                  "name": "Write the new section",
-                  "state": "done",
-                  "finished": "2026-12-24T00:16:10Z"
-                },
-                {
-                  "id": "readme-reference",
-                  "name": "Correct the reference sections and the status",
-                  "state": "done",
-                  "finished": "2026-12-24T00:16:10Z"
-                }
-              ],
-              "started": "2026-12-24T00:15:51Z",
-              "finished": "2026-12-24T00:16:10Z",
-              "report": "The README has the section \"Applying the framework\" with its six topics, its status names the first release's version and the releases page, and the reference sections link to the account. It holds fourteen Kotlin blocks: four that name files and ten pieces."
-            },
-            {
-              "id": "changelogs",
-              "name": "The first released sections",
-              "state": "done",
-              "rows": [
-                "changelogs"
-              ],
-              "brief": "Both changelogs have their section for the first release.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "changelogs-root",
-                  "name": "Write the framework's section",
-                  "state": "done",
-                  "finished": "2026-12-24T00:16:24Z"
-                },
-                {
-                  "id": "changelogs-markers",
-                  "name": "Write the markers' section",
-                  "state": "done",
-                  "finished": "2026-12-24T00:16:25Z"
-                }
-              ],
-              "started": "2026-12-24T00:16:10Z",
-              "finished": "2026-12-24T00:16:25Z",
-              "report": "Both changelogs have an empty `[Unreleased]` and a `[1.0.0] - 2026-12-23` section with one group, `Added`. The root one links to the markers' section, and the header links of both lead to the versioning standard's present page."
-            },
-            {
-              "id": "versions",
-              "name": "Both lines at 1.0.0",
-              "state": "done",
-              "rows": [
-                "version-lines",
-                "central-release"
-              ],
-              "brief": "Both version lines are at 1.0.0, and the documents that name them are tied to them.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "versions-entries",
-                  "name": "Move the entries and set the wait",
-                  "state": "done",
-                  "finished": "2026-12-24T00:16:41Z"
-                },
-                {
-                  "id": "versions-tests",
-                  "name": "Tie the documents to the entries",
-                  "state": "done",
-                  "finished": "2026-12-24T00:17:28Z"
-                }
-              ],
-              "started": "2026-12-24T00:16:25Z",
-              "finished": "2026-12-24T00:17:28Z",
-              "report": "Both version lines are `1.0.0` and a release waits an hour for Maven Central's validation. `ReleaseDocumentsGatingTest` ties the README's coordinates and both changelogs to the entries. `./gradlew build` passes at `1.0.0`."
-            },
-            {
-              "id": "snippet-test",
-              "name": "The test of the README's snippets",
-              "state": "done",
-              "rows": [
-                "snippet-test"
-              ],
-              "brief": "Every Kotlin snippet of the README is built by a test.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "snippet-library",
-                  "name": "Read the README as a library",
-                  "state": "done",
-                  "finished": "2026-12-24T00:17:45Z"
-                },
-                {
-                  "id": "snippet-builds",
-                  "name": "Build what it shows",
-                  "state": "done",
-                  "finished": "2026-12-24T00:19:11Z"
-                },
-                {
-                  "id": "snippet-fault",
-                  "name": "See it fail on a wrong version",
-                  "state": "done",
-                  "finished": "2026-12-24T00:19:39Z"
-                }
-              ],
-              "started": "2026-12-24T00:17:28Z",
-              "finished": "2026-12-24T00:20:31Z",
-              "report": "`ReadmeSnippetsEndToEndTest` builds every Kotlin block of the README and passes, 5 tests over four nested builds. With the README's catalog at `1.0.1` it failed with `Could not find io.github.spartanlaboratories:build-catalog:1.0.1`, and `ReleaseDocumentsGatingTest` failed too; the fault is undone and both pass again."
-            },
-            {
-              "id": "prose",
-              "name": "The site and the contributors' guide",
-              "state": "done",
-              "rows": [
-                "site-status",
-                "version-lines",
-                "central-release"
-              ],
-              "brief": "The site and the contributors' guide read true before and after the release.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "prose-site",
-                  "name": "Replace the page's status",
-                  "state": "done",
-                  "finished": "2026-12-24T00:20:46Z"
-                },
-                {
-                  "id": "prose-contributing",
-                  "name": "Write the versioning and release rules",
-                  "state": "done",
-                  "finished": "2026-12-24T00:20:46Z"
-                }
-              ],
-              "started": "2026-12-24T00:20:31Z",
-              "finished": "2026-12-24T00:21:02Z",
-              "report": "The page carries no release status and links to the releases page and the README's account, with the links of its lede underlined. `CONTRIBUTING.md` has the rules on what moves a version and how a release is made. `:build-logic:check`, with the site's link tests, passes."
-            },
-            {
-              "id": "verification",
-              "name": "The verification at 1.0.0",
-              "state": "done",
-              "rows": [
-                "version-lines",
-                "changelogs",
-                "site-status",
-                "central-release"
-              ],
-              "brief": "The whole repository passes at 1.0.0, and the files of a release come out complete and signed.",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "verify-build",
-                  "name": "./gradlew build",
-                  "state": "done",
-                  "finished": "2026-12-24T00:21:24Z"
-                },
-                {
-                  "id": "verify-docs",
-                  "name": "The API reference",
-                  "state": "done",
-                  "finished": "2026-12-24T00:21:50Z"
-                },
-                {
-                  "id": "verify-integration",
-                  "name": "integrationTest",
-                  "state": "done",
-                  "finished": "2026-12-24T00:34:19Z"
-                },
-                {
-                  "id": "verify-e2e",
-                  "name": "e2eTest",
-                  "state": "done",
-                  "finished": "2026-12-24T00:39:37Z"
-                },
-                {
-                  "id": "verify-nonfunctional",
-                  "name": "nonfunctionalTest",
-                  "state": "done",
-                  "finished": "2026-12-24T00:44:41Z"
-                },
-                {
-                  "id": "verify-rehearsal",
-                  "name": "The signed rehearsal",
-                  "state": "done",
-                  "finished": "2026-12-24T00:45:01Z"
-                },
-                {
-                  "id": "verify-headings",
-                  "name": "The changelogs' headings and link",
-                  "state": "done",
-                  "finished": "2026-12-24T00:22:10Z"
-                },
-                {
-                  "id": "verify-page",
-                  "name": "The lede in both themes",
-                  "state": "done",
-                  "finished": "2026-12-24T00:22:10Z"
-                }
-              ],
-              "started": "2026-12-24T00:21:02Z",
-              "finished": "2026-12-24T00:45:01Z",
-              "report": "Every run passes at `1.0.0`, with no crash and no HTTP 429: `build` (917 tests), the API reference with no warning, `integrationTest` (156 passed, 4 that run on Linux alone skipped), `e2eTest` (73) and `nonfunctionalTest` (48). The signed rehearsal ended with `The files are complete and signed, and none names a snapshot.` The changelogs' headings and link agree, and the lede's links are underlined in both themes.",
-              "result": "passed"
-            }
-          ],
-          "remediation": {
-            "pass": 2,
-            "route": "on-the-spot",
-            "steps": [
-              {
-                "id": "fixes",
-                "name": "Fixes for Quality Review 2's findings",
-                "state": "done",
-                "finished": "2026-12-24T02:47:03Z",
-                "report": "The seven small points are corrected. All sets pass at 1.0.0, 1206 tests with 4 skipped that run on Linux alone, and the signed rehearsal passed on the final files."
-              }
-            ]
-          },
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-24T02:59:19Z",
-                "finished": "2026-12-24T03:17:13Z"
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-24T03:17:13Z",
-                "finished": "2026-12-24T04:47:01Z"
-              },
-              {
-                "id": "dokka-check",
-                "name": "Dokka check",
-                "state": "done",
-                "finished": "2026-12-24T04:47:01Z"
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "finished": "2026-12-24T04:47:01Z"
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "finished": "2026-12-24T04:47:01Z"
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-24T04:47:50Z",
-                "finished": "2026-12-24T04:56:32Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-24T04:56:32Z",
-                "finished": "2026-12-24T04:58:28Z"
-              }
-            ]
-          },
-          "open": [
-            {
-              "text": "Whether the first release goes ahead while the organization's changelog rule for a second version line (SpartanLaboratories/.github#33) is open.",
-              "raised": "sized",
-              "ref": "SpartanLaboratories/.github#33",
-              "shownOpen": "2026-12-23T21:46:19Z",
-              "resolved": "2026-12-23T22:19:20Z"
-            },
-            {
-              "text": "Whether the landing waits for the versioning rule for build tooling (SpartanLaboratories/.github#35).",
-              "raised": "halted",
-              "ref": "SpartanLaboratories/.github#35",
-              "shownOpen": "2026-12-23T22:19:20Z",
-              "resolved": "2026-12-23T22:23:02Z"
-            }
-          ],
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-23T21:46:19Z",
-                "endedBy": "sized",
-                "to": "plan"
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-23T21:46:19Z",
-                "ended": "2026-12-23T22:19:20Z",
-                "endedBy": "halted",
-                "to": "plan",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-23T21:46:19Z"
-                },
-                "detail": "Sized; the plan starts.",
-                "open": [
-                  {
-                    "text": "Whether the first release goes ahead while the organization's changelog rule for a second version line (SpartanLaboratories/.github#33) is open.",
-                    "raised": "sized",
-                    "ref": "SpartanLaboratories/.github#33",
-                    "shownOpen": "2026-12-23T21:46:19Z"
-                  }
-                ],
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-23T21:46:19Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "current",
-                      "started": "2026-12-23T21:46:19Z"
-                    },
-                    {
-                      "id": "write",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "check",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "report",
-                      "state": "todo"
-                    }
-                  ]
-                },
-                "held": true,
-                "asked": [
-                  {
-                    "text": "What should the setting repository.defaultBranch be called when it freezes?",
-                    "options": [
-                      "repository.sourceRef",
-                      "repository.ref",
-                      "Keep defaultBranch"
-                    ],
-                    "answer": "`repository.sourceRef`",
-                    "asked": "2026-12-23T22:19:20Z",
-                    "answered": "2026-12-23T22:23:02Z"
-                  },
-                  {
-                    "text": "Do the other names under review freeze as they are?",
-                    "options": [
-                      "Keep all",
-                      "Rename checks, releaseMetadata and umbrellaJars.modules",
-                      "Rename only umbrellaJars.modules to moduleDirectories"
-                    ],
-                    "answer": "Yes, all of them stay.",
-                    "asked": "2026-12-23T22:19:20Z",
-                    "answered": "2026-12-23T22:23:02Z"
-                  },
-                  {
-                    "text": "How much does the README's root block of a library of several modules cover?",
-                    "options": [
-                      "Only the lines the build needs",
-                      "Those and the API reference over the modules",
-                      "Everything issue #17 lists"
-                    ],
-                    "answer": "The plugins and the API reference over the modules.",
-                    "asked": "2026-12-23T22:19:20Z",
-                    "answered": "2026-12-23T22:23:02Z"
-                  },
-                  {
-                    "text": "What do the first 1.0.0 changelog sections hold?",
-                    "options": [
-                      "Rename the heading and correct what became untrue",
-                      "Also remove the Fixed groups",
-                      "Rewrite each section as a short account of the published artifacts"
-                    ],
-                    "answer": "They drop their Fixed groups; what a library can see moves into Added.",
-                    "asked": "2026-12-23T22:19:20Z",
-                    "answered": "2026-12-23T22:23:02Z"
-                  },
-                  {
-                    "text": "Does the landing wait for SpartanLaboratories/.github#35?",
-                    "options": [
-                      "Wait",
-                      "Do not wait"
-                    ],
-                    "answer": "No. That issue has landed since.",
-                    "asked": "2026-12-23T22:19:20Z",
-                    "answered": "2026-12-23T22:23:02Z"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-23T22:23:02Z",
-                "ended": "2026-12-23T22:24:22Z",
-                "endedBy": "research-planning",
-                "to": "research",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-23T22:23:02Z"
-                },
-                "detail": "Resumed at the plan.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-23T21:46:19Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "current",
-                      "started": "2026-12-23T21:46:19Z"
-                    },
-                    {
-                      "id": "write",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "check",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "report",
-                      "state": "todo"
-                    }
-                  ]
-                }
-              },
-              {
-                "since": "2026-12-23T22:50:30Z",
-                "ended": "2026-12-24T00:09:44Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-24T00:07:14Z"
-                },
-                "detail": "The consequences are recorded: nine publications that can never be changed once released, a settings surface frozen from 1.0.0, what each landed unit's open row becomes, and four known gaps, the first being what only the upload can show.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-23T21:46:19Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-23T21:46:19Z",
-                      "finished": "2026-12-23T23:39:56Z",
-                      "report": "The unit's scope, seams and stability tiers hold against the landed units and today's rules, and a trial copy with the whole change builds with its tests passing at 1.0.0."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-23T23:39:56Z",
-                      "finished": "2026-12-23T23:49:31Z",
-                      "report": "The plan is drafted: both version lines at 1.0.0, the settings surface frozen with one rename, the README's account and the test that builds it, the two changelogs, the site's status, and the release with its checks and its ends."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-23T23:49:31Z",
-                      "finished": "2026-12-24T00:05:12Z",
-                      "report": "The plan holds against the code, the design and the findings: its texts rebuild the trial copy file for file, every test set passes there at 1.0.0, and the signed rehearsal, one step of which was corrected, gives the release's 32 files.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-24T00:05:12Z",
-                      "finished": "2026-12-24T00:07:14Z",
-                      "report": "The consequences are recorded: nine publications that can never be changed once released, a settings surface frozen from 1.0.0, what each landed unit's open row becomes, and four known gaps, the first being what only the upload can show."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-24T00:07:14Z",
-                      "finished": "2026-12-24T00:09:44Z",
-                      "report": "The plan is accepted: both version lines move to 1.0.0 in the change itself, and the release follows the landing as one build over the five modules."
-                    }
-                  ]
-                }
-              }
-            ],
-            "research": [
-              {
-                "since": "2026-12-23T22:24:22Z",
-                "ended": "2026-12-23T22:50:30Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "verification-started",
-                  "at": "2026-12-23T22:35:34Z"
-                },
-                "detail": "The claims the findings rest on are being checked against their sources.",
-                "research": {
-                  "phase": "complete",
-                  "drafted": 0,
-                  "since": {
-                    "planning": "2026-12-23T22:24:22Z",
-                    "research": "2026-12-23T22:33:17Z",
-                    "verification": "2026-12-23T22:35:34Z",
-                    "complete": "2026-12-23T22:50:30Z"
-                  }
-                },
-                "questions": [
-                  {
-                    "question": "central-upload-and-its-outcomes",
-                    "rows": [
-                      "central-release"
-                    ],
-                    "findings": "research/central-upload-and-its-outcomes.md",
-                    "state": "complete",
-                    "started": "2026-12-23T22:33:17Z",
-                    "returned": "2026-12-23T22:32:59Z"
-                  }
-                ]
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-24T00:09:44Z",
-                "ended": "2026-12-24T00:11:09Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-24T00:09:44Z"
-                },
-                "detail": "The plan is accepted: both version lines move to 1.0.0 in the change itself, and the release follows the landing as one build over the five modules.",
-                "branch": "feat/issue-14-first-release"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-24T00:11:09Z",
-                "ended": "2026-12-24T00:45:56Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-24T00:45:01Z",
-                  "note": "verification reported done; Quality Review next"
-                },
-                "detail": "Every run passes at `1.0.0`, with no crash and no HTTP 429: `build` (917 tests), the API reference with no warning, `integrationTest` (156 passed, 4 that run on Linux alone skipped), `e2eTest` (73) and `nonfunctionalTest` (48). The signed rehearsal ended with `The files are complete and signed, and none names a snapshot.` The changelogs' headings and link agree, and the lede's links are underlined in both themes.",
-                "stages": [
-                  {
-                    "id": "rename",
-                    "name": "The renamed setting",
-                    "state": "done",
-                    "rows": [
-                      "settings-surface"
-                    ],
-                    "brief": "The setting that says what the source links lead to carries the name it keeps.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "rename-setting",
-                        "name": "Rename the setting and what reads it",
-                        "state": "done",
-                        "finished": "2026-12-24T00:14:38Z"
-                      },
-                      {
-                        "id": "rename-dump",
-                        "name": "Write the API dump",
-                        "state": "done",
-                        "finished": "2026-12-24T00:14:48Z"
-                      }
-                    ],
-                    "started": "2026-12-24T00:11:09Z",
-                    "finished": "2026-12-24T00:15:23Z",
-                    "report": "`repository.defaultBranch` is `repository.sourceRef`, with its convention's constant, the function that builds the link, three tests, the README's row and the API dump, which `apiDump` wrote with one changed line. `:build-publishing:check` passes."
-                  },
-                  {
-                    "id": "harness",
-                    "name": "The harness's reader and init script",
-                    "state": "done",
-                    "rows": [
-                      "snippet-test"
-                    ],
-                    "brief": "The test harness reads a document's Kotlin blocks and puts file repositories in front of a build's own.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "harness-snippets",
-                        "name": "Read a document's Kotlin blocks",
-                        "state": "done",
-                        "finished": "2026-12-24T00:15:35Z"
-                      },
-                      {
-                        "id": "harness-init",
-                        "name": "Make a plugin source's init script",
-                        "state": "done",
-                        "finished": "2026-12-24T00:15:51Z"
-                      }
-                    ],
-                    "started": "2026-12-24T00:15:23Z",
-                    "finished": "2026-12-24T00:15:51Z",
-                    "report": "`KotlinSnippet` reads the Kotlin blocks of a Markdown document and the scripts of a block that names its files, and `PluginSource.Published.initScript` puts the file repositories in front of a build's own. `:test-harness:check` passes, with 13 tests of the reader and 15 of the plugin source."
-                  },
-                  {
-                    "id": "readme",
-                    "name": "The README's account",
-                    "state": "done",
-                    "rows": [
-                      "readme-account",
-                      "settings-surface"
-                    ],
-                    "brief": "The README says how a library applies the framework.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "readme-section",
-                        "name": "Write the new section",
-                        "state": "done",
-                        "finished": "2026-12-24T00:16:10Z"
-                      },
-                      {
-                        "id": "readme-reference",
-                        "name": "Correct the reference sections and the status",
-                        "state": "done",
-                        "finished": "2026-12-24T00:16:10Z"
-                      }
-                    ],
-                    "started": "2026-12-24T00:15:51Z",
-                    "finished": "2026-12-24T00:16:10Z",
-                    "report": "The README has the section \"Applying the framework\" with its six topics, its status names the first release's version and the releases page, and the reference sections link to the account. It holds fourteen Kotlin blocks: four that name files and ten pieces."
-                  },
-                  {
-                    "id": "changelogs",
-                    "name": "The first released sections",
-                    "state": "done",
-                    "rows": [
-                      "changelogs"
-                    ],
-                    "brief": "Both changelogs have their section for the first release.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "changelogs-root",
-                        "name": "Write the framework's section",
-                        "state": "done",
-                        "finished": "2026-12-24T00:16:24Z"
-                      },
-                      {
-                        "id": "changelogs-markers",
-                        "name": "Write the markers' section",
-                        "state": "done",
-                        "finished": "2026-12-24T00:16:25Z"
-                      }
-                    ],
-                    "started": "2026-12-24T00:16:10Z",
-                    "finished": "2026-12-24T00:16:25Z",
-                    "report": "Both changelogs have an empty `[Unreleased]` and a `[1.0.0] - 2026-12-23` section with one group, `Added`. The root one links to the markers' section, and the header links of both lead to the versioning standard's present page."
-                  },
-                  {
-                    "id": "versions",
-                    "name": "Both lines at 1.0.0",
-                    "state": "done",
-                    "rows": [
-                      "version-lines",
-                      "central-release"
-                    ],
-                    "brief": "Both version lines are at 1.0.0, and the documents that name them are tied to them.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "versions-entries",
-                        "name": "Move the entries and set the wait",
-                        "state": "done",
-                        "finished": "2026-12-24T00:16:41Z"
-                      },
-                      {
-                        "id": "versions-tests",
-                        "name": "Tie the documents to the entries",
-                        "state": "done",
-                        "finished": "2026-12-24T00:17:28Z"
-                      }
-                    ],
-                    "started": "2026-12-24T00:16:25Z",
-                    "finished": "2026-12-24T00:17:28Z",
-                    "report": "Both version lines are `1.0.0` and a release waits an hour for Maven Central's validation. `ReleaseDocumentsGatingTest` ties the README's coordinates and both changelogs to the entries. `./gradlew build` passes at `1.0.0`."
-                  },
-                  {
-                    "id": "snippet-test",
-                    "name": "The test of the README's snippets",
-                    "state": "done",
-                    "rows": [
-                      "snippet-test"
-                    ],
-                    "brief": "Every Kotlin snippet of the README is built by a test.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "snippet-library",
-                        "name": "Read the README as a library",
-                        "state": "done",
-                        "finished": "2026-12-24T00:17:45Z"
-                      },
-                      {
-                        "id": "snippet-builds",
-                        "name": "Build what it shows",
-                        "state": "done",
-                        "finished": "2026-12-24T00:19:11Z"
-                      },
-                      {
-                        "id": "snippet-fault",
-                        "name": "See it fail on a wrong version",
-                        "state": "done",
-                        "finished": "2026-12-24T00:19:39Z"
-                      }
-                    ],
-                    "started": "2026-12-24T00:17:28Z",
-                    "finished": "2026-12-24T00:20:31Z",
-                    "report": "`ReadmeSnippetsEndToEndTest` builds every Kotlin block of the README and passes, 5 tests over four nested builds. With the README's catalog at `1.0.1` it failed with `Could not find io.github.spartanlaboratories:build-catalog:1.0.1`, and `ReleaseDocumentsGatingTest` failed too; the fault is undone and both pass again."
-                  },
-                  {
-                    "id": "prose",
-                    "name": "The site and the contributors' guide",
-                    "state": "done",
-                    "rows": [
-                      "site-status",
-                      "version-lines",
-                      "central-release"
-                    ],
-                    "brief": "The site and the contributors' guide read true before and after the release.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "prose-site",
-                        "name": "Replace the page's status",
-                        "state": "done",
-                        "finished": "2026-12-24T00:20:46Z"
-                      },
-                      {
-                        "id": "prose-contributing",
-                        "name": "Write the versioning and release rules",
-                        "state": "done",
-                        "finished": "2026-12-24T00:20:46Z"
-                      }
-                    ],
-                    "started": "2026-12-24T00:20:31Z",
-                    "finished": "2026-12-24T00:21:02Z",
-                    "report": "The page carries no release status and links to the releases page and the README's account, with the links of its lede underlined. `CONTRIBUTING.md` has the rules on what moves a version and how a release is made. `:build-logic:check`, with the site's link tests, passes."
-                  },
-                  {
-                    "id": "verification",
-                    "name": "The verification at 1.0.0",
-                    "state": "done",
-                    "rows": [
-                      "version-lines",
-                      "changelogs",
-                      "site-status",
-                      "central-release"
-                    ],
-                    "brief": "The whole repository passes at 1.0.0, and the files of a release come out complete and signed.",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "verify-build",
-                        "name": "./gradlew build",
-                        "state": "done",
-                        "finished": "2026-12-24T00:21:24Z"
-                      },
-                      {
-                        "id": "verify-docs",
-                        "name": "The API reference",
-                        "state": "done",
-                        "finished": "2026-12-24T00:21:50Z"
-                      },
-                      {
-                        "id": "verify-integration",
-                        "name": "integrationTest",
-                        "state": "done",
-                        "finished": "2026-12-24T00:34:19Z"
-                      },
-                      {
-                        "id": "verify-e2e",
-                        "name": "e2eTest",
-                        "state": "done",
-                        "finished": "2026-12-24T00:39:37Z"
-                      },
-                      {
-                        "id": "verify-nonfunctional",
-                        "name": "nonfunctionalTest",
-                        "state": "done",
-                        "finished": "2026-12-24T00:44:41Z"
-                      },
-                      {
-                        "id": "verify-rehearsal",
-                        "name": "The signed rehearsal",
-                        "state": "done",
-                        "finished": "2026-12-24T00:45:01Z"
-                      },
-                      {
-                        "id": "verify-headings",
-                        "name": "The changelogs' headings and link",
-                        "state": "done",
-                        "finished": "2026-12-24T00:22:10Z"
-                      },
-                      {
-                        "id": "verify-page",
-                        "name": "The lede in both themes",
-                        "state": "done",
-                        "finished": "2026-12-24T00:22:10Z"
-                      }
-                    ],
-                    "started": "2026-12-24T00:21:02Z",
-                    "finished": "2026-12-24T00:45:01Z",
-                    "report": "Every run passes at `1.0.0`, with no crash and no HTTP 429: `build` (917 tests), the API reference with no warning, `integrationTest` (156 passed, 4 that run on Linux alone skipped), `e2eTest` (73) and `nonfunctionalTest` (48). The signed rehearsal ended with `The files are complete and signed, and none names a snapshot.` The changelogs' headings and link agree, and the lede's links are underlined in both themes.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-24T00:45:56Z",
-                "ended": "2026-12-24T01:07:04Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-24T00:45:56Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-24",
-                    "at": "2026-12-24T01:07:04Z",
-                    "findings": {
-                      "test": 8,
-                      "code": 6
-                    },
-                    "severity": {
-                      "minor": 4,
-                      "other": 10
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/14-first-release/ca070e8d/tests/index.html",
-                    "note": "Changes requested on 14 findings, 8 on the tests and 6 on the code, 4 of them minor; the 6 on the code are wordings, and neither the code nor the release's 32 files have a defect. They touch six Rows: the two version lines, how a library applies the framework, the test of the README's snippets, the first section of each CHANGELOG, the site's pre-release status, and the release to Maven Central. One of the gaps stays as a known gap: the README's blocks that name no file are only run with Gradle's `help` task, which shows that they compile and run and not that they do what the text around them says. The test check ran the ten test classes the change adds or amends, and all 86 tests passed (28 gating, 22 component, 2 integration, 28 deterministic, 6 end-to-end). The fixes are made, then Quality Review 2."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-24T01:51:27Z",
-                "ended": "2026-12-24T02:11:20Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-24T01:51:27Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-24",
-                    "at": "2026-12-24T02:11:20Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 3
-                    },
-                    "severity": {
-                      "minor": 7,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/14-first-release/949b5d33/tests/index.html",
-                    "note": "Changes requested on 7 findings, all minor, 4 on the tests and 3 on the texts, and none in a published file. The README's snippet for a module with the Kotlin plugin alone needs its precondition stated, `CONTRIBUTING.md` lacks one exception, `consequences.md` is behind the build, and four tests can be tighter. They touch four Rows: how a library applies the framework, the test of the README's snippets, the site's pre-release status, and the settings surface. The test check ran the five test classes the fixes for Quality Review 1 added or changed, and all 57 tests passed (21 gating, 15 deterministic, 13 end-to-end, 8 non-functional). The findings are fixed in place, with no further review."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-24T01:07:04Z",
-                "ended": "2026-12-24T01:51:27Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-24T01:51:27Z",
-                  "note": "verification"
-                },
-                "detail": "Seven checks are added, each seen to fail with its fault put in, and six wordings are corrected. All sets pass at 1.0.0; one integration run lost a JVM to a crash and passed when run again. The signed rehearsal passed on the final files.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 1's findings",
-                      "state": "done",
-                      "finished": "2026-12-24T01:51:27Z",
-                      "report": "Seven checks are added, each seen to fail with its fault put in, and six wordings are corrected. All sets pass at 1.0.0; one integration run lost a JVM to a crash and passed when run again. The signed rehearsal passed on the final files."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 2",
-                      "state": "current",
-                      "started": "2026-12-24T01:51:27Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-24",
-                    "at": "2026-12-24T01:07:04Z",
-                    "findings": {
-                      "test": 8,
-                      "code": 6
-                    },
-                    "severity": {
-                      "minor": 4,
-                      "other": 10
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/14-first-release/ca070e8d/tests/index.html",
-                    "note": "Changes requested on 14 findings, 8 on the tests and 6 on the code, 4 of them minor; the 6 on the code are wordings, and neither the code nor the release's 32 files have a defect. They touch six Rows: the two version lines, how a library applies the framework, the test of the README's snippets, the first section of each CHANGELOG, the site's pre-release status, and the release to Maven Central. One of the gaps stays as a known gap: the README's blocks that name no file are only run with Gradle's `help` task, which shows that they compile and run and not that they do what the text around them says. The test check ran the ten test classes the change adds or amends, and all 86 tests passed (28 gating, 22 component, 2 integration, 28 deterministic, 6 end-to-end). The fixes are made, then Quality Review 2."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-24T02:11:20Z",
-                "ended": "2026-12-24T02:59:19Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-24T02:47:03Z",
-                  "note": "verification"
-                },
-                "detail": "The seven small points are corrected. All sets pass at 1.0.0, 1206 tests with 4 skipped that run on Linux alone, and the signed rehearsal passed on the final files.",
-                "remediation": {
-                  "pass": 2,
-                  "route": "on-the-spot",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 2's findings",
-                      "state": "done",
-                      "finished": "2026-12-24T02:47:03Z",
-                      "report": "The seven small points are corrected. All sets pass at 1.0.0, 1206 tests with 4 skipped that run on Linux alone, and the signed rehearsal passed on the final files."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-24",
-                    "at": "2026-12-24T02:11:20Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 3
-                    },
-                    "severity": {
-                      "minor": 7,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-jvm-build-framework/14-first-release/949b5d33/tests/index.html",
-                    "note": "Changes requested on 7 findings, all minor, 4 on the tests and 3 on the texts, and none in a published file. The README's snippet for a module with the Kotlin plugin alone needs its precondition stated, `CONTRIBUTING.md` lacks one exception, `consequences.md` is behind the build, and four tests can be tighter. They touch four Rows: how a library applies the framework, the test of the README's snippets, the site's pre-release status, and the settings surface. The test check ran the five test classes the fixes for Quality Review 1 added or changed, and all 57 tests passed (21 gating, 15 deterministic, 13 end-to-end, 8 non-functional). The findings are fixed in place, with no further review."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "version-lines": "The two version lines",
-            "settings-surface": "The settings surface",
-            "snippet-test": "The test of the README's snippets",
-            "readme-account": "How a library applies the framework",
-            "changelogs": "The first section of each CHANGELOG",
-            "site-status": "The site's pre-release status",
-            "central-release": "The release to Maven Central"
-          },
-          "recon": {
-            "interview": {
-              "reconstructed": true,
-              "ended": null,
-              "trail": [],
-              "milestones": []
-            }
-          }
-        },
         "tests": {
           "updated": "2026-12-24T02:11:20Z",
           "added": [
@@ -18120,6 +16959,24 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                 "at": "2026-12-24T02:11:20Z"
               },
               "tests": 8
+            },
+            {
+              "class": "BrandingGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/BrandingGatingTest.kt",
+              "tests": 6,
+              "rows": [
+                "site-status"
+              ],
+              "stage": "Document step",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-24T05:04:42Z"
+              }
             }
           ],
           "relevant": [],
@@ -18224,16 +17081,33 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "from": "2026-12-24T02:11:20Z",
               "to": "2026-12-24T02:59:19Z",
               "ms": 2879000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-24T02:59:19Z",
+              "to": "2026-12-24T05:00:26Z",
+              "ms": 7267000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-24T05:00:26Z",
+              "to": "2026-12-24T05:01:16Z",
+              "ms": 50000
             }
           ],
-          "activeMs": 18558000,
+          "activeMs": 25875000,
           "untimed": 1,
           "rows": 8,
           "asBuilt": {
-            "as-planned": 1,
-            "amended": 4,
-            "partially-built": 2,
-            "pending": 1
+            "as-planned": 2,
+            "amended": 5,
+            "deviated": 1
           },
           "qa": [
             {
@@ -18258,7 +17132,36 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             }
           ],
           "sized": "2026-12-23T21:46:19Z",
-          "merged": null
+          "merged": "2026-12-24T05:10:04Z"
+        },
+        "dump": {
+          "merge": "5fc7442",
+          "dumps": 4,
+          "changed": true,
+          "lines": [
+            92,
+            92
+          ],
+          "classes": [
+            16,
+            16
+          ],
+          "members": [
+            44,
+            44
+          ],
+          "added": {
+            "classes": 0,
+            "members": 1
+          },
+          "removed": {
+            "classes": 0,
+            "members": 1
+          }
+        },
+        "landing": {
+          "pr": 62,
+          "merge": "5fc744224ed08e6628a91b07e572bf2cb39b1ee8"
         }
       },
       "gap": {
@@ -18312,7 +17215,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#9-extension-and-stability",
               "heading": "9. Extension and stability",
               "paragraph": "The framework is a library of build logic, so R-132 applies to it in this form: the conventions are the mechanism, and every value a library might reasonably disagree with is a setting whose default is the organization's.",
-              "hash": "88dd80112119"
+              "hash": "80f4867f689a"
             }
           },
           {
@@ -18332,7 +17235,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#9-extension-and-stability",
               "heading": "9. Extension and stability",
               "paragraph": "The framework is a library of build logic, so R-132 applies to it in this form: the conventions are the mechanism, and every value a library might reasonably disagree with is a setting whose default is the organization's.",
-              "hash": "88dd80112119"
+              "hash": "80f4867f689a"
             }
           },
           {
@@ -18360,8 +17263,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "link": "architecture.md#11-decomposition"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#14's run has started; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #62 as `5fc7442`, and both version lines were released at `1.0.0` the same day: one build uploaded the five modules, Maven Central validated them with the plugin markers and the catalog, and the tags and the two GitHub releases followed. The README says how a library applies the framework, and `ReadmeSnippetsEndToEndTest` builds each of its Kotlin blocks. The setting `repository.defaultBranch` became `repository.sourceRef` before the settings surface froze. `ReleaseDocumentsGatingTest` ties the README and both changelogs to the versions, and the site states no release status. The dark headers of the site and the API reference are corrected (#60, #61). The pull request's hosted run passed every job. Building the two test modules with the release is left to #23."
       }
     },
     {
@@ -18469,19 +17372,54 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "link": "architecture.md#5-the-repositorys-layout"
       },
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "Left to #23, which is open: `1.0.0` was released once the last unit had landed, and #23 can start when Maven Central serves it.",
+            "state": "as-planned",
+            "ref": "14-first-release/consequences.md#5-neighbouring-issues",
+            "excerpt": {
+              "ref": "14-first-release/consequences.md#5-neighbouring-issues",
+              "heading": "5. Neighbouring issues",
+              "paragraph": "[#57][i57], open: the framework's own build does not refuse a release of one module beside an upload of another. The release names the release task of all five modules in one invocation, and `CONTRIBUTING.md` says so for every later one. The guard replaces that sentence when it lands. · [#46][i46], open: nested builds get HTTP 429 from Maven Central. The new class adds four nested builds. They download one thing that no other class of the set does, Kotlin's serialization plugin, which the README's example names. A failure on a 429 is that issue's. · [#17][i17], open: the root of a …",
+              "hash": "4c2e862a42c1"
+            }
+          },
+          {
+            "text": "Nothing of it was built in this work: no file of the repository pins a release of the framework, and neither module applies its plugins.",
+            "state": "as-planned",
+            "ref": "consequences.md#8-follow-ups-this-work-leaves",
+            "excerpt": {
+              "ref": "consequences.md#8-follow-ups-this-work-leaves",
+              "heading": "8. Follow-ups this work leaves",
+              "paragraph": "Named in `architecture.md` section 4; none is part of #1.",
+              "hash": "797b1db81261"
+            }
+          },
+          {
+            "text": "`build-logic` built every module of the first release, and the acceptance tests hold the framework's own published files.",
+            "state": "as-planned",
+            "ref": "consequences.md#2-blast-radius-in-this-repository",
+            "excerpt": {
+              "ref": "consequences.md#2-blast-radius-in-this-repository",
+              "heading": "2. Blast radius in this repository",
+              "paragraph": "At the baseline the repository holds only a one-line `README.md`: everything the units build is new, and the README is the one file of the baseline they change.",
+              "hash": "8e994321e31c"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "Five new modules on Maven Central under `io.github.spartanlaboratories` at `1.0.0`, on two version lines released together once the last unit lands: three Gradle plugins with their marker artifacts, a version catalog and the organization's markers. No library changes in this work: each moves onto the framework in its own issue after the first release, and the organization's rules gain the sentences the release needs first.",
+    "basis": "as-built",
+    "summary": "Five new modules released at `1.0.0` under `io.github.spartanlaboratories`, on two version lines, in one deployment that Maven Central validated once the last unit had landed: three Gradle plugins with their marker artifacts, a version catalog and the organization's markers. No library changed in this work: each moves onto the framework in its own issue. The organization's versioning and CHANGELOG rules and its release process were changed before the release.",
     "none": null,
     "release": {
       "bump": "none",
       "version": null,
-      "unreleased": true,
-      "note": "the plan is docs only and no unit publishes; the first release, both lines at `1.0.0`, follows the last unit"
+      "unreleased": null,
+      "note": "the tracking plan moves no version itself: both lines were first released, at `1.0.0`, after its last unit's landing"
     },
     "downstream": [
       {
@@ -18569,7 +17507,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "kind": "repository",
         "system": null,
         "effect": "additive",
-        "summary": "Cross-repository work in `SpartanLaboratories/.github`: the logging rule gains a sentence for build logic, due before the base plugin landed and still open after it; the versioning and CHANGELOG rules and the release process change before the first release; the documentation rule's module-level lines when the first library moves.",
+        "summary": "Cross-repository work in `SpartanLaboratories/.github`. The versioning and CHANGELOG rules and the release process were changed before the first release (SpartanLaboratories/.github#33 and SpartanLaboratories/.github#35, both closed). Still open: the logging rule's sentence for build logic, and, before the first library moves, the release process's recognition of a module published through the publishing plugin; the documentation rule's module-level lines change when that library moves.",
         "link": "consequences.md#5-the-organizations-rules-and-documents"
       }
     ],
@@ -18617,7 +17555,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "change": "added",
         "tier": "stable-core",
         "extendTier": "closed",
-        "summary": "Open by parameter: every policy value is a setting whose default is the organization's, and a changed default is a major release; it grows only by new members and blocks. Gradle creates the instances, so nothing subclasses them. The publishing plugin attaches its four blocks where it is applied.",
+        "summary": "Open by parameter: every policy value is a setting whose default is the organization's, and a changed default is a major release; it grows only by new members and blocks. Gradle creates the instances, so nothing subclasses them. The publishing plugin attaches its four blocks where it is applied. The setting for the source links' target is `repository.sourceRef`, renamed before the freeze.",
         "link": "architecture.md#9-extension-and-stability"
       },
       {
@@ -18647,7 +17585,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "system": "base-plugin",
         "change": "added",
         "tier": "experimental",
-        "summary": "Test-set registration and test dependencies for a target, public behind `build-base`'s opt-in marker; it graduates when the multiplatform library plugin is built on it (F1), and a breaking change to it before then is no major release.",
+        "summary": "Test-set registration and test dependencies for a target, public behind `build-base`'s opt-in marker; it graduates when the multiplatform library plugin is built on it (F1), and a breaking change to it before then is no major release. `SpartanBuildFramework.version` alone keeps its name and type until `2.0.0`.",
         "link": "architecture.md#9-extension-and-stability"
       },
       {
@@ -18971,15 +17909,36 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       {
         "unit": "first-release",
-        "basis": "plan",
-        "summary": "The change publishes nothing. It sets both version lines to `1.0.0`, and the release after its landing uploads the five modules to Maven Central as nine publications, the first version of each. From that release on the settings surface is frozen, with one setting renamed before it, `repository.sourceRef`. A library gets the README's account of how to apply the framework, each snippet of it built by a test, and the site states no release status.",
+        "basis": "as-built",
+        "summary": "Both version lines are released at `1.0.0`: after the landing the five modules went to Maven Central as nine publications, the first version of each, and its validation accepted them. The settings surface is frozen, with one setting renamed before it, `repository.sourceRef`. A library gets the README's account of how to apply the framework, each snippet of it built by a test, and the site states no release status.",
         "release": {
           "bump": "none",
           "version": null,
-          "unreleased": true
+          "unreleased": null,
+          "first": "1.0.0"
         },
         "source": "14-first-release/consequences.md",
-        "link": "14-first-release/consequences.md#1-published-artifacts"
+        "link": "14-first-release/consequences.md#1-published-artifacts",
+        "changes": [
+          {
+            "what": "The dark headers of the site and the API reference are corrected, and the javadoc jars carry the corrected theme.",
+            "why": "Two faults were found before the release (#60, #61), and a version on Maven Central can never be changed.",
+            "when": "#14 landing",
+            "ref": "14-first-release/final-implementation.md#deviations"
+          },
+          {
+            "what": "The end-to-end set gains two classes, not one: `MarkersFilesEndToEndTest` holds the markers' files.",
+            "why": "The plan left the list of those files to the signed rehearsal, which runs once.",
+            "when": "#14 landing",
+            "ref": "14-first-release/final-implementation.md#deviations"
+          },
+          {
+            "what": "The tags and the GitHub releases were made as soon as the release build succeeded, not once Maven Central said `PUBLISHED`.",
+            "why": "A build that succeeds has had the upload validated, and Maven Central then publishes it with no further step.",
+            "when": "#14 landing",
+            "ref": "14-first-release/plan.md#when-it-is-done"
+          }
+        ]
       }
     ],
     "changes": [
@@ -19139,6 +18098,32 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "none": true,
         "why": "It publishes no artifact and changes no entry of the initiative's impact: the five modules, their API and what a library's move needs stay as they were.",
         "ref": "13-project-site/consequences.md#1-published-artifacts"
+      },
+      {
+        "unit": "first-release",
+        "when": "#14 landing",
+        "entry": "downstream.10",
+        "what": "The rule changes due before the first release are made: a second version line's CHANGELOG, and how far a dependency's new version moves a library's own. Still open are the logging rule's sentence, and what the first library's move needs of the release process and the documentation rule.",
+        "why": "SpartanLaboratories/.github#33 and SpartanLaboratories/.github#35 closed before the release, the second in a wider form than the design asked for: a new versioning rule, for every published library.",
+        "ref": "14-first-release/consequences.md#5-neighbouring-issues"
+      },
+      {
+        "unit": "first-release",
+        "when": "#14 landing",
+        "entry": "api.1",
+        "system": "publishing-plugin",
+        "what": "The setting `repository.defaultBranch` is `repository.sourceRef`, with the same default, `HEAD`.",
+        "why": "It takes a branch, a tag or a commit, and the first release was the last moment a name could move freely.",
+        "ref": "14-first-release/consequences.md#1-published-artifacts"
+      },
+      {
+        "unit": "first-release",
+        "when": "#14 landing",
+        "entry": "api.5",
+        "system": "base-plugin",
+        "what": "`SpartanBuildFramework.version` keeps its name and type until `2.0.0`, although it stands behind the Experimental marker.",
+        "why": "The JVM library plugin and the publishing plugin compare it with their own version first. The base plugin's unit promised it, and the README and `CONTRIBUTING.md` now say so.",
+        "ref": "14-first-release/final-implementation.md#deviations"
       }
     ]
   },
@@ -21357,14 +20342,19 @@ const IMP_KIND={consumer:"consumer",system:"system",repository:"repository",arti
    a deprecation or other non-breaking change worth noting, the system's colour otherwise. Derived from the entry (a breaking effect
    or a removed surface is breaking; a behaviour change, a deprecated or changed surface and a required adaptation are worth noting)
    and raised, never lowered, by its "compat" field: "breaking" for a required adaptation that breaks a consumer that does not make
-   it, "notable" for a lettered or strict-version requirement and the like. A unit entry and a conversion step take "compat" alone. */
+   it, "notable" for a lettered or strict-version requirement and the like. A unit entry and a conversion step take "compat" alone.
+   Removing a surface no released version ever had (neverReleased(): the release carries unreleased or first) breaks nobody, so its
+   entry stays "removed" and is compatible. */
 const COMPAT={breaking:{g:"✕",label:"breaking",cls:"critical",desc:"red: breaking, a consumer breaks unless it adapts"},
   notable:{g:"⚠",label:"worth noting",cls:"warning",desc:"yellow: worth noting, a deprecation or other non-breaking change"},
   compatible:{g:"",label:"compatible",cls:"",desc:""}};
 const COMPAT_RANK={compatible:0,notable:1,breaking:2};
+/* release.first: the change made an artifact's first release, at that version, standing in place of release.version */
+const firstOf=rel=>!!rel&&typeof rel.first==="string"&&rel.first.trim()!=="";
+const neverReleased=()=>{ const rel=IMPACT&&IMPACT.release; return !!rel&&(rel.unreleased===true||firstOf(rel)); };
 function compatFloor(key,x){ x=x||{};
   if(key==="downstream") return x.effect==="breaking"?"breaking":x.effect==="behaviour"?"notable":"compatible";
-  if(key==="api") return x.change==="removed"?"breaking":x.change==="deprecated"||x.change==="changed"?"notable":"compatible";
+  if(key==="api") return x.change==="removed"?(neverReleased()?"compatible":"breaking"):x.change==="deprecated"||x.change==="changed"?"notable":"compatible";
   if(key==="adaptation") return x.need==="required"?"notable":"compatible";
   return "compatible"; }
 function compatOf(key,x){ const f=compatFloor(key,x), c=x&&COMPAT[x.compat]?x.compat:null; return c&&COMPAT_RANK[c]>COMPAT_RANK[f]?c:f; }
@@ -21381,18 +20371,22 @@ const NOTHING_PUBLISHED="nothing published";
 const ridesOf=rel=>!!rel&&typeof rel.rides==="string"&&rel.rides.trim()!=="";
 const IMP_BUMP={none:"no version moves",fix:"fix · a bugfix release",feat:"feat · a feature release",major:"major · a breaking release"};
 /* the version Badge's words: the bump, then the mark (release.unreleased, release.nothingPublished; a mark that is not true is not drawn;
-   release.rides, its version, in place of release.version), then the version; short, a unit Card's, "new, unreleased" alone */
-const releaseWords=(rel,short)=>[IMP_BUMP[rel.bump],rel.unreleased===true?(short?"new, unreleased":UNRELEASED):"",rel.nothingPublished===true?NOTHING_PUBLISHED:"",ridesOf(rel)?`rides ${rel.rides.trim()}, unreleased`:"",ridesOf(rel)?"":rel.version||""].filter(Boolean).join(" · ");
+   release.rides, its version, in place of release.version), then the version; short, a unit Card's, "new, unreleased" alone. With
+   release.first, "first release, <version>" in place of "no version moves", of any other mark and of the version */
+const firstWords=rel=>[rel.bump==="none"?"":IMP_BUMP[rel.bump],`first release, ${rel.first.trim()}`].filter(Boolean).join(" · ");
+const releaseWords=(rel,short)=>firstOf(rel)?firstWords(rel):[IMP_BUMP[rel.bump],rel.unreleased===true?(short?"new, unreleased":UNRELEASED):"",rel.nothingPublished===true?NOTHING_PUBLISHED:"",ridesOf(rel)?`rides ${rel.rides.trim()}, unreleased`:"",ridesOf(rel)?"":rel.version||""].filter(Boolean).join(" · ");
 const ibadge=(d,word,cls)=>{ const c=cls!==undefined?cls:d.cls||""; return `<span class="badge${c?" "+c:""}"><b aria-hidden="true">${esc(d.g)}</b>${esc(word||d.label)}</span>`; };
 /* a required adaptation's badge takes its entry's colour: red where not adapting breaks, yellow otherwise */
 const needCls=x=>x.need==="required"?COMPAT[compatOf("adaptation",x)].cls:"";
+/* an API change's badge takes its own colour; a removal's its entry's, so neutral where no released version had the surface */
+const changeCls=x=>x.change==="removed"?COMPAT[compatOf("api",x)].cls:IMP_CHANGE[x.change].cls||"";
 const IMP_SECTIONS=[
   {key:"downstream",title:"Downstream effects",q:"Who or what downstream is affected: consumers, other systems and repositories, published artifacts.",head:x=>x.who,
     tags:x=>[x.kind&&IMP_KIND[x.kind]?`<span class="badge">${esc(IMP_KIND[x.kind])}</span>`:"",IMP_EFFECT[x.effect]?ibadge(IMP_EFFECT[x.effect]):""]},
   {key:"adaptation",title:"Adaptation requirements",q:"What a consumer or another system must change to adopt it.",head:x=>x.who,
     tags:x=>[IMP_NEED[x.need]?ibadge(IMP_NEED[x.need],x.need==="none"?"":`${IMP_NEED[x.need].label} change`,needCls(x)):""]},
   {key:"api",title:"API changes",q:"Public surface added, changed, deprecated or removed, with its stability tier where known.",head:x=>x.surface,
-    tags:x=>[IMP_CHANGE[x.change]?ibadge(IMP_CHANGE[x.change]):"",(typeof hook==="function"?hook("impact-api-tags",x):"")]},
+    tags:x=>[IMP_CHANGE[x.change]?ibadge(IMP_CHANGE[x.change],"",changeCls(x)):"",(typeof hook==="function"?hook("impact-api-tags",x):"")]},
   {key:"conversion",title:"Conversion steps",q:"The ordered migration steps a consumer follows.",head:(x,i)=>`Step ${i+1}`,tags:()=>[]}];
 const impItems=k=>IMPACT&&Array.isArray(IMPACT[k])?IMPACT[k]:[];
 const impSlug=x=>x&&x.system&&sysOf(x.system)?x.system:"";
@@ -21415,9 +20409,10 @@ function renderImpact(){
   h+=`<div class="ihead">${head.join("")}</div>`;
   if(I&&I.summary) h+=`<p class="isum">${rich(I.summary)}</p>`;
   const any=IMP_SECTIONS.some(s=>impItems(s.key).length);
-  /* no version bump and nothing downstream: said explicitly (a version moves only when a consumer would see a difference) */
+  /* no version bump and nothing downstream: said explicitly (a version moves only when a consumer would see a difference), save where
+     the change made a first release */
   const effect=impItems("downstream").some(x=>x.effect&&x.effect!=="none")||impItems("api").length||impItems("adaptation").some(x=>x.need==="required");
-  const noBump=!TRACKING&&rel&&rel.bump==="none"&&!effect;
+  const noBump=!TRACKING&&rel&&rel.bump==="none"&&!effect&&!firstOf(rel);
   const noneBox=!I||I.none||noBump||!any;
   if(!I) h+=`<div class="inone"><p class="lead">No downstream impact recorded yet.</p><p>Source: nothing written so far${STEP?` (the run is at ${esc(stepLabel(STEP,runCtx(WIP)))})`:""}. This tab is filled from <code>consequences.md</code>, and <code>plan.md</code> where it states API or migration facts, when the plan is accepted, and reconciled from <code>final-implementation.md</code> at the landing.</p></div>`;
   else if(I.none||noBump||!any) h+=`<div class="inone"><p class="lead">No downstream impact recorded.</p>${I.none?`<p>${rich(I.none)}</p>`:""}${noBump?`<p>No downstream effect, so no version moves: a version moves only when a consumer of a published artifact would see a difference.</p>`:""}<p>Source: ${I.source?refHtml(I.source):"not stated"}.</p></div>`;
@@ -21433,6 +20428,7 @@ function renderImpact(){
   /* a release mark drawn on the version Badge or on a unit Card's */
   const relMark=k=>(rel&&rel[k]===true)||units.some(r=>{ const e=uEntries.get(r.id); return !!(e&&e.release&&IMP_BUMP[e.release.bump]&&e.release[k]===true); });
   const relRides=ridesOf(rel)||units.some(r=>{ const e=uEntries.get(r.id); return !!(e&&e.release&&IMP_BUMP[e.release.bump]&&ridesOf(e.release)); });
+  const relFirst=firstOf(rel)||units.some(r=>{ const e=uEntries.get(r.id); return !!(e&&e.release&&IMP_BUMP[e.release.bump]&&firstOf(e.release)); });
   /* compatibility first: the red and yellow cards drawn, and the pill where a card carries one */
   const cards=[...document.querySelectorAll("#impact-body .icard")], cmpUsed=k=>cards.filter(c=>c.dataset.compat===k);
   const cmpKey=k=>{ const cs=cmpUsed(k); if(!cs.length) return ""; const C=COMPAT[k];
@@ -21442,8 +20438,8 @@ function renderImpact(){
     +(slugs.length?sysKey(slugs):"")+(outside?`<span><i class="sbar" style="--c:var(--muted)"></i>outside this repository's systems</span>`:"")
     +used("downstream",x=>IMP_EFFECT[x.effect]?x.effect:null).map(k=>`<span>${ibadge(IMP_EFFECT[k])} effect downstream</span>`).join("")
     +used("adaptation",x=>IMP_NEED[x.need]?x.need+"|"+needCls(x):null).map(kc=>{ const [k,c]=kc.split("|"); return `<span>${ibadge(IMP_NEED[k],k==="none"?"":`${IMP_NEED[k].label} change`,c)} what a consumer must change${c==="critical"?": not adapting breaks it":c==="warning"?": it does not break":""}</span>`; }).join("")
-    +used("api",x=>IMP_CHANGE[x.change]?x.change:null).map(k=>`<span>${ibadge(IMP_CHANGE[k])} API change</span>`).join("")
-    +(rel?`<span><span class="badge">version · …</span> the release this change takes${relMark("unreleased")?"; new, unreleased: the artifact has no release yet, so no existing version moves":""}${relMark("nothingPublished")?"; nothing published: the change touches no published artifact, so no version moves":""}${relRides?"; rides …, unreleased: the change lands into the version named, already set and not yet released, and is released with it, so no version moves":""}</span>`:"");
+    +used("api",x=>IMP_CHANGE[x.change]?x.change+"|"+changeCls(x):null).map(kc=>{ const [k,c]=kc.split("|"); return `<span>${ibadge(IMP_CHANGE[k],"",c)} API change${k==="removed"&&!c?": no released version had it, so nothing breaks":""}</span>`; }).join("")
+    +(rel?`<span><span class="badge">version · …</span> the release this change takes${relMark("unreleased")?"; new, unreleased: the artifact has no release yet, so no existing version moves":""}${relMark("nothingPublished")?"; nothing published: the change touches no published artifact, so no version moves":""}${relRides?"; rides …, unreleased: the change lands into the version named, already set and not yet released, and is released with it, so no version moves":""}${relFirst?"; first release, …: the change made the artifact's first release, at the version named, so there was no earlier version to move":""}</span>`:"");
   if(noneBox) key+=`<span><i class="inb"></i>box: no downstream impact recorded${I?"":" yet"}</span>`;
   key+=(typeof hook==="function"?hook("impact-legend"):"");
   $("#impact-key").innerHTML=key; paint($("#impact-key"));
@@ -22370,11 +21366,11 @@ addDisplay({id:FLOW_ID,host:"slot-s17",
 (function(){
 "use strict";
 /* The change's lines by folder, on an issue board (its host slot-s19, in As built's fourth sub-Tab, or under the Timeline Tile where the Tab's home
-   is set there), drawn from asBuilt.footprint, which apply-event.js records at landed from git (plan/scripts/footprint.js): a partition of folders,
-   each a Cell as wide as the lines changed under it (added plus removed) of the kinds whose Chip is pressed, one line of Cells per level of folders,
+   is set there), drawn from asBuilt.footprint, which apply-event.js records at landed from git (plan/scripts/footprint.js): the footprint
+   PartitionBar, each folder a part as wide as the lines changed under it (added plus removed) of the kinds whose ToggleButton is lit, one line per level of folders,
    four levels below the shown folder at most (the record keeps four levels below the repository's root), a folder holding one folder alone drawn as
-   one Cell with it. Colour: a system's slot for code, tests and ABI dumps where the system has a colour on this board, muted for several systems or
-   for one with none, neutral for documents, build files and generated boards. Generated boards are left out until their Chip is pressed. A folder
+   one part with it. Colour: a system's slot for code, tests and ABI dumps where the system has a colour on this board, muted for several systems or
+   for one with none, neutral for documents, build files and generated boards. Generated boards are left out until their ToggleButton is lit. A folder
    chosen goes into it (the breadcrumb goes back) and opens in the inspector; the largest files, listed, open there too. A Row's files are those of its
    linked test classes (their path) and its gap evidence (path:line), found among the largest files, or placed in the folder the record keeps them in.
    One selection with the board's other displays: a folder or a file chooses its key and the keys of the Rows it reaches, a Row its key and the keys of
@@ -22412,7 +21408,7 @@ function fpShown(n){ return (Array.isArray(n.children)?n.children:[]).filter(c=>
   let d=c, label=fpName(c,n);
   for(;;){ const ks=(Array.isArray(d.children)?d.children:[]).filter(x=>fpObj(x)&&fpVal(x)>0); if(ks.length!==1||fpVal(ks[0])!==fpVal(d)) break; label+=fpName(ks[0],d); d=ks[0]; }
   return {n:d,label,top:c}; }); }
-/* a Cell's colour: { cls: lit | muted | neutral, sys } */
+/* a part's colour: { cls: lit | muted | neutral, sys } */
 function fpTone(n){ if(fpCodeVal(n)<=0) return {cls:"neutral",sys:null}; const s=typeof n.system==="string"&&n.system?sysOf(n.system):null; return s&&sysLit(s)?{cls:"lit",sys:n.system}:{cls:"muted",sys:null}; }
 /* the reference a gap's evidence gives: each "path:line" before the dash, a path with a file name only */
 function fpRefs(t){ const head=String(t==null?"":t).split(/\s+[—–]\s+|\s+-\s+/)[0]; return head.split(/;\s*/).map(x=>String(x).trim().split(/\s+/)[0].replace(/:[^/]*$/,"").replace(/^\.\//,"")).filter(x=>/^[^#\s][^\s]*\.[A-Za-z0-9]+$/.test(x)&&!/^https?:/.test(x)); }
@@ -22446,7 +21442,7 @@ function fpModel(){ const F=fpData(); if(!F) return null; const root=fpRoot(F), 
 /* the Rows a folder or a file reaches */
 function fpRowsAt(M,p){ const ids=[]; M.reach.forEach((xs,id)=>{ if(xs.some(x=>p==="./"?!!x.file&&!x.file.includes("/"):p.endsWith("/")?(x.file&&x.file.startsWith(p))||(x.folder&&(x.folder.startsWith(p)||p.startsWith(x.folder))):x.file===p)) ids.push(id); }); return ids; }
 const fpRowName=id=>{ const r=(ROWS||[]).find(x=>String(x.id)===id); return r?String(r.name||r.id):id; };
-/* the partition: the shown folder's folders, level by level */
+/* the footprint PartitionBar: the shown folder's folders, level by level */
 function fpSvg(M,w,sel){ const W=Math.max(280,Math.round(w)), RH=34, cells=[];
   const lay=(n,x,cw,d)=>{ fpShown(n).forEach(s=>{ const v=fpVal(s.n), sw=cw*v/Math.max(1,fpVal(n)); cells.push({s,x,w:sw,d}); if(d<4) lay(s.n,x,sw,d+1); x+=sw; }); };
   lay(M.zoom,0,W,1);
@@ -22455,9 +21451,9 @@ function fpSvg(M,w,sel){ const W=Math.max(280,Math.round(w)), RH=34, cells=[];
   cells.forEach(c=>{ const n=c.s.n, t=fpTone(n), y=(c.d-1)*RH+1, v=fpVal(n), lab=c.s.label, room=Math.floor((c.w-10)/6.8);
     const name=c.w>34?(lab.length>room?lab.slice(0,Math.max(1,room-1))+"…":lab):"", l2=c.w>84?fpCount(v,"line"):"";
     const words=`${n.atRoot?"files at the repository's root":n.path}: ${fpCount(v,"line")} changed of the kinds counted, ${fpCount(n.files,"file")} of every kind${t.sys?`, ${sysName(t.sys)}`:t.cls==="muted"?(Number.isInteger(n.systems)&&n.systems>1?`, ${n.systems} systems`:", no system coloured on this board"):""}`;
-    g+=`<g class="fold-cell ${t.cls}${sel.has(fpKey(n.path))?" reach":""}" role="button" tabindex="0" aria-pressed="false" data-sel-key="${fpEsc(fpKey(n.path))}" data-fp-path="${fpEsc(n.path)}"${t.sys?` data-sys="${fpEsc(t.sys)}"`:""} aria-label="${fpEsc(words)}"><title>${fpEsc(words)}</title><rect class="fill" x="${f(c.x)}" y="${y}" width="${f(Math.max(c.w-1,.8))}" height="${RH-2}"/><rect class="edge" x="${f(c.x)}" y="${y}" width="${f(Math.max(c.w-1,.8))}" height="3"/>${name?`<text x="${f(c.x+5)}" y="${y+15}">${fpEsc(name)}</text>`:""}${l2?`<text class="n2" x="${f(c.x+5)}" y="${y+28}">${fpEsc(l2)}</text>`:""}</g>`; });
+    g+=`<g class="fold-part ${t.cls}${sel.has(fpKey(n.path))?" reach":""}" role="button" tabindex="0" aria-pressed="false" data-sel-key="${fpEsc(fpKey(n.path))}" data-fp-path="${fpEsc(n.path)}"${t.sys?` data-sys="${fpEsc(t.sys)}"`:""} aria-label="${fpEsc(words)}"><title>${fpEsc(words)}</title><rect class="fill" x="${f(c.x)}" y="${y}" width="${f(Math.max(c.w-1,.8))}" height="${RH-2}"/><rect class="edge" x="${f(c.x)}" y="${y}" width="${f(Math.max(c.w-1,.8))}" height="3"/>${name?`<text x="${f(c.x+5)}" y="${y+15}">${fpEsc(name)}</text>`:""}${l2?`<text class="n2" x="${f(c.x+5)}" y="${y+28}">${fpEsc(l2)}</text>`:""}</g>`; });
   return {svg:`<svg class="fold-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${fpEsc(`Folders under ${M.zoom.path||"the repository"}, each as wide as the lines changed under it`)}">${g}</svg>`,cells}; }
-/* the list that stands in for the partition at phone width: the shown folder's folders, a bar each */
+/* the list that stands in for the PartitionBar at phone width: the shown folder's folders, a bar each */
 function fpList(M,sel){ const ks=fpShown(M.zoom), max=Math.max(1,...ks.map(s=>fpVal(s.n)));
   return `<ul class="fold-list">${ks.map(s=>{ const t=fpTone(s.n), v=fpVal(s.n);
     return `<li class="fold-row ${t.cls}${sel.has(fpKey(s.n.path))?" reach":""}" data-sel-key="${fpEsc(fpKey(s.n.path))}"${t.sys?` data-sys="${fpEsc(t.sys)}"`:""}><button type="button" data-fp-path="${fpEsc(s.n.path)}">${fpEsc(s.label)}</button><span class="n">${fpCount(v,"line")}</span><i class="fold-bar" aria-hidden="true" style="width:${Math.max(1,100*v/max).toFixed(1)}%"></i></li>`; }).join("")}</ul>`; }
@@ -22470,22 +21466,22 @@ function fpFiles(M,sel){ const L=M.F.largest.filter(x=>fpObj(x)&&FP_ON[x.kind]);
   return `<details class="fold-files"><summary>${rest.files>0?"The largest files":"The files"} (${fpCount(L.length,"file")} of the kinds counted${restWords})</summary><table><tbody>${L.map(x=>`<tr data-sel-key="${fpEsc(fpKey(x.path))}"${sel.has(fpKey(x.path))?' class="reach"':""}><td><button type="button" class="file-button" data-fp-file="${fpEsc(x.path)}">${fpEsc(x.path)}</button></td><td class="k">${fpEsc(FP_WORDS[x.kind]||x.kind)}</td><td class="n">${x.bin?"binary":`+${fpNum(x.add)} −${fpNum(x.del)}`}</td></tr>`).join("")}</tbody></table></details>`; }
 function fpLegend(M,cells){ const lit=[...new Set(cells.map(c=>fpTone(c.s.n)).filter(t=>t.sys).map(t=>t.sys))], hasMuted=cells.some(c=>fpTone(c.s.n).cls==="muted"), hasNeutral=cells.some(c=>fpTone(c.s.n).cls==="neutral");
   const sysParts=lit.length&&typeof sysKey==="function"?sysKey(lit,"fold-key lit"):"";
-  return `<div class="legend fold-legend">${sysParts}${hasMuted?`<span><i class="fold-key muted" aria-hidden="true"></i>code, tests or ABI dumps of several systems, or of a system with no colour on this board</span>`:""}${hasNeutral?`<span><i class="fold-key neutral" aria-hidden="true"></i>documents, build files and generated boards only: no system colour</span>`:""}<span>a Cell's width: the lines changed under the folder, added plus removed, of the kinds whose Chip is pressed; each line of Cells is one level of folders, and a folder holding one folder alone is drawn as one Cell with it</span><span><i class="fold-key outline" aria-hidden="true"></i>outlined: what is selected, and the folders and files it reaches</span><span>read with git at the landing, the merge against its first parent (${fpEsc(M.F.computed&&M.F.computed.base||"no parent")} → ${fpEsc(M.F.computed&&M.F.computed.merge||"")}); folders kept four levels below the repository's root, the largest files by name</span></div>`; }
+  return `<div class="legend fold-legend">${sysParts}${hasMuted?`<span><i class="fold-key muted" aria-hidden="true"></i>code, tests or ABI dumps of several systems, or of a system with no colour on this board</span>`:""}${hasNeutral?`<span><i class="fold-key neutral" aria-hidden="true"></i>documents, build files and generated boards only: no system colour</span>`:""}<span>the PartitionBar, a folder's width in it: the lines changed under the folder, added plus removed, of the kinds whose ToggleButton is lit; each line is one level of folders, and a folder holding one folder alone is drawn as one part with it</span><span><i class="fold-key outline" aria-hidden="true"></i>outlined: what is selected, and the folders and files it reaches</span><span>read with git at the landing, the merge against its first parent (${fpEsc(M.F.computed&&M.F.computed.base||"no parent")} → ${fpEsc(M.F.computed&&M.F.computed.merge||"")}); folders kept four levels below the repository's root, the largest files by name</span></div>`; }
 /* the whole figure */
 function fpFigure(M,w){
   const sel=new Set(fpSelReach(M)), T=M.F.totals, codeLike=FP_CODE.concat("build").reduce((s,k)=>s+(fpObj(T.byKind[k])?T.byKind[k].files:0),0);
-  const chips=FP_KINDS.filter(k=>fpObj(T.byKind[k])).map(k=>{ const t=T.byKind[k]; return `<button type="button" class="kind-chip" data-fp-kind="${k}" aria-pressed="${FP_ON[k]?"true":"false"}">${fpEsc(FP_WORDS[k])}<small>${fpCount(t.files,"file")} · ${fpCount(fpLines(t),"line")}</small></button>`; }).join("");
+  const kinds=FP_KINDS.filter(k=>fpObj(T.byKind[k])).map(k=>{ const t=T.byKind[k]; return `<button type="button" class="kind-togglebutton" data-fp-kind="${k}" aria-pressed="${FP_ON[k]?"true":"false"}">${fpEsc(FP_WORDS[k])}<small>${fpCount(t.files,"file")} · ${fpCount(fpLines(t),"line")}</small></button>`; }).join("");
   const shown=fpVal(M.root);
   const facts=`<p class="fold-facts"><span><b>${fpCount(T.files,"file")}</b> changed</span><span><b>+${fpNum(T.add)} −${fpNum(T.del)}</b> lines</span><span>drawn: ${fpCount(shown,"line")} of the kinds counted</span></p>`;
   const note=!codeLike?`<p class="fold-note">No code, tests, ABI dump or build file changed in this repository: this change landed documents and boards only.</p>`:"";
   const rowsAt=[...M.reach.keys()];
   const rows=rowsAt.length?`<div class="fold-rows"><span>Rows whose files are found here (${rowsAt.length} of ${(ROWS||[]).length}):</span>${rowsAt.map(id=>`<button type="button" class="row-chip" data-sel-key="${fpEsc("row:"+id)}" aria-pressed="false">${fpEsc(fpRowName(id))}</button>`).join("")}</div>`:"";
-  if(shown<=0) return `<p class="lede">Where this change landed in the repository: each folder as wide as the lines changed under it.</p>${facts}${note}<div class="fold-chips" role="group" aria-label="The kinds of file counted">${chips}</div><p class="fold-note">Nothing to draw among the kinds counted: press a kind's Chip to count it.</p>`;
+  if(shown<=0) return `<p class="lede">Where this change landed in the repository: each folder as wide as the lines changed under it.</p>${facts}${note}<div class="fold-kinds" role="group" aria-label="The kinds of file counted">${kinds}</div><p class="fold-note">Nothing to draw among the kinds counted: press a kind's ToggleButton to count it.</p>`;
   const P=fpSvg(M,w,sel);
-  return `<p class="lede">Where this change landed in the repository: each folder as wide as the lines changed under it.</p>${facts}${note}<div class="fold-chips" role="group" aria-label="The kinds of file counted">${chips}</div>${fpCrumbs(M)}<div class="fold-frame">${P.svg}</div>${fpList(M,sel)}${fpFiles(M,sel)}${rows}${fpLegend(M,P.cells)}`; }
+  return `<p class="lede">Where this change landed in the repository: each folder as wide as the lines changed under it.</p>${facts}${note}<div class="fold-kinds" role="group" aria-label="The kinds of file counted">${kinds}</div>${fpCrumbs(M)}<div class="fold-frame">${P.svg}</div>${fpList(M,sel)}${fpFiles(M,sel)}${rows}${fpLegend(M,P.cells)}`; }
 /* what a Row chosen elsewhere reaches, outlined at the draw (the board's selection marks the keys it holds; a Row's own key reaches its folders here) */
 function fpSelReach(M){ const out=[]; selectedKeys().forEach(k=>{ const m=/^row:(.+)$/.exec(k); if(m&&M.reach.has(m[1])) out.push(...fpReachKeys(M.reach.get(m[1]))); }); return out; }
-/* choosing: a folder (going into it where it holds folders), a file, a Row; the zoom by the breadcrumb; a kind's Chip */
+/* choosing: a folder (going into it where it holds folders), a file, a Row; the zoom by the breadcrumb; a kind's ToggleButton */
 function fpRedraw(el,focus){ const D=DISPLAYS.find(d=>d.id===FP_ID); if(!D||!el) return; safeDraw(D,el); markSelection(); if(typeof paint==="function") paint(el);
   if(focus){ const t=el.querySelector(focus); if(t&&typeof t.focus==="function") t.focus(); } }
 function fpChoose(el,M,p){ const x=M.I.get(p); if(!x) return; const n=x.n, keys=[fpKey(p),...fpRowsAt(M,p).map(id=>"row:"+id)];

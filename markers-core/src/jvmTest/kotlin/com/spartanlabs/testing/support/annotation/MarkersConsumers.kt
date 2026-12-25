@@ -20,9 +20,8 @@ import java.util.zip.ZipFile
  * - [METADATA] reads Gradle's module metadata, which sends it from `markers-core` to `markers-core-jvm`.
  * - [POM_ONLY] reads only the POMs, as a Maven build does: `markers-core`'s POM sends it to `markers-core-jvm`.
  *
- * The settings are the sample's own, with no repositories mode: the two modules declare different repositories for the
- * same group, which `FAIL_ON_PROJECT_REPOS` forbids, and the sample applies no plugin under test that could add one.
- * Each module reports what `compileClasspath` resolves to.
+ * Where CI gives a mirror of Maven Central, in the system property `buildframework.central.mirror`, each module asks it
+ * before Maven Central. Each module reports what `compileClasspath` resolves to.
  */
 internal object MarkersConsumers {
 
@@ -51,13 +50,16 @@ internal object MarkersConsumers {
             .withConsumer(POM_ONLY, script(repository, version, POM_ONLY_SOURCES))
 
     /**
-     * Whether the class file [className] of [jar] names [type], as it does when the class carries an annotation of that
-     * type, even one that reflection does not show.
+     * Whether the bytes of the class file [className] of [jar] contain the text [type]. A class file holds the internal
+     * name of each type it refers to, for example that of an annotation the class carries, even one that reflection
+     * does not show. The match is of a substring: a longer name that contains [type] matches too.
+     *
+     * Each call opens the jar and reads the whole class entry on the calling thread.
      *
      * @param jar the consumer's jar.
      * @param className the class's entry name, for example `sample/Echo.class`.
      * @param type the type's internal name, for example `com/spartanlabs/annotation/SupportedExtension`.
-     * @return whether the class file names [type].
+     * @return whether the class file's bytes contain [type].
      * @throws java.io.IOException if the jar cannot be read.
      * @throws IllegalStateException if the jar holds no entry [className].
      */
@@ -74,6 +76,8 @@ internal object MarkersConsumers {
             .withFile("$module/src/main/kotlin/sample/Echo.kt", ECHO)
             .withResolutionReport(listOf("compileClasspath"), "$module/${SampleProject.BUILD_SCRIPT_FILE}")
 
+    // These settings set no repositories mode, so each module may declare its own repositories; the settings that
+    // SampleProject.settings writes set FAIL_ON_PROJECT_REPOS, which forbids that.
     //language=kotlin
     private val SETTINGS: String = """
         pluginManagement { repositories { mavenCentral() } }
@@ -92,7 +96,8 @@ internal object MarkersConsumers {
     private const val POM_ONLY_SOURCES: String =
         "metadataSources { mavenPom(); artifact(); ignoreGradleMetadataRedirection() }"
 
-    // A consumer's script: the markers' group from the file repository alone, everything else from Maven Central;
+    // A consumer's script: the markers' group from the file repository alone, everything else from Maven Central, asked
+    // after CI's mirror where the system property buildframework.central.mirror is set;
     // Java 11 for Kotlin and Java alike, with -Xjdk-release limiting the Java API to Java 11's; every warning an error,
     // so the build fails on a class file or metadata the compiler cannot read cleanly.
     private fun script(repository: URI, version: String, metadataSources: String): String =
@@ -112,6 +117,8 @@ internal object MarkersConsumers {
                 }
                 filter { includeGroup("io.github.spartanlaboratories") }
             }
+            // CI's init script gives the address of its mirror of Maven Central here; without the script there is none.
+            providers.systemProperty("buildframework.central.mirror").orNull?.let { mirror -> maven { url = uri(mirror) } }
             mavenCentral()
         }
 

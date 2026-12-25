@@ -19,11 +19,11 @@
     ]
   },
   "figures": [
-    {"id": "source", "label": "Source", "value": "1 file", "note": "106 lines · ci.yml"},
+    {"id": "source", "label": "Source", "value": "2 files", "note": "140 lines · ci.yml and the mirror's init script"},
     {"id": "jobs", "label": "Jobs", "value": "6", "note": "five side by side, then one; three are required checks"},
     {"id": "threads", "label": "Threads", "value": "none", "note": "six runner processes"},
     {"id": "actions", "label": "Actions", "value": "4", "note": "each pinned to a commit"},
-    {"id": "tests", "label": "Tests", "value": "1 class", "note": "in the gating set of build-logic"},
+    {"id": "tests", "label": "Tests", "value": "2 classes", "note": "in the gating and integration sets of build-logic"},
     {"id": "open-issues", "label": "Open issues", "value": "1", "note": "1 untyped"}
   ],
   "sides": {"server": "the workflow", "client": "the jobs", "wire": "their steps", "consumer": "a contributor", "external": "GitHub"},
@@ -36,13 +36,13 @@
       "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
       "alt": "Component map of continuous-integration",
       "map": {
-        "h": 542,
+        "h": 554,
         "lanes": [],
         "notes": [
-          {"id": "nothing-is-kept-warning-dokka", "at": {"x": 384, "y": 344}, "lines": ["Nothing is kept: a warning of Dokka", "is in the job's log."]},
+          {"id": "nothing-is-kept-warning-dokka", "at": {"x": 384, "y": 392}, "lines": ["Nothing is kept: a warning of Dokka", "is in the job's log."]},
           {
             "id": "runs-after-three-sets-whatever",
-            "at": {"x": 430, "y": 470},
+            "at": {"x": 430, "y": 482},
             "lines": ["Runs after the three sets, whatever", "they gave, and starts no build."]
           }
         ],
@@ -55,13 +55,13 @@
             "x": 40,
             "y": 20,
             "w": 920,
-            "h": 502,
+            "h": 514,
             "t": "CI",
             "s": ".github/workflows/ci.yml · five jobs side by side, then one that sums up three of them",
             "d": {
               "role": "The workflow whose checks a merge needs; the project site has one of its own, which no merge waits on. It has no path filter, because a check that never reports would block a merge. A skipped job would count as passed, so the one condition on a job, that of Plugin tests, makes it run always.",
               "vis": "workflow",
-              "files": [".github/workflows/ci.yml"],
+              "files": [".github/workflows/ci.yml", ".github/gradle/maven-central-mirror.init.gradle.kts"],
               "threads": ["build", "docs", "nested-builds", "plugin-tests"]
             }
           },
@@ -117,7 +117,7 @@
             "x": 60,
             "y": 140,
             "w": 280,
-            "h": 290,
+            "h": 304,
             "t": "Build (gradlew build)",
             "s": "required check · 30 minutes",
             "d": {
@@ -135,7 +135,7 @@
             "x": 360,
             "y": 140,
             "w": 280,
-            "h": 290,
+            "h": 304,
             "t": "API docs (Dokka)",
             "s": "required check · 30 minutes",
             "d": {
@@ -153,7 +153,7 @@
             "x": 660,
             "y": 140,
             "w": 280,
-            "h": 290,
+            "h": 304,
             "t": "Nested builds (<set>)",
             "s": "one job for each set · 60 minutes each",
             "d": {
@@ -168,7 +168,7 @@
             "side": "client",
             "vis": "pub",
             "x": 660,
-            "y": 446,
+            "y": 458,
             "w": 280,
             "h": 56,
             "t": "Plugin tests (TestKit)",
@@ -197,11 +197,27 @@
             }
           },
           {
+            "id": "mirror",
+            "side": "wire",
+            "vis": "int",
+            "x": 80,
+            "y": 248,
+            "w": 840,
+            "h": 44,
+            "t": "A mirror of Maven Central first, directly before each Gradle command",
+            "s": "one init script, copied into two Gradle homes: ~/.gradle for the job's own build, build/testkit/home for its nested builds",
+            "d": {
+              "role": "Maven Central limits the addresses hosted runners share and answers 429. The script puts Google's mirror of Maven Central before every repository of settings that name Maven Central or the Plugin Portal; what the mirror does not have still comes from the repository behind it. It leaves a build script's own repositories alone and gives them the mirror's address in the system property buildframework.central.mirror. The mirror's files are trusted as Maven Central's are: the script verifies none.",
+              "vis": "step and init script",
+              "files": [".github/workflows/ci.yml", ".github/gradle/maven-central-mirror.init.gradle.kts"]
+            }
+          },
+          {
             "id": "run1",
             "side": "wire",
             "vis": "int",
             "x": 80,
-            "y": 252,
+            "y": 304,
             "w": 240,
             "h": 56,
             "t": "./gradlew build",
@@ -213,7 +229,7 @@
             "side": "wire",
             "vis": "int",
             "x": 380,
-            "y": 252,
+            "y": 304,
             "w": 240,
             "h": 56,
             "t": "dokkaGeneratePublicationHtml",
@@ -225,13 +241,13 @@
             "side": "wire",
             "vis": "int",
             "x": 680,
-            "y": 252,
+            "y": 304,
             "w": 240,
             "h": 56,
             "t": "./gradlew with one set",
             "s": ["one of integrationTest, e2eTest", "and nonfunctionalTest"],
             "d": {
-              "role": "Gradle runs a named task in every module that has it, so the command names no module. At the root, integrationTest and nonfunctionalTest also run build-logic's sets of those names, which check the project site. A task that fails does not stop the set's tasks in other modules.",
+              "role": "Gradle runs a named task in every module that has it, so the command names no module. At the root, integrationTest and nonfunctionalTest also run build-logic's sets of those names, which check the project site; the first also tests the mirror's init script. A task that fails does not stop the set's tasks in other modules.",
               "vis": "step",
               "files": [".github/workflows/ci.yml"],
               "threads": ["nested-builds"]
@@ -242,7 +258,7 @@
             "side": "wire",
             "vis": "int",
             "x": 80,
-            "y": 326,
+            "y": 374,
             "w": 240,
             "h": 56,
             "t": "Upload build-reports",
@@ -254,7 +270,7 @@
             "side": "wire",
             "vis": "int",
             "x": 680,
-            "y": 326,
+            "y": 374,
             "w": 240,
             "h": 56,
             "t": "Upload plugin-test-reports",
@@ -285,6 +301,7 @@
         "sets": "repo.ci.sets",
         "tests": "repo.ci.tests",
         "setup": "repo.ci.setup",
+        "mirror": "repo.ci.mirror",
         "run1": "repo.ci.build",
         "run2": "repo.ci.docs",
         "run3": "repo.ci.sets",
@@ -309,7 +326,7 @@
           "kind": "runner",
           "daemon": false,
           "created": "by GitHub at once when a run starts",
-          "runs": "the set-up steps and ./gradlew build.",
+          "runs": "the set-up steps, the copy of the mirror's init script and ./gradlew build.",
           "sends": ["the check Build (gradlew build)"],
           "note": "Ends after 30 minutes at the latest.",
           "start": {"kind": "eager", "word": "eager"},
@@ -322,7 +339,7 @@
           "kind": "runner",
           "daemon": false,
           "created": "by GitHub at once when a run starts",
-          "runs": "the set-up steps and the generation of the API reference.",
+          "runs": "the set-up steps, the copy of the mirror's init script and the generation of the API reference.",
           "sends": ["the check API docs (Dokka)"],
           "note": "Ends after 30 minutes at the latest.",
           "start": {"kind": "eager", "word": "eager"},
@@ -335,7 +352,7 @@
           "kind": "runner",
           "daemon": false,
           "created": "by GitHub at once when a run starts, one for each of the three sets",
-          "runs": "the set-up steps and one nested-build set, one nested-build task at a time.",
+          "runs": "the set-up steps, the copy of the mirror's init script and one nested-build set, one nested-build task at a time.",
           "sends": ["the check Nested builds (<set>), which no merge waits on", "its result, to Plugin tests"],
           "note": "Ends after 60 minutes at the latest; each test task after 30.",
           "start": {"kind": "eager", "word": "eager"},
@@ -540,7 +557,7 @@
             "from": "ci-workflow",
             "to": "build",
             "label": "gradlew build",
-            "n": "The build, the API docs and the three sets start at once, each on a runner of its own."
+            "n": "The build, the API docs and the three sets start at once, each on a runner of its own. Each copies the mirror's init script into its two Gradle homes first."
           },
           {"id": "api-reference", "from": "ci-workflow", "to": "api-docs", "label": "the API reference", "n": "The same set-up steps, and a cache of its own."},
           {
@@ -603,6 +620,7 @@
                 {"id": "checkout-storing-no-token", "text": "checkout, storing no token"},
                 {"id": "jdk-21", "text": "JDK 21"},
                 {"id": "gradle-s-caching-action", "text": "Gradle's caching action"},
+                {"id": "mirror-s-init-script", "text": "the mirror's init script, into both Gradle homes"},
                 {"id": "gradle-command", "text": "the Gradle command"}
               ]
             }
@@ -666,12 +684,22 @@
             {
               "id": "two-sets-jobs-also-check",
               "kind": "note",
-              "text": "**Two of the sets' jobs also check the project site:** its assembly with `integrationTest`, its accessibility and origins with `nonfunctionalTest`. Its links and its workflow are checked by Build (gradlew build)."
+              "text": "**Two of the sets' jobs also check the project site:** its assembly with `integrationTest`, its accessibility and origins with `nonfunctionalTest`. The mirror's init script is tested with `integrationTest` too. The site's links and its workflow are checked by Build (gradlew build)."
             },
             {
               "id": "one-failing-set-does-not",
               "kind": "note",
               "text": "**One failing set does not hide another:** each set has a job of its own, and none is ended when another fails."
+            },
+            {
+              "id": "mirror-of-maven-central-first",
+              "kind": "note",
+              "text": "**The mirror is asked first.** Settings that name Maven Central or the Plugin Portal, or no plugin repository at all, get Google's mirror ahead of it; a file the mirror does not have comes from the repository behind it. A new job that runs Gradle takes the same step. The project site's workflow has no such step and asks Maven Central itself."
+            },
+            {
+              "id": "build-script-that-names-maven",
+              "kind": "note",
+              "text": "**A build script that names Maven Central is left as it is.** It reads the mirror's address from the system property `buildframework.central.mirror` and puts it first itself, as the markers' consumer sample does."
             }
           ]
         },
@@ -718,6 +746,14 @@
             {
               "id": "retried-inside-only-what-gradle",
               "text": "Retried inside: only what Gradle asks of a repository again, by the repository build's settings. No job is started again by itself."
+            },
+            {
+              "id": "known-gap-mirror-that-is",
+              "text": "{gap|Known gap: when the mirror keeps answering 429 or a server error, or cannot be reached, the build fails; Maven Central is not asked.}"
+            },
+            {
+              "id": "known-gap-later-sample-that",
+              "text": "{gap|Known gap: no test finds a later sample whose build scripts name Maven Central without the mirror; such a sample asks Maven Central alone.}"
             }
           ]
         }
@@ -730,20 +766,31 @@
         {
           "id": "list",
           "kind": "list",
-          "items": [{"id": "none-workflow-takes-no-input", "text": "None. The workflow takes no input and is not called by another."}]
+          "items": [
+            {"id": "none-workflow-takes-no-input", "text": "None. The workflow takes no input and is not called by another."},
+            {
+              "id": "mirror-s-address-for-build",
+              "text": "`buildframework.central.mirror`, a system property the init script sets: a sample's build script takes the mirror's address from it {badge|no tier: unpublished}"
+            }
+          ]
         }
       ]
     },
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "1 class",
+      "sub": "2 classes",
       "body": [
-        {"id": "bars", "kind": "bars", "label": "Test classes per test set", "rows": [{"id": "gating", "name": "gating", "count": 1, "text": "1"}]},
         {
-          "id": "one-class-workflowsgatingtest-in-build",
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [{"id": "gating", "name": "gating", "count": 1, "text": "1"}, {"id": "integration", "name": "integration", "count": 1, "text": "1"}]
+        },
+        {
+          "id": "two-classes-in-build-logic",
           "kind": "text",
-          "text": "One class, `WorkflowsGatingTest` in `build-logic`, runs on the root `check`: its 13 tests compare the jobs' names, their commands and the whole of the job that sums up the sets with what is expected, and require every action to be pinned, those of the project site's workflow too. {gap|None compares the names with the ruleset.}"
+          "text": "Both are in `build-logic`. `WorkflowsGatingTest`, 16 tests, runs on the root `check`: it compares the jobs' names, their commands, the step before each Gradle command and the whole of the job that sums up the sets with what is expected, holds the mirror's init script statement for statement, and requires every action to be pinned, those of the project site's workflow too. `MavenCentralMirrorIntegrationTest`, 3 tests, runs with the root `integrationTest`: it applies the script in offline nested builds and reads the order of the repositories. {gap|None compares the names with the ruleset.}"
         }
       ]
     },
@@ -812,7 +859,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "1 item · 2026-12-23",
+      "sub": "2 items · 2026-12-25",
       "body": [
         {
           "id": "roadmap",
@@ -875,6 +922,72 @@
                 },
                 {"id": "9-more-its-issues-touch", "kind": "text", "text": "9 more of its issues touch other systems.", "role": "more"}
               ]
+            },
+            {
+              "id": "spartanlabsbuildframework-65",
+              "issue": 65,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
+              "chain": {
+                "landed": 0,
+                "total": 31,
+                "units": [
+                  {"name": "CI's dependency resolution", "state": "current"},
+                  {"name": "The framework built by its own release", "state": "todo"},
+                  {"name": "This build's release guard", "state": "todo"},
+                  {"name": "The release process and the publishing plugin", "state": "todo"},
+                  {"name": "Umbrella check: a folder that does not exist", "state": "todo"},
+                  {"name": "The JVM library plugin under isolated projects", "state": "todo"},
+                  {"name": "KotlinBottools onto the framework", "state": "todo"},
+                  {"name": "The Kotlin a library promises its consumers", "state": "todo"},
+                  {"name": "Test fixtures of a published module", "state": "todo"},
+                  {"name": "WebTools: the JVM modules", "state": "todo"},
+                  {"name": "MyGameTools onto the framework", "state": "todo"},
+                  {"name": "The Gradle the framework is tested on", "state": "todo"},
+                  {"name": "The multiplatform library plugin", "state": "todo"},
+                  {"name": "The markers for JavaScript and Wasm", "state": "todo"},
+                  {"name": "GeneralTools 3.0.0 onto the framework", "state": "todo"},
+                  {"name": "SpartanGraphics onto the framework", "state": "todo"},
+                  {"name": "WebTools: the multiplatform modules", "state": "todo"},
+                  {"name": "The organization's Dokka theme", "state": "todo"},
+                  {"name": "Values a library's modules share", "state": "todo"},
+                  {"name": "The root of a multi-module library", "state": "todo"},
+                  {"name": "A settings plugin", "state": "todo"},
+                  {"name": "Conventions for a JVM application", "state": "todo"},
+                  {"name": "Harness: a directory that is not a path", "state": "todo"},
+                  {"name": "Harness: an Error hidden by close()", "state": "todo"},
+                  {"name": "The in-memory project helper's tests", "state": "todo"},
+                  {"name": "A smoke test of behaviour in the gating sets", "state": "todo"},
+                  {"name": "System types on the state board", "state": "todo"},
+                  {"name": "How Gradle plugin code logs", "state": "todo"},
+                  {"name": "The framework's card on the organization's page", "state": "todo"},
+                  {"name": "MyGameServer's compiler", "state": "todo"},
+                  {"name": "MyGameClient's compiler", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartanlabsbuildframework-46",
+                      "issue": 46,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "30-more-its-issues-touch",
+                  "kind": "text",
+                  "text": "30 more of its issues touch other systems, or are other repositories'.",
+                  "role": "more"
+                }
+              ]
             }
           ]
         }
@@ -883,23 +996,8 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-24",
-      "body": [
-        {
-          "id": "issues",
-          "kind": "issues",
-          "rows": [
-            {
-              "id": "spartanlabsbuildframework-46",
-              "issue": 46,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            }
-          ]
-        }
-      ]
+      "sub": "0 open · 2026-12-25",
+      "body": [{"id": "none", "kind": "text", "text": "None: a roadmap item claims every open issue that touches the system."}]
     },
     {
       "id": "plans-documents",
@@ -935,6 +1033,10 @@
               "text": "[#13](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/13) [The project site](board:13) — the issue board that built the project site, whose checks two of the sets' jobs run; [as built](file:docs/plans/1-jvm-build-framework/13-project-site/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/13-project-site/consequences.md)"
             },
             {
+              "id": "46-mirror-maven-central-issue",
+              "text": "[#46](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/46) [CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central](board:46) — the issue board that made each job's builds and nested builds ask a mirror of Maven Central first; [as built](file:docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/final-implementation.md), [the known gaps it leaves](file:docs/plans/1-jvm-build-framework/5-ci/consequences.md#8-known-gaps)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -953,7 +1055,9 @@
       "5": "at:docs/plans/1-jvm-build-framework/5-ci",
       "12": "at:docs/plans/1-jvm-build-framework/12-acceptance-tests",
       "13": "at:docs/plans/1-jvm-build-framework/13-project-site",
-      "42": "at:docs/plans/42-ci-api-docs-dokka-plugin-resolution"
+      "42": "at:docs/plans/42-ci-api-docs-dokka-plugin-resolution",
+      "46": "at:docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429",
+      "65": "at:docs/plans/65-roadmap-after-1-0-0"
     }
   }
 }

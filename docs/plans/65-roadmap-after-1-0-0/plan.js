@@ -188,8 +188,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "blockedBy": [],
         "versions": "no version of the framework moves",
         "reading": {
-          "status": "planning",
-          "step": "branch",
+          "status": "building",
+          "step": "document",
           "board": null,
           "asOf": "2026-12-25",
           "created": "2026-12-20"
@@ -1683,7 +1683,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "versions": "SpartanGraphics' own: `0.1.0-SNAPSHOT` today, nothing released",
         "reading": {
-          "unread": true
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-25"
         }
       },
       "gap": {
@@ -3111,6 +3114,9 @@ window.dashboardLive&&window.dashboardLive("plan",
       "markers": "../../dashboards/markers/index.html",
       "spartanlabsbuildframework": "../../dashboards/index.html"
     }
+  },
+  "issueBoards": {
+    "46": "../1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dashboard.html"
   }
 }
 );

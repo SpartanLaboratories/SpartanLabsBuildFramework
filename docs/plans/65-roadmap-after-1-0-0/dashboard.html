@@ -1948,8 +1948,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "blockedBy": [],
         "versions": "no version of the framework moves",
         "reading": {
-          "status": "planning",
-          "step": "branch",
+          "status": "building",
+          "step": "document",
           "board": null,
           "asOf": "2026-12-25",
           "created": "2026-12-20"
@@ -3443,7 +3443,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "versions": "SpartanGraphics' own: `0.1.0-SNAPSHOT` today, nothing released",
         "reading": {
-          "unread": true
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-25"
         }
       },
       "gap": {
@@ -4871,6 +4874,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "markers": "../../dashboards/markers/index.html",
       "spartanlabsbuildframework": "../../dashboards/index.html"
     }
+  },
+  "issueBoards": {
+    "46": "../1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dashboard.html"
   }
 }
 </script>
@@ -5322,7 +5328,12 @@ const readWord=r=>{ const x=readingOf(r); if(!x||x.unread) return ""; const w=RE
 function readingText(r){ const x=readingOf(r); if(!x) return ""; const rp=ikey(r.unit.issue)[1]||PLAN.repo;
   if(x.unread) return `its progress is not read on this board: ${esc(rp)}'s own work board has it`;
   return [`in ${esc(rp)}: <b>${esc(readWord(r))}</b>${readGoing(r)&&x.step&&!["halted","escalated"].includes(x.step)?` (${esc(stepLabel(x.step,{}))})`:""}`,x.chain&&x.chain.total?`${esc(x.chain.landed)} of ${plural(x.chain.total,"unit")} of its own landed`:"",x.asOf?`as of ${day(x.asOf)}`:""].filter(Boolean).join(" · "); }
-const readingLine=r=>{ const t=readingText(r); return t?`<div class="run"><span>${t}</span></div>`:""; };
+/* What holds a roadmap's unit back until its run starts (unit.needs, unit.after; plan/RULES.md §3, "A unit held back"; lib.js heldNeeds(), orderWaits()): the
+   published version it waits for with the unit that gives it, and the units it comes after with nothing linking them. */
+function heldText(r){ if(PLAN.spans!=="repositories"||!r||!r.unit||stateOf(r)!=="pending"||readGoing(r)||(readingOf(r)||{}).status==="landed") return "";
+  const gone=x=>unitLanded(x)||stateOf(x)==="dropped"||(readingOf(x)||{}).status==="landed", nd=(r.unit.needs||[]).filter(x=>x&&x.out!==true), af=(r.unit.after||[]).map(blockerOf).filter(x=>x.row&&x.row!==r&&!gone(x.row));
+  return [...nd.map(x=>`<b>held</b>: waits for ${x.version?`<code>${esc(x.artifact)}:${esc(x.version)}</code>`:`the next version of <code>${esc(x.artifact)}</code>`} to be published, from ${bref(blockerOf(x.from))}`),af.length?`comes after ${af.map(bref).join(", ")}`:""].filter(Boolean).join(" · "); }
+const readingLine=r=>[heldText(r),readingText(r)].filter(Boolean).map(t=>`<div class="run"><span>${t}</span></div>`).join("");
 function openBlockers(r){ if(!r||!r.unit) return []; return blockersOf(r).filter(x=>!(x.row&&unitLanded(x.row))); }
 const isNext=r=>!!NEXT_ROW&&r===NEXT_ROW;
 /* A merged branch is not shown (plan/RULES.md §3, "Branches"): an issue board stops naming its branch once it has landed, and a

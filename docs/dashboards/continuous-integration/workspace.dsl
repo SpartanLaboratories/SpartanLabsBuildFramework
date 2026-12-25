@@ -1,5 +1,5 @@
 // continuous-integration — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-13-project-site c53cc63 (2026-12-23). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework fix/issue-46-testkit-maven-central-429 00c77a6 (2026-12-25). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -7,7 +7,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
     model {
         user = person "Contributor" "Opens a pull request to main, or runs the workflow by hand."
         github = softwareSystem "GitHub" "Starts the workflow, runs its jobs and holds the ruleset that requires them." "External"
-        central = softwareSystem "Maven Central and the Gradle Plugin Portal" "Where the jobs' builds resolve from." "External"
+        central = softwareSystem "Maven Central and the Gradle Plugin Portal" "Where the jobs' builds resolve what the mirror does not have." "External"
+        mirror = softwareSystem "Google's mirror of Maven Central" "Where the jobs' builds and nested builds look first." "External"
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
             ci = container "Continuous integration" "Runs the build, the API reference and the nested-build tests on every push and pull request to main." "GitHub Actions workflow" {
                 // ---- the workflow ----
@@ -19,9 +20,10 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 tests = component "Plugin tests (TestKit)" "Starts no build: passes only when the job of every nested-build set did." "job · 5 minutes" "Public"
                 // ---- their steps ----
                 setup = component "Runner set-up" "Checkout without a stored token, a Temurin JDK 21 and Gradle's caching action." "steps of each Gradle job" "Internal"
+                mirror = component "Mirror of Maven Central first" "An init script, copied into the job's two Gradle homes directly before its Gradle command: puts Google's mirror before Maven Central and the Plugin Portal in every build's settings." "Gradle init script · step of each Gradle job" "Internal"
                 reports = component "Report upload" "Keeps the reports of a job that failed." "step of build and set jobs" "Internal"
             }
-            rb = container "Repository build" "What the jobs run; its gating set holds the workflow's own test." "Included build"
+            rb = container "Repository build" "What the jobs run; its gating and integration sets hold the workflow's own tests." "Included build"
             th = container "Test harness" "Runs the nested builds of the sets' jobs." "Kotlin/JVM test module"
             modules = container "Framework modules" "The plugins, the checks, the catalog and the markers." "Gradle plugins and libraries"
             site = container "Project site" "The landing page and the API reference, published by a workflow of its own that no merge waits on." "Static site · GitHub Actions workflow"
@@ -36,6 +38,9 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.ci.build -> repo.ci.setup "Begins with"
         repo.ci.docs -> repo.ci.setup "Begins with"
         repo.ci.sets -> repo.ci.setup "Begins with"
+        repo.ci.build -> repo.ci.mirror "Installs"
+        repo.ci.docs -> repo.ci.mirror "Installs"
+        repo.ci.sets -> repo.ci.mirror "Installs"
         repo.ci.build -> repo.ci.reports "Ends with, when it fails"
         repo.ci.sets -> repo.ci.reports "Ends with, when it fails"
         repo.ci.build -> repo.rb "Runs the root build and the checks of"
@@ -46,8 +51,11 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.ci.build -> repo.site "Runs the link and workflow checks of"
         repo.ci.sets -> repo.site "Runs the assembly, accessibility and origin checks of"
         repo.rb -> repo.ci.workflow "Checks the names, the commands and the pins of"
+        repo.rb -> repo.ci.mirror "Holds the statements of, and tests in nested builds"
+        repo.modules -> repo.ci.mirror "The markers' consumer sample takes the mirror's address from"
+        repo.ci.mirror -> mirror "Sends each build first to"
         repo.ci -> github "Reports each job's check to"
-        repo.ci -> central "Its builds resolve from"
+        repo.ci -> central "Its builds resolve from, for what the mirror does not have,"
     }
 
     views {

@@ -567,10 +567,11 @@ network; on a fast connection it takes about half an hour. A nested build runs o
 test, which Gradle starts on the JDK 21 toolchain; started from an IDE on another JDK, the test fails with Gradle's "no
 matching toolchains" message.
 
-`./gradlew integrationTest` and `./gradlew nonfunctionalTest` also run `build-logic`'s own sets of those names, which
-start no nested build: the integration set runs the Pages workflow's assembly script with bash, on Linux alone (on
-another system its tests are reported as skipped), and the nonfunctional set checks the accessibility of the project
-site's pages and that the site loads no code or style from another origin.
+`./gradlew integrationTest` and `./gradlew nonfunctionalTest` also run `build-logic`'s own sets of those names. The
+integration set runs the Pages workflow's assembly script with bash, on Linux alone (on another system that script's
+tests are reported as skipped), and, on every system, applies the init script that makes CI's builds ask a mirror of
+Maven Central first, in offline nested builds. The nonfunctional set starts no nested build: it checks the accessibility
+of the project site's pages and that the site loads no code or style from another origin.
 
 `acceptance-tests` holds the framework's acceptance tests, in the sets `gating`, `e2e` and `nonfunctional`. Its `e2e`
 and `nonfunctional` tests take the framework as a library does: before those two sets run, the build publishes

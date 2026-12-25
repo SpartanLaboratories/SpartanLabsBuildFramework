@@ -21,7 +21,7 @@ download.
 |---|---|
 | `./gradlew build` | builds every module and runs its checks; the root `check` also runs `build-logic`'s tests |
 | `./gradlew :build-logic:check` | `build-logic`'s own tests: its gating, component and deterministic sets |
-| `./gradlew :build-logic:integrationTest` | `build-logic`'s integration set, the Pages workflow's assembly script run with bash on copies of the repository's files; Linux only (on another system its tests are reported as skipped), starts no nested build, is not on `check`, and runs under the root's `integrationTest` |
+| `./gradlew :build-logic:integrationTest` | `build-logic`'s integration set: the Pages workflow's assembly script run with bash on copies of the repository's files, on Linux only (on another system these tests are reported as skipped), and the init script that makes CI's builds ask a mirror of Maven Central first, applied by offline nested builds on any system; is not on `check`, and runs under the root's `integrationTest` |
 | `./gradlew :build-logic:nonfunctionalTest` | `build-logic`'s nonfunctional set, the accessibility of the project site's pages and the check that they load no code or style from another origin; reads the repository's files, starts no nested build, is not on `check`, and runs under the root's `nonfunctionalTest` |
 | `./gradlew dokkaGeneratePublicationHtml` | the API reference, aggregated at the root; not part of `check` |
 | `./gradlew apiDump` | writes the public API of each plugin module and of `markers-core` into its `api/` directory; a change to the API comes with its new dump |
@@ -73,6 +73,13 @@ runner, with a JDK 21 where it runs Gradle:
   read the release's commit with `gh api repos/<owner>/<repository>/commits/<tag> --jq .sha` and change both, in every
   workflow that uses the action. `setup-gradle` stays on its v5 line: from v6 on, its default caching is a separately
   licensed component.
+- **CI's builds ask Google's mirror of Maven Central first**, and Maven Central only for what the mirror lacks, such as a
+  version released hours ago: Maven Central limits the addresses that hosted runners share and answers 429. Before its
+  Gradle command, each job installs `.github/gradle/maven-central-mirror.init.gradle.kts` in the two Gradle homes its
+  builds use, `~/.gradle` and the nested builds' `build/testkit/home`. A new job that runs Gradle takes the same step.
+  The script leaves the repositories a build script names alone, so a sample whose build scripts name Maven Central takes
+  the mirror's address from the system property `buildframework.central.mirror`, which the script sets, ahead of
+  `mavenCentral()`. Builds outside this workflow are untouched.
 - **A failed build or nested-build job uploads its reports** as an artifact of the run.
 - **`Plugin [id: ...] was not found` on a hosted run is not always a missing plugin.** Gradle reports any failed
   request for a plugin's marker that way and hides the cause, a 403 or a dropped connection among them.
@@ -124,9 +131,9 @@ reference at `/api/`.
 
 The included `build-logic` build holds this repository's own conventions. It is never published. Its tests are in five
 sets: gating, component and deterministic run with `check`; integration, the Pages workflow's assembly script run with
-bash on Linux, and nonfunctional, the project site's accessibility and the check that it loads no code or style from
-another origin, are off `check` and run under the root's `integrationTest` and `nonfunctionalTest`. Each convention is a
-separate concern, applied by id:
+bash on Linux and the init script of CI's mirror applied by offline nested builds, and nonfunctional, the project site's
+accessibility and the check that it loads no code or style from another origin, are off `check` and run under the root's
+`integrationTest` and `nonfunctionalTest`. Each convention is a separate concern, applied by id:
 
 | Id | Applied by | Adds |
 |---|---|---|

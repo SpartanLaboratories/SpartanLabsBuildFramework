@@ -29,8 +29,10 @@ import org.junit.jupiter.api.Test as JUnitTest
  * job of a set may last twice as long as one nested-build task, and `contents: read` is the only permission. In every
  * workflow file each action is pinned to a commit, with its release beside it, and `setup-gradle` is at a v5 release.
  *
- * The Gradle commands of `ci.yml` are three, and `--stacktrace` and `--continue` are their only options. Only a newer
- * push to a pull request cancels a run, never a push to `main`.
+ * The Gradle commands of `ci.yml` are three, and `--stacktrace` and `--continue` are their only options. The step
+ * directly before each installs the init script that makes the job's builds and their nested builds ask a mirror of
+ * Maven Central first; the script is held statement for statement, and is an input of the tests that read it. Only a
+ * newer push to a pull request cancels a run, never a push to `main`.
  */
 class WorkflowsGatingTest {
 
@@ -48,8 +50,10 @@ class WorkflowsGatingTest {
     private val uses: List<String> = repositoryRoot.resolve(".github/workflows").listFiles().orEmpty()
         .flatMap { it.readLines() }.map { it.trim().removePrefix("- ") }.filter { it.startsWith("uses:") }
 
+    //region the jobs, their triggers and their conditions
     @JUnitTest
     fun `the CI jobs have the names the ruleset on main requires`() {
+        // `\$` is Kotlin's escape of the dollar sign: the text is GitHub's expression.
         assertEquals(
             listOf(
                 "Build (gradlew build)", "API docs (Dokka)",
@@ -85,8 +89,10 @@ class WorkflowsGatingTest {
     @JUnitTest
     fun `the required check of the sets passes only when every set did`() {
         // The job from its key to the end of the file, the file's last: its name, the job it needs, the condition that
-        // runs it when a set failed, and the one step that fails unless every set passed.
+        // runs it when a set failed, and the one step that fails unless every set passed. `${'$'}` is a `$` of
+        // the file.
         assertEquals(
+            //language=yaml
             """
             |  plugin-tests:
             |    name: Plugin tests (TestKit)
@@ -101,12 +107,16 @@ class WorkflowsGatingTest {
         )
     }
 
+    //endregion
+
+    //region the commands, the JDK and the limit of a job
     @JUnitTest
     fun `the CI commands name the build, the API reference and every set that starts nested builds`() {
         //language=RegExp
         val commands = inEachJob(Regex("""(?m)^ {6}- run: \./gradlew (.+)$"""))
 
-        // Each command whole, so a command that ends in another one, such as `|| true`, fails.
+        // Each command whole, so a command that ends in another one, such as `|| true`, fails. `\$` is Kotlin's
+        // escape of the dollar sign.
         assertEquals(
             listOf(
                 "build --stacktrace",
@@ -117,6 +127,7 @@ class WorkflowsGatingTest {
         )
         // The strategy of the sets' job whole, so a set the matrix leaves out, by `exclude` or otherwise, fails.
         assertEquals(
+            //language=yaml
             """
             |    strategy:
             |      fail-fast: false
@@ -140,6 +151,7 @@ class WorkflowsGatingTest {
 
     @JUnitTest
     fun `every CI job that runs Gradle installs the toolchain's JDK`() {
+        // Three jobs run Gradle: the build, the API reference and the sets.
         assertEquals(
             List(3) { RepositoryBuild.JDK_TOOLCHAIN.toString() },
             //language=RegExp
@@ -149,12 +161,17 @@ class WorkflowsGatingTest {
 
     @JUnitTest
     fun `the job of a nested-build set may last twice as long as one nested-build task`() {
+        // The third limit in the file is that of the sets' job. Twice the task's timeout leaves the rest of the job,
+        // its set-up and the upload of the reports, as long as the task itself.
         //language=RegExp
         val limit = Duration.ofMinutes(inEachJob(Regex("""(?m)^ {4}timeout-minutes: (\d+)$"""))[2].toLong())
 
         assertTrue(limit >= RepositoryBuild.NESTED_BUILD_TIMEOUT.multipliedBy(2), "the job's limit is $limit")
     }
 
+    //endregion
+
+    //region the permissions, the actions and the options of Gradle
     @JUnitTest
     fun `contents read is the only permission of the CI workflow`() {
         //language=yaml
@@ -195,6 +212,73 @@ class WorkflowsGatingTest {
         assertEquals(setOf("--stacktrace", "--continue"), options.toSet())
     }
 
+    //endregion
+
+    //region the mirror of Maven Central
+    @JUnitTest
+    fun `the step before each Gradle command installs the mirror's init script in both Gradle homes`() {
+        // The step whole. ~/.gradle is the home of the job's own build, build/testkit/home that of its nested builds.
+        // `\$` is Kotlin's escape of the dollar sign: the text is the shell's variable.
+        //language=Shell Script
+        val step = "for home in ~/.gradle build/testkit/home; do install -D -m 644 -t \"\$home/init.d\" " +
+            ".github/gradle/maven-central-mirror.init.gradle.kts; done"
+
+        // Three jobs run Gradle, each with one Gradle command.
+        //language=RegExp
+        assertEquals(List(3) { step }, inEachJob(Regex("""(?m)^ {6}- run: (.+)\n {6}- run: \./gradlew """)))
+        // The nested builds' home, as the convention that sets it names it.
+        val homeSource = readRepositoryFile("build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestKitHomeLock.kt")
+        assertTrue("dir(\"build/testkit/home\")" in homeSource)
+    }
+
+    @JUnitTest
+    fun `the init script is, statement for statement, the one that puts Google's mirror before Central`() {
+        // Every line of the script but its comments and blank lines, in order: a statement that is changed, dropped,
+        // commented out, moved or added fails here and not first in a CI job. A change to the script fails this test
+        // until the copy below is edited to match.
+        // A KDoc block is taken out whole; the marks of any other block comment stay, and fail as added lines.
+        //language=RegExp
+        val kdoc = Regex("""(?s)/\*\*.*?\*/""")
+        val statements = readRepositoryFile(".github/gradle/maven-central-mirror.init.gradle.kts").replace(kdoc, "")
+            .lines().map { it.trim() }.filterNot { it.isEmpty() || it.startsWith("//") }
+
+        //language=kotlin
+        val expected = """
+            val mirrorUrl = "https://maven-central.storage-download.googleapis.com/maven2/"
+            val behindTheMirror = setOf("https://repo.maven.apache.org/maven2/", "https://plugins.gradle.org/m2")
+            System.setProperty("buildframework.central.mirror", mirrorUrl)
+            fun RepositoryHandler.askTheMirrorFirst() {
+                if (filterIsInstance<MavenArtifactRepository>().none { it.url.toString() in behindTheMirror }) return
+                val mirror = maven {
+                    name = "GoogleCentralMirror"
+                    url = uri(mirrorUrl)
+                }
+                remove(mirror)
+                addFirst(mirror)
+            }
+            settingsEvaluated {
+                if (pluginManagement.repositories.isEmpty()) pluginManagement.repositories.gradlePluginPortal()
+                pluginManagement.repositories.askTheMirrorFirst()
+                dependencyResolutionManagement.repositories.askTheMirrorFirst()
+            }
+            """.trimIndent().lines().map { it.trim() }
+        assertEquals(expected, statements)
+    }
+
+    @JUnitTest
+    fun `a change to the init script reruns the tests that read it`() {
+        // The lines of the input list in readsRepositoryFiles(), from the function's head to the list's end. A line
+        // that is commented out does not equal the entry.
+        val inputs = readRepositoryFile("build-logic/build.gradle.kts")
+            .substringAfter("fun Test.readsRepositoryFiles() {", "").substringAfter("inputs.files(", "")
+            .substringBefore(").withPropertyName(\"repositoryFiles\")").lines().map { it.trim() }
+
+        assertTrue("\"../.github/gradle/maven-central-mirror.init.gradle.kts\"," in inputs, "$inputs")
+    }
+
+    //endregion
+
+    //region the concurrency of the runs
     @JUnitTest
     fun `only a newer push to a pull request cancels a CI run`() {
         // The run's id gives every run outside a pull request a group of its own, so a push to main is never cancelled.
@@ -207,4 +291,5 @@ class WorkflowsGatingTest {
         //language=RegExp
         assertEquals(1, Regex("""(?m)^\s*concurrency:""").findAll(ci).count())
     }
+    //endregion
 }

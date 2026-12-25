@@ -27,6 +27,9 @@ Dokka aggregate, and both version lines stay at `1.0.0-SNAPSHOT`.
   each on a fresh Linux runner with a JDK 21. A change to documents or board files alone does the same, because a path
   filter would leave the required checks pending. Runs are free for a public repository; a pull request waits for them
   once the ruleset is on (section 7).
+  > **Changed 2026-12-25 ([#46][i46] as built):** each job that runs Gradle first installs an init script, so its builds
+  > and their nested builds ask Google's mirror of Maven Central before Central. See
+  > [`46-nested-builds-maven-central-429/final-implementation.md`](46-nested-builds-maven-central-429/final-implementation.md).
 - **What changes for a command at the root:**
   - `./gradlew e2eTest`, which fails at the baseline with "Task 'e2eTest' not found in root project", passes and says
     where the set runs.
@@ -64,6 +67,12 @@ Five things bind every later unit:
   jobs' JDK, in the same change.
 - Every action in every workflow is pinned to a commit with its release on the same line, or `WorkflowsGatingTest`
   fails.
+
+> **Changed 2026-12-25 ([#46][i46] as built):** two more things bind. A job added to `ci.yml` that runs Gradle takes the
+> step that installs the mirror's init script directly before its Gradle command. A sample whose build scripts name
+> Maven Central reads the mirror's address from the system property `buildframework.central.mirror`, ahead of
+> `mavenCentral()`. See [`46-nested-builds-maven-central-429/plan.md`](46-nested-builds-maven-central-429/plan.md#3-fix),
+> section 3.
 
 What each unit meets:
 
@@ -121,6 +130,8 @@ that installs a 21.
 | The plan's three assumptions settled on a hosted runner ([section 9](#9-the-plans-assumptions)) | The pull request's first run, before the merge | The outcome of each, and a split or a fix where one fails |
 | The ruleset on `main` that requires the three jobs, a branch up to date with `main` and a merge commit | A repository setting, applied by hand once the three jobs have succeeded in a run on `main`, then read back, `require_extra_approval_for_unattributed_changes` included ([`plan.md`](plan.md#55-the-ruleset-on-main) section 5.5, with its body in section 6.5) | The jobs gate a merge. Until then they run and gate nothing, and `main` takes a direct push, a squash merge and a rebase merge |
 | A9 measured with every module's sets in the plugin-test job | [#12][i12] | The job split by test set if it then takes 15 minutes or more, with the patch of [`plan.md`](plan.md#64-the-split-applied-only-if-c1-is-false) section 6.4. **Measured** by [#12][i12] from an empty TestKit home on the work machine; the job's time on the first run of its pull request settles A9 before the merge, with the split where the job takes 15 minutes or more ([`../12-acceptance-tests/consequences.md`](../12-acceptance-tests/consequences.md#9-the-plans-assumptions), section 9) |
+| **[#46][i46]:** the site's workflow takes the step that installs the mirror's init script ([`plan.md` of the fix](46-nested-builds-maven-central-429/plan.md#5-risks), section 5) | [#74][i74]: a later change to `.github/workflows/pages.yml` | The site's build asks the mirror first, so Maven Central's 429 does not fail a publication of the site. Until then `pages.yml` resolves from Central alone |
+| **[#46][i46]:** the mirror on a hosted runner ([`plan.md` of the fix](46-nested-builds-maven-central-429/plan.md#4-regression-test), section 4) | The pull request's first CI run, before the merge | No build from an empty Gradle home has resolved through the mirror yet; the nested builds of that CI run, whose home starts empty, are the first. The CI run is later than this file, so this file does not say how it came out |
 
 The other two follow-ups of [`plan.md`](plan.md#13-sequencing-and-follow-ups) section 13 are `pages.yml`, which is
 [#13][i13]'s own work (section 4), and the action pins, which stay a known gap (section 8).
@@ -141,6 +152,13 @@ The other two follow-ups of [`plan.md`](plan.md#13-sequencing-and-follow-ups) se
   the job's 60-minute limit. The time shows in each run.
 - **No job runs on Windows.** The junction that `ProjectWorkspaceNonFunctionalTest` makes there is tested on a
   contributor's machine alone.
+- **A mirror that throttles or is down fails CI ([#46][i46]).** Gradle 9.7.1 goes on to the repository behind the mirror
+  when the mirror answers 404 or 403. A 429, a 503 or a refused connection fails the resolution, and Central is not
+  asked (checked against a local server). The fix's
+  [`plan.md`](46-nested-builds-maven-central-429/plan.md#5-risks), section 5, names "not found" alone for going on.
+  Removing the install step restores Central.
+- **A later sample that names Central in its build scripts ([#46][i46]).** It asks Central alone unless it reads
+  `buildframework.central.mirror`, and no test finds such a sample; `MarkersConsumersGatingTest` holds the one there is.
 
 ## 9. The plan's assumptions
 
@@ -172,4 +190,6 @@ where one fails; a split or a fix is made on the same branch and recorded in
 [i23]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/23
 [i26]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/26
 [i27]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/27
+[i46]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/46
+[i74]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/74
 [kb-ci]: https://github.com/SpartanLaboratories/KotlinBottools/blob/d08368e1ea900371c2d33e8df98bc4c5a1ee988e/.github/workflows/ci.yml
