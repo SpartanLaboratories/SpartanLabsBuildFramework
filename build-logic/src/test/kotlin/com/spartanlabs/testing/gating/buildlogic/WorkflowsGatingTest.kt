@@ -241,6 +241,17 @@ class WorkflowsGatingTest {
     }
 
     @JUnitTest
+    fun `a change to the init script reruns the tests that read it`() {
+        // The lines of the input list in readsRepositoryFiles(), from the function's head to the list's end. A line that
+        // is commented out does not equal the entry.
+        val inputs = readRepositoryFile("build-logic/build.gradle.kts")
+            .substringAfter("fun Test.readsRepositoryFiles() {", "").substringAfter("inputs.files(", "")
+            .substringBefore(").withPropertyName(\"repositoryFiles\")").lines().map { it.trim() }
+
+        assertTrue("\"../.github/gradle/maven-central-mirror.init.gradle.kts\"," in inputs, "$inputs")
+    }
+
+    @JUnitTest
     fun `only a newer push to a pull request cancels a CI run`() {
         // The run's id gives every run outside a pull request a group of its own, so a push to main is never cancelled.
         // `\$` is Kotlin's escape of the dollar sign: the text is GitHub's expression.
