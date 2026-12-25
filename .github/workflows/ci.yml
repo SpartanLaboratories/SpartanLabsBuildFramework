@@ -42,7 +42,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
       # Maven Central limits the addresses that hosted runners share and answers 429, which fails a build. The init script
       # makes the builds of each Gradle home it is installed in ask Google's mirror of Maven Central first: ~/.gradle
-      # serves the job's own build and build-logic, build/testkit/home the nested builds.
+      # serves the job's own build and build-logic, build/testkit/home the nested builds. The job
+      # trusts the mirror's files as it trusts Maven Central's, and the script verifies none.
       - run: for home in ~/.gradle build/testkit/home; do install -D -m 644 -t "$home/init.d" .github/gradle/maven-central-mirror.init.gradle.kts; done
       - run: ./gradlew build --stacktrace
       - if: failure()

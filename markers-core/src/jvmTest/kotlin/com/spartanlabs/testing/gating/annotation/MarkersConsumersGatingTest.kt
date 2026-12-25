@@ -28,6 +28,7 @@ class MarkersConsumersGatingTest {
         // The scripts are read, never run, so the repository and the version are placeholders.
         val sample = MarkersConsumers.sample(URI("file:///markers"), "0.0.0")
         // The whole line, so one that is commented out, or that reads the address and adds no repository, fails.
+        //language=kotlin
         val statement = """providers.systemProperty("buildframework.central.mirror").orNull""" +
             "?.let { mirror -> maven { url = uri(mirror) } }"
 

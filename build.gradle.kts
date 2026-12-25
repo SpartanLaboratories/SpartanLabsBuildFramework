@@ -53,7 +53,7 @@ listOf("integrationTest", "e2eTest", "nonfunctionalTest").forEach { setTask ->
 }
 
 // A task name given at the root selects the tasks of this build's projects, never an included build's. build-logic's
-// integration set, which runs the Pages workflow's assembly script and the init script of CI's mirror, and its
+// integration set, which runs the Pages workflow's assembly script and tests the init script of CI's mirror, and its
 // nonfunctional set, which reads the project site's pages, are reached by the root's tasks of those names through a
 // dependency, as the root check reaches build-logic's. The CI job of each set then runs it.
 tasks.named("integrationTest") {

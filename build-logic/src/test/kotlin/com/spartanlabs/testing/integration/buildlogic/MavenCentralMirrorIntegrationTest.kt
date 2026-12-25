@@ -5,10 +5,6 @@ package com.spartanlabs.testing.integration.buildlogic
 import com.spartanlabs.testing.support.buildlogic.repositoryRoot
 //endregion
 
-//region 2. Intended Function
-import org.gradle.testkit.runner.GradleRunner
-//endregion
-
 //region 3. Utility / Catch-all
 // 3.1 Java Standard library
 import java.io.File
@@ -17,6 +13,7 @@ import java.io.File
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
 import kotlin.test.assertEquals
+import org.gradle.testkit.runner.GradleRunner
 import org.junit.jupiter.api.io.TempDir
 import org.junit.jupiter.api.Test as JUnitTest
 //endregion
@@ -52,6 +49,7 @@ class MavenCentralMirrorIntegrationTest {
             |    rootProject.extra["dependencies"] = dependencyResolutionManagement.repositories.joinToString { it.name }
             |}
             |""".trimMargin()
+        // `${'$'}` is a `$` of the script, which keeps its own string templates.
         //language=kotlin
         val printer = """
             |tasks.register("printRepositories") {
@@ -70,6 +68,7 @@ class MavenCentralMirrorIntegrationTest {
 
         return output.lines().filter { it.startsWith("repositories of ") }.associate { line ->
             val (container, names) = line.removePrefix("repositories of ").split("=")
+            // split gives one empty name for a container with no repositories.
             container to names.split(", ").filter(String::isNotEmpty)
         }
     }
