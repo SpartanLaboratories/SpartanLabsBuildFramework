@@ -31,6 +31,16 @@ One ordered roadmap over two bodies of work:
 
 The two are one order: what the libraries need decides which framework issues come first.
 
+**What the order holds to:**
+
+- **A move drops no consumer.** A library keeps through its move the Kotlin its consumers need today, and raises it
+  only in a major release of its own. The value of that floor is the library's: one at 2.2 today holds it under
+  Kotlin's deprecation warning, or moves to 2.3 in such a release (section 2.4).
+- **One Gradle.** The framework is built and tested on one Gradle version, which it moves forward on purpose, and a
+  library's wrapper is that version at its move.
+- **The next application writes no conventions of its own.** The framework has conventions for a JVM application
+  before MagicBot's first code. Until then an application's build stays as it is.
+
 **Acceptance criteria:**
 
 1. Every issue open at the baseline has a place: a unit with an order, or a named reason to wait or to be closed.
@@ -38,8 +48,8 @@ The two are one order: what the libraries need decides which framework issues co
 3. Every statement about a build names the file it was read in, at the commit section 2.3 gives, and every statement
    about an issue names the issue.
 4. Work that has no issue is named as new, with the repository its issue belongs in.
-5. Each open choice of scope, of order or of a tier stands in section 12, with its options and a recommendation. None
-   is made here.
+5. No choice of scope, of order or of a tier is left open. A choice that waits for evidence stands in section 10.3,
+   with what it waits for and the rule that then settles it.
 6. The document changes no code and files no issue.
 
 ## 2. Current state
@@ -115,7 +125,7 @@ branch's.
 |---|---|---|---|---|---|---|
 | KotlinBottools | A library of six JVM modules, one of them an umbrella | 9.7.1 | 2.5.0-RC | `build-logic`: detekt 2.0.0-alpha.6, the validator 0.18.2, the Maven publish plugin 0.37.0, the output checks the framework took over, and a check that no test fixtures are published | Nothing yet: `1.0.0-SNAPSHOT` | `8224a77` |
 | WebTools | A library of three JVM modules and two multiplatform modules, with two unpublished compile checks | 9.7.1 | 2.2.0 | `build-logic`: the Maven publish plugin 0.36.0, the validator on the multiplatform modules, no detekt, a Java floor of 11 with its check | Each module at its own version: `webtools-udp` 2.0.1a; `webtools-scraping`, `webtools-browser` and `webtools-http` 1.0.0a; `webtools-feeds` 1.0.0 | `7a580e4` |
-| MyGameTools | A library of four JVM modules, one of them an umbrella | 9.7.1 | 2.2.0 | `build-logic`: the Maven publish plugin 0.36.0, no validator, no detekt, a JDK 23 toolchain with no Java floor, five test levels | `io.github.spartanlabsgaming:gametools` and its three modules, 5.1.0 | `2c3a718` |
+| MyGameTools | A library of four JVM modules, one of them an umbrella | 9.7.1 | 2.2.0 | `build-logic`: the Maven publish plugin 0.36.0, no validator, no detekt, a JDK 23 toolchain with no Java floor, five test levels | `io.github.spartanlabsgaming:gametools`, `gametools-core` and `gametools-net`, 5.1.0 (`CHANGELOG.md:7-10`); `gametools-world` is new and in no release yet | `2c3a718` |
 | GeneralTools, `master` | A library of one JVM module | 9.0.0 | 2.2.0 | None: one script | `GeneralTools` 2.2.0 | `c196d1a` |
 | GeneralTools, branch `feat/issue-7-kotlin-multiplatform` | The same library as a multiplatform module with JVM, JavaScript and Wasm targets, for its `3.0.0` | 9.0.0 | 2.4.21, with a floor of 2.2.0 | `build-logic`: the Kotlin plugin's own ABI validation, the Maven publish plugin 0.37.0 | Nothing yet | `56d93e9` |
 | SpartanGraphics | A library: `graphics-core` (multiplatform, JVM and JavaScript), `graphics-desktop` (JVM), `graphics-bom` (a platform) | 9.9.4 | 2.4.21, with a floor of 2.2.0 | `build-logic`: the Kotlin plugin's own ABI validation, the Maven publish plugin 0.37.0, a coverage check of the BOM | Nothing yet: `0.1.0-SNAPSHOT` | `54c1f62` |
@@ -161,6 +171,18 @@ MyGameServer's compiler, 1.9.24, is older than all three rows ask for. In each r
 publishes has to follow the language version: one published at 2.5.0 is unreadable to a 2.2.0 compiler whatever the
 language version (`research/README.md:848-849`).
 
+**The marker sets a floor of its own.** `markers-core` stands in the second row: it is compiled at language version 2.3
+and depends on the standard library 2.3.0, so compilers from 2.2.0 read it, and a library names it as `api`, because
+the annotation stands on the library's public API (`README.md:518-524`, `:534-535`). A library with the marker in its
+API is therefore read by no compiler before 2.2.0, whatever floor it holds itself. Of the consumers above that leaves
+MyGameClient behind, at 2.1.20.
+
+**No release holds a library's own copy of the marker.** KotlinBottools has no release. MyGameTools added its copy
+after `v5.1.0`, its latest release, and lists it under `[Unreleased]` (its `CHANGELOG.md:101-108`); nothing but the
+copy's own test carries it, and the first seam to take it is planned for its `6.0.0` milestone
+([MyGameTools#79][mgt79]). GeneralTools' copy stands on the branch for `3.0.0` alone: `master` and the release `2.2.0`
+hold none.
+
 ### 2.5 What the libraries' builds hold that the framework does not
 
 | What | Where it exists today | In the framework at `1.0.0` | On this roadmap |
@@ -169,12 +191,12 @@ language version (`research/README.md:848-849`).
 | Test fixtures kept out of a publication, with a check | KotlinBottools (`bottools-core/build.gradle.kts:3`, `build-logic/src/main/kotlin/bottools.published-library.gradle.kts:70-73`, `:122-132`) | Nothing | New: `test-fixtures` |
 | Test fixtures published as a variant, on purpose | WebTools' `webtools-http` (`webtools-http/build.gradle.kts:73-101`) | Nothing | New: `test-fixtures` |
 | Conventions for a multiplatform module | WebTools (`webtools.kotlin-multiplatform-library.gradle.kts`), GeneralTools' branch (`generaltools.kotlin-multiplatform-library.gradle.kts`), SpartanGraphics (`spartangraphics.kmp-library.gradle.kts`), and the markers' convention here | The publishing plugin refuses the module | [#15][i15] |
-| A compile check of shared code, for a multiplatform module whose only target is the JVM: an unpublished module beside it compiles its shared sources for JavaScript | WebTools, for two modules (`build-logic/src/main/kotlin/webtools.kotlin-common-check.gradle.kts:1-4`); the markers here (`build-logic/src/main/kotlin/buildframework.common-check.gradle.kts:11-13`) | Nothing | Section 12, consideration 11 |
+| A compile check of shared code, for a multiplatform module whose only target is the JVM: an unpublished module beside it compiles its shared sources for JavaScript | WebTools, for two modules (`build-logic/src/main/kotlin/webtools.kotlin-common-check.gradle.kts:1-4`); the markers here (`build-logic/src/main/kotlin/buildframework.common-check.gradle.kts:11-13`) | Nothing | [#15][i15], which carries the check (section 7.3) |
 | The Kotlin plugin's own ABI validation | GeneralTools' branch (`generaltools.kotlin-multiplatform-library.gradle.kts:69`), SpartanGraphics (`build-logic/src/main/kotlin/com/spartanlabs/graphics/build/PublicApi.kt:18-29`) | The binary-compatibility validator | [#19][i19], and the tool [#15][i15] builds on |
 | One API reference over the modules, with a check of it | KotlinBottools (`build.gradle.kts:24`, `:45-62`), WebTools, MyGameTools and SpartanGraphics, each by hand | The root block of the README | [#17][i17] |
-| A platform (BOM) module, with a coverage check | SpartanGraphics (`graphics-bom/build.gradle.kts`, `build-logic/src/main/kotlin/com/spartanlabs/graphics/build/VerifyBomCoverage.kt`) | The publishing plugin refuses the module | Section 12, consideration 6 |
-| An application's build | MyGameServer, MyGameClient, OrganizationPage's server; MagicBot when its code arrives | Nothing | Section 12, consideration 2 |
-| A harness for tests that start a nested build | KotlinBottools and WebTools, each a copy under `build-logic/src/test/`; this repository's `test-harness`, ported from both and unpublished | Not published | Section 12, consideration 7 |
+| A platform (BOM) module, with a coverage check | SpartanGraphics (`graphics-bom/build.gradle.kts`, `build-logic/src/main/kotlin/com/spartanlabs/graphics/build/VerifyBomCoverage.kt`) | The publishing plugin refuses the module | It stays SpartanGraphics' own; `platform-modules` once a second library has one (section 10.3) |
+| An application's build | MyGameServer, MyGameClient, OrganizationPage's server; MagicBot when its code arrives | Nothing | New: `application-conventions` |
+| A harness for tests that start a nested build | KotlinBottools and WebTools, each a copy under `build-logic/src/test/`; this repository's `test-harness`, ported from both and unpublished | Not published | `published-test-harness`, if the first two moves leave such tests with both libraries (section 10.3) |
 
 ## 3. Assumptions
 
@@ -184,9 +206,11 @@ language version (`research/README.md:848-849`).
 | A2 | KotlinBottools' skip of its test-fixtures variants works on top of the publishing plugin's own publication, as [KotlinBottools#89][kb89] expects. Nothing has tried the two together. | `test-fixtures` moves ahead of KotlinBottools' move, or that move keeps KotlinBottools' own publishing convention until then. |
 | A3 | The Kotlin plugin's ABI validation still needs its opt-in in the Kotlin release the framework carries, as it does in 2.5.0. | [#19][i19] stops waiting and moves ahead of [#15][i15], which then builds on it. |
 | A4 | Kotlin keeps language version 2.3 usable for as long as a library holds a floor of 2.3. | A floor of 2.3 rises with the Kotlin release that drops it, in a major release of each library that promised it. The markers line makes the same assumption (`11-markers/consequences.md:278`). |
-| A5 | No library has a release date this order has to meet. | The stage that library sits in moves, and what depends on it moves with it: section 12, considerations 3 and 4. |
-| A6 | SpartanUI's first code and MagicBot's first code are written after the units they need: [#15][i15] for SpartanUI, the outcome of consideration 2 for MagicBot. | Each writes conventions of its own first, as SpartanGraphics did, and moves later at a higher cost. |
+| A5 | No library has a release date this order has to meet. | The stage that library sits in moves, and what depends on it moves with it. If GeneralTools `3.0.0` is wanted before unit 12 can be released, it is released on its own conventions and moves afterwards (section 9). |
+| A6 | SpartanUI's first code and MagicBot's first code are written after the units they need: [#15][i15] for SpartanUI, `application-conventions` for MagicBot, whose first code is [MagicBot#2][mb2]. | Each writes conventions of its own first, as SpartanGraphics did, and moves later at a higher cost. |
 | A7 | No move needs a change to the framework beyond the units named here. Each library was read at the level of its build scripts; none was tried on the framework. | The move's own plan names the change, and it becomes a unit: before the move if it blocks it, after it if the library can carry the difference. |
+| A8 | [WebTools#107][wt107], the split of WebTools' multiplatform modules into core and device-family modules, does not land before stage 4. | WebTools moves once, whole, after unit 12 and together with the split, and MyGameTools moves second (section 9). |
+| A9 | A composite build of two builds that both apply the framework works, also when their pins differ. MagicBot is to include KotlinBottools' build in that way ([MagicBot#2][mb2]), and nothing has tried it. | The two builds keep one pin, and `application-conventions` states the limit. |
 
 ## 4. Non-goals
 
@@ -199,6 +223,11 @@ language version (`research/README.md:848-849`).
   library's own Gradle plugin or version catalog. No unit here builds for them.
 - **The carried tools' routine moves.** A new Kotlin, Dokka, detekt or Maven publish plugin is a release of the
   framework each time, not a unit of this roadmap. Section 11 says what such a release means for the libraries.
+- **GeneralTools' `master`.** The one-module build of its `2.x` line does not move. The library moves with `3.0.0`.
+- **A tested range of Gradle versions.** The framework names one version.
+- **A platform (BOM) module in the framework**, while one library has one.
+- **An application's publication.** `application-conventions` builds and tests an application. Whether MyGameServer
+  goes on publishing to Maven Central belongs to its own move.
 - **Left for later, by name:** section 10.3.
 
 ## 5. System inventory
@@ -215,6 +244,7 @@ one.
 | The consumer contract | What a library promises those who compile against it beyond its API: the Kotlin they need, and whether its test support ships | New: `kotlin-consumer-floor`, `test-fixtures` | The Java floor, which exists |
 | Multiplatform | A multiplatform module builds and publishes through the framework | [#15][i15], [#20][i20]; new: `gradle-version` | Android and web device families |
 | The library level | What a library states once for all its modules: its settings file, its root script, the values its modules share, its theme | [#22][i22], [#21][i21], [#17][i17] with [#18][i18]; [#16][i16] | A module's own conventions |
+| Applications | A JVM application builds and is tested on the framework's conventions | New: `application-conventions` | An application's publication; explicit API mode and the API dump, which are a library's |
 | Carried tools | The tool behind a Stable Core name changes and the name stays | [#19][i19] | Routine version moves |
 | The moves | Each library builds on the framework, and its own conventions go | One or two units for each library: section 7 | The framework's code |
 | Organization rules | The rules and the release process say what the builds now do | New, in `SpartanLaboratories/.github`: `release-process`, `logging-rule`; the edits that ride a unit: section 7.10 | — |
@@ -234,7 +264,7 @@ one.
 
 A solid arrow reads "has to land before". A dotted arrow reads "lands before, for what it shows or saves". A dotted line
 with no arrow joins two units that are designed with each other in view. An arrow into the box of the moves holds for
-each move in it.
+each move in it. MagicBot's first code is no unit: it is the event `application-conventions` lands before.
 
 ```mermaid
 flowchart TD
@@ -274,8 +304,11 @@ flowchart TD
   end
 
   F19["#19 Kotlin's own ABI validation, waits for Kotlin"]
+  APP["application conventions, new"]
+  MB(["MagicBot: first code, no unit"])
 
   F46 -.-> F23
+  F46 -.-> APP
   F57 -.-> FIX
   F57 -.-> F20
   F23 -.-> KB
@@ -302,6 +335,8 @@ flowchart TD
   F21 -.-> ROOT
   ROOT -.-> F16
   F15 -.- F19
+  APP -.- F15
+  APP --> MB
 ```
 
 What the arrows rest on:
@@ -324,9 +359,9 @@ What the arrows rest on:
   settings, which both target plugins read. Three multiplatform builds hold one today: the markers' here, GeneralTools'
   branch and SpartanGraphics (section 2.5). None of them can move without it, and the plugin they move onto is designed
   with it in place.
-- **[#15][i15] and [#19][i19] meet at the ABI tool.** Two of the three multiplatform builds already use the Kotlin
-  plugin's own validation. [#15][i15]'s design says which tool a multiplatform module gets, so that [#19][i19] does not
-  change the same modules' dumps a second time.
+- **[#15][i15] and [#19][i19] meet at the ABI tool.** GeneralTools' branch and SpartanGraphics already use the Kotlin
+  plugin's own validation, and WebTools' multiplatform modules the validator (section 2.5). [#15][i15]'s design says
+  which tool a multiplatform module gets, so that [#19][i19] does not change the same modules' dumps a second time.
 - **A build has one Kotlin plugin.** A root script that names a carried tool at another version gets the newer for the
   whole build (`README.md:143-145`). A library that moves some of its modules moves the compiler of all of them, which
   is why WebTools' first move needs the floor (section 7.3).
@@ -339,19 +374,34 @@ What the arrows rest on:
   all plugins, which [#18][i18] also gives it.
 - **The markers reach shared code through [#20][i20].** Consumers of the new targets need Kotlin 2.5 or later, because
   the klib ABI is the compiler's (`research/README.md:859-863`).
+- **The Gradle version before SpartanGraphics.** Its wrapper, 9.9.4, is past the Gradle the framework is tested on and
+  past the range the Kotlin plugin 2.5.0 documents (section 2.1). Unit 11 takes the framework's one Gradle there or
+  past it, with the Kotlin plugin's next move or outside that range, and says which. A newer Gradle is recorded to
+  bring this build two faults, one from 9.8.0 and one at Gradle 10 (`13-project-site/consequences.md:171`,
+  `3-repository-build/consequences.md:154-156`), and unit 11 meets them.
+- **The application conventions before MagicBot's first code.** That code is [MagicBot#2][mb2], a build of one module,
+  which waits for three open phases of KotlinBottools ([KotlinBottools#6][kb6], [#7][kb7], [#8][kb8]). The unit has no
+  place among the stages. It lands after [#46][i46], since the tests of a new plugin module add to what CI resolves
+  from Maven Central, and before [MagicBot#2][mb2] is taken up.
+- **Two more plugins on the target seam.** `application-conventions` and [#15][i15] are both built on it, and
+  [#15][i15] takes it out of Experimental. Whichever lands first, the seam's shape is settled with both in view.
 
 **What crosses each boundary.** Between a moved library and this repository, one thing: the version of the catalog in
 the library's settings, which the library moves (`README.md:37-39`). The artifacts come from Maven Central, and the two
 builds share no code. Between the units, order alone, except where one adds a setting the next reads: the floor, in the
-base plugin's settings, which the multiplatform plugin reads as the JVM library plugin does.
+base plugin's settings, which the multiplatform plugin reads as the JVM library plugin does. From unit 12 one
+dependency joins the two version lines: `build-base` on a released `markers-core`, for the marker on the target seam
+(section 8).
 
 ## 7. Integration with existing systems
 
 Section 8 of [the framework's design](../1-jvm-build-framework/architecture.md#8-integration-with-existing-systems)
 gives a verdict for each file of each library's build logic. The files it names are in place at the commits of section
-2.3, and its verdicts stand, with three changes: KotlinBottools has two files more (section 7.2); SpartanGraphics' build
-logic is on its default branch (section 7.6); and GeneralTools' `master` has no build logic, so its rows are the
-branch's (section 7.5). This section adds the order, what each move needs first, and its risks.
+2.3, and its verdicts stand, with four changes: KotlinBottools has two files more (section 7.2); SpartanGraphics' build
+logic is on its default branch (section 7.6); GeneralTools' `master` has no build logic, so its rows are the branch's
+(section 7.5); and MyGameTools' copy of the marker is in no release, so what makes its replacement a major release is
+the Kotlin its consumers then need, and not yet its package (section 7.4). This section adds the order, what each move
+needs first, and its risks.
 
 **How a move is proved.** R-12's paragraph on a build file moved onto shared build logic governs each move, as section
 8.7 of the framework's design records: a module whose code the move leaves untouched is shown unaffected by what it
@@ -360,9 +410,12 @@ publishes before and after, with each difference named, and not by running its t
 **The state boards.** With the framework at `1.0.0`, R-151 reads a repository that builds on conventions of its own and
 gives no reason as delinquent. Until its move, or where it does not move, a repository's board records its build as
 declined, with the reason: the unit it waits for, or that the framework builds no module of its kind. After a move that
-leaves conventions of the library's own, the board records the build as augmented, and each thing left as an addition.
-The issues for those records are open here ([#29][i29]) and in three libraries ([KotlinBottools#74][kb74],
-[WebTools#116][wt116], [MyGameTools#156][mgt156]).
+leaves conventions of the library's own, the board records the build as augmented, and each thing left as an addition,
+which is planned in R-151's terms where a unit of this roadmap covers it. The issues for those records are open here
+([#29][i29]), in three libraries ([KotlinBottools#74][kb74], [WebTools#116][wt116], [MyGameTools#156][mgt156]) and in
+OrganizationPage ([OrganizationPage#54][op54]). Four repositories have no issue for theirs. SpartanGraphics' board
+names the type of its build systems and no adoption state. GeneralTools' board stands on the branch for `3.0.0` alone
+and names neither. MyGameServer and MyGameClient have no state board.
 
 ### 7.1 This repository's own build
 
@@ -392,7 +445,7 @@ The issues for those records are open here ([#29][i29]) and in three libraries (
   | The root's API reference, `verifyDocsAggregate`, and the umbrella module's folded jars | [#17][i17] |
   | Its copy of the theme files | [#22][i22] |
   | The values its six modules repeat: the repository address, the footer, the floor, the marker, the test package suffix | [#21][i21]; until then each script, or a convention of its own (`README.md:302-305`, `:463-466`) |
-  | The tests of its own root scripts, workflows, strict-pin consumer and site, and the harness they run on (`build-logic/src/test/kotlin/com/spartanlabs/testing/support/bottools/buildlogic/`) | Section 12, consideration 7 |
+  | The tests of its own root scripts, workflows, strict-pin consumer and site, and the harness they run on (`build-logic/src/test/kotlin/com/spartanlabs/testing/support/bottools/buildlogic/`) | `published-test-harness`, if section 10.3's rule brings it; its own copy otherwise |
 
 - **Settles.** [KotlinBottools#79][kb79], the POM's `git://` address: the publishing plugin writes the connection from
   the repository's `https` address
@@ -413,13 +466,13 @@ The issues for those records are open here ([#29][i29]) and in three libraries (
 
 ### 7.3 WebTools: its JVM modules second, its multiplatform modules after #15
 
-- **Verdict.** A candidate, in two moves. Neither has an issue. Whether it is two moves or one is consideration 4.
+- **Verdict.** A candidate, in two moves: its JVM modules in stage 4, and its multiplatform modules after [#15][i15].
+  Neither has an issue.
 
 **The JVM modules** (`webtools-udp`, `webtools-scraping`, `webtools-browser`):
 
-- **Needs first.** `kotlin-consumer-floor`, unless consideration 1 goes the other way: MyGameTools compiles against
-  WebTools with Kotlin 2.2.0, and at the framework's defaults a new WebTools release needs 2.4. The release process
-  (section 7.10).
+- **Needs first.** `kotlin-consumer-floor`: MyGameTools compiles against WebTools with Kotlin 2.2.0, and at the
+  framework's defaults a new WebTools release needs 2.4. The release process (section 7.10).
 - **What arrives.** Kotlin 2.2.0 to 2.5.0; a JDK 21 toolchain where there is none; explicit API mode, which its JVM
   convention leaves off (`build-logic/src/main/kotlin/webtools.kotlin-jvm-library.gradle.kts:13`); the first API dumps;
   detekt; the logging-backend and release-metadata checks. Its floor of 11 is the framework's default
@@ -446,15 +499,20 @@ The issues for those records are open here ([#29][i29]) and in three libraries (
   (`webtools-http/build.gradle.kts:73-101`).
 - **Attaches to.** [WebTools#107][wt107], which splits each multiplatform library into a core module and device-family
   modules. A split made on the framework's plugin shapes the modules once.
-- **What stays its own.** The two compile checks and their convention, `webtools.kotlin-common-check`, unless
-  consideration 11 takes the kind into the framework. [WebTools#107][wt107] keeps both checks, on the core modules.
+- **The compile checks.** Both check modules move onto the check [#15][i15] carries, and their convention,
+  `webtools.kotlin-common-check`, goes. [WebTools#107][wt107] keeps both checks, on the core modules: under R-133 a
+  library with one device family has a core module of one target.
+- **What stays its own.** None of its conventions. Tests that start nested builds, where any stay, run on its own
+  harness or on the published one (section 10.3).
 - **Risks.** Released modules change their build under a published API, and their API dumps move from the validator to
   the tool [#15][i15] builds on.
 
 ### 7.4 MyGameTools: third; all JVM; the largest move
 
 - **Verdict.** A candidate, in one move. It has no issue.
-- **Needs first.** Nothing from the framework blocks it. `kotlin-consumer-floor` if it holds a floor for its consumers.
+- **Needs first.** `kotlin-consumer-floor`, to keep the Kotlin its consumers need today, unless its move rides the
+  major release that carries its marker and that release raises its floor to the framework's default. Nothing else
+  from the framework.
 - **What arrives.** Kotlin 2.2.0 to 2.5.0 and Dokka 2.2.0 to 2.3.1 (`settings.gradle.kts:14-16`); explicit API mode over
   sources that have none; the first API dumps; detekt for the first time; a Java floor, where today the toolchain, 23,
   is also the target (`build-logic/src/main/kotlin/gametools.kotlin-library.gradle.kts:12`); an API reference that fails
@@ -470,9 +528,12 @@ The issues for those records are open here ([#29][i29]) and in three libraries (
   modules; [MyGameTools#157][mgt157], the POM's `git://` address. It meets [MyGameTools#133][mgt133], on the test
   levels. [MyGameTools#127][mgt127] has to land before it: an unresolved KDoc link fails the framework's API reference.
 - **Two parts with two version effects.** The build's move changes no API. Replacing its copy of `@SupportedExtension`
-  (`gametools-core/src/main/kotlin/com/spartanlabs/gaming/annotation/SupportedExtension.kt`) with `markers-core` changes
-  a package in a published API, which is a major release under R-150. Its own design says whether both land in its next
-  major release or the marker follows the build.
+  (`gametools-core/src/main/kotlin/com/spartanlabs/gaming/annotation/SupportedExtension.kt`) with `markers-core` belongs
+  to a major release, for two reasons (section 2.4). With `markers-core` in its API, `gametools` is read by no compiler
+  before 2.2.0, where today one from 2.1 reads it: a consumer loses its build, which is a breaking change under R-150.
+  And the copy, which no release holds yet, becomes a package in a released API with the first release that carries
+  it. Its next major release is `6.0.0`, a milestone of its own. Its own design says whether both parts land there or
+  the build moves first.
 - **Risks.** It has the most edits to source of any move: modifiers, KDoc, findings. Its consumers lag: MyGameServer's
   compiler reads no library Kotlin 2.5.0 compiles, and MyGameClient's only one at the deprecated 2.2 (section 2.4). Both
   pin `gametools` 5.0.0 and are untouched until they take a newer one; each moves its compiler before it does
@@ -480,7 +541,8 @@ The issues for those records are open here ([#29][i29]) and in three libraries (
 
 ### 7.5 GeneralTools: with its 3.0.0, after #15 and #20
 
-- **Verdict.** A candidate. Which of its two builds moves is consideration 3. It has no issue.
+- **Verdict.** A candidate, in one move: the multiplatform build of `3.0.0`, which is then the first release through
+  the multiplatform plugin. `master` does not move. It has no issue.
 - **State.** `master` is one JVM module on one script, published as 2.2.0 (`build.gradle.kts:8-10`, `:32`). The branch
   for `3.0.0` ([GeneralTools#7][gt7]) is a multiplatform module with conventions of its own, written before the
   framework's release.
@@ -493,9 +555,12 @@ The issues for those records are open here ([#29][i29]) and in three libraries (
   for `markers-core` (`README.md:513-516`); the half of [GeneralTools#19][gt19] that is the Dokka javadoc jar; and
   [GeneralTools#23][gt23], the Java floor and its check. The move also settles [GeneralTools#40][gt40], the POM's
   `git://` address.
-- **Risks.** Its `3.0.0` waits for the framework if the move comes first (consideration 3). The marker's new package is
-  a breaking change, which `3.0.0` can carry. [GeneralTools#21][gt21] splits the build into a core module and
-  device-family modules before `3.0.0`, the shape R-133 asks for, so the move meets both kinds of module.
+- **Risks.** Its `3.0.0` waits for units 12 and 13 (assumption A5). Its copy of the marker is in no release, so
+  replacing it breaks no released API. With `markers-core` in its API, though, `3.0.0` is read by no compiler before
+  2.2.0 (section 2.4), and the floor its branch holds for MyGameClient's 2.1.20 ends there. `3.0.0` is a major release
+  and can carry that; MyGameClient's compiler moves before it takes a `gametools` built on `3.0.0`.
+  [GeneralTools#21][gt21] splits the build into a core module and device-family modules before `3.0.0`, the shape
+  R-133 asks for, so the move meets both kinds of module.
 
 ### 7.6 SpartanGraphics: whole, after #15
 
@@ -509,19 +574,25 @@ The issues for those records are open here ([#29][i29]) and in three libraries (
   check from the same conventions (`build-logic/src/main/kotlin/spartangraphics.jvm-library.gradle.kts:24-35`). Alone on
   the framework it would change its ABI tool to the validator and back with [#19][i19], while the build kept two
   publishing conventions.
-- **What stays its own.** `graphics-bom` and `VerifyBomCoverage.kt`, unless consideration 6 takes platforms into the
-  framework; `verifyDokkaSourceSets` (`Docs.kt`) until [#17][i17].
+- **What stays its own.** `graphics-bom`, `VerifyBomCoverage.kt` and a publishing convention reduced to that module,
+  in a small `build-logic`, until a second library has a platform module (section 10.3); `verifyDokkaSourceSets`
+  (`Docs.kt`) until [#17][i17].
 - **Risks.** Its floor is 2.2, which Kotlin 2.5.0 deprecates. Its ABI check is the Kotlin plugin's own, so its move
   depends on the tool [#15][i15] builds on. A move before its first release changes the build of nothing published.
 
 ### 7.7 The applications
 
+The framework builds no application at `1.0.0`. `application-conventions` adds a plugin for a JVM application: the base
+plugin, Kotlin/JVM, the test sets and the Java floor, without explicit API mode or the API dump, which are a library's.
+It is a plugin module in this repository beside `build-jvm-library`, with a catalog alias of its own, and it lands
+before MagicBot's first code (section 6). Until it has landed, an application's build stays as it is.
+
 | Repository | State | Verdict |
 |---|---|---|
-| MyGameServer | One module with `application` and `kotlin-dsl`, on Kotlin 1.9.24, published to Maven Central (`build.gradle.kts:2-5`, `:32`) | A candidate by its publication alone. The publishing plugin refuses the module while it applies `kotlin-dsl` (`8-publishing-plugin/consequences.md:133`). Its compiler moves first ([MyGameServer#15][mgs15]). Whether an application takes the framework at all is consideration 2 |
-| MyGameClient | One module on Kotlin 2.1.20 and Gradle 9.0.0; it publishes nothing | Not a candidate at `1.0.0`: consideration 2 |
-| MagicBot | No code yet; an application on `bottools` | Its first build is written once consideration 2 is settled (assumption A6) |
-| OrganizationPage | A multiplatform module, a Ktor server and a Kotlin/JS front end; nothing published to Maven Central | Not a candidate at `1.0.0`. It owes the framework its card on the organization's page (`14-first-release/consequences.md:207`), which has no issue |
+| MyGameServer | One module with `application` and `kotlin-dsl`, on Kotlin 1.9.24, published to Maven Central (`build.gradle.kts:2-5`, `:32`) | Not now: it is an application, and the framework builds none. Its build is declined for that reason, on a state board it does not have yet (section 7), and it keeps its own publication. The publishing plugin would in any case refuse the module while it applies `kotlin-dsl` (`8-publishing-plugin/consequences.md:133`). Once `application-conventions` has landed, its move is an issue of its own, which also settles whether it goes on publishing. Its compiler moves first ([MyGameServer#15][mgs15]) |
+| MyGameClient | One module on Kotlin 2.1.20 and Gradle 9.0.0; it publishes nothing | Not now, for the same reason, and with no state board yet either: declined until `application-conventions` has landed, then an issue of its own |
+| MagicBot | No code yet; an application on `bottools` | Its first build, [MagicBot#2][mb2], applies `application-conventions` (assumption A6) |
+| OrganizationPage | A multiplatform module, a Ktor server and a Kotlin/JS front end; nothing published to Maven Central | Not a candidate at `1.0.0`: its board records the build as declined, since no plugin builds a module of any of its three kinds. Its server is an application; whether that module takes `application-conventions` is for an issue of its own once the unit has landed. It owes the framework its card on the organization's page (`14-first-release/consequences.md:207`), which has no issue |
 
 ### 7.8 SpartanUI
 
@@ -555,16 +626,17 @@ Every unit here adds to the framework's surface or leaves it alone. None changes
 | Surface | Unit | Open or closed | Tier |
 |---|---|---|---|
 | A setting for the Kotlin a library promises its consumers, and a published-output check that holds what is published to it | `kotlin-consumer-floor` | Open by parameter, as `javaFloor` is. Unset, a library publishes what it does today | Stable Core. It is the Kotlin counterpart of `javaFloor`, and three builds already hold such a floor |
-| Settings for a module's test fixtures, and the name of a sixth published-output check | `test-fixtures` | Open by parameter. Unset, a module's fixtures are published as Gradle publishes them today, since a changed default is a major release | Stable Core for keeping them out. The tier of publishing them is consideration 5 |
+| Settings for a module's test fixtures, and the name of a sixth published-output check | `test-fixtures` | Open by parameter. Unset, a module's fixtures are published as Gradle publishes them today, since a changed default is a major release | Stable Core for keeping them out. Experimental for publishing them: one hand-built variant on a multiplatform module, in `webtools-http`, is all the evidence there is |
 | The plugin id of the multiplatform library plugin, its catalog alias, and the multiplatform module kind in the publishing plugin | [#15][i15] | Closed: names. The plugin reads the same settings as the JVM library plugin | Stable Core for the names. A setting it adds for a target starts in the tier its own design gives it: Experimental until its first library has built against it (R-131) |
-| The base plugin's target seam | [#15][i15] | Open: it exists so that another target plugin can be built on the base | It leaves Experimental. Which tier it enters is consideration 9 |
+| The base plugin's target seam | [#15][i15] | Open: it exists so that another target plugin can be built on the base | Supported Extension, marked with `@SupportedExtension` from `markers-core`. What the framework is for is what a library reaches: the settings and the checks. A target plugin built on the base is a need beside that, with the same guarantee (R-131). `build-base` then depends on a released `markers-core`, the first dependency between the two version lines ([the framework's design](../1-jvm-build-framework/architecture.md#9-extension-and-stability), section 9) |
 | The new targets of `markers-core` and their artifacts' coordinates | [#20][i20] | Closed | Stable Core, on the markers line. The line's two floors stay; the new artifacts state the Kotlin their consumers need |
 | The shipped theme | [#22][i22] | Open: a library's own files still win | Stable Core as an addition a library asks for. As the default of `apiDocs.styleSheets` and `apiDocs.assets` it is a changed default, and waits for a major release |
 | Values shared by a library's modules | [#21][i21] | Open by parameter; added without a break, as the issue says | Stable Core |
 | The settings plugin's id and the root conventions | [#17][i17] with [#18][i18] | Closed: names | Stable Core for the plugin id. The tier of anything else is their design's to place |
 | The Gradle the framework is tested on | `gradle-version` | — | A documented statement, as today |
-| The published harness, if consideration 7 takes it | `published-test-harness` | Open: a library's tests call it | Experimental at first: no build outside this repository has used it |
-| The compile check of shared code, if consideration 11 takes it | [#15][i15] | Closed: a name a check module applies | Experimental at first: no library has built against the framework's form of it |
+| The published harness, if section 10.3's rule brings it | `published-test-harness` | Open: a library's tests call it | Experimental at first: no build outside this repository has used it |
+| The compile check of shared code | [#15][i15] | Closed: a name a check module applies | Experimental at first: no library has built against the framework's form of it. It graduates once WebTools' check modules have |
+| The plugin id of the application plugin and its catalog alias | `application-conventions` | Closed: names. The plugin reads the base plugin's settings | Stable Core for the names, as for every plugin id and alias of the framework (`README.md:157-167`). The tier of a setting it adds is its design's to place |
 
 ## 9. Alternatives considered
 
@@ -578,16 +650,53 @@ Every unit here adds to the framework's surface or leaves it alone. None changes
   library can carry its root block from the README. It wins only if writing each root twice costs more than designing
   the conventions unseen, and with five libraries it does not.
 - **MyGameTools second.** It moves whole, with no mixed build. It is also the largest change to source, and it compiles
-  against WebTools. It wins if WebTools waits whole for [#15][i15] (consideration 4).
+  against WebTools. It wins if WebTools waits whole for [#15][i15] (assumption A8).
 - **WebTools whole, after [#15][i15].** It spares one build two sets of conventions and a compiler that moves under
   modules that did not. It leaves the organization's most released library on its own conventions through the longest
   stage, and puts off the first release through the publishing plugin. It wins if [WebTools#107][wt107] lands before
   stage 4.
-- **Every consumer's compiler first, and no floor.** Consideration 1, option (b).
+- **Every library at the framework's defaults, and each consumer's compiler moved first.** It needs no new setting. A
+  released library's move would then drop consumers it serves today, and the three builds that hold a floor (section
+  2.5) would have nothing to move onto. It wins only if those three give up their floors, which for the markers is a
+  major release of a Stable Core promise.
+- **Each library choosing at its move between its floor and the defaults.** A raised floor drops consumers, so it
+  belongs in a major release, which the design already allows. It wins for a library whose consumers are all on Kotlin
+  2.4 or later, and no released library is one (section 2.4).
+- **No conventions for an application, or `build-base` beside an application's own Kotlin plugin.** The first leaves
+  MagicBot to write conventions of its own and to move later, as SpartanGraphics did. The second gives an application
+  the toolchain and detekt and nothing else: the test sets come only with a plugin that brings a Kotlin target
+  (`README.md:215-217`). Either wins if no further application is to be written, and MagicBot is planned.
+- **GeneralTools' `master` first, or its `3.0.0` on its own conventions first.** Moving `master` spends the edits for
+  explicit API mode and detekt on sources the branch for `3.0.0` moves; it wins if the `2.x` line is to live on beside
+  `3.0.0`. Releasing `3.0.0` first builds by hand what [#15][i15] gives every multiplatform library (section 7.5); it
+  wins if `3.0.0` is wanted before unit 12 can be released (assumption A5).
+- **Test fixtures kept out only, with no way to publish them.** `webtools-http` publishes its fixtures as a variant
+  (`webtools-http/build.gradle.kts:73-101`) and could then not leave its own conventions, and
+  [KotlinBottools#17][kb17] plans to publish its own. It wins if no library publishes fixtures.
+- **The platform (BOM) kind in the publishing plugin now.** One library has one, and a convention drawn from one case
+  is drawn again when the second arrives. It wins when a second library has a platform module, and is then the unit
+  `platform-modules` (section 10.3).
+- **A tested range of Gradle versions.** Each library could keep its wrapper. The nested-build tests would run on the
+  oldest and the newest supported Gradle, which doubles the builds whose requests Maven Central already throttles
+  ([#46][i46]). It wins if a library cannot move its wrapper with its pin.
+- **The target seam in Stable Core.** It needs no dependency between the two version lines. Stable Core is what a
+  library exists to provide (R-131), which for the framework is what a library reaches; a seam for another target
+  plugin is a need beside that. It wins if `build-base` cannot carry a dependency on `markers-core`.
+- **The compile check kept as WebTools' own.** WebTools would keep a `build-logic` for one convention, and that
+  convention rests on a Kotlin behaviour that is announced to change, a JavaScript target with no environment
+  (`build-logic/src/main/kotlin/webtools.kotlin-common-check.gradle.kts:35-36` in WebTools). It wins if no library is
+  left with a multiplatform module of one target, and WebTools keeps two after its split ([WebTools#107][wt107]).
+- **The markers readable by a Kotlin 2.1 compiler**, so that a library with the marker in its API keeps a consumer on
+  Kotlin 2.1 (section 2.4). The markers would be compiled at language version 2.2, which Kotlin 2.5.0 deprecates, in
+  place of the 2.3 their line states (`README.md:534-537`). The one such consumer, MyGameClient, moves its compiler
+  before it takes a newer `gametools` in any case (section 7.4). It wins if a consumer on Kotlin 2.1 has to take a
+  library with the marker before its compiler can move.
 - **One library finished before the next begins**: KotlinBottools down to no build of its own before WebTools starts.
   What it would still carry waits for `test-fixtures` and [#17][i17], and the second and third moves are evidence for
-  both.
-- **One branch for the whole roadmap.** Section 10.5.
+  both. It wins if a mixed build costs one library more than the wait costs the others.
+- **One branch for the whole roadmap.** The units land in ten repositories, and none leaves this repository's default
+  branch in a breaking state (section 10.5). It wins if a unit of the framework turns out to need a changed default
+  while later units are still to land.
 
 ## 10. Decomposition
 
@@ -609,23 +718,25 @@ and none is a part of [#65][i65].
 | | **Stage 2: the first library** | | | | |
 | 6 | `move-kotlinbottools` | KotlinBottools | [KotlinBottools#89][kb89] | Its six modules on the JVM library and publishing plugins; `markers-core` for its marker; a smaller build of its own for what section 7.2 lists | 4; after 2 and 5 |
 | | **Stage 3: the consumer contract** | | | | |
-| 7 | `kotlin-consumer-floor` | This repository | New | The Kotlin a library promises its consumers: the standard library it publishes follows it, and a check holds it | —; consideration 1 decides whether it stands here |
+| 7 | `kotlin-consumer-floor` | This repository | New | The Kotlin a library promises its consumers: the standard library it publishes follows it, and a check holds it | — |
 | 8 | `test-fixtures` | This repository | New | A published module's test fixtures: kept out of the publication with a check, or published as a variant on purpose | After 6 |
 | | **Stage 4: the released JVM libraries** | | | | |
 | 9 | `move-webtools-jvm` | WebTools | New | `webtools-udp`, `webtools-scraping` and `webtools-browser` on the framework; the whole build on its Kotlin and Maven publish plugins; the multiplatform conventions kept | 4, 7 |
-| 10 | `move-mygametools` | MyGameTools | New | Its four modules on the framework; the marker with its next major release | 4; 7 if it holds a floor; after 9 |
+| 10 | `move-mygametools` | MyGameTools | New | Its four modules on the framework; the marker with its next major release | 4; 7, unless the move rides that major release and it raises the floor to the framework's default; after 9 |
 | | **Stage 5: multiplatform** | | | | |
-| 11 | `gradle-version` | This repository | New | The Gradle the framework is built and tested on moves forward, and the README says what a library's wrapper may be | —; consideration 8 decides its shape |
-| 12 | `multiplatform-library-plugin` | This repository | [#15][i15] | The plugin; the publishing plugin's multiplatform module kind; the target seam out of Experimental; R-133 revised | After 7 |
+| 11 | `gradle-version` | This repository | New | The one Gradle the framework is built and tested on moves to SpartanGraphics' or past it, and the README names it as the version of a library's wrapper | — |
+| 12 | `multiplatform-library-plugin` | This repository | [#15][i15] | The plugin; the publishing plugin's multiplatform module kind; the compile check of shared code; the target seam out of Experimental and into Supported Extension, with `build-base` on a released `markers-core`; R-133 revised | After 7 |
 | 13 | `markers-web-targets` | This repository, the markers line | [#20][i20] | JavaScript and Wasm targets of `markers-core` | After 3 |
-| 14 | `move-generaltools` | GeneralTools | New | The multiplatform build of `3.0.0` on the framework; its marker replaced | 4, 7, 12, 13; consideration 3 |
-| 15 | `move-spartangraphics` | SpartanGraphics | New | The whole build on the framework before its first release; the BOM as consideration 6 leaves it | 4, 7, 11, 12 |
-| 16 | `move-webtools-multiplatform` | WebTools | New | `webtools-http` and `webtools-feeds` on the framework; of its `build-logic`, only what consideration 11 leaves it | 4, 8, 9, 12 |
+| 14 | `move-generaltools` | GeneralTools | New | The multiplatform build of `3.0.0` on the framework; its marker replaced. `master` does not move | 4, 7, 12, 13 |
+| 15 | `move-spartangraphics` | SpartanGraphics | New | The whole build on the framework before its first release; `graphics-bom` stays its own | 4, 7, 11, 12 |
+| 16 | `move-webtools-multiplatform` | WebTools | New | `webtools-http`, `webtools-feeds` and the two compile checks on the framework; its conventions gone | 4, 8, 9, 12 |
 | | **Stage 6: the library level** | | | | |
 | 17 | `organization-theme` | This repository | [#22][i22] | The organization's Dokka theme shipped, for a library to ask for | — |
 | 18 | `shared-values` | This repository | [#21][i21] | Values stated once for all of a library's modules | After 6 |
 | 19 | `library-root` | This repository | [#17][i17], [#18][i18] | One design for what a library writes outside its modules, the settings plugin and the root conventions, in two landings | After 6, 12, 17 and 18 |
 | 20 | `roots-adopt` | Each moved library | New, one in each | Its hand-written root block, its copy of the theme and its repeated values go | 19 |
+| | **Bound by an event outside the stages** | | | | |
+| — | `application-conventions` | This repository | New | A plugin for a JVM application: the base plugin, Kotlin/JVM, the test sets and the Java floor, without explicit API mode or the API dump | After 1; before MagicBot's first code ([MagicBot#2][mb2]) |
 | | **Beside the stages, at any time** | | | | |
 | — | `harness-workspace-failures` | This repository | [#26][i26], [#27][i27] | The harness's workspace returns the failures it promises, and lets an `Error` through | — |
 | — | `in-memory-plugin-tests` | This repository | [#38][i38], [#35][i35] | The in-memory project helper tested in its own module; a smoke test of behaviour in two plugins' gating sets | After 2 |
@@ -637,6 +748,8 @@ and none is a part of [#65][i65].
 **Landing order:** as numbered. Units 3 and 4 do not wait for 1 and 2. Unit 17 depends on nothing and unit 18 follows
 unit 6 alone, so both may land long before stage 6; they stand there because only unit 19 waits for them. Units 12 and
 13 are built side by side. Stage 5 comes before stage 6 because it frees three libraries and stage 6 frees none.
+`application-conventions` has no place among the stages: it lands any time after unit 1 and before MagicBot's first
+code (section 6).
 
 ### 10.2 The releases the order implies
 
@@ -644,12 +757,14 @@ unit 6 alone, so both may land long before stage 6; they stand there because onl
   it publishes (R-150).
 - Unit 5 is a fix release of the framework line. What a check reports is no part of the surface (`README.md:169-173`).
 - Units 7 and 8 are feature releases: new settings and a new check name.
-- Unit 12 is a feature release: a new plugin id and a new catalog alias. Its CHANGELOG records the seam's graduation
-  (R-131).
+- Unit 12 is a feature release: a new plugin id, a new catalog alias, and a dependency of `build-base` on
+  `markers-core`. Its CHANGELOG records the seam's graduation (R-131).
+- `application-conventions` is a feature release: a new plugin id and a new catalog alias.
 - Unit 13 is a feature release of the markers line alone.
 - Units 17 to 19 are feature releases.
-- Each move is a release of its library, whose kind the library's own design gives it. Where it replaces the library's
-  marker in a published API, it is a major release.
+- Each move is a release of its library, whose kind the library's own design gives it. Where it brings `markers-core`
+  into the API of a library that a compiler before 2.2.0 reads today, it is a major release (section 2.4): MyGameTools
+  and GeneralTools.
 
 ### 10.3 What waits, and for what
 
@@ -657,11 +772,12 @@ unit 6 alone, so both may land long before stage 6; they stand there because onl
 |---|---|---|
 | [#19][i19] | A Kotlin release whose ABI validation needs no opt-in (assumption A3) | It lands as a carried tool's move. It ends [#37][i37], and the validator's two limits go with the validator: a library module below another, and a Java floor above 22 (`README.md:290-296`) |
 | The rest of [#37][i37] | [#19][i19] | Closed by it. No build read here has a library in its root project with a project below it |
-| [#16][i16] | Unit 19 | Closed if the settings plugin gives a library every plugin from one line; built otherwise (consideration 10) |
-| [#39][i39], [#56][i56] | A module of the kind each describes | Answered by the unit that adds one (consideration 10) |
-| `platform-modules` | A second library with a BOM (consideration 6) | A new unit after unit 12 |
-| `application-conventions`, and the builds of MyGameServer, MyGameClient and MagicBot | Consideration 2 | A new unit, timed by MagicBot's first code |
-| `published-test-harness` | Units 6 and 9, which show how many tests stay with a library (consideration 7) | A new unit, or each library keeps its copy |
+| [#16][i16] | The design of unit 19 | Closed when that design confirms that the settings plugin gives a library every plugin from one line; built otherwise |
+| `published-test-harness` | Units 6 and 9, which show how many tests that start nested builds stay with a library | A new unit if KotlinBottools and WebTools both keep such tests: the framework publishes its harness, Experimental at first. Otherwise each library keeps its copy |
+| [#39][i39] | The harness's rule, in the row above | Kept open if the harness is published, which gives it its module; closed with the reason otherwise |
+| [#56][i56] | The harness's rule, in the row above | Closed with the reason if no harness is published. A published harness is no module of its kind, so it otherwise stays open as it is |
+| `platform-modules` | A second library with a platform (BOM) module | A new unit after unit 12: the publishing plugin learns the kind, with a coverage check. Until then `graphics-bom` stays SpartanGraphics' own |
+| The moves of MyGameServer, MyGameClient and OrganizationPage's server | `application-conventions`; for MyGameServer, its compiler first ([MyGameServer#15][mgs15]) | An issue in each repository once the unit has landed. Until then each build is declined, with the reason, on its repository's board (section 7) |
 | The markers built by a release | Unit 12 | [#15][i15]'s design says whether (section 7.1) |
 
 Three recorded gaps have no issue and no unit here, since no move needs them: the workflows' action pins, which a later
@@ -677,7 +793,8 @@ Each row is work with no issue. This document files none.
 | This repository | The Kotlin a library promises its consumers | 7 |
 | This repository | Test fixtures of a published module | 8 |
 | This repository | The Gradle the framework is tested on | 11 |
-| This repository | A platform module; an application's conventions; a published harness | Only as considerations 6, 2 and 7 decide. The compile check of consideration 11 is part of [#15][i15] or of no unit |
+| This repository | Conventions for a JVM application | `application-conventions` |
+| This repository | A platform module; a published harness | Not yet: each waits for what section 10.3 names |
 | `SpartanLaboratories/.github` | The release process and the publishing plugin | 4 |
 | `SpartanLaboratories/.github` | R-30 and Gradle plugin code | `logging-rule` |
 | WebTools | The move of its JVM modules; the move of its multiplatform modules | 9, 16 |
@@ -685,28 +802,31 @@ Each row is work with no issue. This document files none.
 | GeneralTools | Its move | 14 |
 | SpartanGraphics | Its move | 15 |
 | MyGameClient | Its compiler's move | `consumer-compilers` |
-| MyGameServer | Its move, if consideration 2 gives it one | — |
+| MyGameServer, MyGameClient, OrganizationPage | Each application's move | Not yet: once `application-conventions` has landed (section 10.3) |
 | OrganizationPage | The framework's card | `organization-page-card` |
 | Each moved library | Its root on the framework's conventions | 20, once unit 19 lands |
+| SpartanGraphics, GeneralTools | The adoption state of its build on its state board | No unit: a record, beside the stages (section 7) |
+| MyGameServer, MyGameClient | A state board, which R-136 asks of every repository and which carries that record | No unit: outside this order (section 7) |
 
 KotlinBottools' move is the one move with an issue: [KotlinBottools#89][kb89].
 
 ### 10.5 The route
 
-The units are issues of their own, in ten repositories. They share no branch, and there is no combined change to
-review: each lands on the default branch of its own repository, by itself, in the order above. No unit of the framework
-leaves this repository's default branch in a breaking intermediate state:
+The units are issues of their own, in ten repositories. They share no branch and make no combined change: each lands
+on the default branch of its own repository, by itself, in the order above. No unit of the framework leaves this
+repository's default branch in a breaking intermediate state:
 
 - Every unit of the framework adds to its surface (a plugin id, a setting whose default keeps today's behaviour, a check
   name, targets of the markers) or changes what a check reports, which is no part of the surface.
 - The one seam whose shape may still change, the target seam, is Experimental until unit 12 graduates it, and a change
   to an Experimental seam is no break.
 
-Two units carry a change to a published API that forces a major release, each inside one library: the marker's package
-in MyGameTools (unit 10) and in GeneralTools (unit 14). Each of those moves has a design of its own, which states its
-route: where the move is planned as more than one unit, a break that lands while units of the same plan are still to
-come takes one branch, merged once they all have landed. A unit of the framework whose design finds it needs a changed
-default is a major release, and that design states its own route.
+Two units carry a change that forces a major release, each inside one library: `markers-core` in the API of MyGameTools
+(unit 10) and of GeneralTools (unit 14), which raises the Kotlin a consumer needs (section 2.4). GeneralTools' is the
+`3.0.0` its branch already builds. Each of those moves has a design of its own, which states its route: where the move
+is planned as more than one unit, a break that lands while units of the same plan are still to come takes one branch,
+merged once they all have landed. A unit of the framework whose design finds it needs a changed default is a major
+release, and that design states its own route.
 
 ## 11. Risks at the systems level
 
@@ -723,152 +843,37 @@ default is a major release, and that design states its own route.
   piece, such as [GeneralTools#17][gt17], [#19][gt19] and [#23][gt23] there, is built once in the library and once in
   [#15][i15].
 - **Mixed builds.** From unit 9 to unit 16 WebTools has two sets of conventions. From unit 6 until units 8 and 19
-  KotlinBottools keeps a build of its own. A convention that changes is then changed in two places for those libraries.
+  KotlinBottools keeps a build of its own, and SpartanGraphics keeps a small one for its platform module after unit 15.
+  A convention that changes is then changed in two places for those libraries.
 - **The first deployment through the publishing plugin.** The framework's own release ran none of the plugin's checks,
   and no library has uploaded through it (`14-first-release/consequences.md:185`). The first that does may meet a
   refusal that needs a fix release.
-- **CI's load on Maven Central** grows with unit 12, a fourth plugin module with nested-build tests, and would double
-  under consideration 8, option (b). Unit 1 is sized for that, not for today's jobs alone.
+- **CI's load on Maven Central** grows with `application-conventions` and with unit 12, each a further plugin module
+  with nested-build tests. Unit 1 is sized for that, not for today's jobs alone.
+- **The two version lines meet.** From unit 12 `build-base` depends on a released `markers-core`. If [#15][i15]'s
+  design also has a release build the markers (section 7.1), each line builds on a release of the other, and neither
+  may depend on the other's unreleased state. Unit 3's guard keeps a release of one line from carrying the other.
+- **One Gradle for every library.** When unit 11 moves the tested Gradle, each library that has already moved is on an
+  older Gradle than the framework tests, until its wrapper follows with its pin.
+- **Two plugins on a seam that may still change.** If `application-conventions` lands before unit 12, it is built on
+  the target seam while the seam is Experimental. Both plugins are in this repository and change with the seam, so no
+  build outside it sees the change.
 - **A pre-release tool in every library's `check`:** detekt 2.0.0-alpha.7.
-- **Breaking changes.** None to the framework's surface. The marker's package in MyGameTools and in GeneralTools, each
-  in a major release of its own.
+- **Breaking changes.** None to the framework's surface. In MyGameTools and in GeneralTools, `markers-core` in the API
+  raises the Kotlin a consumer needs to 2.2.0, each in a major release of its own (sections 7.4 and 7.5).
+- **A released copy of the marker.** `gametools` has two feature releases planned before its `6.0.0`, the milestones
+  `5.2.0` and `5.3.0`, and the first of them would release the copy. From then on the copy's package is released API,
+  which `6.0.0` changes when it takes `markers-core`.
 - **Cross-repository.** `SpartanLaboratories/.github`: section 7.10. KotlinBottools, MyGameTools, GeneralTools and
   SpartanGraphics: one move each; WebTools: two. MyGameServer and MyGameClient: their compilers. OrganizationPage: the
-  card. No protocol or shared type changes but `@SupportedExtension`.
+  card. MagicBot: its first build applies `application-conventions`. No protocol or shared type changes but
+  `@SupportedExtension`.
 - **Settings outside the tree.** A move that renames or removes a required CI job changes the ruleset of that
   repository's default branch in the same step.
 - **The state boards.** Until stage 5 GeneralTools and SpartanGraphics have not moved, and WebTools has moved in part.
-  Each reads as delinquent under R-151 unless its board names the unit it waits for (section 7).
-
-## 12. Considerations
-
-Each is an open choice of scope, of order or of a tier, with its options and a recommendation. None is settled above:
-where the order depends on one, the unit says so.
-
-1. **The Kotlin a moved library's consumers need.** At the framework's defaults a library is compiled at language
-   version 2.5 and publishes the standard library 2.5.0, so its consumers need Kotlin 2.4 or later. MyGameTools (2.2.0),
-   MyGameClient (2.1.20) and MyGameServer (1.9.24) compile against the organization's libraries with older compilers
-   (section 2.4).
-   - (a) A library keeps the floor it has when it moves, and raises it only in a major release of its own. The
-     framework gains the half of a floor it lacks (unit 7).
-   - (b) Every library moves at the defaults, and each consumer in the organization moves its compiler to 2.4 or later
-     first. No new setting. Each released library's move then drops consumers it serves today.
-   - (c) Each library chooses.
-
-   **Recommendation: (a).** Three builds hold such a floor today (section 2.5): the markers, which promise theirs as
-   Stable Core, and GeneralTools' branch and SpartanGraphics, which [#15][i15] serves. The framework therefore needs
-   the setting whichever way the JVM libraries go. A library's floor value stays its own: one at 2.2 today chooses
-   between 2.2 with Kotlin's deprecation warning and 2.3, which drops consumers on Kotlin 2.1. **It decides** where
-   unit 7 stands and whether units 9 and 10 wait for it.
-
-2. **Applications.** MyGameServer, MyGameClient, OrganizationPage's server and the planned MagicBot are applications.
-   The framework builds libraries: explicit API mode and an API dump mean little to an application, and the test sets
-   come only with a plugin that brings a Kotlin target (`README.md:215-217`).
-   - (a) Not for now. Each application's board records its build as declined, since the framework builds no application,
-     and MyGameServer keeps its own publication.
-   - (b) A plugin for a JVM application, the new unit `application-conventions`: the base plugin, Kotlin/JVM, the test
-     sets and the Java floor, without explicit API mode or the API dump. It would use the target seam before
-     [#15][i15] does.
-   - (c) An application applies `build-base` beside its own Kotlin plugin, which gives it the toolchain and detekt today
-     and nothing else.
-
-   **Recommendation: (b), timed by MagicBot:** built before MagicBot's first code, so that the organization's next
-   application writes no conventions of its own; and (a) until then for the two game applications, each of one module.
-   MyGameServer's README calls it a prototype (`README.md:14` there). Whether it goes on publishing to Maven Central is
-   its own question, for its move. **It decides** `application-conventions` and the verdicts of section 7.7.
-
-3. **GeneralTools: which build moves, and whether its `3.0.0` waits for [#15][i15].**
-   - (a) Only the `3.0.0` build moves, once units 12 and 13 are released, and `3.0.0` is the first release through the
-     multiplatform plugin. `master` stays as it is.
-   - (b) `master` moves now, the smallest move there is: one module, and a release of the `2.x` line through the
-     publishing plugin soon. The `3.0.0` build moves later.
-   - (c) `3.0.0` is released on its own conventions without waiting, and moves afterwards.
-
-   **Recommendation: (a).** Three of GeneralTools' open build issues are things [#15][i15] gives every multiplatform
-   library (section 7.5), so (c) builds them twice, and (b) spends edits for explicit API mode and detekt on sources the
-   branch moves. (c) if `3.0.0` is wanted before unit 12 can be released. **It decides** whether unit 14 or unit 15 is
-   the first multiplatform move.
-
-4. **WebTools: its JVM modules in stage 4, or the whole build after [#15][i15].** The framework's design has the JVM
-   modules move first. Reading the build shows the cost: one Kotlin plugin serves the whole build, so the multiplatform
-   modules compile with 2.5.0 from the first move, on WebTools' own conventions (section 7.3).
-   - (a) Two moves: units 9 and 16.
-   - (b) One move after unit 12, together with the split of [WebTools#107][wt107].
-
-   **Recommendation: (a),** with the floor of unit 7 held in WebTools' own multiplatform convention until unit 16. (b)
-   if [WebTools#107][wt107] is to land before stage 4. **It decides** whether MyGameTools moves second.
-
-5. **Test fixtures: both halves, or keeping them out only.**
-   - (a) Both. A module's fixtures are kept out of its publication with a check, as KotlinBottools has it, or published
-     on purpose, as `webtools-http` has it and [KotlinBottools#17][kb17] plans it.
-   - (b) Keeping them out only. A library that publishes fixtures does so in its own script.
-
-   **Recommendation: (a).** `webtools-http` cannot leave its own conventions otherwise. Keeping them out is Stable Core
-   at its release. Publishing them starts as Experimental: one hand-built variant on a multiplatform module is all the
-   evidence there is.
-
-6. **A platform (BOM) module.** `graphics-bom` is the only one, and the publishing plugin refuses the kind. R-133 gives
-   every multiplatform library several artifacts, so more may follow.
-   - (a) It stays SpartanGraphics' own, with its publishing convention reduced to that module and its coverage check.
-   - (b) The publishing plugin learns the kind, with a coverage check: the new unit `platform-modules`, after unit 12.
-
-   **Recommendation: (a) now, (b) when a second library has one.** SpartanGraphics then keeps a small `build-logic`
-   after its move.
-
-7. **A published test harness.** After its move a library still tests its own scripts, workflows and site in nested
-   builds, on a harness of its own (section 2.5).
-   - (a) Each library keeps its copy.
-   - (b) The framework publishes its harness, Experimental at first: the new unit `published-test-harness`. It would be
-     the first plain Kotlin/JVM module this build publishes, which is what [#39][i39] asks about.
-
-   **Recommendation: settle it after units 6 and 9,** which show how many such tests stay with a library; (b) if both
-   keep tests that start nested builds. [KotlinBottools#89][kb89] already keeps the checks that stay there with their
-   tests.
-
-8. **Gradle: one tested version that libraries align with, or a tested range.** KotlinBottools' predecessors aside,
-   the wrappers of the builds in section 2.3 stand at 9.0.0, 9.7.1, 9.8.0 and 9.9.4, and the framework is tested on
-   9.7.1.
-   - (a) One version. The framework names the Gradle it is tested on and moves it forward on purpose, and a library's
-     wrapper is that version at its move.
-   - (b) A range. The framework's nested-build tests run on its oldest and its newest supported Gradle.
-
-   **Recommendation: (a).** Option (b) doubles the nested builds [#46][i46] is about. Under (a), unit 11 takes the
-   framework's Gradle to SpartanGraphics' or past it before unit 15, either with the Kotlin plugin's next move or
-   outside the range the Kotlin plugin 2.5.0 documents; unit 11 says which. It also meets the two faults a newer Gradle
-   is recorded to bring to this build (`13-project-site/consequences.md:171`,
-   `3-repository-build/consequences.md:154-156`).
-
-9. **The tier the target seam enters when it leaves Experimental.** [#15][i15] graduates it.
-   - (a) Stable Core, with no new dependency.
-   - (b) Supported Extension, marked with `@SupportedExtension` from `markers-core`. `build-base` then depends on a
-     released `markers-core`, the first dependency between the two version lines
-     ([the framework's design](../1-jvm-build-framework/architecture.md#9-extension-and-stability), section 9).
-
-   **Recommendation: (b).** What the framework is for is what a library reaches: the settings and the checks. A target
-   plugin built on the base is a need beside that, and R-131 gives a seam for such a need this tier, with the same
-   guarantee as Stable Core. Its cost is the dependency between the two version lines. [#15][i15]'s design places the
-   seam; it stands here because a tier is never defaulted.
-
-10. **Issues that wait with nothing to act on.** [#16][i16] waits for more plugins, and after unit 19 the settings
-    plugin gives a library every plugin from one line, which is what [#16][i16] is for. [#39][i39] and [#56][i56] each
-    describe a kind of module this build does not have. For each: keep it open until its subject exists, or close it
-    with the reason and let the unit that brings the subject ask again.
-
-    **Recommendation:** close [#16][i16] when unit 19's design confirms it is covered. Keep [#39][i39] open only if
-    consideration 7 goes to (b), which gives it its module, and close it and [#56][i56] with the reason otherwise.
-
-11. **A compile check of shared code, for a multiplatform module whose only target is the JVM.** Such a module accepts
-    JVM API in its shared sources, so an unpublished module beside it compiles those sources for JavaScript. WebTools
-    has two, and keeps them after its split ([WebTools#107][wt107]); the markers have one until [#20][i20] gives them a
-    second target (section 2.5). R-133 makes every multiplatform library a core module with a module for each device
-    family, so a library with one device family has such a core.
-    - (a) The multiplatform plugin's design, [#15][i15], carries the check, Experimental at first.
-    - (b) It stays WebTools' own, and WebTools keeps a small `build-logic` after unit 16.
-
-    **Recommendation: (a).** Two builds hold the same convention today, and the organization's own module layout
-    produces the case. It also depends on a Kotlin behaviour that is announced to change, a JavaScript target with no
-    environment (`build-logic/src/main/kotlin/webtools.kotlin-common-check.gradle.kts:35-36` in WebTools), which is
-    better met in one place. **It decides** what unit 16 leaves of WebTools' `build-logic`.
+  Each reads as delinquent under R-151 unless its board names the unit it waits for (section 7). An application's
+  board names the reason, that the framework builds no application, until `application-conventions` has landed. Four
+  repositories have no issue for that record, and two of them no board to carry it (section 7).
 
 [i14]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14
 [i15]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/15
@@ -892,6 +897,9 @@ where the order depends on one, the unit says so.
 [i57]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/57
 [i63]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/63
 [i65]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/65
+[kb6]: https://github.com/SpartanLaboratories/KotlinBottools/issues/6
+[kb7]: https://github.com/SpartanLaboratories/KotlinBottools/issues/7
+[kb8]: https://github.com/SpartanLaboratories/KotlinBottools/issues/8
 [kb9]: https://github.com/SpartanLaboratories/KotlinBottools/issues/9
 [kb16]: https://github.com/SpartanLaboratories/KotlinBottools/issues/16
 [kb17]: https://github.com/SpartanLaboratories/KotlinBottools/issues/17
@@ -903,6 +911,7 @@ where the order depends on one, the unit says so.
 [wt108]: https://github.com/SpartanLaboratories/WebTools/issues/108
 [wt116]: https://github.com/SpartanLaboratories/WebTools/issues/116
 [wt122]: https://github.com/SpartanLaboratories/WebTools/issues/122
+[mgt79]: https://github.com/SpartanLabsGaming/MyGameTools/issues/79
 [mgt127]: https://github.com/SpartanLabsGaming/MyGameTools/issues/127
 [mgt133]: https://github.com/SpartanLabsGaming/MyGameTools/issues/133
 [mgt147]: https://github.com/SpartanLabsGaming/MyGameTools/issues/147
@@ -918,3 +927,5 @@ where the order depends on one, the unit says so.
 [gt40]: https://github.com/SpartanLaboratories/GeneralTools/issues/40
 [sg9]: https://github.com/SpartanLaboratories/SpartanGraphics/issues/9
 [sui2]: https://github.com/SpartanLaboratories/SpartanUI/issues/2
+[mb2]: https://github.com/SpartanLaboratories/MagicBot/issues/2
+[op54]: https://github.com/SpartanLaboratories/OrganizationPage/issues/54
