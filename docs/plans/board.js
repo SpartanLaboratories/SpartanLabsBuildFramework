@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-24T04:56:48Z",
-  "asOf": "2026-12-24",
+  "generated": "2026-12-25T17:26:42Z",
+  "asOf": "2026-12-25",
   "tree": {
     "ref": "main",
-    "sha": "eaa20ff"
+    "sha": "5ef76dd"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -110,6 +110,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "board": "1-jvm-build-framework/dashboard.html"
     },
     {
+      "key": "65",
+      "issue": 65,
+      "title": "Roadmap after 1.0.0",
+      "board": "65-roadmap-after-1-0-0/dashboard.html"
+    },
+    {
       "key": "other",
       "issue": null,
       "title": "Other runs, oldest first",
@@ -120,7 +126,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 1,
       "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": null,
       "waitsOn": [],
@@ -251,7 +258,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         },
         {
@@ -546,7 +555,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         },
         {
@@ -897,7 +908,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         },
         {
@@ -1099,7 +1112,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         },
         {
@@ -1408,7 +1423,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         },
         {
@@ -1731,7 +1748,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         },
         {
@@ -2519,7 +2538,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         },
         {
@@ -2738,7 +2759,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         },
         {
@@ -2995,7 +3018,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         }
       ],
@@ -3454,7 +3479,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         }
       ],
@@ -3742,7 +3769,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         }
       ],
@@ -4102,7 +4131,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 14,
       "title": "The first release",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 1,
       "waitsOn": [
@@ -4209,52 +4239,52 @@ window.dashboardLive&&window.dashboardLive("board",
           "issue": 14,
           "repo": "SpartanLaboratories/.dashboards",
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 23,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 22,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 21,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 20,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 19,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 18,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 17,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 16,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 15,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-jvm-build-framework/14-first-release/dashboard.html",
@@ -4262,9 +4292,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": "feat/issue-14-first-release",
       "system": "repository-build",
       "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "detail": "Document: 7 of 7 stages done; every stage done.",
       "since": "2026-12-24T02:59:19Z",
-      "updated": "2026-12-24T04:56:32Z",
+      "updated": "2026-12-24T04:58:28Z",
       "qa": [
         {
           "pass": 1,
@@ -4446,6 +4476,896 @@ window.dashboardLive&&window.dashboardLive("board",
       "order": 12
     },
     {
+      "issue": 65,
+      "title": "Roadmap after 1.0.0",
+      "state": "OPEN",
+      "created": "2026-12-24",
+      "parent": null,
+      "spans": "repositories",
+      "waitsOn": [
+        {
+          "issue": 9,
+          "repo": "SpartanLabsGaming/MyGameClient",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": null,
+          "why": "SpartanLabsGaming/MyGameClient is in SpartanLabsGaming, which is neither SpartanLaboratories's own organization nor its parent organization (a parent organization's repository depending on a child's): no locality rule fits"
+        },
+        {
+          "issue": 15,
+          "repo": "SpartanLabsGaming/MyGameServer",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": null,
+          "why": "SpartanLabsGaming/MyGameServer is in SpartanLabsGaming, which is neither SpartanLaboratories's own organization nor its parent organization (a parent organization's repository depending on a child's): no locality rule fits"
+        },
+        {
+          "issue": 162,
+          "repo": "SpartanLabsGaming/MyGameTools",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": null,
+          "why": "SpartanLabsGaming/MyGameTools is in SpartanLabsGaming, which is neither SpartanLaboratories's own organization nor its parent organization (a parent organization's repository depending on a child's): no locality rule fits"
+        },
+        {
+          "issue": 118,
+          "repo": "SpartanLaboratories/OrganizationPage",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 20,
+          "repo": "SpartanLaboratories/SpartanGraphics",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 41,
+          "repo": "SpartanLaboratories/GeneralTools",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 129,
+          "repo": "SpartanLaboratories/WebTools",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 128,
+          "repo": "SpartanLaboratories/WebTools",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 89,
+          "repo": "SpartanLaboratories/KotlinBottools",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 37,
+          "repo": "SpartanLaboratories/.github",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 36,
+          "repo": "SpartanLaboratories/.github",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 70,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 69,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 68,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 67,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 63,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 57,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 46,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 38,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 37,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 35,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 29,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 27,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 26,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 23,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 22,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 21,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 20,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 18,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 17,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 15,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [],
+      "board": "65-roadmap-after-1-0-0/dashboard.html",
+      "folder": "65-roadmap-after-1-0-0/",
+      "branch": null,
+      "system": null,
+      "step": "implementation",
+      "detail": "0 of 31 units landed; #46 in progress; #23 up next.",
+      "since": "2026-12-25T16:52:29Z",
+      "updated": "2026-12-25T17:22:27Z",
+      "qa": [],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": 0,
+        "total": 31
+      },
+      "active": false,
+      "chain": {
+        "total": 31,
+        "landed": 0,
+        "dropped": 0,
+        "deferred": 0,
+        "left": 0,
+        "planned": false,
+        "done": false,
+        "current": [
+          {
+            "issue": 46,
+            "slug": "ci-dependency-resolution",
+            "step": "branch"
+          }
+        ],
+        "next": {
+          "issue": 23,
+          "slug": "self-hosting",
+          "blockedBy": []
+        },
+        "units": [
+          {
+            "n": 1,
+            "issue": 46,
+            "name": "CI's dependency resolution",
+            "state": "current"
+          },
+          {
+            "n": 2,
+            "issue": 23,
+            "name": "The framework built by its own release",
+            "state": "todo"
+          },
+          {
+            "n": 3,
+            "issue": 57,
+            "name": "This build's release guard",
+            "state": "todo"
+          },
+          {
+            "n": 4,
+            "issue": 36,
+            "repo": "SpartanLaboratories/.github",
+            "name": "The release process and the publishing plugin",
+            "state": "todo"
+          },
+          {
+            "n": 5,
+            "issue": 63,
+            "name": "Umbrella check: a folder that does not exist",
+            "state": "todo"
+          },
+          {
+            "n": 6,
+            "issue": 37,
+            "name": "The JVM library plugin under isolated projects",
+            "state": "todo"
+          },
+          {
+            "n": 7,
+            "issue": 89,
+            "repo": "SpartanLaboratories/KotlinBottools",
+            "name": "KotlinBottools onto the framework",
+            "state": "todo"
+          },
+          {
+            "n": 8,
+            "issue": 68,
+            "name": "The Kotlin a library promises its consumers",
+            "state": "todo"
+          },
+          {
+            "n": 9,
+            "issue": 69,
+            "name": "Test fixtures of a published module",
+            "state": "todo"
+          },
+          {
+            "n": 10,
+            "issue": 128,
+            "repo": "SpartanLaboratories/WebTools",
+            "name": "WebTools: the JVM modules",
+            "state": "todo"
+          },
+          {
+            "n": 11,
+            "issue": 162,
+            "repo": "SpartanLabsGaming/MyGameTools",
+            "name": "MyGameTools onto the framework",
+            "state": "todo"
+          },
+          {
+            "n": 12,
+            "issue": 70,
+            "name": "The Gradle the framework is tested on",
+            "state": "todo"
+          },
+          {
+            "n": 13,
+            "issue": 15,
+            "name": "The multiplatform library plugin",
+            "state": "todo"
+          },
+          {
+            "n": 14,
+            "issue": 20,
+            "name": "The markers for JavaScript and Wasm",
+            "state": "todo"
+          },
+          {
+            "n": 15,
+            "issue": 41,
+            "repo": "SpartanLaboratories/GeneralTools",
+            "name": "GeneralTools 3.0.0 onto the framework",
+            "state": "todo"
+          },
+          {
+            "n": 16,
+            "issue": 20,
+            "repo": "SpartanLaboratories/SpartanGraphics",
+            "name": "SpartanGraphics onto the framework",
+            "state": "todo"
+          },
+          {
+            "n": 17,
+            "issue": 129,
+            "repo": "SpartanLaboratories/WebTools",
+            "name": "WebTools: the multiplatform modules",
+            "state": "todo"
+          },
+          {
+            "n": 18,
+            "issue": 22,
+            "name": "The organization's Dokka theme",
+            "state": "todo"
+          },
+          {
+            "n": 19,
+            "issue": 21,
+            "name": "Values a library's modules share",
+            "state": "todo"
+          },
+          {
+            "n": 20,
+            "issue": 17,
+            "name": "The root of a multi-module library",
+            "state": "todo"
+          },
+          {
+            "n": 21,
+            "issue": 18,
+            "name": "A settings plugin",
+            "state": "todo"
+          },
+          {
+            "n": 22,
+            "issue": 67,
+            "name": "Conventions for a JVM application",
+            "state": "todo"
+          },
+          {
+            "n": 23,
+            "issue": 26,
+            "name": "Harness: a directory that is not a path",
+            "state": "todo"
+          },
+          {
+            "n": 24,
+            "issue": 27,
+            "name": "Harness: an Error hidden by close()",
+            "state": "todo"
+          },
+          {
+            "n": 25,
+            "issue": 38,
+            "name": "The in-memory project helper's tests",
+            "state": "todo"
+          },
+          {
+            "n": 26,
+            "issue": 35,
+            "name": "A smoke test of behaviour in the gating sets",
+            "state": "todo"
+          },
+          {
+            "n": 27,
+            "issue": 29,
+            "name": "System types on the state board",
+            "state": "todo"
+          },
+          {
+            "n": 28,
+            "issue": 37,
+            "repo": "SpartanLaboratories/.github",
+            "name": "How Gradle plugin code logs",
+            "state": "todo"
+          },
+          {
+            "n": 29,
+            "issue": 118,
+            "repo": "SpartanLaboratories/OrganizationPage",
+            "name": "The framework's card on the organization's page",
+            "state": "todo"
+          },
+          {
+            "n": 30,
+            "issue": 15,
+            "repo": "SpartanLabsGaming/MyGameServer",
+            "name": "MyGameServer's compiler",
+            "state": "todo"
+          },
+          {
+            "n": 31,
+            "issue": 9,
+            "repo": "SpartanLabsGaming/MyGameClient",
+            "name": "MyGameClient's compiler",
+            "state": "todo"
+          }
+        ]
+      },
+      "systemName": "Continuous integration, Test harness, Repository build, Published-output checks, JVM library plugin, Base plugin, Publishing plugin, Markers, SpartanLabsBuildFramework, Another repository",
+      "run": null,
+      "group": "65",
+      "order": 0
+    },
+    {
+      "issue": 15,
+      "title": "The multiplatform library plugin",
+      "state": "OPEN",
+      "created": "2026-12-07",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 14,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
+          "build": "clear",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 129,
+          "repo": "SpartanLaboratories/WebTools",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 20,
+          "repo": "SpartanLaboratories/SpartanGraphics",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 41,
+          "repo": "SpartanLaboratories/GeneralTools",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 14,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "base-plugin",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Base plugin",
+      "run": null,
+      "group": "other",
+      "order": 0
+    },
+    {
+      "issue": 17,
+      "title": "The root of a multi-module library",
+      "state": "OPEN",
+      "created": "2026-12-07",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 14,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
+          "build": "clear",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": null,
+      "unassigned": true,
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "no system",
+      "run": null,
+      "group": "other",
+      "order": 1
+    },
+    {
+      "issue": 18,
+      "title": "A settings plugin",
+      "state": "OPEN",
+      "created": "2026-12-07",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 14,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
+          "build": "clear",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": null,
+      "unassigned": true,
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "no system",
+      "run": null,
+      "group": "other",
+      "order": 2
+    },
+    {
+      "issue": 20,
+      "title": "JavaScript and Wasm targets for the markers",
+      "state": "OPEN",
+      "created": "2026-12-07",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 14,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
+          "build": "clear",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 41,
+          "repo": "SpartanLaboratories/GeneralTools",
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "markers",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Markers",
+      "run": null,
+      "group": "other",
+      "order": 3
+    },
+    {
+      "issue": 21,
+      "title": "Values shared by a library's modules",
+      "state": "OPEN",
+      "created": "2026-12-07",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 14,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
+          "build": "clear",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "base-plugin",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Base plugin",
+      "run": null,
+      "group": "other",
+      "order": 4
+    },
+    {
+      "issue": 22,
+      "title": "The organization's Dokka theme shipped with the framework",
+      "state": "OPEN",
+      "created": "2026-12-07",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 14,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
+          "build": "clear",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "publishing-plugin",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Publishing plugin",
+      "run": null,
+      "group": "other",
+      "order": 5
+    },
+    {
+      "issue": 23,
+      "title": "test-harness and acceptance-tests built by the latest release",
+      "state": "OPEN",
+      "created": "2026-12-07",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 14,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
+          "build": "clear",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "test-harness",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Test harness",
+      "run": null,
+      "group": "other",
+      "order": 6
+    },
+    {
+      "issue": 26,
+      "title": "test-harness: a directory value that is not a path throws instead of giving a failed Result",
+      "state": "OPEN",
+      "created": "2026-12-13",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "test-harness",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Test harness",
+      "run": null,
+      "group": "other",
+      "order": 7
+    },
+    {
+      "issue": 27,
+      "title": "test-harness: ProjectWorkspace.close() hides an Error raised while it deletes",
+      "state": "OPEN",
+      "created": "2026-12-13",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "test-harness",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Test harness",
+      "run": null,
+      "group": "other",
+      "order": 8
+    },
+    {
+      "issue": 29,
+      "title": "Record the system type and adoption state of each system",
+      "state": "OPEN",
+      "created": "2026-12-13",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": null,
+      "unassigned": true,
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "no system",
+      "run": null,
+      "group": "other",
+      "order": 9
+    },
+    {
       "issue": 33,
       "title": "The framework's own POMs state a git:// address that GitHub no longer serves",
       "state": "CLOSED",
@@ -4585,7 +5505,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "merged": "2026-12-23T18:06:13Z"
       },
       "group": "other",
-      "order": 0
+      "order": 10
     },
     {
       "issue": 34,
@@ -4727,7 +5647,41 @@ window.dashboardLive&&window.dashboardLive("board",
         "merged": "2026-12-23T19:51:22Z"
       },
       "group": "other",
-      "order": 1
+      "order": 11
+    },
+    {
+      "issue": 35,
+      "title": "The gating sets of build-base and build-jvm-library test no behaviour of their plugin",
+      "state": "OPEN",
+      "created": "2026-12-15",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "base-plugin",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Base plugin",
+      "run": null,
+      "group": "other",
+      "order": 12
     },
     {
       "issue": 36,
@@ -4867,7 +5821,75 @@ window.dashboardLive&&window.dashboardLive("board",
         "merged": "2026-12-23T21:30:05Z"
       },
       "group": "other",
-      "order": 2
+      "order": 13
+    },
+    {
+      "issue": 37,
+      "title": "With isolated projects, the JVM library plugin fails in a root project with any project below it",
+      "state": "OPEN",
+      "created": "2026-12-15",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "jvm-library-plugin",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "JVM library plugin",
+      "run": null,
+      "group": "other",
+      "order": 14
+    },
+    {
+      "issue": 38,
+      "title": "test-harness's in-memory project helper is tested in build-base, because the harness's test JVMs bind logback",
+      "state": "OPEN",
+      "created": "2026-12-15",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "test-harness",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Test harness",
+      "run": null,
+      "group": "other",
+      "order": 15
     },
     {
       "issue": 40,
@@ -5004,7 +6026,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "merged": "2026-12-20T20:44:14Z"
       },
       "group": "other",
-      "order": 3
+      "order": 16
     },
     {
       "issue": 42,
@@ -5156,14 +6178,294 @@ window.dashboardLive&&window.dashboardLive("board",
         "merged": "2026-12-20T18:16:29Z"
       },
       "group": "other",
-      "order": 4
+      "order": 17
+    },
+    {
+      "issue": 46,
+      "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
+      "state": "OPEN",
+      "created": "2026-12-20",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": "fix/issue-46-testkit-maven-central-429",
+      "system": "continuous-integration",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "in-progress",
+      "tracker": {
+        "branch": "fix/issue-46-testkit-maven-central-429",
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Continuous integration",
+      "run": null,
+      "group": "other",
+      "order": 18
+    },
+    {
+      "issue": 57,
+      "title": "The framework's own build does not refuse a release of one module beside an upload of another",
+      "state": "OPEN",
+      "created": "2026-12-23",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "repository-build",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Repository build",
+      "run": null,
+      "group": "other",
+      "order": 19
+    },
+    {
+      "issue": 63,
+      "title": "The umbrella-jar check does not notice a module folder that does not exist",
+      "state": "OPEN",
+      "created": "2026-12-24",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "published-output-checks",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Published-output checks",
+      "run": null,
+      "group": "other",
+      "order": 20
+    },
+    {
+      "issue": 67,
+      "title": "Conventions for a JVM application",
+      "state": "OPEN",
+      "created": "2026-12-25",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 2,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "base-plugin",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Base plugin",
+      "run": null,
+      "group": "other",
+      "order": 21
+    },
+    {
+      "issue": 68,
+      "title": "The Kotlin a library promises its consumers",
+      "state": "OPEN",
+      "created": "2026-12-25",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 20,
+          "repo": "SpartanLaboratories/SpartanGraphics",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 41,
+          "repo": "SpartanLaboratories/GeneralTools",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 162,
+          "repo": "SpartanLabsGaming/MyGameTools",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 128,
+          "repo": "SpartanLaboratories/WebTools",
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "base-plugin",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Base plugin",
+      "run": null,
+      "group": "other",
+      "order": 22
+    },
+    {
+      "issue": 69,
+      "title": "Test fixtures of a published module",
+      "state": "OPEN",
+      "created": "2026-12-25",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 129,
+          "repo": "SpartanLaboratories/WebTools",
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "publishing-plugin",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Publishing plugin",
+      "run": null,
+      "group": "other",
+      "order": 23
+    },
+    {
+      "issue": 70,
+      "title": "The Gradle the framework is built and tested on",
+      "state": "OPEN",
+      "created": "2026-12-25",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 20,
+          "repo": "SpartanLaboratories/SpartanGraphics",
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "repository-build",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Repository build",
+      "run": null,
+      "group": "other",
+      "order": 24
     }
   ],
   "roadmap": [
     {
       "issue": 1,
       "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
-      "state": "OPEN",
+      "state": "CLOSED",
       "board": "1-jvm-build-framework/dashboard.html",
       "items": [
         {
@@ -5235,6 +6537,182 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 14,
           "title": "The first release",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "issue": 65,
+      "title": "Roadmap after 1.0.0",
+      "state": "OPEN",
+      "spans": "repositories",
+      "board": "65-roadmap-after-1-0-0/dashboard.html",
+      "items": [
+        {
+          "issue": 9,
+          "repo": "SpartanLabsGaming/MyGameClient",
+          "title": "The compiler moves to a Kotlin that reads the next gametools",
+          "state": "OPEN"
+        },
+        {
+          "issue": 15,
+          "repo": "SpartanLabsGaming/MyGameServer",
+          "title": "Move to Kotlin 2 so the server can log through kotlin-logging",
+          "state": "OPEN"
+        },
+        {
+          "issue": 162,
+          "repo": "SpartanLabsGaming/MyGameTools",
+          "title": "Move the build onto the build framework",
+          "state": "OPEN"
+        },
+        {
+          "issue": 118,
+          "repo": "SpartanLaboratories/OrganizationPage",
+          "title": "The build framework's card on the organization's page",
+          "state": "OPEN"
+        },
+        {
+          "issue": 20,
+          "repo": "SpartanLaboratories/SpartanGraphics",
+          "title": "Move the build onto the build framework",
+          "state": "OPEN"
+        },
+        {
+          "issue": 41,
+          "repo": "SpartanLaboratories/GeneralTools",
+          "title": "Move the build of 3.0.0 onto the build framework",
+          "state": "OPEN"
+        },
+        {
+          "issue": 129,
+          "repo": "SpartanLaboratories/WebTools",
+          "title": "Move the multiplatform modules onto the build framework",
+          "state": "OPEN"
+        },
+        {
+          "issue": 128,
+          "repo": "SpartanLaboratories/WebTools",
+          "title": "Move the JVM modules onto the build framework",
+          "state": "OPEN"
+        },
+        {
+          "issue": 89,
+          "repo": "SpartanLaboratories/KotlinBottools",
+          "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
+          "state": "OPEN"
+        },
+        {
+          "issue": 37,
+          "repo": "SpartanLaboratories/.github",
+          "title": "R-30 says how Gradle plugin and task code logs",
+          "state": "OPEN"
+        },
+        {
+          "issue": 36,
+          "repo": "SpartanLaboratories/.github",
+          "title": "The release process recognises a module the publishing plugin publishes",
+          "state": "OPEN"
+        },
+        {
+          "issue": 70,
+          "title": "The Gradle the framework is built and tested on",
+          "state": "OPEN"
+        },
+        {
+          "issue": 69,
+          "title": "Test fixtures of a published module",
+          "state": "OPEN"
+        },
+        {
+          "issue": 68,
+          "title": "The Kotlin a library promises its consumers",
+          "state": "OPEN"
+        },
+        {
+          "issue": 67,
+          "title": "Conventions for a JVM application",
+          "state": "OPEN"
+        },
+        {
+          "issue": 63,
+          "title": "The umbrella-jar check does not notice a module folder that does not exist",
+          "state": "OPEN"
+        },
+        {
+          "issue": 57,
+          "title": "The framework's own build does not refuse a release of one module beside an upload of another",
+          "state": "OPEN"
+        },
+        {
+          "issue": 46,
+          "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
+          "state": "OPEN"
+        },
+        {
+          "issue": 38,
+          "title": "test-harness's in-memory project helper is tested in build-base, because the harness's test JVMs bind logback",
+          "state": "OPEN"
+        },
+        {
+          "issue": 37,
+          "title": "With isolated projects, the JVM library plugin fails in a root project with any project below it",
+          "state": "OPEN"
+        },
+        {
+          "issue": 35,
+          "title": "The gating sets of build-base and build-jvm-library test no behaviour of their plugin",
+          "state": "OPEN"
+        },
+        {
+          "issue": 29,
+          "title": "Record the system type and adoption state of each system",
+          "state": "OPEN"
+        },
+        {
+          "issue": 27,
+          "title": "test-harness: ProjectWorkspace.close() hides an Error raised while it deletes",
+          "state": "OPEN"
+        },
+        {
+          "issue": 26,
+          "title": "test-harness: a directory value that is not a path throws instead of giving a failed Result",
+          "state": "OPEN"
+        },
+        {
+          "issue": 23,
+          "title": "test-harness and acceptance-tests built by the latest release",
+          "state": "OPEN"
+        },
+        {
+          "issue": 22,
+          "title": "The organization's Dokka theme shipped with the framework",
+          "state": "OPEN"
+        },
+        {
+          "issue": 21,
+          "title": "Values shared by a library's modules",
+          "state": "OPEN"
+        },
+        {
+          "issue": 20,
+          "title": "JavaScript and Wasm targets for the markers",
+          "state": "OPEN"
+        },
+        {
+          "issue": 18,
+          "title": "A settings plugin",
+          "state": "OPEN"
+        },
+        {
+          "issue": 17,
+          "title": "The root of a multi-module library",
+          "state": "OPEN"
+        },
+        {
+          "issue": 15,
+          "title": "The multiplatform library plugin",
           "state": "OPEN"
         }
       ]
@@ -5242,25 +6720,11 @@ window.dashboardLive&&window.dashboardLive("board",
   ],
   "unscheduled": [
     {
-      "issue": 61,
-      "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
+      "issue": 71,
+      "title": "Check the Java floor of a module that is not published",
       "labels": [],
-      "created": "2026-12-24",
-      "system": "repository-build"
-    },
-    {
-      "issue": 60,
-      "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
-      "labels": [],
-      "created": "2026-12-24",
-      "system": "project-site"
-    },
-    {
-      "issue": 57,
-      "title": "The framework's own build does not refuse a release of one module beside an upload of another",
-      "labels": [],
-      "created": "2026-12-23",
-      "system": "repository-build"
+      "created": "2026-12-25",
+      "system": null
     },
     {
       "issue": 56,
@@ -5270,89 +6734,11 @@ window.dashboardLive&&window.dashboardLive("board",
       "system": "repository-build"
     },
     {
-      "issue": 46,
-      "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
-      "labels": [],
-      "created": "2026-12-20",
-      "system": "continuous-integration"
-    },
-    {
       "issue": 39,
       "title": "The publication convention's Kotlin/JVM branch does not name its Javadoc jar",
       "labels": [],
       "created": "2026-12-15",
       "system": "repository-build"
-    },
-    {
-      "issue": 38,
-      "title": "test-harness's in-memory project helper is tested in build-base, because the harness's test JVMs bind logback",
-      "labels": [],
-      "created": "2026-12-15",
-      "system": "test-harness"
-    },
-    {
-      "issue": 37,
-      "title": "With isolated projects, the JVM library plugin fails in a root project with any project below it",
-      "labels": [],
-      "created": "2026-12-15",
-      "system": "jvm-library-plugin"
-    },
-    {
-      "issue": 35,
-      "title": "The gating sets of build-base and build-jvm-library test no behaviour of their plugin",
-      "labels": [],
-      "created": "2026-12-15",
-      "system": "base-plugin"
-    },
-    {
-      "issue": 29,
-      "title": "Record the system type and adoption state of each system",
-      "labels": [],
-      "created": "2026-12-13",
-      "system": null,
-      "unassigned": true
-    },
-    {
-      "issue": 27,
-      "title": "test-harness: ProjectWorkspace.close() hides an Error raised while it deletes",
-      "labels": [],
-      "created": "2026-12-13",
-      "system": "test-harness"
-    },
-    {
-      "issue": 26,
-      "title": "test-harness: a directory value that is not a path throws instead of giving a failed Result",
-      "labels": [],
-      "created": "2026-12-13",
-      "system": "test-harness"
-    },
-    {
-      "issue": 23,
-      "title": "test-harness and acceptance-tests built by the latest release",
-      "labels": [],
-      "created": "2026-12-07",
-      "system": "test-harness"
-    },
-    {
-      "issue": 22,
-      "title": "The organization's Dokka theme shipped with the framework",
-      "labels": [],
-      "created": "2026-12-07",
-      "system": "publishing-plugin"
-    },
-    {
-      "issue": 21,
-      "title": "Values shared by a library's modules",
-      "labels": [],
-      "created": "2026-12-07",
-      "system": "base-plugin"
-    },
-    {
-      "issue": 20,
-      "title": "JavaScript and Wasm targets for the markers",
-      "labels": [],
-      "created": "2026-12-07",
-      "system": "markers"
     },
     {
       "issue": 19,
@@ -5362,35 +6748,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "system": "jvm-library-plugin"
     },
     {
-      "issue": 18,
-      "title": "A settings plugin",
-      "labels": [],
-      "created": "2026-12-07",
-      "system": null,
-      "unassigned": true
-    },
-    {
-      "issue": 17,
-      "title": "The root of a multi-module library",
-      "labels": [],
-      "created": "2026-12-07",
-      "system": null,
-      "unassigned": true
-    },
-    {
       "issue": 16,
       "title": "An umbrella module that bundles the plugins",
       "labels": [],
       "created": "2026-12-07",
       "system": null,
       "unassigned": true
-    },
-    {
-      "issue": 15,
-      "title": "The multiplatform library plugin",
-      "labels": [],
-      "created": "2026-12-07",
-      "system": "base-plugin"
     }
   ]
 }

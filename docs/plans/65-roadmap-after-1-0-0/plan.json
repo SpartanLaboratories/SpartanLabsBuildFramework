@@ -1,0 +1,3113 @@
+{
+  "schema": "plan-board/1",
+  "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+  "issue": 65,
+  "slug": "65-roadmap-after-1-0-0",
+  "folder": "docs/plans/65-roadmap-after-1-0-0",
+  "kind": "tracking",
+  "title": "Roadmap after 1.0.0",
+  "issueTitle": "Roadmap after 1.0.0",
+  "function": "SpartanLabsBuildFramework #65 orders the work that follows the framework's `1.0.0`: the open issues of this repository and the move of each of the organization's libraries onto the framework, as one order. It waits on 31 issues in ten repositories, each planned and landed on its own. This repository's CI and own build come first, then KotlinBottools' move, the Kotlin a library promises its consumers, the moves of WebTools and MyGameTools, multiplatform modules with the three moves they free, and what a library states once for all its modules. Ten issues stand beside those stages. The roadmap builds nothing itself and closes once its issues have.",
+  "status": "building",
+  "sized": null,
+  "parent": null,
+  "fixOf": null,
+  "branch": null,
+  "baseline": {
+    "ref": "main",
+    "sha": "4236194957039ba01d4329171595b383961d79f0",
+    "date": "2026-12-24"
+  },
+  "asBuilt": null,
+  "systems": [
+    {
+      "slug": "continuous-integration",
+      "name": "Continuous integration",
+      "slot": 10,
+      "top": "Continuous integration",
+      "status": "built",
+      "board": "docs/dashboards/continuous-integration/index.html"
+    },
+    {
+      "slug": "test-harness",
+      "name": "Test harness",
+      "slot": 8,
+      "top": "Test harness",
+      "status": "built",
+      "board": "docs/dashboards/test-harness/index.html"
+    },
+    {
+      "slug": "repository-build",
+      "name": "Repository build",
+      "slot": 1,
+      "top": "Repository build",
+      "status": "built",
+      "board": "docs/dashboards/repository-build/index.html"
+    },
+    {
+      "slug": "published-output-checks",
+      "name": "Published-output checks",
+      "slot": 6,
+      "top": "Published-output checks",
+      "status": "built",
+      "board": "docs/dashboards/published-output-checks/index.html"
+    },
+    {
+      "slug": "jvm-library-plugin",
+      "name": "JVM library plugin",
+      "slot": 4,
+      "top": "JVM library plugin",
+      "status": "built",
+      "board": "docs/dashboards/jvm-library-plugin/index.html"
+    },
+    {
+      "slug": "base-plugin",
+      "name": "Base plugin",
+      "slot": 3,
+      "top": "Base plugin",
+      "status": "built",
+      "board": "docs/dashboards/base-plugin/index.html"
+    },
+    {
+      "slug": "publishing-plugin",
+      "name": "Publishing plugin",
+      "slot": 5,
+      "top": "Publishing plugin",
+      "status": "built",
+      "board": "docs/dashboards/publishing-plugin/index.html"
+    },
+    {
+      "slug": "markers",
+      "name": "Markers",
+      "slot": 7,
+      "top": "Markers",
+      "status": "built",
+      "board": "docs/dashboards/markers/index.html"
+    },
+    {
+      "slug": "spartanlabsbuildframework",
+      "name": "SpartanLabsBuildFramework",
+      "slot": 0,
+      "top": "SpartanLabsBuildFramework",
+      "status": "built",
+      "board": "docs/dashboards/index.html"
+    },
+    {
+      "slug": "another-repository",
+      "name": "Another repository",
+      "slot": 0,
+      "top": "Another repository",
+      "status": "built",
+      "board": null
+    }
+  ],
+  "wip": {
+    "step": "implementation",
+    "since": "2026-12-25T16:52:29Z",
+    "updated": "2026-12-25T17:22:27Z",
+    "detail": "0 of 31 units landed; #46 in progress; #23 up next.",
+    "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "document",
+      "landing",
+      "merge",
+      "sub-issues",
+      "implementation",
+      "landed"
+    ],
+    "current": [
+      "ci-dependency-resolution.built"
+    ],
+    "questions": [],
+    "research": null,
+    "interview": [],
+    "plan": null,
+    "stages": [],
+    "remediation": null,
+    "open": [],
+    "event": null,
+    "history": {},
+    "next": "self-hosting",
+    "qa": [],
+    "qaMax": 3,
+    "waitingOn": null,
+    "resume": null,
+    "blockers": {
+      "waitsOn": [],
+      "blocks": []
+    },
+    "landing": null
+  },
+  "milestones": [
+    {
+      "column": "gap",
+      "label": "Current state read",
+      "date": "2026-12-24",
+      "ref": "architecture.md#2-current-state",
+      "note": "the framework at `1.0.0`, its twenty open issues and every public repository of the two organizations, each read at a named commit"
+    },
+    {
+      "column": "considered",
+      "label": "Alternatives weighed",
+      "date": "2026-12-24",
+      "ref": "architecture.md#9-alternatives-considered",
+      "note": "the orders and scopes weighed, each with what would make it win"
+    },
+    {
+      "column": "verdict",
+      "label": "The units in order",
+      "date": "2026-12-24",
+      "ref": "architecture.md#10-decomposition",
+      "note": "the units, what each needs first and what waits; on `main` since PR #66"
+    }
+  ],
+  "trail": [
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "#46 started"
+    }
+  ],
+  "rows": [
+    {
+      "id": "ci-dependency-resolution",
+      "group": "Stage 1: ground",
+      "name": "CI's dependency resolution",
+      "system": "continuous-integration",
+      "where": "the nested-build test jobs and the API docs job",
+      "unit": {
+        "n": 1,
+        "slug": "ci-dependency-resolution",
+        "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
+        "issue": 46,
+        "blockedBy": [],
+        "versions": "no version of the framework moves",
+        "reading": {
+          "status": "planning",
+          "step": "branch",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-20"
+        },
+        "dates": {
+          "created": "2026-12-20",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "bug",
+        "summary": "Maven Central throttles this repository's CI into failure. The nested builds and the API docs job each ask it for the Kotlin standard library, detekt and Dokka, and it answers 429; the push of `095ffaa` to `main` failed that way in two jobs.",
+        "evidence": [
+          "`architecture.md:88` — the push of `095ffaa` failed in `Nested builds (integrationTest)` and `Plugin tests (TestKit)` with Maven Central's answer 429",
+          "run 50680122840 at `a66ec8b`, as #46 records it: 6 of 12 tests of `:build-base:integrationTest` failed on 429"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-framework-at-100"
+      },
+      "options": [
+        {
+          "id": "resolve-without-central",
+          "name": "CI resolves what its builds and nested builds need without Maven Central throttling a job",
+          "verdict": "accepted",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "CI resolves what its builds and nested builds need without Maven Central throttling a job into failure.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "It comes before more of the build resolves from Maven Central, since every later unit lands through the same jobs.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A solid arrow reads \"has to land before\". A dotted arrow reads \"lands before, for what it shows or saves\". A dotted line with no arrow joins two units that are designed with each other in view. An arrow into the box of the moves holds for each move in it. MagicBot's first code is no unit: it is the event `application-conventions` lands before.",
+              "hash": "dc6aa8e717ff"
+            }
+          },
+          {
+            "text": "It is sized for the plugin modules `application-conventions` and the multiplatform plugin add, not for today's jobs alone.",
+            "ref": "architecture.md#11-risks-at-the-systems-level",
+            "excerpt": {
+              "ref": "architecture.md#11-risks-at-the-systems-level",
+              "heading": "11. Risks at the systems level",
+              "paragraph": "One pin under every library. After the moves a release of the framework reaches each library when its pin moves. A carried tool's move brings new findings, a detekt configuration to validate again, new dumps and a newer standard library in what the library publishes (`README.md:169-173`). Unit 2 has this repository meet each release first, and unit 7 keeps a compiler's move away from the libraries' consumers. · The defaults are frozen through `1.x`, the default Kotlin language version among them. Kotlin 2.5.0 already deprecates 2.2, and a later Kotlin will deprecate 2.5. A `2.0.0` of the …",
+              "hash": "d28c521898ac"
+            }
+          }
+        ],
+        "defense": "One system, the continuous integration, first because every later unit lands through its jobs.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [
+          "CI's load on Maven Central grows with each further plugin module that has nested-build tests."
+        ],
+        "source": "architecture.md §10.1 unit 1",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "#46's run has started; it is not merged yet."
+      }
+    },
+    {
+      "id": "self-hosting",
+      "group": "Stage 1: ground",
+      "name": "The framework built by its own release",
+      "system": "test-harness",
+      "where": "test-harness and acceptance-tests",
+      "unit": {
+        "n": 2,
+        "slug": "self-hosting",
+        "title": "test-harness and acceptance-tests built by the latest release",
+        "issue": 23,
+        "blockedBy": [],
+        "versions": "no version of the framework moves",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-07"
+        },
+        "dates": {
+          "created": "2026-12-07",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "Nothing in this repository takes the released artifacts as Maven Central serves them. `build-logic` builds every module, `test-harness` and `acceptance-tests` among them, so a fault in the released plugins would first show in a library's move.",
+        "evidence": [
+          "`test-harness/build.gradle.kts:18` — the module applies `buildframework.kotlin-jvm` from `build-logic`",
+          "`acceptance-tests/build.gradle.kts:19` — the same convention"
+        ],
+        "source": "architecture.md §7.1",
+        "link": "architecture.md#71-this-repositorys-own-build"
+      },
+      "options": [
+        {
+          "id": "released-plugin",
+          "name": "`test-harness` and `acceptance-tests` built by the released JVM library plugin from Maven Central",
+          "verdict": "accepted",
+          "source": "architecture.md §7.1",
+          "link": "architecture.md#71-this-repositorys-own-build"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "`test-harness` and `acceptance-tests` are built by the released JVM library plugin from Maven Central, and a Dependabot file moves that pin.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "Every other module stays on `build-logic`: a version catalog and a Gradle plugin module are no kind of module the framework builds.",
+            "ref": "architecture.md#71-this-repositorys-own-build",
+            "excerpt": {
+              "ref": "architecture.md#71-this-repositorys-own-build",
+              "heading": "7.1 This repository's own build",
+              "paragraph": "",
+              "hash": "4500813027cf"
+            }
+          },
+          {
+            "text": "It follows #46 in the order, since it adds the framework's own artifacts to what CI resolves from Maven Central.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A solid arrow reads \"has to land before\". A dotted arrow reads \"lands before, for what it shows or saves\". A dotted line with no arrow joins two units that are designed with each other in view. An arrow into the box of the moves holds for each move in it. MagicBot's first code is no unit: it is the event `application-conventions` lands before.",
+              "hash": "dc6aa8e717ff"
+            }
+          }
+        ],
+        "defense": "This repository meets its release before a library does, in two small unpublished modules.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [],
+        "source": "architecture.md §10.1 unit 2",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #23; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "own-release-guard",
+      "group": "Stage 1: ground",
+      "name": "This build's release guard",
+      "system": "repository-build",
+      "where": "build-logic, the publication convention",
+      "unit": {
+        "n": 3,
+        "slug": "own-release-guard",
+        "title": "The framework's own build does not refuse a release of one module beside an upload of another",
+        "issue": 57,
+        "blockedBy": [],
+        "versions": "no version of the framework moves",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-23"
+        },
+        "dates": {
+          "created": "2026-12-23",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "risk",
+        "summary": "This build does not refuse a release of one module beside an upload of another. Maven Central takes what one build uploads as one deployment, so releasing one module releases the other with it, and a release cannot be undone.",
+        "evidence": [
+          "`build-logic/src/main/kotlin/buildframework.publication.gradle.kts:27` — an upload releases nothing and `publishAndReleaseToMavenCentral` releases; the convention holds no refusal of the two together (#57)"
+        ],
+        "source": "architecture.md §2.2",
+        "link": "architecture.md#22-the-open-issues-of-this-repository"
+      },
+      "options": [
+        {
+          "id": "guard-in-convention",
+          "name": "This build refuses a release of one module beside an upload of another",
+          "verdict": "accepted",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "This build refuses a release of one module beside an upload of another, as `build-publishing` already does for a library.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "It comes before the next release: the first fix release moves the framework line alone, and #20 releases the markers alone.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A solid arrow reads \"has to land before\". A dotted arrow reads \"lands before, for what it shows or saves\". A dotted line with no arrow joins two units that are designed with each other in view. An arrow into the box of the moves holds for each move in it. MagicBot's first code is no unit: it is the event `application-conventions` lands before.",
+              "hash": "dc6aa8e717ff"
+            }
+          }
+        ],
+        "defense": "One convention of this build. It waits for neither #46 nor #23.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [],
+        "source": "architecture.md §10.1 unit 3",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #57; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "release-process",
+      "group": "Stage 1: ground",
+      "name": "The release process and the publishing plugin",
+      "system": "another-repository",
+      "where": "SpartanLaboratories/.github · the organization's release process",
+      "unit": {
+        "n": 4,
+        "slug": "release-process",
+        "title": "The release process recognises a module the publishing plugin publishes",
+        "issue": "SpartanLaboratories/.github#36",
+        "blockedBy": [],
+        "versions": "no artifact: the organization's documents",
+        "reading": {
+          "unread": true
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The organization's release process does not recognise a module the publishing plugin publishes. It finds a published module by the module's `coordinates(...)` call, which a module on the plugin does not make.",
+        "evidence": [
+          "`architecture.md:614` — the release process recognises a published module by a declaration the plugin replaces"
+        ],
+        "source": "architecture.md §7.10",
+        "link": "architecture.md#710-organization-rules-and-documents"
+      },
+      "options": [
+        {
+          "id": "recognise-the-plugin",
+          "name": "The release process recognises a module the publishing plugin publishes",
+          "verdict": "accepted",
+          "source": "architecture.md §7.10",
+          "link": "architecture.md#710-organization-rules-and-documents"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "The release process recognises a module the publishing plugin publishes.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "It lands before the first library's move, KotlinBottools#89, and every move needs it.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A solid arrow reads \"has to land before\". A dotted arrow reads \"lands before, for what it shows or saves\". A dotted line with no arrow joins two units that are designed with each other in view. An arrow into the box of the moves holds for each move in it. MagicBot's first code is no unit: it is the event `application-conventions` lands before.",
+              "hash": "dc6aa8e717ff"
+            }
+          }
+        ],
+        "defense": "Documents only, in the organization's own repository.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [],
+        "source": "architecture.md §10.1 unit 4",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as SpartanLaboratories/.github#36; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "umbrella-check-missing-folder",
+      "group": "Stage 1: ground",
+      "name": "Umbrella check: a folder that does not exist",
+      "system": "published-output-checks",
+      "where": "build-publishing, the umbrella-jar checks",
+      "unit": {
+        "n": 5,
+        "slug": "umbrella-check-missing-folder",
+        "title": "The umbrella-jar check does not notice a module folder that does not exist",
+        "issue": 63,
+        "blockedBy": [],
+        "versions": "a fix release of the framework, with #37",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-24"
+        },
+        "dates": {
+          "created": "2026-12-24",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "bug",
+        "summary": "The umbrella-jar check passes a module name that matches no folder. A misspelled name is read as a module with no Kotlin source, so the check can pass over the very fault it is there to find.",
+        "evidence": [
+          "`build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/UmbrellaJarScan.kt:58` — `moduleSources` walks `<module>/src/main/kotlin` and gives an empty list when the folder is not there"
+        ],
+        "source": "architecture.md §2.2",
+        "link": "architecture.md#22-the-open-issues-of-this-repository"
+      },
+      "options": [
+        {
+          "id": "report-the-folder",
+          "name": "The check reports a module folder that does not exist",
+          "verdict": "accepted",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "The umbrella check reports a module folder that does not exist.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "It is released with #37 as the first fix release: what a check reports is no part of the surface.",
+            "ref": "architecture.md#102-the-releases-the-order-implies",
+            "excerpt": {
+              "ref": "architecture.md#102-the-releases-the-order-implies",
+              "heading": "10.2 The releases the order implies",
+              "paragraph": "Units 1 to 3, and this repository's units beside the stages, move no version of the framework: none changes what it publishes (R-150). · Unit 5 is a fix release of the framework line. What a check reports is no part of the surface (`README.md:169-173`). · Units 7 and 8 are feature releases: new settings and a new check name. · Unit 12 is a feature release: a new plugin id, a new catalog alias, and a dependency of `build-base` on `markers-core`. Its CHANGELOG records the seam's graduation (R-131). · `application-conventions` is a feature release: a new plugin id and a new catalog alias. · Unit …",
+              "hash": "1ecd3123fa8b"
+            }
+          },
+          {
+            "text": "It follows #57 in the order, so that a release guard stands before that release.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A solid arrow reads \"has to land before\". A dotted arrow reads \"lands before, for what it shows or saves\". A dotted line with no arrow joins two units that are designed with each other in view. An arrow into the box of the moves holds for each move in it. MagicBot's first code is no unit: it is the event `application-conventions` lands before.",
+              "hash": "dc6aa8e717ff"
+            }
+          }
+        ],
+        "defense": "With #37, one of the only two open defects in published code.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [],
+        "source": "architecture.md §10.1 unit 5",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #63; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "isolated-projects-limit",
+      "group": "Stage 1: ground",
+      "name": "The JVM library plugin under isolated projects",
+      "system": "jvm-library-plugin",
+      "where": "build-jvm-library",
+      "unit": {
+        "n": 6,
+        "slug": "isolated-projects-limit",
+        "title": "With isolated projects, the JVM library plugin fails in a root project with any project below it",
+        "issue": 37,
+        "blockedBy": [],
+        "versions": "a fix release of the framework, with #63",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-15"
+        },
+        "dates": {
+          "created": "2026-12-15",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "bug",
+        "summary": "With isolated projects, the JVM library plugin fails in a root project that has a project below it. The binary-compatibility validator it applies reaches into every project below, and nothing states the limit.",
+        "evidence": [
+          "`architecture.md:110` — #19 ends it; until then the limit is stated, or the plugin fails early with a clear message",
+          "#37 — `Project ':' cannot access 'Project.configurations' functionality on subprojects via 'allprojects'`"
+        ],
+        "source": "architecture.md §2.2",
+        "link": "architecture.md#22-the-open-issues-of-this-repository"
+      },
+      "options": [
+        {
+          "id": "state-or-fail-early",
+          "name": "The limit is stated, or the plugin fails early with a clear message",
+          "verdict": "accepted",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        },
+        {
+          "id": "wait-for-kotlin",
+          "name": "Leave it to the Kotlin plugin's own ABI validation, #19",
+          "verdict": "declined",
+          "why": "#19 ends the limit, but waits for a Kotlin release whose ABI validation needs no opt-in; until then the plugin's users meet an unclear failure.",
+          "source": "architecture.md §10.3",
+          "link": "architecture.md#103-what-waits-and-for-what"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "The plugin's limit under isolated projects is stated, or the plugin fails early.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "The rest of the issue waits for #19, which ends it.",
+            "ref": "architecture.md#103-what-waits-and-for-what",
+            "excerpt": {
+              "ref": "architecture.md#103-what-waits-and-for-what",
+              "heading": "10.3 What waits, and for what",
+              "paragraph": "Three recorded gaps have no issue and no unit here, since no move needs them: the workflows' action pins, which a later change to the Dependabot file of unit 2 can take over (`5-ci/consequences.md:137-139`); a CI job on Windows (`5-ci/consequences.md:142`); and the repository settings that are set by hand.",
+              "hash": "fa97b9e503e4"
+            }
+          },
+          {
+            "text": "It is released with #63 as the first fix release.",
+            "ref": "architecture.md#102-the-releases-the-order-implies",
+            "excerpt": {
+              "ref": "architecture.md#102-the-releases-the-order-implies",
+              "heading": "10.2 The releases the order implies",
+              "paragraph": "Units 1 to 3, and this repository's units beside the stages, move no version of the framework: none changes what it publishes (R-150). · Unit 5 is a fix release of the framework line. What a check reports is no part of the surface (`README.md:169-173`). · Units 7 and 8 are feature releases: new settings and a new check name. · Unit 12 is a feature release: a new plugin id, a new catalog alias, and a dependency of `build-base` on `markers-core`. Its CHANGELOG records the seam's graduation (R-131). · `application-conventions` is a feature release: a new plugin id and a new catalog alias. · Unit …",
+              "hash": "1ecd3123fa8b"
+            }
+          }
+        ],
+        "defense": "The half of the defect that does not wait for Kotlin.",
+        "steps": [],
+        "tests": [],
+        "leaves": [
+          "the limit itself, which ends with #19"
+        ],
+        "risks": [],
+        "source": "architecture.md §10.1 unit 5",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #37; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "move-kotlinbottools",
+      "group": "Stage 2: the first library",
+      "name": "KotlinBottools onto the framework",
+      "system": "another-repository",
+      "where": "KotlinBottools · six JVM modules",
+      "unit": {
+        "n": 7,
+        "slug": "move-kotlinbottools",
+        "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
+        "issue": "SpartanLaboratories/KotlinBottools#89",
+        "blockedBy": [
+          "SpartanLaboratories/.github#36"
+        ],
+        "versions": "KotlinBottools' own: `1.0.0-SNAPSHOT` today, nothing released",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-24"
+        }
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "KotlinBottools builds its six modules on conventions of its own. They are the ones the framework's checks were ported from, so each change to them is made twice.",
+        "evidence": [
+          "KotlinBottools `build-logic/src/main/kotlin/bottools.published-library.gradle.kts:70` at `8224a77` — its own publishing convention",
+          "KotlinBottools `build-logic/src/main/kotlin/BotToolsBuild.kt:45` — `1.0.0-SNAPSHOT`: nothing is released"
+        ],
+        "source": "architecture.md §7.2",
+        "link": "architecture.md#72-kotlinbottools-first-and-now"
+      },
+      "options": [
+        {
+          "id": "kotlinbottools-first",
+          "name": "KotlinBottools moves first, before the library level and the multiplatform plugin",
+          "verdict": "accepted",
+          "source": "architecture.md §7.2",
+          "link": "architecture.md#72-kotlinbottools-first-and-now"
+        },
+        {
+          "id": "multiplatform-first",
+          "name": "The multiplatform plugin before any library moves",
+          "verdict": "declined",
+          "why": "It is the largest unit, the consumer floor belongs in the base settings before it, and the publishing plugin has not yet met Maven Central through a library.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "library-level-first",
+          "name": "The library level before the first move",
+          "verdict": "declined",
+          "why": "The first moves are the evidence for those conventions, and they unblock nothing: a library can carry its root block from the README.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "one-library-at-a-time",
+          "name": "KotlinBottools finished before the next library begins",
+          "verdict": "declined",
+          "why": "What it would still carry waits for `test-fixtures` and #17, and the second and third moves are evidence for both.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "Its six modules go onto the JVM library and publishing plugins, with `markers-core` for its marker.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "It keeps a smaller build of its own for what the framework does not cover yet: the test-fixtures skip, the root's API reference, its theme files, the values its modules repeat and its nested-build harness.",
+            "ref": "architecture.md#72-kotlinbottools-first-and-now",
+            "excerpt": {
+              "ref": "architecture.md#72-kotlinbottools-first-and-now",
+              "heading": "7.2 KotlinBottools: first, and now",
+              "paragraph": "Verdict. A candidate, and the first to move. Its issue exists: [KotlinBottools#89][kb89]. · Why first. All six modules are JVM modules. It builds on Gradle 9.7.1 and on the tools the framework carries, each at the framework's version or one step behind it (`settings.gradle.kts:6-8`, `build-logic/build.gradle.kts:17-20`). The framework's checks were ported from its own. And it has released nothing (`build-logic/src/main/kotlin/BotToolsBuild.kt:45`), so no consumer sees its move, the marker's new package included. · Needs first. Nothing from the framework. The organization's release process …",
+              "hash": "17af3e9abb17"
+            }
+          },
+          {
+            "text": "It follows #23, #63 and #37 in the order, so that this repository meets a fault of the release first.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A solid arrow reads \"has to land before\". A dotted arrow reads \"lands before, for what it shows or saves\". A dotted line with no arrow joins two units that are designed with each other in view. An arrow into the box of the moves holds for each move in it. MagicBot's first code is no unit: it is the event `application-conventions` lands before.",
+              "hash": "dc6aa8e717ff"
+            }
+          }
+        ],
+        "defense": "First because all its modules are JVM modules, its tools are at the framework's versions or one step behind, and no consumer sees its move.",
+        "steps": [],
+        "tests": [],
+        "leaves": [
+          "the test-fixtures skip, to #69",
+          "the root's API reference and the folded jars, to #17",
+          "its theme files, to #22",
+          "its repeated values, to #21"
+        ],
+        "risks": [
+          "It is the first build of several modules to resolve the framework from Maven Central.",
+          "Its skip of the test-fixtures variants is untried on top of the publishing plugin."
+        ],
+        "source": "architecture.md §10.1 unit 6",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as SpartanLaboratories/KotlinBottools#89; its run has not started. It starts once SpartanLaboratories/.github#36 has landed."
+      }
+    },
+    {
+      "id": "kotlin-consumer-floor",
+      "group": "Stage 3: the consumer contract",
+      "name": "The Kotlin a library promises its consumers",
+      "system": "base-plugin",
+      "where": "build-base settings and a published-output check",
+      "unit": {
+        "n": 8,
+        "slug": "kotlin-consumer-floor",
+        "title": "The Kotlin a library promises its consumers",
+        "issue": 68,
+        "blockedBy": [],
+        "versions": "a feature release of the framework",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-25"
+        },
+        "dates": {
+          "created": "2026-12-25",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "A library cannot state the Kotlin it promises those who compile against it. The language and API version have settings, but the standard library it publishes follows the Kotlin plugin, 2.5.0, which an older compiler cannot read.",
+        "evidence": [
+          "`README.md:197` — settings for the Kotlin language and API version, and none for the standard library",
+          "`architecture.md:190` — three builds hold such a floor by hand: the markers here, GeneralTools' branch and SpartanGraphics"
+        ],
+        "source": "architecture.md §2.5",
+        "link": "architecture.md#25-what-the-libraries-builds-hold-that-the-framework-does-not"
+      },
+      "options": [
+        {
+          "id": "floor-setting",
+          "name": "A setting for the floor, which the published standard library follows and a check holds",
+          "verdict": "accepted",
+          "source": "architecture.md §8",
+          "link": "architecture.md#8-extension-and-stability"
+        },
+        {
+          "id": "defaults-everywhere",
+          "name": "Every library at the framework's defaults, each consumer's compiler moved first",
+          "verdict": "declined",
+          "why": "A released library's move would drop consumers it serves today, and the three builds that hold a floor would have nothing to move onto.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "each-library-chooses",
+          "name": "Each library choosing at its move between its floor and the defaults",
+          "verdict": "declined",
+          "why": "A raised floor drops consumers, so it belongs in a major release, which the design already allows.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "A library states the Kotlin it promises its consumers: the standard library it publishes follows it, and a check holds it.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "Unset, a library publishes what it does today. The setting is Stable Core, the Kotlin counterpart of `javaFloor`.",
+            "ref": "architecture.md#8-extension-and-stability",
+            "excerpt": {
+              "ref": "architecture.md#8-extension-and-stability",
+              "heading": "8. Extension and stability",
+              "paragraph": "Every unit here adds to the framework's surface or leaves it alone. None changes a Stable Core name or default.",
+              "hash": "2af21c990e53"
+            }
+          },
+          {
+            "text": "It comes before the multiplatform plugin and before a released library moves, since both target plugins read it.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A solid arrow reads \"has to land before\". A dotted arrow reads \"lands before, for what it shows or saves\". A dotted line with no arrow joins two units that are designed with each other in view. An arrow into the box of the moves holds for each move in it. MagicBot's first code is no unit: it is the event `application-conventions` lands before.",
+              "hash": "dc6aa8e717ff"
+            }
+          }
+        ],
+        "defense": "One setting of the base plugin and one check, which four libraries' moves need.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [],
+        "source": "architecture.md §10.1 unit 7",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #68; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "test-fixtures",
+      "group": "Stage 3: the consumer contract",
+      "name": "Test fixtures of a published module",
+      "system": "publishing-plugin",
+      "where": "the publishing plugin and a published-output check",
+      "unit": {
+        "n": 9,
+        "slug": "test-fixtures",
+        "title": "Test fixtures of a published module",
+        "issue": 69,
+        "blockedBy": [],
+        "versions": "a feature release of the framework",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-25"
+        },
+        "dates": {
+          "created": "2026-12-25",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The framework says nothing about a published module's test fixtures. KotlinBottools keeps them out of its publication with a check of its own, and WebTools' `webtools-http` publishes them as a variant on purpose.",
+        "evidence": [
+          "KotlinBottools `build-logic/src/main/kotlin/bottools.published-library.gradle.kts:70` at `8224a77` — the skip of the fixtures' variants",
+          "WebTools `webtools-http/build.gradle.kts:73` at `7a580e4` — the fixtures published as two variants"
+        ],
+        "source": "architecture.md §2.5",
+        "link": "architecture.md#25-what-the-libraries-builds-hold-that-the-framework-does-not"
+      },
+      "options": [
+        {
+          "id": "both-ways",
+          "name": "Settings that keep the fixtures out with a check, or publish them as a variant on purpose",
+          "verdict": "accepted",
+          "source": "architecture.md §8",
+          "link": "architecture.md#8-extension-and-stability"
+        },
+        {
+          "id": "kept-out-only",
+          "name": "Test fixtures kept out only, with no way to publish them",
+          "verdict": "declined",
+          "why": "`webtools-http` publishes its fixtures and could then not leave its own conventions, and KotlinBottools#17 plans to publish its own.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "A published module's test fixtures are kept out of the publication with a check, or published as a variant on purpose.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "Keeping them out is Stable Core and publishing them Experimental; unset, fixtures are published as Gradle publishes them today.",
+            "ref": "architecture.md#8-extension-and-stability",
+            "excerpt": {
+              "ref": "architecture.md#8-extension-and-stability",
+              "heading": "8. Extension and stability",
+              "paragraph": "Every unit here adds to the framework's surface or leaves it alone. None changes a Stable Core name or default.",
+              "hash": "2af21c990e53"
+            }
+          },
+          {
+            "text": "It follows KotlinBottools#89 in the order, for what that move shows.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A solid arrow reads \"has to land before\". A dotted arrow reads \"lands before, for what it shows or saves\". A dotted line with no arrow joins two units that are designed with each other in view. An arrow into the box of the moves holds for each move in it. MagicBot's first code is no unit: it is the event `application-conventions` lands before.",
+              "hash": "dc6aa8e717ff"
+            }
+          }
+        ],
+        "defense": "One subject of the publishing plugin, designed once the first move has shown what a library still carries.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [],
+        "source": "architecture.md §10.1 unit 8",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #69; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "move-webtools-jvm",
+      "group": "Stage 4: the released JVM libraries",
+      "name": "WebTools: the JVM modules",
+      "system": "another-repository",
+      "where": "WebTools · webtools-udp, webtools-scraping, webtools-browser",
+      "unit": {
+        "n": 10,
+        "slug": "move-webtools-jvm",
+        "title": "Move the JVM modules onto the build framework",
+        "issue": "SpartanLaboratories/WebTools#128",
+        "blockedBy": [
+          68,
+          "SpartanLaboratories/.github#36"
+        ],
+        "versions": "WebTools' own: each module at its own version",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-25"
+        }
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "WebTools' three JVM modules build on conventions of WebTools' own. They have no explicit API mode, no API dump and no detekt, on Kotlin 2.2.0.",
+        "evidence": [
+          "WebTools `build-logic/src/main/kotlin/webtools.kotlin-jvm-library.gradle.kts:13` at `7a580e4` — explicit API mode is left off",
+          "WebTools `settings.gradle.kts:10` — Kotlin 2.2.0 for the whole build"
+        ],
+        "source": "architecture.md §7.3",
+        "link": "architecture.md#73-webtools-its-jvm-modules-second-its-multiplatform-modules-after-15"
+      },
+      "options": [
+        {
+          "id": "two-moves",
+          "name": "WebTools in two moves, its JVM modules first",
+          "verdict": "accepted",
+          "source": "architecture.md §7.3",
+          "link": "architecture.md#73-webtools-its-jvm-modules-second-its-multiplatform-modules-after-15"
+        },
+        {
+          "id": "webtools-whole",
+          "name": "WebTools whole, after the multiplatform plugin",
+          "verdict": "declined",
+          "why": "It leaves the organization's most released library on its own conventions through the longest stage, and puts off the first release through the publishing plugin.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "mygametools-second",
+          "name": "MyGameTools second, before WebTools",
+          "verdict": "declined",
+          "why": "It is the largest change to source, and it compiles against WebTools.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "`webtools-udp`, `webtools-scraping` and `webtools-browser` go onto the framework, and the whole build onto its Kotlin and Maven publish plugins.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "The multiplatform modules keep WebTools' conventions for now, which then hold the Kotlin floor themselves.",
+            "ref": "architecture.md#73-webtools-its-jvm-modules-second-its-multiplatform-modules-after-15",
+            "excerpt": {
+              "ref": "architecture.md#73-webtools-its-jvm-modules-second-its-multiplatform-modules-after-15",
+              "heading": "7.3 WebTools: its JVM modules second, its multiplatform modules after #15",
+              "paragraph": "Verdict. A candidate, in two moves: its JVM modules in stage 4, and its multiplatform modules after [#15][i15]. Neither has an issue.",
+              "hash": "ef8369868937"
+            }
+          },
+          {
+            "text": "It needs the consumer floor, #68: MyGameTools compiles against WebTools with Kotlin 2.2.0.",
+            "ref": "architecture.md#73-webtools-its-jvm-modules-second-its-multiplatform-modules-after-15",
+            "excerpt": {
+              "ref": "architecture.md#73-webtools-its-jvm-modules-second-its-multiplatform-modules-after-15",
+              "heading": "7.3 WebTools: its JVM modules second, its multiplatform modules after #15",
+              "paragraph": "Verdict. A candidate, in two moves: its JVM modules in stage 4, and its multiplatform modules after [#15][i15]. Neither has an issue.",
+              "hash": "ef8369868937"
+            }
+          }
+        ],
+        "defense": "The JVM half of one library, which waits for no multiplatform plugin.",
+        "steps": [],
+        "tests": [],
+        "leaves": [
+          "the multiplatform modules and the two compile checks, to WebTools#129"
+        ],
+        "risks": [
+          "A build has one Kotlin plugin, so the multiplatform modules compile with 2.5.0 from the same day.",
+          "It is likely the first library to release through the publishing plugin."
+        ],
+        "source": "architecture.md §10.1 unit 9",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as SpartanLaboratories/WebTools#128; its run has not started. It starts once #68 and SpartanLaboratories/.github#36 have landed."
+      }
+    },
+    {
+      "id": "move-mygametools",
+      "group": "Stage 4: the released JVM libraries",
+      "name": "MyGameTools onto the framework",
+      "system": "another-repository",
+      "where": "MyGameTools · four JVM modules",
+      "unit": {
+        "n": 11,
+        "slug": "move-mygametools",
+        "title": "Move the build onto the build framework",
+        "issue": "SpartanLabsGaming/MyGameTools#162",
+        "blockedBy": [
+          "SpartanLabsGaming/MyGameTools#127",
+          68,
+          "SpartanLaboratories/.github#36"
+        ],
+        "versions": "MyGameTools' own; a major release with the marker",
+        "reading": {
+          "unread": true
+        }
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "MyGameTools builds its four modules on conventions of its own. They have no API dump, no detekt and no Java floor: the toolchain, 23, is also the target.",
+        "evidence": [
+          "MyGameTools `build-logic/src/main/kotlin/gametools.kotlin-library.gradle.kts:12` at `2c3a718` — `jvmToolchain(23)` and no floor",
+          "MyGameTools `settings.gradle.kts:14` — Kotlin 2.2.0"
+        ],
+        "source": "architecture.md §7.4",
+        "link": "architecture.md#74-mygametools-third-all-jvm-the-largest-move"
+      },
+      "options": [
+        {
+          "id": "mygametools-third",
+          "name": "MyGameTools third, in one move, after WebTools' first",
+          "verdict": "accepted",
+          "source": "architecture.md §7.4",
+          "link": "architecture.md#74-mygametools-third-all-jvm-the-largest-move"
+        },
+        {
+          "id": "mygametools-second",
+          "name": "MyGameTools second",
+          "verdict": "declined",
+          "why": "It moves whole, with no mixed build, but it is the largest change to source and compiles against WebTools.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "Its four modules go onto the framework. The build's move changes no API.",
+            "ref": "architecture.md#74-mygametools-third-all-jvm-the-largest-move",
+            "excerpt": {
+              "ref": "architecture.md#74-mygametools-third-all-jvm-the-largest-move",
+              "heading": "7.4 MyGameTools: third; all JVM; the largest move",
+              "paragraph": "Verdict. A candidate, in one move. It has no issue. · Needs first. `kotlin-consumer-floor`, to keep the Kotlin its consumers need today, unless its move rides the major release that carries its marker and that release raises its floor to the framework's default. Nothing else from the framework. · What arrives. Kotlin 2.2.0 to 2.5.0 and Dokka 2.2.0 to 2.3.1 (`settings.gradle.kts:14-16`); explicit API mode over sources that have none; the first API dumps; detekt for the first time; a Java floor, where today the toolchain, 23, is also the target …",
+              "hash": "6eb4e7ab26b0"
+            }
+          },
+          {
+            "text": "Replacing its copy of the marker with `markers-core` belongs to its next major release: no compiler before 2.2.0 then reads `gametools`.",
+            "ref": "architecture.md#74-mygametools-third-all-jvm-the-largest-move",
+            "excerpt": {
+              "ref": "architecture.md#74-mygametools-third-all-jvm-the-largest-move",
+              "heading": "7.4 MyGameTools: third; all JVM; the largest move",
+              "paragraph": "Verdict. A candidate, in one move. It has no issue. · Needs first. `kotlin-consumer-floor`, to keep the Kotlin its consumers need today, unless its move rides the major release that carries its marker and that release raises its floor to the framework's default. Nothing else from the framework. · What arrives. Kotlin 2.2.0 to 2.5.0 and Dokka 2.2.0 to 2.3.1 (`settings.gradle.kts:14-16`); explicit API mode over sources that have none; the first API dumps; detekt for the first time; a Java floor, where today the toolchain, 23, is also the target …",
+              "hash": "6eb4e7ab26b0"
+            }
+          },
+          {
+            "text": "It needs the consumer floor, #68, unless the move rides that major release and the release raises the floor to the framework's default.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "MyGameTools#127 lands first: an unresolved KDoc link fails the framework's API reference.",
+            "ref": "architecture.md#74-mygametools-third-all-jvm-the-largest-move",
+            "excerpt": {
+              "ref": "architecture.md#74-mygametools-third-all-jvm-the-largest-move",
+              "heading": "7.4 MyGameTools: third; all JVM; the largest move",
+              "paragraph": "Verdict. A candidate, in one move. It has no issue. · Needs first. `kotlin-consumer-floor`, to keep the Kotlin its consumers need today, unless its move rides the major release that carries its marker and that release raises its floor to the framework's default. Nothing else from the framework. · What arrives. Kotlin 2.2.0 to 2.5.0 and Dokka 2.2.0 to 2.3.1 (`settings.gradle.kts:14-16`); explicit API mode over sources that have none; the first API dumps; detekt for the first time; a Java floor, where today the toolchain, 23, is also the target …",
+              "hash": "6eb4e7ab26b0"
+            }
+          }
+        ],
+        "defense": "One library, whole; all its modules are JVM modules.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [
+          "It has the most edits to source of any move.",
+          "Its two consumers' compilers lag behind what it is next compiled at."
+        ],
+        "source": "architecture.md §10.1 unit 10",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as SpartanLabsGaming/MyGameTools#162; its run has not started. It starts once SpartanLabsGaming/MyGameTools#127, #68 and SpartanLaboratories/.github#36 have landed."
+      }
+    },
+    {
+      "id": "gradle-version",
+      "group": "Stage 5: multiplatform",
+      "name": "The Gradle the framework is tested on",
+      "system": "repository-build",
+      "where": "the wrapper, and the README's statement",
+      "unit": {
+        "n": 12,
+        "slug": "gradle-version",
+        "title": "The Gradle the framework is built and tested on",
+        "issue": 70,
+        "blockedBy": [],
+        "versions": "not stated in the roadmap",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-25"
+        },
+        "dates": {
+          "created": "2026-12-25",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The framework is built and tested on Gradle 9.7.1 alone. SpartanGraphics' wrapper is 9.9.4, past that and past the range the Kotlin plugin 2.5.0 documents.",
+        "evidence": [
+          "`gradle/wrapper/gradle-wrapper.properties:4` — Gradle 9.7.1",
+          "SpartanGraphics `gradle/wrapper/gradle-wrapper.properties:4` at `54c1f62` — Gradle 9.9.4"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-framework-at-100"
+      },
+      "options": [
+        {
+          "id": "one-gradle-forward",
+          "name": "One Gradle, moved forward on purpose",
+          "verdict": "accepted",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        },
+        {
+          "id": "tested-range",
+          "name": "A tested range of Gradle versions",
+          "verdict": "declined",
+          "why": "The nested-build tests would run on the oldest and the newest supported Gradle, which doubles the builds whose requests Maven Central already throttles.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "The one Gradle the framework is built and tested on moves to SpartanGraphics' or past it, and the README names it as the version of a library's wrapper.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "It says whether it moves with the Kotlin plugin's next move or outside that plugin's documented range.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A solid arrow reads \"has to land before\". A dotted arrow reads \"lands before, for what it shows or saves\". A dotted line with no arrow joins two units that are designed with each other in view. An arrow into the box of the moves holds for each move in it. MagicBot's first code is no unit: it is the event `application-conventions` lands before.",
+              "hash": "dc6aa8e717ff"
+            }
+          }
+        ],
+        "defense": "One version of this build, which SpartanGraphics' move needs.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [
+          "A newer Gradle is recorded to bring this build two faults, one from 9.8.0 and one at Gradle 10.",
+          "Each library that has already moved is on an older Gradle than the framework tests, until its wrapper follows."
+        ],
+        "source": "architecture.md §10.1 unit 11",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #70; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "multiplatform-library-plugin",
+      "group": "Stage 5: multiplatform",
+      "name": "The multiplatform library plugin",
+      "system": "base-plugin",
+      "where": "a new plugin module, the publishing plugin and the target seam",
+      "unit": {
+        "n": 13,
+        "slug": "multiplatform-library-plugin",
+        "title": "The multiplatform library plugin",
+        "issue": 15,
+        "blockedBy": [],
+        "versions": "a feature release of the framework",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-07"
+        },
+        "dates": {
+          "created": "2026-12-07",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The framework builds Kotlin/JVM modules only. The publishing plugin refuses a Kotlin Multiplatform module, so WebTools, GeneralTools and SpartanGraphics each keep multiplatform conventions of their own.",
+        "evidence": [
+          "`build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/SupportedModule.kt:13` — a multiplatform module is one of the kinds the plugin refuses",
+          "`architecture.md:193` — three libraries and the markers here each hold conventions for one"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-framework-at-100"
+      },
+      "options": [
+        {
+          "id": "after-the-jvm-moves",
+          "name": "The plugin after the floor and the JVM moves, with the publication and the seam in one unit",
+          "verdict": "accepted",
+          "source": "architecture.md §6",
+          "link": "architecture.md#6-interactions"
+        },
+        {
+          "id": "before-any-move",
+          "name": "The multiplatform plugin before any library moves",
+          "verdict": "declined",
+          "why": "It is the largest unit, the floor belongs in the base settings before it, and the publishing plugin has not yet met Maven Central through a library.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "seam-stable-core",
+          "name": "The target seam in Stable Core",
+          "verdict": "declined",
+          "why": "Stable Core is what a library exists to provide, which for the framework is what a library reaches; a seam for another target plugin is a need beside that.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "check-stays-webtools",
+          "name": "The compile check of shared code kept as WebTools' own",
+          "verdict": "declined",
+          "why": "WebTools would keep a `build-logic` for one convention, which rests on a Kotlin behaviour that is announced to change.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "It adds the plugin, the publishing plugin's multiplatform module kind and the compile check of shared code.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "The base plugin's target seam leaves the Experimental tier for Supported Extension, with `build-base` on a released `markers-core`.",
+            "ref": "architecture.md#8-extension-and-stability",
+            "excerpt": {
+              "ref": "architecture.md#8-extension-and-stability",
+              "heading": "8. Extension and stability",
+              "paragraph": "Every unit here adds to the framework's surface or leaves it alone. None changes a Stable Core name or default.",
+              "hash": "2af21c990e53"
+            }
+          },
+          {
+            "text": "Its design says which ABI tool a multiplatform module gets, so that #19 does not change the same dumps a second time.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A solid arrow reads \"has to land before\". A dotted arrow reads \"lands before, for what it shows or saves\". A dotted line with no arrow joins two units that are designed with each other in view. An arrow into the box of the moves holds for each move in it. MagicBot's first code is no unit: it is the event `application-conventions` lands before.",
+              "hash": "dc6aa8e717ff"
+            }
+          },
+          {
+            "text": "It follows #68 in the order, which it is designed with in place.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A solid arrow reads \"has to land before\". A dotted arrow reads \"lands before, for what it shows or saves\". A dotted line with no arrow joins two units that are designed with each other in view. An arrow into the box of the moves holds for each move in it. MagicBot's first code is no unit: it is the event `application-conventions` lands before.",
+              "hash": "dc6aa8e717ff"
+            }
+          }
+        ],
+        "defense": "Three things that cannot land apart: the plugin, the publication of its kind of module and the seam's graduation. It frees three libraries.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [
+          "From this unit on, `build-base` depends on a released `markers-core`: each version line builds on a release of the other."
+        ],
+        "source": "architecture.md §10.1 unit 12",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #15; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "markers-web-targets",
+      "group": "Stage 5: multiplatform",
+      "name": "The markers for JavaScript and Wasm",
+      "system": "markers",
+      "where": "markers-core, on the markers' version line",
+      "unit": {
+        "n": 14,
+        "slug": "markers-web-targets",
+        "title": "JavaScript and Wasm targets for the markers",
+        "issue": 20,
+        "blockedBy": [],
+        "versions": "a feature release of the markers line alone",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-07"
+        },
+        "dates": {
+          "created": "2026-12-07",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "`markers-core` has one target, the JVM. GeneralTools uses its own copy of the marker in shared code, which a JVM-only module cannot replace.",
+        "evidence": [
+          "`build-logic/src/main/kotlin/buildframework.multiplatform-library.gradle.kts:12` — the convention's one target is `jvm()`"
+        ],
+        "source": "architecture.md §2.2",
+        "link": "architecture.md#22-the-open-issues-of-this-repository"
+      },
+      "options": [
+        {
+          "id": "web-targets",
+          "name": "JavaScript and Wasm targets of `markers-core`",
+          "verdict": "accepted",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        },
+        {
+          "id": "kotlin-2-1-readable",
+          "name": "The markers readable by a Kotlin 2.1 compiler",
+          "verdict": "declined",
+          "why": "They would be compiled at language version 2.2, which Kotlin 2.5.0 deprecates, and the one such consumer moves its compiler in any case.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "`markers-core` gains JavaScript and Wasm targets.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "The markers line's two floors stay, and the new artifacts state the Kotlin their consumers need: 2.5 or later.",
+            "ref": "architecture.md#8-extension-and-stability",
+            "excerpt": {
+              "ref": "architecture.md#8-extension-and-stability",
+              "heading": "8. Extension and stability",
+              "paragraph": "Every unit here adds to the framework's surface or leaves it alone. None changes a Stable Core name or default.",
+              "hash": "2af21c990e53"
+            }
+          },
+          {
+            "text": "It follows #57 in the order, which keeps a release of one line from carrying the other, and is built side by side with #15.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          }
+        ],
+        "defense": "One module, on its own version line.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [],
+        "source": "architecture.md §10.1 unit 13",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #20; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "move-generaltools",
+      "group": "Stage 5: multiplatform",
+      "name": "GeneralTools 3.0.0 onto the framework",
+      "system": "another-repository",
+      "where": "GeneralTools · the multiplatform build of 3.0.0",
+      "unit": {
+        "n": 15,
+        "slug": "move-generaltools",
+        "title": "Move the build of 3.0.0 onto the build framework",
+        "issue": "SpartanLaboratories/GeneralTools#41",
+        "blockedBy": [
+          20,
+          15,
+          68,
+          "SpartanLaboratories/.github#36"
+        ],
+        "versions": "GeneralTools' own: its `3.0.0`, a major release",
+        "reading": {
+          "unread": true
+        }
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "GeneralTools' `3.0.0` is a multiplatform build on conventions of its own, written before the framework's release. It holds its own Kotlin floor and its own copy of the marker.",
+        "evidence": [
+          "GeneralTools `gradle/libs.versions.toml:17` at `56d93e9` — `kotlin-floor = \"2.2.0\"`, held by hand",
+          "GeneralTools `build-logic/src/main/kotlin/generaltools.kotlin-multiplatform-library.gradle.kts:69` — the Kotlin plugin's own ABI validation"
+        ],
+        "source": "architecture.md §7.5",
+        "link": "architecture.md#75-generaltools-with-its-300-after-15-and-20"
+      },
+      "options": [
+        {
+          "id": "with-3-0-0",
+          "name": "The move with `3.0.0`, after the multiplatform plugin and the markers' web targets",
+          "verdict": "accepted",
+          "source": "architecture.md §7.5",
+          "link": "architecture.md#75-generaltools-with-its-300-after-15-and-20"
+        },
+        {
+          "id": "master-first",
+          "name": "GeneralTools' `master` first",
+          "verdict": "declined",
+          "why": "It spends the edits for explicit API mode and detekt on sources the branch for `3.0.0` moves.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "release-first",
+          "name": "`3.0.0` on its own conventions first",
+          "verdict": "declined",
+          "why": "It builds by hand what #15 gives every multiplatform library.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "The multiplatform build of `3.0.0` goes onto the framework, its marker replaced; `master` does not move.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "With `markers-core` in its API, `3.0.0` is read by no compiler before 2.2.0, which a major release can carry.",
+            "ref": "architecture.md#75-generaltools-with-its-300-after-15-and-20",
+            "excerpt": {
+              "ref": "architecture.md#75-generaltools-with-its-300-after-15-and-20",
+              "heading": "7.5 GeneralTools: with its 3.0.0, after #15 and #20",
+              "paragraph": "Verdict. A candidate, in one move: the multiplatform build of `3.0.0`, which is then the first release through the multiplatform plugin. `master` does not move. It has no issue. · State. `master` is one JVM module on one script, published as 2.2.0 (`build.gradle.kts:8-10`, `:32`). The branch for `3.0.0` ([GeneralTools#7][gt7]) is a multiplatform module with conventions of its own, written before the framework's release. · Needs first, for the multiplatform build. [#15][i15]. [#20][i20], to replace its copy of the marker, which stands in shared code …",
+              "hash": "4e8826b2c99e"
+            }
+          }
+        ],
+        "defense": "One library, in the one build that lives on.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [
+          "Its `3.0.0` waits for #15 and #20."
+        ],
+        "source": "architecture.md §10.1 unit 14",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as SpartanLaboratories/GeneralTools#41; its run has not started. It starts once #20, #15, #68 and SpartanLaboratories/.github#36 have landed."
+      }
+    },
+    {
+      "id": "move-spartangraphics",
+      "group": "Stage 5: multiplatform",
+      "name": "SpartanGraphics onto the framework",
+      "system": "another-repository",
+      "where": "SpartanGraphics · graphics-core and graphics-desktop",
+      "unit": {
+        "n": 16,
+        "slug": "move-spartangraphics",
+        "title": "Move the build onto the build framework",
+        "issue": "SpartanLaboratories/SpartanGraphics#20",
+        "blockedBy": [
+          15,
+          70,
+          68,
+          "SpartanLaboratories/.github#36"
+        ],
+        "versions": "SpartanGraphics' own: `0.1.0-SNAPSHOT` today, nothing released",
+        "reading": {
+          "unread": true
+        }
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "SpartanGraphics builds on conventions of its own, a multiplatform one among them, on a Gradle past the one the framework is tested on.",
+        "evidence": [
+          "SpartanGraphics `build-logic/src/main/kotlin/spartangraphics.jvm-library.gradle.kts:24` at `54c1f62` — its own ABI check, floor and toolchain",
+          "SpartanGraphics `gradle/wrapper/gradle-wrapper.properties:4` — Gradle 9.9.4"
+        ],
+        "source": "architecture.md §7.6",
+        "link": "architecture.md#76-spartangraphics-whole-after-15"
+      },
+      "options": [
+        {
+          "id": "whole-before-release",
+          "name": "The whole build in one move, before its first release",
+          "verdict": "accepted",
+          "source": "architecture.md §7.6",
+          "link": "architecture.md#76-spartangraphics-whole-after-15"
+        },
+        {
+          "id": "desktop-alone",
+          "name": "`graphics-desktop` alone, now",
+          "verdict": "declined",
+          "why": "It takes the BOM, the floor and the ABI check from the same conventions as `graphics-core`, and would change its ABI tool twice.",
+          "source": "architecture.md §7.6",
+          "link": "architecture.md#76-spartangraphics-whole-after-15"
+        },
+        {
+          "id": "platform-kind-now",
+          "name": "The platform (BOM) kind in the publishing plugin now",
+          "verdict": "declined",
+          "why": "One library has one, and a convention drawn from one case is drawn again when the second arrives.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "The whole build goes onto the framework before its first release, SpartanGraphics#9.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "`graphics-bom`, its coverage check and a publishing convention for that module stay its own, until a second library has a platform module.",
+            "ref": "architecture.md#76-spartangraphics-whole-after-15",
+            "excerpt": {
+              "ref": "architecture.md#76-spartangraphics-whole-after-15",
+              "heading": "7.6 SpartanGraphics: whole, after #15",
+              "paragraph": "Verdict. A candidate, in one move of the whole build. It has no issue. · State. Its `build-logic` is on `main`: SpartanGraphics#3, which built it, closed on 2026-12-23. It is unreleased, at `0.1.0-SNAPSHOT` (`gradle.properties`), and its first release is [SpartanGraphics#9][sg9]. · Needs first. [#15][i15], for `graphics-core`. `gradle-version`: its wrapper is 9.9.4, past the Gradle the framework is tested on and past the range the Kotlin plugin 2.5.0 documents. `kotlin-consumer-floor`. [#20][i20] once it marks a seam in shared code. · Why not `graphics-desktop` alone, now. It depends on …",
+              "hash": "03a032d43127"
+            }
+          }
+        ],
+        "defense": "One library, whole, while nothing of it is published.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [
+          "Its floor is 2.2, which Kotlin 2.5.0 deprecates."
+        ],
+        "source": "architecture.md §10.1 unit 15",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as SpartanLaboratories/SpartanGraphics#20; its run has not started. It starts once #15, #70, #68 and SpartanLaboratories/.github#36 have landed."
+      }
+    },
+    {
+      "id": "move-webtools-multiplatform",
+      "group": "Stage 5: multiplatform",
+      "name": "WebTools: the multiplatform modules",
+      "system": "another-repository",
+      "where": "WebTools · webtools-http, webtools-feeds and two compile checks",
+      "unit": {
+        "n": 17,
+        "slug": "move-webtools-multiplatform",
+        "title": "Move the multiplatform modules onto the build framework",
+        "issue": "SpartanLaboratories/WebTools#129",
+        "blockedBy": [
+          15,
+          "SpartanLaboratories/WebTools#128",
+          69,
+          "SpartanLaboratories/.github#36"
+        ],
+        "versions": "WebTools' own: each module at its own version",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-25"
+        }
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "`webtools-http`, `webtools-feeds` and the two compile checks build on WebTools' multiplatform conventions, which nothing in the framework replaces before #15.",
+        "evidence": [
+          "WebTools `build-logic/src/main/kotlin/webtools.kotlin-common-check.gradle.kts:1` at `7a580e4` — the compile check's convention",
+          "WebTools `webtools-http/build.gradle.kts:73` — the published test support the move has to keep"
+        ],
+        "source": "architecture.md §7.3",
+        "link": "architecture.md#73-webtools-its-jvm-modules-second-its-multiplatform-modules-after-15"
+      },
+      "options": [
+        {
+          "id": "after-the-plugin",
+          "name": "The second move, after the multiplatform plugin and the published test fixtures",
+          "verdict": "accepted",
+          "source": "architecture.md §7.3",
+          "link": "architecture.md#73-webtools-its-jvm-modules-second-its-multiplatform-modules-after-15"
+        },
+        {
+          "id": "one-move",
+          "name": "One move of the whole of WebTools",
+          "verdict": "declined",
+          "why": "It wins only if the split of its multiplatform modules, WebTools#107, lands before stage 4.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "`webtools-http`, `webtools-feeds` and the two compile checks go onto the framework, and WebTools' own conventions go.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "A split made on the framework's plugin, WebTools#107, shapes the modules once.",
+            "ref": "architecture.md#73-webtools-its-jvm-modules-second-its-multiplatform-modules-after-15",
+            "excerpt": {
+              "ref": "architecture.md#73-webtools-its-jvm-modules-second-its-multiplatform-modules-after-15",
+              "heading": "7.3 WebTools: its JVM modules second, its multiplatform modules after #15",
+              "paragraph": "Verdict. A candidate, in two moves: its JVM modules in stage 4, and its multiplatform modules after [#15][i15]. Neither has an issue.",
+              "hash": "ef8369868937"
+            }
+          }
+        ],
+        "defense": "The other half of one library; it ends the two sets of conventions in one build.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [
+          "Released modules change their build under a published API, and their dumps change tool."
+        ],
+        "source": "architecture.md §10.1 unit 16",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as SpartanLaboratories/WebTools#129; its run has not started. It starts once #15, SpartanLaboratories/WebTools#128, #69 and SpartanLaboratories/.github#36 have landed."
+      }
+    },
+    {
+      "id": "organization-theme",
+      "group": "Stage 6: the library level",
+      "name": "The organization's Dokka theme",
+      "system": "publishing-plugin",
+      "where": "the publishing plugin's API reference",
+      "unit": {
+        "n": 18,
+        "slug": "organization-theme",
+        "title": "The organization's Dokka theme shipped with the framework",
+        "issue": 22,
+        "blockedBy": [],
+        "versions": "a feature release of the framework",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-07"
+        },
+        "dates": {
+          "created": "2026-12-07",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "Each library keeps its own copy of the organization's Dokka theme. The framework reads the files from the library's folders and ships none.",
+        "evidence": [
+          "`README.md:342` — the style sheets and the assets default to the files in the library's own folders"
+        ],
+        "source": "architecture.md §2.2",
+        "link": "architecture.md#22-the-open-issues-of-this-repository"
+      },
+      "options": [
+        {
+          "id": "shipped-on-request",
+          "name": "The theme shipped, for a library to ask for",
+          "verdict": "accepted",
+          "source": "architecture.md §8",
+          "link": "architecture.md#8-extension-and-stability"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "The framework ships the organization's Dokka theme for a library to ask for.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "A library's own files still win; as a default it would be a changed default, and waits for a major release.",
+            "ref": "architecture.md#8-extension-and-stability",
+            "excerpt": {
+              "ref": "architecture.md#8-extension-and-stability",
+              "heading": "8. Extension and stability",
+              "paragraph": "Every unit here adds to the framework's surface or leaves it alone. None changes a Stable Core name or default.",
+              "hash": "2af21c990e53"
+            }
+          },
+          {
+            "text": "Only #17 and #18 wait for it in the order, so it may land long before its stage.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          }
+        ],
+        "defense": "One addition to the publishing plugin's settings.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [],
+        "source": "architecture.md §10.1 unit 17",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #22; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "shared-values",
+      "group": "Stage 6: the library level",
+      "name": "Values a library's modules share",
+      "system": "base-plugin",
+      "where": "the settings of the three plugins",
+      "unit": {
+        "n": 19,
+        "slug": "shared-values",
+        "title": "Values shared by a library's modules",
+        "issue": 21,
+        "blockedBy": [],
+        "versions": "a feature release of the framework",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-07"
+        },
+        "dates": {
+          "created": "2026-12-07",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "A value every module of a library repeats is written in each module's script. Each module has its own `spartanBuild`, and isolated projects forbid reading another project's.",
+        "evidence": [
+          "`README.md:302` — a convention of the library's own, in its build logic, is the one way to state a shared value"
+        ],
+        "source": "architecture.md §2.2",
+        "link": "architecture.md#22-the-open-issues-of-this-repository"
+      },
+      "options": [
+        {
+          "id": "state-once",
+          "name": "Values stated once for all of a library's modules",
+          "verdict": "accepted",
+          "source": "architecture.md §8",
+          "link": "architecture.md#8-extension-and-stability"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "Values are stated once for all of a library's modules, open by parameter and added without a break.",
+            "ref": "architecture.md#8-extension-and-stability",
+            "excerpt": {
+              "ref": "architecture.md#8-extension-and-stability",
+              "heading": "8. Extension and stability",
+              "paragraph": "Every unit here adds to the framework's surface or leaves it alone. None changes a Stable Core name or default.",
+              "hash": "2af21c990e53"
+            }
+          },
+          {
+            "text": "It follows KotlinBottools#89 in the order: what that library still repeats is the list it has to cover.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A solid arrow reads \"has to land before\". A dotted arrow reads \"lands before, for what it shows or saves\". A dotted line with no arrow joins two units that are designed with each other in view. An arrow into the box of the moves holds for each move in it. MagicBot's first code is no unit: it is the event `application-conventions` lands before.",
+              "hash": "dc6aa8e717ff"
+            }
+          }
+        ],
+        "defense": "One addition to the settings; only #17 and #18 wait for it in the order.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [],
+        "source": "architecture.md §10.1 unit 18",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #21; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "root-conventions",
+      "group": "Stage 6: the library level",
+      "name": "The root of a multi-module library",
+      "system": "spartanlabsbuildframework",
+      "where": "new conventions for a library's root project",
+      "unit": {
+        "n": 20,
+        "slug": "root-conventions",
+        "title": "The root of a multi-module library",
+        "issue": 17,
+        "blockedBy": [],
+        "versions": "a feature release of the framework",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-07"
+        },
+        "dates": {
+          "created": "2026-12-07",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "Each library writes its root by hand. The three plugins configure a module and leave the API reference over the modules, its theme, the `apply false` lines and an umbrella module's folded jars to the library.",
+        "evidence": [
+          "`README.md:82` — the root script the README gives a library to copy",
+          "KotlinBottools `build.gradle.kts:45` at `8224a77` — its own `verifyDocsAggregate`"
+        ],
+        "source": "architecture.md §2.2",
+        "link": "architecture.md#22-the-open-issues-of-this-repository"
+      },
+      "options": [
+        {
+          "id": "one-design-two-landings",
+          "name": "One design with the settings plugin, #18, in two landings",
+          "verdict": "accepted",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        },
+        {
+          "id": "before-the-first-move",
+          "name": "The library level before the first move",
+          "verdict": "declined",
+          "why": "The first moves are the evidence for those conventions, which have to fit at least two different roots, and they unblock nothing.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "One design covers what a library writes outside its modules: these root conventions and the settings plugin, #18, in two landings.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "It follows KotlinBottools#89, #15, #22 and #21 in the order, so that it covers every plugin the framework has.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A solid arrow reads \"has to land before\". A dotted arrow reads \"lands before, for what it shows or saves\". A dotted line with no arrow joins two units that are designed with each other in view. An arrow into the box of the moves holds for each move in it. MagicBot's first code is no unit: it is the event `application-conventions` lands before.",
+              "hash": "dc6aa8e717ff"
+            }
+          }
+        ],
+        "defense": "With #18, one design: both name the `apply false` lines, and the toolchain resolver only a library's settings can apply.",
+        "steps": [],
+        "tests": [],
+        "leaves": [
+          "each moved library's own root, an issue in each once this has landed"
+        ],
+        "risks": [],
+        "source": "architecture.md §10.1 unit 19",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #17; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "settings-plugin",
+      "group": "Stage 6: the library level",
+      "name": "A settings plugin",
+      "system": "spartanlabsbuildframework",
+      "where": "a new settings plugin",
+      "unit": {
+        "n": 21,
+        "slug": "settings-plugin",
+        "title": "A settings plugin",
+        "issue": 18,
+        "blockedBy": [],
+        "versions": "a feature release of the framework",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-07"
+        },
+        "dates": {
+          "created": "2026-12-07",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The framework has no settings plugin. A library writes the catalog block of its settings and the `apply false` lines of its root by hand, from the README.",
+        "evidence": [
+          "`README.md:82` — the root script with its `apply false` lines",
+          "`architecture.md:83` — the settings block is still written by hand"
+        ],
+        "source": "architecture.md §2.2",
+        "link": "architecture.md#22-the-open-issues-of-this-repository"
+      },
+      "options": [
+        {
+          "id": "one-design-with-the-root",
+          "name": "One design with the root conventions, #17, in two landings",
+          "verdict": "accepted",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "The settings plugin saves a library the catalog block and the `apply false` lines, in one design with #17.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "Its design settles #16: that issue closes if the settings plugin gives a library every plugin from one line.",
+            "ref": "architecture.md#103-what-waits-and-for-what",
+            "excerpt": {
+              "ref": "architecture.md#103-what-waits-and-for-what",
+              "heading": "10.3 What waits, and for what",
+              "paragraph": "Three recorded gaps have no issue and no unit here, since no move needs them: the workflows' action pins, which a later change to the Dependabot file of unit 2 can take over (`5-ci/consequences.md:137-139`); a CI job on Windows (`5-ci/consequences.md:142`); and the repository settings that are set by hand.",
+              "hash": "fa97b9e503e4"
+            }
+          }
+        ],
+        "defense": "With #17, one design of what a library states once for all its modules.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [],
+        "source": "architecture.md §10.1 unit 19",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #18; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "application-conventions",
+      "group": "Beside the stages",
+      "name": "Conventions for a JVM application",
+      "system": "base-plugin",
+      "where": "a new plugin module beside build-jvm-library",
+      "unit": {
+        "n": 22,
+        "slug": "application-conventions",
+        "title": "Conventions for a JVM application",
+        "issue": 67,
+        "blockedBy": [],
+        "versions": "a feature release of the framework",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-25"
+        },
+        "dates": {
+          "created": "2026-12-25",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The framework builds no application. MyGameServer and MyGameClient each write their build by hand, and MagicBot's first code would write conventions of its own.",
+        "evidence": [
+          "MyGameServer `build.gradle.kts:4` at `ac3135e` — an `application` with no conventions",
+          "`architecture.md:198` — nothing in the framework covers an application's build"
+        ],
+        "source": "architecture.md §7.7",
+        "link": "architecture.md#77-the-applications"
+      },
+      "options": [
+        {
+          "id": "application-plugin",
+          "name": "A plugin for a JVM application on the base plugin's target seam",
+          "verdict": "accepted",
+          "source": "architecture.md §7.7",
+          "link": "architecture.md#77-the-applications"
+        },
+        {
+          "id": "none-or-base-alone",
+          "name": "No conventions for an application, or `build-base` beside an application's own Kotlin plugin",
+          "verdict": "declined",
+          "why": "The first leaves MagicBot to write its own and move later; the second gives an application the toolchain and detekt and no test sets.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "It adds a plugin for a JVM application: the base plugin, Kotlin/JVM, the test sets and the Java floor, without explicit API mode or the API dump.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "It lands after #46 and before MagicBot's first code, MagicBot#2, and has no other place in the order.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A solid arrow reads \"has to land before\". A dotted arrow reads \"lands before, for what it shows or saves\". A dotted line with no arrow joins two units that are designed with each other in view. An arrow into the box of the moves holds for each move in it. MagicBot's first code is no unit: it is the event `application-conventions` lands before.",
+              "hash": "dc6aa8e717ff"
+            }
+          },
+          {
+            "text": "The target seam's shape is settled with #15 in view, whichever of the two lands first.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A solid arrow reads \"has to land before\". A dotted arrow reads \"lands before, for what it shows or saves\". A dotted line with no arrow joins two units that are designed with each other in view. An arrow into the box of the moves holds for each move in it. MagicBot's first code is no unit: it is the event `application-conventions` lands before.",
+              "hash": "dc6aa8e717ff"
+            }
+          }
+        ],
+        "defense": "One plugin module, bound by an event outside the stages.",
+        "steps": [],
+        "tests": [],
+        "leaves": [
+          "an application's publication",
+          "the moves of MyGameServer, MyGameClient and OrganizationPage's server, an issue in each once this has landed"
+        ],
+        "risks": [],
+        "source": "architecture.md §10.1 `application-conventions`",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #67; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "harness-invalid-path",
+      "group": "Beside the stages",
+      "name": "Harness: a directory that is not a path",
+      "system": "test-harness",
+      "where": "ProjectWorkspace.create and BuildLogicSource.copyInto",
+      "unit": {
+        "n": 23,
+        "slug": "harness-invalid-path",
+        "title": "test-harness: a directory value that is not a path throws instead of giving a failed Result",
+        "issue": 26,
+        "blockedBy": [],
+        "versions": "no version of the framework moves",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-13"
+        },
+        "dates": {
+          "created": "2026-12-13",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "bug",
+        "summary": "Two functions of the harness throw where they promise a failed result. A directory value the file system refuses as a path raises an exception instead.",
+        "evidence": [
+          "`test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/ProjectWorkspace.kt:155` — `Path.of` is called outside the result chain",
+          "`test-harness/src/test/kotlin/com/spartanlabs/testing/support/buildlogic/BuildLogicSource.kt:66` — the same"
+        ],
+        "source": "architecture.md §2.2",
+        "link": "architecture.md#22-the-open-issues-of-this-repository"
+      },
+      "options": [
+        {
+          "id": "failure-returned",
+          "name": "The harness returns the failure it promises",
+          "verdict": "accepted",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "The harness's workspace returns the failures it promises, in one unit of the order with #27.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          }
+        ],
+        "defense": "A bug fix to the unpublished harness, at any time.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [],
+        "source": "architecture.md §10.1 `harness-workspace-failures`",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #26; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "harness-close-error",
+      "group": "Beside the stages",
+      "name": "Harness: an Error hidden by close()",
+      "system": "test-harness",
+      "where": "ProjectWorkspace.close",
+      "unit": {
+        "n": 24,
+        "slug": "harness-close-error",
+        "title": "test-harness: ProjectWorkspace.close() hides an Error raised while it deletes",
+        "issue": 27,
+        "blockedBy": [],
+        "versions": "no version of the framework moves",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-13"
+        },
+        "dates": {
+          "created": "2026-12-13",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "bug",
+        "summary": "`ProjectWorkspace.close()` hides an `Error` raised while it deletes. It catches every `Throwable`, so an out-of-memory error reads as a file that could not be deleted.",
+        "evidence": [
+          "`test-harness/src/main/kotlin/com/spartanlabs/testing/support/build/ProjectWorkspace.kt:81` — `runCatching` around the deletion"
+        ],
+        "source": "architecture.md §2.2",
+        "link": "architecture.md#22-the-open-issues-of-this-repository"
+      },
+      "options": [
+        {
+          "id": "error-let-through",
+          "name": "An `Error` reaches the caller",
+          "verdict": "accepted",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "The harness's workspace lets an `Error` through, in one unit of the order with #26.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          }
+        ],
+        "defense": "A bug fix to the unpublished harness, at any time.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [],
+        "source": "architecture.md §10.1 `harness-workspace-failures`",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #27; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "in-memory-helper-tests",
+      "group": "Beside the stages",
+      "name": "The in-memory project helper's tests",
+      "system": "test-harness",
+      "where": "test-harness, with its tests now in build-base",
+      "unit": {
+        "n": 25,
+        "slug": "in-memory-helper-tests",
+        "title": "test-harness's in-memory project helper is tested in build-base, because the harness's test JVMs bind logback",
+        "issue": 38,
+        "blockedBy": [],
+        "versions": "no version of the framework moves",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-15"
+        },
+        "dates": {
+          "created": "2026-12-15",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "The in-memory project helper is tested in another module. The harness's own test JVMs bind logback, and Gradle's in-memory project cannot run there.",
+        "evidence": [
+          "`test-harness/build.gradle.kts:66` — logback on the harness's test classpath",
+          "`build-base/src/test/kotlin/com/spartanlabs/testing/gating/build/InMemoryProjectsGatingTest.kt` — the helper's test, outside its module"
+        ],
+        "source": "architecture.md §2.2",
+        "link": "architecture.md#22-the-open-issues-of-this-repository"
+      },
+      "options": [
+        {
+          "id": "tested-in-its-module",
+          "name": "The helper tested in its own module",
+          "verdict": "accepted",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "The in-memory project helper is tested in its own module, in one unit of the order with #35.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "It follows #23 in the order, which changes what builds the harness; if the released plugin cannot leave logback out, it names a setting the framework lacks.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A solid arrow reads \"has to land before\". A dotted arrow reads \"lands before, for what it shows or saves\". A dotted line with no arrow joins two units that are designed with each other in view. An arrow into the box of the moves holds for each move in it. MagicBot's first code is no unit: it is the event `application-conventions` lands before.",
+              "hash": "dc6aa8e717ff"
+            }
+          }
+        ],
+        "defense": "Tests only, on the in-memory project.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [],
+        "source": "architecture.md §10.1 `in-memory-plugin-tests`",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #38; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "behaviour-smoke-tests",
+      "group": "Beside the stages",
+      "name": "A smoke test of behaviour in the gating sets",
+      "system": "base-plugin",
+      "where": "build-base and build-jvm-library, their gating sets",
+      "unit": {
+        "n": 26,
+        "slug": "behaviour-smoke-tests",
+        "title": "The gating sets of build-base and build-jvm-library test no behaviour of their plugin",
+        "issue": 35,
+        "blockedBy": [],
+        "versions": "no version of the framework moves",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-15"
+        },
+        "dates": {
+          "created": "2026-12-15",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The gating sets of `build-base` and `build-jvm-library` test nothing their plugin does. They check build metadata, so they pass when a change breaks what the plugin does to a project.",
+        "evidence": [
+          "`build-jvm-library/src/test/kotlin/com/spartanlabs/testing/gating/build/jvm/PublishedPluginGatingTest.kt` — one of the module's three gating classes, all on build metadata (#35)"
+        ],
+        "source": "architecture.md §2.2",
+        "link": "architecture.md#22-the-open-issues-of-this-repository"
+      },
+      "options": [
+        {
+          "id": "one-smoke-test-each",
+          "name": "A smoke test of behaviour in each of the two gating sets",
+          "verdict": "accepted",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "Each of the two plugins' gating sets gets a smoke test of its behaviour, in one unit of the order with #38.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "It follows #23 in the order.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          }
+        ],
+        "defense": "Tests only, on the in-memory project.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [],
+        "source": "architecture.md §10.1 `in-memory-plugin-tests`",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #35; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "board-system-types",
+      "group": "Beside the stages",
+      "name": "System types on the state board",
+      "system": "spartanlabsbuildframework",
+      "where": "docs/dashboards, eleven entries of the registry",
+      "unit": {
+        "n": 27,
+        "slug": "board-system-types",
+        "title": "Record the system type and adoption state of each system",
+        "issue": 29,
+        "blockedBy": [],
+        "versions": "no version of the framework moves",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-13"
+        },
+        "dates": {
+          "created": "2026-12-13",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The state board names neither the system type nor the adoption state of its eleven systems. The organization's policy asks for both.",
+        "evidence": [
+          "`docs/dashboards/systems.json` — no entry records a system type (#29 lists the eleven)"
+        ],
+        "source": "architecture.md §2.2",
+        "link": "architecture.md#22-the-open-issues-of-this-repository"
+      },
+      "options": [
+        {
+          "id": "record-both",
+          "name": "The system type and the adoption state of each entry recorded",
+          "verdict": "accepted",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "The board's entries record their system type and adoption state.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          }
+        ],
+        "defense": "Boards only, at any time.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [],
+        "source": "architecture.md §10.1 `board-system-types`",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #29; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "logging-rule",
+      "group": "Beside the stages",
+      "name": "How Gradle plugin code logs",
+      "system": "another-repository",
+      "where": "SpartanLaboratories/.github · rule R-30",
+      "unit": {
+        "n": 28,
+        "slug": "logging-rule",
+        "title": "R-30 says how Gradle plugin and task code logs",
+        "issue": "SpartanLaboratories/.github#37",
+        "blockedBy": [],
+        "versions": "no artifact: the organization's documents",
+        "reading": {
+          "unread": true
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The organization's logging rule, R-30, does not say how Gradle plugin and task code logs. It has been owed since the base plugin.",
+        "evidence": [
+          "`architecture.md:615` — the rule does not say so yet"
+        ],
+        "source": "architecture.md §7.10",
+        "link": "architecture.md#710-organization-rules-and-documents"
+      },
+      "options": [
+        {
+          "id": "rule-says-so",
+          "name": "R-30 says that such code logs through Gradle's logger",
+          "verdict": "accepted",
+          "source": "architecture.md §7.10",
+          "link": "architecture.md#710-organization-rules-and-documents"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "R-30 says how Gradle plugin and task code logs: through Gradle's logger.",
+            "ref": "architecture.md#710-organization-rules-and-documents",
+            "excerpt": {
+              "ref": "architecture.md#710-organization-rules-and-documents",
+              "heading": "7.10 Organization rules and documents",
+              "paragraph": "",
+              "hash": "0fb22f62db46"
+            }
+          }
+        ],
+        "defense": "One rule of the organization, at any time.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [],
+        "source": "architecture.md §10.1 `logging-rule`",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as SpartanLaboratories/.github#37; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "organization-page-card",
+      "group": "Beside the stages",
+      "name": "The framework's card on the organization's page",
+      "system": "another-repository",
+      "where": "OrganizationPage",
+      "unit": {
+        "n": 29,
+        "slug": "organization-page-card",
+        "title": "The build framework's card on the organization's page",
+        "issue": "SpartanLaboratories/OrganizationPage#118",
+        "blockedBy": [],
+        "versions": "nothing published",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-25"
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The organization's page has no card for the build framework, which is released at `1.0.0`.",
+        "evidence": [
+          "`architecture.md:595` — the page owes the framework its card"
+        ],
+        "source": "architecture.md §7.7",
+        "link": "architecture.md#77-the-applications"
+      },
+      "options": [
+        {
+          "id": "the-card",
+          "name": "The framework's card on the organization's page",
+          "verdict": "accepted",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "The organization's page gets the framework's card.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          }
+        ],
+        "defense": "One card of the organization's page, at any time.",
+        "steps": [],
+        "tests": [],
+        "leaves": [],
+        "risks": [],
+        "source": "architecture.md §10.1 `organization-page-card`",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as SpartanLaboratories/OrganizationPage#118; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "compiler-mygameserver",
+      "group": "Beside the stages",
+      "name": "MyGameServer's compiler",
+      "system": "another-repository",
+      "where": "MyGameServer",
+      "unit": {
+        "n": 30,
+        "slug": "compiler-mygameserver",
+        "title": "Move to Kotlin 2 so the server can log through kotlin-logging",
+        "issue": "SpartanLabsGaming/MyGameServer#15",
+        "blockedBy": [],
+        "versions": "not stated in the roadmap",
+        "reading": {
+          "unread": true
+        }
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "MyGameServer compiles with Kotlin 1.9.24. Its compiler reads no library that Kotlin 2.5.0 compiles, so it can take no newer `gametools`.",
+        "evidence": [
+          "MyGameServer `build.gradle.kts:2` at `ac3135e` — Kotlin 1.9.24"
+        ],
+        "source": "architecture.md §2.4",
+        "link": "architecture.md#24-who-compiles-against-whom"
+      },
+      "options": [
+        {
+          "id": "compiler-first",
+          "name": "The compiler moves before the application takes a newer `gametools`",
+          "verdict": "accepted",
+          "source": "architecture.md §2.4",
+          "link": "architecture.md#24-who-compiles-against-whom"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "The application's compiler moves to a Kotlin that reads what `gametools` is next compiled at.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "It lands before MyGameServer takes a newer `gametools`, and before its move onto the framework.",
+            "ref": "architecture.md#77-the-applications",
+            "excerpt": {
+              "ref": "architecture.md#77-the-applications",
+              "heading": "7.7 The applications",
+              "paragraph": "The framework builds no application at `1.0.0`. `application-conventions` adds a plugin for a JVM application: the base plugin, Kotlin/JVM, the test sets and the Java floor, without explicit API mode or the API dump, which are a library's. It is a plugin module in this repository beside `build-jvm-library`, with a catalog alias of its own, and it lands before MagicBot's first code (section 6). Until it has landed, an application's build stays as it is.",
+              "hash": "ead80af775b0"
+            }
+          }
+        ],
+        "defense": "One application's compiler, at any time.",
+        "steps": [],
+        "tests": [],
+        "leaves": [
+          "the application's move onto the framework, once #67 has landed"
+        ],
+        "risks": [],
+        "source": "architecture.md §10.1 `consumer-compilers`",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as SpartanLabsGaming/MyGameServer#15; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "compiler-mygameclient",
+      "group": "Beside the stages",
+      "name": "MyGameClient's compiler",
+      "system": "another-repository",
+      "where": "MyGameClient",
+      "unit": {
+        "n": 31,
+        "slug": "compiler-mygameclient",
+        "title": "The compiler moves to a Kotlin that reads the next gametools",
+        "issue": "SpartanLabsGaming/MyGameClient#9",
+        "blockedBy": [],
+        "versions": "nothing published",
+        "reading": {
+          "unread": true
+        }
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "MyGameClient compiles with Kotlin 2.1.20. With the marker in its API, the next major release of `gametools` is read by no compiler before 2.2.0.",
+        "evidence": [
+          "MyGameClient `build.gradle.kts:2` at `02974ac` — Kotlin 2.1.20"
+        ],
+        "source": "architecture.md §2.4",
+        "link": "architecture.md#24-who-compiles-against-whom"
+      },
+      "options": [
+        {
+          "id": "compiler-first",
+          "name": "The compiler moves before the application takes a newer `gametools`",
+          "verdict": "accepted",
+          "source": "architecture.md §2.4",
+          "link": "architecture.md#24-who-compiles-against-whom"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "The application's compiler moves to a Kotlin that reads what `gametools` is next compiled at.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"After\" in the last column is order, for the reason section 6 gives; every other entry is a need.",
+              "hash": "5d08ad1e4f33"
+            }
+          },
+          {
+            "text": "It lands before MyGameClient takes a newer `gametools`.",
+            "ref": "architecture.md#74-mygametools-third-all-jvm-the-largest-move",
+            "excerpt": {
+              "ref": "architecture.md#74-mygametools-third-all-jvm-the-largest-move",
+              "heading": "7.4 MyGameTools: third; all JVM; the largest move",
+              "paragraph": "Verdict. A candidate, in one move. It has no issue. · Needs first. `kotlin-consumer-floor`, to keep the Kotlin its consumers need today, unless its move rides the major release that carries its marker and that release raises its floor to the framework's default. Nothing else from the framework. · What arrives. Kotlin 2.2.0 to 2.5.0 and Dokka 2.2.0 to 2.3.1 (`settings.gradle.kts:14-16`); explicit API mode over sources that have none; the first API dumps; detekt for the first time; a Java floor, where today the toolchain, 23, is also the target …",
+              "hash": "6eb4e7ab26b0"
+            }
+          }
+        ],
+        "defense": "One application's compiler, at any time.",
+        "steps": [],
+        "tests": [],
+        "leaves": [
+          "the application's move onto the framework, once #67 has landed"
+        ],
+        "risks": [],
+        "source": "architecture.md §10.1 `consumer-compilers`",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as SpartanLabsGaming/MyGameClient#9; its run has not started. No other unit blocks it."
+      }
+    }
+  ],
+  "impact": {
+    "basis": "plan",
+    "summary": "The roadmap changes nothing by being written: two documents, no module and no version. What follows from it is the order: each library's build is explained by the unit it waits for, a released library moves only once it can keep the Kotlin its consumers need, and two libraries raise that Kotlin in a major release of their own.",
+    "none": null,
+    "release": {
+      "bump": "none",
+      "version": null,
+      "nothingPublished": true,
+      "note": "documents alone; each unit's release belongs to the unit"
+    },
+    "downstream": [
+      {
+        "who": "The libraries' builds",
+        "kind": "repository",
+        "system": null,
+        "effect": "none",
+        "summary": "No repository adopts anything by the roadmap. With the framework at `1.0.0`, a build on conventions of its own needs a reason on its state board, and the roadmap names it for each: the unit it waits for.",
+        "link": "consequences.md#3-adoption"
+      },
+      {
+        "who": "Consumers of a released library",
+        "kind": "consumer",
+        "system": null,
+        "effect": "none",
+        "summary": "A move keeps the Kotlin a library's consumers need: #68 lands before a released library moves.",
+        "link": "consequences.md#4-downstream-consumers"
+      },
+      {
+        "who": "Consumers of MyGameTools and GeneralTools",
+        "kind": "consumer",
+        "system": null,
+        "effect": "breaking",
+        "summary": "With `markers-core` in its API, each is read by compilers from 2.2.0 only. Both are major releases of their own.",
+        "link": "consequences.md#4-downstream-consumers"
+      }
+    ],
+    "adaptation": [
+      {
+        "who": "MyGameServer and MyGameClient",
+        "system": null,
+        "need": "required",
+        "summary": "Each moves its compiler, from 1.9.24 and from 2.1.20, before it takes a newer `gametools`: MyGameServer#15 and MyGameClient#9.",
+        "link": "consequences.md#4-downstream-consumers"
+      },
+      {
+        "who": "The organization's rules and release process",
+        "system": null,
+        "need": "required",
+        "summary": "The release process recognises a module on the publishing plugin before the first library's move, and the rules a unit changes ride that unit.",
+        "link": "consequences.md#5-the-organizations-rules-and-documents"
+      }
+    ],
+    "api": [],
+    "conversion": [],
+    "units": [],
+    "changes": [],
+    "source": "consequences.md",
+    "link": "consequences.md#2-blast-radius-in-this-repository"
+  },
+  "tests": null,
+  "roadmap": null,
+  "followUps": [
+    {
+      "issue": 19,
+      "title": "The Kotlin Gradle plugin's own ABI validation",
+      "note": "waits for a Kotlin release whose ABI validation needs no opt-in; it ends the rest of #37"
+    },
+    {
+      "issue": 16,
+      "title": "An umbrella module that bundles the plugins",
+      "note": "closed or built by what the design of #17 and #18 settles"
+    },
+    {
+      "issue": 39,
+      "title": "The publication convention's Kotlin/JVM branch does not name its Javadoc jar",
+      "note": "kept open if the test harness is published, closed otherwise"
+    },
+    {
+      "issue": 56,
+      "title": "The publication convention gives a Gradle plugin module without Kotlin a javadoc jar of a Dokka task it never registers",
+      "note": "closed if no harness is published"
+    },
+    {
+      "name": "Each moved library's root on the framework's conventions",
+      "note": "unit 20 of the roadmap, `roots-adopt`: an issue in each library once #17 and #18 have landed"
+    },
+    {
+      "name": "A published test harness",
+      "note": "a unit if KotlinBottools and WebTools both keep tests that start nested builds after their first moves"
+    },
+    {
+      "name": "A platform (BOM) module in the publishing plugin",
+      "note": "a unit once a second library has one"
+    },
+    {
+      "name": "The moves of MyGameServer, MyGameClient and OrganizationPage's server",
+      "note": "an issue in each once #67 has landed"
+    },
+    {
+      "name": "The markers built by a release of the framework",
+      "note": "the design of #15 says whether"
+    },
+    {
+      "name": "The adoption state of SpartanGraphics' and GeneralTools' builds on their state boards",
+      "note": "neither has an issue for it"
+    },
+    {
+      "name": "A state board for MyGameServer and for MyGameClient",
+      "note": "neither has one, nor an issue for it"
+    }
+  ],
+  "documents": [
+    {
+      "label": "Issue #65",
+      "path": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/65",
+      "note": "what the roadmap was asked to order, and the issues it waits on"
+    },
+    {
+      "label": "Architecture",
+      "path": "architecture.md",
+      "note": "the order itself: the repositories, the units (§10.1), what waits (§10.3), the alternatives weighed (§9) and the risks (§11)"
+    },
+    {
+      "label": "Consequences",
+      "path": "consequences.md",
+      "note": "adoption, follow-ups, known gaps and the assumptions no build has tried"
+    },
+    {
+      "label": "The framework's design",
+      "path": "../1-jvm-build-framework/architecture.md",
+      "note": "the design whose follow-ups this roadmap orders"
+    }
+  ],
+  "notes": {
+    "paths": "A path with no repository named is in this repository; one in another repository is given from that repository's root, after its name, with the commit it was read at. A Row's number is its place on this board; its Verdict's source gives the unit's number in the roadmap document.",
+    "corrections": [
+      {
+        "what": "#46's start at 2026-12-25T16:52:29Z recorded on 2026-12-25, after the fact: this board was laid after the unit's run started.",
+        "when": "2026-12-25",
+        "backfill": {
+          "event": "sized",
+          "unit": 46,
+          "at": "2026-12-25T16:52:29Z"
+        }
+      }
+    ]
+  },
+  "spans": "repositories",
+  "links": {
+    "workBoard": "../index.html",
+    "repoBoard": "../../dashboards/index.html",
+    "boards": {
+      "continuous-integration": "../../dashboards/continuous-integration/index.html",
+      "test-harness": "../../dashboards/test-harness/index.html",
+      "repository-build": "../../dashboards/repository-build/index.html",
+      "published-output-checks": "../../dashboards/published-output-checks/index.html",
+      "jvm-library-plugin": "../../dashboards/jvm-library-plugin/index.html",
+      "base-plugin": "../../dashboards/base-plugin/index.html",
+      "publishing-plugin": "../../dashboards/publishing-plugin/index.html",
+      "markers": "../../dashboards/markers/index.html",
+      "spartanlabsbuildframework": "../../dashboards/index.html"
+    }
+  }
+}
