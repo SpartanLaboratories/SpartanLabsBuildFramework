@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-24T04:56:48Z",
-  "asOf": "2026-12-24",
+  "generated": "2026-12-25T16:52:55Z",
+  "asOf": "2026-12-25",
   "tree": {
-    "ref": "main",
-    "sha": "eaa20ff"
+    "ref": "fix/issue-46-testkit-maven-central-429",
+    "sha": "5ef76dd"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -104,12 +104,6 @@ window.dashboardLive&&window.dashboardLive("board",
   ],
   "groups": [
     {
-      "key": "1",
-      "issue": 1,
-      "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
-      "board": "1-jvm-build-framework/dashboard.html"
-    },
-    {
       "key": "other",
       "issue": null,
       "title": "Other runs, oldest first",
@@ -120,7 +114,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 1,
       "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": null,
       "waitsOn": [],
@@ -129,36 +124,35 @@ window.dashboardLive&&window.dashboardLive("board",
       "folder": "1-jvm-build-framework/",
       "branch": null,
       "system": null,
-      "step": "implementation",
-      "detail": "11 of 12 units landed; #14 in progress.",
-      "since": "2026-12-06T23:41:43Z",
-      "updated": "2026-12-23T21:46:19Z",
+      "step": "landed",
+      "detail": "Landed: 12 of 12 units, the last #14 in PR #62.",
+      "since": "2026-12-24T05:10:04Z",
+      "updated": "2026-12-24T05:29:43Z",
       "qa": [],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 62,
+        "merge": "5fc744224ed08e6628a91b07e572bf2cb39b1ee8",
+        "version": null,
+        "date": "2026-12-24"
+      },
       "reconciliation": {
-        "state": "partial",
-        "landed": 11,
+        "state": "as-built",
+        "landed": 12,
         "total": 12
       },
       "active": false,
       "chain": {
         "total": 12,
-        "landed": 11,
+        "landed": 12,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
         "planned": false,
-        "done": false,
-        "current": [
-          {
-            "issue": 14,
-            "slug": "first-release",
-            "step": "document"
-          }
-        ],
+        "done": true,
+        "current": [],
         "next": null,
         "units": [
           {
@@ -231,13 +225,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 12,
             "issue": 14,
             "name": "The first release",
-            "state": "current"
+            "state": "done"
           }
         ]
       },
       "systemName": "Repository build, Test harness, Continuous integration, Acceptance tests, Project site, Base plugin, JVM library plugin, Publishing plugin, Published-output checks, Version catalog, Markers",
       "run": null,
-      "group": "1",
+      "group": "other",
       "order": 0
     },
     {
@@ -251,7 +245,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         },
         {
@@ -523,7 +519,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "sized": "2026-12-06T23:41:43Z",
         "merged": "2026-12-07T18:31:43Z"
       },
-      "group": "1",
+      "group": "other",
       "order": 1
     },
     {
@@ -546,7 +542,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         },
         {
@@ -866,7 +864,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "sized": "2026-12-08T00:13:43Z",
         "merged": "2026-12-13T06:46:31Z"
       },
-      "group": "1",
+      "group": "other",
       "order": 2
     },
     {
@@ -897,7 +895,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         },
         {
@@ -1068,7 +1068,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "sized": "2026-12-13T09:34:22Z",
         "merged": "2026-12-13T12:34:49Z"
       },
-      "group": "1",
+      "group": "other",
       "order": 3
     },
     {
@@ -1099,7 +1099,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         },
         {
@@ -1385,7 +1387,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "sized": "2026-12-13T16:31:08Z",
         "merged": "2026-12-13T22:40:34Z"
       },
-      "group": "1",
+      "group": "other",
       "order": 4
     },
     {
@@ -1408,7 +1410,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         },
         {
@@ -1708,7 +1712,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "sized": "2026-12-13T23:18:46Z",
         "merged": "2026-12-14T06:37:14Z"
       },
-      "group": "1",
+      "group": "other",
       "order": 5
     },
     {
@@ -1731,7 +1735,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         },
         {
@@ -2480,7 +2486,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "sized": "2026-12-14T17:43:48Z",
         "merged": "2026-12-15T12:30:53Z"
       },
-      "group": "1",
+      "group": "other",
       "order": 6
     },
     {
@@ -2519,7 +2525,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         },
         {
@@ -2715,7 +2723,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "sized": "2026-12-20T21:08:58Z",
         "merged": "2026-12-21T01:12:47Z"
       },
-      "group": "1",
+      "group": "other",
       "order": 7
     },
     {
@@ -2738,7 +2746,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         },
         {
@@ -2964,7 +2974,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "sized": "2026-12-21T03:06:19Z",
         "merged": "2026-12-21T15:53:45Z"
       },
-      "group": "1",
+      "group": "other",
       "order": 8
     },
     {
@@ -2995,7 +3005,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         }
       ],
@@ -3407,7 +3419,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "sized": "2026-12-21T17:24:44Z",
         "merged": "2026-12-22T18:58:42Z"
       },
-      "group": "1",
+      "group": "other",
       "order": 9
     },
     {
@@ -3454,7 +3466,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         }
       ],
@@ -3711,7 +3725,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "sized": "2026-12-22T19:23:08Z",
         "merged": "2026-12-23T02:53:08Z"
       },
-      "group": "1",
+      "group": "other",
       "order": 10
     },
     {
@@ -3742,7 +3756,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 14,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T05:10:06Z",
           "hold": "enables"
         }
       ],
@@ -4096,13 +4112,14 @@ window.dashboardLive&&window.dashboardLive("board",
         "sized": "2026-12-23T03:14:15Z",
         "merged": "2026-12-23T15:47:08Z"
       },
-      "group": "1",
+      "group": "other",
       "order": 11
     },
     {
       "issue": 14,
       "title": "The first release",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 1,
       "waitsOn": [
@@ -4209,62 +4226,62 @@ window.dashboardLive&&window.dashboardLive("board",
           "issue": 14,
           "repo": "SpartanLaboratories/.dashboards",
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 23,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 22,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 21,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 20,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 19,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 18,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 17,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 16,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 15,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-jvm-build-framework/14-first-release/dashboard.html",
       "folder": "1-jvm-build-framework/14-first-release/",
-      "branch": "feat/issue-14-first-release",
+      "branch": null,
       "system": "repository-build",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-24T02:59:19Z",
-      "updated": "2026-12-24T04:56:32Z",
+      "step": "landed",
+      "detail": "Landed in PR #62.",
+      "since": "2026-12-24T05:29:43Z",
+      "updated": "2026-12-24T05:29:43Z",
       "qa": [
         {
           "pass": 1,
@@ -4305,15 +4322,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 62,
+        "merge": "5fc744224ed08e6628a91b07e572bf2cb39b1ee8",
+        "version": null,
+        "date": "2026-12-24"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Repository build",
       "run": {
         "visits": [
@@ -4406,16 +4428,42 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-24T02:11:20Z",
             "to": "2026-12-24T02:59:19Z",
             "ms": 2879000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-24T02:59:19Z",
+            "to": "2026-12-24T05:00:26Z",
+            "ms": 7267000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-24T05:00:26Z",
+            "to": "2026-12-24T05:01:16Z",
+            "ms": 50000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-24T05:01:16Z",
+            "to": "2026-12-24T05:10:04Z",
+            "ms": 528000
           }
         ],
-        "activeMs": 18558000,
+        "activeMs": 26403000,
         "untimed": 1,
         "rows": 8,
         "asBuilt": {
-          "as-planned": 1,
-          "amended": 4,
-          "partially-built": 2,
-          "pending": 1
+          "as-planned": 2,
+          "amended": 5,
+          "deviated": 1
         },
         "qa": [
           {
@@ -4440,9 +4488,9 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-23T21:46:19Z",
-        "merged": null
+        "merged": "2026-12-24T05:10:04Z"
       },
-      "group": "1",
+      "group": "other",
       "order": 12
     },
     {
@@ -4585,7 +4633,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "merged": "2026-12-23T18:06:13Z"
       },
       "group": "other",
-      "order": 0
+      "order": 13
     },
     {
       "issue": 34,
@@ -4727,7 +4775,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "merged": "2026-12-23T19:51:22Z"
       },
       "group": "other",
-      "order": 1
+      "order": 14
     },
     {
       "issue": 36,
@@ -4867,7 +4915,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "merged": "2026-12-23T21:30:05Z"
       },
       "group": "other",
-      "order": 2
+      "order": 15
     },
     {
       "issue": 40,
@@ -5004,7 +5052,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "merged": "2026-12-20T20:44:14Z"
       },
       "group": "other",
-      "order": 3
+      "order": 16
     },
     {
       "issue": 42,
@@ -5156,104 +5204,103 @@ window.dashboardLive&&window.dashboardLive("board",
         "merged": "2026-12-20T18:16:29Z"
       },
       "group": "other",
-      "order": 4
+      "order": 17
+    },
+    {
+      "issue": 46,
+      "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
+      "state": "OPEN",
+      "created": "2026-12-20",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": "1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dashboard.html",
+      "folder": "1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/",
+      "branch": null,
+      "system": "continuous-integration",
+      "step": "plan",
+      "detail": "Sized; the plan starts.",
+      "since": "2026-12-25T16:52:29Z",
+      "updated": "2026-12-25T16:52:29Z",
+      "qa": [],
+      "qaMax": 3,
+      "status": "planning",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": null,
+      "active": true,
+      "systemName": "Continuous integration",
+      "run": {
+        "visits": [],
+        "activeMs": null,
+        "untimed": 1,
+        "rows": 0,
+        "asBuilt": {},
+        "qa": [],
+        "sized": "2026-12-25T16:52:29Z",
+        "merged": null
+      },
+      "group": "other",
+      "order": 18
     }
   ],
   "roadmap": [
     {
-      "issue": 1,
-      "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
+      "issue": 65,
+      "title": "Roadmap after 1.0.0",
       "state": "OPEN",
-      "board": "1-jvm-build-framework/dashboard.html",
-      "items": [
-        {
-          "issue": 3,
-          "title": "The repository's own build",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 4,
-          "title": "The TestKit harness",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 5,
-          "title": "Continuous integration",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 6,
-          "title": "The base plugin",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 7,
-          "title": "The JVM library plugin",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 8,
-          "title": "The publishing plugin: publication and API documentation",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 9,
-          "title": "The published-output checks",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 10,
-          "title": "The published version catalog",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 11,
-          "title": "The markers module",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 12,
-          "title": "The acceptance tests",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 13,
-          "title": "The project site",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 14,
-          "title": "The first release",
-          "state": "OPEN"
-        }
-      ]
+      "board": null,
+      "items": []
     }
   ],
   "unscheduled": [
     {
-      "issue": 61,
-      "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
+      "issue": 71,
+      "title": "Check the Java floor of a module that is not published",
       "labels": [],
-      "created": "2026-12-24",
-      "system": "repository-build"
+      "created": "2026-12-25",
+      "system": null
     },
     {
-      "issue": 60,
-      "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
+      "issue": 70,
+      "title": "The Gradle the framework is built and tested on",
+      "labels": [],
+      "created": "2026-12-25",
+      "system": null
+    },
+    {
+      "issue": 69,
+      "title": "Test fixtures of a published module",
+      "labels": [],
+      "created": "2026-12-25",
+      "system": null
+    },
+    {
+      "issue": 68,
+      "title": "The Kotlin a library promises its consumers",
+      "labels": [],
+      "created": "2026-12-25",
+      "system": null
+    },
+    {
+      "issue": 67,
+      "title": "Conventions for a JVM application",
+      "labels": [],
+      "created": "2026-12-25",
+      "system": null
+    },
+    {
+      "issue": 63,
+      "title": "The umbrella-jar check does not notice a module folder that does not exist",
       "labels": [],
       "created": "2026-12-24",
-      "system": "project-site"
+      "system": "published-output-checks"
     },
     {
       "issue": 57,
