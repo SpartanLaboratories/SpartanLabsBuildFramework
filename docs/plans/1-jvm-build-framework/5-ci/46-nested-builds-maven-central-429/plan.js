@@ -37,9 +37,9 @@ window.dashboardLive&&window.dashboardLive("plan",
   ],
   "wip": {
     "step": "qa",
-    "since": "2026-12-25T17:35:30Z",
-    "updated": "2026-12-25T17:35:30Z",
-    "detail": "Quality Review 1 running.",
+    "since": "2026-12-25T17:54:30Z",
+    "updated": "2026-12-25T17:54:30Z",
+    "detail": "Quality Review 2 running.",
     "steps": [
       "sizing",
       "plan",
@@ -58,7 +58,12 @@ window.dashboardLive&&window.dashboardLive("plan",
     "questions": [],
     "research": null,
     "interview": [],
-    "plan": null,
+    "plan": {
+      "state": "re-pass",
+      "from": "qa",
+      "pass": 1,
+      "since": "2026-12-25T17:40:55Z"
+    },
     "stages": [
       {
         "id": "fix",
@@ -74,12 +79,39 @@ window.dashboardLive&&window.dashboardLive("plan",
         "report": "The regression tests failed before the fix and pass after it. The check on hosted runners comes with the pull request."
       }
     ],
-    "remediation": null,
+    "remediation": {
+      "pass": 1,
+      "route": "re-plan-then-remediation",
+      "steps": [
+        {
+          "id": "re-pass",
+          "name": "Settle how the sample build that names Maven Central asks the mirror",
+          "state": "done",
+          "started": "2026-12-25T17:40:55Z",
+          "finished": "2026-12-25T17:51:44Z",
+          "report": "The sample build reads the mirror's address from a system property that the mirror script sets, and asks it before Maven Central."
+        },
+        {
+          "id": "fixes",
+          "name": "Fixes for Quality Review 1's findings",
+          "state": "done",
+          "started": "2026-12-25T17:40:55Z",
+          "finished": "2026-12-25T17:54:16Z",
+          "report": "The sample build takes the mirror's address, and a test that runs before a commit holds the script to it. The new tests failed before and pass after."
+        },
+        {
+          "id": "review",
+          "name": "Quality Review 2",
+          "state": "current",
+          "started": "2026-12-25T17:54:16Z"
+        }
+      ]
+    },
     "open": [],
     "event": {
       "name": "qa-pass",
-      "at": "2026-12-25T17:35:30Z",
-      "note": "Quality Review 1: running"
+      "at": "2026-12-25T17:54:30Z",
+      "note": "Quality Review 2: running"
     },
     "history": {
       "sizing": [
@@ -178,15 +210,129 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "qa": [
+        {
+          "since": "2026-12-25T17:35:30Z",
+          "ended": "2026-12-25T17:40:55Z",
+          "endedBy": "qa-pass",
+          "to": "remediation",
+          "event": {
+            "name": "qa-pass",
+            "at": "2026-12-25T17:35:30Z",
+            "note": "Quality Review 1: running"
+          },
+          "detail": "Quality Review 1 running.",
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-25",
+              "at": "2026-12-25T17:40:55Z",
+              "findings": {
+                "test": 1,
+                "code": 1
+              },
+              "severity": {
+                "minor": 1,
+                "other": 1
+              },
+              "route": "re-plan-then-remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/ca070e8d/tests/index.html",
+              "note": "Changes requested on 2 findings, 1 on the code and 1 on the tests, 1 of them minor. They touch two Rows: where the nested builds get their dependencies, and the workflow's gating test. The nested build of the markers' end-to-end test names Maven Central in its build script, which the mirror script leaves alone as planned, so it still asks Maven Central for its dependencies. On the tests, only the integration test reads the mirror script, and that set does not run before a commit. The test check ran 32 test classes of `build-logic`: 238 tests passed (84 gating, 114 component, 2 integration, 26 deterministic, 12 nonfunctional), none failed, and 4 integration tests were skipped, as they run on Linux only. The plan is re-passed to settle how that sample build asks the mirror, and the fixes are made beside it, then Quality Review 2."
+            }
+          ]
+        }
+      ],
+      "remediation": [
+        {
+          "since": "2026-12-25T17:40:55Z",
+          "ended": "2026-12-25T17:54:30Z",
+          "endedBy": "qa-pass",
+          "to": "qa",
+          "event": {
+            "name": "implementation-stage",
+            "at": "2026-12-25T17:54:16Z",
+            "note": "2 of 3 stages done; the next current"
+          },
+          "detail": "The sample build takes the mirror's address, and a test that runs before a commit holds the script to it. The new tests failed before and pass after.",
+          "remediation": {
+            "pass": 1,
+            "route": "re-plan-then-remediation",
+            "steps": [
+              {
+                "id": "re-pass",
+                "name": "Settle how the sample build that names Maven Central asks the mirror",
+                "state": "done",
+                "started": "2026-12-25T17:40:55Z",
+                "finished": "2026-12-25T17:51:44Z",
+                "report": "The sample build reads the mirror's address from a system property that the mirror script sets, and asks it before Maven Central."
+              },
+              {
+                "id": "fixes",
+                "name": "Fixes for Quality Review 1's findings",
+                "state": "done",
+                "started": "2026-12-25T17:40:55Z",
+                "finished": "2026-12-25T17:54:16Z",
+                "report": "The sample build takes the mirror's address, and a test that runs before a commit holds the script to it. The new tests failed before and pass after."
+              },
+              {
+                "id": "review",
+                "name": "Quality Review 2",
+                "state": "current",
+                "started": "2026-12-25T17:54:16Z"
+              }
+            ]
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-25",
+              "at": "2026-12-25T17:40:55Z",
+              "findings": {
+                "test": 1,
+                "code": 1
+              },
+              "severity": {
+                "minor": 1,
+                "other": 1
+              },
+              "route": "re-plan-then-remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/ca070e8d/tests/index.html",
+              "note": "Changes requested on 2 findings, 1 on the code and 1 on the tests, 1 of them minor. They touch two Rows: where the nested builds get their dependencies, and the workflow's gating test. The nested build of the markers' end-to-end test names Maven Central in its build script, which the mirror script leaves alone as planned, so it still asks Maven Central for its dependencies. On the tests, only the integration test reads the mirror script, and that set does not run before a commit. The test check ran 32 test classes of `build-logic`: 238 tests passed (84 gating, 114 component, 2 integration, 26 deterministic, 12 nonfunctional), none failed, and 4 integration tests were skipped, as they run on Linux only. The plan is re-passed to settle how that sample build asks the mirror, and the fixes are made beside it, then Quality Review 2."
+            }
+          ]
+        }
       ]
     },
     "next": null,
     "qa": [
       {
         "pass": 1,
+        "verdict": "changes-requested",
+        "date": "2026-12-25",
+        "at": "2026-12-25T17:40:55Z",
+        "findings": {
+          "test": 1,
+          "code": 1
+        },
+        "severity": {
+          "minor": 1,
+          "other": 1
+        },
+        "route": "re-plan-then-remediation",
+        "report": "build/reports/tests/index.html",
+        "reportCopy": "1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/ca070e8d/tests/index.html",
+        "note": "Changes requested on 2 findings, 1 on the code and 1 on the tests, 1 of them minor. They touch two Rows: where the nested builds get their dependencies, and the workflow's gating test. The nested build of the markers' end-to-end test names Maven Central in its build script, which the mirror script leaves alone as planned, so it still asks Maven Central for its dependencies. On the tests, only the integration test reads the mirror script, and that set does not run before a commit. The test check ran 32 test classes of `build-logic`: 238 tests passed (84 gating, 114 component, 2 integration, 26 deterministic, 12 nonfunctional), none failed, and 4 integration tests were skipped, as they run on Linux only. The plan is re-passed to settle how that sample build asks the mirror, and the fixes are made beside it, then Quality Review 2."
+      },
+      {
+        "pass": 2,
         "verdict": "running",
         "date": "2026-12-25",
-        "at": "2026-12-25T17:35:30Z",
+        "at": "2026-12-25T17:54:30Z",
         "findings": {}
       }
     ],
@@ -280,6 +426,31 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-25",
       "column": "built",
       "label": "Quality Review 1: running"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Quality Review 1: changes requested, 2 findings (1 minor, 1 other; 1 test, 1 code)"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Resolution: 2 stages current in parallel: Settle how the sample build that names Maven Central asks the mirror | Fixes for Quality Review 1's findings"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Resolution: 1 stage done; Fixes for Quality Review 1's findings current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Resolution: 2 stages done; Quality Review 2 current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Quality Review 2: running"
     }
   ],
   "rows": [
@@ -304,7 +475,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "../plan.md#51-the-workflow"
       },
       "asBuilt": {
-        "state": "as-planned",
+        "state": "partially-built",
         "statements": [
           {
             "text": "The nested builds' home got the init script in every CI job that runs Gradle, so their settings list Google's mirror before Maven Central and the Plugin Portal.",
@@ -326,7 +497,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "files": [
           ".github/gradle/maven-central-mirror.init.gradle.kts",
           ".github/workflows/ci.yml"
-        ]
+        ],
+        "summary": "Built: the script and the step, so every nested build whose settings name Maven Central or the Plugin Portal asks the mirror first. Left: the sample project of the markers' end-to-end test names Maven Central in its build scripts, which the script leaves alone, so it still asks Maven Central for its dependencies. How it asks the mirror is settled: the script is to give the mirror's address in the system property `buildframework.central.mirror`, and the sample's two build scripts are to read it and put the mirror before Maven Central."
       },
       "verdict": {
         "kind": "build",
@@ -338,7 +510,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#3-fix",
               "heading": "3. Fix",
               "paragraph": "The mirror is `https://maven-central.storage-download.googleapis.com/maven2/`, Google's copy of Maven Central, synced 12 times a day (its page). An init script in the `init.d` folder of a Gradle user home applies to every build run with that home, its included builds too, so one script in a job's two homes covers every build of the job (checked on Gradle 9.7.1, with the configuration cache and isolated projects). The nested builds' home stays empty at the start of a run, so a run still proves that a cold home resolves.",
-              "hash": "1b5d2b517833"
+              "hash": "6fe33e34e82e"
             }
           },
           {
@@ -348,7 +520,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#3-fix",
               "heading": "3. Fix",
               "paragraph": "The mirror is `https://maven-central.storage-download.googleapis.com/maven2/`, Google's copy of Maven Central, synced 12 times a day (its page). An init script in the `init.d` folder of a Gradle user home applies to every build run with that home, its included builds too, so one script in a job's two homes covers every build of the job (checked on Gradle 9.7.1, with the configuration cache and isolated projects). The nested builds' home stays empty at the start of a run, so a run still proves that a cold home resolves.",
-              "hash": "1b5d2b517833"
+              "hash": "6fe33e34e82e"
             }
           },
           {
@@ -358,7 +530,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#3-fix",
               "heading": "3. Fix",
               "paragraph": "The mirror is `https://maven-central.storage-download.googleapis.com/maven2/`, Google's copy of Maven Central, synced 12 times a day (its page). An init script in the `init.d` folder of a Gradle user home applies to every build run with that home, its included builds too, so one script in a job's two homes covers every build of the job (checked on Gradle 9.7.1, with the configuration cache and isolated projects). The nested builds' home stays empty at the start of a run, so a run still proves that a cold home resolves.",
-              "hash": "1b5d2b517833"
+              "hash": "6fe33e34e82e"
             }
           },
           {
@@ -368,7 +540,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#3-fix",
               "heading": "3. Fix",
               "paragraph": "The mirror is `https://maven-central.storage-download.googleapis.com/maven2/`, Google's copy of Maven Central, synced 12 times a day (its page). An init script in the `init.d` folder of a Gradle user home applies to every build run with that home, its included builds too, so one script in a job's two homes covers every build of the job (checked on Gradle 9.7.1, with the configuration cache and isolated projects). The nested builds' home stays empty at the start of a run, so a run still proves that a cold home resolves.",
-              "hash": "1b5d2b517833"
+              "hash": "6fe33e34e82e"
             }
           }
         ],
@@ -486,7 +658,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#3-fix",
               "heading": "3. Fix",
               "paragraph": "The mirror is `https://maven-central.storage-download.googleapis.com/maven2/`, Google's copy of Maven Central, synced 12 times a day (its page). An init script in the `init.d` folder of a Gradle user home applies to every build run with that home, its included builds too, so one script in a job's two homes covers every build of the job (checked on Gradle 9.7.1, with the configuration cache and isolated projects). The nested builds' home stays empty at the start of a run, so a run still proves that a cold home resolves.",
-              "hash": "1b5d2b517833"
+              "hash": "6fe33e34e82e"
             }
           },
           {
@@ -495,8 +667,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan.md#5-risks",
               "heading": "5. Risks",
-              "paragraph": "The mirror is not an officially supported Google product. Gradle goes on to the next repository only on \"not found\", so a 429 or a server error from the mirror fails the build. Removing the step restores Central. · Until the mirror syncs a new release, that file comes from Maven Central. · The mirror's files are trusted as Central's are, over HTTPS, with no dependency verification. CI publishes no artifact, so nothing released is built from them. · `pages.yml`, the project site's workflow, is left on Maven Central alone and can meet the same 429. It is not a required check, and none of its …",
-              "hash": "871899d58010"
+              "paragraph": "The mirror is not an officially supported Google product. Gradle goes on to the next repository only on \"not found\", so a 429 or a server error from the mirror fails the build. Removing the step restores Central. · Until the mirror syncs a new release, that file comes from Maven Central. · The mirror's files are trusted as Central's are, over HTTPS, with no dependency verification. CI publishes no artifact, so nothing released is built from them. · A sample written later whose build scripts name Maven Central asks Central alone unless it takes the mirror's address. `CONTRIBUTING.md` says so; …",
+              "hash": "5152b8708bc9"
             }
           }
         ],
@@ -567,7 +739,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "source": "the code at the baseline"
       },
       "asBuilt": {
-        "state": "amended",
+        "state": "partially-built",
         "statements": [
           {
             "text": "A new test in `WorkflowsGatingTest` compared the line before each of the three Gradle commands with the whole step, both homes in it.",
@@ -579,14 +751,7 @@ window.dashboardLive&&window.dashboardLive("plan",
           },
           {
             "text": "`MavenCentralMirrorIntegrationTest` asserted the order of the repositories in two tests, each with an offline nested build of its own sample.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`MavenCentralMirrorIntegrationTest` starts two offline nested builds, not one (plan section 3, item 3). Section 4 asks for two samples with different settings, and a build has one settings file, so each sample is a build of its own. The comment above the test sets in `build-logic/build.gradle.kts` says one nested build a test.",
-              "hash": "0ebf0d624358"
-            }
+            "state": "amended"
           }
         ],
         "files": [
@@ -596,12 +761,13 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "changes": [
           {
-            "what": "The mirror script's test starts two offline nested builds, one for each sample project, where the plan says one.",
+            "what": "The mirror script's test starts two offline nested builds, one for each sample project, where the plan as first accepted says one. The plan as revised after Quality Review 1 says one for each test.",
             "why": "The two samples need different settings, and a build has one settings file.",
             "when": "The mirror script, the workflow step and their tests",
-            "link": "final-implementation.md#deviations"
+            "link": "superseded/plan-2026-12-25.md#3-fix"
           }
-        ]
+        ],
+        "summary": "Built: the test of the step, which runs before a commit, and the integration test of the order of the repositories, which does not. Left: a gating test that the script names Google's mirror, so a missing script or a mistyped address fails before a commit and not first in CI; a gating test that the markers' sample build reads the mirror's address ahead of Maven Central; and an integration test of a build script that takes the address from the system property."
       },
       "verdict": {
         "kind": "build",
@@ -612,8 +778,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan.md#4-regression-test",
               "heading": "4. Regression test",
-              "paragraph": "Both fail today, with no script and no step, and pass after the fix.",
-              "hash": "62d1598dcad0"
+              "paragraph": "Each fails without its part of the fix and passes with it.",
+              "hash": "99c9d2b5a7e3"
             }
           },
           {
@@ -622,8 +788,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan.md#4-regression-test",
               "heading": "4. Regression test",
-              "paragraph": "Both fail today, with no script and no step, and pass after the fix.",
-              "hash": "62d1598dcad0"
+              "paragraph": "Each fails without its part of the fix and passes with it.",
+              "hash": "99c9d2b5a7e3"
             }
           },
           {
@@ -632,8 +798,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan.md#4-regression-test",
               "heading": "4. Regression test",
-              "paragraph": "Both fail today, with no script and no step, and pass after the fix.",
-              "hash": "62d1598dcad0"
+              "paragraph": "Each fails without its part of the fix and passes with it.",
+              "hash": "99c9d2b5a7e3"
             }
           }
         ],
@@ -671,7 +837,7 @@ window.dashboardLive&&window.dashboardLive("plan",
           "integration — `MavenCentralMirrorIntegrationTest`, new"
         ],
         "risks": [],
-        "source": "plan.md §3 items 3 and 4, §4",
+        "source": "plan.md §3 items 3 and 5, §4",
         "link": "plan.md#4-regression-test"
       },
       "options": [
@@ -709,7 +875,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "source": "the code at the baseline"
       },
       "asBuilt": {
-        "state": "as-planned",
+        "state": "partially-built",
         "statements": [
           {
             "text": "The Continuous integration section gained a bullet: CI's builds ask the mirror first, and a new job that runs Gradle takes the same step.",
@@ -722,7 +888,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "files": [
           "CONTRIBUTING.md"
-        ]
+        ],
+        "summary": "Built: the bullet and the table's row. Left: the bullet is to say that a sample whose build scripts name Maven Central takes the mirror's address from the system property `buildframework.central.mirror`, ahead of `mavenCentral()`."
       },
       "options": [
         {
@@ -744,7 +911,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#3-fix",
               "heading": "3. Fix",
               "paragraph": "The mirror is `https://maven-central.storage-download.googleapis.com/maven2/`, Google's copy of Maven Central, synced 12 times a day (its page). An init script in the `init.d` folder of a Gradle user home applies to every build run with that home, its included builds too, so one script in a job's two homes covers every build of the job (checked on Gradle 9.7.1, with the configuration cache and isolated projects). The nested builds' home stays empty at the start of a run, so a run still proves that a cold home resolves.",
-              "hash": "1b5d2b517833"
+              "hash": "6fe33e34e82e"
             }
           },
           {
@@ -754,14 +921,14 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#3-fix",
               "heading": "3. Fix",
               "paragraph": "The mirror is `https://maven-central.storage-download.googleapis.com/maven2/`, Google's copy of Maven Central, synced 12 times a day (its page). An init script in the `init.d` folder of a Gradle user home applies to every build run with that home, its included builds too, so one script in a job's two homes covers every build of the job (checked on Gradle 9.7.1, with the configuration cache and isolated projects). The nested builds' home stays empty at the start of a run, so a run still proves that a cold home resolves.",
-              "hash": "1b5d2b517833"
+              "hash": "6fe33e34e82e"
             }
           }
         ],
         "defense": "Whoever adds a job learns of the step in the section that describes the jobs, and the commands table stays true once the integration set holds the script's test.",
         "steps": [
           {
-            "id": "3.5",
+            "id": "3.6",
             "what": "Add the bullet under Continuous integration and correct the commands table's row of `:build-logic:integrationTest`.",
             "files": [
               "CONTRIBUTING.md"
@@ -771,7 +938,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "tests": [],
         "risks": [],
-        "source": "plan.md §3 item 5",
+        "source": "plan.md §3 item 6",
         "link": "plan.md#3-fix"
       }
     },
@@ -808,14 +975,14 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#3-fix",
               "heading": "3. Fix",
               "paragraph": "The mirror is `https://maven-central.storage-download.googleapis.com/maven2/`, Google's copy of Maven Central, synced 12 times a day (its page). An init script in the `init.d` folder of a Gradle user home applies to every build run with that home, its included builds too, so one script in a job's two homes covers every build of the job (checked on Gradle 9.7.1, with the configuration cache and isolated projects). The nested builds' home stays empty at the start of a run, so a run still proves that a cold home resolves.",
-              "hash": "1b5d2b517833"
+              "hash": "6fe33e34e82e"
             }
           }
         ],
         "defense": "The changelog records what lands on the default branch; no version moves, so the entry stays under `[Unreleased]`.",
         "steps": [
           {
-            "id": "3.6",
+            "id": "3.7",
             "what": "Add the `### Fixed` heading and its entry under `[Unreleased]`.",
             "files": [
               "CHANGELOG.md"
@@ -825,7 +992,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "tests": [],
         "risks": [],
-        "source": "plan.md §3 item 6",
+        "source": "plan.md §3 item 7",
         "link": "plan.md#3-fix"
       },
       "asBuilt": {
@@ -883,7 +1050,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "tests": {
     "base": "6ad55579116c1645a3a08b4d923590d8ea284681",
-    "updated": "2026-12-25T17:34:54Z",
+    "updated": "2026-12-25T17:40:55Z",
     "added": [
       {
         "class": "com.spartanlabs.testing.integration.buildlogic.MavenCentralMirrorIntegrationTest",
@@ -891,7 +1058,20 @@ window.dashboardLive&&window.dashboardLive("plan",
         "testSet": "integration",
         "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/MavenCentralMirrorIntegrationTest.kt",
         "tests": 2,
-        "stage": "fix"
+        "stage": "fix",
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        },
+        "rows": [
+          "nested-build-downloads",
+          "job-downloads",
+          "workflow-test"
+        ]
       }
     ],
     "amended": [
@@ -900,11 +1080,535 @@ window.dashboardLive&&window.dashboardLive("plan",
         "module": "build-logic",
         "testSet": "gating",
         "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/WorkflowsGatingTest.kt",
-        "tests": 1,
-        "stage": "fix"
+        "tests": 14,
+        "stage": "fix",
+        "result": {
+          "state": "passed",
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        },
+        "rows": [
+          "nested-build-downloads",
+          "job-downloads",
+          "workflow-test"
+        ]
       }
     ],
-    "relevant": []
+    "relevant": [
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.BrandingGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "tests": 6,
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.CatalogsGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "tests": 8,
+        "result": {
+          "state": "passed",
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.ConventionIdsGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "tests": 5,
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.ConventionsApplyGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "tests": 5,
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.PagesWorkflowGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "tests": 9,
+        "result": {
+          "state": "passed",
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.ProjectSiteGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "tests": 11,
+        "result": {
+          "state": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.ReleaseDocumentsGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "tests": 3,
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.RootBuildFilesGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "tests": 21,
+        "result": {
+          "state": "passed",
+          "passed": 21,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.TestEnvironmentGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "tests": 2,
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.CommonCheckConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 8,
+        "result": {
+          "state": "passed",
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.GenerateBuildVersionsComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 1,
+        "result": {
+          "state": "passed",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.KotlinJvmConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 4,
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.MarkersLineConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 4,
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.MultiplatformLibraryConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 10,
+        "result": {
+          "state": "passed",
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.MultiplatformPublicationComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 13,
+        "result": {
+          "state": "passed",
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.NestedBuildTestsConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 5,
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.PluginModuleConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 11,
+        "result": {
+          "state": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.PublicationConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 28,
+        "result": {
+          "state": "passed",
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.TestEnvironmentComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 2,
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.TestSetsConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 15,
+        "result": {
+          "state": "passed",
+          "passed": 15,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.TestSetsMultiplatformConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 9,
+        "result": {
+          "state": "passed",
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.VerifySharedSourcesComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 4,
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.integration.buildlogic.PagesAssemblyIntegrationTest",
+        "module": "build-logic",
+        "testSet": "integration",
+        "tests": 4,
+        "result": {
+          "state": "skipped",
+          "passed": 0,
+          "failed": 0,
+          "skipped": 4,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.buildlogic.CatalogNotationsDeterministicTest",
+        "module": "build-logic",
+        "testSet": "deterministic",
+        "tests": 3,
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.buildlogic.ProjectSitePagesDeterministicTest",
+        "module": "build-logic",
+        "testSet": "deterministic",
+        "tests": 7,
+        "result": {
+          "state": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.buildlogic.SigningDecisionDeterministicTest",
+        "module": "build-logic",
+        "testSet": "deterministic",
+        "tests": 6,
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.buildlogic.TestSetDeterministicTest",
+        "module": "build-logic",
+        "testSet": "deterministic",
+        "tests": 6,
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.buildlogic.TestSetSelectionDeterministicTest",
+        "module": "build-logic",
+        "testSet": "deterministic",
+        "tests": 4,
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.nonfunctional.buildlogic.ProjectSiteAccessibilityNonFunctionalTest",
+        "module": "build-logic",
+        "testSet": "nonfunctional",
+        "tests": 8,
+        "result": {
+          "state": "passed",
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.nonfunctional.buildlogic.ProjectSiteSecurityNonFunctionalTest",
+        "module": "build-logic",
+        "testSet": "nonfunctional",
+        "tests": 4,
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-25T17:40:55Z"
+        }
+      }
+    ],
+    "other": {
+      "byModule": {
+        "acceptance-tests": {
+          "gating": {
+            "classes": 2
+          },
+          "e2e": {
+            "classes": 11
+          },
+          "nonfunctional": {
+            "classes": 1
+          }
+        },
+        "build-base": {
+          "gating": {
+            "classes": 5
+          },
+          "component": {
+            "classes": 6
+          },
+          "integration": {
+            "classes": 7
+          },
+          "deterministic": {
+            "classes": 1
+          }
+        },
+        "build-catalog": {
+          "gating": {
+            "classes": 5
+          }
+        },
+        "build-jvm-library": {
+          "gating": {
+            "classes": 3
+          },
+          "component": {
+            "classes": 4
+          },
+          "integration": {
+            "classes": 5
+          },
+          "deterministic": {
+            "classes": 2
+          }
+        },
+        "build-publishing": {
+          "gating": {
+            "classes": 9
+          },
+          "component": {
+            "classes": 16
+          },
+          "integration": {
+            "classes": 16
+          },
+          "deterministic": {
+            "classes": 11
+          }
+        },
+        "markers-core": {
+          "gating": {
+            "classes": 2
+          },
+          "component": {
+            "classes": 1
+          },
+          "e2e": {
+            "classes": 2
+          }
+        },
+        "test-harness": {
+          "gating": {
+            "classes": 3
+          },
+          "component": {
+            "classes": 14
+          },
+          "integration": {
+            "classes": 6
+          },
+          "deterministic": {
+            "classes": 14
+          },
+          "nonfunctional": {
+            "classes": 10
+          }
+        }
+      }
+    }
   },
   "roadmap": null,
   "followUps": [
@@ -914,7 +1618,14 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "documents": [],
-  "notes": {},
+  "notes": {
+    "corrections": [
+      {
+        "what": "The plan's revision after Quality Review 1 put a new item 4 into its section 3, so the items after it moved by one. The Verdicts of the workflow's gating test, the contributor guide and the changelog now cite items 5, 6 and 7, where they cited 4, 5 and 6. What each decided is unchanged.",
+        "when": "2026-12-25"
+      }
+    ]
+  },
   "issueBoards": {
     "1": "../../dashboard.html",
     "5": "../dashboard.html"

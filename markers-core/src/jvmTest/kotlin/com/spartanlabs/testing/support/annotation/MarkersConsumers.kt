@@ -22,7 +22,8 @@ import java.util.zip.ZipFile
  *
  * The settings are the sample's own, with no repositories mode: the two modules declare different repositories for the
  * same group, which `FAIL_ON_PROJECT_REPOS` forbids, and the sample applies no plugin under test that could add one.
- * Each module reports what `compileClasspath` resolves to.
+ * Where CI gives a mirror of Maven Central, in the system property `buildframework.central.mirror`, each module asks it
+ * before Maven Central. Each module reports what `compileClasspath` resolves to.
  */
 internal object MarkersConsumers {
 
@@ -112,6 +113,8 @@ internal object MarkersConsumers {
                 }
                 filter { includeGroup("io.github.spartanlaboratories") }
             }
+            // CI's init script gives the address of its mirror of Maven Central here; without the script there is none.
+            providers.systemProperty("buildframework.central.mirror").orNull?.let { mirror -> maven { url = uri(mirror) } }
             mavenCentral()
         }
 

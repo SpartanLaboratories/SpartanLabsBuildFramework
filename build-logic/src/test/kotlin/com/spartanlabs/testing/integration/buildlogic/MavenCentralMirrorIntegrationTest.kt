@@ -25,8 +25,9 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Integration tests - the init script that CI installs in the Gradle homes of its builds, applied by a nested build to
  * a sample that prints the repositories Gradle ends up with, in their order. Google's mirror of Maven Central comes
  * before every repository of settings that name Maven Central or the Plugin Portal, or that name no plugin repository.
- * Settings that name neither for dependencies get no mirror there, and a build script's own repositories stay as
- * written.
+ * Settings that name neither for dependencies get no mirror there. A build script's own repositories stay as written,
+ * and one that reads the mirror's address from the system property `buildframework.central.mirror` can put it first
+ * itself.
  *
  * The nested build is offline and resolves nothing, so the tests need no network and run on every system.
  * `WorkflowsGatingTest` holds the step that installs the script.
@@ -120,5 +121,23 @@ class MavenCentralMirrorIntegrationTest {
             ),
             repositories,
         )
+    }
+
+    @JUnitTest
+    fun `a build script that takes the mirror's address from the system property has it ahead of Central`() {
+        val repositories = repositoriesOf(
+            settings = "",
+            //language=kotlin
+            buildScript = """
+                |repositories {
+                |    providers.systemProperty("buildframework.central.mirror").orNull?.let { mirror ->
+                |        maven { name = "Offered"; url = uri(mirror) }
+                |    }
+                |    mavenCentral()
+                |}
+                |""".trimMargin(),
+        )
+
+        assertEquals(listOf("Offered", "MavenRepo"), repositories["project"])
     }
 }

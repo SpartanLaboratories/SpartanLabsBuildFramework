@@ -77,7 +77,9 @@ runner, with a JDK 21 where it runs Gradle:
   version released hours ago: Maven Central limits the addresses that hosted runners share and answers 429. Before its
   Gradle command, each job installs `.github/gradle/maven-central-mirror.init.gradle.kts` in the two Gradle homes its
   builds use, `~/.gradle` and the nested builds' `build/testkit/home`. A new job that runs Gradle takes the same step.
-  Builds outside this workflow are untouched.
+  The script leaves the repositories a build script names alone, so a sample whose build scripts name Maven Central takes
+  the mirror's address from the system property `buildframework.central.mirror`, which the script sets, ahead of
+  `mavenCentral()`. Builds outside this workflow are untouched.
 - **A failed build or nested-build job uploads its reports** as an artifact of the run.
 - **`Plugin [id: ...] was not found` on a hosted run is not always a missing plugin.** Gradle reports any failed
   request for a plugin's marker that way and hides the cause, a 403 or a dropped connection among them.

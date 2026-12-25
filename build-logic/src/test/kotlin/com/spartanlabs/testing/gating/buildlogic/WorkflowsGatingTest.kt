@@ -31,7 +31,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  *
  * The Gradle commands of `ci.yml` are three, and `--stacktrace` and `--continue` are their only options. The step
  * directly before each installs the init script that makes the job's builds and their nested builds ask a mirror of Maven
- * Central first. Only a newer push to a pull request cancels a run, never a push to `main`.
+ * Central first, and the script names Google's mirror. Only a newer push to a pull request cancels a run, never a push to
+ * `main`.
  */
 class WorkflowsGatingTest {
 
@@ -207,6 +208,14 @@ class WorkflowsGatingTest {
         // The nested builds' home, as the convention that sets it names it.
         val homeSource = readRepositoryFile("build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestKitHomeLock.kt")
         assertTrue("dir(\"build/testkit/home\")" in homeSource)
+    }
+
+    @JUnitTest
+    fun `the init script names Google's mirror of Maven Central`() {
+        // The whole statement, so a mistyped address fails here and not first in a CI job.
+        val script = readRepositoryFile(".github/gradle/maven-central-mirror.init.gradle.kts")
+
+        assertTrue("val mirrorUrl = \"https://maven-central.storage-download.googleapis.com/maven2/\"" in script)
     }
 
     @JUnitTest
