@@ -1,5 +1,5 @@
 // repository-build — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-14-first-release eaa20ff (2026-12-24). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework fix/issue-46-testkit-maven-central-429 00c77a6 (2026-12-25). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -40,6 +40,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         }
         user -> repo.rb.root "Runs the build through"
         repo.ci -> repo.rb.root "Runs the build, the API reference and the test-set tasks of"
+        repo.rb -> repo.ci "Checks the workflow and tests the init script of its mirror of Maven Central in"
         repo.site -> repo.rb.root "Publishes the API reference aggregate of"
         repo.rb -> repo.site "Checks the pages and the workflow of"
         repo.rb.root -> repo.plugins "Includes"

@@ -8,6 +8,11 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 
 ## [Unreleased]
 
+### Fixed
+
+- CI's builds, the nested builds of the plugin tests among them, ask a mirror of Maven Central first, so Maven Central's
+  HTTP 429 ("too many requests") no longer fails them (#46).
+
 ## [1.0.0] - 2026-12-24
 
 The framework's first release: its three plugins and its version catalog. The

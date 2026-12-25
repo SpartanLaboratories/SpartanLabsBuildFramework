@@ -1,6 +1,6 @@
 {
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "systems": [
     {
       "slug": "spartanlabsbuildframework",
@@ -13,8 +13,8 @@
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"},
-      "lastAmended": {"issue": 14, "sha": "eaa20ff"},
+      "asIs": {"ref": "fix/issue-46-testkit-maven-central-429", "sha": "00c77a6", "date": "2026-12-25T18:50:50Z"},
+      "lastAmended": {"issue": 46, "sha": "00c77a6"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/",
@@ -48,7 +48,7 @@
       "c4": {
         "workspace.dsl": "repo.rb",
         "repository-build/workspace.dsl": "repo.rb"
-      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}
+      }, "asIs": {"ref": "fix/issue-46-testkit-maven-central-429", "sha": "00c77a6", "date": "2026-12-25T18:50:50Z"}, "lastAmended": {"issue": 46, "sha": "00c77a6"}
     },
     {
       "slug": "version-catalog",
@@ -224,7 +224,7 @@
       "c4": {
         "workspace.dsl": "repo.mk",
         "markers/workspace.dsl": "repo.mk"
-      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}, "version": "1.0.0"
+      }, "asIs": {"ref": "fix/issue-46-testkit-maven-central-429", "sha": "00c77a6", "date": "2026-12-25T18:50:50Z"}, "lastAmended": {"issue": 46, "sha": "00c77a6"}, "version": "1.0.0"
     },
     {
       "slug": "test-harness",
@@ -279,7 +279,8 @@
       "visibility": "internal-repo",
       "function": "Runs the build, the API documentation job and the nested-build tests on every push and pull request to main.",
       "paths": [
-        ".github/workflows/ci.yml"
+        ".github/workflows/ci.yml",
+        ".github/gradle/maven-central-mirror.init.gradle.kts"
       ],
       "plannedBy": {
         "issue": 1,
@@ -290,7 +291,7 @@
       "c4": {
         "workspace.dsl": "repo.ci",
         "continuous-integration/workspace.dsl": "repo.ci"
-      }, "asIs": {"ref": "feat/issue-13-project-site", "sha": "c53cc63", "date": "2026-12-23T13:42:08Z"}, "lastAmended": {"issue": 13, "sha": "c53cc63"}
+      }, "asIs": {"ref": "fix/issue-46-testkit-maven-central-429", "sha": "00c77a6", "date": "2026-12-25T18:50:50Z"}, "lastAmended": {"issue": 46, "sha": "00c77a6"}
     },
     {
       "slug": "project-site",

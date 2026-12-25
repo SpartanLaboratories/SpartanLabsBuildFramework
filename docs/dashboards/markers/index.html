@@ -502,15 +502,15 @@ footer code{color:var(--ink-2)}
 span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 /* the slots' CSS (verify/slots.json), each owned by one job */
 /* slot s51 begin */
-/* The public surface's Tab (its script's slot): the counts as filter Chips; the seams, one Row each (its supplied implementations, its Card with
+/* The public surface's Tab (its script's slot): the counts as filter ToggleButtons; the seams, one Row each (its supplied implementations, its Card with
    two neutral tier Badges, the members it is passed to), drawn in SVG and stacked as Cards under 760 px; every public declaration, one Row
    each, a Card per Row under 760 px. Tiers are never coloured; a Row's colour (--sc) is its component's side or its part's colour. */
-#slot-s55 .filter-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
-#slot-s55 .filter-chip{appearance:none;font:12px/1.2 var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink-2);cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
-#slot-s55 .filter-chip b{color:var(--ink);font-weight:700}
-#slot-s55 .filter-chip:hover{border-color:var(--ink-2)}
-#slot-s55 .filter-chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#slot-s55 .filter-chip[aria-pressed="true"] b{color:var(--bg)}
+#slot-s55 .surface-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+#slot-s55 .filter-togglebutton{appearance:none;font:12px/1.2 var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink-2);cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
+#slot-s55 .filter-togglebutton b{color:var(--ink);font-weight:700}
+#slot-s55 .filter-togglebutton:hover{border-color:var(--ink-2)}
+#slot-s55 .filter-togglebutton[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#slot-s55 .filter-togglebutton[aria-pressed="true"] b{color:var(--bg)}
 #slot-s55 .fact-label{font:12px/1.2 var(--mono);padding:6px 4px;color:var(--ink-2);overflow-wrap:anywhere}
 #slot-s55 .fact-label b{color:var(--ink)}
 #slot-s55 .fact-label.gap-label{font-style:italic;color:var(--muted)}
@@ -594,7 +594,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 #slot-s55 .legend i.seam-swatch{border-color:var(--ink-2);background:var(--surface-2);border-width:2px}
 #slot-s55 .legend i.fold-swatch{background:var(--surface-2)}
 #slot-s55 .legend svg.sample-arrow{flex:none}
-#slot-s55 .legend .filter-chip{cursor:default;padding:2px 6px}
+#slot-s55 .legend .filter-togglebutton{cursor:default;padding:2px 6px}
 #slot-s55 .legend .tier-text{font:11px var(--mono);color:var(--ink-2)}
 .inspector .tier-quote{margin:4px 0;padding:6px 8px;border-left:3px solid var(--line);background:var(--surface-2);font-size:12.5px;color:var(--ink);border-radius:3px}
 .inspector .surface-list{margin:2px 0;padding-left:16px}
@@ -801,8 +801,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {"id": "types", "label": "Types", "value": "1 public", "note": "0 internal"},
     {"id": "threads", "label": "Threads", "value": "none", "note": "an annotation runs nothing"},
     {"id": "publications", "label": "Publications", "value": "2", "note": "markers-core · markers-core-jvm"},
-    {"id": "tests", "label": "Tests", "value": "5 classes", "note": "across 3 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "1 untyped"}
+    {"id": "tests", "label": "Tests", "value": "6 classes", "note": "across 3 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "2 untyped"}
   ],
   "sides": {"server": "the shared sources", "client": "the publications", "wire": "the proofs", "consumer": "a library's consumer", "external": "the test repository"},
   "words": {"sends": "Hands on"},
@@ -906,7 +906,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "t": "The consumer proof",
             "s": ["publishes to build/test-repo, then", "builds two Kotlin 2.2.0 modules:", "one reads the metadata,", "one only the POMs"],
             "d": {
-              "role": "One nested build with every warning an error. Each consumer has to resolve one jar of markers-core-jvm and the standard library 2.3.0 and no other, and its own class has to name the annotation.",
+              "role": "One nested build with every warning an error. Each consumer has to resolve one jar of markers-core-jvm and the standard library 2.3.0 and no other, and its own class has to name the annotation. On CI both ask the workflow's mirror of Maven Central before Maven Central, by the address in the system property buildframework.central.mirror.",
               "vis": "end-to-end test",
               "files": [
                 "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/e2e/annotation/MarkersConsumersEndToEndTest.kt",
@@ -1303,14 +1303,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "5 classes",
+      "sub": "6 classes",
       "body": [
         {
           "id": "bars",
           "kind": "bars",
           "label": "Test classes per test set",
           "rows": [
-            {"id": "gating", "name": "gating", "count": 2, "text": "2"},
+            {"id": "gating", "name": "gating", "count": 3, "text": "3"},
             {"id": "component", "name": "component", "count": 1, "text": "1"},
             {"id": "e2e", "name": "e2e", "count": 2, "text": "2"}
           ]
@@ -1318,7 +1318,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         {
           "id": "packages-com-spartanlabs-testing-set",
           "kind": "text",
-          "text": "Packages `com.spartanlabs.testing.<set>.annotation`; run one set with `./gradlew :markers-core:gatingTest`. The e2e set publishes to a local test repository first and is not on `check`. Report: `build/reports/tests/index.html`."
+          "text": "Packages `com.spartanlabs.testing.<set>.annotation`; run one set with `./gradlew :markers-core:gatingTest`. One gating class reads the consumer proof's build scripts and holds that each asks CI's mirror before Maven Central. The e2e set publishes to a local test repository first and is not on `check`. Report: `build/reports/tests/index.html`."
         }
       ]
     },
@@ -1374,7 +1374,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "1 item · 2026-12-23",
+      "sub": "2 items · 2026-12-25",
       "body": [
         {
           "id": "roadmap",
@@ -1429,6 +1429,80 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                 },
                 {"id": "10-more-its-issues-touch", "kind": "text", "text": "10 more of its issues touch other systems.", "role": "more"}
               ]
+            },
+            {
+              "id": "spartanlabsbuildframework-65",
+              "issue": 65,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
+              "chain": {
+                "landed": 0,
+                "total": 31,
+                "units": [
+                  {"name": "CI's dependency resolution", "state": "current"},
+                  {"name": "The framework built by its own release", "state": "todo"},
+                  {"name": "This build's release guard", "state": "todo"},
+                  {"name": "The release process and the publishing plugin", "state": "todo"},
+                  {"name": "Umbrella check: a folder that does not exist", "state": "todo"},
+                  {"name": "The JVM library plugin under isolated projects", "state": "todo"},
+                  {"name": "KotlinBottools onto the framework", "state": "todo"},
+                  {"name": "The Kotlin a library promises its consumers", "state": "todo"},
+                  {"name": "Test fixtures of a published module", "state": "todo"},
+                  {"name": "WebTools: the JVM modules", "state": "todo"},
+                  {"name": "MyGameTools onto the framework", "state": "todo"},
+                  {"name": "The Gradle the framework is tested on", "state": "todo"},
+                  {"name": "The multiplatform library plugin", "state": "todo"},
+                  {"name": "The markers for JavaScript and Wasm", "state": "todo"},
+                  {"name": "GeneralTools 3.0.0 onto the framework", "state": "todo"},
+                  {"name": "SpartanGraphics onto the framework", "state": "todo"},
+                  {"name": "WebTools: the multiplatform modules", "state": "todo"},
+                  {"name": "The organization's Dokka theme", "state": "todo"},
+                  {"name": "Values a library's modules share", "state": "todo"},
+                  {"name": "The root of a multi-module library", "state": "todo"},
+                  {"name": "A settings plugin", "state": "todo"},
+                  {"name": "Conventions for a JVM application", "state": "todo"},
+                  {"name": "Harness: a directory that is not a path", "state": "todo"},
+                  {"name": "Harness: an Error hidden by close()", "state": "todo"},
+                  {"name": "The in-memory project helper's tests", "state": "todo"},
+                  {"name": "A smoke test of behaviour in the gating sets", "state": "todo"},
+                  {"name": "System types on the state board", "state": "todo"},
+                  {"name": "How Gradle plugin code logs", "state": "todo"},
+                  {"name": "The framework's card on the organization's page", "state": "todo"},
+                  {"name": "MyGameServer's compiler", "state": "todo"},
+                  {"name": "MyGameClient's compiler", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartanlabsbuildframework-46",
+                      "issue": 46,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-20",
+                      "issue": 20,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "JavaScript and Wasm targets for the markers",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "29-more-its-issues-touch",
+                  "kind": "text",
+                  "text": "29 more of its issues touch other systems, or are other repositories'.",
+                  "role": "more"
+                }
+              ]
             }
           ]
         }
@@ -1437,23 +1511,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-24",
-      "body": [
-        {
-          "id": "issues",
-          "kind": "issues",
-          "rows": [
-            {
-              "id": "spartanlabsbuildframework-20",
-              "issue": 20,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "JavaScript and Wasm targets for the markers",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            }
-          ]
-        }
-      ]
+      "sub": "0 open · 2026-12-25",
+      "body": [{"id": "none", "kind": "text", "text": "None: a roadmap item claims every open issue that touches the system."}]
     },
     {
       "id": "plans-documents",
@@ -1485,6 +1544,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "text": "[#14](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14) [The first release](board:14) — the issue board that took the markers' line to `1.0.0` and added the test of the published files; [as built](file:docs/plans/1-jvm-build-framework/14-first-release/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/14-first-release/consequences.md)"
             },
             {
+              "id": "46-mirror-maven-central-issue",
+              "text": "[#46](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/46) [CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central](board:46) — the issue board that made the consumer proof ask CI's mirror of Maven Central first; [as built](file:docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/final-implementation.md), [the known gaps it leaves](file:docs/plans/1-jvm-build-framework/5-ci/consequences.md#8-known-gaps)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -1501,7 +1564,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     "boards": {
       "1": "at:docs/plans/1-jvm-build-framework",
       "11": "at:docs/plans/1-jvm-build-framework/11-markers",
-      "14": "at:docs/plans/1-jvm-build-framework/14-first-release"
+      "14": "at:docs/plans/1-jvm-build-framework/14-first-release",
+      "46": "at:docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429",
+      "65": "at:docs/plans/65-roadmap-after-1-0-0"
     }
   }
 }
@@ -1513,13 +1578,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "markers",
   "version": "1.0.0",
-  "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"},
-  "lastAmended": {"issue": 14, "title": "The first release", "sha": "eaa20ff"},
-  "written": {"sha": "eaa20ff"},
-  "surface": {"computed": {"sha": "eaa20ff", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/", "modules": [{"module": "markers-core", "explicitApi": true, "version": null, "dump": {"path": "markers-core/api/markers-core.api", "lines": 3, "classes": 1, "members": 0}}], "types": [{"name": "SupportedExtension", "kind": "annotation", "mods": "annotation", "system": "markers", "set": "commonMain", "file": "markers-core/src/commonMain/kotlin/com/spartanlabs/annotation/SupportedExtension.kt", "line": 20, "ref": "markers-core/com.spartanlabs.annotation/-supported-extension/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}], "functions": [], "taken": []},
-  "consumers": {"computed": {"sha": "eaa20ff", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T05:48:26Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}], "artifact": {"module": "markers-core", "coordinates": "io.github.spartanlaboratories:markers-core", "version": "1.0.0", "unreleased": false, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "2dd937d", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "208a1f2", "found": []}, {"repo": ".dashboards", "sha": "d0a3bd7", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Annotates its seams with"}, {"kind": "person", "name": "Library consumer", "rel": "Compiles against, through a library's api dependency"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
-  "figures": {"computed": {"sha": "eaa20ff", "from": "git"}, "source": {"files": 1, "lines": 20}, "types": {"public": 1, "internal": 0}, "seams": 0, "dump": {"lines": 3, "classes": 1, "members": 0}, "tests": {"classes": 5, "tests": 27}},
-  "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 1, "lines": 20}, "types": {"public": 1, "internal": 0}, "seams": 0, "dump": {"lines": 3, "classes": 1, "members": 0}, "tests": {"classes": 4, "tests": 23}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 1, "lines": 20}, "types": {"public": 1, "internal": 0}, "seams": 0, "dump": {"lines": 3, "classes": 1, "members": 0}, "tests": {"classes": 5, "tests": 27}}]
+  "asIs": {"ref": "fix/issue-46-testkit-maven-central-429", "sha": "00c77a6", "date": "2026-12-25T18:50:50Z"},
+  "lastAmended": {"issue": 46, "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central", "sha": "00c77a6"},
+  "written": {"sha": "00c77a6"},
+  "surface": {"computed": {"sha": "00c77a6", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/", "modules": [{"module": "markers-core", "explicitApi": true, "version": null, "dump": {"path": "markers-core/api/markers-core.api", "lines": 3, "classes": 1, "members": 0}}], "types": [{"name": "SupportedExtension", "kind": "annotation", "mods": "annotation", "system": "markers", "set": "commonMain", "file": "markers-core/src/commonMain/kotlin/com/spartanlabs/annotation/SupportedExtension.kt", "line": 20, "ref": "markers-core/com.spartanlabs.annotation/-supported-extension/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}], "functions": [], "taken": []},
+  "consumers": {"computed": {"sha": "00c77a6", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-25T19:31:29Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}], "artifact": {"module": "markers-core", "coordinates": "io.github.spartanlaboratories:markers-core", "version": "1.0.0", "unreleased": false, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "bf50b40", "found": []}, {"repo": "KotlinBottools", "sha": "29de98e", "found": []}, {"repo": "SpartanGraphics", "sha": "209dc49", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "4d70ccb", "found": []}, {"repo": ".dashboards", "sha": "ac64cde", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Annotates its seams with"}, {"kind": "person", "name": "Library consumer", "rel": "Compiles against, through a library's api dependency"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "figures": {"computed": {"sha": "00c77a6", "from": "git"}, "source": {"files": 1, "lines": 20}, "types": {"public": 1, "internal": 0}, "seams": 0, "dump": {"lines": 3, "classes": 1, "members": 0}, "tests": {"classes": 6, "tests": 28}},
+  "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 1, "lines": 20}, "types": {"public": 1, "internal": 0}, "seams": 0, "dump": {"lines": 3, "classes": 1, "members": 0}, "tests": {"classes": 4, "tests": 23}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 1, "lines": 20}, "types": {"public": 1, "internal": 0}, "seams": 0, "dump": {"lines": 3, "classes": 1, "members": 0}, "tests": {"classes": 5, "tests": 27}}, {"sha": "00c77a6", "date": "2026-12-25T18:50:50Z", "source": {"files": 1, "lines": 20}, "types": {"public": 1, "internal": 0}, "seams": 0, "dump": {"lines": 3, "classes": 1, "members": 0}, "tests": {"classes": 6, "tests": 28}}]
 }
 </script>
 
@@ -1527,7 +1592,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // markers — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-14-first-release eaa20ff (2026-12-24). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework fix/issue-46-testkit-maven-central-429 00c77a6 (2026-12-25). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -1545,7 +1610,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 jvm = component "markers-core-jvm" "The JVM publication: the Java 11 classes, with kotlin-stdlib 2.3.0 as their one dependency." "Maven publication" "Public"
                 // ---- the proofs ----
                 common = component "markers-core-commoncheck" "Compiles the shared sources for JavaScript, so they stay free of JVM-only API; runs and publishes nothing." "unpublished check module" "Internal"
-                consumers = component "Consumer proof" "Two Kotlin 2.2.0 modules in one nested build compile against the published files, one by the metadata and one by the POMs alone." "end-to-end test" "Internal"
+                consumers = component "Consumer proof" "Two Kotlin 2.2.0 modules in one nested build compile against the published files, one by the metadata and one by the POMs alone; on CI they ask the workflow's mirror of Maven Central first." "end-to-end test" "Internal"
                 files = component "Published-file test" "Reads the files both publications wrote, their checksums, sources, API pages and POM entries; it starts no build." "end-to-end test" "Internal"
             }
             rb = container "Repository build" "Configures both modules: the version line, the floors, the publications." "Included build"
@@ -2647,15 +2712,15 @@ const kdOf=r=>kindText(r.t)+(r.gated?" · gated":"")+(r.taken?" · of "+sysLabel
 /* ---------- the counts, each a filter ---------- */
 function countsHtml(M){
   const T=M.rows.filter(r=>!r.fn), F=M.rows.filter(r=>r.fn), n=k=>M.rows.filter(FILTERS[k]).length, typed=M.rows.filter(r=>!r.listed);
-  const chip=(k,c,label)=>`<button type="button" class="filter-chip" data-filter="${k}" aria-pressed="${FILTER===k}"><b>${num(c)}</b> ${E(label)}</button>`;
+  const count=(k,c,label)=>`<button type="button" class="filter-togglebutton" data-filter="${k}" aria-pressed="${FILTER===k}"><b>${num(c)}</b> ${E(label)}</button>`;
   const fact=(h,gap)=>`<span class="fact-label${gap?" gap-label":""}">${h}</span>`;
-  let h=chip("all",M.rows.length,M.rows.length===1?"public declaration":"public declarations")+fact(`${plural(T.length,"type")} · ${plural(F.length,"top-level function or property","top-level functions and properties")}`);
-  h+=chip("seams",n("seams"),n("seams")===1?"seam":"seams");
-  if(n("gated")) h+=chip("gated",n("gated"),"gated by an opt-in to extend");
-  if(n("sealed")) h+=chip("sealed",n("sealed"),"sealed");
-  if(n("dump")) h+=chip("dump",n("dump"),"in the ABI dump");
-  if(n("source")) h+=chip("source",n("source"),"source only, not in the dump");
-  if(n("unmarked")) h+=chip("unmarked",n("unmarked"),"tier not marked or not stated");
+  let h=count("all",M.rows.length,M.rows.length===1?"public declaration":"public declarations")+fact(`${plural(T.length,"type")} · ${plural(F.length,"top-level function or property","top-level functions and properties")}`);
+  h+=count("seams",n("seams"),n("seams")===1?"seam":"seams");
+  if(n("gated")) h+=count("gated",n("gated"),"gated by an opt-in to extend");
+  if(n("sealed")) h+=count("sealed",n("sealed"),"sealed");
+  if(n("dump")) h+=count("dump",n("dump"),"in the ABI dump");
+  if(n("source")) h+=count("source",n("source"),"source only, not in the dump");
+  if(n("unmarked")) h+=count("unmarked",n("unmarked"),"tier not marked or not stated");
   h+=fact(`a tier sentence on <b>${num(typed.filter(r=>fromOf(r.t)==="sentence").length)}</b> of ${num(typed.length)}`);
   const marked=typed.filter(r=>str(r.t.tier)&&fromOf(r.t)!=="sentence").length; if(marked) h+=fact(`a tier read from a marker on <b>${num(marked)}</b>`);
   if(M.taken.length) h+=fact(`takes ${plural(M.taken.length,"seam")} of other systems`);
@@ -2740,7 +2805,7 @@ function legendHtml(M,bands,taken){
   if(M.rows.some(r=>NM.test(r.call||"")||NM.test(r.ext||""))) l.push(`<span><span class="tier-badge nm">? not marked</span> no tier stated in the code: never Stable Core by default; "? not stated": its sentence speaks of extending only</span>`);
   if(M.rows.some(r=>r.gaps.length)) l.push(`<span><i class="gapk">gap</i>italic, muted: what the build does not check</span>`);
   if(M.rows.some(r=>str(r.t.tier)&&fromOf(r.t)!=="sentence")) l.push(`<span><span class="tier-text">Experimental<sup>*</sup></span> a tier read from a marker the code carries, not a KDoc sentence (the inspector names it)</span>`);
-  l.push(`<span><span class="filter-chip" aria-hidden="true"><b>n</b></span> a count is a filter: pressed, only its Rows show and the other seams fade</span>`,`<span>✓ in the dump · source only: not in the dump · not checked: no ABI dump</span>`);
+  l.push(`<span><span class="filter-togglebutton" aria-hidden="true"><b>n</b></span> a count is a filter: pressed, only its Rows show and the other seams fade</span>`,`<span>✓ in the dump · source only: not in the dump · not checked: no ABI dump</span>`);
   if(M.rows.some(r=>str(r.t.ref))) l.push(`<span>reference: the page in the generated reference, relative to its root${referenceSite()?" (the link on the counts line)":", which no registry entry records"}; not linked one by one</span>`);
   return `<div class="legend">${l.join("")}</div>`; }
 
@@ -2793,7 +2858,7 @@ const LEDE=KIND==="supersystem"?"One Row per seam across its parts: what impleme
 /* a surface the stamp could not read: one line with its reason, the Tab shown */
 const errorHtml=M=>`<p class="surface-error">not recorded at ${E(M.sha||"?")}: ${E(M.error)}</p><div class="legend"><span><i class="gapk">not recorded</i>italic, muted: the public surface could not be read at the stamp, so nothing else is drawn</span></div>`;
 function draw(el){ const M=model(); if(!M){ el.innerHTML=""; return; } wire(el); watchPanel(el); if(M.error){ el.innerHTML=errorHtml(M); return; } const bands=bandsOf(M), taken=takenBands(M);
-  el.innerHTML=`<p class="lede">${E(LEDE)}</p><div class="filter-chips" role="group" aria-label="The counts, each a filter of the Rows">${countsHtml(M)}</div><h3 class="surface-sub">Seams <small>what implements each, and the members it is passed to</small></h3><div class="seam-map">${mapSvg(M,bands,taken)}<div class="seam-stack">${stackHtml(M,bands,taken)}</div></div><h3 class="surface-sub">Public declarations <small>one Row each, grouped</small></h3><div class="surface-scroll">${tableHtml(M)}</div>${legendHtml(M,bands,taken)}`; }
+  el.innerHTML=`<p class="lede">${E(LEDE)}</p><div class="surface-filters" role="group" aria-label="The counts, each a filter of the Rows">${countsHtml(M)}</div><h3 class="surface-sub">Seams <small>what implements each, and the members it is passed to</small></h3><div class="seam-map">${mapSvg(M,bands,taken)}<div class="seam-stack">${stackHtml(M,bands,taken)}</div></div><h3 class="surface-sub">Public declarations <small>one Row each, grouped</small></h3><div class="surface-scroll">${tableHtml(M)}</div>${legendHtml(M,bands,taken)}`; }
 /* the component map's entry (hook structure-inspector): the public types the chosen component holds, each opening its entry on this Tab */
 const TAB="t-t6";
 function holds(n,t){ if(KIND==="supersystem") return !!n.sys&&t.system===n.sys; return nodeOf(t)===n||(!!t.file&&arr(n.d&&n.d.files).some(f=>endsAt(str(t.file),str(f)))); }

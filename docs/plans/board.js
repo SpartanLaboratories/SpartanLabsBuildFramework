@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-25T18:49:24Z",
+  "generated": "2026-12-25T19:32:40Z",
   "asOf": "2026-12-25",
   "tree": {
     "ref": "main",
-    "sha": "21b27c4"
+    "sha": "7fc538a"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -358,7 +358,7 @@ window.dashboardLive&&window.dashboardLive("board",
           {
             "issue": 46,
             "slug": "ci-dependency-resolution",
-            "step": "branch"
+            "step": "document"
           }
         ],
         "next": {
@@ -6223,9 +6223,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": "fix/issue-46-testkit-maven-central-429",
       "system": "continuous-integration",
       "step": "document",
-      "detail": "Document: 0 of 7 stages done; Documentation review current.",
+      "detail": "Document: 5 of 7 stages done; State boards current.",
       "since": "2026-12-25T18:44:33Z",
-      "updated": "2026-12-25T18:44:33Z",
+      "updated": "2026-12-25T19:27:24Z",
       "qa": [
         {
           "pass": 1,
@@ -6904,6 +6904,13 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "unscheduled": [
+    {
+      "issue": 74,
+      "title": "The Pages workflow still resolves from Maven Central alone, so Central's HTTP 429 can fail a site deploy",
+      "labels": [],
+      "created": "2026-12-25",
+      "system": "project-site"
+    },
     {
       "issue": 73,
       "title": "verifyJavaFloor skips versioned classes that the floor's own Java release loads",

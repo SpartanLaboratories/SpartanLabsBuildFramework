@@ -50,7 +50,7 @@
             "t": "Repository build",
             "s": "built · included build",
             "d": {
-              "role": "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with eight conventions (buildframework.kotlin-jvm, .plugin-module, .multiplatform-library, .markers-line, .common-check, .test-sets, which serves the test source set of the module's kind, .nested-build-tests, and .publication, which gives Dokka to a Gradle plugin module in Kotlin and to a multiplatform library, writes the organization's POM entries, the licence Apache-2.0 and an SCM connection over https among them, signs nothing of a module a build publishes only to its test repository, and releases nothing with an upload to Maven Central, whatever Gradle property is set; a release waits up to an hour for Maven Central's validation), the task type GenerateBuildVersions that writes a plugin module's version constants, the task type VerifySharedSources, the guard of a check module's shared sources, the catalog helpers marker() and notation(), and the root scripts, which include build-base, build-catalog, build-jvm-library, build-publishing, markers-core, markers-core-commoncheck, test-harness and acceptance-tests and aggregate the API reference of the three plugins and the markers, on Gradle 9.7.1 and a JDK 21 toolchain. Its settings resolve from Maven Central alone and fail a build on a repository a project declares.",
+              "role": "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with eight conventions (buildframework.kotlin-jvm, .plugin-module, .multiplatform-library, .markers-line, .common-check, .test-sets, which serves the test source set of the module's kind, .nested-build-tests, and .publication, which gives Dokka to a Gradle plugin module in Kotlin and to a multiplatform library, writes the organization's POM entries, the licence Apache-2.0 and an SCM connection over https among them, signs nothing of a module a build publishes only to its test repository, and releases nothing with an upload to Maven Central, whatever Gradle property is set; a release waits up to an hour for Maven Central's validation), the task type GenerateBuildVersions that writes a plugin module's version constants, the task type VerifySharedSources, the guard of a check module's shared sources, the catalog helpers marker() and notation(), and the root scripts, which include build-base, build-catalog, build-jvm-library, build-publishing, markers-core, markers-core-commoncheck, test-harness and acceptance-tests and aggregate the API reference of the three plugins and the markers, on Gradle 9.7.1 and a JDK 21 toolchain. Its settings resolve from Maven Central alone and fail a build on a repository a project declares; on CI an init script outside the build puts a mirror of Maven Central first.",
               "issues": "Built; the architecture, §6.1."
             }
           },
@@ -134,7 +134,7 @@
             "t": "Markers",
             "s": "built · markers line · released",
             "d": {
-              "role": "markers-core: @SupportedExtension, in com.spartanlabs.annotation, in the shared sources of a Kotlin Multiplatform library with one target, the JVM, on the markers line (markersVersion), apart from the framework's. It publishes two publications: markers-core, whose root POM depends on markers-core-jvm alone, and markers-core-jvm, Java 11 bytecode at Kotlin language and API version 2.3 with kotlin-stdlib 2.3.0, which a Kotlin 2.2.0 compiler reads. Its API dump holds the annotation; its gating and component sets run under check, and its e2e set publishes both publications to its test repository and reads them, with two Kotlin 2.2.0 consumers in one nested build and file by file. markers-core-commoncheck, unpublished, compiles the same shared sources for JavaScript behind the guard verifySharedSources. Configured by build-logic's markers-line, multiplatform-library, test-sets, nested-build-tests and publication conventions, the check module by common-check; built, and released at 1.0.0 on 2026-12-24.",
+              "role": "markers-core: @SupportedExtension, in com.spartanlabs.annotation, in the shared sources of a Kotlin Multiplatform library with one target, the JVM, on the markers line (markersVersion), apart from the framework's. It publishes two publications: markers-core, whose root POM depends on markers-core-jvm alone, and markers-core-jvm, Java 11 bytecode at Kotlin language and API version 2.3 with kotlin-stdlib 2.3.0, which a Kotlin 2.2.0 compiler reads. Its API dump holds the annotation; its gating and component sets run under check, and its e2e set publishes both publications to its test repository and reads them, with two Kotlin 2.2.0 consumers in one nested build, which on CI asks the workflow's mirror of Maven Central first, and file by file. markers-core-commoncheck, unpublished, compiles the same shared sources for JavaScript behind the guard verifySharedSources. Configured by build-logic's markers-line, multiplatform-library, test-sets, nested-build-tests and publication conventions, the check module by common-check; built, and released at 1.0.0 on 2026-12-24.",
               "issues": "Built; the architecture, §6.7."
             }
           },
@@ -176,7 +176,7 @@
             "t": "Continuous integration",
             "s": "built · GitHub Actions workflow",
             "d": {
-              "role": "Runs the build, the API reference and the nested-build tests for every push and pull request to main: .github/workflows/ci.yml, with Build (gradlew build), API docs (Dokka), a job Nested builds (<set>) for each of the three nested-build sets, and Plugin tests (TestKit), which passes only when every set did; each on ubuntu-latest, its actions pinned by commit and its token limited to contents: read. main's ruleset requires the first two and the last.",
+              "role": "Runs the build, the API reference and the nested-build tests for every push and pull request to main: .github/workflows/ci.yml, with Build (gradlew build), API docs (Dokka), a job Nested builds (<set>) for each of the three nested-build sets, and Plugin tests (TestKit), which passes only when every set did; each on ubuntu-latest, its actions pinned by commit and its token limited to contents: read. main's ruleset requires the first two and the last. Directly before its Gradle command each job copies an init script, .github/gradle/maven-central-mirror.init.gradle.kts, into the Gradle homes of its own build and of its nested builds, so they ask Google's mirror of Maven Central first and the repository behind it for what the mirror does not have.",
               "issues": "Built; the architecture, §6.10."
             }
           },
@@ -266,8 +266,8 @@
           "sys": "test-harness",
           "kind": "process",
           "created": "by NestedBuild, in a test of the integration, e2e or nonfunctional set, which run on their own tasks and not on check",
-          "runs": "a sample build on the Gradle of the outer build, its daemon on the test JVM's JDK, through TestKit; its environment has no ORG_GRADLE_PROJECT_ variable. Every nested-build task shares one TestKit home behind the build's single-permit lock, testKitHomeLock, so they run one at a time, each within a 30-minute timeout.",
-          "note": "test-harness NestedBuild; build-logic's nested-build-tests convention.",
+          "runs": "a sample build on the Gradle of the outer build, its daemon on the test JVM's JDK, through TestKit; its environment has no ORG_GRADLE_PROJECT_ variable. Every module's nested-build task shares one TestKit home behind the build's single-permit lock, testKitHomeLock, so they run one at a time, each within a 30-minute timeout.",
+          "note": "test-harness NestedBuild; build-logic's nested-build-tests convention. build-logic's own integration set starts three more, offline, through TestKit itself, in a directory of their own and outside that lock.",
           "short": "a sample build a test of the integration, e2e or nonfunctional set starts through TestKit, one at a time, with no ORG_GRADLE_PROJECT_ variable in its environment",
           "shown": "nested build {kind|process}"
         },
@@ -276,7 +276,7 @@
           "sys": "continuous-integration",
           "kind": "process",
           "created": "by GitHub Actions for every push and pull request to main, and by hand (workflow_dispatch); a newer push to a pull request cancels the run before it.",
-          "runs": "five jobs side by side, each on a fresh ubuntu-latest runner with a JDK 21: Build (gradlew build) runs ./gradlew build; API docs (Dokka) runs ./gradlew dokkaGeneratePublicationHtml; Nested builds (<set>) runs ./gradlew with one of integrationTest, e2eTest and nonfunctionalTest, a job for each. Then Plugin tests (TestKit) runs no Gradle and passes only when the three sets did. The limits are 30, 30, 60 for each set and 5 minutes; the build and the sets' jobs upload their reports when they fail.",
+          "runs": "five jobs side by side, each on a fresh ubuntu-latest runner with a JDK 21: Build (gradlew build) runs ./gradlew build; API docs (Dokka) runs ./gradlew dokkaGeneratePublicationHtml; Nested builds (<set>) runs ./gradlew with one of integrationTest, e2eTest and nonfunctionalTest, a job for each. Each of the five first copies the init script of the mirror of Maven Central into its two Gradle homes. Then Plugin tests (TestKit) runs no Gradle and passes only when the three sets did. The limits are 30, 30, 60 for each set and 5 minutes; the build and the sets' jobs upload their reports when they fail.",
           "note": ".github/workflows/ci.yml. Build (gradlew build), API docs (Dokka) and Plugin tests (TestKit) are the checks main's ruleset requires.",
           "short": "the build, the API reference and a job for each of the three nested-build sets, then one that sums up the sets, each on a fresh Linux runner, for every push and pull request to main",
           "shown": "six jobs {kind|process}"
@@ -702,7 +702,7 @@
               "part": "sys:continuous-integration",
               "cells": [
                 {"text": "Continuous integration", "head": true},
-                "A failed command fails its job: only the report uploads have a condition on a step, nothing continues on an error, and no step is retried; Gradle's own requests to a repository are retried as the repository build sets them. Each nested-build set has a job of its own, which no other set's failure ends, and Plugin tests (TestKit) then passes only when all three did. The build and the sets' jobs upload their reports when they fail. A job that hangs ends at its limit: 30 minutes, a set's 60. Any failed job blocks a merge: main's ruleset requires the build, the API docs and Plugin tests (TestKit)."
+                "A failed command fails its job: only the report uploads have a condition on a step, nothing continues on an error, and no step is retried; Gradle's own requests to a repository are retried as the repository build sets them, and go to a mirror of Maven Central first, since Maven Central answers 429 to the addresses hosted runners share. Each nested-build set has a job of its own, which no other set's failure ends, and Plugin tests (TestKit) then passes only when all three did. The build and the sets' jobs upload their reports when they fail. A job that hangs ends at its limit: 30 minutes, a set's 60. Any failed job blocks a merge: main's ruleset requires the build, the API docs and Plugin tests (TestKit). {gap|Known gap: when the mirror keeps answering 429 or a server error, or cannot be reached, the build fails; Maven Central is not asked.}"
               ]
             },
             {
@@ -814,7 +814,7 @@
               "part": "sys:continuous-integration",
               "cells": [
                 {"text": "Continuous integration", "head": true},
-                "None for a consumer: the workflow a merge waits on. A module joins the jobs by declaring its test sets and, when published, by its own Dokka task; no module edits the workflow."
+                "None for a consumer: the workflow a merge waits on. A module joins the jobs by declaring its test sets and, when published, by its own Dokka task; no module edits the workflow. A sample whose build scripts name Maven Central takes the mirror's address from the system property buildframework.central.mirror."
               ]
             },
             {
@@ -846,7 +846,7 @@
               "part": "sys:repository-build",
               "cells": [
                 {"text": "Repository build", "head": true},
-                "build-logic: gating 10 classes, 83 tests · component 13, 114 · deterministic 5, 26 under check; integration 1, 4 · nonfunctional 2, 12 on their own tasks, which start no nested build and which the root's tasks of those names run. The workflow folder, website/ and markers-core-commoncheck's script are inputs of gatingTest and test. One gating class, ReleaseDocumentsGatingTest, holds the README's coordinates and the two changelogs to the versions in gradle.properties. Report: build-logic/build/reports/tests/test/index.html, from `./gradlew :build-logic:test`. Its conventions' nested-build tests are the test harness's. {gap|Known gap: no test compares the organization's entries in a plugin marker's POM.}"
+                "build-logic: gating 10 classes, 86 tests · component 13, 114 · deterministic 5, 26 under check; integration 2, 7 · nonfunctional 2, 12 on their own tasks, which the root's tasks of those names run; three integration tests each start one offline nested build. The workflow folder, the init script of CI's mirror, website/ and markers-core-commoncheck's script are inputs of gatingTest and test. One gating class, ReleaseDocumentsGatingTest, holds the README's coordinates and the two changelogs to the versions in gradle.properties. Report: build-logic/build/reports/tests/test/index.html, from `./gradlew :build-logic:test`. Its conventions' nested-build tests are the test harness's. {gap|Known gap: no test compares the organization's entries in a plugin marker's POM.}"
               ]
             },
             {
@@ -900,7 +900,7 @@
               "part": "sys:markers",
               "cells": [
                 {"text": "Markers", "head": true},
-                "markers-core: gating 2 classes, 9 tests · component 1, 9 under jvmTest, which check runs; e2e 2, 9 on e2eTest, which publishes both publications to markers-core/build/test-repo first, not on check: one class starts one nested build through the test harness, and the other reads the published files, their checksums, sources, javadoc and POMs. markers-core-commoncheck has no tests: its check compiles the shared sources for JavaScript. Reports: markers-core/build/reports/tests/<task>/index.html."
+                "markers-core: gating 3 classes, 10 tests · component 1, 9 under jvmTest, which check runs; e2e 2, 9 on e2eTest, which publishes both publications to markers-core/build/test-repo first, not on check: one class starts one nested build through the test harness, and the other reads the published files, their checksums, sources, javadoc and POMs. markers-core-commoncheck has no tests: its check compiles the shared sources for JavaScript. Reports: markers-core/build/reports/tests/<task>/index.html."
               ]
             },
             {
@@ -927,7 +927,7 @@
               "part": "sys:continuous-integration",
               "cells": [
                 {"text": "Continuous integration", "head": true},
-                "no tests of its own: build-logic's gating WorkflowsGatingTest (13 tests) checks ci.yml's job names, triggers, conditions, commands, JDK, the limit of a set's job, the job that sums up the sets, its permission, its concurrency and the pin of every action of both workflows. {gap|No test compares the job names with the ruleset.}"
+                "no tests of its own: build-logic's gating WorkflowsGatingTest (16 tests) checks ci.yml's job names, triggers, conditions, commands, JDK, the limit of a set's job, the job that sums up the sets, its permission, its concurrency and the pin of every action of both workflows, and holds the step and the statements of the init script of the mirror of Maven Central; its integration MavenCentralMirrorIntegrationTest (3 tests) applies the script in offline nested builds and reads the order of the repositories. markers-core's gating MarkersConsumersGatingTest (1 test) holds the markers' sample to the mirror. {gap|No test compares the job names with the ruleset.}"
               ]
             },
             {
@@ -936,7 +936,7 @@
               "part": "sys:project-site",
               "cells": [
                 {"text": "Project site", "head": true},
-                "In build-logic's sets: gating 2 classes, 20 tests · deterministic 1, 7 under check; integration 1, 4, the assembly script run with bash, on Linux alone · nonfunctional 2, 12, the pages' accessibility and origins, on their own tasks, which the root's integrationTest and nonfunctionalTest run and which start no nested build. {gap|No test runs site.js, reads the API reference's own pages or measures contrast and focus order; the deployment is tested only by deploying.}"
+                "In build-logic's sets: gating 2 classes, 20 tests · deterministic 1, 7 under check; integration 1, 4, the assembly script run with bash, on Linux alone · nonfunctional 2, 12, the pages' accessibility and origins, on their own tasks, which the root's integrationTest and nonfunctionalTest run; none of them starts a nested build. {gap|No test runs site.js, reads the API reference's own pages or measures contrast and focus order; the deployment is tested only by deploying.}"
               ]
             }
           ]
@@ -1070,7 +1070,7 @@
               "part": "sys:repository-build",
               "cells": [
                 {"text": "Repository build", "head": true},
-                "The tasks that start nested builds share one TestKit home behind the build service testKitHomeLock, one permit, so Gradle runs them one at a time. Configuration cache on."
+                "The modules' tasks that start nested builds share one TestKit home behind the build service testKitHomeLock, one permit, so Gradle runs them one at a time. Configuration cache on."
               ]
             },
             {
@@ -1367,7 +1367,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "1 item · 12 issues · 2026-12-23",
+      "sub": "2 items · 43 issues · 2026-12-25",
       "body": [
         {
           "id": "roadmap",
@@ -1540,6 +1540,319 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "spartanlabsbuildframework-65",
+              "issue": 65,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue · 31 issues, 11 of them in other repositories}",
+              "chain": {
+                "landed": 0,
+                "total": 31,
+                "units": [
+                  {"name": "CI's dependency resolution", "state": "current"},
+                  {"name": "The framework built by its own release", "state": "todo"},
+                  {"name": "This build's release guard", "state": "todo"},
+                  {"name": "The release process and the publishing plugin", "state": "todo"},
+                  {"name": "Umbrella check: a folder that does not exist", "state": "todo"},
+                  {"name": "The JVM library plugin under isolated projects", "state": "todo"},
+                  {"name": "KotlinBottools onto the framework", "state": "todo"},
+                  {"name": "The Kotlin a library promises its consumers", "state": "todo"},
+                  {"name": "Test fixtures of a published module", "state": "todo"},
+                  {"name": "WebTools: the JVM modules", "state": "todo"},
+                  {"name": "MyGameTools onto the framework", "state": "todo"},
+                  {"name": "The Gradle the framework is tested on", "state": "todo"},
+                  {"name": "The multiplatform library plugin", "state": "todo"},
+                  {"name": "The markers for JavaScript and Wasm", "state": "todo"},
+                  {"name": "GeneralTools 3.0.0 onto the framework", "state": "todo"},
+                  {"name": "SpartanGraphics onto the framework", "state": "todo"},
+                  {"name": "WebTools: the multiplatform modules", "state": "todo"},
+                  {"name": "The organization's Dokka theme", "state": "todo"},
+                  {"name": "Values a library's modules share", "state": "todo"},
+                  {"name": "The root of a multi-module library", "state": "todo"},
+                  {"name": "A settings plugin", "state": "todo"},
+                  {"name": "Conventions for a JVM application", "state": "todo"},
+                  {"name": "Harness: a directory that is not a path", "state": "todo"},
+                  {"name": "Harness: an Error hidden by close()", "state": "todo"},
+                  {"name": "The in-memory project helper's tests", "state": "todo"},
+                  {"name": "A smoke test of behaviour in the gating sets", "state": "todo"},
+                  {"name": "System types on the state board", "state": "todo"},
+                  {"name": "How Gradle plugin code logs", "state": "todo"},
+                  {"name": "The framework's card on the organization's page", "state": "todo"},
+                  {"name": "MyGameServer's compiler", "state": "todo"},
+                  {"name": "MyGameClient's compiler", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartanlabsbuildframework-46",
+                      "issue": 46,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
+                      "board": true,
+                      "badges": [
+                        {"id": "continuous-integration", "text": "Continuous integration", "system": "continuous-integration"},
+                        {"id": "repository-build", "text": "Repository build", "system": "repository-build"},
+                        {"id": "markers", "text": "Markers", "system": "markers"},
+                        {"id": "open", "text": "open"}
+                      ]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-23",
+                      "issue": 23,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "test-harness and acceptance-tests built by the latest release",
+                      "board": true,
+                      "badges": [
+                        {"id": "test-harness", "text": "Test harness", "system": "test-harness"},
+                        {"id": "acceptance-tests", "text": "Acceptance tests", "system": "acceptance-tests"},
+                        {"id": "open", "text": "open"}
+                      ]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-57",
+                      "issue": 57,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The framework's own build does not refuse a release of one module beside an upload of another",
+                      "board": true,
+                      "badges": [{"id": "repository-build", "text": "Repository build", "system": "repository-build"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "github-36",
+                      "issue": 36,
+                      "repo": "SpartanLaboratories/.github",
+                      "title": "The release process recognises a module the publishing plugin publishes",
+                      "badges": [{"id": "repository", "text": "SpartanLaboratories/.github"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-63",
+                      "issue": 63,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The umbrella-jar check does not notice a module folder that does not exist",
+                      "board": true,
+                      "badges": [
+                        {"id": "published-output-checks", "text": "Published-output checks", "system": "published-output-checks"},
+                        {"id": "open", "text": "open"}
+                      ]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-37",
+                      "issue": 37,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "With isolated projects, the JVM library plugin fails in a root project with any project below it",
+                      "board": true,
+                      "badges": [{"id": "jvm-library-plugin", "text": "JVM library plugin", "system": "jvm-library-plugin"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-89",
+                      "issue": 89,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
+                      "badges": [{"id": "repository", "text": "SpartanLaboratories/KotlinBottools"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-68",
+                      "issue": 68,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The Kotlin a library promises its consumers",
+                      "board": true,
+                      "badges": [{"id": "base-plugin", "text": "Base plugin", "system": "base-plugin"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-69",
+                      "issue": 69,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "Test fixtures of a published module",
+                      "board": true,
+                      "badges": [{"id": "publishing-plugin", "text": "Publishing plugin", "system": "publishing-plugin"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "webtools-128",
+                      "issue": 128,
+                      "repo": "SpartanLaboratories/WebTools",
+                      "title": "Move the JVM modules onto the build framework",
+                      "badges": [{"id": "repository", "text": "SpartanLaboratories/WebTools"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "mygametools-162",
+                      "issue": 162,
+                      "repo": "SpartanLabsGaming/MyGameTools",
+                      "title": "Move the build onto the build framework",
+                      "badges": [{"id": "repository", "text": "SpartanLabsGaming/MyGameTools"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-70",
+                      "issue": 70,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The Gradle the framework is built and tested on",
+                      "board": true,
+                      "badges": [{"id": "repository-build", "text": "Repository build", "system": "repository-build"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-15",
+                      "issue": 15,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The multiplatform library plugin",
+                      "board": true,
+                      "badges": [
+                        {"id": "base-plugin", "text": "Base plugin", "system": "base-plugin"},
+                        {"id": "publishing-plugin", "text": "Publishing plugin", "system": "publishing-plugin"},
+                        {"id": "open", "text": "open"}
+                      ]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-20",
+                      "issue": 20,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "JavaScript and Wasm targets for the markers",
+                      "board": true,
+                      "badges": [{"id": "markers", "text": "Markers", "system": "markers"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "generaltools-41",
+                      "issue": 41,
+                      "repo": "SpartanLaboratories/GeneralTools",
+                      "title": "Move the build of 3.0.0 onto the build framework",
+                      "badges": [{"id": "repository", "text": "SpartanLaboratories/GeneralTools"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-20",
+                      "issue": 20,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "Move the build onto the build framework",
+                      "badges": [{"id": "repository", "text": "SpartanLaboratories/SpartanGraphics"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "webtools-129",
+                      "issue": 129,
+                      "repo": "SpartanLaboratories/WebTools",
+                      "title": "Move the multiplatform modules onto the build framework",
+                      "badges": [{"id": "repository", "text": "SpartanLaboratories/WebTools"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-22",
+                      "issue": 22,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The organization's Dokka theme shipped with the framework",
+                      "board": true,
+                      "badges": [{"id": "publishing-plugin", "text": "Publishing plugin", "system": "publishing-plugin"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-21",
+                      "issue": 21,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "Values shared by a library's modules",
+                      "board": true,
+                      "badges": [{"id": "base-plugin", "text": "Base plugin", "system": "base-plugin"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-17",
+                      "issue": 17,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The root of a multi-module library",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-18",
+                      "issue": 18,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "A settings plugin",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-67",
+                      "issue": 67,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "Conventions for a JVM application",
+                      "board": true,
+                      "badges": [{"id": "base-plugin", "text": "Base plugin", "system": "base-plugin"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-26",
+                      "issue": 26,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "test-harness: a directory value that is not a path throws instead of giving a failed Result",
+                      "board": true,
+                      "badges": [{"id": "test-harness", "text": "Test harness", "system": "test-harness"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-27",
+                      "issue": 27,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "test-harness: ProjectWorkspace.close() hides an Error raised while it deletes",
+                      "board": true,
+                      "badges": [{"id": "test-harness", "text": "Test harness", "system": "test-harness"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-38",
+                      "issue": 38,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "test-harness's in-memory project helper is tested in build-base, because the harness's test JVMs bind logback",
+                      "board": true,
+                      "badges": [
+                        {"id": "test-harness", "text": "Test harness", "system": "test-harness"},
+                        {"id": "base-plugin", "text": "Base plugin", "system": "base-plugin"},
+                        {"id": "open", "text": "open"}
+                      ]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-35",
+                      "issue": 35,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The gating sets of build-base and build-jvm-library test no behaviour of their plugin",
+                      "board": true,
+                      "badges": [
+                        {"id": "base-plugin", "text": "Base plugin", "system": "base-plugin"},
+                        {"id": "jvm-library-plugin", "text": "JVM library plugin", "system": "jvm-library-plugin"},
+                        {"id": "open", "text": "open"}
+                      ]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-29",
+                      "issue": 29,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "Record the system type and adoption state of each system",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "github-37",
+                      "issue": 37,
+                      "repo": "SpartanLaboratories/.github",
+                      "title": "R-30 says how Gradle plugin and task code logs",
+                      "badges": [{"id": "repository", "text": "SpartanLaboratories/.github"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "organizationpage-118",
+                      "issue": 118,
+                      "repo": "SpartanLaboratories/OrganizationPage",
+                      "title": "The build framework's card on the organization's page",
+                      "badges": [{"id": "repository", "text": "SpartanLaboratories/OrganizationPage"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "mygameserver-15",
+                      "issue": 15,
+                      "repo": "SpartanLabsGaming/MyGameServer",
+                      "title": "Move to Kotlin 2 so the server can log through kotlin-logging",
+                      "badges": [{"id": "repository", "text": "SpartanLabsGaming/MyGameServer"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "mygameclient-9",
+                      "issue": 9,
+                      "repo": "SpartanLabsGaming/MyGameClient",
+                      "title": "The compiler moves to a Kotlin that reads the next gametools",
+                      "badges": [{"id": "repository", "text": "SpartanLabsGaming/MyGameClient"}, {"id": "open", "text": "open"}]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -1548,45 +1861,17 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "20 open · 2026-12-24",
+      "sub": "7 open · 2026-12-25",
       "body": [
         {
           "id": "issues",
           "kind": "issues",
           "rows": [
             {
-              "id": "spartanlabsbuildframework-15",
-              "issue": 15,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "The multiplatform library plugin",
-              "board": true,
-              "badges": [
-                {"id": "base-plugin", "text": "Base plugin", "system": "base-plugin"},
-                {"id": "publishing-plugin", "text": "Publishing plugin", "system": "publishing-plugin"},
-                {"id": "open", "text": "open"}
-              ]
-            },
-            {
               "id": "spartanlabsbuildframework-16",
               "issue": 16,
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "An umbrella module that bundles the plugins",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-17",
-              "issue": 17,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "The root of a multi-module library",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-18",
-              "issue": 18,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "A settings plugin",
               "board": true,
               "badges": [{"id": "open", "text": "open"}]
             },
@@ -1599,117 +1884,12 @@
               "badges": [{"id": "jvm-library-plugin", "text": "JVM library plugin", "system": "jvm-library-plugin"}, {"id": "open", "text": "open"}]
             },
             {
-              "id": "spartanlabsbuildframework-20",
-              "issue": 20,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "JavaScript and Wasm targets for the markers",
-              "board": true,
-              "badges": [{"id": "markers", "text": "Markers", "system": "markers"}, {"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-21",
-              "issue": 21,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "Values shared by a library's modules",
-              "board": true,
-              "badges": [{"id": "base-plugin", "text": "Base plugin", "system": "base-plugin"}, {"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-22",
-              "issue": 22,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "The organization's Dokka theme shipped with the framework",
-              "board": true,
-              "badges": [{"id": "publishing-plugin", "text": "Publishing plugin", "system": "publishing-plugin"}, {"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-23",
-              "issue": 23,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "test-harness and acceptance-tests built by the latest release",
-              "board": true,
-              "badges": [
-                {"id": "test-harness", "text": "Test harness", "system": "test-harness"},
-                {"id": "acceptance-tests", "text": "Acceptance tests", "system": "acceptance-tests"},
-                {"id": "open", "text": "open"}
-              ]
-            },
-            {
-              "id": "spartanlabsbuildframework-26",
-              "issue": 26,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "test-harness: a directory value that is not a path throws instead of giving a failed Result",
-              "board": true,
-              "badges": [{"id": "test-harness", "text": "Test harness", "system": "test-harness"}, {"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-27",
-              "issue": 27,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "test-harness: ProjectWorkspace.close() hides an Error raised while it deletes",
-              "board": true,
-              "badges": [{"id": "test-harness", "text": "Test harness", "system": "test-harness"}, {"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-29",
-              "issue": 29,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "Record the system type and adoption state of each system",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-35",
-              "issue": 35,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "The gating sets of build-base and build-jvm-library test no behaviour of their plugin",
-              "board": true,
-              "badges": [
-                {"id": "base-plugin", "text": "Base plugin", "system": "base-plugin"},
-                {"id": "jvm-library-plugin", "text": "JVM library plugin", "system": "jvm-library-plugin"},
-                {"id": "open", "text": "open"}
-              ]
-            },
-            {
-              "id": "spartanlabsbuildframework-37",
-              "issue": 37,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "With isolated projects, the JVM library plugin fails in a root project with any project below it",
-              "board": true,
-              "badges": [{"id": "jvm-library-plugin", "text": "JVM library plugin", "system": "jvm-library-plugin"}, {"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-38",
-              "issue": 38,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "test-harness's in-memory project helper is tested in build-base, because the harness's test JVMs bind logback",
-              "board": true,
-              "badges": [
-                {"id": "test-harness", "text": "Test harness", "system": "test-harness"},
-                {"id": "base-plugin", "text": "Base plugin", "system": "base-plugin"},
-                {"id": "open", "text": "open"}
-              ]
-            },
-            {
               "id": "spartanlabsbuildframework-39",
               "issue": 39,
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "The publication convention's Kotlin/JVM branch does not name its Javadoc jar",
               "board": true,
               "badges": [{"id": "repository-build", "text": "Repository build", "system": "repository-build"}, {"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-46",
-              "issue": 46,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
-              "board": true,
-              "badges": [
-                {"id": "continuous-integration", "text": "Continuous integration", "system": "continuous-integration"},
-                {"id": "test-harness", "text": "Test harness", "system": "test-harness"},
-                {"id": "acceptance-tests", "text": "Acceptance tests", "system": "acceptance-tests"},
-                {"id": "open", "text": "open"}
-              ]
             },
             {
               "id": "spartanlabsbuildframework-56",
@@ -1720,20 +1900,28 @@
               "badges": [{"id": "repository-build", "text": "Repository build", "system": "repository-build"}, {"id": "open", "text": "open"}]
             },
             {
-              "id": "spartanlabsbuildframework-57",
-              "issue": 57,
+              "id": "spartanlabsbuildframework-71",
+              "issue": 71,
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "The framework's own build does not refuse a release of one module beside an upload of another",
-              "board": true,
-              "badges": [{"id": "repository-build", "text": "Repository build", "system": "repository-build"}, {"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-63",
-              "issue": 63,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "The umbrella-jar check does not notice a module folder that does not exist",
+              "title": "Check the Java floor of a module that is not published",
               "board": true,
               "badges": [{"id": "published-output-checks", "text": "Published-output checks", "system": "published-output-checks"}, {"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-73",
+              "issue": 73,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "verifyJavaFloor skips versioned classes that the floor's own Java release loads",
+              "board": true,
+              "badges": [{"id": "published-output-checks", "text": "Published-output checks", "system": "published-output-checks"}, {"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-74",
+              "issue": 74,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "The Pages workflow still resolves from Maven Central alone, so Central's HTTP 429 can fail a site deploy",
+              "board": true,
+              "badges": [{"id": "project-site", "text": "Project site", "system": "project-site"}, {"id": "open", "text": "open"}]
             }
           ]
         }
@@ -1752,6 +1940,10 @@
             {
               "id": "plans-1-its-architecture-which",
               "text": "Plans: [#1](issue:1) — [its architecture](file:docs/plans/1-jvm-build-framework/architecture.md), which plans every system on this board"
+            },
+            {
+              "id": "plans-65-its-architecture-which",
+              "text": "[#65](issue:65) — [its architecture](file:docs/plans/65-roadmap-after-1-0-0/architecture.md), which orders the work after 1.0.0"
             },
             {
               "id": "3-repository-s-own-build",
@@ -1822,6 +2014,10 @@
               "text": "[#14](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14) [The first release](board:14) — the issue board that took both version lines to 1.0.0 and wrote the README's account of applying the framework, with the test that builds it, and the corrections of the site's and the API reference's dark headers, [#60](issue:60) and [#61](issue:61); [as built](file:docs/plans/1-jvm-build-framework/14-first-release/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/14-first-release/consequences.md)"
             },
             {
+              "id": "46-mirror-maven-central-issue",
+              "text": "[#46](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/46) [CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central](board:46) — the issue board that made CI's builds and their nested builds ask a mirror of Maven Central first, with the repository build's tests of it and the markers' sample that reads its address; [as built](file:docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/final-implementation.md), [the known gaps it leaves](file:docs/plans/1-jvm-build-framework/5-ci/consequences.md#8-known-gaps)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -1851,7 +2047,9 @@
       "34": "at:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope",
       "36": "at:docs/plans/1-jvm-build-framework/3-repository-build/36-publication-auto-release",
       "40": "at:docs/plans/40-build-features-test-first-build-output",
-      "42": "at:docs/plans/42-ci-api-docs-dokka-plugin-resolution"
+      "42": "at:docs/plans/42-ci-api-docs-dokka-plugin-resolution",
+      "46": "at:docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429",
+      "65": "at:docs/plans/65-roadmap-after-1-0-0"
     }
   }
 }

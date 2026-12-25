@@ -44,10 +44,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "qa",
-    "since": "2026-12-25T18:36:20Z",
-    "updated": "2026-12-25T18:36:20Z",
-    "detail": "Quality Review 4 running.",
+    "step": "document",
+    "since": "2026-12-25T18:44:33Z",
+    "updated": "2026-12-25T19:35:32Z",
+    "detail": "Document: 7 of 7 stages done; every stage done.",
     "steps": [
       "sizing",
       "plan",
@@ -88,30 +88,14 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     ],
     "remediation": {
-      "pass": 3,
-      "route": "remediation",
-      "steps": [
-        {
-          "id": "fixes",
-          "name": "Fixes for Quality Review 3's findings",
-          "state": "done",
-          "started": "2026-12-25T18:34:24Z",
-          "finished": "2026-12-25T18:36:10Z",
-          "report": "The test that runs before a commit now compares the whole mirror script with the expected statements, and fails for each fault tried."
-        },
-        {
-          "id": "review",
-          "name": "Quality Review 4",
-          "state": "current",
-          "started": "2026-12-25T18:36:10Z"
-        }
-      ]
+      "pass": 4,
+      "route": "on-the-spot"
     },
     "open": [],
     "event": {
-      "name": "qa-pass",
-      "at": "2026-12-25T18:36:20Z",
-      "note": "Quality Review 4: running"
+      "name": "document",
+      "at": "2026-12-25T19:35:32Z",
+      "note": "7 of 7 stages done"
     },
     "history": {
       "sizing": [
@@ -307,6 +291,38 @@ window.dashboardLive&&window.dashboardLive("plan",
               "note": "Changes requested on 1 finding, on the tests; the code check passed. It touches one Row, the workflow's gating test. `WorkflowsGatingTest`, which runs before a commit, holds the mirror's address, the system property and the block that runs on the settings, but not the body of the function that puts the mirror first. That body could stop doing so and the test would still pass. The test check ran 38 test classes of `build-logic` and `markers-core`: 268 tests passed (95 gating, 123 component, 3 integration, 26 deterministic, 9 end-to-end, 12 nonfunctional), none failed, and 4 integration tests were skipped, as they run on Linux only. The fix follows, then Quality Review 4: the user has allowed more than three review passes in this repository."
             }
           ]
+        },
+        {
+          "since": "2026-12-25T18:36:20Z",
+          "ended": "2026-12-25T18:42:41Z",
+          "endedBy": "qa-pass",
+          "to": "remediation",
+          "event": {
+            "name": "qa-pass",
+            "at": "2026-12-25T18:36:20Z",
+            "note": "Quality Review 4: running"
+          },
+          "detail": "Quality Review 4 running.",
+          "qa": [
+            {
+              "pass": 4,
+              "verdict": "changes-requested",
+              "date": "2026-12-25",
+              "at": "2026-12-25T18:42:41Z",
+              "findings": {
+                "test": 1,
+                "code": 0
+              },
+              "severity": {
+                "minor": 1,
+                "other": 0
+              },
+              "route": "on-the-spot",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/f2745465/tests/index.html",
+              "note": "Changes requested on 1 finding, a minor one on the tests; the code check passed. It touches one Row, the workflow's gating test. The mirror script is in the list of files whose changes rerun the tests that read them, but no test held that entry. Had it been dropped, a change to the script would not have rerun them. The test check ran 31 test classes of `build-logic` and `markers-core`: 235 tests passed (95 gating, 114 component, 26 deterministic), none failed and none were skipped. The integration, end-to-end and nonfunctional tests were not run again. The fix, one more test in `WorkflowsGatingTest`, is made on the spot with no further review."
+            }
+          ]
         }
       ],
       "remediation": [
@@ -473,6 +489,42 @@ window.dashboardLive&&window.dashboardLive("plan",
               "note": "Changes requested on 1 finding, on the tests; the code check passed. It touches one Row, the workflow's gating test. `WorkflowsGatingTest`, which runs before a commit, holds the mirror's address, the system property and the block that runs on the settings, but not the body of the function that puts the mirror first. That body could stop doing so and the test would still pass. The test check ran 38 test classes of `build-logic` and `markers-core`: 268 tests passed (95 gating, 123 component, 3 integration, 26 deterministic, 9 end-to-end, 12 nonfunctional), none failed, and 4 integration tests were skipped, as they run on Linux only. The fix follows, then Quality Review 4: the user has allowed more than three review passes in this repository."
             }
           ]
+        },
+        {
+          "since": "2026-12-25T18:42:41Z",
+          "ended": "2026-12-25T18:44:33Z",
+          "endedBy": "document",
+          "to": "document",
+          "event": {
+            "name": "qa-pass",
+            "at": "2026-12-25T18:42:41Z",
+            "note": "Quality Review 4: changes-requested"
+          },
+          "detail": "The code review passed. One minor gap, a test that holds the mirror script as a declared input of the tests, is fixed on the spot with no further pass.",
+          "remediation": {
+            "pass": 4,
+            "route": "on-the-spot"
+          },
+          "qa": [
+            {
+              "pass": 4,
+              "verdict": "changes-requested",
+              "date": "2026-12-25",
+              "at": "2026-12-25T18:42:41Z",
+              "findings": {
+                "test": 1,
+                "code": 0
+              },
+              "severity": {
+                "minor": 1,
+                "other": 0
+              },
+              "route": "on-the-spot",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/f2745465/tests/index.html",
+              "note": "Changes requested on 1 finding, a minor one on the tests; the code check passed. It touches one Row, the workflow's gating test. The mirror script is in the list of files whose changes rerun the tests that read them, but no test held that entry. Had it been dropped, a change to the script would not have rerun them. The test check ran 31 test classes of `build-logic` and `markers-core`: 235 tests passed (95 gating, 114 component, 26 deterministic), none failed and none were skipped. The integration, end-to-end and nonfunctional tests were not run again. The fix, one more test in `WorkflowsGatingTest`, is made on the spot with no further review."
+            }
+          ]
         }
       ]
     },
@@ -534,10 +586,21 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       {
         "pass": 4,
-        "verdict": "running",
+        "verdict": "changes-requested",
         "date": "2026-12-25",
-        "at": "2026-12-25T18:36:20Z",
-        "findings": {}
+        "at": "2026-12-25T18:42:41Z",
+        "findings": {
+          "test": 1,
+          "code": 0
+        },
+        "severity": {
+          "minor": 1,
+          "other": 0
+        },
+        "route": "on-the-spot",
+        "report": "build/reports/tests/index.html",
+        "reportCopy": "1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/f2745465/tests/index.html",
+        "note": "Changes requested on 1 finding, a minor one on the tests; the code check passed. It touches one Row, the workflow's gating test. The mirror script is in the list of files whose changes rerun the tests that read them, but no test held that entry. Had it been dropped, a change to the script would not have rerun them. The test check ran 31 test classes of `build-logic` and `markers-core`: 235 tests passed (95 gating, 114 component, 26 deterministic), none failed and none were skipped. The integration, end-to-end and nonfunctional tests were not run again. The fix, one more test in `WorkflowsGatingTest`, is made on the spot with no further review."
       }
     ],
     "qaMax": 3,
@@ -569,7 +632,59 @@ window.dashboardLive&&window.dashboardLive("plan",
         "ended": "2026-12-25T17:22:39Z",
         "by": "halted"
       }
-    ]
+    ],
+    "document": {
+      "tasks": [
+        {
+          "id": "documentation-review",
+          "name": "Documentation review",
+          "state": "done",
+          "started": "2026-12-25T18:44:33Z",
+          "finished": "2026-12-25T19:02:45Z"
+        },
+        {
+          "id": "reconcile-documentation",
+          "name": "Reconcile documentation",
+          "state": "done",
+          "started": "2026-12-25T19:02:45Z",
+          "finished": "2026-12-25T19:18:30Z"
+        },
+        {
+          "id": "dokka-check",
+          "name": "Dokka check",
+          "state": "done",
+          "finished": "2026-12-25T19:18:30Z"
+        },
+        {
+          "id": "reconcile-plan",
+          "name": "Reconcile plan",
+          "state": "done",
+          "started": "2026-12-25T19:18:30Z",
+          "finished": "2026-12-25T19:28:00Z"
+        },
+        {
+          "id": "readme-changelog",
+          "name": "README and CHANGELOG",
+          "state": "done",
+          "started": "2026-12-25T19:28:00Z",
+          "finished": "2026-12-25T19:26:45Z"
+        },
+        {
+          "id": "state-boards",
+          "name": "State boards",
+          "state": "done",
+          "started": "2026-12-25T19:27:24Z",
+          "finished": "2026-12-25T19:32:58Z"
+        },
+        {
+          "id": "document-landing",
+          "name": "Document commit",
+          "state": "done",
+          "started": "2026-12-25T19:32:58Z",
+          "finished": "2026-12-25T19:35:32Z"
+        }
+      ]
+    }
   },
   "milestones": [
     {
@@ -695,6 +810,51 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-25",
       "column": "built",
       "label": "Quality Review 4: running"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Quality Review 4: changes requested, 1 finding (1 minor; 1 test)"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: Documentation review current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: Reconcile documentation current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: Reconcile plan current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: README and CHANGELOG current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: 5 of 7 stages done"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: State boards current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: Document commit current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: every stage done"
     }
   ],
   "rows": [
@@ -1037,6 +1197,12 @@ window.dashboardLive&&window.dashboardLive("plan",
             "why": "Quality Review 2 found that the script could stop using the mirror, or the markers' sample stop taking it, with both tests still passing. Quality Review 3 found that the function that puts the mirror first was still not held. A statement of the script changed, dropped or commented out now fails before a commit, and a change to the script changes the test's copy too.",
             "when": "Quality Review 2 fixes; Quality Review 3 fixes",
             "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`WorkflowsGatingTest` has a third new test: the mirror script is in the list of files whose changes rerun the tests that read them.",
+            "why": "Quality Review 4 found that no test held that entry. Without it, Gradle would not rerun those tests after a change to the script, and their earlier pass would stand.",
+            "when": "Quality Review 4 fixes",
+            "link": "final-implementation.md#deviations"
           }
         ],
         "summary": null
@@ -1363,7 +1529,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "tests": {
     "base": "6ad55579116c1645a3a08b4d923590d8ea284681",
-    "updated": "2026-12-25T18:34:24Z",
+    "updated": "2026-12-25T18:42:41Z",
     "added": [
       {
         "class": "com.spartanlabs.testing.integration.buildlogic.MavenCentralMirrorIntegrationTest",
@@ -1402,8 +1568,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 1,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       }
     ],
@@ -1413,15 +1579,16 @@ window.dashboardLive&&window.dashboardLive("plan",
         "module": "build-logic",
         "testSet": "gating",
         "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/WorkflowsGatingTest.kt",
-        "tests": 15,
-        "stage": "Quality Review 3 fixes",
+        "tests": 16,
+        "stage": "Quality Review 4 fixes",
         "result": {
           "state": "passed",
-          "passed": 15,
+          "passed": 16,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": null,
+          "at": "2026-12-25T18:43:58Z",
+          "note": "Run after the fix for Quality Review 4's finding, with the new test in it. The review itself ran 15 tests, all passed."
         },
         "rows": [
           "nested-build-downloads",
@@ -1441,8 +1608,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 6,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1455,8 +1622,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 8,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1469,8 +1636,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 5,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1483,8 +1650,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 5,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1497,8 +1664,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 9,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1511,8 +1678,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 11,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1525,8 +1692,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1539,8 +1706,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 21,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1553,8 +1720,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 2,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1567,8 +1734,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 8,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1581,8 +1748,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 1,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1595,8 +1762,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1609,8 +1776,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1623,8 +1790,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 10,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1637,8 +1804,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 13,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1651,8 +1818,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 5,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1665,8 +1832,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 11,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1679,8 +1846,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 28,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1693,8 +1860,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 2,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1707,8 +1874,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 15,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1721,8 +1888,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 9,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1735,8 +1902,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1763,8 +1930,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1777,8 +1944,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 7,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1791,8 +1958,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 6,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1805,8 +1972,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 6,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1819,8 +1986,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1861,8 +2028,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 8,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {
@@ -1875,8 +2042,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 1,
           "failed": 0,
           "skipped": 0,
-          "pass": 3,
-          "at": "2026-12-25T18:34:24Z"
+          "pass": 4,
+          "at": "2026-12-25T18:42:41Z"
         }
       },
       {

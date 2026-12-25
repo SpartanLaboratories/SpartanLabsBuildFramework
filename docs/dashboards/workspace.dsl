@@ -1,5 +1,5 @@
 // SpartanLabsBuildFramework — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-14-first-release eaa20ff (2026-12-24). The repository build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin, the published-output checks, the markers, the acceptance tests and the project site are built. Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework fix/issue-46-testkit-maven-central-429 00c77a6 (2026-12-25). The repository build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin, the published-output checks, the markers, the acceptance tests and the project site are built. Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks, the markers, the acceptance tests and the project site are built." {
 
     !identifiers hierarchical
@@ -7,6 +7,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
     model {
         user = person "Library author" "Applies the framework to a JVM library of the organization at one pinned version."
         central = softwareSystem "Maven Central" "Where the framework's modules are published." "External"
+        mirror = softwareSystem "Google's mirror of Maven Central" "Where CI's builds and nested builds look for plugins and dependencies before Maven Central." "External"
         github = softwareSystem "GitHub" "Runs the workflows and serves the project site." "External"
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
             rb = container "Repository build" "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with its eight conventions, the task that generates a plugin module's version constants, the guard of a check module's shared sources and the catalog helpers, and the root scripts." "Included build · Gradle Kotlin DSL"
@@ -66,6 +67,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.rb -> repo.site "Checks the pages and the workflow of"
         repo.ci -> repo.site "Runs the checks of"
         repo.pub -> central "Uploads a library's signed modules to, and releases them on"
+        repo.rb -> repo.ci "Checks the workflow and tests the mirror's init script of"
+        repo.ci -> mirror "Its builds resolve first from"
         repo.ci -> github "Runs on"
         repo.site -> github "Runs on, and is served by"
     }
