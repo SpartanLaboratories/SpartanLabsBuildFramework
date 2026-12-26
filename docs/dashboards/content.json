@@ -25,7 +25,7 @@
       "map": {
         "height": 510,
         "lanes": [
-          {"id": "framework-line-1-0-0", "text": "FRAMEWORK LINE · 1.0.0 · ON MAVEN CENTRAL", "at": {"x": 30, "y": 48}, "align": "start"},
+          {"id": "framework-line-1-0-0", "text": "FRAMEWORK LINE · 1.0.1 · 1.0.0 ON MAVEN CENTRAL", "at": {"x": 30, "y": 48}, "align": "start"},
           {"id": "markers-line-1-0-0", "text": "MARKERS LINE · 1.0.0 · ON MAVEN CENTRAL", "at": {"x": 750, "y": 158}, "align": "start"},
           {"id": "unpublished-this-repository-s-own", "text": "UNPUBLISHED · THIS REPOSITORY'S OWN", "at": {"x": 30, "y": 298}, "align": "start"}
         ],
@@ -120,7 +120,7 @@
             "t": "Published-output checks",
             "s": "built · framework line · released",
             "d": {
-              "role": "Fails a build whose published output breaks an organization rule, in build-publishing: four scans with no Gradle type, each with a task around it. verifyJavaFloor holds the jar's classes, the module metadata's org.gradle.jvm.version and the runtime classpath to spartanBuild.javaFloor; verifyNoLoggingBackend finds an slf4j provider or binder, or one of 16 barred modules and those a library adds, on the runtime classpath; verifyReleasableMetadata checks the module metadata's version, its snapshot dependencies at a release, the strict pins and the release tag; verifyUmbrellaSourcesJar and verifyUmbrellaJavadocJar check that an umbrella's jars hold its modules' sources and pages. The publishing plugin registers the five once the Kotlin JVM plugin is applied; check runs the floor and release-metadata checks always, the logging check while it is enabled and the umbrella checks while a module is named, and every publication waits on the release-metadata check. A passing check writes one line under build/reports/; its result can come from the build cache. Built, and released at 1.0.0 on 2026-12-24.",
+              "role": "Fails a build whose published output breaks an organization rule, in build-publishing: four scans with no Gradle type, each with a task around it. verifyJavaFloor holds the jar's classes, the module metadata's org.gradle.jvm.version and the runtime classpath to spartanBuild.javaFloor; verifyNoLoggingBackend finds an slf4j provider or binder, or one of 16 barred modules and those a library adds, on the runtime classpath; verifyReleasableMetadata checks the module metadata's version, its snapshot dependencies at a release, the strict pins and the release tag; verifyUmbrellaSourcesJar and verifyUmbrellaJavadocJar check that each module an umbrella lists has a folder and that its jars hold the modules' sources and pages. The publishing plugin registers the five once the Kotlin JVM plugin is applied; check runs the floor and release-metadata checks always, the logging check while it is enabled and the umbrella checks while a module is named, and every publication waits on the release-metadata check. A passing check writes one line under build/reports/; its result can come from the build cache. Built, and released at 1.0.0 on 2026-12-24.",
               "issues": "Built; the architecture, §6.6."
             }
           },
@@ -449,7 +449,7 @@
             {
               "id": "one-release-both-lines-both",
               "kind": "note",
-              "text": "**One release, both lines** — both lines stand at 1.0.0 in gradle.properties (version and markersVersion): the first release, on 2026-12-24, uploaded the five modules of the two lines in one invocation, and Maven Central serves them. The framework's own modules are signed and uploaded by build-logic's publication convention: publishToMavenCentral releases nothing, whatever Gradle property is set, and publishAndReleaseToMavenCentral releases, once Maven Central has validated the upload, which it waits for up to an hour (SONATYPE_CLOSE_TIMEOUT_SECONDS in gradle.properties). A release takes every upload of its build, so a build that releases one module and only uploads another fails before any task runs.",
+              "text": "**One release, both lines** — in gradle.properties the framework line stands at 1.0.1 (version) and the markers line at 1.0.0 (markersVersion): the first release, on 2026-12-24, uploaded the five modules of the two lines at 1.0.0 in one invocation, and Maven Central serves them. The framework's own modules are signed and uploaded by build-logic's publication convention: publishToMavenCentral releases nothing, whatever Gradle property is set, and publishAndReleaseToMavenCentral releases, once Maven Central has validated the upload, which it waits for up to an hour (SONATYPE_CLOSE_TIMEOUT_SECONDS in gradle.properties). A release takes every upload of its build, so a build that releases one module and only uploads another fails before any task runs.",
               "phase": "stop"
             }
           ]
@@ -666,7 +666,7 @@
               "part": "sys:published-output-checks",
               "cells": [
                 {"text": "Published-output checks", "head": true},
-                "A finding fails the check with a VerificationException that lists the findings, twenty at most and how many more; a file it cannot read fails it with a GradleException naming the task and the file. verifyJavaFloor fails on an unset floor or one below 11, and an umbrella check on a module with no such jar, with an InvalidUserDataException. A check deletes its report when it starts and writes one line to build/reports/<check>/<task>.txt when it passes, so a failing run leaves none. Nothing is retried. {gap|Known gaps: the logging-backend check keys a module's coordinates by its file name, so two artifacts of one file name from different groups can hide a barred module by its coordinates (the scan of each file for slf4j's provider files still applies); no test uploads to Maven Central with the check before it.}"
+                "A finding fails the check with a VerificationException that lists the findings, twenty at most and how many more; a file it cannot read fails it with a GradleException naming the task and the file. verifyJavaFloor fails on an unset floor or one below 11, and an umbrella check on a module with no such jar, with an InvalidUserDataException. A check deletes its report when it starts and writes one line to build/reports/<check>/<task>.txt when it passes, so a failing run leaves none. Nothing is retried. {gap|Known gaps: the logging-backend check keys a module's coordinates by its file name, so two artifacts of one file name from different groups can hide a barred module by its coordinates (the scan of each file for slf4j's provider files still applies); no test uploads to Maven Central with the check before it; for a module listed by a name such as ./core, a change in its sources alone does not run the umbrella checks again, so the last passing result stands.}"
               ]
             },
             {
@@ -958,7 +958,7 @@
               "part": "sys:repository-build",
               "cells": [
                 {"text": "Repository build", "head": true},
-                "Unpublished and unversioned: build-logic sets no group. The repository's two lines stand at 1.0.0 (version, markersVersion), both released on 2026-12-24. Gradle 9.7.1 wrapper; JDK 21 toolchain, never downloaded. Its plugin-module convention compiles a plugin module for Java 17 and leaves what carries the framework's opt-in marker out of the module's API dump; its multiplatform-library convention compiles a library for Java 11 at Kotlin language and API version 2.3, with the standard library 2.3.0 from gradle/build.versions.toml. A build that publishes a module only to its test repository signs nothing of it, at any version. {gap|No ABI dump: nothing is published.}"
+                "Unpublished and unversioned: build-logic sets no group. The framework line stands at 1.0.1 (version) and the markers line at 1.0.0 (markersVersion); both were last released at 1.0.0, on 2026-12-24. Gradle 9.7.1 wrapper; JDK 21 toolchain, never downloaded. Its plugin-module convention compiles a plugin module for Java 17 and leaves what carries the framework's opt-in marker out of the module's API dump; its multiplatform-library convention compiles a library for Java 11 at Kotlin language and API version 2.3, with the standard library 2.3.0 from gradle/build.versions.toml. A build that publishes a module only to its test repository signs nothing of it, at any version. {gap|No ABI dump: nothing is published.}"
               ]
             },
             {
@@ -967,7 +967,7 @@
               "part": "sys:version-catalog",
               "cells": [
                 {"text": "Version catalog", "head": true},
-                "Kotlin 2.5.0, Dokka 2.3.1, detekt 2.0.0-alpha.7, the validator 0.18.2, the publishing plugin 0.37.0, JUnit 5.14.5, logback 1.6.8; the three plugins at the framework line's version, 1.0.0, released on 2026-12-24. An alias removed or renamed is a major release and a new one a feature release; the versions move with the framework's releases. {gap|No ABI dump: the module has no code; its tests hold the alias set.}"
+                "Kotlin 2.5.0, Dokka 2.3.1, detekt 2.0.0-alpha.7, the validator 0.18.2, the publishing plugin 0.37.0, JUnit 5.14.5, logback 1.6.8; the three plugins at the framework line's version, 1.0.1; the last release is 1.0.0, of 2026-12-24. An alias removed or renamed is a major release and a new one a feature release; the versions move with the framework's releases. {gap|No ABI dump: the module has no code; its tests hold the alias set.}"
               ]
             },
             {
@@ -976,7 +976,7 @@
               "part": "sys:base-plugin",
               "cells": [
                 {"text": "Base plugin", "head": true},
-                "Released on 2026-12-24: the framework line's 1.0.0, the plugin id io.github.spartanlaboratories.build.base. Compiled for Java 17. Its ABI dump, build-base/api/build-base.api, holds the settings and the two annotations; apiCheck and validatePlugins run on check. Defaults: Java floor 11, toolchain 21, Kotlin language 2.5 and no Kotlin API version, so the compiler takes the language version it compiles at, test package root com.spartanlabs.testing. SpartanBuildFramework.version keeps its name and type until 2.0.0."
+                "The framework line's 1.0.1, last released at 1.0.0 on 2026-12-24; the plugin id io.github.spartanlaboratories.build.base. Compiled for Java 17. Its ABI dump, build-base/api/build-base.api, holds the settings and the two annotations; apiCheck and validatePlugins run on check. Defaults: Java floor 11, toolchain 21, Kotlin language 2.5 and no Kotlin API version, so the compiler takes the language version it compiles at, test package root com.spartanlabs.testing. SpartanBuildFramework.version keeps its name and type until 2.0.0."
               ]
             },
             {
@@ -985,7 +985,7 @@
               "part": "sys:jvm-library-plugin",
               "cells": [
                 {"text": "JVM library plugin", "head": true},
-                "Released on 2026-12-24: the framework line's 1.0.0, the plugin id io.github.spartanlaboratories.build.jvm-library. Compiled for Java 17. Its ABI dump, build-jvm-library/api/build-jvm-library.api, is empty; apiCheck and validatePlugins run on check. It runs only beside a build-base of its own framework version. A library compiles with explicit API mode, its Kotlin jvmTarget, -Xjdk-release and Java release from javaFloor and its Kotlin language version from spartanBuild; the API version is passed on only when kotlinApiVersion is set."
+                "The framework line's 1.0.1, last released at 1.0.0 on 2026-12-24; the plugin id io.github.spartanlaboratories.build.jvm-library. Compiled for Java 17. Its ABI dump, build-jvm-library/api/build-jvm-library.api, is empty; apiCheck and validatePlugins run on check. It runs only beside a build-base of its own framework version. A library compiles with explicit API mode, its Kotlin jvmTarget, -Xjdk-release and Java release from javaFloor and its Kotlin language version from spartanBuild; the API version is passed on only when kotlinApiVersion is set."
               ]
             },
             {
@@ -994,7 +994,7 @@
               "part": "sys:publishing-plugin",
               "cells": [
                 {"text": "Publishing plugin", "head": true},
-                "Released on 2026-12-24: the framework line's 1.0.0, the plugin id io.github.spartanlaboratories.build.publishing. Compiled for Java 17. Its ABI dump, build-publishing/api/build-publishing.api, holds its six settings types and the published-output checks' four; apiCheck and validatePlugins run on check. It runs only beside a build-base of its own framework version, and with the JVM library plugin or the Kotlin JVM plugin alone, in either order. Defaults: the POM's name the project's, the organization's licence and developer, repository.sourceRef HEAD, so a link to the source follows the default branch."
+                "The framework line's 1.0.1, last released at 1.0.0 on 2026-12-24; the plugin id io.github.spartanlaboratories.build.publishing. Compiled for Java 17. Its ABI dump, build-publishing/api/build-publishing.api, holds its six settings types and the published-output checks' four; apiCheck and validatePlugins run on check. It runs only beside a build-base of its own framework version, and with the JVM library plugin or the Kotlin JVM plugin alone, in either order. Defaults: the POM's name the project's, the organization's licence and developer, repository.sourceRef HEAD, so a link to the source follows the default branch."
               ]
             },
             {
@@ -1003,7 +1003,7 @@
               "part": "sys:published-output-checks",
               "cells": [
                 {"text": "Published-output checks", "head": true},
-                "Released on 2026-12-24: part of build-publishing at the framework line's 1.0.0, with the plugin io.github.spartanlaboratories.build.publishing; its four settings types are in that module's ABI dump, which apiCheck checks. Defaults: the floor spartanBuild.javaFloor; the logging-backend check on, barring slf4j providers and binders and 16 modules; no strict pins; no umbrella module, so the umbrella checks are off. The release tag is accepted as the version, the version with a leading v, or the module metadata's component.module, a hyphen and the version. A check's result can come from Gradle's build cache."
+                "Part of build-publishing at the framework line's 1.0.1, last released at 1.0.0 on 2026-12-24, with the plugin io.github.spartanlaboratories.build.publishing; its four settings types are in that module's ABI dump, which apiCheck checks. Defaults: the floor spartanBuild.javaFloor; the logging-backend check on, barring slf4j providers and binders and 16 modules; no strict pins; no umbrella module, so the umbrella checks are off. The release tag is accepted as the version, the version with a leading v, or the module metadata's component.module, a hyphen and the version. A check's result can come from Gradle's build cache."
               ]
             },
             {
@@ -1021,7 +1021,7 @@
               "part": "sys:test-harness",
               "cells": [
                 {"text": "Test harness", "head": true},
-                "Unpublished: no group or version of its own, so the build's io.github.spartanlaboratories and 1.0.0. Compiled for Java 17, so its variants carry org.gradle.jvm.version=17 and resolve on a plugin module's test class path, at Kotlin API version 2.4, beside Gradle's own standard library. Its libraries, in gradle/build.versions.toml: kotlin-logging 8.0.7, slf4j-api 2.0.20, kotlinx-serialization-json 1.13.0, bcpg-jdk18on 1.87. {gap|No ABI dump: nothing is published.}"
+                "Unpublished: no group or version of its own, so the build's io.github.spartanlaboratories and 1.0.1. Compiled for Java 17, so its variants carry org.gradle.jvm.version=17 and resolve on a plugin module's test class path, at Kotlin API version 2.4, beside Gradle's own standard library. Its libraries, in gradle/build.versions.toml: kotlin-logging 8.0.7, slf4j-api 2.0.20, kotlinx-serialization-json 1.13.0, bcpg-jdk18on 1.87. {gap|No ABI dump: nothing is published.}"
               ]
             },
             {
@@ -1030,7 +1030,7 @@
               "part": "sys:acceptance-tests",
               "cells": [
                 {"text": "Acceptance tests", "head": true},
-                "Unpublished: no group or version of its own. Its tests take the framework at the build's own version, 1.0.0, and write no version out. Compiled for Java 17 at Kotlin API version 2.4, as the harness is. {gap|Known gap: the files the tests read do not show the framework's own signatures or that Maven Central accepts them; the release of 1.0.0 on 2026-12-24 showed both.}"
+                "Unpublished: no group or version of its own. Its tests take the framework at the build's own version, 1.0.1, and write no version out. Compiled for Java 17 at Kotlin API version 2.4, as the harness is. {gap|Known gap: the files the tests read do not show the framework's own signatures or that Maven Central accepts them; the release of 1.0.0 on 2026-12-24 showed both.}"
               ]
             },
             {
@@ -1547,14 +1547,14 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue · 38 issues, 11 of them in other repositories}",
               "chain": {
-                "landed": 2,
+                "landed": 4,
                 "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
                   {"name": "The framework built by its own release", "state": "done"},
-                  {"name": "This build's release guard", "state": "current"},
-                  {"name": "The release process and the publishing plugin", "state": "todo"},
-                  {"name": "Umbrella check: a folder that does not exist", "state": "todo"},
+                  {"name": "This build's release guard", "state": "done"},
+                  {"name": "The release process and the publishing plugin", "state": "done"},
+                  {"name": "Umbrella check: a folder that does not exist", "state": "current"},
                   {"name": "Java-floor check: versioned classes", "state": "todo"},
                   {"name": "The JVM library plugin under isolated projects", "state": "todo"},
                   {"name": "Plugin modules and catalogs in the publishing plugin", "state": "todo"},
@@ -1635,7 +1635,7 @@
                       "badges": [
                         {"id": "repository-build", "text": "Repository build", "system": "repository-build"},
                         {"id": "test-harness", "text": "Test harness", "system": "test-harness"},
-                        {"id": "open", "text": "open"}
+                        {"id": "closed", "text": "closed"}
                       ]
                     },
                     {
@@ -1643,7 +1643,7 @@
                       "issue": 36,
                       "repo": "SpartanLaboratories/.github",
                       "title": "The release process recognises a module the publishing plugin publishes",
-                      "badges": [{"id": "repository", "text": "SpartanLaboratories/.github"}, {"id": "open", "text": "open"}]
+                      "badges": [{"id": "repository", "text": "SpartanLaboratories/.github"}, {"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "spartanlabsbuildframework-63",
@@ -1652,6 +1652,11 @@
                       "title": "The umbrella-jar check does not notice a module folder that does not exist",
                       "board": true,
                       "badges": [
+                        {"id": "repository-build", "text": "Repository build", "system": "repository-build"},
+                        {"id": "version-catalog", "text": "Version catalog", "system": "version-catalog"},
+                        {"id": "base-plugin", "text": "Base plugin", "system": "base-plugin"},
+                        {"id": "jvm-library-plugin", "text": "JVM library plugin", "system": "jvm-library-plugin"},
+                        {"id": "publishing-plugin", "text": "Publishing plugin", "system": "publishing-plugin"},
                         {"id": "published-output-checks", "text": "Published-output checks", "system": "published-output-checks"},
                         {"id": "open", "text": "open"}
                       ]
@@ -1950,7 +1955,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "3 open · 2026-12-26",
+      "sub": "4 open · 2026-12-26",
       "body": [
         {
           "id": "issues",
@@ -1979,6 +1984,14 @@
               "title": "The publication convention gives a Gradle plugin module without Kotlin a javadoc jar of a Dokka task it never registers",
               "board": true,
               "badges": [{"id": "repository-build", "text": "Repository build", "system": "repository-build"}, {"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-84",
+              "issue": 84,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "The umbrella-jar checks do not run again when a source of a module listed as ./x changes",
+              "board": true,
+              "badges": [{"id": "published-output-checks", "text": "Published-output checks", "system": "published-output-checks"}, {"id": "open", "text": "open"}]
             }
           ]
         }
@@ -2083,6 +2096,10 @@
               "text": "[#57](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/57) [The framework's own build does not refuse a release of one module beside an upload of another](board:57) — the issue board that made the repository build's publication convention refuse a build that releases one module beside an upload of another, tested in the test harness's real builds; [as built](file:docs/plans/1-jvm-build-framework/3-repository-build/57-own-release-guard/final-implementation.md), [the known gaps it leaves](file:docs/plans/1-jvm-build-framework/3-repository-build/consequences.md#8-known-gaps)"
             },
             {
+              "id": "63-umbrella-jar-check-does",
+              "text": "[#63](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/63) [The umbrella-jar check does not notice a module folder that does not exist](board:63) — the issue board that made the umbrella-jar checks report a listed module that has no folder and took the framework's line to `1.0.1`; [as built](file:docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/final-implementation.md), [the known gaps it leaves](file:docs/plans/1-jvm-build-framework/9-published-output-checks/consequences.md#8-known-gaps)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -2116,6 +2133,7 @@
       "42": "at:docs/plans/42-ci-api-docs-dokka-plugin-resolution",
       "46": "at:docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429",
       "57": "at:docs/plans/1-jvm-build-framework/3-repository-build/57-own-release-guard",
+      "63": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder",
       "65": "at:docs/plans/65-roadmap-after-1-0-0"
     }
   }

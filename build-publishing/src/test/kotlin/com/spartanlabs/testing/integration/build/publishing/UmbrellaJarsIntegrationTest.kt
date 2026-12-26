@@ -36,7 +36,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Integration tests - the umbrella-jar checks of an umbrella over two libraries, whose script folds the libraries'
  * sources into its sources jar and aggregates their pages into its javadoc jar: both checks pass and write their
  * reports; with a library's source left out of the sources jar the first fails, and with a library's pages left out of
- * the javadoc jar the second; and with no module in the setting both are skipped, and neither jar is built.
+ * the javadoc jar the second; with no module in the setting both are skipped, and neither jar is built; and a listed
+ * folder removed after a passing build runs the check again, which fails.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class UmbrellaJarsIntegrationTest {
@@ -47,6 +48,8 @@ class UmbrellaJarsIntegrationTest {
     private lateinit var noSource: BuildResult
     private lateinit var noPages: BuildResult
     private lateinit var off: BuildResult
+    private lateinit var emptyFolder: BuildResult
+    private lateinit var noFolder: BuildResult
 
     @BeforeAll
     fun runTheChecks() {
@@ -66,6 +69,10 @@ class UmbrellaJarsIntegrationTest {
         noSource = build.run(SOURCES_TASK, "-PdropSource=true")
         noPages = build.run(JAVADOC_TASK, "-PdropPages=true")
         off = build.run(SOURCES_TASK, JAVADOC_TASK, "-PnoModules=true")
+        val extra = Files.createDirectory(workspace.resolve(EXTRA_FOLDER))
+        emptyFolder = build.run(SOURCES_TASK, "-PextraModule=$EXTRA_MODULE")
+        Files.delete(extra)
+        noFolder = build.run(SOURCES_TASK, "-PextraModule=$EXTRA_MODULE")
     }
 
     @AfterAll
@@ -111,10 +118,24 @@ class UmbrellaJarsIntegrationTest {
         assertFalse(off.tasks.any { "dokka" in it.path }, off.output)
     }
 
+    @JUnitTest
+    fun `a listed folder that goes between two builds fails the check that passed`() {
+        assertEquals(TaskOutcome.SUCCESS, emptyFolder.task(SOURCES_TASK)?.outcome, emptyFolder.output)
+        assertEquals(TaskOutcome.FAILED, noFolder.task(SOURCES_TASK)?.outcome, noFolder.output)
+        val finding = "$EXTRA_MODULE: spartanBuild.checks.umbrellaJars.modules names it, " +
+            "and the settings directory has no such folder"
+        assertTrue(finding in noFolder.output, noFolder.output)
+    }
+
     private companion object {
         const val UMBRELLA = "umbrella"
         const val SOURCES_TASK = ":$UMBRELLA:verifyUmbrellaSourcesJar"
         const val JAVADOC_TASK = ":$UMBRELLA:verifyUmbrellaJavadocJar"
+
+        // A listed folder with no source. The "./" keeps the include pattern of the check's source files from matching
+        // it, so only the finding for a module with no folder can make the check run again.
+        const val EXTRA_FOLDER = "gamma"
+        const val EXTRA_MODULE = "./$EXTRA_FOLDER"
 
         // The path of a library's one source file, under its src/main/kotlin and in a sources jar.
         fun sourceOf(module: String): String = "sample/$module/${module.replaceFirstChar(Char::uppercase)}.kt"

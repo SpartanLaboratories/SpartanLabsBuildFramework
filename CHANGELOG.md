@@ -8,6 +8,8 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-26
+
 ### Changed
 
 - The framework's latest release, taken from Maven Central through its published catalog as a library takes it, builds
@@ -16,6 +18,9 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 
 ### Fixed
 
+- The umbrella-jar checks, `verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar`, report a module listed in
+  `spartanBuild.checks.umbrellaJars.modules` that has no folder under the settings directory, so a library with such a
+  name now fails `check` where it passed (#63).
 - CI's builds, the nested builds of the plugin tests among them, ask a mirror of Maven Central first, so Maven Central's
   HTTP 429 ("too many requests") no longer fails them (#46).
 - This repository's own build fails, before any task runs, where the release of one module would release another that

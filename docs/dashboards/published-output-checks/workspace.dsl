@@ -1,5 +1,5 @@
 // published-output-checks — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-14-first-release eaa20ff (2026-12-24). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework fix/issue-63-umbrella-missing-module-folder 99fd868 (2026-12-26). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -16,13 +16,13 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 floorTask = component "verifyJavaFloor" "Holds the jar, the module metadata and the runtime class path to the Java floor." "cacheable task" "Internal"
                 logTask = component "verifyNoLoggingBackend" "Finds a logging backend on the runtime class path." "cacheable task" "Internal"
                 metaTask = component "verifyReleasableMetadata" "Checks the version, the pins, the snapshots and the release tag before every publication." "cacheable task" "Internal"
-                jarTask = component "verifyUmbrellaSourcesJar and verifyUmbrellaJavadocJar" "Check that an umbrella's jars hold its modules' sources and pages." "two cacheable tasks" "Internal"
+                jarTask = component "verifyUmbrellaSourcesJar and verifyUmbrellaJavadocJar" "Check that each listed module has a folder and that an umbrella's jars hold the modules' sources and pages." "two cacheable tasks" "Internal"
                 results = component "Check results" "The report line of a pass and the failure of a finding, the same for every check." "internal functions" "Internal"
                 // ---- the scans ----
                 floorScan = component "JavaFloorScan" "Reads class files and module metadata against a Java release." "internal object" "Internal"
                 logScan = component "LoggingBackendScan" "Knows a backend by its module or by the files slf4j looks for." "internal object" "Internal"
                 metaScan = component "ReleasableMetadataScan" "Reads a module metadata file against a version, pins and a tag." "internal object" "Internal"
-                jarScan = component "UmbrellaJarScan" "Compares a jar's entries with the modules' own source files." "internal object" "Internal"
+                jarScan = component "UmbrellaJarScan" "Compares a jar's entries with the modules' own source files, and finds the listed modules with no folder." "internal object" "Internal"
             }
             pub = container "Publishing plugin" "Adds the block checks to spartanBuild and registers these checks." "Gradle plugin"
             base = container "Base plugin" "Holds the Java floor the first check reads." "Gradle plugin"

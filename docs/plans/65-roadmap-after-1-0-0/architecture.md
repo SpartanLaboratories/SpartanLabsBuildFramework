@@ -1057,6 +1057,10 @@ plugin is released before MagicBot's first code (section 6).
   units beside the stages but [#71][i71], move no version of the framework: none changes what it publishes (R-150). 5b
   and 13a leave the published files identical (section 7.1).
 - Unit 5 is a fix release of the framework line. What a check reports is no part of the surface (`README.md:169-173`).
+  > **Note 2026-12-26 ([#63][i63] as built):** [#63][i63] is the first of the three to be built, and moves the framework
+  > line to `1.0.1`. The three are one fix release, as sections 5, 6 and 10.1 have it, only where no release is made
+  > before [#73][i73] and [#37][i37] have landed
+  > ([as built](../1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/final-implementation.md)).
 - `plugin-and-catalog-modules` (5a) is a feature release of the framework line: two kinds of module publish where the
   build failed before. `build-logic`'s convention publishes it, as it published `1.0.0`. It is one release with unit 5
   only where both have landed before either is released, and neither waits for the other.

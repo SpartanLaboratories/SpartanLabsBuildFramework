@@ -19,12 +19,12 @@
     ]
   },
   "figures": [
-    {"id": "source", "label": "Source", "value": "12 files", "note": "1,601 lines · in the publishing plugin's package"},
+    {"id": "source", "label": "Source", "value": "12 files", "note": "1,622 lines · in the publishing plugin's package"},
     {"id": "types", "label": "Types", "value": "4 public", "note": "15 internal"},
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "each check on its task's thread"},
     {"id": "checks", "label": "Checks", "value": "5 tasks", "note": "2 always on check · 1 by default · 2 for an umbrella"},
-    {"id": "tests", "label": "Tests", "value": "24 classes", "note": "across 4 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "1 untyped"}
+    {"id": "tests", "label": "Tests", "value": "25 classes", "note": "across 4 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "4", "note": "4 untyped"}
   ],
   "sides": {"server": "the settings", "client": "the tasks", "wire": "the scans", "consumer": "a library's build", "external": "the module's published files"},
   "words": {"sends": "Hands on"},
@@ -157,7 +157,7 @@
             "t": "verifyUmbrella…Jar",
             "s": ["the sources jar and the javadoc", "jar of an umbrella module"],
             "d": {
-              "role": "Two tasks, verifyUmbrellaSourcesJar and verifyUmbrellaJavadocJar, for a module that folds others into one artifact.",
+              "role": "Two tasks, verifyUmbrellaSourcesJar and verifyUmbrellaJavadocJar, for a module that folds others into one artifact. A listed module with no folder under the settings directory fails both, whatever the jar holds.",
               "vis": "internal · two cacheable tasks",
               "files": ["VerifyUmbrellaJars.kt"],
               "threads": ["task-worker"]
@@ -225,7 +225,7 @@
             "t": "UmbrellaJarScan",
             "s": ["entries against the modules'", "own Kotlin files"],
             "d": {
-              "role": "What a jar must hold is taken from the Kotlin files under each module's src/main/kotlin.",
+              "role": "What a jar must hold is taken from the Kotlin files under each module's src/main/kotlin. Each listed module that has no folder is a finding of its own.",
               "vis": "internal · object",
               "files": ["UmbrellaJarScan.kt"],
               "threads": ["task-worker"]
@@ -662,7 +662,10 @@
                     "another version than the published one; a snapshot asked for at a release; a pin not carried; a tag that names another version"
                   ]
                 },
-                {"id": "umbrella-jars", "cells": ["Umbrella jars", "a module's source file or pages missing; a source file of no module"]}
+                {
+                  "id": "umbrella-jars",
+                  "cells": ["Umbrella jars", "a listed module with no folder; a module's source file or pages missing; a source file of no module"]
+                }
               ]
             }
           ]
@@ -725,7 +728,13 @@
               "text": "A file that cannot be read is a `GradleException`; a floor that is missing or below 11 an `InvalidUserDataException`."
             },
             {"id": "scans-return-kotlin-result-never", "text": "The scans return `kotlin.Result` and never throw; the tasks turn a failure into the exception."},
-            {"id": "nothing-is-retried", "text": "Nothing is retried."}
+            {"id": "nothing-is-retried", "text": "Nothing is retried."},
+            {"id": "umbrella-check-names-each-listed", "text": "An umbrella check names each listed module that has no folder, before its other findings."},
+            {"id": "gap-wrong-module-name-of", "text": "{gap|Gap: a wrong module name that is the name of a folder with no Kotlin source is not found.}"},
+            {
+              "id": "gap-sources-of-unmatched-name",
+              "text": "{gap|Gap: for a module listed by a name such as `./core`, a change in its sources alone does not run the umbrella checks again; the last passing result stands.}"
+            }
           ]
         }
       ]
@@ -758,7 +767,7 @@
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "24 classes",
+      "sub": "25 classes",
       "body": [
         {
           "id": "bars",
@@ -768,7 +777,7 @@
             {"id": "component", "name": "component", "count": 11, "text": "11"},
             {"id": "integration", "name": "integration", "count": 7, "text": "7"},
             {"id": "deterministic", "name": "deterministic", "count": 5, "text": "5"},
-            {"id": "gating", "name": "gating", "count": 1, "text": "1"}
+            {"id": "gating", "name": "gating", "count": 2, "text": "2"}
           ]
         },
         {
@@ -786,7 +795,10 @@
           "id": "list",
           "kind": "list",
           "items": [
-            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line, with the publishing plugin's module; released on 2026-12-24."},
+            {
+              "id": "version-1-0-0-framework",
+              "text": "Version `1.0.1`, the framework's line, with the publishing plugin's module. The last release is `1.0.0`, of 2026-12-24."
+            },
             {"id": "checked-on-check-settings-types", "text": "Checked on `check`: the settings types, in the module's API dump `api/build-publishing.api`."},
             {
               "id": "five-task-names-property-spartanbuild",
@@ -844,7 +856,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "1 item · 2026-12-23",
+      "sub": "2 items · 2026-12-26",
       "body": [
         {
           "id": "roadmap",
@@ -899,6 +911,95 @@
                 },
                 {"id": "10-more-its-issues-touch", "kind": "text", "text": "10 more of its issues touch other systems.", "role": "more"}
               ]
+            },
+            {
+              "id": "spartanlabsbuildframework-65",
+              "issue": 65,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
+              "chain": {
+                "landed": 4,
+                "total": 38,
+                "units": [
+                  {"name": "CI's dependency resolution", "state": "done"},
+                  {"name": "The framework built by its own release", "state": "done"},
+                  {"name": "This build's release guard", "state": "done"},
+                  {"name": "The release process and the publishing plugin", "state": "done"},
+                  {"name": "Umbrella check: a folder that does not exist", "state": "current"},
+                  {"name": "Java-floor check: versioned classes", "state": "todo"},
+                  {"name": "The JVM library plugin under isolated projects", "state": "todo"},
+                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "todo"},
+                  {"name": "The framework's modules on a release", "state": "todo"},
+                  {"name": "KotlinBottools onto the framework", "state": "todo"},
+                  {"name": "The Kotlin a library promises its consumers", "state": "todo"},
+                  {"name": "Test fixtures of a published module", "state": "todo"},
+                  {"name": "WebTools: the JVM modules", "state": "todo"},
+                  {"name": "MyGameTools onto the framework", "state": "todo"},
+                  {"name": "The Gradle the framework is tested on", "state": "todo"},
+                  {"name": "The multiplatform library plugin", "state": "todo"},
+                  {"name": "The markers for JavaScript and Wasm", "state": "todo"},
+                  {"name": "The markers on a release", "state": "todo"},
+                  {"name": "GeneralTools 3.0.0 onto the framework", "state": "todo"},
+                  {"name": "SpartanGraphics onto the framework", "state": "todo"},
+                  {"name": "WebTools: the multiplatform modules", "state": "todo"},
+                  {"name": "The organization's Dokka theme", "state": "todo"},
+                  {"name": "Values a library's modules share", "state": "todo"},
+                  {"name": "The root of a multi-module library", "state": "todo"},
+                  {"name": "A settings plugin", "state": "todo"},
+                  {"name": "Conventions for a JVM application", "state": "todo"},
+                  {"name": "Harness: a directory that is not a path", "state": "todo"},
+                  {"name": "Harness: an Error hidden by close()", "state": "todo"},
+                  {"name": "The in-memory project helper's tests", "state": "todo"},
+                  {"name": "A smoke test of behaviour in the gating sets", "state": "todo"},
+                  {"name": "System types on the state board", "state": "todo"},
+                  {"name": "The project site's dependency resolution", "state": "todo"},
+                  {"name": "The Java floor of an unpublished module", "state": "todo"},
+                  {"name": "How Gradle plugin code logs", "state": "todo"},
+                  {"name": "The framework's card on the organization's page", "state": "todo"},
+                  {"name": "MyGameServer's compiler", "state": "todo"},
+                  {"name": "MyGameClient's compiler", "state": "todo"},
+                  {"name": "The test modules' conventions", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartanlabsbuildframework-63",
+                      "issue": 63,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The umbrella-jar check does not notice a module folder that does not exist",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-73",
+                      "issue": 73,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "verifyJavaFloor skips versioned classes that the floor's own Java release loads",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-71",
+                      "issue": 71,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "Check the Java floor of a module that is not published",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "35-more-its-issues-touch",
+                  "kind": "text",
+                  "text": "35 more of its issues touch other systems, or are other repositories'.",
+                  "role": "more"
+                }
+              ]
             }
           ]
         }
@@ -907,17 +1008,17 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-24",
+      "sub": "1 open · 2026-12-26",
       "body": [
         {
           "id": "issues",
           "kind": "issues",
           "rows": [
             {
-              "id": "spartanlabsbuildframework-63",
-              "issue": 63,
+              "id": "spartanlabsbuildframework-84",
+              "issue": 84,
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "The umbrella-jar check does not notice a module folder that does not exist",
+              "title": "The umbrella-jar checks do not run again when a source of a module listed as ./x changes",
               "board": true,
               "badges": [{"id": "open", "text": "open"}]
             }
@@ -951,6 +1052,10 @@
               "text": "[#14](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14) [The first release](board:14) — the issue board that took the framework's line to `1.0.0` and wrote what a release may change; [as built](file:docs/plans/1-jvm-build-framework/14-first-release/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/14-first-release/consequences.md)"
             },
             {
+              "id": "63-umbrella-jar-check-does",
+              "text": "[#63](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/63) [The umbrella-jar check does not notice a module folder that does not exist](board:63) — the issue board that made the umbrella-jar checks report a listed module that has no folder; [as built](file:docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/final-implementation.md), [the known gaps it leaves](file:docs/plans/1-jvm-build-framework/9-published-output-checks/consequences.md#8-known-gaps)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -967,7 +1072,9 @@
     "boards": {
       "1": "at:docs/plans/1-jvm-build-framework",
       "9": "at:docs/plans/1-jvm-build-framework/9-published-output-checks",
-      "14": "at:docs/plans/1-jvm-build-framework/14-first-release"
+      "14": "at:docs/plans/1-jvm-build-framework/14-first-release",
+      "63": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder",
+      "65": "at:docs/plans/65-roadmap-after-1-0-0"
     }
   }
 }

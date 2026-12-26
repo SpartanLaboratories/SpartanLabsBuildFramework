@@ -116,9 +116,10 @@ internal object CheckSamples {
     val UMBRELLA_MODULES: List<String> = listOf("alpha", "beta")
 
     /**
-     * The umbrella-jar checks over [UMBRELLA_MODULES], unless the Gradle property `noModules` is set, and the
-     * umbrella's two jars as a library builds them: the sources jar folds its modules' sources jars, and the javadoc
-     * jar is the aggregated API reference of its modules, with the umbrella's own source sets suppressed. The Gradle
+     * The umbrella-jar checks over [UMBRELLA_MODULES] and the module that the Gradle property `extraModule` names, if
+     * any, unless the Gradle property `noModules` is set, and the umbrella's two jars as a library builds them: the
+     * sources jar folds its modules' sources jars, and the javadoc jar is the aggregated API reference of its modules,
+     * with the umbrella's own source sets suppressed. Neither jar takes anything of the extra module. The Gradle
      * property `dropSource` leaves `beta`'s sources out of the sources jar, and `dropPages` leaves `beta`'s pages out
      * of the javadoc jar.
      */
@@ -126,6 +127,9 @@ internal object CheckSamples {
     val UMBRELLA_BUILD: String = """
         |if (!providers.gradleProperty("noModules").isPresent) {
         |    spartanBuild { checks { umbrellaJars { modules.addAll(${UMBRELLA_MODULES.joinToString { "\"$it\"" }}) } } }
+        |    providers.gradleProperty("extraModule").orNull?.let { extra ->
+        |        spartanBuild { checks { umbrellaJars { modules.add(extra) } } }
+        |    }
         |}
         |val folded: Configuration = configurations.create("folded") {
         |    isCanBeConsumed = false

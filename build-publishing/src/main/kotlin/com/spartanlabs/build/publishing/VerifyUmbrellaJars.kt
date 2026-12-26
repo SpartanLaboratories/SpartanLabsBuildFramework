@@ -29,10 +29,12 @@ import java.io.File
 //region the shared task
 /**
  * A check of one of an umbrella module's jars against the sources of the modules it brings in. What the jar must hold
- * is taken from the Kotlin files under each module's `src/main/kotlin`.
+ * is taken from the Kotlin files under each module's `src/main/kotlin`. A module with no folder fails the check,
+ * whatever the jar holds.
  *
  * It deletes [report] at the start of each run, so a failing run leaves none, and writes a line to it when it passes.
- * Its result is cacheable: an unchanged jar is not read again, in this build or from Gradle's build cache.
+ * Its result is cacheable: while the jar, the modules' source files and their folders are unchanged, the jar is not
+ * read again, in this build or from Gradle's build cache.
  */
 @CacheableTask
 internal abstract class VerifyUmbrellaJar : DefaultTask() {
@@ -55,6 +57,16 @@ internal abstract class VerifyUmbrellaJar : DefaultTask() {
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val sourceFiles: ConfigurableFileCollection
 
+    /**
+     * One finding for each module of [modules] that is no folder under [rootDirectory], sorted by module; read when the
+     * task runs.
+     */
+    // The tree of sourceFiles holds a folder only where its include pattern matches the name as written: under a name
+    // such as ./core a folder that goes would leave an old pass without this input.
+    @get:Input
+    val folderFindings: List<String>
+        get() = UmbrellaJarScan.missingFolders(rootDirectory.get().asFile, modules.get().sorted())
+
     /** The line written when the jar holds what the modules ask for. */
     @get:OutputFile
     abstract val report: RegularFileProperty
@@ -66,7 +78,8 @@ internal abstract class VerifyUmbrellaJar : DefaultTask() {
      * @param scan the scan that compares the jar's entries with the modules' sources.
      * @param summary the report's line, from the scan of a jar that passed.
      * @throws InvalidUserDataException when [archive] has no value: the module has no such jar.
-     * @throws VerificationException listing the findings when the jar lacks what the modules ask for.
+     * @throws VerificationException listing the findings, [folderFindings] first, when a module has no folder or the
+     *   jar does not hold what the modules ask for.
      * @throws GradleException when [archive] cannot be read.
      */
     protected fun verifyJar(
@@ -82,11 +95,9 @@ internal abstract class VerifyUmbrellaJar : DefaultTask() {
         val entries = UmbrellaJarScan.entries(archiveFile).orUnreadable(path, archiveFile)
         logger.debug("spartanBuild: {} scanned {}", path, counted(entries.size, "entry"))
         val result = scan(entries, moduleSources)
-        if (result.missing.isNotEmpty()) {
-            throw verificationFailure(
-                "$path: the umbrella's $jar does not hold what its modules ask for:",
-                result.missing,
-            )
+        val findings = folderFindings + result.missing
+        if (findings.isNotEmpty()) {
+            throw verificationFailure("$path: the umbrella's $jar does not hold what its modules ask for:", findings)
         }
 
         val line = summary(result)
@@ -110,8 +121,8 @@ internal abstract class VerifyUmbrellaSourcesJar : VerifyUmbrellaJar() {
      * Runs the check.
      *
      * @throws InvalidUserDataException when the module has no sources jar.
-     * @throws VerificationException listing the sources the jar lacks and the Kotlin files it holds that no module has,
-     *   or saying there is nothing to fold when no module has a Kotlin source file.
+     * @throws VerificationException listing the modules with no folder, the sources the jar lacks and the Kotlin files
+     *   it holds that no module has, and saying there is nothing to fold when no module has a Kotlin source file.
      * @throws GradleException when the jar cannot be read.
      */
     @TaskAction
@@ -131,9 +142,9 @@ internal abstract class VerifyUmbrellaJavadocJar : VerifyUmbrellaJar() {
      * Runs the check.
      *
      * @throws InvalidUserDataException when the module has no javadoc jar.
-     * @throws VerificationException listing the modules whose index page, or any page beside it, the jar lacks, and
-     *   saying the jar holds no page beside `index.html` and `navigation.html`; or, when no module has a Kotlin source
-     *   file, saying only that there is nothing to document.
+     * @throws VerificationException listing the modules with no folder and the modules whose index page, or any page
+     *   beside it, the jar lacks, and saying the jar holds no page beside `index.html` and `navigation.html`; or, when
+     *   no module has a Kotlin source file, listing the modules with no folder and saying there is nothing to document.
      * @throws GradleException when the jar cannot be read.
      */
     @TaskAction

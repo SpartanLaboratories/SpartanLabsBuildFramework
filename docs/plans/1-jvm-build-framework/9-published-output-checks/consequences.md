@@ -191,6 +191,7 @@ that concern it:
 | The names this unit adds (`loggingBackend`, `releaseMetadata`, `umbrellaJars` and their settings, the five task names and `spartanBuild.releaseTag`), looked at once more with the block `checks` | [#14][i14], before the names freeze | Names a library keeps from the first release on. **Closed** by [#14][i14]: every name is kept ([`../14-first-release/plan.md`](../14-first-release/plan.md#52-the-settings-surface-frozen), section 5.2) |
 | A second kind of the module-kind seam, for a multiplatform module | [#15][i15] | The checks for a multiplatform library, from the one publishing plugin |
 | Each library onto the checks: KotlinBottools' checks with its pins and umbrella, MyGameTools' umbrella guards, and WebTools' Java-floor check for its JVM modules (section 3) | Each library's own issue (F7) | One copy of each check, the framework's |
+| A module name that the include pattern of the umbrella checks' source files cannot match, such as `./core`, with its sources in the checks' inputs. Left by [#63][i63], whose fix covers the module's folder alone ([`63-umbrella-missing-module-folder/plan.md`](63-umbrella-missing-module-folder/plan.md#5-risks-and-edge-cases), section 5) | [#84][i84] | A file added to such a module and missing from the jar runs the check again. Until then the last passing result stands |
 | The first-run time of the sets that start nested builds, measured again with this unit's tests, in the README's section on testing and in CONTRIBUTING | [#12][i12], with the plugin-test job's time of every module's sets | A stated time that holds for the sets as they are (section 8). **Closed** by [#12][i12]: measured again from an empty TestKit home with every module's sets, the README and `CONTRIBUTING.md` say about thirteen minutes and about 1.5 GB ([`../12-acceptance-tests/final-implementation.md`](../12-acceptance-tests/final-implementation.md#verification)); the plugin-test job's time is read on the first run of [#12][i12]'s pull request ([`../12-acceptance-tests/consequences.md`](../12-acceptance-tests/consequences.md#9-the-plans-assumptions), section 9) |
 
 Each follow-up of [`plan.md`](plan.md#13-sequencing-and-follow-ups) section 13 is a row above, but the open issues #32
@@ -218,6 +219,19 @@ What the build leaves open. What the design leaves out on purpose is in the plan
   ([`plan.md`](plan.md#94-integration-set-integrationbuildpublishing-nested-builds) section 9.4).
   > **Corrected 2026-12-23 (#14 as built):** the framework's own release runs none of the checks (section 4), so the
   > first upload with the check before it is that of the first library that moves onto the framework.
+- **A wrong module name that names a folder with no Kotlin source passes the umbrella checks.** Since the fix of
+  [#63][i63], a name in `checks.umbrellaJars.modules` that is no folder under the settings directory fails both checks,
+  but a folder with no Kotlin source asks nothing of either jar. So, beside a listed module that has sources, a wrong
+  name that happens to name such a folder passes where the meant module's files are missing from the jars
+  ([`63-umbrella-missing-module-folder/plan.md`](63-umbrella-missing-module-folder/plan.md#5-risks-and-edge-cases), section 5).
+- **The names `""`, `"."` and `".."` get no finding for a missing folder.** Each is a directory that exists, the settings
+  directory itself for the first two and the one above it for `".."`, so [#63][i63]'s fix reports none of them. Where
+  that directory's `src/main/kotlin` holds no Kotlin file, such a name also asks nothing of either jar.
+
+> **Corrected 2026-12-26 (#63 as built):** the plan's non-goal that a module name that is not well formed is taken as
+> written ([`plan.md`](plan.md#4-non-goals), section 4) no longer holds for a name that is no folder under the settings
+> directory: since [#63][i63] both umbrella checks fail on it
+> ([`63-umbrella-missing-module-folder/final-implementation.md`](63-umbrella-missing-module-folder/final-implementation.md#as-built)).
 
 ## 9. The plan's assumptions
 
@@ -262,3 +276,5 @@ to the time the design's A9 bounds, which [#12][i12] measures with every module'
 [i37]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/37
 [i38]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/38
 [i39]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/39
+[i63]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/63
+[i84]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/84
