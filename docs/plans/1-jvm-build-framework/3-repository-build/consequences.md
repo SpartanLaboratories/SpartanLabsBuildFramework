@@ -180,6 +180,8 @@ Every assumption of [`plan.md`](plan.md#3-assumptions) section 3 holds. Two hold
   `buildframework.publication` refuses no such build, where `build-publishing` refuses a library's
   ([`36-publication-auto-release/plan.md`](36-publication-auto-release/plan.md#5-risks-and-edge-cases) section 5). A
   release of the framework names `publishAndReleaseToMavenCentral` for each module it uploads. [#57][i57] asks for the refusal.
+  **Closed** by [#57][i57]: `buildframework.publication` refuses such a build before any of its tasks runs
+  ([`57-own-release-guard/plan.md`](57-own-release-guard/plan.md)).
 - **A release's build can fail and the release still happen** ([#36][i36]). The wait for Maven Central's validation
   ends after 15 minutes, or `SONATYPE_CLOSE_TIMEOUT_SECONDS`, and the build then fails. The upload has been sent for
   automatic release by then, which the failure does not withdraw: Central
@@ -187,6 +189,16 @@ Every assumption of [`plan.md`](plan.md#3-assumptions) section 3 holds. Two hold
   > **Corrected 2026-12-23 (#14 as built):** the wait is an hour: the root `gradle.properties` sets
   > `SONATYPE_CLOSE_TIMEOUT_SECONDS`. What to do after a build that fails while it waits is in
   > [`../14-first-release/plan.md`](../14-first-release/plan.md#57-the-release), section 5.7.
+- **With isolated projects an upload at a release version without its release fails, even where nothing would release
+  it** ([#57][i57]). A module cannot read the other projects' tasks there, and every published module stands below the
+  root ([`57-own-release-guard/plan.md`](57-own-release-guard/plan.md#5-risks-and-edge-cases) section 5), as in a library
+  of more than one project
+  ([`../8-publishing-plugin/consequences.md`](../8-publishing-plugin/consequences.md#8-known-gaps), section 8). Nothing
+  in the repository turns isolated projects on. With them on, a module is uploaded by `publishAndReleaseToMavenCentral`,
+  which releases it; an upload alone needs them off, as the failure says.
+- **On a hit of the configuration cache the check does not run again** ([#57][i57]), as
+  [the library's](../8-publishing-plugin/consequences.md#8-known-gaps) does not: the stored task graph is one the check
+  let through, and no test reuses the entry of a build that uploads to Maven Central.
 
 [i3]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/3
 [i4]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/4

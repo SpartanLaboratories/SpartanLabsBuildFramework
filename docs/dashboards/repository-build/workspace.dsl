@@ -1,5 +1,5 @@
 // repository-build — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-23-self-hosting a264202 (2026-12-26). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework fix/issue-57-own-release-guard 49884e5 (2026-12-26). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -18,11 +18,11 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 sets = component "buildframework.test-sets" "The extension testSets: one task for each declared test set, and JUnit 5 with kotlin.test on every test task." "convention plugin" "Public"
                 nested = component "buildframework.nested-build-tests" "Gives the three tasks that start nested builds the build's one lock, their directories and a 30-minute timeout." "convention plugin" "Public"
                 line = component "buildframework.markers-line" "Sets a module's version to markersVersion, the markers' own version line, before its publication is configured." "convention plugin" "Public"
-                publication = component "buildframework.publication" "Publishes a module to Maven Central, signed, with the organization's POM and its API reference as the javadoc jar, and to a file repository the tests read; an upload to Maven Central releases nothing." "convention plugin" "Public"
+                publication = component "buildframework.publication" "Publishes a module to Maven Central, signed, with the organization's POM and its API reference as the javadoc jar, and to a file repository the tests read; an upload to Maven Central releases nothing, and one that another module's release would release fails the build." "convention plugin" "Public"
                 // ---- helpers ----
                 setsExt = component "TestSet and TestSetsExtension" "The six test sets that run under Gradle, and the extension that registers their tasks." "enum and extension" "Internal"
                 lock = component "TestKitHomeLock" "The build service with one permit that makes the nested-build tasks of all modules run one after another." "Gradle build service" "Internal"
-                defaults = component "Publication defaults" "The organization's POM entries, the Dokka theme, the multiplatform root POM, the test repository and the signing decision." "Kotlin functions" "Internal"
+                defaults = component "Publication defaults" "The organization's POM entries, the Dokka theme, the multiplatform root POM, the test repository, the signing decision and the check of an upload." "Kotlin functions" "Internal"
                 constants = component "RepositoryBuild" "The constants the conventions share: toolchain, bytecode floors, paths, property names and the timeout." "Kotlin object" "Internal"
                 versions = component "GenerateBuildVersions" "The task type that writes a plugin module's version constants, and the catalog helpers marker and notation." "Gradle task type" "Internal"
                 shared = component "VerifySharedSources" "The guard of a check module: fails when the shared source directory holds no Kotlin file." "Gradle task type" "Internal"

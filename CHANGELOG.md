@@ -18,6 +18,8 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 
 - CI's builds, the nested builds of the plugin tests among them, ask a mirror of Maven Central first, so Maven Central's
   HTTP 429 ("too many requests") no longer fails them (#46).
+- This repository's own build fails, before any task runs, where the release of one module would release another that
+  the build only uploads. No published file changes (#57).
 
 ## [1.0.0] - 2026-12-24
 

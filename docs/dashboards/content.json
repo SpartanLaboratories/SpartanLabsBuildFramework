@@ -50,7 +50,7 @@
             "t": "Repository build",
             "s": "built · included build",
             "d": {
-              "role": "Configures this repository's own modules from one source of versions: the included, unpublished build-logic with eight conventions (buildframework.kotlin-jvm, .plugin-module, .multiplatform-library, .markers-line, .common-check, .test-sets, which serves the test source set of the module's kind, .nested-build-tests, and .publication, which gives Dokka to a Gradle plugin module in Kotlin and to a multiplatform library, writes the organization's POM entries, the licence Apache-2.0 and an SCM connection over https among them, signs nothing of a module a build publishes only to its test repository, and releases nothing with an upload to Maven Central, whatever Gradle property is set; a release waits up to an hour for Maven Central's validation), the task type GenerateBuildVersions that writes a plugin module's version constants, the task type VerifySharedSources, the guard of a check module's shared sources, the catalog helpers marker() and notation(), and the root scripts, which include build-base, build-catalog, build-jvm-library, build-publishing, markers-core, markers-core-commoncheck, test-harness and acceptance-tests and aggregate the API reference of the three plugins and the markers, on Gradle 9.7.1 and a JDK 21 toolchain. Its settings resolve from Maven Central alone and fail a build on a repository a project declares. They import the catalog of the framework's latest release as spartan, and that release builds the two test modules, test-harness and acceptance-tests, through its JVM library plugin; build-logic gives those two their nested-build convention alone. On CI an init script outside the build puts a mirror of Maven Central first.",
+              "role": "Configures this repository's own modules from one source of versions: the included, unpublished build-logic with eight conventions (buildframework.kotlin-jvm, .plugin-module, .multiplatform-library, .markers-line, .common-check, .test-sets, which serves the test source set of the module's kind, .nested-build-tests, and .publication, which gives Dokka to a Gradle plugin module in Kotlin and to a multiplatform library, writes the organization's POM entries, the licence Apache-2.0 and an SCM connection over https among them, signs nothing of a module a build publishes only to its test repository, and releases nothing with an upload to Maven Central, whatever Gradle property is set; a release waits up to an hour for Maven Central's validation, and a build that releases one module and only uploads another fails before any task runs), the task type GenerateBuildVersions that writes a plugin module's version constants, the task type VerifySharedSources, the guard of a check module's shared sources, the catalog helpers marker() and notation(), and the root scripts, which include build-base, build-catalog, build-jvm-library, build-publishing, markers-core, markers-core-commoncheck, test-harness and acceptance-tests and aggregate the API reference of the three plugins and the markers, on Gradle 9.7.1 and a JDK 21 toolchain. Its settings resolve from Maven Central alone and fail a build on a repository a project declares. They import the catalog of the framework's latest release as spartan, and that release builds the two test modules, test-harness and acceptance-tests, through its JVM library plugin; build-logic gives those two their nested-build convention alone. On CI an init script outside the build puts a mirror of Maven Central first.",
               "issues": "Built; the architecture, §6.1."
             }
           },
@@ -449,7 +449,7 @@
             {
               "id": "one-release-both-lines-both",
               "kind": "note",
-              "text": "**One release, both lines** — both lines stand at 1.0.0 in gradle.properties (version and markersVersion): the first release, on 2026-12-24, uploaded the five modules of the two lines in one invocation, and Maven Central serves them. The framework's own modules are signed and uploaded by build-logic's publication convention: publishToMavenCentral releases nothing, whatever Gradle property is set, and publishAndReleaseToMavenCentral releases, once Maven Central has validated the upload, which it waits for up to an hour (SONATYPE_CLOSE_TIMEOUT_SECONDS in gradle.properties).",
+              "text": "**One release, both lines** — both lines stand at 1.0.0 in gradle.properties (version and markersVersion): the first release, on 2026-12-24, uploaded the five modules of the two lines in one invocation, and Maven Central serves them. The framework's own modules are signed and uploaded by build-logic's publication convention: publishToMavenCentral releases nothing, whatever Gradle property is set, and publishAndReleaseToMavenCentral releases, once Maven Central has validated the upload, which it waits for up to an hour (SONATYPE_CLOSE_TIMEOUT_SECONDS in gradle.properties). A release takes every upload of its build, so a build that releases one module and only uploads another fails before any task runs.",
               "phase": "stop"
             }
           ]
@@ -621,7 +621,7 @@
               "part": "sys:repository-build",
               "cells": [
                 {"text": "Repository build", "head": true},
-                "A build fails rather than warns: a repository a project declares (FAIL_ON_PROJECT_REPOS), a set a module declares or names that selects no test (the two test modules name theirs; a set they do not name passes), a Dokka warning (failOnWarning), a test set declared twice, a set task's name already taken or a set declared in a module whose kind gives it no test source set (InvalidUserDataException). buildframework.markers-line fails a module that applies it after the publication convention or has no markersVersion; buildframework.common-check fails a module not named <library>-commoncheck, and its verifySharedSources fails the build, naming the directory, when the library's shared sources hold no Kotlin source. The root's integrationTest, e2eTest and nonfunctionalTest run no test of the root's own, so a set no module declares yet can be named at the root without failing; the first and the last also run build-logic's sets of those names. Gradle retries a repository request that fails with a server error, a request timeout, too many requests or a dropped connection, in up to 5 tries 2, 4, 8 and 16 s apart (gradle.properties, held by the gating RootBuildFilesGatingTest); a 401, 403, 404, an unknown host or a TLS error is not retried, and nothing else is. {gap|Known gap: in a multiplatform module with no JVM target the test task the test-sets convention registers depends on a jvmTest that is not there, so a build that runs it fails; no module of this build is of that kind.} {gap|Known gap: a build that releases one module to Maven Central releases every module it uploads; nothing refuses such a build.} {gap|Known gap: a release whose wait for Maven Central's validation ends after an hour fails its build, and its upload can still be published.}"
+                "A build fails rather than warns: a repository a project declares (FAIL_ON_PROJECT_REPOS), a set a module declares or names that selects no test (the two test modules name theirs; a set they do not name passes), a Dokka warning (failOnWarning), a test set declared twice, a set task's name already taken or a set declared in a module whose kind gives it no test source set (InvalidUserDataException). buildframework.markers-line fails a module that applies it after the publication convention or has no markersVersion; buildframework.common-check fails a module not named <library>-commoncheck, and its verifySharedSources fails the build, naming the directory, when the library's shared sources hold no Kotlin source. A build that releases one module to Maven Central and only uploads another at a release version fails once the task graph is ready, before any task runs (InvalidUserDataException), naming the module and the release that would take it. The root's integrationTest, e2eTest and nonfunctionalTest run no test of the root's own, so a set no module declares yet can be named at the root without failing; the first and the last also run build-logic's sets of those names. Gradle retries a repository request that fails with a server error, a request timeout, too many requests or a dropped connection, in up to 5 tries 2, 4, 8 and 16 s apart (gradle.properties, held by the gating RootBuildFilesGatingTest); a 401, 403, 404, an unknown host or a TLS error is not retried, and nothing else is. {gap|Known gap: in a multiplatform module with no JVM target the test task the test-sets convention registers depends on a jvmTest that is not there, so a build that runs it fails; no module of this build is of that kind.} {gap|Known gaps: with isolated projects on, a module's upload without its own release fails even where nothing would release it; on a hit of the configuration cache the check of an upload does not run again.} {gap|Known gap: a release whose wait for Maven Central's validation ends after an hour fails its build, and its upload can still be published.}"
               ]
             },
             {
@@ -833,7 +833,7 @@
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "191 classes · 1233 tests",
+      "sub": "194 classes · 1245 tests",
       "body": [
         {
           "id": "table",
@@ -846,7 +846,7 @@
               "part": "sys:repository-build",
               "cells": [
                 {"text": "Repository build", "head": true},
-                "build-logic: gating 10 classes, 91 tests · component 13, 114 · deterministic 5, 26 under check; integration 2, 7 · nonfunctional 2, 12 on their own tasks, which the root's tasks of those names run; three integration tests each start one offline nested build. The workflow folder, the Dependabot file, the init script of CI's mirror, website/ and markers-core-commoncheck's script are inputs of gatingTest and test. One gating class, ReleaseDocumentsGatingTest, holds the README's coordinates and the two changelogs to the versions in gradle.properties. Report: build-logic/build/reports/tests/test/index.html, from `./gradlew :build-logic:test`. Its conventions' nested-build tests are the test harness's. {gap|Known gap: no test compares the organization's entries in a plugin marker's POM.}"
+                "build-logic: gating 11 classes, 92 tests · component 13, 115 · deterministic 6, 29 under check; integration 2, 7 · nonfunctional 2, 12 on their own tasks, which the root's tasks of those names run; three integration tests each start one offline nested build. The workflow folder, the Dependabot file, the init script of CI's mirror, website/ and markers-core-commoncheck's script are inputs of gatingTest and test. One gating class, ReleaseDocumentsGatingTest, holds the README's coordinates and the two changelogs to the versions in gradle.properties. Report: build-logic/build/reports/tests/test/index.html, from `./gradlew :build-logic:test`. Its conventions' nested-build tests are the test harness's. {gap|Known gap: no test compares the organization's entries in a plugin marker's POM.}"
               ]
             },
             {
@@ -909,7 +909,7 @@
               "part": "sys:test-harness",
               "cells": [
                 {"text": "Test harness", "head": true},
-                "test-harness: gating 4 classes, 26 tests · component 14, 142 · deterministic 14, 138 under test; integration 6, 50 · nonfunctional 10, 34 on their own tasks, which start nested builds and are not on check. They hold the nested-build tests of build-logic's conventions. Reports: test-harness/build/reports/tests/<task>/index.html."
+                "test-harness: gating 4 classes, 26 tests · component 14, 142 · deterministic 14, 138 under test; integration 7, 57 · nonfunctional 10, 34 on their own tasks, which start nested builds and are not on check. They hold the nested-build tests of build-logic's conventions. Reports: test-harness/build/reports/tests/<task>/index.html."
               ]
             },
             {
@@ -1367,7 +1367,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 49 issues · 2026-12-26",
+      "sub": "2 items · 50 issues · 2026-12-26",
       "body": [
         {
           "id": "roadmap",
@@ -1545,14 +1545,14 @@
               "id": "spartanlabsbuildframework-65",
               "issue": 65,
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue · 31 issues, 11 of them in other repositories}",
+              "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue · 38 issues, 11 of them in other repositories}",
               "chain": {
-                "landed": 1,
-                "total": 37,
+                "landed": 2,
+                "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
-                  {"name": "The framework built by its own release", "state": "current"},
-                  {"name": "This build's release guard", "state": "todo"},
+                  {"name": "The framework built by its own release", "state": "done"},
+                  {"name": "This build's release guard", "state": "current"},
                   {"name": "The release process and the publishing plugin", "state": "todo"},
                   {"name": "Umbrella check: a folder that does not exist", "state": "todo"},
                   {"name": "Java-floor check: versioned classes", "state": "todo"},
@@ -1586,7 +1586,8 @@
                   {"name": "How Gradle plugin code logs", "state": "todo"},
                   {"name": "The framework's card on the organization's page", "state": "todo"},
                   {"name": "MyGameServer's compiler", "state": "todo"},
-                  {"name": "MyGameClient's compiler", "state": "todo"}
+                  {"name": "MyGameClient's compiler", "state": "todo"},
+                  {"name": "The test modules' conventions", "state": "todo"}
                 ]
               },
               "badges": [{"id": "open", "text": "open"}],
@@ -1622,7 +1623,7 @@
                         {"id": "version-catalog", "text": "Version catalog", "system": "version-catalog"},
                         {"id": "base-plugin", "text": "Base plugin", "system": "base-plugin"},
                         {"id": "jvm-library-plugin", "text": "JVM library plugin", "system": "jvm-library-plugin"},
-                        {"id": "open", "text": "open"}
+                        {"id": "closed", "text": "closed"}
                       ]
                     },
                     {
@@ -1631,7 +1632,11 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The framework's own build does not refuse a release of one module beside an upload of another",
                       "board": true,
-                      "badges": [{"id": "repository-build", "text": "Repository build", "system": "repository-build"}, {"id": "open", "text": "open"}]
+                      "badges": [
+                        {"id": "repository-build", "text": "Repository build", "system": "repository-build"},
+                        {"id": "test-harness", "text": "Test harness", "system": "test-harness"},
+                        {"id": "open", "text": "open"}
+                      ]
                     },
                     {
                       "id": "github-36",
@@ -1921,6 +1926,18 @@
                       "repo": "SpartanLabsGaming/MyGameClient",
                       "title": "The compiler and the Gradle wrapper move to the build framework's",
                       "badges": [{"id": "repository", "text": "SpartanLabsGaming/MyGameClient"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-82",
+                      "issue": 82,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "test-harness and acceptance-tests meet the conventions of the plugin that builds them",
+                      "board": true,
+                      "badges": [
+                        {"id": "test-harness", "text": "Test harness", "system": "test-harness"},
+                        {"id": "acceptance-tests", "text": "Acceptance tests", "system": "acceptance-tests"},
+                        {"id": "open", "text": "open"}
+                      ]
                     }
                   ]
                 }
@@ -2062,6 +2079,10 @@
               "text": "[#23](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/23) [test-harness and acceptance-tests built by the latest release](board:23) — the issue board that gave the two test modules to the framework's latest release, with the repository build, the tests and the guide that go with it; [as built](file:docs/plans/23-self-hosting/final-implementation.md), [its consequences and known gaps](file:docs/plans/23-self-hosting/consequences.md)"
             },
             {
+              "id": "57-framework-s-own-build",
+              "text": "[#57](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/57) [The framework's own build does not refuse a release of one module beside an upload of another](board:57) — the issue board that made the repository build's publication convention refuse a build that releases one module beside an upload of another, tested in the test harness's real builds; [as built](file:docs/plans/1-jvm-build-framework/3-repository-build/57-own-release-guard/final-implementation.md), [the known gaps it leaves](file:docs/plans/1-jvm-build-framework/3-repository-build/consequences.md#8-known-gaps)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -2094,6 +2115,7 @@
       "40": "at:docs/plans/40-build-features-test-first-build-output",
       "42": "at:docs/plans/42-ci-api-docs-dokka-plugin-resolution",
       "46": "at:docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429",
+      "57": "at:docs/plans/1-jvm-build-framework/3-repository-build/57-own-release-guard",
       "65": "at:docs/plans/65-roadmap-after-1-0-0"
     }
   }

@@ -148,7 +148,7 @@ concern, applied by id:
 | `buildframework.common-check` | a `<library>-commoncheck` module | the Kotlin Multiplatform plugin with a JavaScript target that compiles `<library>/src/commonMain/kotlin` and runs nothing, the guard `verifySharedSources` before the compilation, the compilation on `check` |
 | `buildframework.test-sets` | any module with tests but `test-harness` and `acceptance-tests`, after the convention or plugin of its kind | the `testSets` extension, one `Test` task per declared set over the kind's test source set (`test` with `java`, `jvmTest` on a multiplatform module, which also gets a `test` task that runs `jvmTest`), the selection on that source set's test task, the JUnit dependencies; it applies neither `java` nor a Kotlin plugin |
 | `buildframework.nested-build-tests` | a module with a set that starts nested builds | the single-permit lock, the two TestKit system properties and the timeout on `integrationTest`, `e2eTest` and `nonfunctionalTest` |
-| `buildframework.publication` | a published module | the publishing plugin with every choice explicit, signing, the POM, Dokka with the organization's theme on a Gradle plugin module and on a multiplatform library, whose root POM depends on its JVM artifact, the `test` repository; a build that publishes only to the `test` repository signs nothing, at any version, whatever key the machine holds (#32); an upload to Maven Central releases nothing, whatever Gradle property is set (#36) |
+| `buildframework.publication` | a published module | the publishing plugin with every choice explicit, signing, the POM, Dokka with the organization's theme on a Gradle plugin module and on a multiplatform library, whose root POM depends on its JVM artifact, the `test` repository; a build that publishes only to the `test` repository signs nothing, at any version, whatever key the machine holds (#32); an upload to Maven Central releases nothing, whatever Gradle property is set (#36); a build that releases another module and only uploads this one fails before any task runs (#57) |
 
 A module applies each concern once: the conventions apply no one another, and no two of them add the same thing.
 
@@ -373,9 +373,9 @@ A release goes out through GitHub Actions. The organization's workflow
 tests the merged commit, then signs and publishes those files, for all the modules whose version moved at once. This
 repository's `Release` workflow rehearses that beforehand and makes the tags and GitHub releases after it. From a
 computer, a release goes to Maven Central in one Gradle invocation that names `publishAndReleaseToMavenCentral` for each module
-whose version moved, all of them in that one invocation: a release takes every upload of its build
-([#57](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/57)). The tag of a framework release is
-the version alone, `1.0.0`, and a markers release has `markers-core-<version>`.
+whose version moved, all of them in that one invocation: a release takes every upload of its build, so a build that
+releases one module and only uploads another fails before any of its tasks runs. The tag of a framework release is the
+version alone, `1.0.0`, and a markers release has `markers-core-<version>`.
 
 - **A version on Maven Central cannot be changed, removed or uploaded again**, so everything that can be tested before
   the upload is: the version moves in the change that lands, and its tests run at that version.

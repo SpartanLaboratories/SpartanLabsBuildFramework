@@ -198,7 +198,7 @@ registerBuildLogicTestSetTask(
     "gating",
     "Gating - build-logic's pre-commit checks of the catalogs, the root files, the versions the README and the " +
         "changelogs name, the workflows, the project site's links, the convention ids, the branding, the test JVMs' " +
-        "environment and the conventions applied together.",
+        "environment, the conventions applied together and the publication convention's upload decision.",
 ).configure { readsRepositoryFiles() }
 registerBuildLogicTestSetTask(
     "component",
@@ -214,7 +214,7 @@ registerBuildLogicTestSetTask(
 registerBuildLogicTestSetTask(
     "deterministic",
     "Deterministic - pure checks of the test sets, their selection, the catalog helpers, the publication " +
-        "convention's signing decision and the readers and link rules of the project site's tests.",
+        "convention's signing and upload decisions and the readers and link rules of the project site's tests.",
 )
 registerBuildLogicTestSetTask(
     "nonfunctional",
