@@ -134,8 +134,8 @@ public abstract class ReleaseMetadataSettings internal constructor() {
 public abstract class UmbrellaJarsSettings internal constructor() {
     /**
      * The folder names, under the settings directory, of the modules whose sources and API reference the umbrella's
-     * jars must hold, such as `"core"`. Default: empty. While it is empty, both checks are off: their tasks are skipped
-     * and build none of their inputs.
+     * jars must hold, such as `"core"`. Each name is a folder there; one that is not fails both checks. Default: empty.
+     * While it is empty, both checks are off: their tasks are skipped and build none of their inputs.
      */
     public abstract val modules: SetProperty<String>
 }

@@ -33,7 +33,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Component tests - the actions of `verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar`, on tasks of an in-memory
  * project whose modules and jars the test writes: each passes and fails as its scan says, a module with no such jar
- * fails with the setting's message, and a failure lists at most twenty findings and counts the rest.
+ * fails with the setting's message, a listed module with no folder fails both, before what else the same name brings,
+ * and a failure lists at most twenty findings and counts the rest.
  */
 class VerifyUmbrellaJarsComponentTest {
 
@@ -128,6 +129,40 @@ class VerifyUmbrellaJarsComponentTest {
     }
 
     @JUnitTest
+    fun `a listed module with no folder fails both checks, whatever the jar holds`() {
+        module("core", "a/Core.kt")
+        val sources = task(VerifyUmbrellaSourcesJar::class.java, jar("sources.jar", "a/Core.kt"), "core", "stast")
+        val pages = jar("javadoc.jar", "index.html", "core/index.html", "core/a/Core.html")
+        val javadoc = task(VerifyUmbrellaJavadocJar::class.java, pages, "core", "stast")
+
+        assertEquals(
+            ":VerifyUmbrellaSourcesJar: the umbrella's sources jar does not hold what its modules ask for:\n" +
+                "  - $NO_STAST_FOLDER",
+            assertFailsWith<VerificationException> { sources.verify() }.message,
+        )
+        assertEquals(
+            ":VerifyUmbrellaJavadocJar: the umbrella's javadoc jar does not hold what its modules ask for:\n" +
+                "  - $NO_STAST_FOLDER",
+            assertFailsWith<VerificationException> { javadoc.verify() }.message,
+        )
+    }
+
+    @JUnitTest
+    fun `the finding of a missing folder stands before what else the same name brings`() {
+        val task = task(VerifyUmbrellaSourcesJar::class.java, jar("sources.jar", "s/Stats.kt"), "stast")
+
+        assertEquals(
+            """
+            |:VerifyUmbrellaSourcesJar: the umbrella's sources jar does not hold what its modules ask for:
+            |  - $NO_STAST_FOLDER
+            |  - nothing to fold: no module has a Kotlin source file
+            |  - s/Stats.kt is in the sources jar and belongs to no module
+            """.trimMargin(),
+            assertFailsWith<VerificationException> { task.verify() }.message,
+        )
+    }
+
+    @JUnitTest
     fun `a failure lists twenty findings and counts the rest`() {
         module("core", *(1..25).map { "a/File$it.kt" }.toTypedArray())
         val task = task(VerifyUmbrellaSourcesJar::class.java, jar("empty.jar", "META-INF/MANIFEST.MF"), "core")
@@ -136,5 +171,10 @@ class VerifyUmbrellaJarsComponentTest {
 
         assertEquals(20, message.lines().count { it.startsWith("  - core: ") }, message)
         assertTrue(message.endsWith("\n  ... and 5 more"), message)
+    }
+
+    private companion object {
+        const val NO_STAST_FOLDER =
+            "stast: spartanBuild.checks.umbrellaJars.modules names it, and the settings directory has no such folder"
     }
 }

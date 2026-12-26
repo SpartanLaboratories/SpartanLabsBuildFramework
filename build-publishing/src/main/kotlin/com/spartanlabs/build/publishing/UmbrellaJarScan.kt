@@ -24,7 +24,7 @@ internal data class JarScan(val missing: List<String>, val expected: Int)
  *
  * What a jar must hold is taken from the modules' own source files, the Kotlin files under each module's
  * `src/main/kotlin`. A module with no such file asks for nothing; where no module has one, there is nothing a jar could
- * hold, and both checks report it.
+ * hold, and both checks report it. A module with no folder is a finding of both checks, whatever the jar holds.
  */
 internal object UmbrellaJarScan {
     private const val KOTLIN_SUFFIX = ".kt"
@@ -46,6 +46,19 @@ internal object UmbrellaJarScan {
         ZipFile(archive).use { zip -> zip.entries().asSequence().filterNot { it.isDirectory }.map { it.name }.toList() }
             .sorted()
     }
+
+    /**
+     * The modules that have no folder.
+     *
+     * @param root the folder the modules' folders are in.
+     * @param modules the modules' folder names.
+     * @return one finding for each module of [modules] that is no directory under [root], in their order; empty when
+     *   each is one.
+     */
+    fun missingFolders(root: File, modules: List<String>): List<String> =
+        modules.filterNot { File(root, it).isDirectory }.map {
+            "$it: spartanBuild.checks.umbrellaJars.modules names it, and the settings directory has no such folder"
+        }
 
     /**
      * The Kotlin source files of each module.

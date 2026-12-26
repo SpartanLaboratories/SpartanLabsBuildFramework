@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Component tests - the entries of an umbrella's jar on disk: a jar written as the JDK writes one, with folders, and a
- * file that does not exist.
+ * file that does not exist; and the listed modules that have no folder.
  */
 class UmbrellaJarScanComponentTest {
 
@@ -50,5 +50,18 @@ class UmbrellaJarScanComponentTest {
     @JUnitTest
     fun `a jar that does not exist fails`() {
         assertIs<FileNotFoundException>(UmbrellaJarScan.entries(File(directory, "missing.jar")).exceptionOrNull())
+    }
+
+    @JUnitTest
+    fun `a module that is absent and one that is a file have no folder, and one with no Kotlin file has one`() {
+        File(directory, "empty").mkdirs()
+        File(directory, "file").writeText("")
+
+        assertEquals(
+            listOf("stast", "file").map {
+                "$it: spartanBuild.checks.umbrellaJars.modules names it, and the settings directory has no such folder"
+            },
+            UmbrellaJarScan.missingFolders(directory, listOf("stast", "empty", "file")),
+        )
     }
 }
