@@ -132,7 +132,8 @@ class UmbrellaJarsIntegrationTest {
         const val SOURCES_TASK = ":$UMBRELLA:verifyUmbrellaSourcesJar"
         const val JAVADOC_TASK = ":$UMBRELLA:verifyUmbrellaJavadocJar"
 
-        // A listed folder with no source, by a name that the include pattern of the check's source files cannot match.
+        // A listed folder with no source. The "./" keeps the include pattern of the check's source files from matching
+        // it, so only the finding for a module with no folder can make the check run again.
         const val EXTRA_FOLDER = "gamma"
         const val EXTRA_MODULE = "./$EXTRA_FOLDER"
 

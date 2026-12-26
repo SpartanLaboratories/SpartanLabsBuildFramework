@@ -48,7 +48,7 @@ internal object UmbrellaJarScan {
     }
 
     /**
-     * The modules that have no folder.
+     * The findings for the modules that have no folder.
      *
      * @param root the folder the modules' folders are in.
      * @param modules the modules' folder names.

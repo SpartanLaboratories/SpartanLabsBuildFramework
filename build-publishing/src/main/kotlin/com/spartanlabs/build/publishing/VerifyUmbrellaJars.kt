@@ -33,7 +33,8 @@ import java.io.File
  * whatever the jar holds.
  *
  * It deletes [report] at the start of each run, so a failing run leaves none, and writes a line to it when it passes.
- * Its result is cacheable: an unchanged jar is not read again, in this build or from Gradle's build cache.
+ * Its result is cacheable: while the jar, the modules' source files and their folders are unchanged, the jar is not
+ * read again, in this build or from Gradle's build cache.
  */
 @CacheableTask
 internal abstract class VerifyUmbrellaJar : DefaultTask() {
@@ -60,6 +61,7 @@ internal abstract class VerifyUmbrellaJar : DefaultTask() {
      * One finding for each module of [modules] that is no folder under [rootDirectory], sorted by module; read when the
      * task runs.
      */
+    // No other input follows the folders themselves, so without this one a folder that goes would leave an old pass.
     @get:Input
     val folderFindings: List<String>
         get() = UmbrellaJarScan.missingFolders(rootDirectory.get().asFile, modules.get().sorted())
