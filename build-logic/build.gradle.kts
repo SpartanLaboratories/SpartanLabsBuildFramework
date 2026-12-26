@@ -137,8 +137,8 @@ kotlin {
 
 /**
  * The absolute path of the repository's root, for the gating, integration and nonfunctional tests, which read its
- * catalogs, properties, scripts, workflows, `.gitattributes` and `.gitignore`, README and changelogs, branding files,
- * Dokka styles, project site and API dumps.
+ * catalogs, properties, scripts, workflows, Dependabot file, `.gitattributes` and `.gitignore`, README and changelogs,
+ * branding files, Dokka styles, project site and API dumps.
  */
 val repositoryDir: String = layout.projectDirectory.asFile.parentFile.absolutePath
 
@@ -163,6 +163,7 @@ fun Test.readsRepositoryFiles() {
         fileTree("../docs/dokka/styles"),
         fileTree("../.github/workflows"),
         "../.github/gradle/maven-central-mirror.init.gradle.kts",
+        "../.github/dependabot.yml",
         // The project site: its files, which the site's tests read and the assembly test copies, and the API dump of each
         // module of the root Dokka aggregate, which tells whether the module renders pages. A module that joins the
         // aggregate adds its dump here.

@@ -36,11 +36,11 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Gating tests - the conventions applied together, in each module shape this repository's modules take: an unpublished
- * Kotlin module, a Gradle plugin module, a version catalog module, a multiplatform library module and its JavaScript
- * check module each apply their conventions and evaluate without failure, with one mark of each convention present. The
- * test's Gradle user home gives `markersVersion` and switches the warning for a JavaScript target with no environment
- * off, as the repository's `gradle.properties` does.
+ * Gating tests - the conventions applied together, in each module shape they serve: an unpublished Kotlin module, a
+ * Gradle plugin module, a version catalog module, a multiplatform library module and its JavaScript check module each
+ * apply their conventions and evaluate without failure, with one mark of each convention present. The test's Gradle
+ * user home gives `markersVersion` and switches the warning for a JavaScript target with no environment off, as the
+ * repository's `gradle.properties` does.
  */
 class ConventionsApplyGatingTest {
 
