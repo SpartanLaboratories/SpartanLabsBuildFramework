@@ -8,6 +8,12 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 
 ## [Unreleased]
 
+### Changed
+
+- The framework's latest release, taken from Maven Central through its published catalog as a library takes it, builds
+  this repository's modules `test-harness` and `acceptance-tests`. `build-logic` builds every other module, and no
+  published file changes (#23).
+
 ### Fixed
 
 - CI's builds, the nested builds of the plugin tests among them, ask a mirror of Maven Central first, so Maven Central's

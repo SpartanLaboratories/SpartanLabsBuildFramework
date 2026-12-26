@@ -196,11 +196,11 @@ What this unit does with the rows of the landed units' files that concern it. Th
 
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
-| The release: the five modules uploaded and validated in one build, then the two tags pushed and the two GitHub releases made ([`plan.md`](plan.md#57-the-release) section 5.7) | The release process, after the landing | `1.0.0` of both lines released, and assumption A11 of the [design](../architecture.md#3-assumptions) settled by Maven Central's validation |
-| The publication confirmed: `PUBLISHED` on the Central Portal, and the nine version folders served | The record of the release, which says that it is not confirmed until then | The framework on Maven Central for a library's build. [#23][i23] and the first library's move wait for it |
-| The rows that only the release closes, marked: A11, the published catalog ([#10][i10]) and markers ([#11][i11]), Maven Central's validation ([#12][i12]) | The next change to those documents | Documents that say what the release showed |
+| The release: the five modules uploaded and validated in one build, then the two tags pushed and the two GitHub releases made ([`plan.md`](plan.md#57-the-release) section 5.7) | The release process, after the landing | `1.0.0` of both lines released, and assumption A11 of the [design](../architecture.md#3-assumptions) settled by Maven Central's validation. **Closed** by the release of 2026-12-24, from `5fc7442`, with the tags `1.0.0` and `markers-core-1.0.0` and their GitHub releases ([`../../23-self-hosting/plan.md`](../../23-self-hosting/plan.md#82-what-maven-central-serves-for-100), section 8.2) |
+| The publication confirmed: `PUBLISHED` on the Central Portal, and the nine version folders served | The record of the release, which says that it is not confirmed until then | The framework on Maven Central for a library's build. [#23][i23] and the first library's move wait for it. **Closed** by what Maven Central serves: the nine folders, with the 32 files of the plan's list and a signature for each. The deployment's state on the Central Portal was not read ([`../../23-self-hosting/plan.md`](../../23-self-hosting/plan.md#82-what-maven-central-serves-for-100), section 8.2) |
+| The rows that only the release closes, marked: A11, the published catalog ([#10][i10]) and markers ([#11][i11]), Maven Central's validation ([#12][i12]) | The next change to those documents | Documents that say what the release showed. **Closed** by [#23][i23], which marks each ([`../../23-self-hosting/plan.md`](../../23-self-hosting/plan.md#83-marks-on-the-older-documents), section 8.3) |
 | Each library's move onto the framework | One issue for each library, KotlinBottools' first | The organization's libraries on one build logic |
-| `test-harness` and `acceptance-tests` built by the latest release | [#23][i23] | This repository as the first user of its own release |
+| `test-harness` and `acceptance-tests` built by the latest release | [#23][i23] | This repository as the first user of its own release. **Closed** by [#23][i23] ([`../../23-self-hosting/plan.md`](../../23-self-hosting/plan.md#5-design), section 5) |
 | A guard in place of the rule that one invocation names every module that moves | [#57][i57] | A release that cannot take an upload nobody meant |
 | The two corrections of the dark header in the theme the framework is to ship | [#22][i22] | A header that can be read in each library that takes the theme |
 | The same two corrections in the copies of WebTools and KotlinBottools | Those repositories: [SpartanLaboratories/WebTools#124][w124] and [SpartanLaboratories/KotlinBottools#83][k83] for the logo's word | Headers that can be read on their sites and in their API references |
@@ -214,6 +214,10 @@ What the build leaves open. What the design leaves out on purpose is in the plan
 - **What only the release shows.** Open until then: that the signing key and the credentials are set where it runs, that
   the credentials may publish to the namespace, that Maven Central can fetch the public key, and that its validation
   accepts the plugin markers and the catalog. Each fails before anything is published.
+  > **Settled 2026-12-25 ([#23][i23] as built):** the release of 2026-12-24 showed all of it: its files are signed, and
+  > Maven Central validated them and serves them
+  > ([`../../23-self-hosting/plan.md`](../../23-self-hosting/plan.md#82-what-maven-central-serves-for-100), section
+  > 8.2).
 - **A publication that fails after its validation is not reported.** The release build ends at the validation, so the
   tags and the GitHub releases are out by then, and only the look at the Portal and the version folders finds it. What
   to do is in [`plan.md`](plan.md#what-each-end-means), section 5.7.
@@ -240,9 +244,9 @@ The assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and what is kno
 
 | Assumption | Outcome |
 |---|---|
-| 1: Maven Central's validation accepts the plugin markers and the catalog (A11) | Open until the release build ends: one that succeeds has had them validated. Proved as far as a file repository and a signed rehearsal prove it |
-| 2: the signing key and the credentials are set where the release runs, and the public key is on a key server | Open until the release, which checks them before the upload |
-| 3: the validation ends within an hour | Open until the release build ends |
+| 1: Maven Central's validation accepts the plugin markers and the catalog (A11) | Open until the release build ends: one that succeeds has had them validated. Proved as far as a file repository and a signed rehearsal prove it. **Settled** by the release of 2026-12-24: the validation accepted them ([`../../23-self-hosting/plan.md`](../../23-self-hosting/plan.md#82-what-maven-central-serves-for-100), section 8.2) |
+| 2: the signing key and the credentials are set where the release runs, and the public key is on a key server | Open until the release, which checks them before the upload. **Settled** by the same release, whose files are served with their signatures |
+| 3: the validation ends within an hour | Open until the release build ends. **Settled** by the same release: its GitHub releases, which follow the end of its build, were made within 12 minutes of the landing |
 | 4: the end-to-end class passes on the hosted Linux runners | Open until the pull request's first run |
 | 5: later releases of Gradle 9 work with the carried Kotlin plugin | Open. No test runs on another Gradle |
 | 6: a republished framework at an unchanged version reaches later nested builds | Holds in a trial on 2026-12-23 ([`plan.md`](plan.md#51-the-two-version-lines) section 5.1) |

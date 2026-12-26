@@ -108,6 +108,8 @@ named as its project, where [the parent's layout](../architecture.md#5-the-repos
 - **[#23][i23]**, open: `test-harness` and `acceptance-tests` built by the latest release (F10). It relies on the
   conventions being separate plugins, so that a module can take one concern from a release and the nested-build
   convention from `build-logic`, and it puts the pinned release in a `[plugins]` table of `gradle/build.versions.toml`.
+  > **Corrected 2026-12-25 ([#23][i23] as built):** the release is named in the settings, by the version of the
+  > published catalog they import, and not in `gradle/build.versions.toml` (section 6).
 
 ## 6. Follow-ups this unit leaves
 
@@ -117,7 +119,7 @@ named as its project, where [the parent's layout](../architecture.md#5-the-repos
 | A lifecycle task at the root for a set's task name, and the API documentation job's command | [#5][i5] | A CI job that can name a set before every module declares it |
 | The signing of a test publication at a release version | The units that publish at a release version, with the key from [#4][i4] | Test publications that pass unchanged on the release commit. **Closed** by [#11][i11], with no key: a build that publishes a module only to its `test` repository signs nothing of it, at any version ([`../11-markers/plan.md`](../11-markers/plan.md#54-the-signing-rule), section 5.4) |
 | What the in-memory tests cannot show: configuration-cache store and reuse, task execution, dependency resolution, the published plugin markers, and the deletion of the test repository before a publication | The nested-build tests, from [#4][i4] on | Those behaviours under test |
-| The pinned release in `gradle/build.versions.toml`, and the two test modules on the JVM library plugin | [#23][i23] | The test modules built by a release |
+| The pinned release in `gradle/build.versions.toml`, and the two test modules on the JVM library plugin | [#23][i23] | The test modules built by a release. **Closed** by [#23][i23], with the release named in the settings, by the version of the published catalog they import ([`../../23-self-hosting/plan.md`](../../23-self-hosting/plan.md#51-what-names-the-release), section 5.1) |
 | `build-base`'s opt-in marker in `buildframework.plugin-module` | [#6][i6] | Declarations behind the marker kept out of the API dumps |
 | R-30's sentence for Gradle's logger in build logic | The organization's rules, before [#6][i6] lands ([parent section 5](../consequences.md#5-the-organizations-rules-and-documents)) | Until then `build-logic` logs through Gradle's logger while R-30 names kotlin-logging for all Kotlin code |
 | R-25's sentence: build tooling that carries third-party tools is versioned by what a release does to its own surface | The organization's rules, before the first release, [#14][i14] ([parent section 5](../consequences.md#5-the-organizations-rules-and-documents)) | The rule behind `CONTRIBUTING.md`'s versioning of a framework that carries the Kotlin, Dokka, detekt, validator and publishing plugins. **Closed** by [SpartanLaboratories/.github#35](https://github.com/SpartanLaboratories/.github/issues/35): R-150, which replaced R-25, says of every published library how far a dependency's new version moves its own, and the README and `CONTRIBUTING.md` say what the framework's own surface is |

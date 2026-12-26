@@ -165,7 +165,7 @@ it:
 | The catalog imported by its coordinates and its aliases applied in a library's `plugins {}` block, with Maven Central as the only other repository | [#12][i12] | The catalog under test as a library meets it. **Closed** by [#12][i12]: its sample libraries import the catalog by its coordinates and apply the framework's plugins by alias ([`../12-acceptance-tests/plan.md`](../12-acceptance-tests/plan.md#54-the-library-that-applies-the-framework-by-alias), section 5.4) |
 | The check of the framework's own files, with the catalog's `.toml`, POM and module metadata, and no jar for it | [#12][i12] | The framework line's files proved from the published form, the catalog's among them. **Closed** by [#12][i12]: `PublishedCatalogEndToEndTest` ([`../12-acceptance-tests/plan.md`](../12-acceptance-tests/plan.md#53-the-frameworks-own-files), section 5.3) |
 | `CatalogToml` moved to `test-harness`, if the acceptance tests read the published catalog with it | [#12][i12] | One reader of the catalog's two forms. **Closed** by [#12][i12]: the reader is `test-harness`'s, and this module's tests import it (section 2) |
-| The catalog published at `1.0.0`, and the README's account of how a library applies the framework, built on this unit's section | [#14][i14] | A catalog a library can import, and the names it keeps from then on. **Closed** by [#14][i14] for the README's account ([Applying the framework](../../../../README.md#applying-the-framework)). The release that follows its change publishes the catalog |
+| The catalog published at `1.0.0`, and the README's account of how a library applies the framework, built on this unit's section | [#14][i14] | A catalog a library can import, and the names it keeps from then on. **Closed** by [#14][i14] for the README's account ([Applying the framework](../../../../README.md#applying-the-framework)). The release that follows its change publishes the catalog. **Closed** for the catalog too: Maven Central has served it since 2026-12-24 ([`../../23-self-hosting/plan.md`](../../23-self-hosting/plan.md#82-what-maven-central-serves-for-100), section 8.2) |
 | A publication for a Kotlin/JVM module that is not a Gradle plugin leaves out a module that applies `version-catalog` | [#39][i39] | One publication per module, and the catalog module kept without Dokka |
 
 Each follow-up of [`plan.md`](plan.md#13-sequencing-and-follow-ups) section 13 is a row above, but for four:
@@ -220,6 +220,9 @@ The eight assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and their
 
 The design's [A11](../architecture.md#3-assumptions), that Maven Central accepts the catalog under the namespace, is not
 shown here: a file repository takes it in [#12][i12]'s tests, and Maven Central in [#14][i14]'s release.
+
+> **Settled 2026-12-25 ([#23][i23] as built):** Maven Central took it in the release of 2026-12-24
+> ([`../../23-self-hosting/plan.md`](../../23-self-hosting/plan.md#82-what-maven-central-serves-for-100), section 8.2).
 
 [i3]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/3
 [i4]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/4
