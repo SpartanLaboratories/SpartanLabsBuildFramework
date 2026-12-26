@@ -15,6 +15,12 @@ import java.util.zip.ZipFile
 /** The organization's Java floor (R-134): a library may have a higher one, and none has a lower one. */
 private const val OLDEST_JAVA_FLOOR = 11
 
+/** The folder of a multi-release jar's versioned entries, each in a folder there named after its Java release. */
+private const val MULTI_RELEASE_PREFIX = "META-INF/versions/"
+
+/** A Java release as the JAR specification writes one in a folder's name: no sign and no leading zero. */
+private val RELEASE_FOLDER = Regex("[1-9][0-9]*")
+
 /**
  * What one scan of the Java-floor check looked at and what it found. Immutable: [plus] returns a new scan.
  *
@@ -47,7 +53,6 @@ internal data class FloorScan(val classes: Int, val violations: List<String>) {
  */
 internal object JavaFloorScan {
     //region constants
-    private const val MULTI_RELEASE_PREFIX = "META-INF/versions/"
     // A class file's header, big-endian: the magic number, a u4 at bytes 0-3 read as two u2 halves at offsets 0 and 2;
     // the minor version, a u2 at offset 4; the major version, a u2 at offset 6.
     // The four bytes every class file starts with, read as one big-endian Int.
@@ -79,8 +84,11 @@ internal object JavaFloorScan {
     fun classFileMajor(javaFloor: Int): Int = javaFloor + MAJOR_OFFSET
 
     /**
-     * Checks the class-file version of every class of a jar or a folder. A class under `META-INF/versions/` is left
-     * out: a runtime of that release or a newer one alone loads it. Only the first eight bytes of a class are read.
+     * Checks the class-file version of the classes of a jar or a folder. The classes of a `META-INF/versions/N/` folder
+     * are left out where `N` is a release above the floor, the Java release of [maxMajor]: only a runtime of release
+     * `N` or newer loads them. Every other class is checked, whether or not the jar is marked `Multi-Release`: one in
+     * the folder of a release at or below the floor, and one under `META-INF/versions/` in no release's folder. Only
+     * the first eight bytes of a class are read.
      *
      * @param root a jar, or a folder of class files.
      * @param maxMajor the highest class-file major version allowed, such as 61 for Java 17.
@@ -135,13 +143,16 @@ internal object JavaFloorScan {
         return attributes[USAGE] in LIBRARY_USAGES && attributes[CATEGORY] != "documentation"
     }
 
-    private fun isCheckedClass(entryName: String): Boolean =
-        entryName.endsWith(".class") && !entryName.startsWith(MULTI_RELEASE_PREFIX)
+    // The releases are compared, not the class-file majors: the major of a folder such as 2147483647 would overflow.
+    private fun isCheckedClass(entryName: String, maxMajor: Int): Boolean {
+        val release = versionedRelease(entryName)
+        return entryName.endsWith(".class") && (release == null || release <= maxMajor - MAJOR_OFFSET)
+    }
 
     private fun scanJar(jar: File, maxMajor: Int): FloorScan =
         ZipFile(jar).use { zip ->
             zip.entries().asSequence()
-                .filter { !it.isDirectory && isCheckedClass(it.name) }
+                .filter { !it.isDirectory && isCheckedClass(it.name, maxMajor) }
                 .map { entry ->
                     zip.getInputStream(entry).use { it.readNBytes(HEADER_BYTES) } to "${jar.name}!${entry.name}"
                 }
@@ -151,7 +162,7 @@ internal object JavaFloorScan {
 
     private fun scanFolder(folder: File, maxMajor: Int): FloorScan =
         folder.walkTopDown()
-            .filter { it.isFile && isCheckedClass(it.relativeTo(folder).invariantSeparatorsPath) }
+            .filter { it.isFile && isCheckedClass(it.relativeTo(folder).invariantSeparatorsPath, maxMajor) }
             .map { file ->
                 val location = "${folder.name}/${file.relativeTo(folder).invariantSeparatorsPath}"
                 file.inputStream().use { it.readNBytes(HEADER_BYTES) } to location
@@ -181,6 +192,20 @@ internal object JavaFloorScan {
         (bytes[offset].toInt() and BYTE_MASK shl BITS_IN_BYTE) or (bytes[offset + 1].toInt() and BYTE_MASK)
     //endregion
 }
+
+/**
+ * The Java release of the folder under `META-INF/versions/` that holds an entry.
+ *
+ * @param entryName the entry's path in its jar or folder, with `/` between its parts.
+ * @return the release; `null` for an entry outside `META-INF/versions/`, straight under it, or in a folder there whose
+ *   name is no release.
+ */
+private fun versionedRelease(entryName: String): Int? =
+    entryName.takeIf { it.startsWith(MULTI_RELEASE_PREFIX) }
+        ?.removePrefix(MULTI_RELEASE_PREFIX)
+        ?.substringBefore('/', missingDelimiterValue = "")
+        ?.takeIf { RELEASE_FOLDER.matches(it) }
+        ?.toIntOrNull()
 
 /**
  * The value of `spartanBuild.javaFloor`, checked.
