@@ -24,7 +24,7 @@
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
     {"id": "versions-libraries", "label": "Versions · libraries", "value": "7 · 3", "note": "all of them from the file"},
     {"id": "tests", "label": "Tests", "value": "5 classes", "note": "in one test set"},
-    {"id": "open-issues", "label": "Open issues", "value": "0", "note": "none open"}
+    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "2 untyped"}
   ],
   "sides": {"server": "the catalog file", "client": "the module", "wire": "the published catalog", "consumer": "a library's build", "external": "Maven Central"},
   "words": {"sends": "Hands on"},
@@ -214,7 +214,7 @@
           "kind": "Gradle's settings evaluation",
           "daemon": false,
           "created": "by Gradle, at the start of each build",
-          "runs": "reads the file as libs in this repository; in a library, resolves and reads the published catalog.",
+          "runs": "reads the file as libs in this repository, and the published catalog of the latest release as spartan; in a library, resolves and reads the published catalog.",
           "sends": ["the alias accessors, to every build script"],
           "note": "",
           "start": {"kind": "eager", "word": "eager"},
@@ -619,7 +619,7 @@
             {"id": "artifact-is-one-toml-file", "text": "The artifact is one `.toml` file, with no jar and no dependency of its own."},
             {
               "id": "consumed-by-libraries-this-organization",
-              "text": "Consumed by libraries of this organization only; they can resolve it from Maven Central."
+              "text": "Consumed by libraries of this organization, and by this repository's own build, which imports the latest release as `spartan`; both resolve it from Maven Central."
             }
           ]
         }
@@ -630,7 +630,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "1 item · 2026-12-23",
+      "sub": "2 items · 2026-12-26",
       "body": [
         {
           "id": "roadmap",
@@ -709,6 +709,86 @@
                 },
                 {"id": "7-more-its-issues-touch", "kind": "text", "text": "7 more of its issues touch other systems.", "role": "more"}
               ]
+            },
+            {
+              "id": "spartanlabsbuildframework-65",
+              "issue": 65,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
+              "chain": {
+                "landed": 1,
+                "total": 37,
+                "units": [
+                  {"name": "CI's dependency resolution", "state": "done"},
+                  {"name": "The framework built by its own release", "state": "current"},
+                  {"name": "This build's release guard", "state": "todo"},
+                  {"name": "The release process and the publishing plugin", "state": "todo"},
+                  {"name": "Umbrella check: a folder that does not exist", "state": "todo"},
+                  {"name": "Java-floor check: versioned classes", "state": "todo"},
+                  {"name": "The JVM library plugin under isolated projects", "state": "todo"},
+                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "todo"},
+                  {"name": "The framework's modules on a release", "state": "todo"},
+                  {"name": "KotlinBottools onto the framework", "state": "todo"},
+                  {"name": "The Kotlin a library promises its consumers", "state": "todo"},
+                  {"name": "Test fixtures of a published module", "state": "todo"},
+                  {"name": "WebTools: the JVM modules", "state": "todo"},
+                  {"name": "MyGameTools onto the framework", "state": "todo"},
+                  {"name": "The Gradle the framework is tested on", "state": "todo"},
+                  {"name": "The multiplatform library plugin", "state": "todo"},
+                  {"name": "The markers for JavaScript and Wasm", "state": "todo"},
+                  {"name": "The markers on a release", "state": "todo"},
+                  {"name": "GeneralTools 3.0.0 onto the framework", "state": "todo"},
+                  {"name": "SpartanGraphics onto the framework", "state": "todo"},
+                  {"name": "WebTools: the multiplatform modules", "state": "todo"},
+                  {"name": "The organization's Dokka theme", "state": "todo"},
+                  {"name": "Values a library's modules share", "state": "todo"},
+                  {"name": "The root of a multi-module library", "state": "todo"},
+                  {"name": "A settings plugin", "state": "todo"},
+                  {"name": "Conventions for a JVM application", "state": "todo"},
+                  {"name": "Harness: a directory that is not a path", "state": "todo"},
+                  {"name": "Harness: an Error hidden by close()", "state": "todo"},
+                  {"name": "The in-memory project helper's tests", "state": "todo"},
+                  {"name": "A smoke test of behaviour in the gating sets", "state": "todo"},
+                  {"name": "System types on the state board", "state": "todo"},
+                  {"name": "The project site's dependency resolution", "state": "todo"},
+                  {"name": "The Java floor of an unpublished module", "state": "todo"},
+                  {"name": "How Gradle plugin code logs", "state": "todo"},
+                  {"name": "The framework's card on the organization's page", "state": "todo"},
+                  {"name": "MyGameServer's compiler", "state": "todo"},
+                  {"name": "MyGameClient's compiler", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartanlabsbuildframework-23",
+                      "issue": 23,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "test-harness and acceptance-tests built by the latest release",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-79",
+                      "issue": 79,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The framework's own modules built and published by its latest release",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "35-more-its-issues-touch",
+                  "kind": "text",
+                  "text": "35 more of its issues touch other systems, or are other repositories'.",
+                  "role": "more"
+                }
+              ]
             }
           ]
         }
@@ -717,7 +797,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "0 open · 2026-12-24",
+      "sub": "0 open · 2026-12-26",
       "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
     },
     {
@@ -762,6 +842,10 @@
               "text": "[#14](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14) [The first release](board:14) — the issue board that took the framework's line to `1.0.0`; [as built](file:docs/plans/1-jvm-build-framework/14-first-release/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/14-first-release/consequences.md)"
             },
             {
+              "id": "23-test-harness-acceptance-tests",
+              "text": "[#23](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/23) [test-harness and acceptance-tests built by the latest release](board:23) — the issue board that made this repository import its own published catalog, at the latest release; [as built](file:docs/plans/23-self-hosting/final-implementation.md), [its consequences and known gaps](file:docs/plans/23-self-hosting/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -781,7 +865,9 @@
       "8": "at:docs/plans/1-jvm-build-framework/8-publishing-plugin",
       "10": "at:docs/plans/1-jvm-build-framework/10-published-version-catalog",
       "12": "at:docs/plans/1-jvm-build-framework/12-acceptance-tests",
-      "14": "at:docs/plans/1-jvm-build-framework/14-first-release"
+      "14": "at:docs/plans/1-jvm-build-framework/14-first-release",
+      "23": "at:docs/plans/23-self-hosting",
+      "65": "at:docs/plans/65-roadmap-after-1-0-0"
     }
   }
 }

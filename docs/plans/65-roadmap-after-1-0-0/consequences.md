@@ -163,7 +163,7 @@ its rule says so.
 | What | Waits for |
 |---|---|
 | A published test harness, the unit `published-test-harness` | KotlinBottools' move and WebTools' first move, which show whether both keep tests that start nested builds |
-| The conventions unit 2 switches off in `test-harness` and `acceptance-tests`, the unit `test-modules-conventions` | Unit 2, which shows what each of the two modules meets as it is |
+| The conventions unit 2 switches off in `test-harness` and `acceptance-tests`, the unit `test-modules-conventions` | Unit 2, which shows what each of the two modules meets as it is. Shown by [#23][i23]: detekt in both, and in `test-harness` explicit API mode and the API dump as well ([`../23-self-hosting/consequences.md`](../23-self-hosting/consequences.md#7-follow-ups-this-unit-leaves), section 7) |
 | [#56][i56] | `self-publication` (5b) |
 | [#16][i16] | The design of the library's root, [#17][i17] with [#18][i18] |
 | A platform (BOM) module in the publishing plugin, the unit `platform-modules` | A second library that has one |
@@ -215,7 +215,7 @@ baseline, what a trial build has shown, or what first shows whether it holds.
 | A9: a composite build of two builds on the framework works, also when their pins differ | Open until the design of `application-conventions`, or [MagicBot#2][mb2] |
 | A10: Maven Central takes what the released publishing plugin uploads for a Gradle plugin module and a version catalog | Open until the first release of the framework line after `self-publication` (5b). In the trial the files were those `build-logic` makes from the same source, and the plugins' jars and sources jars those Maven Central serves |
 | A11: a release of the framework builds this repository on the next version of each tool it carries and on the next Gradle | Open until the first of these moves after unit 2 |
-| A12: Dependabot moves the version of a catalog that a settings script imports | Holds in two other projects. Open here until the first release after unit 2 |
+| A12: Dependabot moves the version of a catalog that a settings script imports | Holds in two other projects. Open here until the first release after unit 2. **Since [#23][i23] (2026-12-25):** open until Dependabot opens its first change here, which the first release may not bring: it makes no step that adds, changes or drops a letter at the end of the version ([`../23-self-hosting/consequences.md`](../23-self-hosting/consequences.md#9-the-plans-assumptions), section 9) |
 | A13: the multiplatform plugin holds `markers-core` to what its line promises, with no change to what it publishes | Open until the design of [#15][i15], and shown by `markers-on-a-release` (13a) |
 
 [i15]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/15

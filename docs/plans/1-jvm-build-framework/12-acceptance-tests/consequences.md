@@ -193,7 +193,7 @@ this unit is built ([`plan.md`](plan.md#22-what-the-landed-units-hand-this-one) 
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
 | The README's account of how a library applies the framework, with the test in this module's `e2e` set that compiles each of its snippets | [#14][i14] | A README whose every snippet builds against the published framework. **Closed** by [#14][i14]: `ReadmeSnippetsEndToEndTest` builds the library the README describes, in each form it shows, and every other Kotlin snippet of the README as the script of a module |
-| Central's validation of the framework's own artifacts, signed, the three markers and the catalog among them | [#14][i14], at the first upload | A11 settled beyond what a file repository shows |
+| Central's validation of the framework's own artifacts, signed, the three markers and the catalog among them | [#14][i14], at the first upload | A11 settled beyond what a file repository shows. **Closed** by the release of 2026-12-24, which Maven Central validated and published ([`../../23-self-hosting/plan.md`](../../23-self-hosting/plan.md#82-what-maven-central-serves-for-100), section 8.2) |
 | The pass case of the umbrella checks, over an umbrella module that folds others in | [#17][i17] | The two checks shown passing on the construction a library uses |
 | A library's own convention with the JVM library plugin's marker alone as its dependency | [#34][i34], with its fix | The case left out here ([`plan.md`](plan.md#4-non-goals) section 4). **Closed** by [#34][i34]: `JvmLibraryConventionEndToEndTest`, and `PluginModuleFilesEndToEndTest` states the scope of `build-jvm-library`'s `build-base` ([`../7-jvm-library-plugin/34-build-base-compile-scope/final-implementation.md`](../7-jvm-library-plugin/34-build-base-compile-scope/final-implementation.md)) |
 | The validator's refusal of library projects below one another | None: [#19][i19] retires the refusal | No test pins it meanwhile |
@@ -258,7 +258,7 @@ This unit also settles assumptions of the design and of the landed units:
 
 | Assumption | Outcome |
 |---|---|
-| A11 of the [design](../architecture.md#3-assumptions): Maven Central accepts the three marker artifacts and the catalog under the namespace | Proved as far as a file repository proves it ([`plan.md`](plan.md#55-assumption-a11-as-far-as-a-file-repository-proves-it) section 5.5). Maven Central's validation of the framework's own signed files waits for the first upload, [#14][i14] (section 7) |
+| A11 of the [design](../architecture.md#3-assumptions): Maven Central accepts the three marker artifacts and the catalog under the namespace | Proved as far as a file repository proves it ([`plan.md`](plan.md#55-assumption-a11-as-far-as-a-file-repository-proves-it) section 5.5). Maven Central's validation of the framework's own signed files waits for the first upload, [#14][i14] (section 7). **Settled** by the release of 2026-12-24: Maven Central accepted them ([`../../23-self-hosting/plan.md`](../../23-self-hosting/plan.md#82-what-maven-central-serves-for-100), section 8.2) |
 | A9 of the design: one CI job runs every nested-build set in acceptable time on a hosted runner | Assumption 13 above |
 | B1 of [#6][i6]: taken from a repository, the base plugin behaves as it does from an injected class path | Holds: `BasePluginEndToEndTest` |
 | J1 of [#7][i7]: taken from a repository, the JVM library plugin behaves as it does from an injected class path | Holds: the library of `LibraryConventionsEndToEndTest`, `RootScriptsEndToEndTest` and `FrameworkVersionsEndToEndTest` |

@@ -1,5 +1,5 @@
 // continuous-integration — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework fix/issue-46-testkit-maven-central-429 00c77a6 (2026-12-25). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-23-self-hosting a264202 (2026-12-26). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -16,7 +16,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 // ---- the jobs ----
                 build = component "Build (gradlew build)" "Builds every module and runs its checks, with build-logic's own tests." "job · 30 minutes" "Public"
                 docs = component "API docs (Dokka)" "Renders the aggregated API reference, where a warning fails." "job · 30 minutes" "Public"
-                sets = component "Nested builds (set)" "Runs one nested-build test set in each of its three jobs, in every module that declares it; two of them also run a set of build-logic, the checks of the project site." "matrix job · 60 minutes" "Public"
+                sets = component "Nested builds (set)" "Runs one nested-build test set in each of its three jobs, in every module that has its task; two of them also run a set of build-logic, the checks of the project site." "matrix job · 60 minutes" "Public"
                 tests = component "Plugin tests (TestKit)" "Starts no build: passes only when the job of every nested-build set did." "job · 5 minutes" "Public"
                 // ---- their steps ----
                 setup = component "Runner set-up" "Checkout without a stored token, a Temurin JDK 21 and Gradle's caching action." "steps of each Gradle job" "Internal"

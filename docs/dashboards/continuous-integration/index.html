@@ -1568,7 +1568,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         {
           "id": "two-classes-in-build-logic",
           "kind": "text",
-          "text": "Both are in `build-logic`. `WorkflowsGatingTest`, 16 tests, runs on the root `check`: it compares the jobs' names, their commands, the step before each Gradle command and the whole of the job that sums up the sets with what is expected, holds the mirror's init script statement for statement, and requires every action to be pinned, those of the project site's workflow too. `MavenCentralMirrorIntegrationTest`, 3 tests, runs with the root `integrationTest`: it applies the script in offline nested builds and reads the order of the repositories. {gap|None compares the names with the ruleset.}"
+          "text": "Both are in `build-logic`. `WorkflowsGatingTest`, 16 tests, runs on the root `check`: it compares the jobs' names, their commands, the step before each Gradle command and the whole of the job that sums up the sets with what is expected, holds the mirror's init script statement for statement, and requires every action to be pinned, those of the repository's other workflows too, but the release workflow's call of the organization's shared one. `MavenCentralMirrorIntegrationTest`, 3 tests, runs with the root `integrationTest`: it applies the script in offline nested builds and reads the order of the repositories. {gap|None compares the names with the ruleset.}"
         }
       ]
     },
@@ -1582,7 +1582,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "items": [
             {"id": "no-version-workflow-is-what", "text": "No version: the workflow is what stands on the branch it runs for."},
             {"id": "three-job-names-are-what", "text": "Three job names are what `main`'s ruleset requires; those of the sets' jobs are not among them."},
-            {"id": "each-action-is-pinned-to", "text": "Each action is pinned to the commit of a release; the Gradle action stays on its version 5."}
+            {"id": "each-action-is-pinned-to", "text": "Each action is pinned to the commit of a release; the Gradle action stays on its version 5."},
+            {
+              "id": "not-drawn-here-release-workflow",
+              "text": "{gap|Not drawn here: `.github/workflows/release.yml`, which rehearses a release and makes its tags through the organization's shared workflow. No system of these boards holds it yet.}"
+            }
           ]
         }
       ]
@@ -1637,7 +1641,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-25",
+      "sub": "2 items · 2026-12-26",
       "body": [
         {
           "id": "roadmap",
@@ -1707,15 +1711,18 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
               "chain": {
-                "landed": 0,
-                "total": 31,
+                "landed": 1,
+                "total": 37,
                 "units": [
-                  {"name": "CI's dependency resolution", "state": "current"},
-                  {"name": "The framework built by its own release", "state": "todo"},
+                  {"name": "CI's dependency resolution", "state": "done"},
+                  {"name": "The framework built by its own release", "state": "current"},
                   {"name": "This build's release guard", "state": "todo"},
                   {"name": "The release process and the publishing plugin", "state": "todo"},
                   {"name": "Umbrella check: a folder that does not exist", "state": "todo"},
+                  {"name": "Java-floor check: versioned classes", "state": "todo"},
                   {"name": "The JVM library plugin under isolated projects", "state": "todo"},
+                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "todo"},
+                  {"name": "The framework's modules on a release", "state": "todo"},
                   {"name": "KotlinBottools onto the framework", "state": "todo"},
                   {"name": "The Kotlin a library promises its consumers", "state": "todo"},
                   {"name": "Test fixtures of a published module", "state": "todo"},
@@ -1724,6 +1731,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "The Gradle the framework is tested on", "state": "todo"},
                   {"name": "The multiplatform library plugin", "state": "todo"},
                   {"name": "The markers for JavaScript and Wasm", "state": "todo"},
+                  {"name": "The markers on a release", "state": "todo"},
                   {"name": "GeneralTools 3.0.0 onto the framework", "state": "todo"},
                   {"name": "SpartanGraphics onto the framework", "state": "todo"},
                   {"name": "WebTools: the multiplatform modules", "state": "todo"},
@@ -1737,6 +1745,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "The in-memory project helper's tests", "state": "todo"},
                   {"name": "A smoke test of behaviour in the gating sets", "state": "todo"},
                   {"name": "System types on the state board", "state": "todo"},
+                  {"name": "The project site's dependency resolution", "state": "todo"},
+                  {"name": "The Java floor of an unpublished module", "state": "todo"},
                   {"name": "How Gradle plugin code logs", "state": "todo"},
                   {"name": "The framework's card on the organization's page", "state": "todo"},
                   {"name": "MyGameServer's compiler", "state": "todo"},
@@ -1755,14 +1765,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
                       "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-23",
+                      "issue": 23,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "test-harness and acceptance-tests built by the latest release",
+                      "board": true,
                       "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
                 },
                 {
-                  "id": "30-more-its-issues-touch",
+                  "id": "35-more-its-issues-touch",
                   "kind": "text",
-                  "text": "30 more of its issues touch other systems, or are other repositories'.",
+                  "text": "35 more of its issues touch other systems, or are other repositories'.",
                   "role": "more"
                 }
               ]
@@ -1774,8 +1792,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "0 open · 2026-12-25",
-      "body": [{"id": "none", "kind": "text", "text": "None: a roadmap item claims every open issue that touches the system."}]
+      "sub": "0 open · 2026-12-26",
+      "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
     },
     {
       "id": "plans-documents",
@@ -1815,6 +1833,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "text": "[#46](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/46) [CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central](board:46) — the issue board that made each job's builds and nested builds ask a mirror of Maven Central first; [as built](file:docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/final-implementation.md), [the known gaps it leaves](file:docs/plans/1-jvm-build-framework/5-ci/consequences.md#8-known-gaps)"
             },
             {
+              "id": "23-test-harness-acceptance-tests",
+              "text": "[#23](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/23) [test-harness and acceptance-tests built by the latest release](board:23) — the issue board that lets a set's job run it in a module whose plugin registers the set, without a declaration of its own; [as built](file:docs/plans/23-self-hosting/final-implementation.md), [its consequences and known gaps](file:docs/plans/23-self-hosting/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -1833,6 +1855,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "5": "at:docs/plans/1-jvm-build-framework/5-ci",
       "12": "at:docs/plans/1-jvm-build-framework/12-acceptance-tests",
       "13": "at:docs/plans/1-jvm-build-framework/13-project-site",
+      "23": "at:docs/plans/23-self-hosting",
       "42": "at:docs/plans/42-ci-api-docs-dokka-plugin-resolution",
       "46": "at:docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429",
       "65": "at:docs/plans/65-roadmap-after-1-0-0"
@@ -1847,10 +1870,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "continuous-integration",
   "version": null,
-  "asIs": {"ref": "fix/issue-46-testkit-maven-central-429", "sha": "00c77a6", "date": "2026-12-25T18:50:50Z"},
-  "lastAmended": {"issue": 46, "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central", "sha": "00c77a6"},
-  "written": {"sha": "00c77a6"},
-  "consumers": {"computed": {"sha": "00c77a6", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-25T19:31:29Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Checks the workflow and tests the mirror's init script of"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Checks the names, the commands and the pins of"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Holds the statements of, and tests in nested builds"}, {"slug": "spartanlabsbuildframework", "element": "repo.modules", "status": "built", "rel": "The markers' consumer sample takes the mirror's address from"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "bf50b40", "found": []}, {"repo": "KotlinBottools", "sha": "29de98e", "found": []}, {"repo": "SpartanGraphics", "sha": "209dc49", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "4d70ccb", "found": []}, {"repo": ".dashboards", "sha": "ac64cde", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "softwareSystem", "name": "GitHub", "rel": "Starts"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
+  "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"},
+  "lastAmended": {"issue": 23, "title": "test-harness and acceptance-tests built by the latest release", "sha": "a264202"},
+  "written": {"sha": "a264202"},
+  "consumers": {"computed": {"sha": "a264202", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-26T05:16:29Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Checks the workflow and tests the mirror's init script of"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Checks the names, the commands and the pins of"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Holds the statements of, and tests in nested builds"}, {"slug": "spartanlabsbuildframework", "element": "repo.modules", "status": "built", "rel": "The markers' consumer sample takes the mirror's address from"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "8116494", "found": []}, {"repo": "KotlinBottools", "sha": "9af37da", "found": []}, {"repo": "SpartanGraphics", "sha": "e8b11c3", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "45bca42", "found": []}, {"repo": "MagicBot", "sha": "9cdcc59", "found": []}, {"repo": "OrganizationPage", "sha": "3d90391", "found": []}, {"repo": ".dashboards", "sha": "0932371", "found": []}, {"repo": "MyGameTools", "sha": "85cdfcb", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}, {"repo": "MyGameClient", "sha": "02974ac", "found": []}, {"repo": "RivenFell", "sha": "b414068", "found": []}], "outside": [{"kind": "softwareSystem", "name": "GitHub", "rel": "Starts"}], "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}}
 }
 </script>
 
@@ -1858,7 +1881,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // continuous-integration — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework fix/issue-46-testkit-maven-central-429 00c77a6 (2026-12-25). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-23-self-hosting a264202 (2026-12-26). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -1875,7 +1898,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 // ---- the jobs ----
                 build = component "Build (gradlew build)" "Builds every module and runs its checks, with build-logic's own tests." "job · 30 minutes" "Public"
                 docs = component "API docs (Dokka)" "Renders the aggregated API reference, where a warning fails." "job · 30 minutes" "Public"
-                sets = component "Nested builds (set)" "Runs one nested-build test set in each of its three jobs, in every module that declares it; two of them also run a set of build-logic, the checks of the project site." "matrix job · 60 minutes" "Public"
+                sets = component "Nested builds (set)" "Runs one nested-build test set in each of its three jobs, in every module that has its task; two of them also run a set of build-logic, the checks of the project site." "matrix job · 60 minutes" "Public"
                 tests = component "Plugin tests (TestKit)" "Starts no build: passes only when the job of every nested-build set did." "job · 5 minutes" "Public"
                 // ---- their steps ----
                 setup = component "Runner set-up" "Checkout without a stored token, a Temurin JDK 21 and Gradle's caching action." "steps of each Gradle job" "Internal"

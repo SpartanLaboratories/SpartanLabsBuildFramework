@@ -30,12 +30,15 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Gating tests - the root files: `gradle.properties` declares the group, the two version lines, the build's switches,
  * Gradle's retries of a failing repository and how long a release waits for Maven Central, by a name the Maven publish
  * plugin on the build's classpath knows; the wrapper names Gradle 9.7.1 with a checksum; the root settings include
- * build-logic alone as a build and each module as a project, name the root project, never name the Gradle Plugin
- * Portal and resolve from Maven Central alone, failing on a project repository; the root script's `check` runs
- * build-logic's, its Dokka aggregate has each published module with an API reference, the repository's name, no module
- * version, `failOnWarning`, the organization's theme and footer, and it has a task for each test set that starts nested
- * builds, and its `integrationTest` and `nonfunctionalTest` depend on build-logic's; the root settings import
- * `buildLibs`, and build-logic's both catalog files; the script of `markers-core-commoncheck` applies
+ * build-logic alone as a build and each module as a project, name the root project, never name the Gradle Plugin Portal
+ * and resolve from Maven Central alone, failing on a project repository; the root script's `check` runs build-logic's,
+ * its Dokka aggregate has each published module with an API reference, the repository's name, no module version,
+ * `failOnWarning`, the organization's theme and footer, and it has a task for each test set that starts nested builds,
+ * and its `integrationTest` and `nonfunctionalTest` depend on build-logic's; the root settings import `buildLibs` and,
+ * as `spartan`, the catalog of one release of the framework, and build-logic's settings both catalog files; build-logic
+ * takes nothing from a release; the root script loads the release's JVM library plugin with detekt and the validator of
+ * this build's own catalog and applies none of them; Dependabot may move the release's version and nothing else, and
+ * its file is an input of the tests that read it; the script of `markers-core-commoncheck` applies
  * `buildframework.common-check`, which is all that compiles the markers for JavaScript; `.gitignore` keeps the `build`
  * directories under `src/main` and `src/test`; `.gitattributes` keeps `gradlew` at LF, batch files at CRLF and the jar
  * binary.
@@ -48,6 +51,11 @@ class RootBuildFilesGatingTest {
 
     private fun properties(path: String): Properties =
         Properties().apply { load(StringReader(readRepositoryFile(path))) }
+
+    // The lines of a build script's plugins block, up to its closing brace, without the blank ones and the comments.
+    private fun pluginLines(path: String): List<String> = readRepositoryFile(path).lines().map(String::trim)
+        .dropWhile { it != "plugins {" }.drop(1).takeWhile { it != "}" }
+        .filterNot { it.isEmpty() || it.startsWith("//") }
 
     //region gradle.properties and the wrapper
     @JUnitTest
@@ -170,6 +178,22 @@ class RootBuildFilesGatingTest {
     }
 
     @JUnitTest
+    fun `the root settings import the catalog of one release of the framework as spartan`() {
+        val settings = readRepositoryFile("settings.gradle.kts")
+
+        assertTrue(
+            // The spartan catalog created from the framework's published one, at the exact version of a release: a
+            // range, a "+" or a -SNAPSHOT is no match. The import is all its block holds, so a line that overrides an
+            // entry of the catalog is no match either.
+            //language=RegExp
+            Regex("""create\("spartan"\)\s*\{\s*from\("io\.github\.spartanlaboratories:build-catalog:\d+\.\d+\.\d+[a-z]?"\)\s*\}""")
+                .containsMatchIn(settings),
+        )
+        // Two parts mean one occurrence: the settings name the framework's group once, so at one version only.
+        assertEquals(2, settings.split("io.github.spartanlaboratories").size)
+    }
+
+    @JUnitTest
     fun `build-logic's settings import libs and buildLibs from the two catalog files`() {
         val settings = readRepositoryFile("build-logic/settings.gradle.kts")
 
@@ -185,9 +209,34 @@ class RootBuildFilesGatingTest {
                 .containsMatchIn(settings),
         )
     }
+
+    @JUnitTest
+    fun `build-logic takes nothing from a release of the framework`() {
+        // Its settings, its script and the two catalog files they read: none names the framework's group, so it builds
+        // whatever a release does.
+        listOf(
+            "build-logic/settings.gradle.kts", "build-logic/build.gradle.kts",
+            "gradle/libs.versions.toml", "gradle/build.versions.toml",
+        ).forEach { assertFalse("io.github.spartanlaboratories" in readRepositoryFile(it), it) }
+    }
     //endregion
 
     //region the root build script
+    @JUnitTest
+    fun `the root script loads the release's JVM library plugin with the tools it carries and applies none of them`() {
+        assertEquals(
+            listOf(
+                "base",
+                "alias(libs.plugins.kotlin.jvm) apply false",
+                "alias(libs.plugins.dokka)",
+                "alias(spartan.plugins.build.jvm.library) apply false",
+                "alias(libs.plugins.detekt) apply false",
+                "alias(libs.plugins.binary.compatibility.validator) apply false",
+            ),
+            pluginLines("build.gradle.kts"),
+        )
+    }
+
     @JUnitTest
     fun `the root check depends on build-logic's check`() {
         assertTrue(
@@ -264,12 +313,45 @@ class RootBuildFilesGatingTest {
     //region the markers' check module
     @JUnitTest
     fun `markers-core-commoncheck applies buildframework common-check alone`() {
-        val script = readRepositoryFile("markers-core-commoncheck/build.gradle.kts").lines().map(String::trim)
-        // The lines of the plugins block, up to its closing brace, without the blank ones and the comments.
-        val applied = script.dropWhile { it != "plugins {" }.drop(1).takeWhile { it != "}" }
-            .filterNot { it.isEmpty() || it.startsWith("//") }
+        assertEquals(
+            listOf("""id("buildframework.common-check")"""),
+            pluginLines("markers-core-commoncheck/build.gradle.kts"),
+        )
+    }
+    //endregion
 
-        assertEquals(listOf("""id("buildframework.common-check")"""), applied)
+    //region Dependabot
+    @JUnitTest
+    fun `Dependabot may move the catalog the root settings import and nothing else`() {
+        // The file whole, without its comments, so a second update or a second allowed name fails.
+        assertEquals(
+            //language=yaml
+            """
+            |version: 2
+            |updates:
+            |  - package-ecosystem: gradle
+            |    directory: /
+            |    schedule:
+            |      interval: weekly
+            |    allow:
+            |      - dependency-name: io.github.spartanlaboratories:build-catalog
+            |    commit-message:
+            |      prefix: build
+            """.trimMargin(),
+            readRepositoryFile(".github/dependabot.yml").trim().lines().filterNot { it.startsWith("#") }
+                .joinToString("\n"),
+        )
+    }
+
+    @JUnitTest
+    fun `a change to the Dependabot file reruns the tests that read it`() {
+        // The lines of the input list in readsRepositoryFiles(), from the function's head to the list's end. A line
+        // that is commented out does not equal the entry.
+        val inputs = readRepositoryFile("build-logic/build.gradle.kts")
+            .substringAfter("fun Test.readsRepositoryFiles() {", "").substringAfter("inputs.files(", "")
+            .substringBefore(").withPropertyName(\"repositoryFiles\")").lines().map { it.trim() }
+
+        assertTrue("\"../.github/dependabot.yml\"," in inputs, "$inputs")
     }
     //endregion
 

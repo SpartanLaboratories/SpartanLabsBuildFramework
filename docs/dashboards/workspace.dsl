@@ -1,5 +1,5 @@
 // SpartanLabsBuildFramework — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanLabsBuildFramework fix/issue-46-testkit-maven-central-429 00c77a6 (2026-12-25). The repository build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin, the published-output checks, the markers, the acceptance tests and the project site are built. Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-23-self-hosting a264202 (2026-12-26). The repository build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin, the published-output checks, the markers, the acceptance tests and the project site are built. Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks, the markers, the acceptance tests and the project site are built." {
 
     !identifiers hierarchical
@@ -10,7 +10,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         mirror = softwareSystem "Google's mirror of Maven Central" "Where CI's builds and nested builds look for plugins and dependencies before Maven Central." "External"
         github = softwareSystem "GitHub" "Runs the workflows and serves the project site." "External"
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
-            rb = container "Repository build" "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with its eight conventions, the task that generates a plugin module's version constants, the guard of a check module's shared sources and the catalog helpers, and the root scripts." "Included build · Gradle Kotlin DSL"
+            rb = container "Repository build" "Configures this repository's own modules from one source of versions: the included, unpublished build-logic with its eight conventions, the task that generates a plugin module's version constants, the guard of a check module's shared sources and the catalog helpers, and the root scripts, which take the framework's latest release from Maven Central to build the test harness and the acceptance tests." "Included build · Gradle Kotlin DSL"
             cat = container "Version catalog" "The single source of every version the conventions use, and its publication: the catalog file, read as libs, and the module build-catalog, which publishes it as a Gradle version catalog with the framework's three plugins. Released at 1.0.0." "Gradle version catalog · framework line" {
                 file = component "Catalog file" "gradle/libs.versions.toml: the versions of the Kotlin JVM plugin, Dokka, detekt, the validator, the publishing plugin, the JUnit BOM, kotlin-test-junit5 and logback." "TOML" "Internal"
                 module = component "Catalog module" "build-catalog: publishes the file as a Gradle version catalog, a .toml with no jar, with the framework's three plugins added at the framework's version under the aliases build-base, build-jvm-library and build-publishing; its tests pin the plugin entries and the alias set. Released at 1.0.0." "Gradle version catalog · framework line" "Public"
@@ -34,14 +34,14 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.pub -> repo.chk "Registers, with the settings of its block checks"
         repo.base -> repo.cat.file "Takes its generated version constants from the catalog file"
         repo.rb -> repo.cat.file "Reads the catalog file as libs"
-        repo.rb -> repo.th "Configures"
+        repo.rb -> repo.th "Gives the nested-build tasks their lock, directories and timeout in"
         repo.cat.module -> repo.cat.file "Publishes the catalog file, with the three plugins added"
-        repo.rb -> repo.cat.module "Configures"
+        repo.rb -> repo.cat.module "Configures, and imports the latest release of"
         repo.rb -> repo.base "Configures"
         repo.rb -> repo.jvm "Configures"
         repo.rb -> repo.pub "Configures"
         repo.rb -> repo.mk "Configures"
-        repo.rb -> repo.at "Configures"
+        repo.rb -> repo.at "Gives the nested-build tasks their lock, directories and timeout in"
         repo.cat.module -> repo.th "Tests use"
         repo.base -> repo.th "Tests use"
         repo.jvm -> repo.th "Tests use"
@@ -49,7 +49,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.chk -> repo.th "Tests use"
         repo.mk -> repo.th "Tests use"
         repo.at -> repo.base "Tests, from its published files"
-        repo.at -> repo.jvm "Tests, from its published files"
+        repo.th -> repo.jvm "Is built by the latest release of"
+        repo.at -> repo.jvm "Tests, from its published files, and is built by the latest release of"
         repo.at -> repo.pub "Tests, from its published files"
         repo.at -> repo.chk "Tests in a library's build"
         repo.at -> repo.cat.module "Imports the published catalog of"

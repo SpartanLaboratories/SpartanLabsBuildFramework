@@ -7,6 +7,11 @@ import com.spartanlabs.testing.support.build.REPOSITORY_PROPERTY
 import com.spartanlabs.testing.support.build.repositoryDirectory
 //endregion
 
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.nio.ByteBuffer
+//endregion
+
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
 import kotlin.test.assertEquals
@@ -16,12 +21,14 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Gating tests - the module's build script and its place in the build, read as text: the script applies the Kotlin/JVM,
- * test-set and nested-build conventions, in that order, and no publication convention, so the module is never
- * published; its end-to-end and nonfunctional sets publish the four framework-line modules to their test repositories
- * first, by each task's path, the same four the tests' repositories serve, read each test repository as an input and
- * receive the repository's root and the build's version as system properties; the end-to-end set reads the README as an
- * input; and the root settings include the module.
+ * Gating tests - the module's build script and its place in the build, read as text, and the module's class files,
+ * which are Java 17's: the script applies the JVM library plugin of the framework's latest release by its alias, at no
+ * version of its own, then the nested-build convention, and nothing that publishes, so the module is never published;
+ * it holds the module to Kotlin's API version 2.4 and declares the standard library; its end-to-end and nonfunctional
+ * sets publish the four framework-line modules to their test repositories first, by each task's path, the same four the
+ * tests' repositories serve, read each test repository as an input and receive the repository's root and the build's
+ * version as system properties; the end-to-end set reads the README as an input; and the root settings include the
+ * module.
  */
 class AcceptanceModuleGatingTest {
 
@@ -29,16 +36,34 @@ class AcceptanceModuleGatingTest {
     private val script: String = repositoryDirectory.resolve("acceptance-tests/build.gradle.kts").readText().replace("\r", "")
 
     @JUnitTest
-    fun `the script applies the three conventions in order and no publication convention`() {
+    fun `the script applies the release's plugin, then the nested-build convention, and nothing that publishes`() {
         val plugins = script.substringAfter("plugins {").substringBefore("}")
 
         assertEquals(
-            listOf("buildframework.kotlin-jvm", "buildframework.test-sets", "buildframework.nested-build-tests")
-                .map { """id("$it")""" },
+            listOf("alias(spartan.plugins.build.jvm.library)", """id("buildframework.nested-build-tests")"""),
             plugins.lines().map { it.trim() }.filter { it.isNotEmpty() },
         )
-        assertFalse("buildframework.publication" in script)
-        assertFalse("maven-publish" in script)
+        listOf("buildframework.publication", "build.publishing", "maven-publish", "maven.publish")
+            .forEach { assertFalse(it in script, it) }
+    }
+
+    @JUnitTest
+    fun `the module compiles for Java 17`() {
+        // The class read is this test class itself, which the module compiles: it has no main source. A class file's
+        // header is eight bytes; the last two are its major version, big-endian.
+        val type = AcceptanceModuleGatingTest::class.java
+        val header = checkNotNull(type.getResourceAsStream("${type.simpleName}.class")).use { it.readNBytes(8) }
+
+        assertEquals(JAVA_17_MAJOR, ByteBuffer.wrap(header).getShort(6).toInt())
+    }
+
+    @JUnitTest
+    fun `the script holds the module to Kotlin's API version 2 4 and declares the standard library`() {
+        // Whole lines, so a statement that is commented out is no match. No class file records the API version, and the
+        // standard library also reaches the class path through the harness, so neither shows in what is built.
+        val lines = script.lines().map(String::trim)
+
+        listOf("""kotlinApiVersion = "2.4"""", """implementation(kotlin("stdlib"))""").forEach { assertTrue(it in lines, it) }
     }
 
     @JUnitTest
@@ -86,5 +111,10 @@ class AcceptanceModuleGatingTest {
         val settings = repositoryDirectory.resolve("settings.gradle.kts").readText()
 
         assertTrue("""include("acceptance-tests")""" in settings)
+    }
+
+    private companion object {
+        // The class-file major version of Java 17: the release number plus 44.
+        const val JAVA_17_MAJOR = 61
     }
 }

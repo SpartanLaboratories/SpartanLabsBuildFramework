@@ -1,7 +1,7 @@
 // The root project has no source. It holds the project-wide API reference, one Dokka aggregate over the published
-// modules that have Kotlin source, the plugin classpath that aggregate needs, and a task for each test set that
-// starts nested builds. Its check also runs build-logic's tests, and its integrationTest and nonfunctionalTest run
-// build-logic's sets of those names.
+// modules that have Kotlin source, the plugin classpath that aggregate and the framework's latest release need, and a
+// task for each test set that starts nested builds. Its check also runs build-logic's tests, and its integrationTest
+// and nonfunctionalTest run build-logic's sets of those names.
 
 plugins {
     base
@@ -9,6 +9,12 @@ plugins {
     // there, the aggregate renders every module empty.
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.dokka)
+    // The framework's latest release, which builds test-harness and acceptance-tests, brings detekt and the validator
+    // into that classloader, and every module gets the copy loaded there, whatever version build-logic asks for. Both
+    // are named here from this build's own catalog too, and Gradle loads the newer of the two versions.
+    alias(spartan.plugins.build.jvm.library) apply false
+    alias(libs.plugins.detekt) apply false
+    alias(libs.plugins.binary.compatibility.validator) apply false
 }
 
 //region API reference

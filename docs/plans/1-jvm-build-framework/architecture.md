@@ -78,6 +78,11 @@ and moves after each release, builds its two unpublished Kotlin/JVM modules, `te
 its own build logic builds every other module (section 5, follow-up F10). It has its own CI, with the Dokka job R-104
 requires, and its own project site.
 
+> **Corrected 2026-12-25 (#23 as built):** the latest release builds the two modules now. It is named in the settings,
+> by the version of the published catalog they import, and not in the second catalog file (section 5). The other modules
+> are to follow, as [section 7.1](../65-roadmap-after-1-0-0/architecture.md#71-this-repositorys-own-build) of the
+> roadmap says.
+
 **Acceptance.**
 
 1. The five artifacts above are on Maven Central under `io.github.spartanlaboratories`.
@@ -229,6 +234,11 @@ and the settings surface freezes at the release unit, not when a unit lands, so 
 > the annotation. The markers stay at language and API version 2.3, with the standard library at 2.3.0. See
 > [`11-markers/final-implementation.md`](11-markers/final-implementation.md#acceptance), criteria 2, 4 and 6.
 
+> **Settled 2026-12-25 (#23 as built):** A11 holds. Maven Central validated and published `1.0.0` on 2026-12-24, the
+> three plugin markers and the catalog among its files, and this repository's build takes the catalog and the JVM
+> library plugin from there. See
+> [`../23-self-hosting/plan.md`](../23-self-hosting/plan.md#82-what-maven-central-serves-for-100), section 8.2.
+
 ## 4. Non-goals
 
 Left out of this work, each a named follow-up:
@@ -255,6 +265,10 @@ Left out of this work, each a named follow-up:
   Central, as section 5's "After the first release" describes: the pinned release in the second catalog file, the root
   `apply false` line, the two modules on the JVM library plugin by catalog alias, and a `.github/dependabot.yml` that
   moves the pin alone. Nothing in this work can do it: nothing is on Central before the first release.
+  > **Corrected 2026-12-25 (#23 as built):** done, with one difference. The release is named in the settings, by the
+  > version of the published catalog they import: GitHub refuses Dependabot's change to a catalog file that the settings
+  > declare, which the second catalog file is. See
+  > [`../23-self-hosting/plan.md`](../23-self-hosting/plan.md#51-what-names-the-release), section 5.1.
 
 Not part of this repository at all: KotlinBottools' gating and end-to-end tests of its own root scripts and workflows,
 which stay in KotlinBottools. There is no release workflow: a release goes through the organization's release process.
@@ -277,6 +291,11 @@ which stay in KotlinBottools. There is no release workflow: a release goes throu
 > command at the root, and CI's job of each of the two sets, so also runs `build-logic`'s integration and nonfunctional
 > sets, which are the project site's checks (section 6.11) and start no nested build. See
 > [`13-project-site/final-implementation.md`](13-project-site/final-implementation.md#as-built).
+
+> **Corrected 2026-12-25 (#23 as built):** the settings name the latest release, by the version of the published catalog
+> they import, and `.github/dependabot.yml` lets Dependabot move that version. The second catalog file names no release.
+> The root `build.gradle.kts` also requests that release's JVM library plugin, detekt and the validator, with
+> `apply false`. See [`../23-self-hosting/plan.md`](../23-self-hosting/plan.md#5-design), section 5.
 
 ```
 SpartanLabsBuildFramework/
@@ -335,6 +354,10 @@ whole by a release: at `1.0.0` the publishing plugin accepts a Kotlin/JVM module
 modules are three Gradle plugin modules, a catalog and a multiplatform module, and no plugin of the framework compiles
 for JavaScript.
 
+> **Corrected 2026-12-25 (#23 as built):** the two modules are built so. What this says of the other modules holds for
+> `1.0.0`: the roadmap adds the kinds of module that are missing, and moves each module once a release can build it
+> ([section 7.1](../65-roadmap-after-1-0-0/architecture.md#71-this-repositorys-own-build)).
+
 - **The pin.** The release is named by an exact version in the second catalog file's `[plugins]` table and requested in
   the root `plugins {}` block with `alias(...) apply false`, beside `build-logic`'s conventions. The two resolve into one
   class path, and each carried tool loads once, at the newer of the two versions, which keeps the Kotlin Gradle plugin's
@@ -344,6 +367,12 @@ for JavaScript.
   published catalog is a release of its own (section 9), or one written by hand. The pull request runs this repository's
   checks, so a release that breaks this build is never taken up, and one found defective later is undone by moving the
   version back in the change that fixes it.
+  > **Corrected 2026-12-25 (#23 as built):** the version is that of the published catalog the settings import. The
+  > release and `build-logic` do not resolve into one class path: for every module Gradle loads what the root
+  > `plugins {}` block asks for, and hides the copies `build-logic` brings. So the root script names detekt and the
+  > validator too, from `gradle/libs.versions.toml`, as it names the Kotlin plugin and Dokka. Of two versions asked for
+  > there, the newer loads. See
+  > [`../23-self-hosting/plan.md`](../23-self-hosting/plan.md#52-one-copy-of-each-carried-tool), section 5.2.
 - **Two versions in one build.** Gradle puts a project in an external module's place only for an included build's
   projects, or for the main build's when the build includes itself with `includeBuild(".")`. No included build carries
   the framework's coordinates and the build never includes itself, so nothing takes the release's place. Its classes stay
@@ -356,6 +385,8 @@ for JavaScript.
   the pinned release on a newer Kotlin Gradle plugin than it was built against, whose API Kotlin keeps stable as an aim,
   not as a promise to other plugins; a release that does not run on it leaves the two modules to `build-logic` until the
   next release.
+  > **Corrected 2026-12-25 (#23 as built):** `test-harness` turns off explicit API mode, the binary-compatibility check
+  > and detekt. `acceptance-tests` turns off detekt alone: it has no main source, and its empty dump is committed.
 - **`build-logic` stays**, for the first release, for every module kind no release supports, and as the way back. A
   module never takes the same convention from a release and from `build-logic`, whose task names would collide, so
   `build-logic` lays its Kotlin/JVM, test-set, nested-build and publication conventions out as separate plugins
@@ -366,6 +397,11 @@ for JavaScript.
 ### 6.1 The repository build (`build-logic/`, root scripts, the two catalog files)
 
 **Responsibility:** configure this repository's own modules, from one source of versions, without the framework's plugins.
+
+> **Corrected 2026-12-25 (#23 as built):** the framework's latest release configures `test-harness` and
+> `acceptance-tests` through its JVM library plugin. This part configures the other modules, still without the
+> framework's plugins, and gives the two the nested-build convention. See
+> [`../23-self-hosting/plan.md`](../23-self-hosting/plan.md#53-what-each-module-takes-and-from-where), section 5.3.
 
 - **Placement.** An included, unpublished `build-logic` build of precompiled script plugins, as the libraries' build logic
   is today; the root `settings.gradle.kts` and `build.gradle.kts`; `gradle/libs.versions.toml` and a second catalog file.
@@ -395,6 +431,8 @@ for JavaScript.
     markers. `CONTRIBUTING.md` says where each is set, which artifacts share it (R-25) and which CHANGELOG records each.
   - The root project: the Dokka aggregate over the published Kotlin modules, with the theme, and the Kotlin and Dokka
     plugins on the root classpath (R-104).
+    > **Corrected 2026-12-25 (#23 as built):** the latest release's JVM library plugin, detekt and the validator are on
+    > the root classpath too (section 5, "The pin").
 - **Does not own.** Any convention a library receives. Nothing here is published, and nothing here has a stability tier.
 - **Why 2.4 and Java 17 for the plugin modules.** A library's scripts compile against the settings types with Gradle's
   embedded Kotlin, which reads metadata up to 2.5.0; language version 2.4 leaves a margin for the next Kotlin the framework
@@ -988,6 +1026,9 @@ every value a library might reasonably disagree with is a setting whose default 
   publishing support for a Gradle plugin module and for a catalog, which no library uses, and the release process would
   first have to recognise a module that declares no `coordinates(...)`. The markers' step waits for F1 and can be weighed
   with it.
+  > **Corrected 2026-12-25 (#23 as built):** the roadmap takes up this alternative and the one before it: the plugin
+  > modules and the catalog first, the markers after them
+  > ([section 7.1](../65-roadmap-after-1-0-0/architecture.md#71-this-repositorys-own-build)).
 - **A dynamic version (`latest.release`, `1.+`) in place of the pin.** Gradle accepts one in a plugins block and caches
   it for 24 hours, so one commit could resolve another release on another day: a release tag could not be rebuilt as it
   was, and a defective release would reach every build, the build of its own fix included, until the dynamic version

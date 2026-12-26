@@ -24,7 +24,7 @@
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
     {"id": "settings", "label": "Settings", "value": "8", "note": "6 with a default, 2 optional"},
     {"id": "tests", "label": "Tests", "value": "19 classes", "note": "across 4 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "4", "note": "4 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "8", "note": "8 untyped"}
   ],
   "sides": {"server": "the settings", "client": "the target seam", "wire": "what the plugin does", "consumer": "a library's build script", "external": "another plugin"},
   "words": {"sends": "Hands on"},
@@ -741,7 +741,7 @@
             },
             {
               "id": "consumed-by-libraries-this-organization",
-              "text": "Consumed by libraries of this organization only; they can resolve it from Maven Central."
+              "text": "Consumed by libraries of this organization, and by this repository's own build, whose two test modules get the latest release through the JVM library plugin; both resolve it from Maven Central."
             }
           ]
         }
@@ -752,7 +752,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "1 item · 2026-12-23",
+      "sub": "2 items · 2026-12-26",
       "body": [
         {
           "id": "roadmap",
@@ -823,6 +823,134 @@
                 },
                 {"id": "8-more-its-issues-touch", "kind": "text", "text": "8 more of its issues touch other systems.", "role": "more"}
               ]
+            },
+            {
+              "id": "spartanlabsbuildframework-65",
+              "issue": 65,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
+              "chain": {
+                "landed": 1,
+                "total": 37,
+                "units": [
+                  {"name": "CI's dependency resolution", "state": "done"},
+                  {"name": "The framework built by its own release", "state": "current"},
+                  {"name": "This build's release guard", "state": "todo"},
+                  {"name": "The release process and the publishing plugin", "state": "todo"},
+                  {"name": "Umbrella check: a folder that does not exist", "state": "todo"},
+                  {"name": "Java-floor check: versioned classes", "state": "todo"},
+                  {"name": "The JVM library plugin under isolated projects", "state": "todo"},
+                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "todo"},
+                  {"name": "The framework's modules on a release", "state": "todo"},
+                  {"name": "KotlinBottools onto the framework", "state": "todo"},
+                  {"name": "The Kotlin a library promises its consumers", "state": "todo"},
+                  {"name": "Test fixtures of a published module", "state": "todo"},
+                  {"name": "WebTools: the JVM modules", "state": "todo"},
+                  {"name": "MyGameTools onto the framework", "state": "todo"},
+                  {"name": "The Gradle the framework is tested on", "state": "todo"},
+                  {"name": "The multiplatform library plugin", "state": "todo"},
+                  {"name": "The markers for JavaScript and Wasm", "state": "todo"},
+                  {"name": "The markers on a release", "state": "todo"},
+                  {"name": "GeneralTools 3.0.0 onto the framework", "state": "todo"},
+                  {"name": "SpartanGraphics onto the framework", "state": "todo"},
+                  {"name": "WebTools: the multiplatform modules", "state": "todo"},
+                  {"name": "The organization's Dokka theme", "state": "todo"},
+                  {"name": "Values a library's modules share", "state": "todo"},
+                  {"name": "The root of a multi-module library", "state": "todo"},
+                  {"name": "A settings plugin", "state": "todo"},
+                  {"name": "Conventions for a JVM application", "state": "todo"},
+                  {"name": "Harness: a directory that is not a path", "state": "todo"},
+                  {"name": "Harness: an Error hidden by close()", "state": "todo"},
+                  {"name": "The in-memory project helper's tests", "state": "todo"},
+                  {"name": "A smoke test of behaviour in the gating sets", "state": "todo"},
+                  {"name": "System types on the state board", "state": "todo"},
+                  {"name": "The project site's dependency resolution", "state": "todo"},
+                  {"name": "The Java floor of an unpublished module", "state": "todo"},
+                  {"name": "How Gradle plugin code logs", "state": "todo"},
+                  {"name": "The framework's card on the organization's page", "state": "todo"},
+                  {"name": "MyGameServer's compiler", "state": "todo"},
+                  {"name": "MyGameClient's compiler", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartanlabsbuildframework-23",
+                      "issue": 23,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "test-harness and acceptance-tests built by the latest release",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-79",
+                      "issue": 79,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The framework's own modules built and published by its latest release",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-68",
+                      "issue": 68,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The Kotlin a library promises its consumers",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-15",
+                      "issue": 15,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The multiplatform library plugin",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-21",
+                      "issue": 21,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "Values shared by a library's modules",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-67",
+                      "issue": 67,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "Conventions for a JVM application",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-38",
+                      "issue": 38,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "test-harness's in-memory project helper is tested in build-base, because the harness's test JVMs bind logback",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-35",
+                      "issue": 35,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The gating sets of build-base and build-jvm-library test no behaviour of their plugin",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "29-more-its-issues-touch",
+                  "kind": "text",
+                  "text": "29 more of its issues touch other systems, or are other repositories'.",
+                  "role": "more"
+                }
+              ]
             }
           ]
         }
@@ -831,47 +959,8 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "4 open · 2026-12-24",
-      "body": [
-        {
-          "id": "issues",
-          "kind": "issues",
-          "rows": [
-            {
-              "id": "spartanlabsbuildframework-15",
-              "issue": 15,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "The multiplatform library plugin",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-21",
-              "issue": 21,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "Values shared by a library's modules",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-35",
-              "issue": 35,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "The gating sets of build-base and build-jvm-library test no behaviour of their plugin",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-38",
-              "issue": 38,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "test-harness's in-memory project helper is tested in build-base, because the harness's test JVMs bind logback",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            }
-          ]
-        }
-      ]
+      "sub": "0 open · 2026-12-26",
+      "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
     },
     {
       "id": "plans-documents",
@@ -907,6 +996,10 @@
               "text": "[#14](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/14) [The first release](board:14) — the issue board that took the framework's line to `1.0.0` and wrote what a release may change; [as built](file:docs/plans/1-jvm-build-framework/14-first-release/final-implementation.md), [its consequences and known gaps](file:docs/plans/1-jvm-build-framework/14-first-release/consequences.md)"
             },
             {
+              "id": "23-test-harness-acceptance-tests",
+              "text": "[#23](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/23) [test-harness and acceptance-tests built by the latest release](board:23) — the issue board that brought the latest release of the plugin to two modules of this repository, through the JVM library plugin; [as built](file:docs/plans/23-self-hosting/final-implementation.md), [its consequences and known gaps](file:docs/plans/23-self-hosting/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -925,7 +1018,9 @@
       "6": "at:docs/plans/1-jvm-build-framework/6-base-plugin",
       "7": "at:docs/plans/1-jvm-build-framework/7-jvm-library-plugin",
       "8": "at:docs/plans/1-jvm-build-framework/8-publishing-plugin",
-      "14": "at:docs/plans/1-jvm-build-framework/14-first-release"
+      "14": "at:docs/plans/1-jvm-build-framework/14-first-release",
+      "23": "at:docs/plans/23-self-hosting",
+      "65": "at:docs/plans/65-roadmap-after-1-0-0"
     }
   }
 }

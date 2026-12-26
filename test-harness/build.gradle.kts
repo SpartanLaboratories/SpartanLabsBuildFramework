@@ -2,47 +2,50 @@
 // 1.1 Spartan Laboratories
 import com.spartanlabs.buildlogic.RepositoryBuild
 import com.spartanlabs.buildlogic.TestSet
+import com.spartanlabs.buildlogic.selectedByTest
 //endregion
 
 //region 3. Utility / Catch-all
 // 3.3 Third party
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import dev.detekt.gradle.Detekt
+import org.jetbrains.kotlin.gradle.dsl.ExplicitApiMode
 //endregion
 
-// The TestKit harness: lets a test describe a sample build, run it as a nested build and read what it produced. It is never
-// published and is not a member of the Dokka aggregate, so it applies no publication convention. Its tests are the
+// The TestKit harness: lets a test describe a sample build, run it as a nested build and read what it produced. The
+// framework's latest release builds it, at the version the root settings import the catalog at. It is never published
+// and is not a member of the Dokka aggregate, so it applies no publication convention. Its tests are the
 // organization's sets: gating, component and deterministic run under `test` and `check`; integration and nonfunctional
 // start nested builds, run on their own tasks and are not on `check`.
 
 plugins {
-    id("buildframework.kotlin-jvm")
-    id("buildframework.test-sets")
+    alias(spartan.plugins.build.jvm.library)
     id("buildframework.nested-build-tests")
 }
 
 //region compilation
-kotlin {
-    compilerOptions {
-        // gradleTestKit() puts Gradle's own Kotlin standard library, 2.4.0, beside this module's 2.5.0 on every classpath the
-        // harness reaches, in no guaranteed order. At API version 2.4 every standard-library call compiled here exists in
-        // both, whichever comes first, as in buildframework.plugin-module for its own reason.
-        apiVersion.set(KotlinVersion.KOTLIN_2_4)
-        // A plugin module is Java 17, and so are the variants its test class paths ask for: a harness of a newer Java would
-        // not resolve there.
-        jvmTarget.set(JvmTarget.fromTarget(RepositoryBuild.PLUGIN_MODULE_JAVA_FLOOR.toString()))
-        freeCompilerArgs.add("-Xjdk-release=${RepositoryBuild.PLUGIN_MODULE_JAVA_FLOOR}")
-    }
+spartanBuild {
+    // A plugin module is Java 17, and so are the variants its test class paths ask for: a harness of a newer Java would
+    // not resolve there.
+    javaFloor = RepositoryBuild.PLUGIN_MODULE_JAVA_FLOOR
+    // gradleTestKit() puts Gradle's own Kotlin standard library, 2.4.0, beside this module's 2.5.0 on every classpath the
+    // harness reaches, in no guaranteed order. At API version 2.4 every standard-library call compiled here exists in
+    // both, whichever comes first, as in buildframework.plugin-module for its own reason.
+    kotlinApiVersion = "2.4"
 }
+//endregion
 
-java {
-    sourceCompatibility = JavaVersion.toVersion(RepositoryBuild.PLUGIN_MODULE_JAVA_FLOOR)
-    targetCompatibility = JavaVersion.toVersion(RepositoryBuild.PLUGIN_MODULE_JAVA_FLOOR)
-}
+//region the conventions of a published library that the sources do not meet
+// The plugin holds a library to explicit API mode, a committed API dump and the organization's detekt rules. The
+// harness is not published, and its sources meet none of the three.
+kotlin { explicitApi = ExplicitApiMode.Disabled }
+apiValidation { validationDisabled = true }
+tasks.withType<Detekt>().configureEach { enabled = false }
 //endregion
 
 //region dependencies
 dependencies {
+    // gradle.properties turns the Kotlin plugin's own standard-library dependency off, so the module declares it.
+    implementation(kotlin("stdlib"))
     // GradleRunner and BuildResult are in the harness's signatures. This is also everything of Gradle the harness uses:
     // TestKit, the Gradle API, Groovy and Gradle's slf4j 2 API and provider.
     api(gradleTestKit())
@@ -55,20 +58,27 @@ dependencies {
     // The throwaway signing key. Gradle's own copy of BouncyCastle is relocated and not on the classpath under these names.
     implementation(buildLibs.bouncycastle.bcpg)
 
-    // LogbackProviderSessionListener implements a JUnit Platform interface; the test-set convention adds the launcher at
+    // LogbackProviderSessionListener implements a JUnit Platform interface; the framework's plugin adds the launcher at
     // run time only. Versionless: the JUnit BOM manages it.
     testImplementation(buildLibs.junit.platform.launcher)
     // The logging backend of this module's own tests only: a library ships none, and a consumer's tests get Gradle's provider.
     // LogbackProviderSessionListener names it only while slf4j binds: as a system property of the Test tasks, the name
     // would also reach the copies of slf4j in Gradle's test worker and in the Tooling API, which cannot load logback, and
-    // every nested build. On the compile classpath as well: the tests record the harness's log events with logback's own
-    // appender, and the listener's component test binds to a logback context of its own.
+    // every nested build. The framework's plugin adds logback at run time only; the tests compile against it as well: they
+    // record the harness's log events with logback's own appender, and the listener's component test binds to a logback
+    // context of its own.
     testImplementation(libs.logback.classic)
 }
 //endregion
 
 //region test sets
-testSets { declare(TestSet.GATING, TestSet.COMPONENT, TestSet.DETERMINISTIC, TestSet.INTEGRATION, TestSet.NONFUNCTIONAL) }
+// The sets this module has. The framework's plugin registers a task for each of the organization's sets, lets one
+// without tests pass, and leaves `test` to run them all. Here a named set fails when it selects no test, and `test` is
+// narrowed to the named sets that start no nested build.
+val testSets = setOf(TestSet.GATING, TestSet.COMPONENT, TestSet.DETERMINISTIC, TestSet.INTEGRATION, TestSet.NONFUNCTIONAL)
+
+testSets.forEach { set -> tasks.named<Test>(set.taskName) { filter.isFailOnNoMatchingTests = true } }
+tasks.test { filter { selectedByTest(testSets).forEach(::includeTestsMatching) } }
 //endregion
 
 //region the repository files the convention samples copy

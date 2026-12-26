@@ -66,6 +66,9 @@ the one file of the baseline they change.
   deployed.
 - **After the first release** (F10): the pinned release in the second catalog file, the root `apply false` line, the two
   test modules' scripts on the JVM library plugin, and `.github/dependabot.yml`, which moves the pin and nothing else.
+  > **Corrected 2026-12-25 (#23 as built):** the release is named in the settings, by the version of the published
+  > catalog they import, and not in the second catalog file
+  > ([`architecture.md`](architecture.md#5-the-repositorys-layout) section 5).
 
 ## 3. Adoption
 
@@ -232,7 +235,7 @@ Named in [`architecture.md`](architecture.md#4-non-goals) section 4; none is par
 | **F7.** Each library's move onto the framework | The first release, and for each library what section 3 lists | One issue per library. |
 | **F8.** Values shared by a library's modules | Nothing | Property-backed conventions, added without a break. |
 | **F9.** The organization's Dokka theme shipped with the framework | Nothing | Until then each library keeps its theme files at R-104's paths. |
-| **F10.** `test-harness` and `acceptance-tests` built by the latest release | `1.0.0` on Maven Central | The pinned release in the second catalog file, the root `apply false` line, the two modules on the JVM library plugin by catalog alias, and a `.github/dependabot.yml` that moves the pin alone ([`architecture.md`](architecture.md#5-the-repositorys-layout) section 5, "After the first release"). |
+| **F10.** `test-harness` and `acceptance-tests` built by the latest release | `1.0.0` on Maven Central | The pinned release in the second catalog file, the root `apply false` line, the two modules on the JVM library plugin by catalog alias, and a `.github/dependabot.yml` that moves the pin alone ([`architecture.md`](architecture.md#5-the-repositorys-layout) section 5, "After the first release"). **Closed** by [#23](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/23), with the release named in the settings, by the version of the published catalog they import ([`../23-self-hosting/plan.md`](../23-self-hosting/plan.md#51-what-names-the-release), section 5.1) |
 
 ## 9. Known gaps
 

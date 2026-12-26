@@ -5,7 +5,7 @@
   "header": {
     "trail": "[SpartanLabsBuildFramework](at:docs/dashboards) › repository-build",
     "name": "Repository build",
-    "function": "Configures this repository's own modules from one source of versions, without the framework's plugins: an included, unpublished build with eight conventions, and the root scripts that tie the modules together.",
+    "function": "Configures this repository's own modules from one source of versions: an included, unpublished build with eight conventions, and the root scripts that tie the modules together. The framework's latest release builds the two test modules.",
     "chips": [
       {"from": "version"},
       {"id": "platform", "label": "platform", "value": "**Gradle Kotlin DSL · included build**"},
@@ -22,7 +22,7 @@
     {"id": "source", "label": "Source", "value": "16 files", "note": "1,096 lines · 8 convention scripts, 8 Kotlin files"},
     {"id": "conventions", "label": "Conventions", "value": "8", "note": "applied by id, buildframework.\\*"},
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "one build-wide lock with one permit"},
-    {"id": "catalog-files", "label": "Catalog files", "value": "2", "note": "one for libraries, one this repository's own"},
+    {"id": "catalog-files", "label": "Catalog files", "value": "2", "note": "one for libraries, one this repository's own; the latest release's is imported"},
     {"id": "tests", "label": "Tests", "value": "32 classes", "note": "across 5 test sets"},
     {"id": "open-issues", "label": "Open issues", "value": "5", "note": "5 untyped"}
   ],
@@ -47,7 +47,7 @@
           {
             "id": "module-applies-one-kind-then",
             "at": {"x": 620, "y": 62},
-            "lines": ["A module applies one kind, then what it needs", "of the row below, in the order of the", "Lifecycles tab."]
+            "lines": ["A module applies one kind or the released", "plugin, then what it needs of the row below,", "in the order of the Lifecycles tab."]
           }
         ],
         "nodes": [
@@ -62,9 +62,9 @@
             "t": "Root scripts",
             "s": ["settings · build · gradle.properties", "eight modules, one repository"],
             "d": {
-              "role": "Includes build-logic and the eight modules, resolves from Maven Central alone, sets the two version lines and how long a release waits for Maven Central's validation, aggregates the API reference of the three plugins and the markers with a warning failing it, keeps the names of the three nested-build set tasks valid at the root, has two of them run build-logic's sets of those names, and puts build-logic's own check on the root check.",
+              "role": "Includes build-logic and the eight modules, resolves from Maven Central alone, imports the catalog of the framework's latest release as spartan and loads its JVM library plugin, with detekt and the validator beside it, for the two test modules, sets the two version lines and how long a release waits for Maven Central's validation, aggregates the API reference of the three plugins and the markers with a warning failing it, keeps the names of the three nested-build set tasks valid at the root, has two of them run build-logic's sets of those names, and puts build-logic's own check on the root check. Dependabot's file beside them offers the next version of the release, and of nothing else.",
               "vis": "root build",
-              "files": ["settings.gradle.kts", "build.gradle.kts", "gradle.properties"],
+              "files": ["settings.gradle.kts", "build.gradle.kts", "gradle.properties", ".github/dependabot.yml"],
               "threads": ["configuration"]
             }
           },
@@ -127,9 +127,9 @@
             "w": 200,
             "h": 56,
             "t": "kotlin-jvm",
-            "s": ["unpublished Kotlin/JVM module", "toolchain and standard library"],
+            "s": ["the catalog's module alone", "toolchain and standard library"],
             "d": {
-              "role": "The Kotlin JVM plugin on the JDK 21 toolchain with the standard library. It adds no detekt, no explicit API mode and no API check.",
+              "role": "The Kotlin JVM plugin on the JDK 21 toolchain with the standard library, for the catalog's module alone, whose tests are Kotlin. It adds no detekt, no explicit API mode and no API check.",
               "vis": "convention id buildframework.kotlin-jvm",
               "files": ["build-logic/src/main/kotlin/buildframework.kotlin-jvm.gradle.kts"],
               "threads": ["configuration"]
@@ -231,7 +231,7 @@
             "t": "TestSet · TestSetsExtension",
             "s": ["six sets, three start nested builds", "registers the set tasks"],
             "d": {
-              "role": "TestSet names the six sets that run under Gradle, their task names and packages, and which start nested builds. The extension registers a set's task at once and lets the kind's test task select only the sets that start none.",
+              "role": "TestSet names the six sets that run under Gradle, their task names and packages, and which start nested builds; the scripts of the two test modules name their sets by it. The extension registers a set's task at once and lets the kind's test task select only the sets that start none.",
               "vis": "enum and extension",
               "files": [
                 "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/TestSet.kt",
@@ -704,7 +704,10 @@
               "kind": "steps",
               "items": [
                 {"id": "markers-line-on-markers-module", "text": "markers-line, on a markers module"},
-                {"id": "kind-plugin-module-multiplatform-library", "text": "the kind: plugin-module, multiplatform-library or kotlin-jvm"},
+                {
+                  "id": "kind-plugin-module-multiplatform-library",
+                  "text": "the kind: plugin-module, multiplatform-library or kotlin-jvm; on a test module, the released JVM library plugin instead"
+                },
                 {"id": "test-sets", "text": "test-sets"},
                 {"id": "nested-build-tests", "text": "nested-build-tests"},
                 {"id": "publication", "text": "publication"}
@@ -713,7 +716,7 @@
             {
               "id": "two-orders-are-enforced-markers",
               "kind": "note",
-              "text": "**Two orders are enforced.** `markers-line` after `publication` fails, because the publication reads the version once; `testSets { declare(…) }` before a kind is applied fails, because there are no test sources."
+              "text": "**Two orders are enforced.** `markers-line` after `publication` fails, because the publication reads the version once; `testSets { declare(…) }` before a kind is applied fails, because there are no test sources. The two test modules declare no set: the released plugin registers all of them, and their scripts name the ones that must select a test."
             }
           ]
         },
@@ -814,7 +817,7 @@
             },
             {
               "id": "at-execution-verifysharedsources-on-directory",
-              "text": "At execution: `VerifySharedSources` on a directory with no Kotlin file; a declared set with no matching test."
+              "text": "At execution: `VerifySharedSources` on a directory with no Kotlin file; a set a module declares with no matching test, and the same of a set a test module's script names."
             },
             {
               "id": "retried-inside-only-requests-to",
@@ -893,11 +896,15 @@
             },
             {
               "id": "checked-gating-set-compares-catalogs",
-              "text": "Checked: the gating set compares the catalogs, the root files, the convention ids, the workflows and the init script of CI's mirror with what the conventions expect, and follows the project site's links. It also holds the README's coordinates and the two changelogs to the versions in `gradle.properties`."
+              "text": "Checked: the gating set compares the catalogs, the root files, the Dependabot file, the convention ids, the workflows and the init script of CI's mirror with what the conventions expect, and follows the project site's links. It also holds the README's coordinates and the two changelogs to the versions in `gradle.properties`."
             },
             {
               "id": "it-sets-two-version-lines",
               "text": "It sets two version lines, both at `1.0.0`, both released on 2026-12-24: `version` for the framework, `markersVersion` for the markers."
+            },
+            {
+              "id": "release-that-builds-test-modules",
+              "text": "The release that builds the two test modules, `1.0.0`, is named once, in `settings.gradle.kts`. Dependabot offers its next version and no other one of this build; a step that adds, changes or drops a letter at the end of the version is made by hand."
             },
             {"id": "runs-on-gradle-9-7", "text": "Runs on Gradle 9.7.1 with the configuration cache on."}
           ]
@@ -965,7 +972,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-25",
+      "sub": "2 items · 2026-12-26",
       "body": [
         {
           "id": "roadmap",
@@ -1099,15 +1106,18 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
               "chain": {
-                "landed": 0,
-                "total": 31,
+                "landed": 1,
+                "total": 37,
                 "units": [
-                  {"name": "CI's dependency resolution", "state": "current"},
-                  {"name": "The framework built by its own release", "state": "todo"},
+                  {"name": "CI's dependency resolution", "state": "done"},
+                  {"name": "The framework built by its own release", "state": "current"},
                   {"name": "This build's release guard", "state": "todo"},
                   {"name": "The release process and the publishing plugin", "state": "todo"},
                   {"name": "Umbrella check: a folder that does not exist", "state": "todo"},
+                  {"name": "Java-floor check: versioned classes", "state": "todo"},
                   {"name": "The JVM library plugin under isolated projects", "state": "todo"},
+                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "todo"},
+                  {"name": "The framework's modules on a release", "state": "todo"},
                   {"name": "KotlinBottools onto the framework", "state": "todo"},
                   {"name": "The Kotlin a library promises its consumers", "state": "todo"},
                   {"name": "Test fixtures of a published module", "state": "todo"},
@@ -1116,6 +1126,7 @@
                   {"name": "The Gradle the framework is tested on", "state": "todo"},
                   {"name": "The multiplatform library plugin", "state": "todo"},
                   {"name": "The markers for JavaScript and Wasm", "state": "todo"},
+                  {"name": "The markers on a release", "state": "todo"},
                   {"name": "GeneralTools 3.0.0 onto the framework", "state": "todo"},
                   {"name": "SpartanGraphics onto the framework", "state": "todo"},
                   {"name": "WebTools: the multiplatform modules", "state": "todo"},
@@ -1129,6 +1140,8 @@
                   {"name": "The in-memory project helper's tests", "state": "todo"},
                   {"name": "A smoke test of behaviour in the gating sets", "state": "todo"},
                   {"name": "System types on the state board", "state": "todo"},
+                  {"name": "The project site's dependency resolution", "state": "todo"},
+                  {"name": "The Java floor of an unpublished module", "state": "todo"},
                   {"name": "How Gradle plugin code logs", "state": "todo"},
                   {"name": "The framework's card on the organization's page", "state": "todo"},
                   {"name": "MyGameServer's compiler", "state": "todo"},
@@ -1147,6 +1160,14 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
                       "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-23",
+                      "issue": 23,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "test-harness and acceptance-tests built by the latest release",
+                      "board": true,
                       "badges": [{"id": "open", "text": "open"}]
                     },
                     {
@@ -1154,6 +1175,14 @@
                       "issue": 57,
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The framework's own build does not refuse a release of one module beside an upload of another",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-79",
+                      "issue": 79,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The framework's own modules built and published by its latest release",
                       "board": true,
                       "badges": [{"id": "open", "text": "open"}]
                     },
@@ -1168,9 +1197,9 @@
                   ]
                 },
                 {
-                  "id": "28-more-its-issues-touch",
+                  "id": "32-more-its-issues-touch",
                   "kind": "text",
-                  "text": "28 more of its issues touch other systems, or are other repositories'.",
+                  "text": "32 more of its issues touch other systems, or are other repositories'.",
                   "role": "more"
                 }
               ]
@@ -1182,20 +1211,12 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "2 open · 2026-12-25",
+      "sub": "1 open · 2026-12-26",
       "body": [
         {
           "id": "issues",
           "kind": "issues",
           "rows": [
-            {
-              "id": "spartanlabsbuildframework-39",
-              "issue": 39,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "The publication convention's Kotlin/JVM branch does not name its Javadoc jar",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            },
             {
               "id": "spartanlabsbuildframework-56",
               "issue": 56,
@@ -1262,6 +1283,10 @@
               "text": "[#46](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/46) [CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central](board:46) — the issue board that gave `build-logic`'s integration set the tests of CI's mirror of Maven Central, its first nested builds; [as built](file:docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/final-implementation.md), [the known gaps it leaves](file:docs/plans/1-jvm-build-framework/5-ci/consequences.md#8-known-gaps)"
             },
             {
+              "id": "23-test-harness-acceptance-tests",
+              "text": "[#23](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/23) [test-harness and acceptance-tests built by the latest release](board:23) — the issue board that gave `test-harness` and `acceptance-tests` to the framework's latest release and let Dependabot offer the release's next version; [as built](file:docs/plans/23-self-hosting/final-implementation.md), [its consequences and known gaps](file:docs/plans/23-self-hosting/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -1288,6 +1313,7 @@
       "12": "at:docs/plans/1-jvm-build-framework/12-acceptance-tests",
       "13": "at:docs/plans/1-jvm-build-framework/13-project-site",
       "14": "at:docs/plans/1-jvm-build-framework/14-first-release",
+      "23": "at:docs/plans/23-self-hosting",
       "33": "at:docs/plans/1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence",
       "36": "at:docs/plans/1-jvm-build-framework/3-repository-build/36-publication-auto-release",
       "42": "at:docs/plans/42-ci-api-docs-dokka-plugin-resolution",

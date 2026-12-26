@@ -1,0 +1,14 @@
+# Dependabot moves one version: that of the framework's latest release, which the settings name in the catalog they
+# import and which builds test-harness and acceptance-tests. Every other version of this build moves by hand. A step
+# that adds, changes or drops a letter at the end of the release's version is made by hand too: Dependabot offers none
+# from 1.0.0 to 1.0.0a, or from 1.0.0a to 1.0.0b or 1.0.1.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-name: io.github.spartanlaboratories:build-catalog
+    commit-message:
+      prefix: build

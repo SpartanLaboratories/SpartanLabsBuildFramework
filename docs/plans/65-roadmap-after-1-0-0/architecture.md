@@ -597,6 +597,16 @@ for the whole build: the newest that the root script, `build-logic` or the relea
 bring new findings, an API dump to write again or a detekt configuration to validate again, as it can for a library
 (`README.md:169-173`), and that is hand work which Dependabot's change does not do.
 
+> **Corrected 2026-12-25 ([#23][i23] as built):** a version that `build-logic` asks for does not count. For every module
+> Gradle loads what the root script's `plugins {}` block asks for, the newer version where that block brings a tool
+> twice, and hides the copies `build-logic` brings. So the root script also names each tool that a released plugin
+> brings, from `gradle/libs.versions.toml`. The same goes for what this section says of a newer version of a carried
+> tool, under the table that follows. See
+> [`../23-self-hosting/plan.md`](../23-self-hosting/plan.md#52-one-copy-of-each-carried-tool), section 5.2. And
+> Dependabot makes no step that adds, changes or drops a letter at the end of the version, as from `1.0.0` to `1.0.0a`
+> or from `1.0.0a` to `1.0.1`: those are made by hand
+> ([section 5.1](../23-self-hosting/plan.md#51-what-names-the-release) there).
+
 **The first release that can take each step.**
 
 | Step | The first release that can take it |
@@ -994,7 +1004,7 @@ landed unit is built and closed.
 |---|---|---|---|---|---|---|
 | | **Stage 1: ground** | | | | | |
 | 1 | `ci-dependency-resolution` | This repository | [#46][i46], landed | CI's builds and their nested builds ask a mirror of Maven Central first, so that Maven Central's throttling fails no job | — | — |
-| 2 | `self-hosting` | This repository | [#23][i23], amended | `test-harness` and `acceptance-tests` built by the released JVM library plugin from Maven Central; the release named by the import of the released catalog in the settings; the root's `apply false` line; the Dependabot file that moves that one version | — | — |
+| 2 | `self-hosting` | This repository | [#23][i23], landed | `test-harness` and `acceptance-tests` built by the released JVM library plugin from Maven Central; the release named by the import of the released catalog in the settings; the root's `apply false` line; the Dependabot file that moves that one version | — | — |
 | 3 | `own-release-guard` | This repository | [#57][i57] | This build refuses a release of one module beside an upload of another | — | — |
 | 4 | `release-process` | `SpartanLaboratories/.github` | [.github#36][gh36], amended | The release process recognises every module the publishing plugin publishes: a library's module, a Gradle plugin module with its plugin markers, and a version catalog | — | — |
 | 5 | `first-fixes` | This repository | [#63][i63], [#73][i73], [#37][i37] | The umbrella check reports a module folder that does not exist; the Java floor's check holds a versioned class to the floor where a runtime of the floor's release loads it; the JVM library plugin's limit under isolated projects is stated, or fails early. Released as the first fix release | — | 3 |
@@ -1146,6 +1156,8 @@ changed default is a major release, and that design states its own route.
   uploads a module on the released plugin beside `markers-core` on `build-logic`'s convention was planned in the
   trial, with one upload service, and not run. The guard against a release beside a mere upload belongs to the
   module that is merely uploaded, so until 13a unit 3's alone stands for `markers-core` (section 7.1).
+  > **Corrected 2026-12-25 ([#23][i23] as built):** the newest version that the root script asks for loads. The one
+  > `build-logic` asks for does not count (section 7.1).
 - **Each move of the release is a change of its own.** A release that brings new findings, a dump to write again or a
   tool this build's sources do not meet stays unused until someone does that work, and a fix this repository needs
   from its own release waits with it. The change that takes a release up is made soon after the release, while what it

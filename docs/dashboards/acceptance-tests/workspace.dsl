@@ -1,5 +1,5 @@
 // acceptance-tests — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-14-first-release eaa20ff (2026-12-24). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-23-self-hosting a264202 (2026-12-26). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -10,8 +10,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
             at = container "Acceptance tests" "Proves the framework as a library consumes it, from published files alone; unpublished." "Kotlin/JVM test module · unpublished" {
                 // ---- the module ----
-                script = component "Build script" "Declares the three test sets, publishes the four framework modules to their test repositories before the sets that need them, and hands those sets the repository's directory and the build's version." "Gradle Kotlin DSL" "Public"
-                gating = component "Module checks" "Hold the build script's wiring, the root settings' include and the declared sets to what the module is for." "gating tests" "Internal"
+                script = component "Build script" "Applies the latest release of the JVM library plugin, names the three test sets, publishes the four framework modules to their test repositories before the sets that need them, and hands those sets the repository's directory and the build's version." "Gradle Kotlin DSL" "Public"
+                gating = component "Module checks" "Hold the build script's wiring, the root settings' include, the named sets and the one logging provider to what the module is for." "gating tests" "Internal"
                 repos = component "AcceptanceRepositories" "The four test repositories as one plugin source: the framework's group comes from them alone, the rest from Maven Central." "internal object" "Internal"
                 // ---- the framework's own files ----
                 files = component "FrameworkFilesFixture" "One version directory of a test repository, its files under the names the tests write, snapshot or release." "internal class" "Internal"
@@ -23,7 +23,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 cache = component "Cache and isolation tests" "The configuration cache stored and reused, and a publication under isolated projects." "nonfunctional tests" "Internal"
                 readme = component "README tests" "Build the library the README describes, its other form, and every other Kotlin block as a module's script, under the README's own settings." "end-to-end tests" "Internal"
             }
-            rb = container "Repository build" "Configures the module, and gives nested-build tasks their lock and directories." "Included build"
+            rb = container "Repository build" "Gives nested-build tasks their lock, directories and timeout, and names the release that builds the module." "Included build"
             cat = container "Version catalog" "Published to its test repository; the sample libraries import it." "Gradle version catalog"
             base = container "Base plugin" "Published to its test repository; the plugins above it bring it to a library." "Gradle plugin"
             jvm = container "JVM library plugin" "Published to its test repository; the sample libraries apply it." "Gradle plugin"
@@ -33,9 +33,9 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         }
         user -> repo.at.script "Runs the test sets of"
         repo.ci -> repo.at.script "Runs the test sets of"
-        repo.rb -> repo.at.script "Configures"
+        repo.rb -> repo.at.script "Gives the nested-build tasks their lock, directories and timeout in"
         repo.at.script -> repo.base "Publishes to a test repository first"
-        repo.at.script -> repo.jvm "Publishes to a test repository first"
+        repo.at.script -> repo.jvm "Publishes to a test repository first, and applies the latest release of"
         repo.at.script -> repo.pub "Publishes to a test repository first"
         repo.at.script -> repo.cat "Publishes to a test repository first"
         repo.at.gating -> repo.at.script "Checks"
