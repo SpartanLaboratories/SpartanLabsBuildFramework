@@ -329,7 +329,11 @@ as they arrive.
 
 ## Releases
 
-A release goes to Maven Central in one Gradle invocation that names `publishAndReleaseToMavenCentral` for each module
+A release goes out through GitHub Actions. The organization's workflow
+[Publish a library](https://github.com/SpartanLaboratories/.github/actions/workflows/library-publish.yml) builds and
+tests the merged commit, then signs and publishes those files, for all the modules whose version moved at once. This
+repository's `Release` workflow rehearses that beforehand and makes the tags and GitHub releases after it. From a
+computer, a release goes to Maven Central in one Gradle invocation that names `publishAndReleaseToMavenCentral` for each module
 whose version moved, all of them in that one invocation: a release takes every upload of its build
 ([#57](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/57)). The tag of a framework release is
 the version alone, `1.0.0`, and a markers release has `markers-core-<version>`.
