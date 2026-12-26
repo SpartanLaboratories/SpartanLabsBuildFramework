@@ -58,7 +58,7 @@ internal abstract class VerifyUmbrellaJar : DefaultTask() {
 
     /**
      * One finding for each module of [modules] that is no folder under [rootDirectory], sorted by module; read when the
-     * task runs. An input, so that a folder that goes runs the check again.
+     * task runs.
      */
     @get:Input
     val folderFindings: List<String>

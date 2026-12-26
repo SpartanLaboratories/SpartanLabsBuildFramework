@@ -121,7 +121,8 @@ public abstract class ReleaseMetadataSettings internal constructor() {
 
 /**
  * The settings of the two umbrella-jar checks, which fail when an umbrella module's sources jar or javadoc jar lacks
- * what its modules hold. The umbrella's script builds both jars; the checks only check them.
+ * what its modules hold, or when a listed module has no folder. The umbrella's script builds both jars; the checks only
+ * check them.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.
