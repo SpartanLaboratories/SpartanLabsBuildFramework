@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-26T14:32:09Z",
+  "generated": "2026-12-26T19:18:11Z",
   "asOf": "2026-12-26",
   "tree": {
     "ref": "main",
-    "sha": "9d51043"
+    "sha": "2c29a98"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -871,8 +871,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 36,
           "repo": "SpartanLaboratories/.github",
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-26T16:22:40Z",
+          "build": "clear",
           "locality": "local-organization"
         },
         {
@@ -907,8 +909,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 57,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-26T14:47:28Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -1006,9 +1010,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "1 of 37 units landed; #23 in progress; #57 up next.",
+      "detail": "3 of 37 units landed; #23 in progress; #63 up next.",
       "since": "2026-12-25T16:52:29Z",
-      "updated": "2026-12-26T01:05:27Z",
+      "updated": "2026-12-26T16:24:22Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -1016,13 +1020,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 1,
+        "landed": 3,
         "total": 37
       },
       "active": false,
       "chain": {
         "total": 37,
-        "landed": 1,
+        "landed": 3,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -1036,8 +1040,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "next": {
-          "issue": 57,
-          "slug": "own-release-guard",
+          "issue": 63,
+          "slug": "umbrella-check-missing-folder",
           "blockedBy": []
         },
         "units": [
@@ -1057,14 +1061,14 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "n": 3,
             "issue": 57,
             "name": "This build's release guard",
-            "state": "todo"
+            "state": "done"
           },
           {
             "n": 4,
             "issue": 36,
             "repo": "SpartanLaboratories/.github",
             "name": "The release process and the publishing plugin",
-            "state": "todo"
+            "state": "done"
           },
           {
             "n": 5,
@@ -7428,7 +7432,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     {
       "issue": 57,
       "title": "The framework's own build does not refuse a release of one module beside an upload of another",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-23",
       "parent": null,
       "waitsOn": [],
@@ -7437,22 +7442,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "issue": 22,
           "repo": "SpartanLaboratories/SpartanGraphics",
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 65,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-jvm-build-framework/3-repository-build/57-own-release-guard/dashboard.html",
       "folder": "1-jvm-build-framework/3-repository-build/57-own-release-guard/",
-      "branch": "fix/issue-57-own-release-guard",
+      "branch": null,
       "system": "repository-build",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-26T13:56:22Z",
-      "updated": "2026-12-26T14:30:40Z",
+      "step": "landed",
+      "detail": "Landed in PR #83.",
+      "since": "2026-12-26T14:51:20Z",
+      "updated": "2026-12-26T14:51:20Z",
       "qa": [
         {
           "pass": 1,
@@ -7488,15 +7493,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": 3,
-      "landed": null,
+      "landed": {
+        "pr": 83,
+        "merge": "cb54f18e6139cb17a8c1e67da046069df6049493",
+        "version": null,
+        "date": "2026-12-26"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Repository build",
       "run": {
         "visits": [
@@ -7553,9 +7563,36 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "from": "2026-12-26T13:50:06Z",
             "to": "2026-12-26T13:56:22Z",
             "ms": 376000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-26T13:56:22Z",
+            "to": "2026-12-26T14:35:43Z",
+            "ms": 2361000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-26T14:35:43Z",
+            "to": "2026-12-26T14:36:23Z",
+            "ms": 40000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-26T14:36:23Z",
+            "to": "2026-12-26T14:47:27Z",
+            "ms": 664000
           }
         ],
-        "activeMs": 3479000,
+        "activeMs": 6544000,
         "untimed": 1,
         "rows": 5,
         "asBuilt": {
@@ -7585,7 +7622,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-26T12:58:23Z",
-        "merged": null
+        "merged": "2026-12-26T14:47:27Z"
       },
       "group": "other",
       "order": 32
@@ -7604,23 +7641,146 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/dashboard.html",
+      "folder": "1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/",
+      "branch": "fix/issue-63-umbrella-missing-module-folder",
       "system": "published-output-checks",
-      "step": null,
-      "detail": "",
-      "qa": [],
-      "status": "not-started",
-      "tracker": {
-        "branch": null,
-        "pr": null
-      },
-      "active": false,
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-26T18:52:32Z",
+      "updated": "2026-12-26T19:17:49Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-26",
+          "at": "2026-12-26T18:49:51Z",
+          "findings": {
+            "test": 2,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 2
+          },
+          "route": "remediation",
+          "note": "Changes requested on 2 findings, both on the tests, neither of them minor; none in the code. They touch two Rows: the finding for a module folder that does not exist, and the tests of a module name that matches no folder. Two tests are missing: a gating test that a listed module with no folder is refused, and a component test of the order in which two missing folders are reported. All 43 tests of the six test classes named for this review passed. The two tests are added, then comes Quality Review 2."
+        },
+        {
+          "pass": 2,
+          "verdict": "approved",
+          "date": "2026-12-26",
+          "at": "2026-12-26T18:52:32Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          }
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": 9,
       "landed": null,
-      "reconciliation": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Published-output checks",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-26T16:30:34Z",
+            "to": "2026-12-26T16:46:38Z",
+            "ms": 964000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-26T16:46:38Z",
+            "to": "2026-12-26T16:47:39Z",
+            "ms": 61000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-26T16:47:39Z",
+            "to": "2026-12-26T18:43:58Z",
+            "ms": 6979000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-26T18:43:58Z",
+            "to": "2026-12-26T18:49:51Z",
+            "ms": 353000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-26T18:49:51Z",
+            "to": "2026-12-26T18:51:30Z",
+            "ms": 99000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-26T18:51:30Z",
+            "to": "2026-12-26T18:52:32Z",
+            "ms": 62000
+          }
+        ],
+        "activeMs": 8518000,
+        "untimed": 1,
+        "rows": 9,
+        "asBuilt": {
+          "as-planned": 6,
+          "amended": 3
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-26T18:49:51Z",
+            "findings": {
+              "test": 2,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "approved",
+            "at": "2026-12-26T18:52:32Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-26T16:30:34Z",
+        "merged": null
+      },
       "group": "other",
       "order": 33
     },
@@ -7993,8 +8153,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 36,
           "repo": "SpartanLaboratories/.github",
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-26T16:22:40Z",
+          "build": "pre-built",
           "locality": "local-organization"
         },
         {
@@ -8085,6 +8247,47 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "run": null,
       "group": "other",
       "order": 43
+    },
+    {
+      "issue": 82,
+      "title": "test-harness and acceptance-tests meet the conventions of the plugin that builds them",
+      "state": "OPEN",
+      "created": "2026-12-26",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 71,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "test-harness",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Test harness",
+      "run": null,
+      "group": "other",
+      "order": 44
     }
   ],
   "roadmap": [
@@ -8194,7 +8397,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "issue": 36,
           "repo": "SpartanLaboratories/.github",
           "title": "The release process recognises a module the publishing plugin publishes",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 70,
@@ -8224,7 +8428,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 57,
           "title": "The framework's own build does not refuse a release of one module beside an upload of another",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 46,
@@ -8302,6 +8507,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "unscheduled": [
+    {
+      "issue": 84,
+      "title": "The umbrella-jar checks do not run again when a source of a module listed as ./x changes",
+      "labels": [],
+      "created": "2026-12-26",
+      "system": "published-output-checks"
+    },
     {
       "issue": 56,
       "title": "The publication convention gives a Gradle plugin module without Kotlin a javadoc jar of a Dokka task it never registers",

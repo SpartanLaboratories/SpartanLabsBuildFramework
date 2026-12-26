@@ -1352,7 +1352,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "id": "list",
           "kind": "list",
           "items": [
-            {"id": "version-1-0-0-framework", "text": "Version `1.0.0`, the framework's line; released on 2026-12-24."},
+            {"id": "version-1-0-0-framework", "text": "Version `1.0.1`, the framework's line. The last release is `1.0.0`, of 2026-12-24."},
             {
               "id": "alias-removed-or-renamed-is",
               "text": "An alias removed or renamed is a major release, and a new alias a feature release: the coordinates and the alias names are the framework's surface."
@@ -1494,14 +1494,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
               "chain": {
-                "landed": 1,
-                "total": 37,
+                "landed": 4,
+                "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
-                  {"name": "The framework built by its own release", "state": "current"},
-                  {"name": "This build's release guard", "state": "todo"},
-                  {"name": "The release process and the publishing plugin", "state": "todo"},
-                  {"name": "Umbrella check: a folder that does not exist", "state": "todo"},
+                  {"name": "The framework built by its own release", "state": "done"},
+                  {"name": "This build's release guard", "state": "done"},
+                  {"name": "The release process and the publishing plugin", "state": "done"},
+                  {"name": "Umbrella check: a folder that does not exist", "state": "current"},
                   {"name": "Java-floor check: versioned classes", "state": "todo"},
                   {"name": "The JVM library plugin under isolated projects", "state": "todo"},
                   {"name": "Plugin modules and catalogs in the publishing plugin", "state": "todo"},
@@ -1533,7 +1533,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "How Gradle plugin code logs", "state": "todo"},
                   {"name": "The framework's card on the organization's page", "state": "todo"},
                   {"name": "MyGameServer's compiler", "state": "todo"},
-                  {"name": "MyGameClient's compiler", "state": "todo"}
+                  {"name": "MyGameClient's compiler", "state": "todo"},
+                  {"name": "The test modules' conventions", "state": "todo"}
                 ]
               },
               "badges": [{"id": "open", "text": "open"}],
@@ -1547,6 +1548,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "issue": 23,
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "test-harness and acceptance-tests built by the latest release",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-63",
+                      "issue": 63,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The umbrella-jar check does not notice a module folder that does not exist",
                       "board": true,
                       "badges": [{"id": "open", "text": "open"}]
                     },
@@ -1624,6 +1633,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "text": "[#23](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/23) [test-harness and acceptance-tests built by the latest release](board:23) — the issue board that made this repository import its own published catalog, at the latest release; [as built](file:docs/plans/23-self-hosting/final-implementation.md), [its consequences and known gaps](file:docs/plans/23-self-hosting/consequences.md)"
             },
             {
+              "id": "63-umbrella-jar-check-does",
+              "text": "[#63](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/63) [The umbrella-jar check does not notice a module folder that does not exist](board:63) — the issue board that took the framework's line to `1.0.1`; [as built](file:docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/final-implementation.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -1645,6 +1658,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "12": "at:docs/plans/1-jvm-build-framework/12-acceptance-tests",
       "14": "at:docs/plans/1-jvm-build-framework/14-first-release",
       "23": "at:docs/plans/23-self-hosting",
+      "63": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder",
       "65": "at:docs/plans/65-roadmap-after-1-0-0"
     }
   }
@@ -1656,13 +1670,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <script type="application/json" id="state">
 {
   "slug": "version-catalog",
-  "version": "1.0.0",
-  "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"},
-  "lastAmended": {"issue": 23, "title": "test-harness and acceptance-tests built by the latest release", "sha": "a264202"},
-  "written": {"sha": "a264202"},
-  "consumers": {"computed": {"sha": "a264202", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-26T05:19:57Z", "inside": [{"slug": "base-plugin", "element": "repo.base", "status": "built", "rel": "Takes its generated version constants from the catalog file"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Reads the catalog file as libs"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures, and imports the latest release of"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Imports the published catalog of"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build of"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Imports the latest release of, as spartan"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Imports by its coordinates, and reads"}], "artifact": {"module": "build-catalog", "coordinates": "io.github.spartanlaboratories:build-catalog", "version": "1.0.0", "unreleased": false, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "8116494", "found": []}, {"repo": "KotlinBottools", "sha": "9af37da", "found": []}, {"repo": "SpartanGraphics", "sha": "e8b11c3", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "45bca42", "found": []}, {"repo": "MagicBot", "sha": "9cdcc59", "found": []}, {"repo": "OrganizationPage", "sha": "3d90391", "found": []}, {"repo": ".dashboards", "sha": "0932371", "found": []}, {"repo": "MyGameTools", "sha": "85cdfcb", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}, {"repo": "MyGameClient", "sha": "02974ac", "found": []}, {"repo": "RivenFell", "sha": "b414068", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Pins the framework's version through"}], "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}},
-  "figures": {"computed": {"sha": "a264202", "from": "git"}, "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}},
-  "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 6, "tests": 40}}, {"sha": "a74dbea", "date": "2026-12-23T02:35:36Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}}, {"sha": "a264202", "date": "2026-12-26T04:17:06Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}}]
+  "version": "1.0.1",
+  "asIs": {"ref": "fix/issue-63-umbrella-missing-module-folder", "sha": "99fd868", "date": "2026-12-26T18:53:55Z"},
+  "lastAmended": {"issue": 63, "title": "The umbrella-jar check does not notice a module folder that does not exist", "sha": "99fd868"},
+  "written": {"sha": "99fd868"},
+  "consumers": {"computed": {"sha": "99fd868", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-26T19:14:59Z", "inside": [{"slug": "base-plugin", "element": "repo.base", "status": "built", "rel": "Takes its generated version constants from the catalog file"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Reads the catalog file as libs"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures, and imports the latest release of"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Imports the published catalog of"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build of"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Imports the latest release of, as spartan"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Imports by its coordinates, and reads"}], "artifact": {"module": "build-catalog", "coordinates": "io.github.spartanlaboratories:build-catalog", "version": "1.0.1", "unreleased": false, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "8116494", "found": []}, {"repo": "KotlinBottools", "sha": "f4b27b0", "found": []}, {"repo": "SpartanGraphics", "sha": "e8b11c3", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "45bca42", "found": []}, {"repo": "MagicBot", "sha": "9cdcc59", "found": []}, {"repo": "OrganizationPage", "sha": "c0cc5dc", "found": []}, {"repo": ".dashboards", "sha": "2447dda", "found": []}, {"repo": "MyGameTools", "sha": "85cdfcb", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}, {"repo": "MyGameClient", "sha": "02974ac", "found": []}, {"repo": "RivenFell", "sha": "b414068", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Pins the framework's version through"}], "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}},
+  "figures": {"computed": {"sha": "99fd868", "from": "git"}, "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}},
+  "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 6, "tests": 40}}, {"sha": "a74dbea", "date": "2026-12-23T02:35:36Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}}, {"sha": "a264202", "date": "2026-12-26T04:17:06Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}}, {"sha": "99fd868", "date": "2026-12-26T18:53:55Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}}]
 }
 </script>
 
@@ -1670,7 +1684,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // version-catalog — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-23-self-hosting a264202 (2026-12-26). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework fix/issue-63-umbrella-missing-module-folder 99fd868 (2026-12-26). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical

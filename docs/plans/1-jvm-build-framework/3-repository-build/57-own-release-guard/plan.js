@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Own release guard",
   "issueTitle": "The framework's own build does not refuse a release of one module beside an upload of another",
   "function": "The convention `buildframework.publication` in `build-logic` sets up the publication of the five modules this repository publishes. The Maven publish plugin sends what one build uploads to Maven Central as one deployment, and releases all of it if the build releases any module of it. A build that releases one module with `publishAndReleaseToMavenCentral` and only uploads another with `publishToMavenCentral` therefore releases both, and a release cannot be undone. The publishing plugin refuses such a build for a library; the convention does not. The fix the issue proposes: the same refusal in the convention, with a test. The roadmap after 1.0.0 (#65) puts it before the next release, because the framework and the markers are released apart from then on.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-26T12:58:23Z",
   "parent": null,
   "fixOf": {
@@ -24,7 +24,532 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "c9b3b6aebef5d44871065e3739eae297e5d45912",
     "date": "2026-12-25"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "cb54f18e6139cb17a8c1e67da046069df6049493",
+    "merge": "cb54f18e6139cb17a8c1e67da046069df6049493",
+    "pr": 83,
+    "date": "2026-12-26",
+    "at": "2026-12-26T14:47:27Z",
+    "commits": [
+      {
+        "sha": "485c282",
+        "at": "2026-12-26T13:18:28Z",
+        "step": "plan"
+      },
+      {
+        "sha": "80ddf51",
+        "at": "2026-12-26T13:22:42Z",
+        "step": "plan"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "c9b3b6a",
+        "merge": "cb54f18",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 32,
+        "add": 13346,
+        "del": 244,
+        "byKind": {
+          "tests": {
+            "files": 4,
+            "add": 293,
+            "del": 1
+          },
+          "build": {
+            "files": 3,
+            "add": 105,
+            "del": 2
+          },
+          "documents": {
+            "files": 6,
+            "add": 304,
+            "del": 6
+          },
+          "boards": {
+            "files": 19,
+            "add": 12644,
+            "del": 235
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 23,
+          "add": 12942,
+          "del": 237,
+          "kinds": {
+            "documents": 300,
+            "boards": 12879
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 10,
+              "add": 12540,
+              "del": 83,
+              "kinds": {
+                "documents": 300,
+                "boards": 12323
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 7,
+                  "add": 11994,
+                  "del": 2,
+                  "kinds": {
+                    "documents": 300,
+                    "boards": 11696
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/3-repository-build/",
+                      "files": 6,
+                      "add": 11992,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 296,
+                        "boards": 11696
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/14-first-release/",
+                      "files": 1,
+                      "add": 2,
+                      "del": 2,
+                      "kinds": {
+                        "documents": 4
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 13,
+              "add": 402,
+              "del": 154,
+              "kinds": {
+                "boards": 556
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/repository-build/",
+                  "files": 4,
+                  "add": 246,
+                  "del": 70,
+                  "kinds": {
+                    "boards": 316
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/test-harness/",
+                  "files": 4,
+                  "add": 60,
+                  "del": 32,
+                  "kinds": {
+                    "boards": 92
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 6,
+          "add": 236,
+          "del": 3,
+          "kinds": {
+            "tests": 132,
+            "build": 107
+          },
+          "system": "repository-build",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 5,
+              "add": 234,
+              "del": 1,
+              "kinds": {
+                "tests": 132,
+                "build": 103
+              },
+              "system": "repository-build",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 3,
+                  "add": 131,
+                  "del": 1,
+                  "kinds": {
+                    "tests": 132
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 3,
+                      "add": 131,
+                      "del": 1,
+                      "kinds": {
+                        "tests": 132
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-logic/src/main/",
+                  "files": 2,
+                  "add": 103,
+                  "del": 0,
+                  "kinds": {
+                    "build": 103
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/main/kotlin/",
+                      "files": 2,
+                      "add": 103,
+                      "del": 0,
+                      "kinds": {
+                        "build": 103
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "test-harness/",
+          "files": 1,
+          "add": 162,
+          "del": 0,
+          "kinds": {
+            "tests": 162
+          },
+          "system": "test-harness",
+          "children": [
+            {
+              "path": "test-harness/src/",
+              "files": 1,
+              "add": 162,
+              "del": 0,
+              "kinds": {
+                "tests": 162
+              },
+              "system": "test-harness",
+              "children": [
+                {
+                  "path": "test-harness/src/test/",
+                  "files": 1,
+                  "add": 162,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 162
+                  },
+                  "system": "test-harness",
+                  "children": [
+                    {
+                      "path": "test-harness/src/test/kotlin/",
+                      "files": 1,
+                      "add": 162,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 162
+                      },
+                      "system": "test-harness"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/57-own-release-guard/dashboard.html",
+          "add": 7705,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/57-own-release-guard/plan.js",
+          "add": 1997,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/57-own-release-guard/plan.json",
+          "add": 1994,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 182,
+          "del": 27,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 182,
+          "del": 27,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 182,
+          "del": 27,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/57-own-release-guard/plan.md",
+          "add": 204,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/MultiModulePublicationReleaseIntegrationTest.kt",
+          "add": 162,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "docs/dashboards/repository-build/index.html",
+          "add": 123,
+          "del": 35,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-build/content.json",
+          "add": 116,
+          "del": 28,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/PublicationDefaults.kt",
+          "add": 100,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/UploadWithoutReleaseDeterministicTest.kt",
+          "add": 91,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/57-own-release-guard/final-implementation.md",
+          "add": 80,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 48,
+          "del": 26,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 37,
+          "del": 15,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/test-harness/index.html",
+          "add": 30,
+          "del": 16,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/test-harness/content.json",
+          "add": 23,
+          "del": 9,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/UploadWithoutReleaseGatingTest.kt",
+          "add": 28,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PublicationConventionComponentTest.kt",
+          "add": 12,
+          "del": 1,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/test-harness/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/consequences.md",
+          "add": 12,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-build/state.json",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-build/workspace.dsl",
+          "add": 3,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/build.gradle.kts",
+          "add": 2,
+          "del": 2,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/14-first-release/consequences.md",
+          "add": 2,
+          "del": 2,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/main/kotlin/buildframework.publication.gradle.kts",
+          "add": 3,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 2,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/test-harness/workspace.dsl",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "repository-build",
@@ -36,10 +561,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-26T13:56:22Z",
-    "updated": "2026-12-26T14:34:16Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-26T14:51:20Z",
+    "updated": "2026-12-26T14:51:20Z",
+    "detail": "Landed in PR #83.",
     "steps": [
       "sizing",
       "plan",
@@ -52,9 +577,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -78,9 +601,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-26T14:34:16Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-26T14:51:20Z"
     },
     "history": {
       "sizing": [
@@ -265,6 +787,100 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-26T13:56:22Z",
+          "ended": "2026-12-26T14:35:43Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-26T14:34:16Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-26T13:56:30Z",
+                "finished": "2026-12-26T14:04:30Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-26T14:04:30Z",
+                "finished": "2026-12-26T14:12:30Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "started": "2026-12-26T14:12:30Z",
+                "finished": "2026-12-26T14:14:00Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-26T14:14:00Z",
+                "finished": "2026-12-26T14:21:33Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-26T14:21:33Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-26T14:21:33Z",
+                "finished": "2026-12-26T14:29:32Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-26T14:29:32Z",
+                "finished": "2026-12-26T14:34:16Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-26T14:35:43Z",
+          "ended": "2026-12-26T14:36:23Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-26T14:35:43Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-26T14:36:23Z",
+          "ended": "2026-12-26T14:51:20Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-26T14:36:23Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
+        }
       ]
     },
     "next": null,
@@ -384,6 +1000,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-26",
       "ref": "plan.md",
       "note": "the convention refuses, before any task runs, a build that releases one module and only uploads another"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-26",
+      "ref": "PR #83",
+      "note": "merged as cb54f18"
     }
   ],
   "trail": [
@@ -467,6 +1090,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-26",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Landed in PR #83, merge cb54f18",
+      "ref": "PR #83"
     }
   ],
   "rows": [
@@ -487,83 +1126,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#57",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/57"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/PublicationDefaults.kt",
-          "build-logic/src/main/kotlin/buildframework.publication.gradle.kts"
-        ],
-        "statements": [
-          {
-            "text": "The convention calls `refuseReleasingUpload()` after its `mavenPublishing { }` block. A build that releases one module and only uploads another at a release version now fails before any task runs.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#acceptance",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance",
-              "heading": "Acceptance",
-              "paragraph": "",
-              "hash": "89e41dd76e06"
-            }
-          },
-          {
-            "text": "The failure names the module and the release, in the publishing plugin's words. A dry run that releases `build-base` and only uploads `markers-core` was refused and named both.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#acceptance",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance",
-              "heading": "Acceptance",
-              "paragraph": "",
-              "hash": "89e41dd76e06"
-            }
-          },
-          {
-            "text": "The builds that passed before still pass: every uploaded module released, a `-SNAPSHOT` upload beside a release, publishing to the `test` repository or to Maven local, and, with isolated projects off, an upload alone. On this repository's own build, dry runs of `publishToMavenCentral` and of `publishAndReleaseToMavenCentral` pass.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#acceptance",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance",
-              "heading": "Acceptance",
-              "paragraph": "",
-              "hash": "89e41dd76e06"
-            }
-          },
-          {
-            "text": "With isolated projects on, an upload at a release version without the module's own release fails, with the publishing plugin's message for that case. That holds even where nothing would release it, which is recorded as a known gap. A release of every uploaded module passes, with no configuration-cache problem.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#acceptance",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance",
-              "heading": "Acceptance",
-              "paragraph": "",
-              "hash": "89e41dd76e06"
-            }
-          },
-          {
-            "text": "The decision is a copy in `build-logic`: `checkUploadWithoutRelease`, beside `refuseReleasingUpload()` in `PublicationDefaults.kt`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The check (section 3). `PublicationDefaults.kt` has a region \"the upload to Maven Central and its release\": `Project.refuseReleasingUpload()`, which `buildframework.publication` calls after its `mavenPublishing { }` block; `checkUploadWithoutRelease`, which decides; and `InjectedBuildFeatures`, through which a precompiled script plugin reads Gradle's `BuildFeatures`. When the task graph is ready, before any task runs, it passes a module that the build does not upload or that it also releases, and an upload at a `-SNAPSHOT` version. Any other upload fails beside another module's release and, …",
-              "hash": "77ce61557ea5"
-            }
-          },
-          {
-            "text": "The copy leaves out the question whether the repository is a directory on this machine.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`InjectedBuildFeatures` carries KDoc, and the plan's line comment stands where an instance is made, in `refuseReleasingUpload()`. The plan has the comment above the interface.",
-            "why": "The interface and its property `buildFeatures` are `internal`, and the documentation standard asks for KDoc on every `internal` declaration. The comment gives the reason for the interface: a precompiled script plugin has no constructor to inject into, so it reads the service through an instance that `ObjectFactory` makes.",
-            "when": "The refusal and its tests; the comment moved at Document",
-            "ref": "9d51043",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
       },
       "options": [
         {
@@ -692,6 +1254,83 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §1, §2, §3, §5",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "build-logic/src/main/kotlin/com/spartanlabs/buildlogic/PublicationDefaults.kt",
+          "build-logic/src/main/kotlin/buildframework.publication.gradle.kts"
+        ],
+        "statements": [
+          {
+            "text": "The convention calls `refuseReleasingUpload()` after its `mavenPublishing { }` block. A build that releases one module and only uploads another at a release version now fails before any task runs.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "",
+              "hash": "89e41dd76e06"
+            }
+          },
+          {
+            "text": "The failure names the module and the release, in the publishing plugin's words. A dry run that releases `build-base` and only uploads `markers-core` was refused and named both.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "",
+              "hash": "89e41dd76e06"
+            }
+          },
+          {
+            "text": "The builds that passed before still pass: every uploaded module released, a `-SNAPSHOT` upload beside a release, publishing to the `test` repository or to Maven local, and, with isolated projects off, an upload alone. On this repository's own build, dry runs of `publishToMavenCentral` and of `publishAndReleaseToMavenCentral` pass.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "",
+              "hash": "89e41dd76e06"
+            }
+          },
+          {
+            "text": "With isolated projects on, an upload at a release version without the module's own release fails, with the publishing plugin's message for that case. That holds even where nothing would release it, which is recorded as a known gap. A release of every uploaded module passes, with no configuration-cache problem.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "",
+              "hash": "89e41dd76e06"
+            }
+          },
+          {
+            "text": "The decision is a copy in `build-logic`: `checkUploadWithoutRelease`, beside `refuseReleasingUpload()` in `PublicationDefaults.kt`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The check (section 3). `PublicationDefaults.kt` has a region \"the upload to Maven Central and its release\": `Project.refuseReleasingUpload()`, which `buildframework.publication` calls after its `mavenPublishing { }` block; `checkUploadWithoutRelease`, which decides; and `InjectedBuildFeatures`, through which a precompiled script plugin reads Gradle's `BuildFeatures`. When the task graph is ready, before any task runs, it passes a module that the build does not upload or that it also releases, and an upload at a `-SNAPSHOT` version. Any other upload fails beside another module's release and, …",
+              "hash": "77ce61557ea5"
+            }
+          },
+          {
+            "text": "The copy leaves out the question whether the repository is a directory on this machine.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`InjectedBuildFeatures` carries KDoc, and the plan's line comment stands where an instance is made, in `refuseReleasingUpload()`. The plan has the comment above the interface.",
+            "why": "The interface and its property `buildFeatures` are `internal`, and the documentation standard asks for KDoc on every `internal` declaration. The comment gives the reason for the interface: a precompiled script plugin has no constructor to inject into, so it reads the service through an instance that `ObjectFactory` makes.",
+            "when": "The refusal and its tests; the comment moved at Document",
+            "ref": "9d51043",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -711,85 +1350,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#57",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/57"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "files": [
-          "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/MultiModulePublicationReleaseIntegrationTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/UploadWithoutReleaseDeterministicTest.kt",
-          "build-logic/build.gradle.kts",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/UploadWithoutReleaseGatingTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PublicationConventionComponentTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "The regression test releases `:a` beside an upload of `:b` in a nested dry run, and asserts that no task is listed and that the failure names `:b`. It failed before the fix and passes after it.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The check (section 3). `PublicationDefaults.kt` has a region \"the upload to Maven Central and its release\": `Project.refuseReleasingUpload()`, which `buildframework.publication` calls after its `mavenPublishing { }` block; `checkUploadWithoutRelease`, which decides; and `InjectedBuildFeatures`, through which a precompiled script plugin reads Gradle's `BuildFeatures`. When the task graph is ready, before any task runs, it passes a module that the build does not upload or that it also releases, and an upload at a `-SNAPSHOT` version. Any other upload fails beside another module's release and, …",
-              "hash": "77ce61557ea5"
-            }
-          },
-          {
-            "text": "The same class, `MultiModulePublicationReleaseIntegrationTest`, holds six more tests: the builds that must pass, and the upload and the release with isolated projects on.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The check (section 3). `PublicationDefaults.kt` has a region \"the upload to Maven Central and its release\": `Project.refuseReleasingUpload()`, which `buildframework.publication` calls after its `mavenPublishing { }` block; `checkUploadWithoutRelease`, which decides; and `InjectedBuildFeatures`, through which a precompiled script plugin reads Gradle's `BuildFeatures`. When the task graph is ready, before any task runs, it passes a module that the build does not upload or that it also releases, and an upload at a `-SNAPSHOT` version. Any other upload fails beside another module's release and, …",
-              "hash": "77ce61557ea5"
-            }
-          },
-          {
-            "text": "`UploadWithoutReleaseDeterministicTest` holds the decision to every case in three parameterized tests, 12 cases in all, an unknown version among them, and each failure to its whole message. Two tests the plan does not list were added: `UploadWithoutReleaseGatingTest` holds the decision before a commit, and a test in `PublicationConventionComponentTest` holds the two task names and the version input that the check reads.",
-            "state": "amended",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The check (section 3). `PublicationDefaults.kt` has a region \"the upload to Maven Central and its release\": `Project.refuseReleasingUpload()`, which `buildframework.publication` calls after its `mavenPublishing { }` block; `checkUploadWithoutRelease`, which decides; and `InjectedBuildFeatures`, through which a precompiled script plugin reads Gradle's `BuildFeatures`. When the task graph is ready, before any task runs, it passes a module that the build does not upload or that it also releases, and an upload at a `-SNAPSHOT` version. Any other upload fails beside another module's release and, …",
-              "hash": "77ce61557ea5"
-            }
-          },
-          {
-            "text": "No other module's tests were run. `build-logic`'s passed: 245 on `check`, 7 integration and 12 nonfunctional. So did the harness's tests of the conventions: 38 integration, the new class's seven among them, and 11 nonfunctional.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on 2026-12-26, on Linux, with the mirror of Maven Central (deviation 2).",
-              "hash": "3b445b5ca1c6"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The test commands took the repository's mirror of Maven Central: each ran with `-I .github/gradle/maven-central-mirror.init.gradle.kts`, and the nested builds had the same script in `build/testkit/home/init.d`, as CI's have.",
-            "why": "Maven Central answered HTTP 429 (\"too many requests\"). The tasks and the test filters are the plan's.",
-            "when": "The refusal and its tests",
-            "ref": "49884e5",
-            "link": "../../5-ci/46-nested-builds-maven-central-429/final-implementation.md#as-built"
-          },
-          {
-            "what": "`PublicationConventionComponentTest` has one more test, which the plan does not list. On a version-catalog module at `1.0.0`, `prepareMavenCentralPublishing` and `enableAutomaticMavenCentralPublishing` are registered, and the first's input `version` is `1.0.0`.",
-            "why": "The check finds all three by name, so `check` notices when a later Maven publish plugin renames one. `build-publishing` has a component test of the two tasks too. Quality Review 1 asked for the test.",
-            "when": "Quality Review 1 fixes",
-            "ref": "49884e5",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`UploadWithoutReleaseGatingTest` is a further new class, which the plan does not list, in `build-logic`'s gating set, whose task description names it. Beside another module's release, `checkUploadWithoutRelease` passes an upload at `1.0-SNAPSHOT` and fails one at `1.0`.",
-            "why": "The decision stands between a build and a release, which cannot be undone, so the pre-commit set covers it, as `build-publishing`'s does for its own. Quality Review 1 asked for the test.",
-            "when": "Quality Review 1 fixes",
-            "ref": "49884e5",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
       },
       "options": [
         {
@@ -881,6 +1441,85 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §4",
         "link": "plan.md#4-regression-test"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          "test-harness/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/MultiModulePublicationReleaseIntegrationTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/buildlogic/UploadWithoutReleaseDeterministicTest.kt",
+          "build-logic/build.gradle.kts",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/UploadWithoutReleaseGatingTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/component/buildlogic/PublicationConventionComponentTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "The regression test releases `:a` beside an upload of `:b` in a nested dry run, and asserts that no task is listed and that the failure names `:b`. It failed before the fix and passes after it.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The check (section 3). `PublicationDefaults.kt` has a region \"the upload to Maven Central and its release\": `Project.refuseReleasingUpload()`, which `buildframework.publication` calls after its `mavenPublishing { }` block; `checkUploadWithoutRelease`, which decides; and `InjectedBuildFeatures`, through which a precompiled script plugin reads Gradle's `BuildFeatures`. When the task graph is ready, before any task runs, it passes a module that the build does not upload or that it also releases, and an upload at a `-SNAPSHOT` version. Any other upload fails beside another module's release and, …",
+              "hash": "77ce61557ea5"
+            }
+          },
+          {
+            "text": "The same class, `MultiModulePublicationReleaseIntegrationTest`, holds six more tests: the builds that must pass, and the upload and the release with isolated projects on.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The check (section 3). `PublicationDefaults.kt` has a region \"the upload to Maven Central and its release\": `Project.refuseReleasingUpload()`, which `buildframework.publication` calls after its `mavenPublishing { }` block; `checkUploadWithoutRelease`, which decides; and `InjectedBuildFeatures`, through which a precompiled script plugin reads Gradle's `BuildFeatures`. When the task graph is ready, before any task runs, it passes a module that the build does not upload or that it also releases, and an upload at a `-SNAPSHOT` version. Any other upload fails beside another module's release and, …",
+              "hash": "77ce61557ea5"
+            }
+          },
+          {
+            "text": "`UploadWithoutReleaseDeterministicTest` holds the decision to every case in three parameterized tests, 12 cases in all, an unknown version among them, and each failure to its whole message. Two tests the plan does not list were added: `UploadWithoutReleaseGatingTest` holds the decision before a commit, and a test in `PublicationConventionComponentTest` holds the two task names and the version input that the check reads.",
+            "state": "amended",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The check (section 3). `PublicationDefaults.kt` has a region \"the upload to Maven Central and its release\": `Project.refuseReleasingUpload()`, which `buildframework.publication` calls after its `mavenPublishing { }` block; `checkUploadWithoutRelease`, which decides; and `InjectedBuildFeatures`, through which a precompiled script plugin reads Gradle's `BuildFeatures`. When the task graph is ready, before any task runs, it passes a module that the build does not upload or that it also releases, and an upload at a `-SNAPSHOT` version. Any other upload fails beside another module's release and, …",
+              "hash": "77ce61557ea5"
+            }
+          },
+          {
+            "text": "No other module's tests were run. `build-logic`'s passed: 245 on `check`, 7 integration and 12 nonfunctional. So did the harness's tests of the conventions: 38 integration, the new class's seven among them, and 11 nonfunctional.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on 2026-12-26, on Linux, with the mirror of Maven Central (deviation 2).",
+              "hash": "3b445b5ca1c6"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The test commands took the repository's mirror of Maven Central: each ran with `-I .github/gradle/maven-central-mirror.init.gradle.kts`, and the nested builds had the same script in `build/testkit/home/init.d`, as CI's have.",
+            "why": "Maven Central answered HTTP 429 (\"too many requests\"). The tasks and the test filters are the plan's.",
+            "when": "The refusal and its tests",
+            "ref": "49884e5",
+            "link": "../../5-ci/46-nested-builds-maven-central-429/final-implementation.md#as-built"
+          },
+          {
+            "what": "`PublicationConventionComponentTest` has one more test, which the plan does not list. On a version-catalog module at `1.0.0`, `prepareMavenCentralPublishing` and `enableAutomaticMavenCentralPublishing` are registered, and the first's input `version` is `1.0.0`.",
+            "why": "The check finds all three by name, so `check` notices when a later Maven publish plugin renames one. `build-publishing` has a component test of the two tasks too. Quality Review 1 asked for the test.",
+            "when": "Quality Review 1 fixes",
+            "ref": "49884e5",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`UploadWithoutReleaseGatingTest` is a further new class, which the plan does not list, in `build-logic`'s gating set, whose task description names it. Beside another module's release, `checkUploadWithoutRelease` passes an upload at `1.0-SNAPSHOT` and fails one at `1.0`.",
+            "why": "The decision stands between a build and a release, which cannot be undone, so the pre-commit set covers it, as `build-publishing`'s does for its own. Quality Review 1 asked for the test.",
+            "when": "Quality Review 1 fixes",
+            "ref": "49884e5",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -899,26 +1538,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#14, consequences §5",
         "link": "../../14-first-release/consequences.md#5-neighbouring-issues"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "CONTRIBUTING.md"
-        ],
-        "statements": [
-          {
-            "text": "The Releases paragraph keeps the rule of one invocation and says that a build that releases one module and only uploads another fails before any of its tasks runs. Its link to #57 is gone.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The row of `buildframework.publication` says that a build that releases another module and only uploads this one fails before any task runs, and names #57.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The README was left as it was.",
-            "state": "as-planned"
-          }
-        ]
       },
       "options": [
         {
@@ -988,6 +1607,26 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §3",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "CONTRIBUTING.md"
+        ],
+        "statements": [
+          {
+            "text": "The Releases paragraph keeps the rule of one invocation and says that a build that releases one module and only uploads another fails before any of its tasks runs. Its link to #57 is gone.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The row of `buildframework.publication` says that a build that releases another module and only uploads this one fails before any task runs, and names #57.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The README was left as it was.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1004,26 +1643,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#57",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/57"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "CHANGELOG.md"
-        ],
-        "statements": [
-          {
-            "text": "One entry was added under `### Fixed` of `## [Unreleased]`: the repository's own build fails, before any task runs, where the release of one module would release another that the build only uploads.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The entry says that no published file changes.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`markers-core/CHANGELOG.md` was left as it was.",
-            "state": "as-planned"
-          }
-        ]
       },
       "options": [
         {
@@ -1093,6 +1712,26 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §3, §6",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "CHANGELOG.md"
+        ],
+        "statements": [
+          {
+            "text": "One entry was added under `### Fixed` of `## [Unreleased]`: the repository's own build fails, before any task runs, where the release of one module would release another that the build only uploads.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The entry says that no published file changes.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`markers-core/CHANGELOG.md` was left as it was.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1110,45 +1749,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#3, consequences §8",
         "link": "../consequences.md#8-known-gaps"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "docs/plans/1-jvm-build-framework/3-repository-build/consequences.md",
-          "docs/plans/1-jvm-build-framework/14-first-release/consequences.md"
-        ],
-        "statements": [
-          {
-            "text": "Section 8 of #3's record marks the known gap **Closed** by #57: the convention refuses such a build before any of its tasks runs. The section also gained the two limits that the check keeps, as known gaps.",
-            "state": "as-planned",
-            "ref": "../consequences.md#8-known-gaps",
-            "excerpt": {
-              "ref": "../consequences.md#8-known-gaps",
-              "heading": "8. Known gaps",
-              "paragraph": "A JDK 21 that only an earlier download provides. The build downloads no toolchain, and on the machine it was verified on, Gradle's toolchain detection finds a JDK 21 only in the Gradle user home, where an earlier build auto-provisioned it. Gradle 9.7.1 reports that use as deprecated, to fail with an error in Gradle 10 (`final-implementation.md`). A build there passes today and fails once the wrapper moves to Gradle 10, unless a JDK 21 is installed where detection finds it, as `CONTRIBUTING.md` asks; a CI runner installs one ([#5][i5]). · `componentTest`'s description leaves out the …",
-              "hash": "ea4ca949c28b"
-            }
-          },
-          {
-            "text": "In #14's record, the row of that same gap in section 6 and the follow-up on a guard in section 7 are marked **Closed** by #57.",
-            "state": "as-planned",
-            "ref": "../../14-first-release/consequences.md#7-follow-ups-this-unit-leaves",
-            "excerpt": {
-              "ref": "../../14-first-release/consequences.md#7-follow-ups-this-unit-leaves",
-              "heading": "7. Follow-ups this unit leaves",
-              "paragraph": "",
-              "hash": "c2d5fb9fe952"
-            }
-          },
-          {
-            "text": "Each of the three marks links this issue's `plan.md`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The entries for #57 in section 5 of #14's record and of #23's were left as they were.",
-            "state": "as-planned"
-          }
-        ]
       },
       "options": [
         {
@@ -1230,12 +1830,51 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §3",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "docs/plans/1-jvm-build-framework/3-repository-build/consequences.md",
+          "docs/plans/1-jvm-build-framework/14-first-release/consequences.md"
+        ],
+        "statements": [
+          {
+            "text": "Section 8 of #3's record marks the known gap **Closed** by #57: the convention refuses such a build before any of its tasks runs. The section also gained the two limits that the check keeps, as known gaps.",
+            "state": "as-planned",
+            "ref": "../consequences.md#8-known-gaps",
+            "excerpt": {
+              "ref": "../consequences.md#8-known-gaps",
+              "heading": "8. Known gaps",
+              "paragraph": "A JDK 21 that only an earlier download provides. The build downloads no toolchain, and on the machine it was verified on, Gradle's toolchain detection finds a JDK 21 only in the Gradle user home, where an earlier build auto-provisioned it. Gradle 9.7.1 reports that use as deprecated, to fail with an error in Gradle 10 (`final-implementation.md`). A build there passes today and fails once the wrapper moves to Gradle 10, unless a JDK 21 is installed where detection finds it, as `CONTRIBUTING.md` asks; a CI runner installs one ([#5][i5]). · `componentTest`'s description leaves out the …",
+              "hash": "ea4ca949c28b"
+            }
+          },
+          {
+            "text": "In #14's record, the row of that same gap in section 6 and the follow-up on a guard in section 7 are marked **Closed** by #57.",
+            "state": "as-planned",
+            "ref": "../../14-first-release/consequences.md#7-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "../../14-first-release/consequences.md#7-follow-ups-this-unit-leaves",
+              "heading": "7. Follow-ups this unit leaves",
+              "paragraph": "",
+              "hash": "c2d5fb9fe952"
+            }
+          },
+          {
+            "text": "Each of the three marks links this issue's `plan.md`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The entries for #57 in section 5 of #14's record and of #23's were left as they were.",
+            "state": "as-planned"
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "No published file changes and no version moves. In this repository, a build that releases one module and only uploads another at a release version fails before any task runs, where today it releases both. Every other build passes as today while isolated projects are off, as they are here.",
+    "basis": "as-built",
+    "summary": "No published file changes and no version moves. In this repository, a build that releases one module and only uploads another at a release version now fails before any task runs, where it used to release both. Every other build passes as before while isolated projects are off, as they are here.",
     "release": {
       "bump": "none",
       "nothingPublished": true,
@@ -1278,8 +1917,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     ],
     "api": [],
     "conversion": [],
-    "source": "plan.md §1, §3, §5, §6; #3's consequences.md §8; final-implementation.md",
-    "link": "plan.md#5-risks-and-edge-cases",
+    "source": "final-implementation.md; #3's consequences.md §8; plan.md §1, §3, §5, §6",
+    "link": "final-implementation.md#as-built",
     "changes": [
       {
         "entry": "downstream.0",
@@ -1290,7 +1929,141 @@ window.dashboardLive&&window.dashboardLive("plan",
         "ref": "9d51043",
         "link": "../consequences.md#8-known-gaps"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "c9b3b6a",
+        "merge": "cb54f18",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "acceptance-tests/api/acceptance-tests.api",
+          "module": "acceptance-tests",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": false,
+          "before": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "after": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "markers-core/api/markers-core.api",
+          "module": "markers-core",
+          "changed": false,
+          "before": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "after": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-26T13:56:22Z",
