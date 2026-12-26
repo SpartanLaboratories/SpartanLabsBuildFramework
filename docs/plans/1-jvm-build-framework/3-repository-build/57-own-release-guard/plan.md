@@ -111,8 +111,16 @@ build that releases another module and only uploads this one fails before any of
   the release of one module would release another that the build only uploads; no published file changes (#57).
 - No README change: what a library applies is as it was, and `README.md:376-379` already describes a library's refusal.
   `markers-core/CHANGELOG.md` takes no entry: the module's published files stay as they are.
-- Once built, `docs/plans/1-jvm-build-framework/3-repository-build/consequences.md`, section 8, "A release takes every
-  upload of its build": a **Closed** mark.
+- Once built, a **Closed** mark, with a link to this plan, on each follow-up and known gap that the refusal closes:
+  - `docs/plans/1-jvm-build-framework/3-repository-build/consequences.md`, section 8, "A release takes every upload of
+    its build";
+  - `docs/plans/1-jvm-build-framework/14-first-release/consequences.md`, section 6, the row of that same gap, which says
+    that it stays, and section 7, the row "A guard in place of the rule that one invocation names every module that
+    moves".
+
+  The entries for #57 among the neighbouring issues (section 5 of that file and of
+  `docs/plans/23-self-hosting/consequences.md`) stay as they are: they say what was open when each change landed, and the
+  entries for #23 were left so when it landed.
 
 ## 4. Regression test
 
