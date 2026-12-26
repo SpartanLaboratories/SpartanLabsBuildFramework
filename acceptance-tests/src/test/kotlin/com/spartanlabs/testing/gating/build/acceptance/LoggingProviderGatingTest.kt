@@ -26,6 +26,7 @@ class LoggingProviderGatingTest {
     fun `slf4j finds Gradle's provider alone and is bound to it`() {
         val providers = ServiceLoader.load(SLF4JServiceProvider::class.java).map { it.javaClass.name }
 
+        // Both names below are Gradle's internal classes, which a Gradle upgrade may rename.
         assertEquals(listOf("org.gradle.internal.logging.slf4j.StaticLoggerProvider"), providers)
         assertEquals(
             "org.gradle.internal.logging.slf4j.OutputEventListenerBackedLoggerContext",

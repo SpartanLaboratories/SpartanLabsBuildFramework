@@ -189,7 +189,7 @@ class RootBuildFilesGatingTest {
             Regex("""create\("spartan"\)\s*\{\s*from\("io\.github\.spartanlaboratories:build-catalog:\d+\.\d+\.\d+[a-z]?"\)\s*\}""")
                 .containsMatchIn(settings),
         )
-        // The settings name nothing else of the framework, so no second version of it.
+        // Two parts mean one occurrence: the settings name the framework's group once, so at one version only.
         assertEquals(2, settings.split("io.github.spartanlaboratories").size)
     }
 

@@ -43,7 +43,8 @@ class HarnessModuleGatingTest {
 
     @JUnitTest
     fun `the module compiles for Java 17`() {
-        // A class file's header is eight bytes; the last two are its major version, big-endian.
+        // ModuleMetadata stands for any class of the module's main source set. A class file's header is eight bytes;
+        // the last two are its major version, big-endian.
         val type = ModuleMetadata::class.java
         val header = checkNotNull(type.getResourceAsStream("${type.simpleName}.class")).use { it.readNBytes(8) }
 

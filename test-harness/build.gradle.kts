@@ -73,8 +73,8 @@ dependencies {
 
 //region test sets
 // The sets this module has. The framework's plugin registers a task for each of the organization's sets, lets one
-// without tests pass, and runs every set under `test`. A set named here fails when it selects no test, and `test`
-// selects those of them that start no nested build.
+// without tests pass, and leaves `test` to run them all. Here a named set fails when it selects no test, and `test` is
+// narrowed to the named sets that start no nested build.
 val testSets = setOf(TestSet.GATING, TestSet.COMPONENT, TestSet.DETERMINISTIC, TestSet.INTEGRATION, TestSet.NONFUNCTIONAL)
 
 testSets.forEach { set -> tasks.named<Test>(set.taskName) { filter.isFailOnNoMatchingTests = true } }

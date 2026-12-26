@@ -10,11 +10,11 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "The latest release builds two of the framework's own modules",
   "issueTitle": "test-harness and acceptance-tests built by the latest release",
   "function": "Until now `build-logic` builds every module of this repository, so nothing here uses the framework as Maven Central serves it. This change has the framework's latest release build the two modules that are never published, `test-harness` and `acceptance-tests`, through its JVM library plugin, applied as the README tells a library to. The settings name the release once, at one exact version, and Dependabot moves that version. `build-logic` builds every other module and takes nothing from a release. Everything the two modules' tests check today is still checked, and no published file and no version changes. The change also marks, in the older documents, what the release of 2026-12-24 settled. It is follow-up F10 of the framework's design, #1, and a unit of the roadmap, #65.",
-  "status": "planned",
+  "status": "building",
   "sized": "2026-12-26T01:04:40Z",
   "parent": null,
   "fixOf": null,
-  "branch": null,
+  "branch": "feat/issue-23-self-hosting",
   "baseline": {
     "ref": "main",
     "sha": "c60fbcfb0710c4a1b5a2541010d76f10a8b9ace3",
@@ -52,10 +52,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "plan",
-    "since": "2026-12-26T01:12:12Z",
-    "updated": "2026-12-26T02:31:52Z",
-    "detail": "The consequences are recorded: no published file changes, the framework's latest release builds two of this repository's modules from now on, and six follow-ups are listed, first the conventions those two modules still switch off.",
+    "step": "document",
+    "since": "2026-12-26T04:15:42Z",
+    "updated": "2026-12-26T05:06:06Z",
+    "detail": "Document: 5 of 7 stages done; The state boards current.",
     "steps": [
       "sizing",
       "interview",
@@ -71,58 +71,231 @@ window.dashboardLive&&window.dashboardLive("plan",
       "landed"
     ],
     "current": [
-      "considered",
-      "verdict"
+      "built"
     ],
     "questions": [],
-    "research": {
-      "phase": "complete",
-      "drafted": 0,
-      "since": {
-        "complete": "2026-12-26T01:12:12Z"
-      },
-      "nothing": true
-    },
+    "research": null,
     "interview": [],
     "plan": {
-      "state": "writing",
-      "since": "2026-12-26T01:12:12Z",
-      "stages": [
+      "state": "re-pass",
+      "from": "qa",
+      "pass": 1,
+      "since": "2026-12-26T03:36:47Z"
+    },
+    "stages": [
+      {
+        "id": "release",
+        "name": "The release the build takes",
+        "state": "done",
+        "rows": [],
+        "brief": "The settings name the framework's latest release, the root script loads its JVM library plugin with the tools it brings, and Dependabot may move the version.",
+        "kind": "work",
+        "steps": [
+          {
+            "id": "release-settings",
+            "name": "Import the released catalog",
+            "state": "done",
+            "finished": "2026-12-26T02:37:20Z"
+          },
+          {
+            "id": "release-root",
+            "name": "Load the plugin and its tools",
+            "state": "done",
+            "finished": "2026-12-26T02:37:29Z"
+          },
+          {
+            "id": "release-dependabot",
+            "name": "Let Dependabot move the version",
+            "state": "done",
+            "finished": "2026-12-26T02:37:35Z"
+          },
+          {
+            "id": "release-gating",
+            "name": "Hold the three by gating tests",
+            "state": "done",
+            "finished": "2026-12-26T02:39:10Z"
+          }
+        ],
+        "started": "2026-12-26T02:33:53Z",
+        "finished": "2026-12-26T02:39:10Z",
+        "report": "The settings import the framework's catalog at 1.0.0, the root script loads its JVM library plugin with detekt and the validator, and Dependabot moves that version alone. The build passes with all 230 tests of build-logic, four of them new."
+      },
+      {
+        "id": "harness",
+        "name": "The test harness on the release",
+        "state": "done",
+        "rows": [],
+        "brief": "The release builds `test-harness`, with each of its settings kept or its change named.",
+        "kind": "work",
+        "steps": [
+          {
+            "id": "harness-script",
+            "name": "Write the module's script",
+            "state": "done",
+            "finished": "2026-12-26T02:39:21Z"
+          },
+          {
+            "id": "harness-gating",
+            "name": "Hold the script by gating tests",
+            "state": "done",
+            "finished": "2026-12-26T02:39:47Z"
+          }
+        ],
+        "started": "2026-12-26T02:39:10Z",
+        "finished": "2026-12-26T02:39:47Z",
+        "report": "The framework's latest release builds test-harness. Its settings are kept, or their change is named in the plan, and explicit API mode, the API check and detekt are switched off in its script. The build passes with all 304 tests of the module, two of them new."
+      },
+      {
+        "id": "acceptance",
+        "name": "The acceptance tests on the release",
+        "state": "done",
+        "rows": [],
+        "brief": "The release builds `acceptance-tests`, whose tests still take the framework from this source.",
+        "kind": "work",
+        "steps": [
+          {
+            "id": "acceptance-script",
+            "name": "Write the module's script",
+            "state": "done",
+            "finished": "2026-12-26T02:39:58Z"
+          },
+          {
+            "id": "acceptance-dump",
+            "name": "Commit the empty API dump",
+            "state": "done",
+            "finished": "2026-12-26T02:40:07Z"
+          },
+          {
+            "id": "acceptance-gating",
+            "name": "Hold the script by gating tests",
+            "state": "done",
+            "finished": "2026-12-26T02:40:18Z"
+          }
+        ],
+        "started": "2026-12-26T02:39:47Z",
+        "finished": "2026-12-26T02:40:18Z",
+        "report": "The framework's latest release builds acceptance-tests, whose tests still take the framework from this source. Only detekt is switched off, and the module's empty API dump is in place. The build passes with all 7 tests of the module under check, one of them new."
+      },
+      {
+        "id": "prose",
+        "name": "The contributors' guide and the changelog",
+        "state": "done",
+        "rows": [],
+        "brief": "The guide says which modules the latest release builds and how its version moves.",
+        "kind": "work",
+        "steps": [
+          {
+            "id": "prose-contributing",
+            "name": "Write the guide's section and correct its rows",
+            "state": "done",
+            "finished": "2026-12-26T02:40:32Z"
+          },
+          {
+            "id": "prose-changelog",
+            "name": "Write the changelog's entry",
+            "state": "done",
+            "finished": "2026-12-26T02:41:01Z"
+          }
+        ],
+        "started": "2026-12-26T02:40:18Z",
+        "finished": "2026-12-26T02:41:01Z",
+        "report": "The contributors' guide says which modules the latest release builds, how its version moves and which tools load once for the whole build, and the changelog has the entry of this change."
+      },
+      {
+        "id": "marks",
+        "name": "The marks on the older documents",
+        "state": "done",
+        "rows": [],
+        "brief": "The older documents say what the first release settled and where the release is named.",
+        "kind": "work",
+        "steps": [
+          {
+            "id": "marks-design",
+            "name": "Mark the framework's design",
+            "state": "done",
+            "finished": "2026-12-26T02:41:18Z"
+          },
+          {
+            "id": "marks-units",
+            "name": "Mark the units' consequences",
+            "state": "done",
+            "finished": "2026-12-26T02:41:18Z"
+          },
+          {
+            "id": "marks-roadmap",
+            "name": "Mark the roadmap",
+            "state": "done",
+            "finished": "2026-12-26T02:41:18Z"
+          }
+        ],
+        "started": "2026-12-26T02:41:01Z",
+        "finished": "2026-12-26T02:41:20Z",
+        "report": "Ten older documents carry 30 dated marks: what the release of 2026-12-24 settled, where the release is named, and which rows are closed. The roadmap's unit reads as landed. Every link of the marked documents resolves."
+      },
+      {
+        "id": "verification",
+        "name": "The verification",
+        "state": "done",
+        "rows": [],
+        "brief": "Both modules pass every test on the release, and no published file has changed.",
+        "kind": "check",
+        "steps": [
+          {
+            "id": "verify-build",
+            "name": "./gradlew build",
+            "state": "done",
+            "finished": "2026-12-26T02:41:46Z"
+          },
+          {
+            "id": "verify-docs",
+            "name": "The API reference",
+            "state": "done",
+            "finished": "2026-12-26T02:42:17Z"
+          },
+          {
+            "id": "verify-nested",
+            "name": "The nested-build sets of both modules",
+            "state": "done",
+            "finished": "2026-12-26T02:57:37Z"
+          },
+          {
+            "id": "verify-published",
+            "name": "The published files, compared",
+            "state": "done",
+            "finished": "2026-12-26T02:42:43Z"
+          },
+          {
+            "id": "verify-fault",
+            "name": "A named set without a test fails",
+            "state": "done",
+            "finished": "2026-12-26T02:44:21Z"
+          }
+        ],
+        "started": "2026-12-26T02:41:20Z",
+        "finished": "2026-12-26T02:57:48Z",
+        "report": "The build, the API reference and the nested-build sets of both modules pass: 304, 50 and 34 tests in test-harness, 7, 72 and 3 in acceptance-tests, none failed or skipped. The five published modules give the same 41 files as before. A named set without a test fails, as does each other fault put in on purpose.",
+        "result": "passed"
+      }
+    ],
+    "remediation": {
+      "pass": 2,
+      "route": "on-the-spot",
+      "steps": [
         {
-          "id": "write",
+          "id": "fixes",
+          "name": "Fixes for Quality Review 2's findings",
           "state": "done",
-          "started": "2026-12-26T01:12:12Z",
-          "finished": "2026-12-26T02:18:45Z",
-          "report": "The plan is drafted whole: the exact text of every changed file, each setting of the test harness kept or its change named, the marks on ten older documents, the tests, the runs and the stages."
-        },
-        {
-          "id": "check",
-          "state": "done",
-          "started": "2026-12-26T02:18:45Z",
-          "finished": "2026-12-26T02:25:54Z",
-          "report": "The plan is accepted: its text gives exactly the change that was tried, the whole build passes after each of its first three stages, and the check added one more gating test, that build-logic takes nothing from a release.",
-          "result": "accepted"
-        },
-        {
-          "id": "consequences",
-          "state": "done",
-          "started": "2026-12-26T02:25:54Z",
-          "finished": "2026-12-26T02:31:52Z",
-          "report": "The consequences are recorded: no published file changes, the framework's latest release builds two of this repository's modules from now on, and six follow-ups are listed, first the conventions those two modules still switch off."
-        },
-        {
-          "id": "report",
-          "state": "current",
-          "started": "2026-12-26T02:31:52Z"
+          "started": "2026-12-26T04:13:16Z",
+          "finished": "2026-12-26T04:15:42Z",
+          "report": "The documents say exactly which steps Dependabot does not make, and the two older places have their marks. The tests pass."
         }
       ]
     },
-    "stages": [],
-    "remediation": null,
     "open": [],
     "event": {
-      "name": "plan-stage",
-      "at": "2026-12-26T02:31:52Z"
+      "name": "document",
+      "at": "2026-12-26T05:06:06Z",
+      "note": "5 of 7 stages done"
     },
     "history": {
       "sizing": [
@@ -145,10 +318,486 @@ window.dashboardLive&&window.dashboardLive("plan",
           },
           "detail": "The two unpublished modules move onto the released JVM library plugin. The carried-over settings of the test harness and the rows only a release could settle are part of the work."
         }
+      ],
+      "plan": [
+        {
+          "since": "2026-12-26T01:12:12Z",
+          "ended": "2026-12-26T02:33:53Z",
+          "endedBy": "plan-accepted",
+          "to": "branch",
+          "event": {
+            "name": "plan-stage",
+            "at": "2026-12-26T02:31:52Z"
+          },
+          "detail": "The consequences are recorded: no published file changes, the framework's latest release builds two of this repository's modules from now on, and six follow-ups are listed, first the conventions those two modules still switch off.",
+          "plan": {
+            "state": "writing",
+            "since": "2026-12-26T01:12:12Z",
+            "stages": [
+              {
+                "id": "write",
+                "state": "done",
+                "started": "2026-12-26T01:12:12Z",
+                "finished": "2026-12-26T02:18:45Z",
+                "report": "The plan is drafted whole: the exact text of every changed file, each setting of the test harness kept or its change named, the marks on ten older documents, the tests, the runs and the stages."
+              },
+              {
+                "id": "check",
+                "state": "done",
+                "started": "2026-12-26T02:18:45Z",
+                "finished": "2026-12-26T02:25:54Z",
+                "report": "The plan is accepted: its text gives exactly the change that was tried, the whole build passes after each of its first three stages, and the check added one more gating test, that build-logic takes nothing from a release.",
+                "result": "accepted"
+              },
+              {
+                "id": "consequences",
+                "state": "done",
+                "started": "2026-12-26T02:25:54Z",
+                "finished": "2026-12-26T02:31:52Z",
+                "report": "The consequences are recorded: no published file changes, the framework's latest release builds two of this repository's modules from now on, and six follow-ups are listed, first the conventions those two modules still switch off."
+              },
+              {
+                "id": "report",
+                "state": "done",
+                "started": "2026-12-26T02:31:52Z",
+                "finished": "2026-12-26T02:33:53Z",
+                "report": "The plan is accepted: the whole change was tried in a copy of the repository, where every check passed and no published file changed."
+              }
+            ]
+          }
+        }
+      ],
+      "branch": [
+        {
+          "since": "2026-12-26T02:33:53Z",
+          "ended": "2026-12-26T02:33:53Z",
+          "endedBy": "branch-cut",
+          "to": "implementation",
+          "event": {
+            "name": "plan-accepted",
+            "at": "2026-12-26T02:33:53Z"
+          },
+          "detail": "The plan is accepted: the whole change was tried in a copy of the repository, where every check passed and no published file changed.",
+          "branch": "feat/issue-23-self-hosting"
+        }
+      ],
+      "implementation": [
+        {
+          "since": "2026-12-26T02:33:53Z",
+          "ended": "2026-12-26T02:58:51Z",
+          "endedBy": "qa-pass",
+          "to": "qa",
+          "event": {
+            "name": "implementation-stage",
+            "at": "2026-12-26T02:57:48Z",
+            "note": "verification reported done; Quality Review next"
+          },
+          "detail": "The build, the API reference and the nested-build sets of both modules pass: 304, 50 and 34 tests in test-harness, 7, 72 and 3 in acceptance-tests, none failed or skipped. The five published modules give the same 41 files as before. A named set without a test fails, as does each other fault put in on purpose.",
+          "stages": [
+            {
+              "id": "release",
+              "name": "The release the build takes",
+              "state": "done",
+              "rows": [],
+              "brief": "The settings name the framework's latest release, the root script loads its JVM library plugin with the tools it brings, and Dependabot moves the version.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "release-settings",
+                  "name": "Import the released catalog",
+                  "state": "done",
+                  "finished": "2026-12-26T02:37:20Z"
+                },
+                {
+                  "id": "release-root",
+                  "name": "Load the plugin and its tools",
+                  "state": "done",
+                  "finished": "2026-12-26T02:37:29Z"
+                },
+                {
+                  "id": "release-dependabot",
+                  "name": "Let Dependabot move the version",
+                  "state": "done",
+                  "finished": "2026-12-26T02:37:35Z"
+                },
+                {
+                  "id": "release-gating",
+                  "name": "Hold the three by gating tests",
+                  "state": "done",
+                  "finished": "2026-12-26T02:39:10Z"
+                }
+              ],
+              "started": "2026-12-26T02:33:53Z",
+              "finished": "2026-12-26T02:39:10Z",
+              "report": "The settings import the framework's catalog at 1.0.0, the root script loads its JVM library plugin with detekt and the validator, and Dependabot moves that version alone. The build passes with all 230 tests of build-logic, four of them new."
+            },
+            {
+              "id": "harness",
+              "name": "The test harness on the release",
+              "state": "done",
+              "rows": [],
+              "brief": "The release builds `test-harness`, with each of its settings kept or its change named.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "harness-script",
+                  "name": "Write the module's script",
+                  "state": "done",
+                  "finished": "2026-12-26T02:39:21Z"
+                },
+                {
+                  "id": "harness-gating",
+                  "name": "Hold the script by gating tests",
+                  "state": "done",
+                  "finished": "2026-12-26T02:39:47Z"
+                }
+              ],
+              "started": "2026-12-26T02:39:10Z",
+              "finished": "2026-12-26T02:39:47Z",
+              "report": "The framework's latest release builds test-harness. Its settings are kept, or their change is named in the plan, and explicit API mode, the API check and detekt are switched off in its script. The build passes with all 304 tests of the module, two of them new."
+            },
+            {
+              "id": "acceptance",
+              "name": "The acceptance tests on the release",
+              "state": "done",
+              "rows": [],
+              "brief": "The release builds `acceptance-tests`, whose tests still take the framework from this source.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "acceptance-script",
+                  "name": "Write the module's script",
+                  "state": "done",
+                  "finished": "2026-12-26T02:39:58Z"
+                },
+                {
+                  "id": "acceptance-dump",
+                  "name": "Commit the empty API dump",
+                  "state": "done",
+                  "finished": "2026-12-26T02:40:07Z"
+                },
+                {
+                  "id": "acceptance-gating",
+                  "name": "Hold the script by gating tests",
+                  "state": "done",
+                  "finished": "2026-12-26T02:40:18Z"
+                }
+              ],
+              "started": "2026-12-26T02:39:47Z",
+              "finished": "2026-12-26T02:40:18Z",
+              "report": "The framework's latest release builds acceptance-tests, whose tests still take the framework from this source. Only detekt is switched off, and the module's empty API dump is in place. The build passes with all 7 tests of the module under check, one of them new."
+            },
+            {
+              "id": "prose",
+              "name": "The contributors' guide and the changelog",
+              "state": "done",
+              "rows": [],
+              "brief": "The guide says which modules the latest release builds and how its version moves.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "prose-contributing",
+                  "name": "Write the guide's section and correct its rows",
+                  "state": "done",
+                  "finished": "2026-12-26T02:40:32Z"
+                },
+                {
+                  "id": "prose-changelog",
+                  "name": "Write the changelog's entry",
+                  "state": "done",
+                  "finished": "2026-12-26T02:41:01Z"
+                }
+              ],
+              "started": "2026-12-26T02:40:18Z",
+              "finished": "2026-12-26T02:41:01Z",
+              "report": "The contributors' guide says which modules the latest release builds, how its version moves and which tools load once for the whole build, and the changelog has the entry of this change."
+            },
+            {
+              "id": "marks",
+              "name": "The marks on the older documents",
+              "state": "done",
+              "rows": [],
+              "brief": "The older documents say what the first release settled and where the release is named.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "marks-design",
+                  "name": "Mark the framework's design",
+                  "state": "done",
+                  "finished": "2026-12-26T02:41:18Z"
+                },
+                {
+                  "id": "marks-units",
+                  "name": "Mark the units' consequences",
+                  "state": "done",
+                  "finished": "2026-12-26T02:41:18Z"
+                },
+                {
+                  "id": "marks-roadmap",
+                  "name": "Mark the roadmap",
+                  "state": "done",
+                  "finished": "2026-12-26T02:41:18Z"
+                }
+              ],
+              "started": "2026-12-26T02:41:01Z",
+              "finished": "2026-12-26T02:41:20Z",
+              "report": "Ten older documents carry 30 dated marks: what the release of 2026-12-24 settled, where the release is named, and which rows are closed. The roadmap's unit reads as landed. Every link of the marked documents resolves."
+            },
+            {
+              "id": "verification",
+              "name": "The verification",
+              "state": "done",
+              "rows": [],
+              "brief": "Both modules pass every test on the release, and no published file has changed.",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "verify-build",
+                  "name": "./gradlew build",
+                  "state": "done",
+                  "finished": "2026-12-26T02:41:46Z"
+                },
+                {
+                  "id": "verify-docs",
+                  "name": "The API reference",
+                  "state": "done",
+                  "finished": "2026-12-26T02:42:17Z"
+                },
+                {
+                  "id": "verify-nested",
+                  "name": "The nested-build sets of both modules",
+                  "state": "done",
+                  "finished": "2026-12-26T02:57:37Z"
+                },
+                {
+                  "id": "verify-published",
+                  "name": "The published files, compared",
+                  "state": "done",
+                  "finished": "2026-12-26T02:42:43Z"
+                },
+                {
+                  "id": "verify-fault",
+                  "name": "A named set without a test fails",
+                  "state": "done",
+                  "finished": "2026-12-26T02:44:21Z"
+                }
+              ],
+              "started": "2026-12-26T02:41:20Z",
+              "finished": "2026-12-26T02:57:48Z",
+              "report": "The build, the API reference and the nested-build sets of both modules pass: 304, 50 and 34 tests in test-harness, 7, 72 and 3 in acceptance-tests, none failed or skipped. The five published modules give the same 41 files as before. A named set without a test fails, as does each other fault put in on purpose.",
+              "result": "passed"
+            }
+          ]
+        }
+      ],
+      "qa": [
+        {
+          "since": "2026-12-26T02:58:51Z",
+          "ended": "2026-12-26T03:36:47Z",
+          "endedBy": "qa-pass",
+          "to": "remediation",
+          "event": {
+            "name": "qa-pass",
+            "at": "2026-12-26T02:58:51Z",
+            "note": "Quality Review 1: running"
+          },
+          "detail": "Quality Review 1 running.",
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-26",
+              "at": "2026-12-26T03:36:47Z",
+              "findings": {
+                "test": 6,
+                "code": 2
+              },
+              "severity": {
+                "minor": 4,
+                "other": 4
+              },
+              "route": "re-plan-then-remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "23-self-hosting/ca070e8d/tests/index.html"
+            }
+          ]
+        },
+        {
+          "since": "2026-12-26T04:01:27Z",
+          "ended": "2026-12-26T04:13:16Z",
+          "endedBy": "qa-pass",
+          "to": "remediation",
+          "event": {
+            "name": "qa-pass",
+            "at": "2026-12-26T04:01:27Z",
+            "note": "Quality Review 2: running"
+          },
+          "detail": "Quality Review 2 running.",
+          "qa": [
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-26",
+              "at": "2026-12-26T04:13:16Z",
+              "findings": {
+                "test": 0,
+                "code": 3
+              },
+              "severity": {
+                "minor": 3,
+                "other": 0
+              },
+              "route": "on-the-spot",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "23-self-hosting/949b5d33/tests/index.html"
+            }
+          ]
+        }
+      ],
+      "remediation": [
+        {
+          "since": "2026-12-26T03:36:47Z",
+          "ended": "2026-12-26T04:01:27Z",
+          "endedBy": "qa-pass",
+          "to": "qa",
+          "event": {
+            "name": "implementation-stage",
+            "at": "2026-12-26T04:01:27Z",
+            "note": "2 of 3 stages done; the next current"
+          },
+          "detail": "Every setting the two scripts now carry themselves is held by a gating test, and the guide says which releases are taken by hand. The build passes.",
+          "remediation": {
+            "pass": 1,
+            "route": "re-plan-then-remediation",
+            "steps": [
+              {
+                "id": "re-pass",
+                "name": "Plan re-pass for Quality Review 1's findings",
+                "state": "done",
+                "started": "2026-12-26T03:36:47Z",
+                "finished": "2026-12-26T04:00:00Z",
+                "report": "The plan says which releases Dependabot does not offer and what the new gating tests hold."
+              },
+              {
+                "id": "fixes",
+                "name": "Fixes for Quality Review 1's findings",
+                "state": "done",
+                "started": "2026-12-26T03:36:47Z",
+                "finished": "2026-12-26T04:01:27Z",
+                "report": "Every setting the two scripts now carry themselves is held by a gating test, and the guide says which releases are taken by hand. The build passes."
+              },
+              {
+                "id": "review",
+                "name": "Quality Review 2",
+                "state": "current",
+                "started": "2026-12-26T04:01:27Z"
+              }
+            ]
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-26",
+              "at": "2026-12-26T03:36:47Z",
+              "findings": {
+                "test": 6,
+                "code": 2
+              },
+              "severity": {
+                "minor": 4,
+                "other": 4
+              },
+              "route": "re-plan-then-remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "23-self-hosting/ca070e8d/tests/index.html"
+            }
+          ]
+        },
+        {
+          "since": "2026-12-26T04:13:16Z",
+          "ended": "2026-12-26T04:15:42Z",
+          "endedBy": "document",
+          "to": "document",
+          "event": {
+            "name": "implementation-stage",
+            "at": "2026-12-26T04:15:42Z",
+            "note": "1 of 1 stage done"
+          },
+          "detail": "The documents say exactly which steps Dependabot does not make, and the two older places have their marks. The tests pass.",
+          "remediation": {
+            "pass": 2,
+            "route": "on-the-spot",
+            "steps": [
+              {
+                "id": "fixes",
+                "name": "Fixes for Quality Review 2's findings",
+                "state": "done",
+                "started": "2026-12-26T04:13:16Z",
+                "finished": "2026-12-26T04:15:42Z",
+                "report": "The documents say exactly which steps Dependabot does not make, and the two older places have their marks. The tests pass."
+              }
+            ]
+          },
+          "qa": [
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-26",
+              "at": "2026-12-26T04:13:16Z",
+              "findings": {
+                "test": 0,
+                "code": 3
+              },
+              "severity": {
+                "minor": 3,
+                "other": 0
+              },
+              "route": "on-the-spot",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "23-self-hosting/949b5d33/tests/index.html"
+            }
+          ]
+        }
       ]
     },
     "next": null,
-    "qa": [],
+    "qa": [
+      {
+        "pass": 1,
+        "verdict": "changes-requested",
+        "date": "2026-12-26",
+        "at": "2026-12-26T03:36:47Z",
+        "findings": {
+          "test": 6,
+          "code": 2
+        },
+        "severity": {
+          "minor": 4,
+          "other": 4
+        },
+        "route": "re-plan-then-remediation",
+        "report": "build/reports/tests/index.html",
+        "reportCopy": "23-self-hosting/ca070e8d/tests/index.html"
+      },
+      {
+        "pass": 2,
+        "verdict": "changes-requested",
+        "date": "2026-12-26",
+        "at": "2026-12-26T04:13:16Z",
+        "findings": {
+          "test": 0,
+          "code": 3
+        },
+        "severity": {
+          "minor": 3,
+          "other": 0
+        },
+        "route": "on-the-spot",
+        "report": "build/reports/tests/index.html",
+        "reportCopy": "23-self-hosting/949b5d33/tests/index.html"
+      }
+    ],
     "qaMax": 3,
     "waitingOn": null,
     "resume": null,
@@ -156,7 +805,55 @@ window.dashboardLive&&window.dashboardLive("plan",
       "waitsOn": [],
       "blocks": []
     },
-    "landing": null
+    "landing": null,
+    "document": {
+      "tasks": [
+        {
+          "id": "documentation-review",
+          "name": "The comments read against the standard",
+          "state": "done",
+          "started": "2026-12-26T04:15:42Z",
+          "finished": "2026-12-26T04:28:49Z"
+        },
+        {
+          "id": "reconcile-documentation",
+          "name": "The comments corrected",
+          "state": "done",
+          "started": "2026-12-26T04:28:49Z",
+          "finished": "2026-12-26T04:47:49Z"
+        },
+        {
+          "id": "dokka-check",
+          "name": "The API reference made",
+          "state": "done",
+          "finished": "2026-12-26T04:47:49Z"
+        },
+        {
+          "id": "reconcile-plan",
+          "name": "The plan's documents brought to the build",
+          "state": "done",
+          "started": "2026-12-26T04:47:49Z",
+          "finished": "2026-12-26T05:06:06Z"
+        },
+        {
+          "id": "readme-changelog",
+          "name": "README and CHANGELOG",
+          "state": "done",
+          "finished": "2026-12-26T05:06:06Z"
+        },
+        {
+          "id": "state-boards",
+          "name": "The state boards",
+          "state": "current",
+          "started": "2026-12-26T05:06:06Z"
+        },
+        {
+          "id": "document-landing",
+          "name": "Document commit",
+          "state": "todo"
+        }
+      ]
+    }
   },
   "milestones": [
     {
@@ -172,6 +869,12 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-26",
       "ref": "plan.md",
       "note": "no architecture step: the options from plan.md §4 to §9 and the roadmap's findings on this build"
+    },
+    {
+      "column": "verdict",
+      "label": "Plan accepted",
+      "date": "2026-12-26",
+      "ref": "plan.md"
     }
   ],
   "trail": [
@@ -199,6 +902,112 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-26",
       "column": "verdict",
       "label": "Plan stage: report · write consequences: done — The consequences are recorded: no published file changes, the framework's latest release builds two of this repository's modules from now on, and six follow-ups are listed, first the conventions those two modules still switch off."
+    },
+    {
+      "date": "2026-12-26",
+      "column": "verdict",
+      "label": "Plan accepted",
+      "ref": "plan.md"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Branch `feat/issue-23-self-hosting` cut; implementation starts at release"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "release done; harness current: The test harness on the release"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "harness done; acceptance current: The acceptance tests on the release"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "acceptance done; prose current: The contributors' guide and the changelog"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "prose done; marks current: The marks on the older documents"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "marks done; verification current: The verification"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Implementation done (6 stages); Quality Review next"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Quality Review 1: running"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Quality Review 1: changes requested, 8 findings (4 minor, 4 other; 6 test, 2 code)"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Resolution: 2 stages current in parallel: Plan re-pass for Quality Review 1's findings | Fixes for Quality Review 1's findings"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Resolution: 1 stage done; Fixes for Quality Review 1's findings current"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Resolution: 2 stages done; Quality Review 2 current"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Quality Review 2: running"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Quality Review 2: changes requested, 3 findings (3 minor; 3 code)"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Correction of Quality Review 2: Fixes for Quality Review 2's findings current"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Correction of Quality Review 2: 1 stage done; every stage done"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: The documentation check current"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: The comments corrected current"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: The plan's documents brought to the build current"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: The state boards current"
     }
   ],
   "rows": [
@@ -271,6 +1080,51 @@ window.dashboardLive&&window.dashboardLive("plan",
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The settings import the framework's published catalog as `spartan`, and that one line names the release for every plugin of the framework this build applies.",
+            "ref": "plan.md#51-what-names-the-release",
+            "excerpt": {
+              "ref": "plan.md#51-what-names-the-release",
+              "heading": "5.1 What names the release",
+              "paragraph": "One line in the settings, `create(\"spartan\") { from(\"io.github.spartanlaboratories:build-catalog:1.0.0\") }`. The catalog's own entries carry the plugins' versions, so `spartan.plugins.build.jvm.library` needs none, and every plugin of the framework this build ever applies follows the one line. The name `spartan` is the one the README gives. · The catalog resolves from the repositories of `dependencyResolutionManagement`, which are Maven Central alone (`settings.gradle.kts:14`). The plugin resolves from `pluginManagement`'s (`:7`). Neither block changes. · One exact version. With a range or …",
+              "hash": "0ca395c369ba"
+            }
+          },
+          {
+            "text": "The version is one exact release, never a range or `+`.",
+            "ref": "plan.md#51-what-names-the-release",
+            "excerpt": {
+              "ref": "plan.md#51-what-names-the-release",
+              "heading": "5.1 What names the release",
+              "paragraph": "One line in the settings, `create(\"spartan\") { from(\"io.github.spartanlaboratories:build-catalog:1.0.0\") }`. The catalog's own entries carry the plugins' versions, so `spartan.plugins.build.jvm.library` needs none, and every plugin of the framework this build ever applies follows the one line. The name `spartan` is the one the README gives. · The catalog resolves from the repositories of `dependencyResolutionManagement`, which are Maven Central alone (`settings.gradle.kts:14`). The plugin resolves from `pluginManagement`'s (`:7`). Neither block changes. · One exact version. With a range or …",
+              "hash": "0ca395c369ba"
+            }
+          },
+          {
+            "text": "It is not the `version` of `gradle.properties`, and no test ties the two together or names `1.0.0`.",
+            "ref": "plan.md#51-what-names-the-release",
+            "excerpt": {
+              "ref": "plan.md#51-what-names-the-release",
+              "heading": "5.1 What names the release",
+              "paragraph": "One line in the settings, `create(\"spartan\") { from(\"io.github.spartanlaboratories:build-catalog:1.0.0\") }`. The catalog's own entries carry the plugins' versions, so `spartan.plugins.build.jvm.library` needs none, and every plugin of the framework this build ever applies follows the one line. The name `spartan` is the one the README gives. · The catalog resolves from the repositories of `dependencyResolutionManagement`, which are Maven Central alone (`settings.gradle.kts:14`). The plugin resolves from `pluginManagement`'s (`:7`). Neither block changes. · One exact version. With a range or …",
+              "hash": "0ca395c369ba"
+            }
+          },
+          {
+            "text": "`build-logic` takes nothing from a release and always builds without one.",
+            "ref": "plan.md#1-requirements",
+            "excerpt": {
+              "ref": "plan.md#1-requirements",
+              "heading": "1. Requirements",
+              "paragraph": "The framework's latest release, as Maven Central serves it, builds `test-harness` and `acceptance-tests` through its JVM library plugin. `build-logic` builds every other module. · The release is named once, at one exact version, by the import of the released catalog in the settings. The root script requests the plugin with `alias(...) apply false`, and the two modules apply it by alias, as the README tells a library to. · `build-logic` takes nothing from a release and always builds without one. · Each of the two modules switches off, in its own script, what its sources do not meet as they …",
+              "hash": "f50b56e1c56c"
+            }
+          }
+        ]
       }
     },
     {
@@ -310,6 +1164,41 @@ window.dashboardLive&&window.dashboardLive("plan",
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The root script requests the release's JVM library plugin with `apply false`.",
+            "ref": "plan.md#1-requirements",
+            "excerpt": {
+              "ref": "plan.md#1-requirements",
+              "heading": "1. Requirements",
+              "paragraph": "The framework's latest release, as Maven Central serves it, builds `test-harness` and `acceptance-tests` through its JVM library plugin. `build-logic` builds every other module. · The release is named once, at one exact version, by the import of the released catalog in the settings. The root script requests the plugin with `alias(...) apply false`, and the two modules apply it by alias, as the README tells a library to. · `build-logic` takes nothing from a release and always builds without one. · Each of the two modules switches off, in its own script, what its sources do not meet as they …",
+              "hash": "f50b56e1c56c"
+            }
+          },
+          {
+            "text": "It also names detekt and the binary-compatibility validator from this build's own catalog, with `apply false`, as it already names the Kotlin plugin.",
+            "ref": "plan.md#52-one-copy-of-each-carried-tool",
+            "excerpt": {
+              "ref": "plan.md#52-one-copy-of-each-carried-tool",
+              "heading": "5.2 One copy of each carried tool",
+              "paragraph": "Gradle gives each module a script class loader whose parent is the root script's. A class the parent has is taken from there. What the root's `plugins {}` block resolves therefore serves every module, and the copy a `build-logic` convention brings to a module is hidden behind it. Within the root's block the usual rule for one class path holds: of two versions the newer wins (`self-hosting-gradle-mechanics.md`, F4). · Today the root names the Kotlin plugin and Dokka, so detekt and the validator come from `build-logic`, at the versions of `gradle/libs.versions.toml`. With the release's plugin …",
+              "hash": "3752698c0e1e"
+            }
+          },
+          {
+            "text": "A tool moved in `gradle/libs.versions.toml` moves for every module at once, and a version below the release's does nothing.",
+            "ref": "plan.md#52-one-copy-of-each-carried-tool",
+            "excerpt": {
+              "ref": "plan.md#52-one-copy-of-each-carried-tool",
+              "heading": "5.2 One copy of each carried tool",
+              "paragraph": "Gradle gives each module a script class loader whose parent is the root script's. A class the parent has is taken from there. What the root's `plugins {}` block resolves therefore serves every module, and the copy a `build-logic` convention brings to a module is hidden behind it. Within the root's block the usual rule for one class path holds: of two versions the newer wins (`self-hosting-gradle-mechanics.md`, F4). · Today the root names the Kotlin plugin and Dokka, so detekt and the validator come from `build-logic`, at the versions of `gradle/libs.versions.toml`. With the release's plugin …",
+              "hash": "3752698c0e1e"
+            }
+          }
+        ]
       }
     },
     {
@@ -349,6 +1238,51 @@ window.dashboardLive&&window.dashboardLive("plan",
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The module applies the release's JVM library plugin by catalog alias first, and `buildframework.nested-build-tests` second.",
+            "ref": "plan.md#63-test-harnessbuildgradlekts",
+            "excerpt": {
+              "ref": "plan.md#63-test-harnessbuildgradlekts",
+              "heading": "6.3 `test-harness/build.gradle.kts`",
+              "paragraph": "From the top of the file to the end of the region \"test sets\" it becomes the following. The three regions after it, the files the samples copy, the files the gating tests read and the planted variables, stay as they are.",
+              "hash": "ef13dbb964f3"
+            }
+          },
+          {
+            "text": "The script switches off explicit API mode, the API check and detekt, each through the tool's own setting or task.",
+            "ref": "plan.md#54-what-the-sources-do-not-meet",
+            "excerpt": {
+              "ref": "plan.md#54-what-the-sources-do-not-meet",
+              "heading": "5.4 What the sources do not meet",
+              "paragraph": "`test-harness` switches off three conventions: explicit API mode (`kotlin { explicitApi = ExplicitApiMode.Disabled }`), the API check (`apiValidation { validationDisabled = true }`) and detekt (every `Detekt` task disabled). `acceptance-tests` switches off detekt alone. Each goes through the tool's own setting or task, in one region of the script that says why. The README names the first as the way to turn the mode off. · `acceptance-tests` keeps explicit API mode and the API check, which cost it nothing: it has no main source. `apiCheck` needs the empty dump `api/acceptance-tests.api`, …",
+              "hash": "da1dcd7eae13"
+            }
+          },
+          {
+            "text": "Java 17 and Kotlin API version 2.4 stay, set in `spartanBuild`.",
+            "ref": "plan.md#53-what-each-module-takes-and-from-where",
+            "excerpt": {
+              "ref": "plan.md#53-what-each-module-takes-and-from-where",
+              "heading": "5.3 What each module takes, and from where",
+              "paragraph": "The release's plugin is applied first and the convention second. The convention configures its three tasks by name, whichever plugin registers them (`buildframework.nested-build-tests.gradle.kts:6-9`). · The configurations of both modules were compared before and after: the class paths, their attributes, and each named set's filter, system properties, timeout, launcher and failure on no match are the same. The differences are those that section 7 names. · `java-library` adds a class-folder variant, so the modules that test with the harness compile against its class folder and no longer its …",
+              "hash": "4a1bcfc2005e"
+            }
+          },
+          {
+            "text": "Each setting the test harness has today is kept, or its change is named.",
+            "ref": "plan.md#7-the-harnesss-settings-carried-over",
+            "excerpt": {
+              "ref": "plan.md#7-the-harnesss-settings-carried-over",
+              "heading": "7. The harness's settings, carried over",
+              "paragraph": "Section 12 of the harness's plan lists what the module's script must carry over.",
+              "hash": "7fb99d287824"
+            }
+          }
+        ]
       }
     },
     {
@@ -388,6 +1322,51 @@ window.dashboardLive&&window.dashboardLive("plan",
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The module applies the release's JVM library plugin by catalog alias first, and `buildframework.nested-build-tests` second.",
+            "ref": "plan.md#64-acceptance-testsbuildgradlekts-and-its-api-dump",
+            "excerpt": {
+              "ref": "plan.md#64-acceptance-testsbuildgradlekts-and-its-api-dump",
+              "heading": "6.4 `acceptance-tests/build.gradle.kts` and its API dump",
+              "paragraph": "From the top of the file to the end of the region \"tests\" it becomes the following. The regions after it (the four publications, the README, the files the gating tests read) stay. New file `acceptance-tests/api/acceptance-tests.api`, empty: `./gradlew :acceptance-tests:apiDump` writes it.",
+              "hash": "f6969b0b696c"
+            }
+          },
+          {
+            "text": "The script switches off detekt alone.",
+            "ref": "plan.md#54-what-the-sources-do-not-meet",
+            "excerpt": {
+              "ref": "plan.md#54-what-the-sources-do-not-meet",
+              "heading": "5.4 What the sources do not meet",
+              "paragraph": "`test-harness` switches off three conventions: explicit API mode (`kotlin { explicitApi = ExplicitApiMode.Disabled }`), the API check (`apiValidation { validationDisabled = true }`) and detekt (every `Detekt` task disabled). `acceptance-tests` switches off detekt alone. Each goes through the tool's own setting or task, in one region of the script that says why. The README names the first as the way to turn the mode off. · `acceptance-tests` keeps explicit API mode and the API check, which cost it nothing: it has no main source. `apiCheck` needs the empty dump `api/acceptance-tests.api`, …",
+              "hash": "da1dcd7eae13"
+            }
+          },
+          {
+            "text": "Explicit API mode and the API check, which the release's plugin brings, are left on, so the empty dump `api/acceptance-tests.api` is committed.",
+            "ref": "plan.md#54-what-the-sources-do-not-meet",
+            "excerpt": {
+              "ref": "plan.md#54-what-the-sources-do-not-meet",
+              "heading": "5.4 What the sources do not meet",
+              "paragraph": "`test-harness` switches off three conventions: explicit API mode (`kotlin { explicitApi = ExplicitApiMode.Disabled }`), the API check (`apiValidation { validationDisabled = true }`) and detekt (every `Detekt` task disabled). `acceptance-tests` switches off detekt alone. Each goes through the tool's own setting or task, in one region of the script that says why. The README names the first as the way to turn the mode off. · `acceptance-tests` keeps explicit API mode and the API check, which cost it nothing: it has no main source. `apiCheck` needs the empty dump `api/acceptance-tests.api`, …",
+              "hash": "da1dcd7eae13"
+            }
+          },
+          {
+            "text": "The script leaves logback out of the run time, so the module's tests log through Gradle's own slf4j provider, as today.",
+            "ref": "plan.md#53-what-each-module-takes-and-from-where",
+            "excerpt": {
+              "ref": "plan.md#53-what-each-module-takes-and-from-where",
+              "heading": "5.3 What each module takes, and from where",
+              "paragraph": "The release's plugin is applied first and the convention second. The convention configures its three tasks by name, whichever plugin registers them (`buildframework.nested-build-tests.gradle.kts:6-9`). · The configurations of both modules were compared before and after: the class paths, their attributes, and each named set's filter, system properties, timeout, launcher and failure on no match are the same. The differences are those that section 7 names. · `java-library` adds a class-folder variant, so the modules that test with the harness compile against its class folder and no longer its …",
+              "hash": "4a1bcfc2005e"
+            }
+          }
+        ]
       }
     },
     {
@@ -434,6 +1413,41 @@ window.dashboardLive&&window.dashboardLive("plan",
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The value `testSets` in each script names the sets the module has.",
+            "ref": "plan.md#55-the-test-sets",
+            "excerpt": {
+              "ref": "plan.md#55-the-test-sets",
+              "heading": "5.5 The test sets",
+              "paragraph": "The value `testSets` in each script names the sets the module has. Two statements make it count: each named set's task fails when it selects no test, as a set declared through `buildframework.test-sets` does today; and `test` selects the named sets that start no nested build, so `check` stays free of them. `TestSet` and `selectedByTest` are `build-logic`'s own (`TestSet.kt:15`, `:58-59`), which the nested-build convention brings to the script. · A script that named none of the gating, component and deterministic sets would leave `test` without a filter, and `test` would run everything. Both …",
+              "hash": "49cd416f1034"
+            }
+          },
+          {
+            "text": "Each named set's task fails when it selects no test.",
+            "ref": "plan.md#55-the-test-sets",
+            "excerpt": {
+              "ref": "plan.md#55-the-test-sets",
+              "heading": "5.5 The test sets",
+              "paragraph": "The value `testSets` in each script names the sets the module has. Two statements make it count: each named set's task fails when it selects no test, as a set declared through `buildframework.test-sets` does today; and `test` selects the named sets that start no nested build, so `check` stays free of them. `TestSet` and `selectedByTest` are `build-logic`'s own (`TestSet.kt:15`, `:58-59`), which the nested-build convention brings to the script. · A script that named none of the gating, component and deterministic sets would leave `test` without a filter, and `test` would run everything. Both …",
+              "hash": "49cd416f1034"
+            }
+          },
+          {
+            "text": "`test` selects the named sets that start no nested build, so `check` stays free of nested builds.",
+            "ref": "plan.md#55-the-test-sets",
+            "excerpt": {
+              "ref": "plan.md#55-the-test-sets",
+              "heading": "5.5 The test sets",
+              "paragraph": "The value `testSets` in each script names the sets the module has. Two statements make it count: each named set's task fails when it selects no test, as a set declared through `buildframework.test-sets` does today; and `test` selects the named sets that start no nested build, so `check` stays free of them. `TestSet` and `selectedByTest` are `build-logic`'s own (`TestSet.kt:15`, `:58-59`), which the nested-build convention brings to the script. · A script that named none of the gating, component and deterministic sets would leave `test` without a filter, and `test` would run everything. Both …",
+              "hash": "49cd416f1034"
+            }
+          }
+        ]
       }
     },
     {
@@ -472,6 +1486,41 @@ window.dashboardLive&&window.dashboardLive("plan",
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "A new Dependabot file moves the version of the imported catalog and nothing else.",
+            "ref": "plan.md#1-requirements",
+            "excerpt": {
+              "ref": "plan.md#1-requirements",
+              "heading": "1. Requirements",
+              "paragraph": "The framework's latest release, as Maven Central serves it, builds `test-harness` and `acceptance-tests` through its JVM library plugin. `build-logic` builds every other module. · The release is named once, at one exact version, by the import of the released catalog in the settings. The root script requests the plugin with `alias(...) apply false`, and the two modules apply it by alias, as the README tells a library to. · `build-logic` takes nothing from a release and always builds without one. · Each of the two modules switches off, in its own script, what its sources do not meet as they …",
+              "hash": "f50b56e1c56c"
+            }
+          },
+          {
+            "text": "It looks once a week, since a few days' delay costs nothing.",
+            "ref": "plan.md#65-githubdependabotyml-new",
+            "excerpt": {
+              "ref": "plan.md#65-githubdependabotyml-new",
+              "heading": "6.5 `.github/dependabot.yml`, new",
+              "paragraph": "The interval is weekly because the framework releases at most a few times a month, and a few days' delay costs nothing. `allow` keeps the update to the one name, although Dependabot reads every catalog and script of the build. Dependabot's security updates are switched off for this repository, so nothing but this update opens a pull request. The prefix gives the commit the type its change has.",
+              "hash": "5707e6a83369"
+            }
+          },
+          {
+            "text": "Its commits take the type `build`.",
+            "ref": "plan.md#65-githubdependabotyml-new",
+            "excerpt": {
+              "ref": "plan.md#65-githubdependabotyml-new",
+              "heading": "6.5 `.github/dependabot.yml`, new",
+              "paragraph": "The interval is weekly because the framework releases at most a few times a month, and a few days' delay costs nothing. `allow` keeps the update to the one name, although Dependabot reads every catalog and script of the build. Dependabot's security updates are switched off for this repository, so nothing but this update opens a pull request. The prefix gives the commit the type its change has.",
+              "hash": "5707e6a83369"
+            }
+          }
+        ]
       }
     },
     {
@@ -511,6 +1560,61 @@ window.dashboardLive&&window.dashboardLive("plan",
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The changed tests hold the new scripts to what they held the old ones to, so no check is lost.",
+            "ref": "plan.md#91-the-tests",
+            "excerpt": {
+              "ref": "plan.md#91-the-tests",
+              "heading": "9.1 The tests",
+              "paragraph": "No check is lost: the changed tests hold the new scripts to what they held the old ones to.",
+              "hash": "2459acd3b0ee"
+            }
+          },
+          {
+            "text": "Four new tests in `build-logic` hold the settings to the catalog of one exact release, `build-logic` to nothing of a release, the root's `plugins` block line by line, and the Dependabot file whole.",
+            "ref": "plan.md#91-the-tests",
+            "excerpt": {
+              "ref": "plan.md#91-the-tests",
+              "heading": "9.1 The tests",
+              "paragraph": "No check is lost: the changed tests hold the new scripts to what they held the old ones to.",
+              "hash": "2459acd3b0ee"
+            }
+          },
+          {
+            "text": "A new test in each of the two modules holds that a named set fails without a test, and that `test` runs the named sets that start no nested build.",
+            "ref": "plan.md#91-the-tests",
+            "excerpt": {
+              "ref": "plan.md#91-the-tests",
+              "heading": "9.1 The tests",
+              "paragraph": "No check is lost: the changed tests hold the new scripts to what they held the old ones to.",
+              "hash": "2459acd3b0ee"
+            }
+          },
+          {
+            "text": "A new test in `test-harness` holds its script to the release's plugin, then the nested-build convention, and nothing that publishes.",
+            "ref": "plan.md#91-the-tests",
+            "excerpt": {
+              "ref": "plan.md#91-the-tests",
+              "heading": "9.1 The tests",
+              "paragraph": "No check is lost: the changed tests hold the new scripts to what they held the old ones to.",
+              "hash": "2459acd3b0ee"
+            }
+          },
+          {
+            "text": "No other set gets a test, since the change is build scripts and the two modules' own sets run on the release.",
+            "ref": "plan.md#91-the-tests",
+            "excerpt": {
+              "ref": "plan.md#91-the-tests",
+              "heading": "9.1 The tests",
+              "paragraph": "No check is lost: the changed tests hold the new scripts to what they held the old ones to.",
+              "hash": "2459acd3b0ee"
+            }
+          }
+        ]
       }
     },
     {
@@ -550,6 +1654,41 @@ window.dashboardLive&&window.dashboardLive("plan",
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`CONTRIBUTING.md` gains a section on the modules the latest release builds, and the places that said otherwise are corrected.",
+            "ref": "plan.md#81-what-moves",
+            "excerpt": {
+              "ref": "plan.md#81-what-moves",
+              "heading": "8.1 What moves",
+              "paragraph": "The older documents get the marks of 8.3. No API reference changes (level 2), and the README stays.",
+              "hash": "9ef3ed7e9670"
+            }
+          },
+          {
+            "text": "`CHANGELOG.md` takes an entry under a `Changed` group.",
+            "ref": "plan.md#610-contributingmd-and-changelogmd",
+            "excerpt": {
+              "ref": "plan.md#610-contributingmd-and-changelogmd",
+              "heading": "6.10 `CONTRIBUTING.md` and `CHANGELOG.md`",
+              "paragraph": "`CONTRIBUTING.md`:",
+              "hash": "b87df198ad4f"
+            }
+          },
+          {
+            "text": "The README stays as it is.",
+            "ref": "plan.md#611-what-does-not-change",
+            "excerpt": {
+              "ref": "plan.md#611-what-does-not-change",
+              "heading": "6.11 What does not change",
+              "paragraph": "Both catalog files, `gradle.properties` and the wrapper. · Every file under `build-logic/src/main`, and `build-logic`'s settings. · The four framework modules, `markers-core` and `markers-core-commoncheck`. · Every workflow and the mirror's init script. · The README, which describes the framework for a library and says nothing of who builds these two modules. · The project site.",
+              "hash": "142385ab4900"
+            }
+          }
+        ]
       }
     },
     {
@@ -589,6 +1728,41 @@ window.dashboardLive&&window.dashboardLive("plan",
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "Each place the plan lists gets its mark and no other edit, once the change is built.",
+            "ref": "plan.md#83-marks-on-the-older-documents",
+            "excerpt": {
+              "ref": "plan.md#83-marks-on-the-older-documents",
+              "heading": "8.3 Marks on the older documents",
+              "paragraph": "Each place below gets its mark and no other edit, once the change is built. `<date>` is the day the mark is written. A callout stands under the text it corrects, with that text's indentation, after a blank line under a paragraph and directly under a bullet. A row takes its text at the end of its last cell, after a full stop, which is added where the cell has none. Landed unit plans get no mark: their `consequences.md` holds the row.",
+              "hash": "cd68a925a723"
+            }
+          },
+          {
+            "text": "The marks on what the release settled rest on what Maven Central serves for `1.0.0`, read on 2026-12-26 (UTC).",
+            "ref": "plan.md#82-what-maven-central-serves-for-100",
+            "excerpt": {
+              "ref": "plan.md#82-what-maven-central-serves-for-100",
+              "heading": "8.2 What Maven Central serves for `1.0.0`",
+              "paragraph": "The evidence for the marks, read on 2026-12-26 (UTC) from `https://repo1.maven.org/maven2/io/github/spartanlaboratories/`:",
+              "hash": "c794dd9b282c"
+            }
+          },
+          {
+            "text": "The landed units' plans get no mark, since their `consequences.md` holds the row.",
+            "ref": "plan.md#83-marks-on-the-older-documents",
+            "excerpt": {
+              "ref": "plan.md#83-marks-on-the-older-documents",
+              "heading": "8.3 Marks on the older documents",
+              "paragraph": "Each place below gets its mark and no other edit, once the change is built. `<date>` is the day the mark is written. A callout stands under the text it corrects, with that text's indentation, after a blank line under a paragraph and directly under a bullet. A row takes its text at the end of its last cell, after a full stop, which is added where the cell has none. Landed unit plans get no mark: their `consequences.md` holds the row.",
+              "hash": "cd68a925a723"
+            }
+          }
+        ]
       }
     },
     {
@@ -628,6 +1802,41 @@ window.dashboardLive&&window.dashboardLive("plan",
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "leave",
+        "statements": [
+          {
+            "text": "CI's workflow needs no edit: its init script puts the mirror first in the repositories the catalog import resolves from.",
+            "ref": "plan.md#56-ci-the-release-workflow-and-the-pages-workflow",
+            "excerpt": {
+              "ref": "plan.md#56-ci-the-release-workflow-and-the-pages-workflow",
+              "heading": "5.6 CI, the release workflow and the Pages workflow",
+              "paragraph": "CI (`ci.yml`) needs no edit. Its init script puts the mirror before Maven Central in the settings' plugin and dependency repositories, and the catalog import resolves from the second. A build with an empty Gradle home and that script asked the mirror for the catalog, the plugin's marker and both plugin modules, and Maven Central for none of them. · The release workflow (`release.yml`) runs on a pull request only when it changes `gradle.properties` or `release.yml` itself, and by hand. This change touches neither, and Dependabot's touches `settings.gradle.kts` alone. A pull request that moves …",
+              "hash": "6ae9b9fa3773"
+            }
+          },
+          {
+            "text": "The release workflow stays as it is: the organization's workflow it calls takes the release from Maven Central, as it takes this build's other plugins.",
+            "ref": "plan.md#56-ci-the-release-workflow-and-the-pages-workflow",
+            "excerpt": {
+              "ref": "plan.md#56-ci-the-release-workflow-and-the-pages-workflow",
+              "heading": "5.6 CI, the release workflow and the Pages workflow",
+              "paragraph": "CI (`ci.yml`) needs no edit. Its init script puts the mirror before Maven Central in the settings' plugin and dependency repositories, and the catalog import resolves from the second. A build with an empty Gradle home and that script asked the mirror for the catalog, the plugin's marker and both plugin modules, and Maven Central for none of them. · The release workflow (`release.yml`) runs on a pull request only when it changes `gradle.properties` or `release.yml` itself, and by hand. This change touches neither, and Dependabot's touches `settings.gradle.kts` alone. A pull request that moves …",
+              "hash": "6ae9b9fa3773"
+            }
+          },
+          {
+            "text": "A mirror for the Pages workflow is left to #74.",
+            "ref": "plan.md#4-non-goals",
+            "excerpt": {
+              "ref": "plan.md#4-non-goals",
+              "heading": "4. Non-goals",
+              "paragraph": "Changing the sources of the two modules so that they meet explicit API mode, the API dump or detekt: the unit `test-modules-conventions` of the roadmap (section 10.3). · The release building any other module: the roadmap's units `self-publication` (5b, [#79][i79]) and `markers-on-a-release` (13a, [#80][i80]). · `build-logic` taking anything from a release, or a helper in it for the test-set lines of the two scripts (5.5). · A mirror for the Pages workflow ([#74][i74]), which resolves the release from Maven Central as it resolves the build's other plugins. · Dependabot for any other …",
+              "hash": "15b1dc66d53a"
+            }
+          }
+        ]
       }
     },
     {
@@ -666,6 +1875,31 @@ window.dashboardLive&&window.dashboardLive("plan",
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "leave",
+        "statements": [
+          {
+            "text": "The sources of the two modules are not changed to meet explicit API mode, the API dump or detekt: that is the roadmap's unit `test-modules-conventions`.",
+            "ref": "plan.md#4-non-goals",
+            "excerpt": {
+              "ref": "plan.md#4-non-goals",
+              "heading": "4. Non-goals",
+              "paragraph": "Changing the sources of the two modules so that they meet explicit API mode, the API dump or detekt: the unit `test-modules-conventions` of the roadmap (section 10.3). · The release building any other module: the roadmap's units `self-publication` (5b, [#79][i79]) and `markers-on-a-release` (13a, [#80][i80]). · `build-logic` taking anything from a release, or a helper in it for the test-set lines of the two scripts (5.5). · A mirror for the Pages workflow ([#74][i74]), which resolves the release from Maven Central as it resolves the build's other plugins. · Dependabot for any other …",
+              "hash": "15b1dc66d53a"
+            }
+          },
+          {
+            "text": "Each module switches off, in its own script, what its sources do not meet as they are.",
+            "ref": "plan.md#1-requirements",
+            "excerpt": {
+              "ref": "plan.md#1-requirements",
+              "heading": "1. Requirements",
+              "paragraph": "The framework's latest release, as Maven Central serves it, builds `test-harness` and `acceptance-tests` through its JVM library plugin. `build-logic` builds every other module. · The release is named once, at one exact version, by the import of the released catalog in the settings. The root script requests the plugin with `alias(...) apply false`, and the two modules apply it by alias, as the README tells a library to. · `build-logic` takes nothing from a release and always builds without one. · Each of the two modules switches off, in its own script, what its sources do not meet as they …",
+              "hash": "f50b56e1c56c"
+            }
+          }
+        ]
       }
     },
     {
@@ -712,6 +1946,31 @@ window.dashboardLive&&window.dashboardLive("plan",
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "leave",
+        "statements": [
+          {
+            "text": "The release builds no other module here: that is the work of the roadmap's units `self-publication` (#79) and `markers-on-a-release` (#80).",
+            "ref": "plan.md#4-non-goals",
+            "excerpt": {
+              "ref": "plan.md#4-non-goals",
+              "heading": "4. Non-goals",
+              "paragraph": "Changing the sources of the two modules so that they meet explicit API mode, the API dump or detekt: the unit `test-modules-conventions` of the roadmap (section 10.3). · The release building any other module: the roadmap's units `self-publication` (5b, [#79][i79]) and `markers-on-a-release` (13a, [#80][i80]). · `build-logic` taking anything from a release, or a helper in it for the test-set lines of the two scripts (5.5). · A mirror for the Pages workflow ([#74][i74]), which resolves the release from Maven Central as it resolves the build's other plugins. · Dependabot for any other …",
+              "hash": "15b1dc66d53a"
+            }
+          },
+          {
+            "text": "`build-logic` builds every other module.",
+            "ref": "plan.md#1-requirements",
+            "excerpt": {
+              "ref": "plan.md#1-requirements",
+              "heading": "1. Requirements",
+              "paragraph": "The framework's latest release, as Maven Central serves it, builds `test-harness` and `acceptance-tests` through its JVM library plugin. `build-logic` builds every other module. · The release is named once, at one exact version, by the import of the released catalog in the settings. The root script requests the plugin with `alias(...) apply false`, and the two modules apply it by alias, as the README tells a library to. · `build-logic` takes nothing from a release and always builds without one. · Each of the two modules switches off, in its own script, what its sources do not meet as they …",
+              "hash": "f50b56e1c56c"
+            }
+          }
+        ]
       }
     }
   ],
@@ -809,7 +2068,1321 @@ window.dashboardLive&&window.dashboardLive("plan",
     "source": "consequences.md §1 to §4, §8; plan.md §5.6",
     "link": "consequences.md"
   },
-  "tests": null,
+  "tests": {
+    "updated": "2026-12-26T04:01:27Z",
+    "added": [
+      {
+        "class": "com.spartanlabs.testing.gating.harness.HarnessModuleGatingTest",
+        "module": "test-harness",
+        "testSet": "gating",
+        "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/HarnessModuleGatingTest.kt",
+        "tests": 3,
+        "stage": "harness",
+        "result": {
+          "state": "passed",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        },
+        "rows": [
+          "test-harness-script",
+          "gating-tests"
+        ]
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.build.acceptance.LoggingProviderGatingTest",
+        "module": "acceptance-tests",
+        "testSet": "gating",
+        "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/LoggingProviderGatingTest.kt",
+        "tests": 2,
+        "rows": [
+          "acceptance-tests-script",
+          "gating-tests"
+        ],
+        "stage": "Quality Review 1 fixes"
+      }
+    ],
+    "amended": [
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.RootBuildFilesGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+        "tests": 26,
+        "stage": "release",
+        "result": {
+          "state": "passed",
+          "passed": 25,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        },
+        "rows": [
+          "release-name",
+          "carried-tools",
+          "dependabot",
+          "gating-tests"
+        ]
+      },
+      {
+        "class": "ConventionsApplyGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/ConventionsApplyGatingTest.kt",
+        "tests": 5,
+        "stage": "release",
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.harness.TestSetsGatingTest",
+        "module": "test-harness",
+        "testSet": "gating",
+        "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/TestSetsGatingTest.kt",
+        "tests": 2,
+        "stage": "harness",
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        },
+        "rows": [
+          "test-sets",
+          "gating-tests"
+        ]
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.build.acceptance.TestSetsGatingTest",
+        "module": "acceptance-tests",
+        "testSet": "gating",
+        "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/TestSetsGatingTest.kt",
+        "tests": 2,
+        "stage": "acceptance",
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        },
+        "rows": [
+          "test-sets",
+          "gating-tests"
+        ]
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.build.acceptance.AcceptanceModuleGatingTest",
+        "module": "acceptance-tests",
+        "testSet": "gating",
+        "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/AcceptanceModuleGatingTest.kt",
+        "tests": 7,
+        "stage": "acceptance",
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        },
+        "rows": [
+          "acceptance-tests-script",
+          "gating-tests"
+        ]
+      }
+    ],
+    "relevant": [
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.CommonCheckConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 8,
+        "result": {
+          "state": "passed",
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.GenerateBuildVersionsComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 1,
+        "result": {
+          "state": "passed",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.KotlinJvmConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 4,
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.MarkersLineConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 4,
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.MultiplatformLibraryConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 10,
+        "result": {
+          "state": "passed",
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.MultiplatformPublicationComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 13,
+        "result": {
+          "state": "passed",
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.NestedBuildTestsConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 5,
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.PluginModuleConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 11,
+        "result": {
+          "state": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.PublicationConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 28,
+        "result": {
+          "state": "passed",
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.TestEnvironmentComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 2,
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.TestSetsConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 15,
+        "result": {
+          "state": "passed",
+          "passed": 15,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.TestSetsMultiplatformConventionComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 9,
+        "result": {
+          "state": "passed",
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.VerifySharedSourcesComponentTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "tests": 4,
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.buildlogic.CatalogNotationsDeterministicTest",
+        "module": "build-logic",
+        "testSet": "deterministic",
+        "tests": 3,
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.buildlogic.ProjectSitePagesDeterministicTest",
+        "module": "build-logic",
+        "testSet": "deterministic",
+        "tests": 7,
+        "result": {
+          "state": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.buildlogic.SigningDecisionDeterministicTest",
+        "module": "build-logic",
+        "testSet": "deterministic",
+        "tests": 6,
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.buildlogic.TestSetDeterministicTest",
+        "module": "build-logic",
+        "testSet": "deterministic",
+        "tests": 6,
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.buildlogic.TestSetSelectionDeterministicTest",
+        "module": "build-logic",
+        "testSet": "deterministic",
+        "tests": 4,
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.BrandingGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "tests": 6,
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.CatalogsGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "tests": 8,
+        "result": {
+          "state": "passed",
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.ConventionIdsGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "tests": 5,
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.PagesWorkflowGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "tests": 9,
+        "result": {
+          "state": "passed",
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.ProjectSiteGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "tests": 11,
+        "result": {
+          "state": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.ReleaseDocumentsGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "tests": 3,
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.TestEnvironmentGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "tests": 2,
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.buildlogic.WorkflowsGatingTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "tests": 16,
+        "result": {
+          "state": "passed",
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.build.FileRepositoryComponentTest",
+        "module": "test-harness",
+        "testSet": "component",
+        "tests": 3,
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.build.JarClassesComponentTest",
+        "module": "test-harness",
+        "testSet": "component",
+        "tests": 17,
+        "result": {
+          "state": "passed",
+          "passed": 17,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.build.ModuleMetadataComponentTest",
+        "module": "test-harness",
+        "testSet": "component",
+        "tests": 23,
+        "result": {
+          "state": "passed",
+          "passed": 23,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.build.NestedBuildComponentTest",
+        "module": "test-harness",
+        "testSet": "component",
+        "tests": 9,
+        "result": {
+          "state": "passed",
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.build.PomFileComponentTest",
+        "module": "test-harness",
+        "testSet": "component",
+        "tests": 12,
+        "result": {
+          "state": "passed",
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.build.ProjectWorkspaceComponentTest",
+        "module": "test-harness",
+        "testSet": "component",
+        "tests": 22,
+        "result": {
+          "state": "passed",
+          "passed": 22,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.build.PublishedFilesComponentTest",
+        "module": "test-harness",
+        "testSet": "component",
+        "tests": 2,
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.build.RepositoryFilesComponentTest",
+        "module": "test-harness",
+        "testSet": "component",
+        "tests": 6,
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.build.ResolutionReportComponentTest",
+        "module": "test-harness",
+        "testSet": "component",
+        "tests": 10,
+        "result": {
+          "state": "passed",
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.build.TestReportsComponentTest",
+        "module": "test-harness",
+        "testSet": "component",
+        "tests": 11,
+        "result": {
+          "state": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.build.ThrowawayPgpKeyComponentTest",
+        "module": "test-harness",
+        "testSet": "component",
+        "tests": 9,
+        "result": {
+          "state": "passed",
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.buildlogic.BuildLogicSourceComponentTest",
+        "module": "test-harness",
+        "testSet": "component",
+        "tests": 6,
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.harness.HarnessLogsComponentTest",
+        "module": "test-harness",
+        "testSet": "component",
+        "tests": 6,
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.component.harness.LogbackProviderSessionListenerComponentTest",
+        "module": "test-harness",
+        "testSet": "component",
+        "tests": 6,
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.build.BuildOutputDeterministicTest",
+        "module": "test-harness",
+        "testSet": "deterministic",
+        "tests": 3,
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.build.CatalogTomlDeterministicTest",
+        "module": "test-harness",
+        "testSet": "deterministic",
+        "tests": 22,
+        "result": {
+          "state": "passed",
+          "passed": 22,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.build.FileRepositoryDeterministicTest",
+        "module": "test-harness",
+        "testSet": "deterministic",
+        "tests": 5,
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.build.KotlinSnippetDeterministicTest",
+        "module": "test-harness",
+        "testSet": "deterministic",
+        "tests": 15,
+        "result": {
+          "state": "passed",
+          "passed": 15,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.build.KotlinTextDeterministicTest",
+        "module": "test-harness",
+        "testSet": "deterministic",
+        "tests": 8,
+        "result": {
+          "state": "passed",
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.build.ModuleMetadataDeterministicTest",
+        "module": "test-harness",
+        "testSet": "deterministic",
+        "tests": 4,
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.build.NestedBuildDeterministicTest",
+        "module": "test-harness",
+        "testSet": "deterministic",
+        "tests": 3,
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.build.PluginSourceDeterministicTest",
+        "module": "test-harness",
+        "testSet": "deterministic",
+        "tests": 15,
+        "result": {
+          "state": "passed",
+          "passed": 15,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.build.PomFileDeterministicTest",
+        "module": "test-harness",
+        "testSet": "deterministic",
+        "tests": 1,
+        "result": {
+          "state": "passed",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.build.PublishedFilesDeterministicTest",
+        "module": "test-harness",
+        "testSet": "deterministic",
+        "tests": 2,
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.build.ResolutionReportDeterministicTest",
+        "module": "test-harness",
+        "testSet": "deterministic",
+        "tests": 5,
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.build.SampleProjectDeterministicTest",
+        "module": "test-harness",
+        "testSet": "deterministic",
+        "tests": 45,
+        "result": {
+          "state": "passed",
+          "passed": 45,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.build.ThrowawayPgpKeyDeterministicTest",
+        "module": "test-harness",
+        "testSet": "deterministic",
+        "tests": 2,
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.deterministic.buildlogic.ConventionSamplesDeterministicTest",
+        "module": "test-harness",
+        "testSet": "deterministic",
+        "tests": 8,
+        "result": {
+          "state": "passed",
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.build.BuildSupportGatingTest",
+        "module": "test-harness",
+        "testSet": "gating",
+        "tests": 18,
+        "result": {
+          "state": "passed",
+          "passed": 18,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.gating.harness.LogbackProviderSessionListenerGatingTest",
+        "module": "test-harness",
+        "testSet": "gating",
+        "tests": 3,
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.integration.build.NestedBuildSmokeIntegrationTest",
+        "module": "test-harness",
+        "testSet": "integration",
+        "tests": 19,
+        "result": {
+          "state": "passed",
+          "passed": 19,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.integration.buildlogic.CommonCheckConventionsIntegrationTest",
+        "module": "test-harness",
+        "testSet": "integration",
+        "tests": 3,
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.integration.buildlogic.KotlinModuleConventionsIntegrationTest",
+        "module": "test-harness",
+        "testSet": "integration",
+        "tests": 5,
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.integration.buildlogic.MultiModulePublicationSigningIntegrationTest",
+        "module": "test-harness",
+        "testSet": "integration",
+        "tests": 3,
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.integration.buildlogic.MultiplatformLibraryConventionsIntegrationTest",
+        "module": "test-harness",
+        "testSet": "integration",
+        "tests": 9,
+        "result": {
+          "state": "passed",
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.integration.buildlogic.PluginModuleConventionsIntegrationTest",
+        "module": "test-harness",
+        "testSet": "integration",
+        "tests": 11,
+        "result": {
+          "state": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.nonfunctional.build.NestedBuildNonFunctionalTest",
+        "module": "test-harness",
+        "testSet": "nonfunctional",
+        "tests": 6,
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.nonfunctional.build.PluginSourceNonFunctionalTest",
+        "module": "test-harness",
+        "testSet": "nonfunctional",
+        "tests": 2,
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.nonfunctional.build.PomFileNonFunctionalTest",
+        "module": "test-harness",
+        "testSet": "nonfunctional",
+        "tests": 1,
+        "result": {
+          "state": "passed",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.nonfunctional.build.ProjectWorkspaceNonFunctionalTest",
+        "module": "test-harness",
+        "testSet": "nonfunctional",
+        "tests": 1,
+        "result": {
+          "state": "passed",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.nonfunctional.build.ResolutionReportNonFunctionalTest",
+        "module": "test-harness",
+        "testSet": "nonfunctional",
+        "tests": 4,
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.nonfunctional.build.SampleProjectNonFunctionalTest",
+        "module": "test-harness",
+        "testSet": "nonfunctional",
+        "tests": 4,
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.nonfunctional.build.TestReportsNonFunctionalTest",
+        "module": "test-harness",
+        "testSet": "nonfunctional",
+        "tests": 2,
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.nonfunctional.build.ThrowawayPgpKeyNonFunctionalTest",
+        "module": "test-harness",
+        "testSet": "nonfunctional",
+        "tests": 3,
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.nonfunctional.buildlogic.ConfigurationCacheNonFunctionalTest",
+        "module": "test-harness",
+        "testSet": "nonfunctional",
+        "tests": 6,
+        "result": {
+          "state": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.nonfunctional.buildlogic.IsolatedProjectsNonFunctionalTest",
+        "module": "test-harness",
+        "testSet": "nonfunctional",
+        "tests": 5,
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.e2e.build.acceptance.BasePluginEndToEndTest",
+        "module": "acceptance-tests",
+        "testSet": "e2e",
+        "tests": 3,
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.e2e.build.acceptance.FrameworkVersionsEndToEndTest",
+        "module": "acceptance-tests",
+        "testSet": "e2e",
+        "tests": 1,
+        "result": {
+          "state": "passed",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.e2e.build.acceptance.JvmLibraryConventionEndToEndTest",
+        "module": "acceptance-tests",
+        "testSet": "e2e",
+        "tests": 1,
+        "result": {
+          "state": "passed",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.e2e.build.acceptance.LibraryConventionEndToEndTest",
+        "module": "acceptance-tests",
+        "testSet": "e2e",
+        "tests": 2,
+        "result": {
+          "state": "passed",
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.e2e.build.acceptance.LibraryConventionsEndToEndTest",
+        "module": "acceptance-tests",
+        "testSet": "e2e",
+        "tests": 13,
+        "result": {
+          "state": "passed",
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.e2e.build.acceptance.LibraryReleaseEndToEndTest",
+        "module": "acceptance-tests",
+        "testSet": "e2e",
+        "tests": 7,
+        "result": {
+          "state": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.e2e.build.acceptance.MarkerArtifactsEndToEndTest",
+        "module": "acceptance-tests",
+        "testSet": "e2e",
+        "tests": 4,
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.e2e.build.acceptance.PluginModuleFilesEndToEndTest",
+        "module": "acceptance-tests",
+        "testSet": "e2e",
+        "tests": 14,
+        "result": {
+          "state": "passed",
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.e2e.build.acceptance.PublishedCatalogEndToEndTest",
+        "module": "acceptance-tests",
+        "testSet": "e2e",
+        "tests": 5,
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.e2e.build.acceptance.ReadmeSnippetsEndToEndTest",
+        "module": "acceptance-tests",
+        "testSet": "e2e",
+        "tests": 9,
+        "result": {
+          "state": "passed",
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.e2e.build.acceptance.RootScriptsEndToEndTest",
+        "module": "acceptance-tests",
+        "testSet": "e2e",
+        "tests": 13,
+        "result": {
+          "state": "passed",
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      },
+      {
+        "class": "com.spartanlabs.testing.nonfunctional.build.acceptance.ConfigurationCacheAndIsolatedProjectsNonFunctionalTest",
+        "module": "acceptance-tests",
+        "testSet": "nonfunctional",
+        "tests": 3,
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "2026-12-26T03:36:47Z"
+        }
+      }
+    ]
+  },
   "roadmap": null,
   "followUps": [
     {

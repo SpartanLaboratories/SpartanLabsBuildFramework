@@ -24,7 +24,8 @@ plugins {
 
 //region compilation
 spartanBuild {
-    // The harness is Java 17, the floor of a plugin module, and so are the variants the tests' class paths ask for.
+    // This module is Java 17, the floor of a plugin module, as are the harness it compiles against and the variants the
+    // tests' class paths ask for.
     javaFloor = RepositoryBuild.PLUGIN_MODULE_JAVA_FLOOR
     // The harness puts Gradle's own Kotlin standard library, 2.4.0, beside this module's on the test classpath, so the
     // tests compile at API version 2.4, where every standard-library call exists in both.
@@ -39,8 +40,8 @@ tasks.withType<Detekt>().configureEach { enabled = false }
 
 //region tests
 // The sets this module has. The framework's plugin registers a task for each of the organization's sets, lets one
-// without tests pass, and runs every set under `test`. A set named here fails when it selects no test, and `test`
-// selects those of them that start no nested build.
+// without tests pass, and leaves `test` to run them all. Here a named set fails when it selects no test, and `test` is
+// narrowed to the named sets that start no nested build.
 val testSets = setOf(TestSet.GATING, TestSet.E2E, TestSet.NONFUNCTIONAL)
 
 testSets.forEach { set -> tasks.named<Test>(set.taskName) { filter.isFailOnNoMatchingTests = true } }

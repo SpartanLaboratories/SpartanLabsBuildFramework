@@ -28,9 +28,12 @@
 3. `build-logic` takes nothing from a release and always builds without one.
 4. Each of the two modules switches off, in its own script, what its sources do not meet as they are. No source file of
    either module changes to meet it.
-5. Everything the two modules' tests check today is still checked, under the same tasks. Each setting the test harness
-   has today is kept, or its change is named ([section 7](#7-the-harnesss-settings-carried-over)).
-6. Dependabot moves the version of the imported catalog and nothing else.
+5. Everything the two modules' tests check today is still checked, under the same tasks. A setting of the two scripts
+   that could go wrong without a failure gets a test. Each setting the test harness has today is kept, or its change is
+   named ([section 7](#7-the-harnesss-settings-carried-over)).
+6. Dependabot may move the version of the imported catalog and nothing else. It offers a later release only where that
+   release and the version in the settings end in the same letter, or neither ends in one. The other moves are made by
+   hand, such as `1.0.0` to `1.0.0a`, and `1.0.0a` to `1.0.1` ([5.1](#51-what-names-the-release)).
 7. No published file changes and no version moves.
 8. CI, the release workflow and the Pages workflow run as before.
 9. The older documents say what the release of 2026-12-24 settled, with the evidence, and what stays open.
@@ -43,7 +46,7 @@
 | 2 | The root `plugins {}` block requests the JVM library plugin with `apply false`. | [6.2](#62-buildgradlekts) | `RootBuildFilesGatingTest` |
 | 3 | The two modules apply it by catalog alias. | [6.3](#63-test-harnessbuildgradlekts), [6.4](#64-acceptance-testsbuildgradlekts-and-its-api-dump) | `HarnessModuleGatingTest`, `AcceptanceModuleGatingTest`, and every set of both modules |
 | 4 | Each module switches off what its sources do not meet. | [6.3](#63-test-harnessbuildgradlekts), [6.4](#64-acceptance-testsbuildgradlekts-and-its-api-dump) | the modules' `check` |
-| 5 | A Dependabot file moves the version of the imported catalog and nothing else. | [6.5](#65-githubdependabotyml-new) | `RootBuildFilesGatingTest` |
+| 5 | A Dependabot file lets the version of the imported catalog move, and nothing else. The moves that Dependabot does not offer, `1.0.0` to `1.0.0a` and `1.0.0a` to `1.0.1` among them, are made by hand ([5.1](#51-what-names-the-release)). | [6.5](#65-githubdependabotyml-new) | `RootBuildFilesGatingTest` for the file. What Dependabot offers is read in its source, and no run here has shown it. |
 
 ## 2. Current state
 
@@ -105,7 +108,7 @@ The three source files stand in `test-harness/src/main/kotlin/com/spartanlabs/te
 | # | Assumption | If it is false |
 |---|---|---|
 | 1 | The hosted runners resolve the release through CI's mirror as a build here did ([5.6](#56-ci-the-release-workflow-and-the-pages-workflow)). | The mirror stands before Maven Central and does not replace it, so a file it lacks comes from Central. If neither answers, the required checks fail before the merge. |
-| 2 | Dependabot reads the version of a catalog that the settings import, and GitHub accepts its change to `settings.gradle.kts` (the roadmap's assumption A12; [findings](../65-roadmap-after-1-0-0/research/own-build-on-a-release.md#5-what-can-name-the-release), section 5: two such pull requests merged in other repositories on 2026-12-23 and 2026-12-24). It has not run in this repository. | The version moves by hand, in a change of its own. Nothing else rests on it. |
+| 2 | Dependabot reads the version of a catalog that the settings import, and GitHub accepts its change to `settings.gradle.kts` (the roadmap's assumption A12; [findings](../65-roadmap-after-1-0-0/research/own-build-on-a-release.md#5-what-can-name-the-release), section 5: two such pull requests merged in other repositories on 2026-12-23 and 2026-12-24). It has not run in this repository. | Every move is made by hand, in a change of its own, as those that Dependabot never offers are ([5.1](#51-what-names-the-release)). Nothing else rests on it. |
 | 3 | A later release runs on this build's Gradle and beside its own tools (the roadmap's assumption A11). | The change that would take it up fails its checks and is not made. |
 
 ## 4. Non-goals
@@ -158,6 +161,19 @@ flowchart LR
 - Not in `gradle/build.versions.toml`: GitHub refuses Dependabot's change to a catalog file that the settings declare
   ([findings](../65-roadmap-after-1-0-0/research/own-build-on-a-release.md#5-what-can-name-the-release), section 5). Not
   in `gradle/libs.versions.toml`: `build-catalog` publishes every entry of that file.
+- Dependabot offers a later release only where that release and the version in the settings end in the same letter, or
+  neither ends in one. A bug fix of the framework may add a letter (`README.md:166-167`), so the moves in the last
+  column are made by hand:
+
+  | The settings at | It offers | It does not offer |
+  |---|---|---|
+  | `1.0.0` | `1.0.1`, `1.1.0`, `2.0.0` | `1.0.0a`, `1.0.1a` |
+  | `1.0.0a` | `1.0.1a`, `1.1.0a` | `1.0.0b`, `1.0.1`, `1.1.0`, `2.0.0` |
+
+  This is read in Dependabot's source as of 2026-12-23, and no run here has shown it ([assumption 2](#3-assumptions)).
+  Dependabot drops each release whose [ending is not that of the current version][dependabot-ending]. Before that, while
+  the current version is no pre-release, it drops [every pre-release][dependabot-prerelease], and it takes
+  [an `a` or a `b`][dependabot-letters] for the mark of one.
 - A version that Maven Central does not serve fails the build at its start:
   `Could not resolve all artifacts for configuration 'incomingCatalogForSpartan0'` and
   `Could not find io.github.spartanlaboratories:build-catalog:9.9.9`, with the address it looked at.
@@ -212,6 +228,12 @@ flowchart LR
 - `java-library` adds a class-folder variant, so the modules that test with the harness compile against its class folder
   and no longer its jar. The classes are the same files, and the tests of every module still run on the jar.
 - `acceptance-tests` leaves logback out of its run time, so its tests log through Gradle's own slf4j provider, as today.
+- Four settings could go wrong in a script while the module's other tests in `check` still passed, so gating tests hold
+  them ([6.8](#68-test-harnesss-tests), [6.9](#69-acceptance-tests-tests)): Java 17, the Kotlin API version, the
+  standard library and, in `acceptance-tests`, the run time without logback. The first is read from the header of a
+  class file, and the last in the test JVM. The other two show in nothing that is built, so their tests read the script:
+  the class files of both modules are the same at API version 2.4 and 2.5, and the standard library also comes with
+  other libraries.
 
 ### 5.4 What the sources do not meet
 
@@ -237,6 +259,8 @@ flowchart LR
 - A script that named none of the gating, component and deterministic sets would leave `test` without a filter, and
   `test` would run everything. Both modules name the gating set.
 - Two gating tests per module read the script: the named sets are exactly the set folders, and the two statements stand.
+  The first also has the list of the module's sets, so a set that a module gains or loses changes the folder, the script
+  and that list.
 - A set the module does not have now has a task that passes without a test, so `./gradlew e2eTest` also runs
   `:test-harness:e2eTest`, which finds nothing.
 - `buildframework.test-sets` cannot stay beside the release's plugin: both register the same task names. A helper in
@@ -295,10 +319,11 @@ Every block is the full text of what changes. A `diff` block applies to the file
 +// included build-logic. This build's own plugins and dependencies resolve from Maven Central alone; build-logic's
 +// settings declare the repositories of its own build.
  
-@@ -15,4 +16,7 @@
+@@ -15,4 +16,8 @@
      // libs is gradle/libs.versions.toml, Gradle's default; buildLibs holds what only this repository's build needs.
 +    // spartan is the catalog of the framework's latest release. Its version names that release for every plugin of the
-+    // framework this build applies, and it stands here alone: .github/dependabot.yml moves it.
++    // framework this build applies, and it stands here alone: .github/dependabot.yml says which of its moves Dependabot
++    // makes and which are made by hand.
      versionCatalogs {
          create("buildLibs") { from(files("gradle/build.versions.toml")) }
 +        create("spartan") { from("io.github.spartanlaboratories:build-catalog:1.0.0") }
@@ -491,7 +516,9 @@ configurations.testRuntimeClasspath { exclude(group = "ch.qos.logback") }
 
 ```yaml
 # Dependabot moves one version: that of the framework's latest release, which the settings name in the catalog they
-# import and which builds test-harness and acceptance-tests. Every other version of this build moves by hand.
+# import and which builds test-harness and acceptance-tests. Every other version of this build moves by hand. A step
+# that adds, changes or drops a letter at the end of this one is made by hand too: Dependabot offers none from 1.0.0 to
+# 1.0.0a, or from 1.0.0a to 1.0.0b or 1.0.1.
 version: 2
 updates:
   - package-ecosystem: gradle
@@ -507,7 +534,8 @@ updates:
 The interval is weekly because the framework releases at most a few times a month, and a few days' delay costs nothing.
 `allow` keeps the update to the one name, although Dependabot reads every catalog and script of the build.
 Dependabot's security updates are switched off for this repository, so nothing but this update opens a pull request. The
-prefix gives the commit the type its change has.
+prefix gives the commit the type its change has. The comment says which moves are made by hand
+([5.1](#51-what-names-the-release)).
 
 ### 6.6 `build-logic/build.gradle.kts`
 
@@ -525,34 +553,37 @@ prefix gives the commit the type its change has.
          // The project site: its files, which the site's tests read and the assembly test copies, and the API dump of each
 ```
 
-The new line stands on its own: `WorkflowsGatingTest` looks for the init script's line as it is.
+The new line stands on its own: `WorkflowsGatingTest` looks for the init script's line as it is. A test of
+`RootBuildFilesGatingTest` looks for the new one ([6.7](#67-build-logics-tests)): without it, Gradle would take the
+tests as up to date after a change to the Dependabot file.
 
 ### 6.7 `build-logic`'s tests
 
-`RootBuildFilesGatingTest.kt`: four new tests, one shared helper in place of the lines the markers' check test had, and
+`RootBuildFilesGatingTest.kt`: five new tests, one shared helper in place of the lines the markers' check test had, and
 the class KDoc.
 
 ```diff
-@@ -34,10 +34,12 @@
-  * Portal and resolve from Maven Central alone, failing on a project repository; the root script's `check` runs
-  * build-logic's, its Dokka aggregate has each published module with an API reference, the repository's name, no module
+@@ -31,10 +31,13 @@
+  * Gradle's retries of a failing repository and how long a release waits for Maven Central, by a name the Maven publish
+  * plugin on the build's classpath knows; the wrapper names Gradle 9.7.1 with a checksum; the root settings include
+- * build-logic alone as a build and each module as a project, name the root project, never name the Gradle Plugin
+- * Portal and resolve from Maven Central alone, failing on a project repository; the root script's `check` runs
+- * build-logic's, its Dokka aggregate has each published module with an API reference, the repository's name, no module
 - * version, `failOnWarning`, the organization's theme and footer, and it has a task for each test set that starts nested
 - * builds, and its `integrationTest` and `nonfunctionalTest` depend on build-logic's; the root settings import
 - * `buildLibs`, and build-logic's both catalog files; the script of `markers-core-commoncheck` applies
-- * `buildframework.common-check`, which is all that compiles the markers for JavaScript; `.gitignore` keeps the `build`
-- * directories under `src/main` and `src/test`; `.gitattributes` keeps `gradlew` at LF, batch files at CRLF and the jar
-- * binary.
-+ * version, `failOnWarning`, the organization's theme and footer, and it has a task for each test set that starts
-+ * nested builds, and its `integrationTest` and `nonfunctionalTest` depend on build-logic's; the root settings import
-+ * `buildLibs` and, as `spartan`, the catalog of one release of the framework, and build-logic's settings both catalog
-+ * files; build-logic takes nothing from a release; the root script loads the release's JVM library plugin with detekt
-+ * and the validator of this build's own catalog and applies none of them; Dependabot moves the release's version and
-+ * nothing else; the script of `markers-core-commoncheck` applies `buildframework.common-check`, which is all that
-+ * compiles the markers for JavaScript; `.gitignore` keeps the `build` directories under `src/main` and `src/test`;
-+ * `.gitattributes` keeps `gradlew` at LF, batch files at CRLF and the jar binary.
-  */
- class RootBuildFilesGatingTest {
-@@ -50,4 +52,9 @@
++ * build-logic alone as a build and each module as a project, name the root project, never name the Gradle Plugin Portal
++ * and resolve from Maven Central alone, failing on a project repository; the root script's `check` runs build-logic's,
++ * its Dokka aggregate has each published module with an API reference, the repository's name, no module version,
++ * `failOnWarning`, the organization's theme and footer, and it has a task for each test set that starts nested builds,
++ * and its `integrationTest` and `nonfunctionalTest` depend on build-logic's; the root settings import `buildLibs` and,
++ * as `spartan`, the catalog of one release of the framework, and build-logic's settings both catalog files; build-logic
++ * takes nothing from a release; the root script loads the release's JVM library plugin with detekt and the validator of
++ * this build's own catalog and applies none of them; Dependabot may move the release's version and nothing else, and
++ * its file is an input of the tests that read it; the script of `markers-core-commoncheck` applies
+  * `buildframework.common-check`, which is all that compiles the markers for JavaScript; `.gitignore` keeps the `build`
+  * directories under `src/main` and `src/test`; `.gitattributes` keeps `gradlew` at LF, batch files at CRLF and the jar
+@@ -50,4 +53,9 @@
          Properties().apply { load(StringReader(readRepositoryFile(path))) }
  
 +    // The lines of a build script's plugins block, up to its closing brace, without the blank ones and the comments.
@@ -562,17 +593,18 @@ the class KDoc.
 +
      //region gradle.properties and the wrapper
      @JUnitTest
-@@ -171,4 +178,19 @@
+@@ -171,4 +179,20 @@
  
      @JUnitTest
 +    fun `the root settings import the catalog of one release of the framework as spartan`() {
 +        val settings = readRepositoryFile("settings.gradle.kts")
 +
 +        assertTrue(
-+            // The spartan catalog created from the framework's published one, at the start of its block, at the exact
-+            // version of a release: a range, a "+" or a -SNAPSHOT is no match.
++            // The spartan catalog created from the framework's published one, at the exact version of a release: a
++            // range, a "+" or a -SNAPSHOT is no match. The import is all its block holds, so a line that overrides an
++            // entry of the catalog is no match either.
 +            //language=RegExp
-+            Regex("""create\("spartan"\)\s*\{\s*from\("io\.github\.spartanlaboratories:build-catalog:\d+\.\d+\.\d+[a-z]?"\)""")
++            Regex("""create\("spartan"\)\s*\{\s*from\("io\.github\.spartanlaboratories:build-catalog:\d+\.\d+\.\d+[a-z]?"\)\s*\}""")
 +                .containsMatchIn(settings),
 +        )
 +        // The settings name nothing else of the framework, so no second version of it.
@@ -582,7 +614,7 @@ the class KDoc.
 +    @JUnitTest
      fun `build-logic's settings import libs and buildLibs from the two catalog files`() {
          val settings = readRepositoryFile("build-logic/settings.gradle.kts")
-@@ -186,8 +208,33 @@
+@@ -186,8 +210,33 @@
          )
      }
 +
@@ -616,7 +648,7 @@ the class KDoc.
 +    @JUnitTest
      fun `the root check depends on build-logic's check`() {
          assertTrue(
-@@ -265,10 +312,32 @@
+@@ -265,10 +314,43 @@
      @JUnitTest
      fun `markers-core-commoncheck applies buildframework common-check alone`() {
 -        val script = readRepositoryFile("markers-core-commoncheck/build.gradle.kts").lines().map(String::trim)
@@ -629,11 +661,10 @@ the class KDoc.
 +        )
 +    }
 +    //endregion
- 
--        assertEquals(listOf("""id("buildframework.common-check")"""), applied)
++
 +    //region Dependabot
 +    @JUnitTest
-+    fun `Dependabot moves the catalog the root settings import and nothing else`() {
++    fun `Dependabot may move the catalog the root settings import and nothing else`() {
 +        // The file whole, without its comments, so a second update or a second allowed name fails.
 +        assertEquals(
 +            //language=yaml
@@ -652,6 +683,18 @@ the class KDoc.
 +            readRepositoryFile(".github/dependabot.yml").trim().lines().filterNot { it.startsWith("#") }
 +                .joinToString("\n"),
 +        )
++    }
++
++    @JUnitTest
++    fun `a change to the Dependabot file reruns the tests that read it`() {
++        // The lines of the input list in readsRepositoryFiles(), from the function's head to the list's end. A line
++        // that is commented out does not equal the entry.
++        val inputs = readRepositoryFile("build-logic/build.gradle.kts")
++            .substringAfter("fun Test.readsRepositoryFiles() {", "").substringAfter("inputs.files(", "")
++            .substringBefore(").withPropertyName(\"repositoryFiles\")").lines().map { it.trim() }
+ 
+-        assertEquals(listOf("""id("buildframework.common-check")"""), applied)
++        assertTrue("\"../.github/dependabot.yml\"," in inputs, "$inputs")
      }
      //endregion
 ```
@@ -746,26 +789,37 @@ module of this repository has it any more.
  }
 ```
 
-`HarnessModuleGatingTest.kt`, new, beside it:
+`HarnessModuleGatingTest.kt`, new, beside it. Its three tests hold the script's two plugins and that nothing in it
+publishes; Java 17, by the header of one of the module's class files; and, by the script's own lines, the Kotlin API
+version and the standard library:
 
 ```kotlin
 package com.spartanlabs.testing.gating.harness
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.testing.support.build.ModuleMetadata
 import com.spartanlabs.testing.support.build.repositoryDirectory
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.nio.ByteBuffer
 //endregion
 
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Gating tests - the module's build script, read as text: it applies the JVM library plugin of the framework's latest
- * release by its alias, at no version of its own, then the nested-build convention, and nothing that publishes.
+ * Gating tests - the module's build. The script, read as text, applies the JVM library plugin of the framework's latest
+ * release by its alias, at no version of its own, then the nested-build convention, and nothing that publishes; it
+ * holds the module to Kotlin's API version 2.4 and declares the standard library. The module's own class files are Java
+ * 17's.
  */
 class HarnessModuleGatingTest {
 
@@ -779,8 +833,32 @@ class HarnessModuleGatingTest {
             listOf("alias(spartan.plugins.build.jvm.library)", """id("buildframework.nested-build-tests")"""),
             plugins.lines().map { it.trim() }.filter { it.isNotEmpty() },
         )
-        listOf("buildframework.publication", "build.publishing", "maven-publish")
+        listOf("buildframework.publication", "build.publishing", "maven-publish", "maven.publish")
             .forEach { assertFalse(it in script, it) }
+    }
+
+    @JUnitTest
+    fun `the module compiles for Java 17`() {
+        // A class file's header is eight bytes; the last two are its major version, big-endian.
+        val type = ModuleMetadata::class.java
+        val header = checkNotNull(type.getResourceAsStream("${type.simpleName}.class")).use { it.readNBytes(8) }
+
+        assertEquals(JAVA_17_MAJOR, ByteBuffer.wrap(header).getShort(6).toInt())
+    }
+
+    @JUnitTest
+    fun `the script holds the module to Kotlin's API version 2 4 and declares the standard library`() {
+        // Whole lines, so a statement that is commented out is no match. No class file records the API version, and the
+        // standard library also reaches the class path through the module's other libraries, so neither shows in what
+        // is built.
+        val lines = script.lines().map(String::trim)
+
+        listOf("""kotlinApiVersion = "2.4"""", """implementation(kotlin("stdlib"))""").forEach { assertTrue(it in lines, it) }
+    }
+
+    private companion object {
+        // The class-file major version of Java 17: the release number plus 44.
+        const val JAVA_17_MAJOR = 61
     }
 }
 ```
@@ -857,10 +935,21 @@ class HarnessModuleGatingTest {
  }
 ```
 
-`AcceptanceModuleGatingTest.kt`; its other four tests stay:
+`AcceptanceModuleGatingTest.kt`: the test of the plugins changes, two new tests hold what the harness's class holds of
+its module, and the other four tests stay:
 
 ```diff
-@@ -17,10 +17,10 @@
+@@ -8,4 +8,9 @@
+ //endregion
+ 
++//region 3. Utility / Catch-all
++// 3.1 Java Standard library
++import java.nio.ByteBuffer
++//endregion
++
+ //region 4. Programming Infrastructure and Support
+ // 4.3 Testing
+@@ -17,10 +22,12 @@
  
  /**
 - * Gating tests - the module's build script and its place in the build, read as text: the script applies the Kotlin/JVM,
@@ -869,15 +958,17 @@ class HarnessModuleGatingTest {
 - * first, by each task's path, the same four the tests' repositories serve, read each test repository as an input and
 - * receive the repository's root and the build's version as system properties; the end-to-end set reads the README as an
 - * input; and the root settings include the module.
-+ * Gating tests - the module's build script and its place in the build, read as text: the script applies the JVM library
-+ * plugin of the framework's latest release by its alias, at no version of its own, then the nested-build convention,
-+ * and nothing that publishes, so the module is never published; its end-to-end and nonfunctional sets publish the four
-+ * framework-line modules to their test repositories first, by each task's path, the same four the tests' repositories
-+ * serve, read each test repository as an input and receive the repository's root and the build's version as system
-+ * properties; the end-to-end set reads the README as an input; and the root settings include the module.
++ * Gating tests - the module's build script and its place in the build, read as text, and the module's class files,
++ * which are Java 17's: the script applies the JVM library plugin of the framework's latest release by its alias, at no
++ * version of its own, then the nested-build convention, and nothing that publishes, so the module is never published;
++ * it holds the module to Kotlin's API version 2.4 and declares the standard library; its end-to-end and nonfunctional
++ * sets publish the four framework-line modules to their test repositories first, by each task's path, the same four the
++ * tests' repositories serve, read each test repository as an input and receive the repository's root and the build's
++ * version as system properties; the end-to-end set reads the README as an input; and the root settings include the
++ * module.
   */
  class AcceptanceModuleGatingTest {
-@@ -30,14 +30,13 @@
+@@ -30,14 +37,31 @@
  
      @JUnitTest
 -    fun `the script applies the three conventions in order and no publication convention`() {
@@ -892,10 +983,86 @@ class HarnessModuleGatingTest {
          )
 -        assertFalse("buildframework.publication" in script)
 -        assertFalse("maven-publish" in script)
-+        listOf("buildframework.publication", "build.publishing", "maven-publish")
++        listOf("buildframework.publication", "build.publishing", "maven-publish", "maven.publish")
 +            .forEach { assertFalse(it in script, it) }
++    }
++
++    @JUnitTest
++    fun `the module compiles for Java 17`() {
++        // A class file's header is eight bytes; the last two are its major version, big-endian.
++        val type = AcceptanceModuleGatingTest::class.java
++        val header = checkNotNull(type.getResourceAsStream("${type.simpleName}.class")).use { it.readNBytes(8) }
++
++        assertEquals(JAVA_17_MAJOR, ByteBuffer.wrap(header).getShort(6).toInt())
++    }
++
++    @JUnitTest
++    fun `the script holds the module to Kotlin's API version 2 4 and declares the standard library`() {
++        // Whole lines, so a statement that is commented out is no match. No class file records the API version, and the
++        // standard library also reaches the class path through the harness, so neither shows in what is built.
++        val lines = script.lines().map(String::trim)
++
++        listOf("""kotlinApiVersion = "2.4"""", """implementation(kotlin("stdlib"))""").forEach { assertTrue(it in lines, it) }
      }
  
+@@ -88,3 +112,8 @@
+         assertTrue("""include("acceptance-tests")""" in settings)
+     }
++
++    private companion object {
++        // The class-file major version of Java 17: the release number plus 44.
++        const val JAVA_17_MAJOR = 61
++    }
+ }
+```
+
+`LoggingProviderGatingTest.kt`, new, beside it. Its two tests run in the module's test JVM: slf4j finds Gradle's own
+provider, which the harness brings, and no other, and is bound to it; and neither of logback's two artifacts is on the
+class path:
+
+```kotlin
+package com.spartanlabs.testing.gating.build.acceptance
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.util.ServiceLoader
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.1 Logging
+import org.slf4j.LoggerFactory
+import org.slf4j.spi.SLF4JServiceProvider
+// 4.3 Testing
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import org.junit.jupiter.api.Test as JUnitTest
+//endregion
+
+/**
+ * Gating tests - the logging provider in the module's test JVM: slf4j finds Gradle's own provider, which the harness
+ * brings, and no other, and is bound to it; and logback, which the framework's JVM library plugin adds to the tests'
+ * run time, is not on the class path.
+ */
+class LoggingProviderGatingTest {
+
+    @JUnitTest
+    fun `slf4j finds Gradle's provider alone and is bound to it`() {
+        val providers = ServiceLoader.load(SLF4JServiceProvider::class.java).map { it.javaClass.name }
+
+        assertEquals(listOf("org.gradle.internal.logging.slf4j.StaticLoggerProvider"), providers)
+        assertEquals(
+            "org.gradle.internal.logging.slf4j.OutputEventListenerBackedLoggerContext",
+            LoggerFactory.getILoggerFactory().javaClass.name,
+        )
+    }
+
+    @JUnitTest
+    fun `logback is not on the test run-time class path`() {
+        // One class of each of logback's two artifacts, logback-classic and logback-core.
+        listOf("ch/qos/logback/classic/LoggerContext.class", "ch/qos/logback/core/Context.class")
+            .forEach { assertNull(javaClass.classLoader.getResource(it), it) }
+    }
+}
 ```
 
 ### 6.10 `CONTRIBUTING.md` and `CHANGELOG.md`
@@ -933,7 +1100,7 @@ class HarnessModuleGatingTest {
 -A module declares its test sets in its script:
 +A module that applies `buildframework.test-sets` declares its test sets in its script:
  
-@@ -159,2 +162,29 @@
+@@ -159,2 +162,31 @@
  
 +## The modules the latest release builds
 +
@@ -948,6 +1115,8 @@ class HarnessModuleGatingTest {
 +  `.github/dependabot.yml` lets Dependabot move this version and no other. What the release newly reports or needs, such
 +  as a finding, a dump to write again or a setting, is added to that change by hand. A release that breaks this build
 +  fails the change's checks and is not taken up. One found faulty later is undone by setting the version back.
++- **A step that adds, changes or drops the letter** at the end of the version is made by hand: Dependabot offers none
++  from `1.0.0` to `1.0.0a`, or from `1.0.0a` to `1.0.0b` or `1.0.1`.
 +- **A change to a plugin module reaches the two modules with the release that holds it**, and not before.
 +- **Each tool that plugin brings loads once for the whole build.** Gradle loads the copy the root script's `plugins { }`
 +  block asks for, gives it to every module and hides the one `build-logic` brings. So the root script also names each of
@@ -959,24 +1128,24 @@ class HarnessModuleGatingTest {
 +  and it is committed because `apiCheck` fails without it.
 +- **Their test sets** are named in the script's `testSets`. The plugin registers a task for every set, lets one without
 +  tests pass, and runs all of them under `test`. The two statements below that value make a named set fail when it
-+  selects no test, and keep the sets that start nested builds out of `test`. A set that a module gains or loses changes
-+  that value, and `TestSetsGatingTest` fails until it does.
++  selects no test, and keep the sets that start nested builds out of `test`. A module that gains or loses a set changes
++  that value and the list in its `TestSetsGatingTest`, which fails until both match the set folders.
 +
  ## A plugin module
-@@ -228,3 +258,4 @@
+@@ -228,3 +260,4 @@
  
 -`test-harness` is the repository's TestKit harness. It is never published, and its package is
 +`test-harness` is the repository's TestKit harness. It is never published, the framework's latest release builds it
 +([The modules the latest release builds](#the-modules-the-latest-release-builds)), and its package is
  `com.spartanlabs.testing.support.build`.
-@@ -257,3 +288,5 @@
+@@ -257,3 +290,5 @@
    slf4j binds, before any test runs. Set on a `Test` task, the property also reaches the copies of slf4j in Gradle's
 -  test worker and in the Tooling API, which cannot load logback and print an error, and every nested build.
 +  test worker and in the Tooling API, which cannot load logback and print an error, and every nested build. A module on
 +  the framework's JVM library plugin has logback at run time already: it names it in the same way, or leaves it out of
 +  `testRuntimeClasspath`, as `acceptance-tests` does.
  - The harness is compiled for Java 17, the level of a plugin module, so that a plugin module's tests can depend on it: a
-@@ -269,6 +302,6 @@
+@@ -269,6 +304,6 @@
  
 -`acceptance-tests` holds the framework's acceptance tests. It applies `buildframework.kotlin-jvm`,
 -`buildframework.test-sets` and `buildframework.nested-build-tests`, declares the sets `gating`, `e2e` and
@@ -987,20 +1156,20 @@ class HarnessModuleGatingTest {
 +from the source beside it. It has the sets `gating`, `e2e` and `nonfunctional`, and is never published: it applies no
 +publication convention, is not in the API reference and reads no signing key.
  
-@@ -294,3 +327,5 @@
+@@ -294,3 +329,5 @@
  needs and is never published: the test harness's libraries, the versionless JUnit entries and the markers' standard
 -library, `markers-kotlin`, which reaches a consumer only as the dependency of the markers' POM and module metadata.
 +library, `markers-kotlin`, which reaches a consumer only as the dependency of the markers' POM and module metadata. The
 +third catalog, `spartan`, has no file here: it is the published catalog of the framework's latest release, which the
 +root settings import ([The modules the latest release builds](#the-modules-the-latest-release-builds)).
  
-@@ -326,3 +361,4 @@
+@@ -326,3 +363,4 @@
    section, `## [<version>] - <date>`, change with the entry in `gradle.properties`. `ReleaseDocumentsGatingTest` fails
 -  until they agree.
 +  until they agree. The version in `settings.gradle.kts` is not one of them: it names a release that Maven Central
 +  serves ([The modules the latest release builds](#the-modules-the-latest-release-builds)).
  - `main` stays at the last version set; there is no `-SNAPSHOT` between releases. Publishing a module anywhere but to
-@@ -348 +384,3 @@
+@@ -348 +386,3 @@
    `gradle.properties`.
 +- **After a framework release**, this repository's own build moves to it in a change of its own
 +  ([The modules the latest release builds](#the-modules-the-latest-release-builds)).
@@ -1068,7 +1237,7 @@ The module's main classes and its test classes are the same, byte for byte, but 
 
 | Document | What changes | Level |
 |---|---|---|
-| KDoc and comments | The comments of the settings, the root script, the two module scripts, the Dependabot file and `build-logic/build.gradle.kts`; the KDoc of the new test class and of the changed ones | 1: the API contracts (KDoc) and the line comments |
+| KDoc and comments | The comments of the settings, the root script, the two module scripts, the Dependabot file and `build-logic/build.gradle.kts`; the KDoc of the two new test classes and of the changed ones | 1: the API contracts (KDoc) and the line comments |
 | `CONTRIBUTING.md` | The section on the modules the latest release builds, and the places that said otherwise | 3 |
 | `CHANGELOG.md` | The entry of this change | 3 |
 
@@ -1152,9 +1321,9 @@ the cell has none. Landed unit plans get no mark: their `consequences.md` holds 
 
   ```markdown
   > **Corrected <date> (#23 as built):** the settings name the latest release, by the version of the published catalog
-  > they import, and `.github/dependabot.yml` moves that version. The second catalog file names no release. The root
-  > `build.gradle.kts` also requests that release's JVM library plugin, detekt and the validator, with `apply false`. See
-  > [`../23-self-hosting/plan.md`](../23-self-hosting/plan.md#5-design), section 5.
+  > they import, and `.github/dependabot.yml` lets Dependabot move that version. The second catalog file names no release.
+  > The root `build.gradle.kts` also requests that release's JVM library plugin, detekt and the validator, with
+  > `apply false`. See [`../23-self-hosting/plan.md`](../23-self-hosting/plan.md#5-design), section 5.
   ```
 
 - Section 5, a callout under the paragraph "**After the first release.**" (`:327-336`):
@@ -1181,6 +1350,15 @@ the cell has none. Landed unit plans get no mark: their `consequences.md` holds 
   ```markdown
   > **Corrected <date> (#23 as built):** `test-harness` turns off explicit API mode, the binary-compatibility check
   > and detekt. `acceptance-tests` turns off detekt alone: it has no main source, and its empty dump is committed.
+  ```
+
+- Section 6.1, a callout under the paragraph "**Responsibility:**" (`:368`):
+
+  ```markdown
+  > **Corrected <date> (#23 as built):** the framework's latest release configures `test-harness` and
+  > `acceptance-tests` through its JVM library plugin. This part configures the other modules, still without the
+  > framework's plugins, and gives the two the nested-build convention. See
+  > [`../23-self-hosting/plan.md`](../23-self-hosting/plan.md#53-what-each-module-takes-and-from-where), section 5.3.
   ```
 
 - Section 6.1, a callout under the bullet on the root project (`:396-397`):
@@ -1286,7 +1464,7 @@ the cell has none. Landed unit plans get no mark: their `consequences.md` holds 
 - Section 7, the row "The publication confirmed" (`:200`):
 
   ```markdown
-  **Closed**: Maven Central serves the nine folders, with the 32 files of the plan's list and a signature for each ([`../../23-self-hosting/plan.md`](../../23-self-hosting/plan.md#82-what-maven-central-serves-for-100), section 8.2)
+  **Closed** by what Maven Central serves: the nine folders, with the 32 files of the plan's list and a signature for each. The deployment's state on the Central Portal was not read ([`../../23-self-hosting/plan.md`](../../23-self-hosting/plan.md#82-what-maven-central-serves-for-100), section 8.2)
   ```
 
 - Section 7, the row "The rows that only the release closes" (`:201`):
@@ -1338,7 +1516,10 @@ the cell has none. Landed unit plans get no mark: their `consequences.md` holds 
   > twice, and hides the copies `build-logic` brings. So the root script also names each tool that a released plugin
   > brings, from `gradle/libs.versions.toml`. The same goes for what this section says of a newer version of a carried
   > tool, under the table that follows. See
-  > [`../23-self-hosting/plan.md`](../23-self-hosting/plan.md#52-one-copy-of-each-carried-tool), section 5.2.
+  > [`../23-self-hosting/plan.md`](../23-self-hosting/plan.md#52-one-copy-of-each-carried-tool), section 5.2. And
+  > Dependabot makes no step that adds, changes or drops a letter at the end of the version, as from `1.0.0` to `1.0.0a`
+  > or from `1.0.0a` to `1.0.1`: those are made by hand
+  > ([section 5.1](../23-self-hosting/plan.md#51-what-names-the-release) there).
   ```
 
 - Section 10.1, row 2: `[#23][i23], amended` becomes `[#23][i23], landed`, as row 1 reads once its unit has landed.
@@ -1357,6 +1538,12 @@ the cell has none. Landed unit plans get no mark: their `consequences.md` holds 
 
   ```markdown
   Shown by [#23][i23]: detekt in both, and in `test-harness` explicit API mode and the API dump as well ([`../23-self-hosting/consequences.md`](../23-self-hosting/consequences.md#7-follow-ups-this-unit-leaves), section 7)
+  ```
+
+- Section 10, the row "A12" (`:218`):
+
+  ```markdown
+  **Since [#23][i23] (<date>):** open until Dependabot opens its first change here, which the first release may not bring: it makes no step that adds, changes or drops a letter at the end of the version ([`../23-self-hosting/consequences.md`](../23-self-hosting/consequences.md#9-the-plans-assumptions), section 9)
   ```
 
 These were checked and stay true, so they get no mark:
@@ -1381,13 +1568,18 @@ their own commits once the change is built, never by an edit of this change.
 
 | Set | Class and path | What it locks down |
 |---|---|---|
-| gating | `RootBuildFilesGatingTest` (four new tests), `build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/` | The settings import the catalog of one exact release as `spartan` and name nothing else of the framework; `build-logic` takes nothing from a release; the root's `plugins` block, line by line; the Dependabot file, whole. |
-| gating | `TestSetsGatingTest` (one changed, one new), `test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/` | The set folders are exactly the named sets; a named set fails without a test, and `test` runs the named sets that start no nested build. |
-| gating | `HarnessModuleGatingTest` (new, one test), same folder | The script applies the release's plugin by alias, then the nested-build convention, and nothing that publishes. |
-| gating | `TestSetsGatingTest` (one changed, one new), `acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/` | As the harness's class, for this module. |
-| gating | `AcceptanceModuleGatingTest` (one changed), same folder | As `HarnessModuleGatingTest`, for this module. |
+| gating | `RootBuildFilesGatingTest` (five new tests), `build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/` | The settings import the catalog of one exact release as `spartan`, override nothing of it and name nothing else of the framework; `build-logic` takes nothing from a release; the root's `plugins` block, line by line; the Dependabot file, whole, and its line among the inputs of the tests that read it. |
+| gating | `TestSetsGatingTest` (one changed, one new), `test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/` | The set folders are the module's five sets and exactly the ones the script names; a named set fails without a test, and `test` runs the named sets that start no nested build. |
+| gating | `HarnessModuleGatingTest` (new, three tests), same folder | The script applies the release's plugin by alias, then the nested-build convention, and nothing that publishes; the module's class files are Java 17's; the script sets Kotlin's API version 2.4 and declares the standard library. |
+| gating | `TestSetsGatingTest` (one changed, one new), `acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/` | As the harness's class, for this module's three sets. |
+| gating | `AcceptanceModuleGatingTest` (one changed, two new), same folder | As `HarnessModuleGatingTest`, for this module. |
+| gating | `LoggingProviderGatingTest` (new, two tests), same folder | In the module's test JVM slf4j finds one provider, Gradle's own, and is bound to it; logback is not on the class path. |
 
-No check is lost: the changed tests hold the new scripts to what they held the old ones to.
+No check is lost. The changed tests hold the two scripts to what they held them to before. The standard library's line
+stood in `buildframework.kotlin-jvm`, whose component test holds it there (`KotlinJvmConventionComponentTest`). The two
+scripts declare the library themselves now, so a gating test of each module holds the line. The JDK 21 toolchain, the
+set tasks and JUnit come from the release, and the component tests of `build-base` hold them. No test held the modules'
+Java level, their Kotlin API version or the logging provider of `acceptance-tests`, and the new ones do.
 
 No other set gets a test, since the change is build scripts. That the two modules work on the release is shown by their
 own sets, which run on it, the end-to-end set of `acceptance-tests` among them. A nested build that applies the released
@@ -1412,13 +1604,13 @@ those modules' class files, published files and run-time class paths are the sam
 test the Pages workflow's assembly script, the init script of CI's mirror and the project site, and none of these
 changes. CI runs every set on the pull request.
 
-Counts and times of a trial of the whole change, in a copy of the repository, on Windows on 2026-12-25:
+Counts and times of trials of the whole change, in copies of the repository, on Windows on 2026-12-25:
 
 | Module | `check` | `integrationTest` | `e2eTest` | `nonfunctionalTest` |
 |---|---|---|---|---|
-| `test-harness` | 304 (302 before) | 50 | none | 34 |
-| `acceptance-tests` | 7 (6 before) | none | 72 | 3 |
-| `build-logic` | 230 (226 before) | not run | none | not run |
+| `test-harness` | 306 (302 before) | 50 | none | 34 |
+| `acceptance-tests` | 11 (6 before) | none | 72 | 3 |
+| `build-logic` | 231 (226 before) | not run | none | not run |
 
 None failed and none was skipped. `./gradlew build` took 43 s, and the third command 9 min 17 s with a filled TestKit
 home.
@@ -1471,10 +1663,18 @@ it shows [requirement 5](#1-requirements).
 | A second name under `allow` in the Dependabot file | `RootBuildFilesGatingTest` |
 | The catalog at `1.+` | `RootBuildFilesGatingTest` |
 | The released catalog imported by `build-logic`'s settings | `RootBuildFilesGatingTest` |
+| A version of the released catalog overridden where the settings import it | `RootBuildFilesGatingTest` |
+| The Dependabot file's line taken out of `build-logic`'s input list, or commented out | `RootBuildFilesGatingTest` |
 | The root script without detekt's line | `RootBuildFilesGatingTest` |
 | The harness's script without the statement that makes a named set fail | The harness's `TestSetsGatingTest` |
 | A set folder that the harness's `testSets` does not name | The same class |
 | The harness's two plugin lines in the other order | `HarnessModuleGatingTest` |
+| The Maven publish plugin applied in one of the two scripts | That module's class, `HarnessModuleGatingTest` or `AcceptanceModuleGatingTest` |
+| `javaFloor` at 21 in one of them | The same class. With the harness at 21, the test class path of `build-base` does not resolve either |
+| `kotlinApiVersion` at 2.5 in one of them, or its line gone | The same class |
+| The standard library's line gone from one of them | The same class |
+| The `javaFloor` line gone from one of them | The build, before any test: the plugin's default is Java 11 |
+| `acceptance-tests` without the statement that leaves logback out | `LoggingProviderGatingTest` |
 | `acceptance-tests` without its dump | `:acceptance-tests:apiCheck`: `Please ensure that ':apiDump' was executed` |
 | The catalog at a version Maven Central does not serve | Every build, at its start ([5.1](#51-what-names-the-release)) |
 | `TestSet.E2E` named in the harness's script, which has no such test | `:test-harness:e2eTest`: `No tests found for given includes: [com.spartanlabs.testing.e2e.*]` |
@@ -1482,8 +1682,9 @@ it shows [requirement 5](#1-requirements).
 ### 9.5 What only a run on GitHub shows
 
 - CI on hosted runners with the release resolved through the mirror: the pull request's own checks.
-- The first pull request of Dependabot, after the next release of the framework. Whether it reads the settings shows
-  right after the merge: the repository's page Insights, Dependency graph, Dependabot lists the files it monitors.
+- The first pull request of Dependabot, after the next release of the framework that it offers
+  ([5.1](#51-what-names-the-release)). Whether it reads the settings shows right after the merge: the repository's page
+  Insights, Dependency graph, Dependabot lists the files it monitors.
 - `release.yml` with the import in the settings: the next pull request that moves a version.
 
 ## 10. Risks and edge cases
@@ -1493,7 +1694,8 @@ it shows [requirement 5](#1-requirements).
 | The release is taken up late, so a fix or a new setting reaches the two modules one release late. | Expected. [5.8](#58-when-a-release-is-at-fault) for a fault. A tool moves at once ([5.2](#52-one-copy-of-each-carried-tool)). |
 | A newer tool in `gradle/libs.versions.toml` than the release was built with. | The release's plugins run on it, as a library's can (`README.md:143-145`). If they fail, `check` of the two modules fails in the change that moves the tool. |
 | Someone drops the root's detekt and validator lines as unused. | The gating test and the comment beside them. |
-| A new set folder in one of the two modules. | `TestSetsGatingTest` fails until the script names the set. |
+| A set folder added to one of the two modules, or taken from it. | `TestSetsGatingTest` fails until the script and the list in the test both match the folders. |
+| A step that adds, changes or drops the letter at the end of the version, such as `1.0.0` to `1.0.0a`, or `1.0.0a` to `1.0.1`. | Dependabot does not offer it, and nothing reports a release it passes over ([5.1](#51-what-names-the-release)). `CONTRIBUTING.md` and the comment in the Dependabot file say that such a step is made by hand. |
 | Maven Central throttles the build outside CI's mirror (HTTP 429): the organization's rehearsal, the Pages workflow. | Four more small artifacts on top of what those builds ask for today: the catalog, the plugin's marker and two plugin modules. Run again; [#74][i74] for Pages. |
 | A pull request of Dependabot gets none of the repository's secrets. | CI uses none, and its token only reads (`ci.yml:21-22`). |
 | An offline build with an empty Gradle home. | It cannot start without the release, as it cannot without its other plugins today. |
@@ -1509,7 +1711,7 @@ it shows [requirement 5](#1-requirements).
 
 | Unit | Type |
 |---|---|
-| The settings, the root script, both module scripts, the empty dump, the Dependabot file with its line in `build-logic`'s input list, and every gating test that reads them: they fail apart from each other. | `build` |
+| The settings, the root script, both module scripts, the empty dump, the Dependabot file with its line in `build-logic`'s input list, and the gating tests that hold them: they fail apart from each other. | `build` |
 | `CONTRIBUTING.md` and `CHANGELOG.md` | `docs`, or with the first |
 | This plan, `consequences.md`, `final-implementation.md` and the marks on the older documents | `docs` |
 
@@ -1553,7 +1755,7 @@ None of them is needed first.
 
 | id | name | brief | kind | steps |
 |---|---|---|---|---|
-| `release` | The release the build takes | The settings name the framework's latest release, the root script loads its JVM library plugin with the tools it brings, and Dependabot moves the version. | work | `release-settings: Import the released catalog`; `release-root: Load the plugin and its tools`; `release-dependabot: Let Dependabot move the version`; `release-gating: Hold the three by gating tests` |
+| `release` | The release the build takes | The settings name the framework's latest release, the root script loads its JVM library plugin with the tools it brings, and Dependabot may move the version. | work | `release-settings: Import the released catalog`; `release-root: Load the plugin and its tools`; `release-dependabot: Let Dependabot move the version`; `release-gating: Hold the three by gating tests` |
 | `harness` | The test harness on the release | The release builds `test-harness`, with each of its settings kept or its change named. | work | `harness-script: Write the module's script`; `harness-gating: Hold the script by gating tests` |
 | `acceptance` | The acceptance tests on the release | The release builds `acceptance-tests`, whose tests still take the framework from this source. | work | `acceptance-script: Write the module's script`; `acceptance-dump: Commit the empty API dump`; `acceptance-gating: Hold the script by gating tests` |
 | `prose` | The contributors' guide and the changelog | The guide says which modules the latest release builds and how its version moves. | work | `prose-contributing: Write the guide's section and correct its rows`; `prose-changelog: Write the changelog's entry` |
@@ -1578,7 +1780,9 @@ root's line. Each stage leaves `./gradlew build` green: a build after each of th
 - The unit `test-modules-conventions`: the 20 declarations, the harness's dump, the 344 and 57 findings
   ([2.3](#23-what-the-two-modules-meet-of-it)), then the lines of 6.3 and 6.4 that switch the conventions off go. The
   roadmap's section 10.3 makes it due once this unit has shown it. It has no issue yet.
-- The version moves after each release of the framework. The first move shows assumptions 2 and 3.
+- The version moves after each release of the framework, by hand where Dependabot does not offer the move
+  ([5.1](#51-what-names-the-release)). The first move shows assumption 3, and the first that Dependabot opens shows
+  assumption 2.
 - The Pages workflow's mirror: [#74][i74].
 - [#38][i38] and [#35][i35] come next.
 
@@ -1607,3 +1811,6 @@ None.
 [i74]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/74
 [i79]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/79
 [i80]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/80
+[dependabot-ending]: https://github.com/dependabot/dependabot-core/blob/b6ba589ca30383994116ac28643e89a5012f81f6/maven/lib/dependabot/maven/shared/shared_version_finder.rb#L171-L185
+[dependabot-prerelease]: https://github.com/dependabot/dependabot-core/blob/b6ba589ca30383994116ac28643e89a5012f81f6/common/lib/dependabot/package/package_latest_version_finder.rb#L250-L260
+[dependabot-letters]: https://github.com/dependabot/dependabot-core/blob/b6ba589ca30383994116ac28643e89a5012f81f6/gradle/lib/dependabot/gradle/version.rb#L27-L41

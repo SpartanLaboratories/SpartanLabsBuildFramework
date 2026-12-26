@@ -49,7 +49,8 @@ class AcceptanceModuleGatingTest {
 
     @JUnitTest
     fun `the module compiles for Java 17`() {
-        // A class file's header is eight bytes; the last two are its major version, big-endian.
+        // The class read is this test class itself, which the module compiles: it has no main source. A class file's
+        // header is eight bytes; the last two are its major version, big-endian.
         val type = AcceptanceModuleGatingTest::class.java
         val header = checkNotNull(type.getResourceAsStream("${type.simpleName}.class")).use { it.readNBytes(8) }
 

@@ -8,25 +8,26 @@
 - **Baseline:** `main` at `c60fbcf`.
 - **Related:** [`plan.md`](plan.md) (section 3 for the assumptions, section 7 for each setting of the test harness,
   section 8 for what Maven Central serves and for the marks on the older documents, section 12 for the seams with the
-  other units, section 13 for the follow-ups).
+  other units, section 13 for the follow-ups), and [`final-implementation.md`](final-implementation.md) for what was
+  built and how it was verified.
 
 ## 1. Published artifacts
 
-None changes, so no library's build sees this change. The five published modules give the same files before and after it
-([`plan.md`](plan.md#93-the-published-files-compared) section 9.3), and the API reference the same pages. Neither
+None changes, so no library's build sees this change. The five published modules give the same files before and after
+it, and the API reference the same pages ([`final-implementation.md`](final-implementation.md#verification)). Neither
 version line moves, and no release follows.
 
 ## 2. Blast radius in this repository
 
 - **New:** `.github/dependabot.yml`; `acceptance-tests/api/acceptance-tests.api`, an empty API dump; and
-  `HarnessModuleGatingTest` in `test-harness`.
+  `HarnessModuleGatingTest` in `test-harness` and `LoggingProviderGatingTest` in `acceptance-tests`.
 - **Changed at the root:** `settings.gradle.kts` imports the released catalog as `spartan`. `build.gradle.kts` loads the
   release's JVM library plugin, detekt and the binary-compatibility validator, and applies none of them.
 - **Changed in `test-harness/` and `acceptance-tests/`:** the two scripts, which take the release's plugin in place of
   two conventions of `build-logic`, and the gating tests that read them: both `TestSetsGatingTest` classes and
   `AcceptanceModuleGatingTest`. No other source or test of the two modules changes.
 - **Changed in `build-logic/`:** the script makes the Dependabot file an input of its tests, `RootBuildFilesGatingTest`
-  has four new tests, and the KDoc of `ConventionsApplyGatingTest` is reworded. No convention changes.
+  has five new tests, and the KDoc of `ConventionsApplyGatingTest` is reworded. No convention changes.
 - **Changed documents:** `CONTRIBUTING.md`, `CHANGELOG.md`, and ten older documents, which get marks
   ([`plan.md`](plan.md#83-marks-on-the-older-documents) section 8.3).
 - **Not changed:** the four modules of the framework line, `markers-core`, `markers-core-commoncheck`, both catalog
@@ -41,8 +42,8 @@ version line moves, and no release follows.
   - Both modules have a task for each of the seven sets, so `./gradlew e2eTest` also runs `:test-harness:e2eTest`, and
     `./gradlew integrationTest` also runs `:acceptance-tests:integrationTest`. A set the module does not have selects no
     test, and its task passes.
-  - A set folder added to one of the two modules, or taken from it, changes `testSets` in the module's script.
-    `TestSetsGatingTest` fails until it does.
+  - A set folder added to one of the two modules, or taken from it, changes two things with it: `testSets` in the
+    module's script and the list of sets in its `TestSetsGatingTest`. The test fails until both match the folders.
 - **What a push of the merge to `main` does:** CI and the Pages workflow run, as for every merge, and both resolve the
   release. The site that is deployed is the same.
 
@@ -76,13 +77,15 @@ What each of the roadmap's later units takes from here is in
   ([SpartanLaboratories/.github#36][gh36]) and for a release that holds [#78][i78]. The script that compares the
   published files of two trees ([`plan.md`](plan.md#93-the-published-files-compared) section 9.3) serves it too.
 - **[#70][i70], `gradle-version`.** The wrapper now moves only to a Gradle that the release in the settings runs on,
-  since that release builds two modules. Until this change no release was part of the build.
+  since that release builds two modules. Until this change no release was part of the build. A Gradle that renames its
+  slf4j provider also needs an edit of `LoggingProviderGatingTest` (section 8).
 - **[#71][i71], `unpublished-java-floor`.** Its check reaches both modules with the release that holds it, once the
   version in the settings moves.
 - **[#17][i17] and [#18][i18], `library-root`.** This repository's root now has the lines and the import that a library
   writes, so the unit after them, `roots-adopt`, has the same work here as in a library.
 - **Every later release of the framework** is taken up here by a change of its own, with what the release newly reports.
-  A tool that a release adds to the JVM library plugin gets its line in the root script with it.
+  Dependabot opens the change, or it is made by hand where Dependabot does not offer the move (section 8). A tool that a
+  release adds to the JVM library plugin gets its line in the root script with it.
 
 ## 5. Neighbouring issues
 
@@ -124,10 +127,14 @@ What this change does with the rows of the landed units' files that concern it. 
 
 ## 7. Follow-ups this unit leaves
 
+The follow-ups of [`plan.md`](plan.md#follow-ups) section 13, and what else is still to be done. All are open.
+
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
-| `test-modules-conventions`: the 20 declarations of `test-harness` that name no visibility, its API dump, and detekt's 344 and 57 findings; then the lines of the two scripts that switch the conventions off go ([`plan.md`](plan.md#23-what-the-two-modules-meet-of-it) section 2.3) | An issue of its own, which is not filed yet. The roadmap's [section 10.3](../65-roadmap-after-1-0-0/architecture.md#103-what-waits-and-for-what) makes it due with this change | The two modules under every convention of the plugin that builds them |
-| The version in the settings moved to the next release, and a look at the change Dependabot opens for it | The change that follows the first release after this one, by Dependabot or by hand | This repository on its newest release, and the plan's assumptions 2 and 3 shown (section 9) |
+| `test-modules-conventions`: the 20 declarations of `test-harness` that name no visibility, its API dump, and detekt's 344 and 57 findings; then the lines of the two scripts that switch the conventions off go ([`plan.md`](plan.md#23-what-the-two-modules-meet-of-it) section 2.3) | An issue of its own, which is not filed yet. The roadmap's [section 10.3](../65-roadmap-after-1-0-0/architecture.md#103-what-waits-and-for-what) makes it due with this change. Not decided: whether it is filed now, or once [#71][i71] has settled what a module that holds only tests takes. `acceptance-tests` is one | The two modules under every convention of the plugin that builds them |
+| How the framework numbers its own bug-fix releases: with a higher last number alone, or with a letter too. The README allows both ([How releases are versioned](../../../README.md#how-releases-are-versioned)) | Not decided. The framework's first bug-fix release needs the answer | With the last number alone, Dependabot offers every later release here, and no step is left to make by hand (section 8) |
+| The first runs on GitHub with the import in the settings ([`plan.md`](plan.md#95-what-only-a-run-on-github-shows) section 9.5) | CI on this change, before the merge; the Pages workflow at the merge; `release.yml` at the next change that moves a version | The plan's assumption 1 shown (section 9), and each workflow seen to resolve the release. The runs are later than this file, so it does not say how they came out |
+| The version in the settings moved to the next release, and a look at the change Dependabot opens for it | The change that follows the first release after this one, by Dependabot where it offers the move and else by hand (section 8) | This repository on its newest release, and the plan's assumption 3 shown. The first change that Dependabot opens shows assumption 2 (section 9) |
 | Whether Dependabot reads the version: the settings script among the files that the repository's page Insights, Dependency graph, Dependabot lists | A look right after the merge | A mistake in the file found before the first release that needs it |
 | The two test-set statements that both scripts repeat, in one place | [#79][i79], which gives four more modules the same need | One definition instead of a copy in each script |
 | The action pins of the workflows moved by the same Dependabot file | A later change to that file. It has no issue: no move of a library needs it ([the roadmap](../65-roadmap-after-1-0-0/architecture.md#103-what-waits-and-for-what), section 10.3) | Pins that do not grow old unnoticed |
@@ -142,25 +149,34 @@ What the change leaves open. What it leaves out on purpose is in the plan's non-
 
 - **A change to the framework reaches the two modules late.** It builds them only once it is released and the version in
   the settings has moved.
+- **Dependabot does not offer every release.** It passes over one that does not end as the version in the settings does:
+  from `1.0.0` it offers no `1.0.0a`, and from `1.0.0a` no `1.0.0b` and none without a letter, such as `1.0.1`
+  ([`plan.md`](plan.md#51-what-names-the-release) section 5.1). So a step that adds, changes or drops the letter is made
+  by hand. `CONTRIBUTING.md` and the comment in the Dependabot file say so.
 - **Nothing reports that the version stays behind.** No test compares it with the newest release on Maven Central. If
-  Dependabot opens no change, the two modules stay on an older release and every check passes.
+  Dependabot opens no change, as for a release it passes over, the two modules stay on an older release and every check
+  passes.
 - **A tool's version below the release's has no effect, and nothing says so.** The newer of the two loads. Setting
   detekt or the validator back in `gradle/libs.versions.toml` alone changes nothing while the release carries the newer
   one.
-- **The gating tests read the two scripts as text.** They hold that the statements stand there. That a set without a
-  test fails was tried by hand ([`plan.md`](plan.md#94-faults-put-in-on-purpose) section 9.4), and no test repeats it.
+- **The gating tests read most of the two scripts as text.** They hold that the statements stand there. Java 17 alone is
+  read from the class files, and the logging provider of `acceptance-tests` in its test JVM. That a set without a test
+  fails was tried by hand ([`plan.md`](plan.md#94-faults-put-in-on-purpose) section 9.4), and no test repeats it.
+- **A test names two internal classes of Gradle.** `LoggingProviderGatingTest` compares the logging provider of the test
+  JVM of `acceptance-tests` with `StaticLoggerProvider` and `OutputEventListenerBackedLoggerContext`. Gradle promises
+  neither name, so an upgrade that renames one fails the test although the provider is the right one.
 - **No build has taken `markers-core` from Maven Central.** The first library that moves onto the framework does (the
   roadmap's assumption A1).
 
 ## 9. The plan's assumptions
 
-The assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and what is known of each.
+The assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and what is known of each. None has failed.
 
 | Assumption | Outcome |
 |---|---|
-| 1: the hosted runners resolve the release through CI's mirror | Open until the pull request's first run. It holds in a build with an empty Gradle home on a work machine |
-| 2: Dependabot reads the version of a catalog that the settings import, and GitHub accepts its change | Open until the first release after this change |
-| 3: a later release runs on this build's Gradle and beside its own tools | Open until the same release |
+| 1: the hosted runners resolve the release through CI's mirror | Open until CI's first run on this change (section 7). It holds in a build with an empty Gradle home on a work machine |
+| 2: Dependabot reads the version of a catalog that the settings import, and GitHub accepts its change | Open until Dependabot opens its first change, which the first release may not bring (section 8) |
+| 3: a later release runs on this build's Gradle and beside its own tools | Open until the settings name the first release after this change (section 7) |
 
 [i17]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/17
 [i18]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/18
