@@ -61,7 +61,7 @@ runner, with a JDK 21 where it runs Gradle:
 - **Three names are a contract.** `Build (gradlew build)`, `API docs (Dokka)` and `Plugin tests (TestKit)` are the
   checks that a ruleset on `main` requires. The ruleset is a repository setting, set by hand outside this tree, so one
   of them is renamed only together with it. `build-logic`'s `WorkflowsGatingTest` checks the names, the commands and
-  that every action is pinned.
+  that every action is pinned but the shared release workflow.
 - **The Pages source is a repository setting too.** `pages.yml` deploys only once the repository's Pages source is
   GitHub Actions, which is set by hand outside this tree, like the ruleset:
   `gh api -X POST repos/SpartanLaboratories/SpartanLabsBuildFramework/pages -f build_type=workflow`. Until it is
@@ -72,7 +72,8 @@ runner, with a JDK 21 where it runs Gradle:
 - **Every action is pinned** to the commit of a release, with the release in a comment on the same line. To move a pin,
   read the release's commit with `gh api repos/<owner>/<repository>/commits/<tag> --jq .sha` and change both, in every
   workflow that uses the action. `setup-gradle` stays on its v5 line: from v6 on, its default caching is a separately
-  licensed component.
+  licensed component. The one exception is `release.yml`'s call of the organization's shared release workflow, which
+  follows that repository's `main`, so that a change there needs none here.
 - **CI's builds ask Google's mirror of Maven Central first**, and Maven Central only for what the mirror lacks, such as a
   version released hours ago: Maven Central limits the addresses that hosted runners share and answers 429. Before its
   Gradle command, each job installs `.github/gradle/maven-central-mirror.init.gradle.kts` in the two Gradle homes its
