@@ -1,0 +1,49 @@
+name: Release
+
+# A release of the published modules, through the organization's shared workflow. By default it rehearses: it builds and tests one
+# commit and checks the files that would go to Maven Central, unsigned. With `releases`, once the commit is published, it makes
+# each tag and its GitHub release. The publish itself runs in SpartanLaboratories/.github (library-publish.yml); no secret stands
+# here.
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: The full SHA of the commit to release, on the default branch
+        type: string
+        required: true
+      coordinates:
+        description: What the release holds, as group:artifactId:version, separated by spaces
+        type: string
+        required: true
+      modules:
+        description: The Gradle paths of those modules. Empty, every published module
+        type: string
+      releases:
+        description: 'Once published, the tags to make and their notes, in place of a rehearsal: [{"tag": "1.0.0", "notes": "..."}]'
+        type: string
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - gradle.properties
+
+permissions:
+  contents: read
+
+# One release at a time, and none is cut off by another.
+concurrency:
+  group: release-${{ github.event.pull_request.number || 'default' }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release
+    permissions:
+      contents: write        # for the tags and the releases; the rehearsal takes less
+    # From main: a change to the shared workflow needs none here. GitHub lets no workflow tag a commit older than a change to this file.
+    uses: SpartanLaboratories/.github/.github/workflows/library-release.yml@main
+    with:
+      commit: ${{ inputs.commit || github.sha }}
+      coordinates: ${{ inputs.coordinates || '' }}
+      modules: ${{ inputs.modules || ':build-base :build-catalog :build-jvm-library :build-publishing :markers-core' }}
+      java-version: "21"
+      releases: ${{ inputs.releases || '' }}
