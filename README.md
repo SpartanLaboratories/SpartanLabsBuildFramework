@@ -26,7 +26,7 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories { mavenCentral() }
     versionCatalogs {
-        create("spartan") { from("io.github.spartanlaboratories:build-catalog:1.0.0") }
+        create("spartan") { from("io.github.spartanlaboratories:build-catalog:1.0.1") }
     }
 }
 
@@ -393,7 +393,8 @@ both; a build that compiles or runs the tests makes neither.
     release version, carries each pin of `strictPins` as `strictly`, and matches the release tag when there is one.
   - `verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar`, for a module that folds others into one artifact: its
     sources jar holds every Kotlin file of the modules of `umbrellaJars.modules`, and its javadoc jar the pages of
-    each. The module's own script folds them in.
+    each. A name in `umbrellaJars.modules` that is no folder under the settings directory fails both. The module's own
+    script folds them in.
 
   `check` runs the Java-floor and release-metadata checks always, the logging-backend check while `enabled` is true, and
   the two umbrella checks while `modules` holds a module. So `check` also builds the jar, the sources jar and the module
