@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-25T19:32:40Z",
-  "asOf": "2026-12-25",
+  "generated": "2026-12-26T01:06:04Z",
+  "asOf": "2026-12-26",
   "tree": {
-    "ref": "main",
-    "sha": "7fc538a"
+    "ref": "feat/issue-23-self-hosting",
+    "sha": "c60fbcf"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -243,8 +243,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 46,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T19:48:48Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -332,35 +334,29 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "0 of 31 units landed; #46 in progress; #23 up next.",
+      "detail": "1 of 31 units landed; #23 up next.",
       "since": "2026-12-25T16:52:29Z",
-      "updated": "2026-12-25T17:22:27Z",
+      "updated": "2026-12-25T19:56:13Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
       "fixOf": null,
       "landed": null,
       "reconciliation": {
-        "state": "planned",
-        "landed": 0,
+        "state": "partial",
+        "landed": 1,
         "total": 31
       },
       "active": false,
       "chain": {
         "total": 31,
-        "landed": 0,
+        "landed": 1,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
         "planned": false,
         "done": false,
-        "current": [
-          {
-            "issue": 46,
-            "slug": "ci-dependency-resolution",
-            "step": "document"
-          }
-        ],
+        "current": [],
         "next": {
           "issue": 23,
           "slug": "self-hosting",
@@ -371,7 +367,7 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 1,
             "issue": 46,
             "name": "CI's dependency resolution",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 2,
@@ -4971,6 +4967,18 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "blocks": [
         {
+          "issue": 22,
+          "repo": "SpartanLaboratories/SpartanGraphics",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 7,
+          "repo": "SpartanLaboratories/SpartanUI",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 65,
           "state": "OPEN",
           "hold": "blocks"
@@ -5126,6 +5134,12 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "blocks": [
         {
+          "issue": 22,
+          "repo": "SpartanLaboratories/SpartanGraphics",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 65,
           "state": "OPEN",
           "hold": "blocks"
@@ -5255,7 +5269,7 @@ window.dashboardLive&&window.dashboardLive("board",
           "state": "CLOSED",
           "stateReason": "COMPLETED",
           "closedAt": "2026-12-24T05:10:06Z",
-          "build": "clear",
+          "build": "pre-built",
           "locality": "local-repository"
         }
       ],
@@ -5266,23 +5280,32 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
+      "board": "23-self-hosting/dashboard.html",
+      "folder": "23-self-hosting/",
       "branch": null,
-      "system": "test-harness",
-      "step": null,
-      "detail": "",
+      "system": null,
+      "step": "interview",
+      "detail": "The two unpublished modules move onto the released JVM library plugin. The carried-over settings of the test harness and the rows only a release could settle are part of the work.",
+      "since": "2026-12-26T01:04:40Z",
+      "updated": "2026-12-26T01:04:40Z",
       "qa": [],
-      "status": "not-started",
-      "tracker": {
-        "branch": null,
-        "pr": null
-      },
-      "active": false,
+      "qaMax": 3,
+      "status": "planning",
+      "fixOf": null,
       "landed": null,
       "reconciliation": null,
-      "systemName": "Test harness",
-      "run": null,
+      "active": true,
+      "systemName": null,
+      "run": {
+        "visits": [],
+        "activeMs": null,
+        "untimed": 1,
+        "rows": 0,
+        "asBuilt": {},
+        "qa": [],
+        "sized": "2026-12-26T01:04:40Z",
+        "merged": null
+      },
       "group": "other",
       "order": 19
     },
@@ -6207,7 +6230,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 46,
       "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-20",
       "parent": null,
       "waitsOn": [],
@@ -6215,17 +6239,17 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 65,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dashboard.html",
       "folder": "1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/",
-      "branch": "fix/issue-46-testkit-maven-central-429",
+      "branch": null,
       "system": "continuous-integration",
-      "step": "document",
-      "detail": "Document: 5 of 7 stages done; State boards current.",
-      "since": "2026-12-25T18:44:33Z",
-      "updated": "2026-12-25T19:27:24Z",
+      "step": "landed",
+      "detail": "Landed in PR #75.",
+      "since": "2026-12-25T19:53:10Z",
+      "updated": "2026-12-25T19:53:10Z",
       "qa": [
         {
           "pass": 1,
@@ -6302,15 +6326,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": 5,
-      "landed": null,
+      "landed": {
+        "pr": 75,
+        "merge": "988ddeaff5c4b809a74939cb2aabf71f2b34bcc3",
+        "version": null,
+        "date": "2026-12-25"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Continuous integration",
       "run": {
         "visits": [
@@ -6421,15 +6450,41 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-25T18:42:41Z",
             "to": "2026-12-25T18:44:33Z",
             "ms": 112000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-25T18:44:33Z",
+            "to": "2026-12-25T19:36:53Z",
+            "ms": 3140000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-25T19:36:53Z",
+            "to": "2026-12-25T19:37:40Z",
+            "ms": 47000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-25T19:37:40Z",
+            "to": "2026-12-25T19:48:46Z",
+            "ms": 666000
           }
         ],
-        "activeMs": 6085000,
+        "activeMs": 9938000,
         "untimed": 1,
         "rows": 5,
         "asBuilt": {
           "amended": 3,
-          "as-planned": 1,
-          "pending": 1
+          "as-planned": 2
         },
         "qa": [
           {
@@ -6474,7 +6529,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-25T16:52:29Z",
-        "merged": null
+        "merged": "2026-12-25T19:48:46Z"
       },
       "group": "other",
       "order": 31
@@ -6487,6 +6542,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "parent": null,
       "waitsOn": [],
       "blocks": [
+        {
+          "issue": 22,
+          "repo": "SpartanLaboratories/SpartanGraphics",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
         {
           "issue": 65,
           "state": "OPEN",
@@ -6596,6 +6657,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [],
       "blocks": [
         {
+          "issue": 22,
+          "repo": "SpartanLaboratories/SpartanGraphics",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 65,
           "state": "OPEN",
           "hold": "blocks"
@@ -6694,6 +6761,18 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [],
       "blocks": [
         {
+          "issue": 22,
+          "repo": "SpartanLaboratories/SpartanGraphics",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 9,
+          "repo": "SpartanLabsGaming/MyGameClient",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 65,
           "state": "OPEN",
           "hold": "blocks"
@@ -6737,7 +6816,7 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 9,
           "repo": "SpartanLabsGaming/MyGameClient",
-          "title": "The compiler moves to a Kotlin that reads the next gametools",
+          "title": "The compiler and the Gradle wrapper move to the build framework's",
           "state": "OPEN"
         },
         {
@@ -6833,7 +6912,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 46,
           "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 38,

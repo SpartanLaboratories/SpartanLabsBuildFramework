@@ -8,7 +8,7 @@
   "title": "Nested builds maven central 429",
   "issueTitle": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
   "function": "Maven Central refuses the CI jobs' requests for rate, and the jobs have nowhere else to get their dependencies. The nested builds of the plugin tests start from an empty Gradle home and download everything they resolve in each run; on `main`, two runs failed at `Plugin tests (TestKit)` with HTTP 429, on 2026-12-20 and 2026-12-24. The `API docs (Dokka)` job, which starts no nested build, failed on the same answer once, on 2026-12-22. The fix the issue proposes: let the builds resolve from the machine, through a shared read-only dependency cache or a repository mirror, or, as a smaller step, retry once a set that failed only on a 429. A bug fix to continuous integration.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-25T16:52:29Z",
   "parent": null,
   "fixOf": {
@@ -22,7 +22,773 @@
     "sha": "5ef76dd68df79b1b0e955bc1a527a2975a114a3c",
     "date": "2026-12-24"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "988ddeaff5c4b809a74939cb2aabf71f2b34bcc3",
+    "merge": "988ddeaff5c4b809a74939cb2aabf71f2b34bcc3",
+    "pr": 75,
+    "date": "2026-12-25",
+    "at": "2026-12-25T19:48:46Z",
+    "footprint": {
+      "computed": {
+        "base": "f7a4726",
+        "merge": "988ddea",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 55,
+        "add": 24467,
+        "del": 8152,
+        "byKind": {
+          "tests": {
+            "files": 4,
+            "add": 290,
+            "del": 11
+          },
+          "build": {
+            "files": 4,
+            "add": 71,
+            "del": 12
+          },
+          "documents": {
+            "files": 7,
+            "add": 453,
+            "del": 8
+          },
+          "boards": {
+            "files": 40,
+            "add": 23653,
+            "del": 8121
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 44,
+          "add": 24085,
+          "del": 8121,
+          "kinds": {
+            "documents": 432,
+            "boards": 31774
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 19,
+              "add": 22345,
+              "del": 7335,
+              "kinds": {
+                "documents": 432,
+                "boards": 29248
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 13,
+                  "add": 19498,
+                  "del": 5108,
+                  "kinds": {
+                    "documents": 432,
+                    "boards": 24174
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/5-ci/",
+                      "files": 7,
+                      "add": 12769,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 432,
+                        "boards": 12337
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/14-first-release/",
+                      "files": 3,
+                      "add": 6023,
+                      "del": 1368,
+                      "kinds": {
+                        "boards": 7391
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "docs/plans/65-roadmap-after-1-0-0/",
+                  "files": 3,
+                  "add": 33,
+                  "del": 10,
+                  "kinds": {
+                    "boards": 43
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 25,
+              "add": 1740,
+              "del": 786,
+              "kinds": {
+                "boards": 2526
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/continuous-integration/",
+                  "files": 4,
+                  "add": 350,
+                  "del": 126,
+                  "kinds": {
+                    "boards": 476
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/repository-build/",
+                  "files": 4,
+                  "add": 268,
+                  "del": 72,
+                  "kinds": {
+                    "boards": 340
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/markers/",
+                  "files": 4,
+                  "add": 216,
+                  "del": 86,
+                  "kinds": {
+                    "boards": 302
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/acceptance-tests/",
+                  "files": 1,
+                  "add": 18,
+                  "del": 18,
+                  "kinds": {
+                    "boards": 36
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/base-plugin/",
+                  "files": 1,
+                  "add": 18,
+                  "del": 18,
+                  "kinds": {
+                    "boards": 36
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/jvm-library-plugin/",
+                  "files": 1,
+                  "add": 18,
+                  "del": 18,
+                  "kinds": {
+                    "boards": 36
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/project-site/",
+                  "files": 1,
+                  "add": 18,
+                  "del": 18,
+                  "kinds": {
+                    "boards": 36
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/published-output-checks/",
+                  "files": 1,
+                  "add": 18,
+                  "del": 18,
+                  "kinds": {
+                    "boards": 36
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/publishing-plugin/",
+                  "files": 1,
+                  "add": 18,
+                  "del": 18,
+                  "kinds": {
+                    "boards": 36
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/test-harness/",
+                  "files": 1,
+                  "add": 18,
+                  "del": 18,
+                  "kinds": {
+                    "boards": 36
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/version-catalog/",
+                  "files": 1,
+                  "add": 18,
+                  "del": 18,
+                  "kinds": {
+                    "boards": 36
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 3,
+          "add": 243,
+          "del": 13,
+          "kinds": {
+            "tests": 235,
+            "build": 21
+          },
+          "system": "repository-build",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 2,
+              "add": 231,
+              "del": 4,
+              "kinds": {
+                "tests": 235
+              },
+              "system": "repository-build",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 2,
+                  "add": 231,
+                  "del": 4,
+                  "kinds": {
+                    "tests": 235
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 2,
+                      "add": 231,
+                      "del": 4,
+                      "kinds": {
+                        "tests": 235
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "markers-core/",
+          "files": 2,
+          "add": 59,
+          "del": 7,
+          "kinds": {
+            "tests": 66
+          },
+          "system": "markers",
+          "children": [
+            {
+              "path": "markers-core/src/",
+              "files": 2,
+              "add": 59,
+              "del": 7,
+              "kinds": {
+                "tests": 66
+              },
+              "system": "markers",
+              "children": [
+                {
+                  "path": "markers-core/src/jvmTest/",
+                  "files": 2,
+                  "add": 59,
+                  "del": 7,
+                  "kinds": {
+                    "tests": 66
+                  },
+                  "system": "markers",
+                  "children": [
+                    {
+                      "path": "markers-core/src/jvmTest/kotlin/",
+                      "files": 2,
+                      "add": 59,
+                      "del": 7,
+                      "kinds": {
+                        "tests": 66
+                      },
+                      "system": "markers"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/",
+          "files": 2,
+          "add": 56,
+          "del": 0,
+          "kinds": {
+            "build": 56
+          },
+          "system": "continuous-integration",
+          "children": [
+            {
+              "path": ".github/gradle/",
+              "files": 1,
+              "add": 47,
+              "del": 0,
+              "kinds": {
+                "build": 47
+              },
+              "system": "continuous-integration"
+            },
+            {
+              "path": ".github/workflows/",
+              "files": 1,
+              "add": 9,
+              "del": 0,
+              "kinds": {
+                "build": 9
+              },
+              "system": "continuous-integration"
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dashboard.html",
+          "add": 7916,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/14-first-release/dashboard.html",
+          "add": 2045,
+          "del": 486,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/14-first-release/plan.js",
+          "add": 1989,
+          "del": 441,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/14-first-release/plan.json",
+          "add": 1989,
+          "del": 441,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/plan.js",
+          "add": 2212,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/plan.json",
+          "add": 2209,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 938,
+          "del": 739,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 938,
+          "del": 739,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 938,
+          "del": 739,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/dashboard.html",
+          "add": 272,
+          "del": 1276,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.js",
+          "add": 217,
+          "del": 1232,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/plan.json",
+          "add": 217,
+          "del": 1232,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 390,
+          "del": 188,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 354,
+          "del": 156,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/continuous-integration/index.html",
+          "add": 184,
+          "del": 72,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/continuous-integration/content.json",
+          "add": 150,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/plan.md",
+          "add": 191,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-build/index.html",
+          "add": 143,
+          "del": 45,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/markers/index.html",
+          "add": 117,
+          "del": 52,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/superseded/plan-2026-12-25.md",
+          "add": 151,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/MavenCentralMirrorIntegrationTest.kt",
+          "add": 142,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/dashboards/repository-build/content.json",
+          "add": 119,
+          "del": 22,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/markers/content.json",
+          "add": 90,
+          "del": 25,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/WorkflowsGatingTest.kt",
+          "add": 89,
+          "del": 4,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/final-implementation.md",
+          "add": 70,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": ".github/gradle/maven-central-mirror.init.gradle.kts",
+          "add": 47,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "continuous-integration"
+        },
+        {
+          "path": "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/gating/annotation/MarkersConsumersGatingTest.kt",
+          "add": 45,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "markers"
+        },
+        {
+          "path": "docs/dashboards/acceptance-tests/index.html",
+          "add": 18,
+          "del": 18,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/base-plugin/index.html",
+          "add": 18,
+          "del": 18,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/index.html",
+          "add": 18,
+          "del": 18,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/project-site/index.html",
+          "add": 18,
+          "del": 18,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/published-output-checks/index.html",
+          "add": 18,
+          "del": 18,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/publishing-plugin/index.html",
+          "add": 18,
+          "del": 18,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/test-harness/index.html",
+          "add": 18,
+          "del": 18,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/version-catalog/index.html",
+          "add": 18,
+          "del": 18,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/build.gradle.kts",
+          "add": 12,
+          "del": 9,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/support/annotation/MarkersConsumers.kt",
+          "add": 14,
+          "del": 7,
+          "bin": false,
+          "kind": "tests",
+          "system": "markers"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/consequences.md",
+          "add": 20,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/65-roadmap-after-1-0-0/dashboard.html",
+          "add": 15,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/continuous-integration/workspace.dsl",
+          "add": 12,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 11,
+          "del": 4,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 8,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/markers/state.json",
+          "add": 7,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/65-roadmap-after-1-0-0/plan.js",
+          "add": 9,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/65-roadmap-after-1-0-0/plan.json",
+          "add": 9,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "add": 9,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "continuous-integration"
+        },
+        {
+          "path": "README.md",
+          "add": 5,
+          "del": 4,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/continuous-integration/state.json",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-build/state.json",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 5,
+        "add": 16,
+        "del": 7
+      }
+    }
+  },
   "systems": [
     {
       "slug": "continuous-integration",
@@ -42,10 +808,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-25T18:44:33Z",
-    "updated": "2026-12-25T19:35:32Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-25T19:53:10Z",
+    "updated": "2026-12-25T19:53:10Z",
+    "detail": "Landed in PR #75.",
     "steps": [
       "sizing",
       "plan",
@@ -58,9 +824,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -91,9 +855,8 @@
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-25T19:35:32Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-25T19:53:10Z"
     },
     "history": {
       "sizing": [
@@ -524,6 +1287,99 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-25T18:44:33Z",
+          "ended": "2026-12-25T19:36:53Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-25T19:35:32Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-25T18:44:33Z",
+                "finished": "2026-12-25T19:02:45Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-25T19:02:45Z",
+                "finished": "2026-12-25T19:18:30Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-25T19:18:30Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-25T19:18:30Z",
+                "finished": "2026-12-25T19:28:00Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-25T19:28:00Z",
+                "finished": "2026-12-25T19:26:45Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-25T19:27:24Z",
+                "finished": "2026-12-25T19:32:58Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-25T19:32:58Z",
+                "finished": "2026-12-25T19:35:32Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-25T19:36:53Z",
+          "ended": "2026-12-25T19:37:40Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-25T19:36:53Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-25T19:37:40Z",
+          "ended": "2026-12-25T19:53:10Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-25T19:49:52Z"
+          },
+          "detail": "Landed in PR #75."
+        }
       ]
     },
     "next": null,
@@ -705,6 +1561,13 @@
       "date": "2026-12-25",
       "ref": "plan.md",
       "note": "every build of a CI job asks Google's mirror of Maven Central first, with Maven Central behind it"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-25",
+      "ref": "PR #75",
+      "note": "merged as 988ddea"
     }
   ],
   "trail": [
@@ -853,6 +1716,22 @@
       "date": "2026-12-25",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Landed in PR #75, merge 988ddea",
+      "ref": "PR #75"
     }
   ],
   "rows": [
@@ -875,41 +1754,6 @@
         ],
         "source": "issue #46; #5's plan §5.1, which chose no cache of this home",
         "link": "../plan.md#51-the-workflow"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "The nested builds' home got the init script in every CI job that runs Gradle, so their settings list Google's mirror before Maven Central and the Plugin Portal. The markers' sample build, whose build scripts name Maven Central, put the mirror first itself.",
-            "state": "amended"
-          },
-          {
-            "text": "Maven Central and the Plugin Portal stayed in the list, behind the mirror, for what it does not hold.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The script, `maven-central-mirror.init.gradle.kts`, changed only the repositories the settings name, and gave the mirror's address in the system property `buildframework.central.mirror` to a build script that names Maven Central itself.",
-            "state": "amended"
-          },
-          {
-            "text": "In `build`, `docs` and `nested-build-set`, the step directly before the Gradle command copied the script into `build/testkit/home/init.d`.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          ".github/gradle/maven-central-mirror.init.gradle.kts",
-          ".github/workflows/ci.yml",
-          "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/support/annotation/MarkersConsumers.kt"
-        ],
-        "summary": null,
-        "changes": [
-          {
-            "what": "The script also sets the system property `buildframework.central.mirror` to the mirror's address, and the two build scripts of the markers' sample project read it and ask the mirror before Maven Central.",
-            "why": "Quality Review 1 found that the sample names Maven Central in its build scripts, which the script leaves alone, so that nested build still asked Maven Central for its dependencies.",
-            "when": "Quality Review 1 fixes",
-            "link": "plan.md#3-fix"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -1022,7 +1866,48 @@
           "link": "plan.md#3-fix",
           "source": "plan.md §3"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "The nested builds' home got the init script in every CI job that runs Gradle, so their settings list Google's mirror before Maven Central and the Plugin Portal. The markers' sample build, whose build scripts name Maven Central, put the mirror first itself.",
+            "state": "amended"
+          },
+          {
+            "text": "Maven Central and the Plugin Portal stayed in the list, behind the mirror, for what it does not hold.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The script, `maven-central-mirror.init.gradle.kts`, changed only the repositories the settings name, and gave the mirror's address in the system property `buildframework.central.mirror` to a build script that names Maven Central itself.",
+            "state": "amended"
+          },
+          {
+            "text": "In `build`, `docs` and `nested-build-set`, the step directly before the Gradle command copied the script into `build/testkit/home/init.d`.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          ".github/gradle/maven-central-mirror.init.gradle.kts",
+          ".github/workflows/ci.yml",
+          "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/support/annotation/MarkersConsumers.kt"
+        ],
+        "summary": null,
+        "changes": [
+          {
+            "what": "The script also sets the system property `buildframework.central.mirror` to the mirror's address, and the two build scripts of the markers' sample project read it and ask the mirror before Maven Central.",
+            "why": "Quality Review 1 found that the sample names Maven Central in its build scripts, which the script leaves alone, so that nested build still asked Maven Central for its dependencies.",
+            "when": "Quality Review 1 fixes",
+            "link": "plan.md#3-fix"
+          },
+          {
+            "what": "The comments and the KDoc of the change say more than the plan lists. The mirror script says when it runs, what a failing mirror does and that the mirror's host is trusted for what the builds run; `ci.yml` says that each job trusts the mirror's files. No statement of the code differs for it.",
+            "why": "They were brought to the organization's documentation levels.",
+            "when": "Document",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
+      }
     },
     {
       "id": "job-downloads",
@@ -1042,22 +1927,6 @@
         ],
         "source": "issue #46, its comment on run 51119651591",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/46"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "The same step copied the script into `~/.gradle/init.d`, the home of the job's own build and of `build-logic`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`pages.yml`, the site's workflow, was left as it was, on Maven Central alone.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          ".github/workflows/ci.yml"
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -1131,7 +2000,23 @@
           "link": "plan.md#3-fix",
           "source": "plan.md §3"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The same step copied the script into `~/.gradle/init.d`, the home of the job's own build and of `build-logic`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`pages.yml`, the site's workflow, was left as it was, on Maven Central alone.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          ".github/workflows/ci.yml"
+        ]
+      }
     },
     {
       "id": "workflow-test",
@@ -1148,62 +2033,6 @@
           "`WorkflowsGatingTest.kt:187-196`: exactly three `./gradlew` in the file, with two options"
         ],
         "source": "the code at the baseline"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "A new test in `WorkflowsGatingTest` compared the line before each of the three Gradle commands with the whole step, both homes in it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The same test checked that `TestKitHomeLock.kt` sets `build/testkit/home`, the home the step names.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`MavenCentralMirrorIntegrationTest` asserted the order of the repositories in three tests, each with an offline nested build of its own sample.",
-            "state": "amended"
-          }
-        ],
-        "files": [
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/WorkflowsGatingTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/MavenCentralMirrorIntegrationTest.kt",
-          "build-logic/build.gradle.kts",
-          "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/gating/annotation/MarkersConsumersGatingTest.kt"
-        ],
-        "changes": [
-          {
-            "what": "The mirror script's test starts three offline nested builds, one for each of its tests, where the plan as first accepted says one.",
-            "why": "Each test has a sample project of its own, and the samples differ in their settings or their build script. The third, a build script that takes the mirror's address from the system property, came with the fixes after Quality Review 1.",
-            "when": "The mirror script, the workflow step and their tests; Quality Review 1 fixes",
-            "link": "superseded/plan-2026-12-25.md#3-fix"
-          },
-          {
-            "what": "`WorkflowsGatingTest` has a second new test: the script names Google's mirror, its address compared whole.",
-            "why": "Quality Review 1 found that only the integration test read the script, and that set does not run before a commit. A missing script or a mistyped address now fails there and not first in CI.",
-            "when": "Quality Review 1 fixes",
-            "link": "plan.md#4-regression-test"
-          },
-          {
-            "what": "`MarkersConsumersGatingTest`, new in `markers-core`, checks that each build script of the markers' sample reads the mirror's address ahead of Maven Central.",
-            "why": "The sample puts the mirror first itself, so the script's own tests do not cover it.",
-            "when": "Quality Review 1 fixes",
-            "link": "plan.md#4-regression-test"
-          },
-          {
-            "what": "The two gating tests assert more than the plan lists. `WorkflowsGatingTest` compares the whole mirror script, statement for statement and in order, with a copy of its own, not the mirror's address alone. `MarkersConsumersGatingTest` holds the whole line that reads the address and adds the mirror.",
-            "why": "Quality Review 2 found that the script could stop using the mirror, or the markers' sample stop taking it, with both tests still passing. Quality Review 3 found that the function that puts the mirror first was still not held. A statement of the script changed, dropped or commented out now fails before a commit, and a change to the script changes the test's copy too.",
-            "when": "Quality Review 2 fixes; Quality Review 3 fixes",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`WorkflowsGatingTest` has a third new test: the mirror script is in the list of files whose changes rerun the tests that read them.",
-            "why": "Quality Review 4 found that no test held that entry. Without it, Gradle would not rerun those tests after a change to the script, and their earlier pass would stand.",
-            "when": "Quality Review 4 fixes",
-            "link": "final-implementation.md#deviations"
-          }
-        ],
-        "summary": null
       },
       "verdict": {
         "kind": "build",
@@ -1293,7 +2122,63 @@
           "link": "plan.md#4-regression-test",
           "source": "plan.md §4"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "A new test in `WorkflowsGatingTest` compared the line before each of the three Gradle commands with the whole step, both homes in it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The same test checked that `TestKitHomeLock.kt` sets `build/testkit/home`, the home the step names.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`MavenCentralMirrorIntegrationTest` asserted the order of the repositories in three tests, each with an offline nested build of its own sample.",
+            "state": "amended"
+          }
+        ],
+        "files": [
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/WorkflowsGatingTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/buildlogic/MavenCentralMirrorIntegrationTest.kt",
+          "build-logic/build.gradle.kts",
+          "markers-core/src/jvmTest/kotlin/com/spartanlabs/testing/gating/annotation/MarkersConsumersGatingTest.kt"
+        ],
+        "changes": [
+          {
+            "what": "The mirror script's test starts three offline nested builds, one for each of its tests, where the plan as first accepted says one.",
+            "why": "Each test has a sample project of its own, and the samples differ in their settings or their build script. The third, a build script that takes the mirror's address from the system property, came with the fixes after Quality Review 1.",
+            "when": "The mirror script, the workflow step and their tests; Quality Review 1 fixes",
+            "link": "superseded/plan-2026-12-25.md#3-fix"
+          },
+          {
+            "what": "`WorkflowsGatingTest` has a second new test: the script names Google's mirror, its address compared whole.",
+            "why": "Quality Review 1 found that only the integration test read the script, and that set does not run before a commit. A missing script or a mistyped address now fails there and not first in CI.",
+            "when": "Quality Review 1 fixes",
+            "link": "plan.md#4-regression-test"
+          },
+          {
+            "what": "`MarkersConsumersGatingTest`, new in `markers-core`, checks that each build script of the markers' sample reads the mirror's address ahead of Maven Central.",
+            "why": "The sample puts the mirror first itself, so the script's own tests do not cover it.",
+            "when": "Quality Review 1 fixes",
+            "link": "plan.md#4-regression-test"
+          },
+          {
+            "what": "The two gating tests assert more than the plan lists. `WorkflowsGatingTest` compares the whole mirror script, statement for statement and in order, with a copy of its own, not the mirror's address alone. `MarkersConsumersGatingTest` holds the whole line that reads the address and adds the mirror.",
+            "why": "Quality Review 2 found that the script could stop using the mirror, or the markers' sample stop taking it, with both tests still passing. Quality Review 3 found that the function that puts the mirror first was still not held. A statement of the script changed, dropped or commented out now fails before a commit, and a change to the script changes the test's copy too.",
+            "when": "Quality Review 2 fixes; Quality Review 3 fixes",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`WorkflowsGatingTest` has a third new test: the mirror script is in the list of files whose changes rerun the tests that read them.",
+            "why": "Quality Review 4 found that no test held that entry. Without it, Gradle would not rerun those tests after a change to the script, and their earlier pass would stand.",
+            "when": "Quality Review 4 fixes",
+            "link": "final-implementation.md#deviations"
+          }
+        ],
+        "summary": null
+      }
     },
     {
       "id": "contributing",
@@ -1309,31 +2194,6 @@
           "`CONTRIBUTING.md:29`: the first run of the nested sets downloads about 1.5 GB into `build/testkit/home`"
         ],
         "source": "the code at the baseline"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "The Continuous integration section gained a bullet: CI's builds ask the mirror first, a new job that runs Gradle takes the same step, and a sample whose build scripts name Maven Central takes the mirror's address from the system property.",
-            "state": "amended"
-          },
-          {
-            "text": "The table's row for `:build-logic:integrationTest` now says that only the assembly script's tests are limited to Linux, and that the init script's tests start offline nested builds on any system.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "CONTRIBUTING.md"
-        ],
-        "summary": null,
-        "changes": [
-          {
-            "what": "The bullet also says that the script leaves a build script's repositories alone, so a sample whose build scripts name Maven Central takes the mirror's address from `buildframework.central.mirror`, ahead of `mavenCentral()`.",
-            "why": "No test finds a sample written later that does not, so whoever writes one has to learn it from the guide.",
-            "when": "Quality Review 1 fixes",
-            "link": "plan.md#3-fix"
-          }
-        ]
       },
       "options": [
         {
@@ -1384,6 +2244,39 @@
         "risks": [],
         "source": "plan.md §3 item 6",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "The Continuous integration section gained a bullet: CI's builds ask the mirror first, a new job that runs Gradle takes the same step, and a sample whose build scripts name Maven Central takes the mirror's address from the system property.",
+            "state": "amended"
+          },
+          {
+            "text": "The table's row for `:build-logic:integrationTest` now says that only the assembly script's tests are limited to Linux, and that the init script's tests start offline nested builds on any system.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "CONTRIBUTING.md",
+          "README.md",
+          "build.gradle.kts"
+        ],
+        "summary": null,
+        "changes": [
+          {
+            "what": "The bullet also says that the script leaves a build script's repositories alone, so a sample whose build scripts name Maven Central takes the mirror's address from `buildframework.central.mirror`, ahead of `mavenCentral()`.",
+            "why": "No test finds a sample written later that does not, so whoever writes one has to learn it from the guide.",
+            "when": "Quality Review 1 fixes",
+            "link": "plan.md#3-fix"
+          },
+          {
+            "what": "Three more texts were brought up to date, which the plan does not list: the guide's paragraph on `build-logic`'s test sets, the comment above the root `integrationTest` in `build.gradle.kts`, and the paragraph of the README's Testing section on `build-logic`'s own sets.",
+            "why": "They described `build-logic`'s integration set as the Pages workflow's assembly script alone, or said that it starts no nested build. The init script's test made both untrue.",
+            "when": "The mirror script, the workflow step and their tests; the README at Document",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1440,13 +2333,23 @@
         "link": "plan.md#3-fix"
       },
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "CHANGELOG.md"
+        ],
+        "statements": [
+          {
+            "text": "The heading `### Fixed` and one entry were added under `## [Unreleased]`: CI's builds, the nested builds of the plugin tests among them, ask a mirror of Maven Central first, so its HTTP 429 no longer fails them. The entry names #46.",
+            "state": "as-planned"
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "No published artifact changes and no version moves. Every build of the CI workflow, the jobs' own and the nested ones they start, asks Google's mirror of Maven Central first and Maven Central only for what the mirror lacks. Builds on a developer's machine and in the site's workflow resolve as before.",
+    "basis": "as-built",
+    "summary": "No published artifact changed and no version moved. Every build of the CI workflow, the jobs' own and the nested ones they start, asks Google's mirror of Maven Central first and Maven Central only for what the mirror lacks. The pull request's CI run, the first on hosted runners with the script installed, passed in every job. Builds on a developer's machine and in the site's workflow resolve as before.",
     "release": {
       "bump": "none",
       "nothingPublished": true,
@@ -1459,8 +2362,8 @@
         "kind": "system",
         "system": "continuous-integration",
         "effect": "behaviour",
-        "summary": "Their builds and the nested builds they start ask the mirror first. A 429 from Maven Central no longer fails them for what the mirror holds; a 429 or a server error from the mirror does.",
-        "link": "plan.md#3-fix"
+        "summary": "Their builds and the nested builds they start ask the mirror first. A 429 from Maven Central no longer fails them for what the mirror holds. Where the mirror answers 404 or 403, Gradle goes on to Maven Central; a 429, a 503 or a refused connection from the mirror fails the build.",
+        "link": "../consequences.md#8-known-gaps"
       },
       {
         "who": "`build-logic`'s integration set",
@@ -1504,8 +2407,8 @@
     ],
     "api": [],
     "conversion": [],
-    "source": "plan.md §1, §3 to §6",
-    "link": "plan.md#5-risks",
+    "source": "final-implementation.md; #5's consequences.md §2, §4, §7, §8; plan.md §1, §3 to §6",
+    "link": "final-implementation.md#as-built",
     "changes": [
       {
         "entry": "downstream.2",
@@ -1522,8 +2425,125 @@
         "why": "The script changes only the repositories a build's settings name.",
         "when": "Quality Review 1 fixes",
         "ref": "plan.md#5-risks"
+      },
+      {
+        "entry": "downstream.0",
+        "system": "continuous-integration",
+        "what": "What a failing mirror does is recorded by its answer: Gradle goes on to Maven Central on a 404 or a 403, and fails on a 429, a 503 or a refused connection. The plan names \"not found\" alone for going on.",
+        "why": "Checked with Gradle 9.7.1 against a local server.",
+        "when": "Document",
+        "ref": "../consequences.md#8-known-gaps"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "f7a4726",
+        "merge": "988ddea",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": false,
+          "before": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "after": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "markers-core/api/markers-core.api",
+          "module": "markers-core",
+          "changed": false,
+          "before": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "after": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "base": "6ad55579116c1645a3a08b4d923590d8ea284681",
@@ -2181,8 +3201,9 @@
   "roadmap": null,
   "followUps": [
     {
-      "name": "Give the project site's workflow the same step",
-      "note": "`pages.yml` stays on Maven Central alone and can meet the same 429. It is no required check, and none of its runs has failed on one (plan.md §5)."
+      "issue": 74,
+      "title": "The Pages workflow still resolves from Maven Central alone, so Central's HTTP 429 can fail a site deploy",
+      "note": "`pages.yml` takes the step that installs the mirror's script. Until then it stays on Maven Central alone and can meet the same 429. It is no required check, and none of its runs has failed on one (plan.md §5)."
     }
   ],
   "documents": [],
