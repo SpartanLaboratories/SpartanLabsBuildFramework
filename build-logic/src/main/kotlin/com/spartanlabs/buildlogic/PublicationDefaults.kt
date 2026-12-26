@@ -239,10 +239,7 @@ private const val UPLOAD_TASK = "prepareMavenCentralPublishing"
 /** The Maven publish plugin's task that makes the build's upload to Maven Central a release. */
 private const val RELEASE_TASK = "enableAutomaticMavenCentralPublishing"
 
-/**
- * Gives a precompiled script plugin Gradle's [BuildFeatures]. Such a plugin has no constructor to inject into, so the
- * service comes through an instance of this type that `ObjectFactory.newInstance` makes.
- */
+/** Gives a precompiled script plugin Gradle's [BuildFeatures]. */
 internal interface InjectedBuildFeatures {
     /** The features of this build invocation, isolated projects among them. */
     @get:Inject
@@ -256,16 +253,20 @@ internal interface InjectedBuildFeatures {
  * uploaded again.
  *
  * The check is made once per build, when the task graph is ready and before any task runs. It passes a build that does
- * not upload this module or that runs the module's own release; [checkUploadWithoutRelease] decides every other. The
- * failure is an [InvalidUserDataException] that names the module and, where it is seen, the release. Safe for the
- * configuration cache and for isolated projects.
+ * not upload this module or that runs the module's own release. Otherwise an upload at a snapshot version passes, and
+ * any other fails beside another module's release and, with isolated projects, wherever the build has other projects,
+ * whose tasks the module cannot see. Safe for the configuration cache and for isolated projects.
  *
  * Requires the Maven publish plugin's base, with Maven Central configured.
  *
+ * @throws InvalidUserDataException once the task graph is ready, if an upload of this module could be released without
+ *   the module's own release. The message names the module and, where it is seen, the other module's release task.
  * @throws org.gradle.api.UnknownTaskException once the task graph is ready, if the plugin's upload or release task is
  *   missing.
  */
 fun Project.refuseReleasingUpload() {
+    // A precompiled script plugin has no constructor to inject into, so the service is read through an instance that
+    // ObjectFactory makes.
     val isolatedProjects = objects.newInstance(InjectedBuildFeatures::class.java).buildFeatures.isolatedProjects.active
     gradle.taskGraph.whenReady {
         // Looked up by name and asked of the graph by path, so a task the build does not run is not created.
@@ -275,9 +276,13 @@ fun Project.refuseReleasingUpload() {
             val isolated = isolatedProjects.get()
             checkUploadWithoutRelease(
                 module = displayName.replaceFirstChar(Char::uppercaseChar),
+                // The plugin's upload task has the version it uploads the module at as its input property "version".
                 version = upload.get().inputs.properties["version"]?.toString(),
-                // With isolated projects a module reads its own tasks alone, and the names of its child projects.
+                // The graph's list holds the tasks this build runs, from every project; isolated projects let a module
+                // read its own alone. The failure quotes the task's string form, `task ':a:...'`.
                 release = if (isolated) null else allTasks.firstOrNull { it.name == RELEASE_TASK }?.toString(),
+                // A module with a parent (a depth above 0) or with child projects, whose names it may read, shares the
+                // build with projects whose tasks isolated projects hide from it.
                 othersHidden = isolated && (depth > 0 || childProjects.isNotEmpty()),
             ).getOrThrow()
         }
@@ -293,7 +298,8 @@ fun Project.refuseReleasingUpload() {
  *
  * @param module the module, as the failure names it.
  * @param version the version the upload is given; `null`, where it has none, counts as a release version.
- * @param release the task of another module that releases the build's upload, or `null` where none is seen.
+ * @param release the string form of another module's task that releases the build's upload, as the failure quotes it,
+ *   or `null` where none is seen.
  * @param othersHidden whether the build has other projects whose tasks the module cannot see.
  * @return `Result.success(Unit)` where the upload may pass; a failure with an [InvalidUserDataException] where the
  *   upload could release the module.

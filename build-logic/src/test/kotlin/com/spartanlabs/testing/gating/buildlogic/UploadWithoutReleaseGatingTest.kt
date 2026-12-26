@@ -13,8 +13,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Gating tests - the upload decision of `buildframework.publication`, for a build that uploads a module to Maven
- * Central and does not release it, and no build: beside another module's release an upload at a snapshot version passes
- * and one at a release version fails.
+ * Central and does not release it. Beside another module's release an upload at a snapshot version passes and one at a
+ * release version fails. The test calls the decision alone and runs no build.
  */
 class UploadWithoutReleaseGatingTest {
 

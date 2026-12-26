@@ -57,6 +57,8 @@ class MultiModulePublicationReleaseIntegrationTest {
         mixed = build.run(":a:publishAndReleaseToMavenCentral", ":b:publishToMavenCentral", RELEASE, DRY_RUN)
         uploads = build.build("publishToMavenCentral", RELEASE, DRY_RUN)
         releases = build.build("publishAndReleaseToMavenCentral", RELEASE, DRY_RUN)
+        // maven.repo.local points publishToMavenLocal at a directory of the workspace, never at the user's own
+        // ~/.m2/repository. A dry run writes to neither.
         elsewhere = build.build(
             ":a:publishAndReleaseToMavenCentral", ":b:publishAllPublicationsToTestRepository", ":b:publishToMavenLocal",
             RELEASE, DRY_RUN, "-Dmaven.repo.local=${workspace.resolve("m2")}",
@@ -76,9 +78,9 @@ class MultiModulePublicationReleaseIntegrationTest {
         if (::workspace.isInitialized) workspace.close()
     }
 
-    // A dry run names each task it would run on a line of its own, and reports none to the test. The tasks of the
-    // included build-logic are no part of it: Gradle prints them as `> Task :build-logic:... SKIPPED`, also in a build
-    // that is refused.
+    // A dry run gives the test no task outcomes, so the tasks it would run are read from its output, which names each
+    // on a line of its own. The tasks of the included build-logic are no part of it: Gradle prints them as
+    // `> Task :build-logic:... SKIPPED`, also in a build that is refused.
     private fun BuildResult.listedTasks(): Set<String> =
         output.lines()
             .filter { it.startsWith(":") && it.endsWith(" SKIPPED") }
