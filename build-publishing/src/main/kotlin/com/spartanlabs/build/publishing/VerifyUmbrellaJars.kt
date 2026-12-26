@@ -61,7 +61,8 @@ internal abstract class VerifyUmbrellaJar : DefaultTask() {
      * One finding for each module of [modules] that is no folder under [rootDirectory], sorted by module; read when the
      * task runs.
      */
-    // No other input follows the folders themselves, so without this one a folder that goes would leave an old pass.
+    // The tree of sourceFiles holds a folder only where its include pattern matches the name as written: under a name
+    // such as ./core a folder that goes would leave an old pass without this input.
     @get:Input
     val folderFindings: List<String>
         get() = UmbrellaJarScan.missingFolders(rootDirectory.get().asFile, modules.get().sorted())
