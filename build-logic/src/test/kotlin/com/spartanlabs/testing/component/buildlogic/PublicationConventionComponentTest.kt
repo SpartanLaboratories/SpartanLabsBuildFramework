@@ -53,7 +53,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  * For these two kinds, the wiring of the rule that leaves test publications unsigned: every `Sign` task carries its
  * condition, which holds while no task graph has decided otherwise. For a version-catalog module, with the Maven publish
  * plugin's Gradle properties set to the contrary: an upload to Maven Central releases nothing, and a release waits for
- * Central's validation.
+ * Central's validation. At a release version, the two tasks of the Maven publish plugin that the check of an upload
+ * looks up exist, and the upload's has the version the check reads.
  */
 class PublicationConventionComponentTest {
 
@@ -203,6 +204,16 @@ class PublicationConventionComponentTest {
         // Read by its name: the task's type, which declares the property, is internal to the Maven publish plugin.
         val validation = project.tasks.getByName(release).property("validateDeployment") as Provider<*>
         assertEquals(DeploymentValidation.VALIDATED, validation.get())
+    }
+
+    @JUnitTest
+    fun `release - an upload has the two tasks and the version that the check of an upload reads`() {
+        val project = catalogModule("1.0.0")
+
+        val names = project.tasks.names
+        assertTrue("prepareMavenCentralPublishing" in names, "$names")
+        assertTrue("enableAutomaticMavenCentralPublishing" in names, "$names")
+        assertEquals("1.0.0", project.tasks.getByName("prepareMavenCentralPublishing").inputs.properties["version"])
     }
     //endregion
 

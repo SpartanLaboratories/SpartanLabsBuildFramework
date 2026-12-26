@@ -1,7 +1,10 @@
 package com.spartanlabs.buildlogic
 
 //region 2. Intended Function
+import javax.inject.Inject
+import org.gradle.api.InvalidUserDataException
 import org.gradle.api.Project
+import org.gradle.api.configuration.BuildFeatures
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPom
 import org.gradle.api.publish.maven.MavenPublication
@@ -227,4 +230,95 @@ internal fun signsFor(scheduledPublishTasks: Collection<String>): Boolean =
 // publishAllPublicationsToTestRepository and publish<Publication>PublicationToTestRepository.
 private val TEST_REPOSITORY_TASK_SUFFIX: String =
     "To" + RepositoryBuild.TEST_REPOSITORY_NAME.replaceFirstChar(Char::uppercaseChar) + "Repository"
+//endregion
+
+//region the upload to Maven Central and its release
+/** The Maven publish plugin's task that adds a module to the build's upload to Maven Central. */
+private const val UPLOAD_TASK = "prepareMavenCentralPublishing"
+
+/** The Maven publish plugin's task that makes the build's upload to Maven Central a release. */
+private const val RELEASE_TASK = "enableAutomaticMavenCentralPublishing"
+
+/**
+ * Gives a precompiled script plugin Gradle's [BuildFeatures]. Such a plugin has no constructor to inject into, so the
+ * service comes through an instance of this type that `ObjectFactory.newInstance` makes.
+ */
+internal interface InjectedBuildFeatures {
+    /** The features of this build invocation, isolated projects among them. */
+    @get:Inject
+    val buildFeatures: BuildFeatures
+}
+
+/**
+ * Fails a build that uploads this module to Maven Central without the module's own release where that upload could be
+ * released all the same. The Maven publish plugin uploads the modules of a build as one deployment, and the release of
+ * any of them releases all of it. A release cannot be undone: a version on Maven Central is never changed, removed or
+ * uploaded again.
+ *
+ * The check is made once per build, when the task graph is ready and before any task runs. It passes a build that does
+ * not upload this module or that runs the module's own release; [checkUploadWithoutRelease] decides every other. The
+ * failure is an [InvalidUserDataException] that names the module and, where it is seen, the release. Safe for the
+ * configuration cache and for isolated projects.
+ *
+ * Requires the Maven publish plugin's base, with Maven Central configured.
+ *
+ * @throws org.gradle.api.UnknownTaskException once the task graph is ready, if the plugin's upload or release task is
+ *   missing.
+ */
+fun Project.refuseReleasingUpload() {
+    val isolatedProjects = objects.newInstance(InjectedBuildFeatures::class.java).buildFeatures.isolatedProjects.active
+    gradle.taskGraph.whenReady {
+        // Looked up by name and asked of the graph by path, so a task the build does not run is not created.
+        val upload = tasks.named(UPLOAD_TASK)
+        val ownRelease = tasks.named(RELEASE_TASK)
+        if (hasTask(absoluteProjectPath(upload.name)) && !hasTask(absoluteProjectPath(ownRelease.name))) {
+            val isolated = isolatedProjects.get()
+            checkUploadWithoutRelease(
+                module = displayName.replaceFirstChar(Char::uppercaseChar),
+                version = upload.get().inputs.properties["version"]?.toString(),
+                // With isolated projects a module reads its own tasks alone, and the names of its child projects.
+                release = if (isolated) null else allTasks.firstOrNull { it.name == RELEASE_TASK }?.toString(),
+                othersHidden = isolated && (depth > 0 || childProjects.isNotEmpty()),
+            ).getOrThrow()
+        }
+    }
+}
+
+/**
+ * Checks an upload of a module to Maven Central in a build that does not release the module. An upload at a snapshot
+ * version joins no deployment, and passes. Any other fails where another module's release is seen, since that release
+ * would release this module too, and where the tasks of the build's other projects are hidden from the module, since
+ * such a release cannot be ruled out; with neither, it passes. A release cannot be undone, so a failure is for the
+ * build to stop on before any of its tasks runs.
+ *
+ * @param module the module, as the failure names it.
+ * @param version the version the upload is given; `null`, where it has none, counts as a release version.
+ * @param release the task of another module that releases the build's upload, or `null` where none is seen.
+ * @param othersHidden whether the build has other projects whose tasks the module cannot see.
+ * @return `Result.success(Unit)` where the upload may pass; a failure with an [InvalidUserDataException] where the
+ *   upload could release the module.
+ */
+internal fun checkUploadWithoutRelease(
+    module: String,
+    version: String?,
+    release: String?,
+    othersHidden: Boolean,
+): Result<Unit> = when {
+    version?.endsWith("-SNAPSHOT") == true -> Result.success(Unit)
+    release != null -> Result.failure(
+        InvalidUserDataException(
+            "$module would be released to Maven Central: the build uploads its modules as one deployment, and " +
+                "$release releases all of it. Release this module as well, with its " +
+                "publishAndReleaseToMavenCentral, or upload it in a build that releases nothing.",
+        ),
+    )
+    othersHidden -> Result.failure(
+        InvalidUserDataException(
+            "$module is uploaded to Maven Central without its release, and with Gradle's isolated projects the " +
+                "plugin cannot see whether another module releases the build's upload. Release this module with " +
+                "its publishAndReleaseToMavenCentral, or upload it with isolated projects off.",
+        ),
+    )
+    else -> Result.success(Unit)
+}
 //endregion

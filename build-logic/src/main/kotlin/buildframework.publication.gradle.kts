@@ -5,6 +5,7 @@ import com.spartanlabs.buildlogic.addTestRepository
 import com.spartanlabs.buildlogic.dependOnJvmPublication
 import com.spartanlabs.buildlogic.leaveTestPublicationsUnsigned
 import com.spartanlabs.buildlogic.organizationDefaults
+import com.spartanlabs.buildlogic.refuseReleasingUpload
 import com.spartanlabs.buildlogic.themeDokka
 //endregion
 
@@ -25,6 +26,7 @@ import com.vanniktech.maven.publish.VersionCatalog
 // unsigned in a build that publishes nowhere else. Each module sets its own POM name and description. A module on
 // another version line sets `version` before applying this convention, as `buildframework.markers-line` does.
 // An upload to Maven Central releases nothing; `publishAndReleaseToMavenCentral` releases.
+// A build that releases another module and only uploads this one fails before any of its tasks runs.
 // The release is the irreversible step: a version released to Maven Central cannot be changed or uploaded again.
 // Security-sensitive: a release needs the Central credentials and a signing key, both as Gradle properties and never
 // committed.
@@ -47,6 +49,7 @@ mavenPublishing {
     coordinates(project.group.toString(), project.name, project.version.toString())
     pom { organizationDefaults() }
 }
+refuseReleasingUpload()
 
 // The platform follows the module's kind plugin, whenever it is applied. A module with none of these plugins has
 // no publication.
