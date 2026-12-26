@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-26T02:43:22Z",
+  "generated": "2026-12-26T05:22:19Z",
   "asOf": "2026-12-26",
   "tree": {
-    "ref": "feat/issue-23-self-hosting",
-    "sha": "525a770"
+    "ref": "main",
+    "sha": "720237e"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -394,7 +394,7 @@
           {
             "issue": 23,
             "slug": "self-hosting",
-            "step": null
+            "step": "document"
           }
         ],
         "next": {
@@ -5386,19 +5386,55 @@
       ],
       "board": "23-self-hosting/dashboard.html",
       "folder": "23-self-hosting/",
-      "branch": null,
+      "branch": "feat/issue-23-self-hosting",
       "system": "test-harness",
-      "step": "plan",
-      "detail": "The consequences are recorded: no published file changes, the framework's latest release builds two of this repository's modules from now on, and six follow-ups are listed, first the conventions those two modules still switch off.",
-      "since": "2026-12-26T01:12:12Z",
-      "updated": "2026-12-26T02:31:52Z",
-      "qa": [],
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-26T04:15:42Z",
+      "updated": "2026-12-26T05:22:04Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-26",
+          "at": "2026-12-26T03:36:47Z",
+          "findings": {
+            "test": 6,
+            "code": 2
+          },
+          "severity": {
+            "minor": 4,
+            "other": 4
+          },
+          "route": "re-plan-then-remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "23-self-hosting/ca070e8d/tests/index.html"
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-26",
+          "at": "2026-12-26T04:13:16Z",
+          "findings": {
+            "test": 0,
+            "code": 3
+          },
+          "severity": {
+            "minor": 3,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "23-self-hosting/949b5d33/tests/index.html",
+          "inPlace": "fixed"
+        }
+      ],
       "qaMax": 3,
-      "status": "planning",
+      "status": "building",
       "fixOf": null,
       "landed": null,
       "reconciliation": {
-        "state": "planned",
+        "state": "partial",
         "landed": null,
         "total": null
       },
@@ -5423,15 +5459,100 @@
             "from": "2026-12-26T01:12:12Z",
             "to": "2026-12-26T01:12:12Z",
             "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-26T01:12:12Z",
+            "to": "2026-12-26T02:33:53Z",
+            "ms": 4901000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-26T02:33:53Z",
+            "to": "2026-12-26T02:33:53Z",
+            "ms": 0
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-26T02:33:53Z",
+            "to": "2026-12-26T02:58:51Z",
+            "ms": 1498000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-26T02:58:51Z",
+            "to": "2026-12-26T03:36:47Z",
+            "ms": 2276000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-26T03:36:47Z",
+            "to": "2026-12-26T04:01:27Z",
+            "ms": 1480000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-26T04:01:27Z",
+            "to": "2026-12-26T04:13:16Z",
+            "ms": 709000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-26T04:13:16Z",
+            "to": "2026-12-26T04:15:42Z",
+            "ms": 146000
           }
         ],
-        "activeMs": 452000,
+        "activeMs": 11462000,
         "untimed": 1,
         "rows": 12,
         "asBuilt": {
-          "pending": 12
+          "as-planned": 9,
+          "amended": 3
         },
-        "qa": [],
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-26T03:36:47Z",
+            "findings": {
+              "test": 6,
+              "code": 2
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-26T04:13:16Z",
+            "findings": {
+              "test": 0,
+              "code": 3
+            },
+            "route": "on-the-spot"
+          }
+        ],
         "sized": "2026-12-26T01:04:40Z",
         "merged": null
       },

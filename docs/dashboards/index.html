@@ -977,7 +977,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "t": "Repository build",
             "s": "built · included build",
             "d": {
-              "role": "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with eight conventions (buildframework.kotlin-jvm, .plugin-module, .multiplatform-library, .markers-line, .common-check, .test-sets, which serves the test source set of the module's kind, .nested-build-tests, and .publication, which gives Dokka to a Gradle plugin module in Kotlin and to a multiplatform library, writes the organization's POM entries, the licence Apache-2.0 and an SCM connection over https among them, signs nothing of a module a build publishes only to its test repository, and releases nothing with an upload to Maven Central, whatever Gradle property is set; a release waits up to an hour for Maven Central's validation), the task type GenerateBuildVersions that writes a plugin module's version constants, the task type VerifySharedSources, the guard of a check module's shared sources, the catalog helpers marker() and notation(), and the root scripts, which include build-base, build-catalog, build-jvm-library, build-publishing, markers-core, markers-core-commoncheck, test-harness and acceptance-tests and aggregate the API reference of the three plugins and the markers, on Gradle 9.7.1 and a JDK 21 toolchain. Its settings resolve from Maven Central alone and fail a build on a repository a project declares; on CI an init script outside the build puts a mirror of Maven Central first.",
+              "role": "Configures this repository's own modules from one source of versions: the included, unpublished build-logic with eight conventions (buildframework.kotlin-jvm, .plugin-module, .multiplatform-library, .markers-line, .common-check, .test-sets, which serves the test source set of the module's kind, .nested-build-tests, and .publication, which gives Dokka to a Gradle plugin module in Kotlin and to a multiplatform library, writes the organization's POM entries, the licence Apache-2.0 and an SCM connection over https among them, signs nothing of a module a build publishes only to its test repository, and releases nothing with an upload to Maven Central, whatever Gradle property is set; a release waits up to an hour for Maven Central's validation), the task type GenerateBuildVersions that writes a plugin module's version constants, the task type VerifySharedSources, the guard of a check module's shared sources, the catalog helpers marker() and notation(), and the root scripts, which include build-base, build-catalog, build-jvm-library, build-publishing, markers-core, markers-core-commoncheck, test-harness and acceptance-tests and aggregate the API reference of the three plugins and the markers, on Gradle 9.7.1 and a JDK 21 toolchain. Its settings resolve from Maven Central alone and fail a build on a repository a project declares. They import the catalog of the framework's latest release as spartan, and that release builds the two test modules, test-harness and acceptance-tests, through its JVM library plugin; build-logic gives those two their nested-build convention alone. On CI an init script outside the build puts a mirror of Maven Central first.",
               "issues": "Built; the architecture, §6.1."
             }
           },
@@ -1075,7 +1075,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "t": "Test harness",
             "s": "built · unpublished",
             "d": {
-              "role": "Lets a test describe a sample build, run it as a nested build through Gradle TestKit and read what it produced: the workspace, nested builds, sample projects with their plugin source, six readers of what a build writes, a version catalog among it, a reader of a Markdown document's Kotlin blocks, and a throwaway signing key, in com.spartanlabs.testing.support.build, and for the plugin modules' tests an in-memory project with the plugins asked for and the repository's files (its directory and a catalog version). Unpublished; its tests, in five sets, also put build-logic's conventions under nested builds. Configured by build-logic's kotlin-jvm, test-sets and nested-build-tests conventions, and compiled for Java 17, so a plugin module's tests resolve it.",
+              "role": "Lets a test describe a sample build, run it as a nested build through Gradle TestKit and read what it produced: the workspace, nested builds, sample projects with their plugin source, six readers of what a build writes, a version catalog among it, a reader of a Markdown document's Kotlin blocks, and a throwaway signing key, in com.spartanlabs.testing.support.build, and for the plugin modules' tests an in-memory project with the plugins asked for and the repository's files (its directory and a catalog version). Unpublished; its tests, in five sets, also put build-logic's conventions under nested builds. Built by the framework's latest release through its JVM library plugin, with build-logic's nested-build-tests convention, and compiled for Java 17, so a plugin module's tests resolve it.",
               "issues": "Built; the architecture, §6.8."
             }
           },
@@ -1089,7 +1089,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "t": "Acceptance tests",
             "s": "built · unpublished",
             "d": {
-              "role": "Proves the framework as a library consumes it, from published files alone. Its nested-build sets first publish the three plugin modules and the catalog to their test repositories. Sample libraries then import the catalog and apply the plugins by alias from those files, with Maven Central for the rest: every convention with the library's own settings, a signed release a consumer resolves, thirteen root scripts, a convention plugin of the library's own on either plugin's marker alone, two framework versions in one build, the configuration cache and isolated projects. One class builds the Kotlin the README shows: the library it describes, that library's other form, and each other block as a module's script. Three classes read the published files themselves. Unpublished; configured by build-logic's kotlin-jvm, test-sets and nested-build-tests conventions.",
+              "role": "Proves the framework as a library consumes it, from published files alone. Its nested-build sets first publish the three plugin modules and the catalog to their test repositories. Sample libraries then import the catalog and apply the plugins by alias from those files, with Maven Central for the rest: every convention with the library's own settings, a signed release a consumer resolves, thirteen root scripts, a convention plugin of the library's own on either plugin's marker alone, two framework versions in one build, the configuration cache and isolated projects. One class builds the Kotlin the README shows: the library it describes, that library's other form, and each other block as a module's script. Three classes read the published files themselves. Unpublished; built by the framework's latest release through its JVM library plugin, with build-logic's nested-build-tests convention.",
               "issues": "Built; the architecture, §6.9."
             }
           },
@@ -1123,7 +1123,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           }
         ],
         "deps": [
-          ["rb", "th", "configures"],
+          ["rb", "th", "nested-build tasks"],
           ["jvm", "base", "applies"],
           ["pub", "base", "applies"],
           ["pub", "chk", "registers"],
@@ -1548,7 +1548,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "part": "sys:repository-build",
               "cells": [
                 {"text": "Repository build", "head": true},
-                "A build fails rather than warns: a repository a project declares (FAIL_ON_PROJECT_REPOS), a test-set task that runs no test, a Dokka warning (failOnWarning), a test set declared twice, a set task's name already taken or a set declared in a module whose kind gives it no test source set (InvalidUserDataException). buildframework.markers-line fails a module that applies it after the publication convention or has no markersVersion; buildframework.common-check fails a module not named <library>-commoncheck, and its verifySharedSources fails the build, naming the directory, when the library's shared sources hold no Kotlin source. The root's integrationTest, e2eTest and nonfunctionalTest run no test of the root's own, so a set no module declares yet can be named at the root without failing; the first and the last also run build-logic's sets of those names. Gradle retries a repository request that fails with a server error, a request timeout, too many requests or a dropped connection, in up to 5 tries 2, 4, 8 and 16 s apart (gradle.properties, held by the gating RootBuildFilesGatingTest); a 401, 403, 404, an unknown host or a TLS error is not retried, and nothing else is. {gap|Known gap: in a multiplatform module with no JVM target the test task the test-sets convention registers depends on a jvmTest that is not there, so a build that runs it fails; no module of this build is of that kind.} {gap|Known gap: a build that releases one module to Maven Central releases every module it uploads; nothing refuses such a build.} {gap|Known gap: a release whose wait for Maven Central's validation ends after an hour fails its build, and its upload can still be published.}"
+                "A build fails rather than warns: a repository a project declares (FAIL_ON_PROJECT_REPOS), a set a module declares or names that selects no test (the two test modules name theirs; a set they do not name passes), a Dokka warning (failOnWarning), a test set declared twice, a set task's name already taken or a set declared in a module whose kind gives it no test source set (InvalidUserDataException). buildframework.markers-line fails a module that applies it after the publication convention or has no markersVersion; buildframework.common-check fails a module not named <library>-commoncheck, and its verifySharedSources fails the build, naming the directory, when the library's shared sources hold no Kotlin source. The root's integrationTest, e2eTest and nonfunctionalTest run no test of the root's own, so a set no module declares yet can be named at the root without failing; the first and the last also run build-logic's sets of those names. Gradle retries a repository request that fails with a server error, a request timeout, too many requests or a dropped connection, in up to 5 tries 2, 4, 8 and 16 s apart (gradle.properties, held by the gating RootBuildFilesGatingTest); a 401, 403, 404, an unknown host or a TLS error is not retried, and nothing else is. {gap|Known gap: in a multiplatform module with no JVM target the test task the test-sets convention registers depends on a jvmTest that is not there, so a build that runs it fails; no module of this build is of that kind.} {gap|Known gap: a build that releases one module to Maven Central releases every module it uploads; nothing refuses such a build.} {gap|Known gap: a release whose wait for Maven Central's validation ends after an hour fails its build, and its upload can still be published.}"
               ]
             },
             {
@@ -1760,7 +1760,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "187 classes · 1212 tests",
+      "sub": "191 classes · 1233 tests",
       "body": [
         {
           "id": "table",
@@ -1773,7 +1773,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "part": "sys:repository-build",
               "cells": [
                 {"text": "Repository build", "head": true},
-                "build-logic: gating 10 classes, 86 tests · component 13, 114 · deterministic 5, 26 under check; integration 2, 7 · nonfunctional 2, 12 on their own tasks, which the root's tasks of those names run; three integration tests each start one offline nested build. The workflow folder, the init script of CI's mirror, website/ and markers-core-commoncheck's script are inputs of gatingTest and test. One gating class, ReleaseDocumentsGatingTest, holds the README's coordinates and the two changelogs to the versions in gradle.properties. Report: build-logic/build/reports/tests/test/index.html, from `./gradlew :build-logic:test`. Its conventions' nested-build tests are the test harness's. {gap|Known gap: no test compares the organization's entries in a plugin marker's POM.}"
+                "build-logic: gating 10 classes, 91 tests · component 13, 114 · deterministic 5, 26 under check; integration 2, 7 · nonfunctional 2, 12 on their own tasks, which the root's tasks of those names run; three integration tests each start one offline nested build. The workflow folder, the Dependabot file, the init script of CI's mirror, website/ and markers-core-commoncheck's script are inputs of gatingTest and test. One gating class, ReleaseDocumentsGatingTest, holds the README's coordinates and the two changelogs to the versions in gradle.properties. Report: build-logic/build/reports/tests/test/index.html, from `./gradlew :build-logic:test`. Its conventions' nested-build tests are the test harness's. {gap|Known gap: no test compares the organization's entries in a plugin marker's POM.}"
               ]
             },
             {
@@ -1836,7 +1836,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "part": "sys:test-harness",
               "cells": [
                 {"text": "Test harness", "head": true},
-                "test-harness: gating 3 classes, 22 tests · component 14, 142 · deterministic 14, 138 under test; integration 6, 50 · nonfunctional 10, 34 on their own tasks, which start nested builds and are not on check. They hold the nested-build tests of build-logic's conventions. Reports: test-harness/build/reports/tests/<task>/index.html."
+                "test-harness: gating 4 classes, 26 tests · component 14, 142 · deterministic 14, 138 under test; integration 6, 50 · nonfunctional 10, 34 on their own tasks, which start nested builds and are not on check. They hold the nested-build tests of build-logic's conventions. Reports: test-harness/build/reports/tests/<task>/index.html."
               ]
             },
             {
@@ -1845,7 +1845,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "part": "sys:acceptance-tests",
               "cells": [
                 {"text": "Acceptance tests", "head": true},
-                "acceptance-tests: gating 2 classes, 6 tests under check; e2e 11, 72 · nonfunctional 1, 3 on their own tasks, which publish the four modules of the framework line to their test repositories first, and are not on check. They start 37 nested builds through the test harness, each framework plugin and the catalog taken from those files; the three classes that read the published files start none. One class builds every Kotlin block of the README, the library its account describes among them. Reports: acceptance-tests/build/reports/tests/<task>/index.html. {gap|No test holds the README's prose, tables and shell commands.}"
+                "acceptance-tests: gating 3 classes, 11 tests under check; e2e 11, 72 · nonfunctional 1, 3 on their own tasks, which publish the four modules of the framework line to their test repositories first, and are not on check. They start 37 nested builds through the test harness, each framework plugin and the catalog taken from those files; the three classes that read the published files start none. One class builds every Kotlin block of the README, the library its account describes among them. Reports: acceptance-tests/build/reports/tests/<task>/index.html. {gap|No test holds the README's prose, tables and shell commands.}"
               ]
             },
             {
@@ -1854,7 +1854,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "part": "sys:continuous-integration",
               "cells": [
                 {"text": "Continuous integration", "head": true},
-                "no tests of its own: build-logic's gating WorkflowsGatingTest (16 tests) checks ci.yml's job names, triggers, conditions, commands, JDK, the limit of a set's job, the job that sums up the sets, its permission, its concurrency and the pin of every action of both workflows, and holds the step and the statements of the init script of the mirror of Maven Central; its integration MavenCentralMirrorIntegrationTest (3 tests) applies the script in offline nested builds and reads the order of the repositories. markers-core's gating MarkersConsumersGatingTest (1 test) holds the markers' sample to the mirror. {gap|No test compares the job names with the ruleset.}"
+                "no tests of its own: build-logic's gating WorkflowsGatingTest (16 tests) checks ci.yml's job names, triggers, conditions, commands, JDK, the limit of a set's job, the job that sums up the sets, its permission, its concurrency and the pin of every action of every workflow, but the release workflow's call of the organization's shared one, and holds the step and the statements of the init script of the mirror of Maven Central; its integration MavenCentralMirrorIntegrationTest (3 tests) applies the script in offline nested builds and reads the order of the repositories. markers-core's gating MarkersConsumersGatingTest (1 test) holds the markers' sample to the mirror. {gap|No test compares the job names with the ruleset.}"
               ]
             },
             {
@@ -2294,7 +2294,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 43 issues · 2026-12-25",
+      "sub": "2 items · 49 issues · 2026-12-26",
       "body": [
         {
           "id": "roadmap",
@@ -2474,15 +2474,18 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue · 31 issues, 11 of them in other repositories}",
               "chain": {
-                "landed": 0,
-                "total": 31,
+                "landed": 1,
+                "total": 37,
                 "units": [
-                  {"name": "CI's dependency resolution", "state": "current"},
-                  {"name": "The framework built by its own release", "state": "todo"},
+                  {"name": "CI's dependency resolution", "state": "done"},
+                  {"name": "The framework built by its own release", "state": "current"},
                   {"name": "This build's release guard", "state": "todo"},
                   {"name": "The release process and the publishing plugin", "state": "todo"},
                   {"name": "Umbrella check: a folder that does not exist", "state": "todo"},
+                  {"name": "Java-floor check: versioned classes", "state": "todo"},
                   {"name": "The JVM library plugin under isolated projects", "state": "todo"},
+                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "todo"},
+                  {"name": "The framework's modules on a release", "state": "todo"},
                   {"name": "KotlinBottools onto the framework", "state": "todo"},
                   {"name": "The Kotlin a library promises its consumers", "state": "todo"},
                   {"name": "Test fixtures of a published module", "state": "todo"},
@@ -2491,6 +2494,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "The Gradle the framework is tested on", "state": "todo"},
                   {"name": "The multiplatform library plugin", "state": "todo"},
                   {"name": "The markers for JavaScript and Wasm", "state": "todo"},
+                  {"name": "The markers on a release", "state": "todo"},
                   {"name": "GeneralTools 3.0.0 onto the framework", "state": "todo"},
                   {"name": "SpartanGraphics onto the framework", "state": "todo"},
                   {"name": "WebTools: the multiplatform modules", "state": "todo"},
@@ -2504,6 +2508,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "The in-memory project helper's tests", "state": "todo"},
                   {"name": "A smoke test of behaviour in the gating sets", "state": "todo"},
                   {"name": "System types on the state board", "state": "todo"},
+                  {"name": "The project site's dependency resolution", "state": "todo"},
+                  {"name": "The Java floor of an unpublished module", "state": "todo"},
                   {"name": "How Gradle plugin code logs", "state": "todo"},
                   {"name": "The framework's card on the organization's page", "state": "todo"},
                   {"name": "MyGameServer's compiler", "state": "todo"},
@@ -2526,7 +2532,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                         {"id": "continuous-integration", "text": "Continuous integration", "system": "continuous-integration"},
                         {"id": "repository-build", "text": "Repository build", "system": "repository-build"},
                         {"id": "markers", "text": "Markers", "system": "markers"},
-                        {"id": "open", "text": "open"}
+                        {"id": "closed", "text": "closed"}
                       ]
                     },
                     {
@@ -2538,6 +2544,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "badges": [
                         {"id": "test-harness", "text": "Test harness", "system": "test-harness"},
                         {"id": "acceptance-tests", "text": "Acceptance tests", "system": "acceptance-tests"},
+                        {"id": "repository-build", "text": "Repository build", "system": "repository-build"},
+                        {"id": "continuous-integration", "text": "Continuous integration", "system": "continuous-integration"},
+                        {"id": "version-catalog", "text": "Version catalog", "system": "version-catalog"},
+                        {"id": "base-plugin", "text": "Base plugin", "system": "base-plugin"},
+                        {"id": "jvm-library-plugin", "text": "JVM library plugin", "system": "jvm-library-plugin"},
                         {"id": "open", "text": "open"}
                       ]
                     },
@@ -2568,12 +2579,46 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       ]
                     },
                     {
+                      "id": "spartanlabsbuildframework-73",
+                      "issue": 73,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "verifyJavaFloor skips versioned classes that the floor's own Java release loads",
+                      "board": true,
+                      "badges": [
+                        {"id": "published-output-checks", "text": "Published-output checks", "system": "published-output-checks"},
+                        {"id": "open", "text": "open"}
+                      ]
+                    },
+                    {
                       "id": "spartanlabsbuildframework-37",
                       "issue": 37,
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "With isolated projects, the JVM library plugin fails in a root project with any project below it",
                       "board": true,
                       "badges": [{"id": "jvm-library-plugin", "text": "JVM library plugin", "system": "jvm-library-plugin"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-78",
+                      "issue": 78,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "A Gradle plugin module and a version catalog in the publishing plugin",
+                      "board": true,
+                      "badges": [{"id": "publishing-plugin", "text": "Publishing plugin", "system": "publishing-plugin"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-79",
+                      "issue": 79,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The framework's own modules built and published by its latest release",
+                      "board": true,
+                      "badges": [
+                        {"id": "repository-build", "text": "Repository build", "system": "repository-build"},
+                        {"id": "version-catalog", "text": "Version catalog", "system": "version-catalog"},
+                        {"id": "base-plugin", "text": "Base plugin", "system": "base-plugin"},
+                        {"id": "jvm-library-plugin", "text": "JVM library plugin", "system": "jvm-library-plugin"},
+                        {"id": "publishing-plugin", "text": "Publishing plugin", "system": "publishing-plugin"},
+                        {"id": "open", "text": "open"}
+                      ]
                     },
                     {
                       "id": "kotlinbottools-89",
@@ -2637,6 +2682,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "issue": 20,
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "JavaScript and Wasm targets for the markers",
+                      "board": true,
+                      "badges": [{"id": "markers", "text": "Markers", "system": "markers"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-80",
+                      "issue": 80,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The markers built and published by the framework's latest release",
                       "board": true,
                       "badges": [{"id": "markers", "text": "Markers", "system": "markers"}, {"id": "open", "text": "open"}]
                     },
@@ -2750,6 +2803,25 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "badges": [{"id": "open", "text": "open"}]
                     },
                     {
+                      "id": "spartanlabsbuildframework-74",
+                      "issue": 74,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The Pages workflow still resolves from Maven Central alone, so Central's HTTP 429 can fail a site deploy",
+                      "board": true,
+                      "badges": [{"id": "project-site", "text": "Project site", "system": "project-site"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-71",
+                      "issue": 71,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "Check the Java floor of a module that is not published",
+                      "board": true,
+                      "badges": [
+                        {"id": "published-output-checks", "text": "Published-output checks", "system": "published-output-checks"},
+                        {"id": "open", "text": "open"}
+                      ]
+                    },
+                    {
                       "id": "github-37",
                       "issue": 37,
                       "repo": "SpartanLaboratories/.github",
@@ -2774,7 +2846,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "id": "mygameclient-9",
                       "issue": 9,
                       "repo": "SpartanLabsGaming/MyGameClient",
-                      "title": "The compiler moves to a Kotlin that reads the next gametools",
+                      "title": "The compiler and the Gradle wrapper move to the build framework's",
                       "badges": [{"id": "repository", "text": "SpartanLabsGaming/MyGameClient"}, {"id": "open", "text": "open"}]
                     }
                   ]
@@ -2788,7 +2860,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "7 open · 2026-12-25",
+      "sub": "3 open · 2026-12-26",
       "body": [
         {
           "id": "issues",
@@ -2811,44 +2883,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "badges": [{"id": "jvm-library-plugin", "text": "JVM library plugin", "system": "jvm-library-plugin"}, {"id": "open", "text": "open"}]
             },
             {
-              "id": "spartanlabsbuildframework-39",
-              "issue": 39,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "The publication convention's Kotlin/JVM branch does not name its Javadoc jar",
-              "board": true,
-              "badges": [{"id": "repository-build", "text": "Repository build", "system": "repository-build"}, {"id": "open", "text": "open"}]
-            },
-            {
               "id": "spartanlabsbuildframework-56",
               "issue": 56,
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "The publication convention gives a Gradle plugin module without Kotlin a javadoc jar of a Dokka task it never registers",
               "board": true,
               "badges": [{"id": "repository-build", "text": "Repository build", "system": "repository-build"}, {"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-71",
-              "issue": 71,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "Check the Java floor of a module that is not published",
-              "board": true,
-              "badges": [{"id": "published-output-checks", "text": "Published-output checks", "system": "published-output-checks"}, {"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-73",
-              "issue": 73,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "verifyJavaFloor skips versioned classes that the floor's own Java release loads",
-              "board": true,
-              "badges": [{"id": "published-output-checks", "text": "Published-output checks", "system": "published-output-checks"}, {"id": "open", "text": "open"}]
-            },
-            {
-              "id": "spartanlabsbuildframework-74",
-              "issue": 74,
-              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-              "title": "The Pages workflow still resolves from Maven Central alone, so Central's HTTP 429 can fail a site deploy",
-              "board": true,
-              "badges": [{"id": "project-site", "text": "Project site", "system": "project-site"}, {"id": "open", "text": "open"}]
             }
           ]
         }
@@ -2945,6 +2985,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "text": "[#46](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/46) [CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central](board:46) — the issue board that made CI's builds and their nested builds ask a mirror of Maven Central first, with the repository build's tests of it and the markers' sample that reads its address; [as built](file:docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/final-implementation.md), [the known gaps it leaves](file:docs/plans/1-jvm-build-framework/5-ci/consequences.md#8-known-gaps)"
             },
             {
+              "id": "23-test-harness-acceptance-tests",
+              "text": "[#23](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/23) [test-harness and acceptance-tests built by the latest release](board:23) — the issue board that gave the two test modules to the framework's latest release, with the repository build, the tests and the guide that go with it; [as built](file:docs/plans/23-self-hosting/final-implementation.md), [its consequences and known gaps](file:docs/plans/23-self-hosting/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -2970,6 +3014,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "12": "at:docs/plans/1-jvm-build-framework/12-acceptance-tests",
       "13": "at:docs/plans/1-jvm-build-framework/13-project-site",
       "14": "at:docs/plans/1-jvm-build-framework/14-first-release",
+      "23": "at:docs/plans/23-self-hosting",
       "33": "at:docs/plans/1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence",
       "34": "at:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope",
       "36": "at:docs/plans/1-jvm-build-framework/3-repository-build/36-publication-auto-release",
@@ -2986,7 +3031,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <script type="application/json" id="systems">
 {
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "systems": [
     {
       "slug": "spartanlabsbuildframework",
@@ -2999,8 +3044,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         "."
       ],
       "version": null,
-      "asIs": {"ref": "fix/issue-46-testkit-maven-central-429", "sha": "00c77a6", "date": "2026-12-25T18:50:50Z"},
-      "lastAmended": {"issue": 46, "sha": "00c77a6"},
+      "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"},
+      "lastAmended": {"issue": 23, "sha": "a264202"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/",
@@ -3018,12 +3063,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "parent": null,
       "status": "built",
       "visibility": "internal-repo",
-      "function": "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with its eight conventions, the task that generates a plugin module's version constants, the guard of a check module's shared sources and the catalog helpers, and the root scripts.",
+      "function": "Configures this repository's own modules from one source of versions: the included, unpublished build-logic with its eight conventions, the task that generates a plugin module's version constants, the guard of a check module's shared sources and the catalog helpers, and the root scripts, which take the framework's latest release from Maven Central to build the test harness and the acceptance tests.",
       "paths": [
         "build-logic/",
         "settings.gradle.kts",
         "build.gradle.kts",
-        "gradle/build.versions.toml"
+        "gradle/build.versions.toml",
+        ".github/dependabot.yml"
       ],
       "plannedBy": {
         "issue": 1,
@@ -3034,7 +3080,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "c4": {
         "workspace.dsl": "repo.rb",
         "repository-build/workspace.dsl": "repo.rb"
-      }, "asIs": {"ref": "fix/issue-46-testkit-maven-central-429", "sha": "00c77a6", "date": "2026-12-25T18:50:50Z"}, "lastAmended": {"issue": 46, "sha": "00c77a6"}
+      }, "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"}, "lastAmended": {"issue": 23, "sha": "a264202"}
     },
     {
       "slug": "version-catalog",
@@ -3058,7 +3104,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "c4": {
         "workspace.dsl": "repo.cat",
         "version-catalog/workspace.dsl": "repo.cat"
-      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}, "version": "1.0.0"
+      }, "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"}, "lastAmended": {"issue": 23, "sha": "a264202"}, "version": "1.0.0"
     },
     {
       "slug": "base-plugin",
@@ -3081,7 +3127,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "c4": {
         "workspace.dsl": "repo.base",
         "base-plugin/workspace.dsl": "repo.base"
-      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}, "version": "1.0.0"
+      }, "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"}, "lastAmended": {"issue": 23, "sha": "a264202"}, "version": "1.0.0"
     },
     {
       "slug": "jvm-library-plugin",
@@ -3104,7 +3150,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "c4": {
         "workspace.dsl": "repo.jvm",
         "jvm-library-plugin/workspace.dsl": "repo.jvm"
-      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}, "version": "1.0.0"
+      }, "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"}, "lastAmended": {"issue": 23, "sha": "a264202"}, "version": "1.0.0"
     },
     {
       "slug": "publishing-plugin",
@@ -3232,7 +3278,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "c4": {
         "workspace.dsl": "repo.th",
         "test-harness/workspace.dsl": "repo.th"
-      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}
+      }, "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"}, "lastAmended": {"issue": 23, "sha": "a264202"}
     },
     {
       "slug": "acceptance-tests",
@@ -3254,7 +3300,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "c4": {
         "workspace.dsl": "repo.at",
         "acceptance-tests/workspace.dsl": "repo.at"
-      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}
+      }, "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"}, "lastAmended": {"issue": 23, "sha": "a264202"}
     },
     {
       "slug": "continuous-integration",
@@ -3277,7 +3323,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "c4": {
         "workspace.dsl": "repo.ci",
         "continuous-integration/workspace.dsl": "repo.ci"
-      }, "asIs": {"ref": "fix/issue-46-testkit-maven-central-429", "sha": "00c77a6", "date": "2026-12-25T18:50:50Z"}, "lastAmended": {"issue": 46, "sha": "00c77a6"}
+      }, "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"}, "lastAmended": {"issue": 23, "sha": "a264202"}
     },
     {
       "slug": "project-site",
@@ -3312,19 +3358,19 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "spartanlabsbuildframework",
   "version": null,
-  "asIs": {"ref": "fix/issue-46-testkit-maven-central-429", "sha": "00c77a6", "date": "2026-12-25T18:50:50Z"},
-  "lastAmended": {"issue": 46, "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central", "sha": "00c77a6"},
-  "written": {"sha": "00c77a6"},
-  "consumers": {"computed": {"sha": "00c77a6", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-25T19:31:28Z", "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}, "systems": [{"slug": "version-catalog", "org": 0, "repos": [], "inside": 6, "outside": 1}, {"slug": "base-plugin", "org": 0, "repos": [], "inside": 12, "outside": 1}, {"slug": "jvm-library-plugin", "org": 0, "repos": [], "inside": 4, "outside": 1}, {"slug": "publishing-plugin", "org": 0, "repos": [], "inside": 4, "outside": 2}, {"slug": "published-output-checks", "org": 0, "repos": [], "inside": 5, "outside": 1}, {"slug": "markers", "org": 0, "repos": [], "inside": 2, "outside": 2}]},
-  "figures": {"computed": {"sha": "00c77a6", "from": "git"}, "systems": [{"slug": "version-catalog", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}}, {"slug": "base-plugin", "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}}, {"slug": "jvm-library-plugin", "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}}, {"slug": "publishing-plugin", "source": {"files": 11, "lines": 917}, "types": {"public": 6, "internal": 3}, "seams": 6, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 25, "tests": 109}}, {"slug": "published-output-checks", "source": {"files": 12, "lines": 1601}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 24, "tests": 124}}, {"slug": "markers", "source": {"files": 1, "lines": 20}, "types": {"public": 1, "internal": 0}, "seams": 0, "dump": {"lines": 3, "classes": 1, "members": 0}, "tests": {"classes": 6, "tests": 28}}, {"slug": "test-harness", "source": {"files": 18, "lines": 2166}, "types": {"public": 13, "internal": 1}, "seams": 0, "dump": null, "tests": {"classes": 47, "tests": 386}}, {"slug": "acceptance-tests", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 14, "tests": 81}}]},
-  "surface": {"computed": {"sha": "00c77a6", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/", "modules": [{"module": "build-base", "explicitApi": true, "version": null, "dump": {"path": "build-base/api/build-base.api", "lines": 27, "classes": 5, "members": 12}}, {"module": "build-publishing", "explicitApi": true, "version": null, "dump": {"path": "build-publishing/api/build-publishing.api", "lines": 62, "classes": 10, "members": 32}}, {"module": "markers-core", "explicitApi": true, "version": null, "dump": {"path": "markers-core/api/markers-core.api", "lines": 3, "classes": 1, "members": 0}}], "types": [{"name": "ExperimentalSpartanBuildApi", "kind": "annotation", "mods": "annotation", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/ExperimentalSpartanBuildApi.kt", "line": 24, "ref": "build-base/com.spartanlabs.build/-experimental-spartan-build-api/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "SpartanBuildDsl", "kind": "annotation", "mods": "annotation", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildDsl.kt", "line": 21, "ref": "build-base/com.spartanlabs.build/-spartan-build-dsl/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "SpartanBuildExtension", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildExtension.kt", "line": 37, "ref": "build-base/com.spartanlabs.build/-spartan-build-extension/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 9, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "javaFloor", "how": "abstract", "kind": "val", "protected": false, "line": 46}, {"name": "javaToolchain", "how": "abstract", "kind": "val", "protected": false, "line": 54}, {"name": "kotlinLanguageVersion", "how": "abstract", "kind": "val", "protected": false, "line": 62}, {"name": "kotlinApiVersion", "how": "abstract", "kind": "val", "protected": false, "line": 71}, {"name": "experimentalMarker", "how": "abstract", "kind": "val", "protected": false, "line": 82}, {"name": "testSets", "how": "abstract", "kind": "val", "protected": false, "line": 86}, {"name": "staticAnalysis", "how": "abstract", "kind": "val", "protected": false, "line": 99}]}, {"name": "SpartanBuildFramework", "kind": "object", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildFramework.kt", "line": 5, "ref": "build-base/com.spartanlabs.build/-spartan-build-framework/index.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 4, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "StaticAnalysisSettings", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/StaticAnalysisSettings.kt", "line": 15, "ref": "build-base/com.spartanlabs.build/-static-analysis-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [], "returnedBy": [{"member": "SpartanBuildExtension.getStaticAnalysis", "system": "base-plugin"}], "hooks": [{"name": "configFile", "how": "abstract", "kind": "val", "protected": false, "line": 22}]}, {"name": "registerTestSetTasks", "kind": "fun", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 33, "ref": "build-base/com.spartanlabs.build/register-test-set-tasks.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 32, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "addTestDependencies", "kind": "fun", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 67, "ref": "build-base/com.spartanlabs.build/add-test-dependencies.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 66, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "TestSetsSettings", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TestSetsSettings.kt", "line": 16, "ref": "build-base/com.spartanlabs.build/-test-sets-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "SpartanBuildExtension.getTestSets", "system": "base-plugin"}], "hooks": [{"name": "packageRoot", "how": "abstract", "kind": "val", "protected": false, "line": 23}, {"name": "packageSuffix", "how": "abstract", "kind": "val", "protected": false, "line": 31}]}, {"name": "ApiDocsSettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ApiDocsSettings.kt", "line": 24, "ref": "build-publishing/com.spartanlabs.build.publishing/-api-docs-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 3, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "styleSheets", "how": "abstract", "kind": "val", "protected": false, "line": 31}, {"name": "assets", "how": "abstract", "kind": "val", "protected": false, "line": 39}, {"name": "footer", "how": "abstract", "kind": "val", "protected": false, "line": 46}]}, {"name": "PomSettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PomSettings.kt", "line": 27, "ref": "build-publishing/com.spartanlabs.build.publishing/-pom-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 10, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "LicenseSettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PomSettings.kt", "line": 114, "ref": "build-publishing/com.spartanlabs.build.publishing/-license-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "PomSettings.getLicense", "system": "publishing-plugin"}], "hooks": [{"name": "name", "how": "abstract", "kind": "val", "protected": false, "line": 116}, {"name": "url", "how": "abstract", "kind": "val", "protected": false, "line": 122}]}, {"name": "DeveloperSettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PomSettings.kt", "line": 136, "ref": "build-publishing/com.spartanlabs.build.publishing/-developer-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 3, "implementers": [], "plugs": [], "returnedBy": [{"member": "PomSettings.getDeveloper", "system": "publishing-plugin"}], "hooks": [{"name": "id", "how": "abstract", "kind": "val", "protected": false, "line": 138}, {"name": "name", "how": "abstract", "kind": "val", "protected": false, "line": 144}, {"name": "url", "how": "abstract", "kind": "val", "protected": false, "line": 147}]}, {"name": "OrganizationSettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PomSettings.kt", "line": 161, "ref": "build-publishing/com.spartanlabs.build.publishing/-organization-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "PomSettings.getOrganization", "system": "publishing-plugin"}], "hooks": [{"name": "name", "how": "abstract", "kind": "val", "protected": false, "line": 163}, {"name": "url", "how": "abstract", "kind": "val", "protected": false, "line": 166}]}, {"name": "RepositorySettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/RepositorySettings.kt", "line": 24, "ref": "build-publishing/com.spartanlabs.build.publishing/-repository-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "url", "how": "abstract", "kind": "val", "protected": false, "line": 30}, {"name": "sourceRef", "how": "abstract", "kind": "val", "protected": false, "line": 39}]}, {"name": "ChecksSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 30, "ref": "build-publishing/com.spartanlabs.build.publishing/-checks-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 6, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "loggingBackend", "how": "abstract", "kind": "val", "protected": false, "line": 33}, {"name": "releaseMetadata", "how": "abstract", "kind": "val", "protected": false, "line": 46}, {"name": "umbrellaJars", "how": "abstract", "kind": "val", "protected": false, "line": 59}]}, {"name": "LoggingBackendSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 84, "ref": "build-publishing/com.spartanlabs.build.publishing/-logging-backend-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getLoggingBackend", "system": "published-output-checks"}], "hooks": [{"name": "enabled", "how": "abstract", "kind": "val", "protected": false, "line": 89}, {"name": "additionalBarredModules", "how": "abstract", "kind": "val", "protected": false, "line": 95}]}, {"name": "ReleaseMetadataSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 112, "ref": "build-publishing/com.spartanlabs.build.publishing/-release-metadata-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getReleaseMetadata", "system": "published-output-checks"}], "hooks": [{"name": "strictPins", "how": "abstract", "kind": "val", "protected": false, "line": 119}]}, {"name": "UmbrellaJarsSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 134, "ref": "build-publishing/com.spartanlabs.build.publishing/-umbrella-jars-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getUmbrellaJars", "system": "published-output-checks"}], "hooks": [{"name": "modules", "how": "abstract", "kind": "val", "protected": false, "line": 140}]}, {"name": "SupportedExtension", "kind": "annotation", "mods": "annotation", "system": "markers", "set": "commonMain", "file": "markers-core/src/commonMain/kotlin/com/spartanlabs/annotation/SupportedExtension.kt", "line": 20, "ref": "markers-core/com.spartanlabs.annotation/-supported-extension/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}], "functions": [{"name": "registerTestSetTasks", "kind": "fun", "system": "base-plugin", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 33, "inDump": false}, {"name": "addTestDependencies", "kind": "fun", "system": "base-plugin", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 67, "inDump": false}], "taken": []}
+  "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"},
+  "lastAmended": {"issue": 23, "title": "test-harness and acceptance-tests built by the latest release", "sha": "a264202"},
+  "written": {"sha": "a264202"},
+  "consumers": {"computed": {"sha": "a264202", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-26T05:19:57Z", "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}, "systems": [{"slug": "version-catalog", "org": 0, "repos": [], "inside": 8, "outside": 1}, {"slug": "base-plugin", "org": 0, "repos": [], "inside": 12, "outside": 1}, {"slug": "jvm-library-plugin", "org": 0, "repos": [], "inside": 7, "outside": 1}, {"slug": "publishing-plugin", "org": 0, "repos": [], "inside": 4, "outside": 2}, {"slug": "published-output-checks", "org": 0, "repos": [], "inside": 5, "outside": 1}, {"slug": "markers", "org": 0, "repos": [], "inside": 2, "outside": 2}]},
+  "figures": {"computed": {"sha": "a264202", "from": "git"}, "systems": [{"slug": "version-catalog", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 5, "tests": 18}}, {"slug": "base-plugin", "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}}, {"slug": "jvm-library-plugin", "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}}, {"slug": "publishing-plugin", "source": {"files": 11, "lines": 917}, "types": {"public": 6, "internal": 3}, "seams": 6, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 25, "tests": 109}}, {"slug": "published-output-checks", "source": {"files": 12, "lines": 1601}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 24, "tests": 124}}, {"slug": "markers", "source": {"files": 1, "lines": 20}, "types": {"public": 1, "internal": 0}, "seams": 0, "dump": {"lines": 3, "classes": 1, "members": 0}, "tests": {"classes": 6, "tests": 28}}, {"slug": "test-harness", "source": {"files": 18, "lines": 2166}, "types": {"public": 13, "internal": 1}, "seams": 0, "dump": null, "tests": {"classes": 48, "tests": 390}}, {"slug": "acceptance-tests", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 15, "tests": 86}}]},
+  "surface": {"computed": {"sha": "a264202", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/", "modules": [{"module": "build-base", "explicitApi": true, "version": null, "dump": {"path": "build-base/api/build-base.api", "lines": 27, "classes": 5, "members": 12}}, {"module": "build-publishing", "explicitApi": true, "version": null, "dump": {"path": "build-publishing/api/build-publishing.api", "lines": 62, "classes": 10, "members": 32}}, {"module": "markers-core", "explicitApi": true, "version": null, "dump": {"path": "markers-core/api/markers-core.api", "lines": 3, "classes": 1, "members": 0}}], "types": [{"name": "ExperimentalSpartanBuildApi", "kind": "annotation", "mods": "annotation", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/ExperimentalSpartanBuildApi.kt", "line": 24, "ref": "build-base/com.spartanlabs.build/-experimental-spartan-build-api/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "SpartanBuildDsl", "kind": "annotation", "mods": "annotation", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildDsl.kt", "line": 21, "ref": "build-base/com.spartanlabs.build/-spartan-build-dsl/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "SpartanBuildExtension", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildExtension.kt", "line": 37, "ref": "build-base/com.spartanlabs.build/-spartan-build-extension/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 9, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "javaFloor", "how": "abstract", "kind": "val", "protected": false, "line": 46}, {"name": "javaToolchain", "how": "abstract", "kind": "val", "protected": false, "line": 54}, {"name": "kotlinLanguageVersion", "how": "abstract", "kind": "val", "protected": false, "line": 62}, {"name": "kotlinApiVersion", "how": "abstract", "kind": "val", "protected": false, "line": 71}, {"name": "experimentalMarker", "how": "abstract", "kind": "val", "protected": false, "line": 82}, {"name": "testSets", "how": "abstract", "kind": "val", "protected": false, "line": 86}, {"name": "staticAnalysis", "how": "abstract", "kind": "val", "protected": false, "line": 99}]}, {"name": "SpartanBuildFramework", "kind": "object", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildFramework.kt", "line": 5, "ref": "build-base/com.spartanlabs.build/-spartan-build-framework/index.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 4, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "StaticAnalysisSettings", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/StaticAnalysisSettings.kt", "line": 15, "ref": "build-base/com.spartanlabs.build/-static-analysis-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [], "returnedBy": [{"member": "SpartanBuildExtension.getStaticAnalysis", "system": "base-plugin"}], "hooks": [{"name": "configFile", "how": "abstract", "kind": "val", "protected": false, "line": 22}]}, {"name": "registerTestSetTasks", "kind": "fun", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 33, "ref": "build-base/com.spartanlabs.build/register-test-set-tasks.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 32, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "addTestDependencies", "kind": "fun", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 67, "ref": "build-base/com.spartanlabs.build/add-test-dependencies.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 66, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "TestSetsSettings", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TestSetsSettings.kt", "line": 16, "ref": "build-base/com.spartanlabs.build/-test-sets-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "SpartanBuildExtension.getTestSets", "system": "base-plugin"}], "hooks": [{"name": "packageRoot", "how": "abstract", "kind": "val", "protected": false, "line": 23}, {"name": "packageSuffix", "how": "abstract", "kind": "val", "protected": false, "line": 31}]}, {"name": "ApiDocsSettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ApiDocsSettings.kt", "line": 24, "ref": "build-publishing/com.spartanlabs.build.publishing/-api-docs-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 3, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "styleSheets", "how": "abstract", "kind": "val", "protected": false, "line": 31}, {"name": "assets", "how": "abstract", "kind": "val", "protected": false, "line": 39}, {"name": "footer", "how": "abstract", "kind": "val", "protected": false, "line": 46}]}, {"name": "PomSettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PomSettings.kt", "line": 27, "ref": "build-publishing/com.spartanlabs.build.publishing/-pom-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 10, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "LicenseSettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PomSettings.kt", "line": 114, "ref": "build-publishing/com.spartanlabs.build.publishing/-license-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "PomSettings.getLicense", "system": "publishing-plugin"}], "hooks": [{"name": "name", "how": "abstract", "kind": "val", "protected": false, "line": 116}, {"name": "url", "how": "abstract", "kind": "val", "protected": false, "line": 122}]}, {"name": "DeveloperSettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PomSettings.kt", "line": 136, "ref": "build-publishing/com.spartanlabs.build.publishing/-developer-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 3, "implementers": [], "plugs": [], "returnedBy": [{"member": "PomSettings.getDeveloper", "system": "publishing-plugin"}], "hooks": [{"name": "id", "how": "abstract", "kind": "val", "protected": false, "line": 138}, {"name": "name", "how": "abstract", "kind": "val", "protected": false, "line": 144}, {"name": "url", "how": "abstract", "kind": "val", "protected": false, "line": 147}]}, {"name": "OrganizationSettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PomSettings.kt", "line": 161, "ref": "build-publishing/com.spartanlabs.build.publishing/-organization-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "PomSettings.getOrganization", "system": "publishing-plugin"}], "hooks": [{"name": "name", "how": "abstract", "kind": "val", "protected": false, "line": 163}, {"name": "url", "how": "abstract", "kind": "val", "protected": false, "line": 166}]}, {"name": "RepositorySettings", "kind": "class", "mods": "abstract", "system": "publishing-plugin", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/RepositorySettings.kt", "line": 24, "ref": "build-publishing/com.spartanlabs.build.publishing/-repository-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "url", "how": "abstract", "kind": "val", "protected": false, "line": 30}, {"name": "sourceRef", "how": "abstract", "kind": "val", "protected": false, "line": 39}]}, {"name": "ChecksSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 30, "ref": "build-publishing/com.spartanlabs.build.publishing/-checks-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 6, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "loggingBackend", "how": "abstract", "kind": "val", "protected": false, "line": 33}, {"name": "releaseMetadata", "how": "abstract", "kind": "val", "protected": false, "line": 46}, {"name": "umbrellaJars", "how": "abstract", "kind": "val", "protected": false, "line": 59}]}, {"name": "LoggingBackendSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 84, "ref": "build-publishing/com.spartanlabs.build.publishing/-logging-backend-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getLoggingBackend", "system": "published-output-checks"}], "hooks": [{"name": "enabled", "how": "abstract", "kind": "val", "protected": false, "line": 89}, {"name": "additionalBarredModules", "how": "abstract", "kind": "val", "protected": false, "line": 95}]}, {"name": "ReleaseMetadataSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 112, "ref": "build-publishing/com.spartanlabs.build.publishing/-release-metadata-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getReleaseMetadata", "system": "published-output-checks"}], "hooks": [{"name": "strictPins", "how": "abstract", "kind": "val", "protected": false, "line": 119}]}, {"name": "UmbrellaJarsSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 134, "ref": "build-publishing/com.spartanlabs.build.publishing/-umbrella-jars-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getUmbrellaJars", "system": "published-output-checks"}], "hooks": [{"name": "modules", "how": "abstract", "kind": "val", "protected": false, "line": 140}]}, {"name": "SupportedExtension", "kind": "annotation", "mods": "annotation", "system": "markers", "set": "commonMain", "file": "markers-core/src/commonMain/kotlin/com/spartanlabs/annotation/SupportedExtension.kt", "line": 20, "ref": "markers-core/com.spartanlabs.annotation/-supported-extension/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}], "functions": [{"name": "registerTestSetTasks", "kind": "fun", "system": "base-plugin", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 33, "inDump": false}, {"name": "addTestDependencies", "kind": "fun", "system": "base-plugin", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 67, "inDump": false}], "taken": []}
 }
 </script>
 
 <!-- A verbatim copy of workspace.dsl (scripts/embed.js … dsl). -->
 <script type="text/plain" id="dsl">
 // SpartanLabsBuildFramework — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanLabsBuildFramework fix/issue-46-testkit-maven-central-429 00c77a6 (2026-12-25). The repository build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin, the published-output checks, the markers, the acceptance tests and the project site are built. Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-23-self-hosting a264202 (2026-12-26). The repository build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin, the published-output checks, the markers, the acceptance tests and the project site are built. Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries: the repository's own build, the version catalog, the test harness, continuous integration, the base plugin, the JVM library plugin, the publishing plugin and its published-output checks, the markers, the acceptance tests and the project site are built." {
 
     !identifiers hierarchical
@@ -3335,7 +3381,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         mirror = softwareSystem "Google's mirror of Maven Central" "Where CI's builds and nested builds look for plugins and dependencies before Maven Central." "External"
         github = softwareSystem "GitHub" "Runs the workflows and serves the project site." "External"
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
-            rb = container "Repository build" "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with its eight conventions, the task that generates a plugin module's version constants, the guard of a check module's shared sources and the catalog helpers, and the root scripts." "Included build · Gradle Kotlin DSL"
+            rb = container "Repository build" "Configures this repository's own modules from one source of versions: the included, unpublished build-logic with its eight conventions, the task that generates a plugin module's version constants, the guard of a check module's shared sources and the catalog helpers, and the root scripts, which take the framework's latest release from Maven Central to build the test harness and the acceptance tests." "Included build · Gradle Kotlin DSL"
             cat = container "Version catalog" "The single source of every version the conventions use, and its publication: the catalog file, read as libs, and the module build-catalog, which publishes it as a Gradle version catalog with the framework's three plugins. Released at 1.0.0." "Gradle version catalog · framework line" {
                 file = component "Catalog file" "gradle/libs.versions.toml: the versions of the Kotlin JVM plugin, Dokka, detekt, the validator, the publishing plugin, the JUnit BOM, kotlin-test-junit5 and logback." "TOML" "Internal"
                 module = component "Catalog module" "build-catalog: publishes the file as a Gradle version catalog, a .toml with no jar, with the framework's three plugins added at the framework's version under the aliases build-base, build-jvm-library and build-publishing; its tests pin the plugin entries and the alias set. Released at 1.0.0." "Gradle version catalog · framework line" "Public"
@@ -3359,14 +3405,14 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.pub -> repo.chk "Registers, with the settings of its block checks"
         repo.base -> repo.cat.file "Takes its generated version constants from the catalog file"
         repo.rb -> repo.cat.file "Reads the catalog file as libs"
-        repo.rb -> repo.th "Configures"
+        repo.rb -> repo.th "Gives the nested-build tasks their lock, directories and timeout in"
         repo.cat.module -> repo.cat.file "Publishes the catalog file, with the three plugins added"
-        repo.rb -> repo.cat.module "Configures"
+        repo.rb -> repo.cat.module "Configures, and imports the latest release of"
         repo.rb -> repo.base "Configures"
         repo.rb -> repo.jvm "Configures"
         repo.rb -> repo.pub "Configures"
         repo.rb -> repo.mk "Configures"
-        repo.rb -> repo.at "Configures"
+        repo.rb -> repo.at "Gives the nested-build tasks their lock, directories and timeout in"
         repo.cat.module -> repo.th "Tests use"
         repo.base -> repo.th "Tests use"
         repo.jvm -> repo.th "Tests use"
@@ -3374,7 +3420,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.chk -> repo.th "Tests use"
         repo.mk -> repo.th "Tests use"
         repo.at -> repo.base "Tests, from its published files"
-        repo.at -> repo.jvm "Tests, from its published files"
+        repo.th -> repo.jvm "Is built by the latest release of"
+        repo.at -> repo.jvm "Tests, from its published files, and is built by the latest release of"
         repo.at -> repo.pub "Tests, from its published files"
         repo.at -> repo.chk "Tests in a library's build"
         repo.at -> repo.cat.module "Imports the published catalog of"

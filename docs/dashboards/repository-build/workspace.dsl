@@ -1,5 +1,5 @@
 // repository-build — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework fix/issue-46-testkit-maven-central-429 00c77a6 (2026-12-25). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-23-self-hosting a264202 (2026-12-26). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -8,11 +8,11 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         user = person "Maintainer" "Adds a module to the repository, or builds, tests and publishes the modules that are there."
         central = softwareSystem "Maven Central" "Where the build resolves its plugins and dependencies from, and where a module's publication goes." "External"
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
-            rb = container "Repository build" "Configures this repository's own modules from one source of versions, without the framework's plugins." "Included build · Gradle Kotlin DSL" {
+            rb = container "Repository build" "Configures this repository's own modules from one source of versions." "Included build · Gradle Kotlin DSL" {
                 // ---- the kind of a module ----
                 plugin = component "buildframework.plugin-module" "The convention of a Gradle plugin module: java-gradle-plugin with the Kotlin JVM plugin, Kotlin 2.4 and Java 17, explicit API mode, the API dump and detekt on check." "convention plugin" "Public"
                 mpp = component "buildframework.multiplatform-library" "The convention of a Kotlin Multiplatform library with one JVM target: Kotlin 2.3 and Java 11, explicit API mode, the API dump and detekt on check." "convention plugin" "Public"
-                kotlin = component "buildframework.kotlin-jvm" "The convention of an unpublished Kotlin/JVM module: the Kotlin JVM plugin on the toolchain, with the standard library." "convention plugin" "Public"
+                kotlin = component "buildframework.kotlin-jvm" "The convention of the catalog's module, whose tests are Kotlin: the Kotlin JVM plugin on the toolchain, with the standard library." "convention plugin" "Public"
                 common = component "buildframework.common-check" "The convention of a check module: compiles a multiplatform library's shared sources for JavaScript and runs nothing." "convention plugin" "Public"
                 // ---- what a module adds ----
                 sets = component "buildframework.test-sets" "The extension testSets: one task for each declared test set, and JUnit 5 with kotlin.test on every test task." "convention plugin" "Public"
@@ -27,11 +27,11 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 versions = component "GenerateBuildVersions" "The task type that writes a plugin module's version constants, and the catalog helpers marker and notation." "Gradle task type" "Internal"
                 shared = component "VerifySharedSources" "The guard of a check module: fails when the shared source directory holds no Kotlin file." "Gradle task type" "Internal"
                 // ---- the root build ----
-                root = component "Root scripts" "settings.gradle.kts, build.gradle.kts and gradle.properties: the modules, the one repository, the version lines, a release's wait for Maven Central, the API reference aggregate and the root test-set tasks, two of which also run build-logic's own sets." "Gradle Kotlin DSL" "Public"
+                root = component "Root scripts" "settings.gradle.kts, build.gradle.kts and gradle.properties: the modules, the one repository, the framework's latest release and its JVM library plugin for the two test modules, the version lines, a release's wait for Maven Central, the API reference aggregate and the root test-set tasks, two of which also run build-logic's own sets." "Gradle Kotlin DSL" "Public"
                 buildcat = component "Build catalog file" "gradle/build.versions.toml, read as buildLibs: the versions only this repository's build needs; never published." "TOML" "Internal"
             }
-            cat = container "Version catalog" "The versions the framework's conventions use, read by this build as libs; its module is configured by this build." "Gradle version catalog"
-            plugins = container "Plugin modules" "The base plugin, the JVM library plugin and the publishing plugin, each a module of this build." "Gradle plugins"
+            cat = container "Version catalog" "The versions the framework's conventions use, read by this build as libs; its module is configured by this build, which also imports the latest release of it, as spartan." "Gradle version catalog"
+            plugins = container "Plugin modules" "The base plugin, the JVM library plugin and the publishing plugin, each a module of this build. The latest release of the second builds the two test modules." "Gradle plugins"
             mk = container "Markers" "The markers library and the module that checks its shared sources." "Kotlin Multiplatform library"
             th = container "Test harness" "The module nested-build tests are written with." "Kotlin/JVM test module"
             at = container "Acceptance tests" "The module that tests the framework from its published files." "Kotlin/JVM test module"
@@ -48,7 +48,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.rb.root -> repo.th "Includes"
         repo.rb.root -> repo.at "Includes"
         repo.rb.root -> repo.cat "Includes the module of, and reads the file as libs"
-        repo.rb.root -> central "Resolves every module's dependencies from"
+        repo.rb.root -> central "Resolves every module's dependencies, and the framework's latest release, from"
         repo.plugins -> repo.rb.plugin "Apply"
         repo.plugins -> repo.rb.publication "Apply"
         repo.plugins -> repo.rb.versions "Generate their version constants with"
@@ -56,10 +56,11 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.mk -> repo.rb.common "Its check module applies"
         repo.mk -> repo.rb.line "Applies"
         repo.mk -> repo.rb.publication "Applies"
-        repo.th -> repo.rb.kotlin "Applies"
+        repo.th -> repo.plugins "Is built by the latest release of the JVM library plugin among"
         repo.th -> repo.rb.nested "Applies"
-        repo.at -> repo.rb.kotlin "Applies"
-        repo.at -> repo.rb.sets "Applies"
+        repo.th -> repo.rb.setsExt "Names its test sets by"
+        repo.at -> repo.plugins "Is built by the latest release of the JVM library plugin among"
+        repo.at -> repo.rb.setsExt "Names its test sets by"
         repo.at -> repo.rb.nested "Applies"
         repo.cat -> repo.rb.kotlin "Its module applies"
         repo.cat -> repo.rb.publication "Its module applies"

@@ -1,6 +1,6 @@
 {
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "systems": [
     {
       "slug": "spartanlabsbuildframework",
@@ -13,8 +13,8 @@
         "."
       ],
       "version": null,
-      "asIs": {"ref": "fix/issue-46-testkit-maven-central-429", "sha": "00c77a6", "date": "2026-12-25T18:50:50Z"},
-      "lastAmended": {"issue": 46, "sha": "00c77a6"},
+      "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"},
+      "lastAmended": {"issue": 23, "sha": "a264202"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/",
@@ -32,12 +32,13 @@
       "parent": null,
       "status": "built",
       "visibility": "internal-repo",
-      "function": "Configures this repository's own modules from one source of versions, without the framework's plugins: the included, unpublished build-logic with its eight conventions, the task that generates a plugin module's version constants, the guard of a check module's shared sources and the catalog helpers, and the root scripts.",
+      "function": "Configures this repository's own modules from one source of versions: the included, unpublished build-logic with its eight conventions, the task that generates a plugin module's version constants, the guard of a check module's shared sources and the catalog helpers, and the root scripts, which take the framework's latest release from Maven Central to build the test harness and the acceptance tests.",
       "paths": [
         "build-logic/",
         "settings.gradle.kts",
         "build.gradle.kts",
-        "gradle/build.versions.toml"
+        "gradle/build.versions.toml",
+        ".github/dependabot.yml"
       ],
       "plannedBy": {
         "issue": 1,
@@ -48,7 +49,7 @@
       "c4": {
         "workspace.dsl": "repo.rb",
         "repository-build/workspace.dsl": "repo.rb"
-      }, "asIs": {"ref": "fix/issue-46-testkit-maven-central-429", "sha": "00c77a6", "date": "2026-12-25T18:50:50Z"}, "lastAmended": {"issue": 46, "sha": "00c77a6"}
+      }, "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"}, "lastAmended": {"issue": 23, "sha": "a264202"}
     },
     {
       "slug": "version-catalog",
@@ -72,7 +73,7 @@
       "c4": {
         "workspace.dsl": "repo.cat",
         "version-catalog/workspace.dsl": "repo.cat"
-      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}, "version": "1.0.0"
+      }, "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"}, "lastAmended": {"issue": 23, "sha": "a264202"}, "version": "1.0.0"
     },
     {
       "slug": "base-plugin",
@@ -95,7 +96,7 @@
       "c4": {
         "workspace.dsl": "repo.base",
         "base-plugin/workspace.dsl": "repo.base"
-      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}, "version": "1.0.0"
+      }, "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"}, "lastAmended": {"issue": 23, "sha": "a264202"}, "version": "1.0.0"
     },
     {
       "slug": "jvm-library-plugin",
@@ -118,7 +119,7 @@
       "c4": {
         "workspace.dsl": "repo.jvm",
         "jvm-library-plugin/workspace.dsl": "repo.jvm"
-      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}, "version": "1.0.0"
+      }, "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"}, "lastAmended": {"issue": 23, "sha": "a264202"}, "version": "1.0.0"
     },
     {
       "slug": "publishing-plugin",
@@ -246,7 +247,7 @@
       "c4": {
         "workspace.dsl": "repo.th",
         "test-harness/workspace.dsl": "repo.th"
-      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}
+      }, "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"}, "lastAmended": {"issue": 23, "sha": "a264202"}
     },
     {
       "slug": "acceptance-tests",
@@ -268,7 +269,7 @@
       "c4": {
         "workspace.dsl": "repo.at",
         "acceptance-tests/workspace.dsl": "repo.at"
-      }, "asIs": {"ref": "feat/issue-14-first-release", "sha": "eaa20ff", "date": "2026-12-24T04:46:40Z"}, "lastAmended": {"issue": 14, "sha": "eaa20ff"}
+      }, "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"}, "lastAmended": {"issue": 23, "sha": "a264202"}
     },
     {
       "slug": "continuous-integration",
@@ -291,7 +292,7 @@
       "c4": {
         "workspace.dsl": "repo.ci",
         "continuous-integration/workspace.dsl": "repo.ci"
-      }, "asIs": {"ref": "fix/issue-46-testkit-maven-central-429", "sha": "00c77a6", "date": "2026-12-25T18:50:50Z"}, "lastAmended": {"issue": 46, "sha": "00c77a6"}
+      }, "asIs": {"ref": "feat/issue-23-self-hosting", "sha": "a264202", "date": "2026-12-26T04:17:06Z"}, "lastAmended": {"issue": 23, "sha": "a264202"}
     },
     {
       "slug": "project-site",

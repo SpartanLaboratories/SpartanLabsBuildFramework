@@ -219,7 +219,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "versions": "no version of the framework moves",
         "reading": {
           "status": "landed",
-          "board": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dashboard.html",
+          "board": null,
           "asOf": "2026-12-26",
           "created": "2026-12-20",
           "landed": {
@@ -230,7 +230,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         },
         "dates": {
           "created": "2026-12-20",
-          "landed": null
+          "landed": "2026-12-25"
         }
       },
       "gap": {
@@ -263,7 +263,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           }
         ],
@@ -298,7 +298,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "blockedBy": [],
         "versions": "no version of the framework moves",
         "reading": {
-          "status": "in-progress",
+          "status": "building",
+          "step": "document",
           "board": null,
           "asOf": "2026-12-26",
           "created": "2026-12-07"
@@ -346,7 +347,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -356,7 +357,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#71-this-repositorys-own-build",
               "heading": "7.1 This repository's own build",
               "paragraph": "The framework uses itself as far as a release can build it. A build uses only what is already published, so each step follows the release that first holds what it needs, and `build-logic` keeps what no release gives. The steps are unit 2; `self-publication` (5b), on the release that holds `plugin-and-catalog-modules` (5a); `markers-on-a-release` (13a); and this repository's part of unit 20. What was tried, with its measurements, is in the findings: [this build on a release][f-own], [the two kinds of module in the publishing plugin][f-pub] and [their index][f-index], which also says what stays …",
-              "hash": "87c0c778178e"
+              "hash": "01b01ffbe24f"
             }
           },
           {
@@ -366,7 +367,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -403,7 +404,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #23; its run has not started. No other unit blocks it."
+        "summary": "#23's run is under way: the released JVM library plugin builds `test-harness` and `acceptance-tests`, and the documents that go with it are being written. #23's own board says what is built. No other unit blocks it."
       }
     },
     {
@@ -459,7 +460,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -479,7 +480,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#71-this-repositorys-own-build",
               "heading": "7.1 This repository's own build",
               "paragraph": "The framework uses itself as far as a release can build it. A build uses only what is already published, so each step follows the release that first holds what it needs, and `build-logic` keeps what no release gives. The steps are unit 2; `self-publication` (5b), on the release that holds `plugin-and-catalog-modules` (5a); `markers-on-a-release` (13a); and this repository's part of unit 20. What was tried, with its measurements, is in the findings: [this build on a release][f-own], [the two kinds of module in the publishing plugin][f-pub] and [their index][f-index], which also says what stays …",
-              "hash": "87c0c778178e"
+              "hash": "01b01ffbe24f"
             }
           }
         ],
@@ -542,7 +543,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -635,7 +636,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -693,6 +694,10 @@ window.dashboardLive&&window.dashboardLive("plan",
           "board": null,
           "asOf": "2026-12-26",
           "created": "2026-12-25"
+        },
+        "dates": {
+          "created": "2026-12-25",
+          "landed": null
         }
       },
       "gap": {
@@ -729,7 +734,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -827,7 +832,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -847,7 +852,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           }
         ],
@@ -887,6 +892,10 @@ window.dashboardLive&&window.dashboardLive("plan",
           "board": null,
           "asOf": "2026-12-26",
           "created": "2026-12-26"
+        },
+        "dates": {
+          "created": "2026-12-26",
+          "landed": null
         }
       },
       "gap": {
@@ -951,7 +960,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -961,7 +970,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -971,7 +980,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -1062,6 +1071,10 @@ window.dashboardLive&&window.dashboardLive("plan",
           "board": null,
           "asOf": "2026-12-26",
           "created": "2026-12-26"
+        },
+        "dates": {
+          "created": "2026-12-26",
+          "landed": null
         }
       },
       "gap": {
@@ -1137,7 +1150,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -1147,7 +1160,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -1157,7 +1170,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#71-this-repositorys-own-build",
               "heading": "7.1 This repository's own build",
               "paragraph": "The framework uses itself as far as a release can build it. A build uses only what is already published, so each step follows the release that first holds what it needs, and `build-logic` keeps what no release gives. The steps are unit 2; `self-publication` (5b), on the release that holds `plugin-and-catalog-modules` (5a); `markers-on-a-release` (13a); and this repository's part of unit 20. What was tried, with its measurements, is in the findings: [this build on a release][f-own], [the two kinds of module in the publishing plugin][f-pub] and [their index][f-index], which also says what stays …",
-              "hash": "87c0c778178e"
+              "hash": "01b01ffbe24f"
             }
           },
           {
@@ -1167,7 +1180,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#71-this-repositorys-own-build",
               "heading": "7.1 This repository's own build",
               "paragraph": "The framework uses itself as far as a release can build it. A build uses only what is already published, so each step follows the release that first holds what it needs, and `build-logic` keeps what no release gives. The steps are unit 2; `self-publication` (5b), on the release that holds `plugin-and-catalog-modules` (5a); `markers-on-a-release` (13a); and this repository's part of unit 20. What was tried, with its measurements, is in the findings: [this build on a release][f-own], [the two kinds of module in the publishing plugin][f-pub] and [their index][f-index], which also says what stays …",
-              "hash": "87c0c778178e"
+              "hash": "01b01ffbe24f"
             }
           },
           {
@@ -1177,7 +1190,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -1228,7 +1241,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "reading": {
           "status": "not-started",
           "board": null,
-          "asOf": "2026-12-25",
+          "asOf": "2026-12-26",
           "created": "2026-12-24"
         },
         "after": [
@@ -1292,7 +1305,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -1322,7 +1335,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           }
         ],
@@ -1417,7 +1430,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -1539,7 +1552,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -1605,7 +1618,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "reading": {
           "status": "not-started",
           "board": null,
-          "asOf": "2026-12-25",
+          "asOf": "2026-12-26",
           "created": "2026-12-25"
         },
         "needs": [
@@ -1661,7 +1674,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -1895,7 +1908,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -1915,7 +1928,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -2026,7 +2039,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -2056,7 +2069,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -2159,7 +2172,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -2169,7 +2182,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -2199,7 +2212,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -2263,6 +2276,10 @@ window.dashboardLive&&window.dashboardLive("plan",
           "board": null,
           "asOf": "2026-12-26",
           "created": "2026-12-26"
+        },
+        "dates": {
+          "created": "2026-12-26",
+          "landed": null
         }
       },
       "gap": {
@@ -2318,7 +2335,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -2328,7 +2345,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -2338,7 +2355,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#71-this-repositorys-own-build",
               "heading": "7.1 This repository's own build",
               "paragraph": "The framework uses itself as far as a release can build it. A build uses only what is already published, so each step follows the release that first holds what it needs, and `build-logic` keeps what no release gives. The steps are unit 2; `self-publication` (5b), on the release that holds `plugin-and-catalog-modules` (5a); `markers-on-a-release` (13a); and this repository's part of unit 20. What was tried, with its measurements, is in the findings: [this build on a release][f-own], [the two kinds of module in the publishing plugin][f-pub] and [their index][f-index], which also says what stays …",
-              "hash": "87c0c778178e"
+              "hash": "01b01ffbe24f"
             }
           },
           {
@@ -2348,7 +2365,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -2413,7 +2430,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "reading": {
           "status": "not-started",
           "board": null,
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26",
+          "created": "2026-12-25"
         },
         "needs": [
           {
@@ -2476,7 +2494,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -2676,7 +2694,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "reading": {
           "status": "not-started",
           "board": null,
-          "asOf": "2026-12-25",
+          "asOf": "2026-12-26",
           "created": "2026-12-25"
         },
         "needs": [
@@ -2728,7 +2746,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -2820,7 +2838,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -2850,7 +2868,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           }
         ],
@@ -3029,7 +3047,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -3049,7 +3067,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           }
         ],
@@ -3128,7 +3146,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -3217,7 +3235,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -3321,7 +3339,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           }
         ],
@@ -3391,7 +3409,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           }
         ],
@@ -3465,7 +3483,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -3558,7 +3576,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -3568,7 +3586,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           }
         ],
@@ -3638,7 +3656,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -3648,7 +3666,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#71-this-repositorys-own-build",
               "heading": "7.1 This repository's own build",
               "paragraph": "The framework uses itself as far as a release can build it. A build uses only what is already published, so each step follows the release that first holds what it needs, and `build-logic` keeps what no release gives. The steps are unit 2; `self-publication` (5b), on the release that holds `plugin-and-catalog-modules` (5a); `markers-on-a-release` (13a); and this repository's part of unit 20. What was tried, with its measurements, is in the findings: [this build on a release][f-own], [the two kinds of module in the publishing plugin][f-pub] and [their index][f-index], which also says what stays …",
-              "hash": "87c0c778178e"
+              "hash": "01b01ffbe24f"
             }
           }
         ],
@@ -3683,6 +3701,10 @@ window.dashboardLive&&window.dashboardLive("plan",
           "board": null,
           "asOf": "2026-12-26",
           "created": "2026-12-25"
+        },
+        "dates": {
+          "created": "2026-12-25",
+          "landed": null
         }
       },
       "gap": {
@@ -3718,7 +3740,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           }
         ],
@@ -3749,6 +3771,10 @@ window.dashboardLive&&window.dashboardLive("plan",
           "board": null,
           "asOf": "2026-12-26",
           "created": "2026-12-25"
+        },
+        "dates": {
+          "created": "2026-12-25",
+          "landed": null
         }
       },
       "gap": {
@@ -3785,7 +3811,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -3950,7 +3976,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           }
         ],
@@ -4013,7 +4039,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -4100,7 +4126,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "0f628c1ba39f"
+              "hash": "f78f49d01533"
             }
           },
           {
@@ -4375,6 +4401,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   },
   "issueBoards": {
+    "23": "../23-self-hosting/dashboard.html",
     "46": "../1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dashboard.html"
   }
 }
