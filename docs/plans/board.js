@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-26T05:22:19Z",
+  "generated": "2026-12-26T14:32:09Z",
   "asOf": "2026-12-26",
   "tree": {
     "ref": "main",
-    "sha": "720237e"
+    "sha": "9d51043"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -125,6 +125,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "parent": null,
       "spans": "repositories",
       "waitsOn": [
+        {
+          "issue": 82,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
         {
           "issue": 74,
           "state": "OPEN",
@@ -323,8 +329,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 23,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-26T05:40:45Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -4770,7 +4778,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 23,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-26T05:40:45Z",
           "hold": "enables"
         },
         {
@@ -5361,7 +5371,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 23,
       "title": "test-harness and acceptance-tests built by the latest release",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-07",
       "parent": null,
       "waitsOn": [
@@ -5378,12 +5389,12 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 79,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 65,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "23-self-hosting/dashboard.html",
@@ -5391,9 +5402,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": "feat/issue-23-self-hosting",
       "system": "test-harness",
       "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "detail": "Document: 7 of 7 stages done; every stage done.",
       "since": "2026-12-26T04:15:42Z",
-      "updated": "2026-12-26T05:22:04Z",
+      "updated": "2026-12-26T05:23:39Z",
       "qa": [
         {
           "pass": 1,
@@ -6806,23 +6817,148 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-jvm-build-framework/3-repository-build/57-own-release-guard/dashboard.html",
+      "folder": "1-jvm-build-framework/3-repository-build/57-own-release-guard/",
+      "branch": "fix/issue-57-own-release-guard",
       "system": "repository-build",
-      "step": null,
-      "detail": "",
-      "qa": [],
-      "status": "not-started",
-      "tracker": {
-        "branch": null,
-        "pr": null
-      },
-      "active": false,
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-26T13:56:22Z",
+      "updated": "2026-12-26T14:30:40Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-26",
+          "at": "2026-12-26T13:48:48Z",
+          "findings": {
+            "test": 2,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "note": "Changes requested on 2 findings, both on the tests; the code has no finding. They touch one Row, the tests of the convention's refusal. The check finds the Maven publish plugin's upload and release tasks by name and reads the upload's version input, and a component test is asked for that holds those names and that input. A gating test, which runs before a commit, is asked for of the upload decision. The pass ran 41 test classes of `build-logic` and `test-harness`: all 311 tests passed (91 gating, 114 component, 45 integration, 38 deterministic, 23 nonfunctional)."
+        },
+        {
+          "pass": 2,
+          "verdict": "approved",
+          "date": "2026-12-26",
+          "at": "2026-12-26T13:56:22Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "report": "build/reports/tests/index.html"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": 3,
       "landed": null,
-      "reconciliation": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Repository build",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-26T12:58:23Z",
+            "to": "2026-12-26T13:18:30Z",
+            "ms": 1207000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-26T13:18:30Z",
+            "to": "2026-12-26T13:19:49Z",
+            "ms": 79000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-26T13:19:49Z",
+            "to": "2026-12-26T13:37:17Z",
+            "ms": 1048000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-26T13:37:17Z",
+            "to": "2026-12-26T13:48:48Z",
+            "ms": 691000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-26T13:48:48Z",
+            "to": "2026-12-26T13:50:06Z",
+            "ms": 78000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-26T13:50:06Z",
+            "to": "2026-12-26T13:56:22Z",
+            "ms": 376000
+          }
+        ],
+        "activeMs": 3479000,
+        "untimed": 1,
+        "rows": 5,
+        "asBuilt": {
+          "as-planned": 4,
+          "amended": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-26T13:48:48Z",
+            "findings": {
+              "test": 2,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "approved",
+            "at": "2026-12-26T13:56:22Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-26T12:58:23Z",
+        "merged": null
+      },
       "group": "other",
       "order": 32
     },
@@ -6868,6 +7004,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "parent": null,
       "waitsOn": [],
       "blocks": [
+        {
+          "issue": 94,
+          "repo": "SpartanLaboratories/KotlinBottools",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
         {
           "issue": 65,
           "state": "OPEN",
@@ -7070,6 +7212,11 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [],
       "blocks": [
         {
+          "issue": 82,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 65,
           "state": "OPEN",
           "hold": "blocks"
@@ -7224,8 +7371,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 23,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-26T05:40:45Z",
+          "build": "pre-built",
           "locality": "local-repository"
         }
       ],
@@ -7318,6 +7467,11 @@ window.dashboardLive&&window.dashboardLive("board",
       "spans": "repositories",
       "board": "65-roadmap-after-1-0-0/dashboard.html",
       "items": [
+        {
+          "issue": 82,
+          "title": "test-harness and acceptance-tests meet the conventions of the plugin that builds them",
+          "state": "OPEN"
+        },
         {
           "issue": 74,
           "title": "The Pages workflow still resolves from Maven Central alone, so Central's HTTP 429 can fail a site deploy",
@@ -7483,7 +7637,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 23,
           "title": "test-harness and acceptance-tests built by the latest release",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 22,

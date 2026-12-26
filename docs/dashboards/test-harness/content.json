@@ -23,7 +23,7 @@
     {"id": "types", "label": "Types", "value": "13 public", "note": "1 internal"},
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "it blocks the test's thread and starts build processes"},
     {"id": "readers", "label": "Readers", "value": "6", "note": "catalogs, jars, metadata, POMs, resolution, test reports"},
-    {"id": "tests", "label": "Tests", "value": "48 classes", "note": "across 5 test sets"},
+    {"id": "tests", "label": "Tests", "value": "49 classes", "note": "across 5 test sets"},
     {"id": "open-issues", "label": "Open issues", "value": "4", "note": "4 untyped"}
   ],
   "sides": {"server": "describe a build", "client": "run it", "wire": "read what it made", "consumer": "a test", "external": "the nested build"},
@@ -807,7 +807,7 @@
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "48 classes",
+      "sub": "49 classes",
       "body": [
         {
           "id": "bars",
@@ -817,7 +817,7 @@
             {"id": "component", "name": "component", "count": 14, "text": "14"},
             {"id": "deterministic", "name": "deterministic", "count": 14, "text": "14"},
             {"id": "nonfunctional", "name": "nonfunctional", "count": 10, "text": "10"},
-            {"id": "integration", "name": "integration", "count": 6, "text": "6"},
+            {"id": "integration", "name": "integration", "count": 7, "text": "7"},
             {"id": "gating", "name": "gating", "count": 4, "text": "4"}
           ]
         },
@@ -1005,12 +1005,12 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
               "chain": {
-                "landed": 1,
-                "total": 37,
+                "landed": 2,
+                "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
-                  {"name": "The framework built by its own release", "state": "current"},
-                  {"name": "This build's release guard", "state": "todo"},
+                  {"name": "The framework built by its own release", "state": "done"},
+                  {"name": "This build's release guard", "state": "current"},
                   {"name": "The release process and the publishing plugin", "state": "todo"},
                   {"name": "Umbrella check: a folder that does not exist", "state": "todo"},
                   {"name": "Java-floor check: versioned classes", "state": "todo"},
@@ -1044,7 +1044,8 @@
                   {"name": "How Gradle plugin code logs", "state": "todo"},
                   {"name": "The framework's card on the organization's page", "state": "todo"},
                   {"name": "MyGameServer's compiler", "state": "todo"},
-                  {"name": "MyGameClient's compiler", "state": "todo"}
+                  {"name": "MyGameClient's compiler", "state": "todo"},
+                  {"name": "The test modules' conventions", "state": "todo"}
                 ]
               },
               "badges": [{"id": "open", "text": "open"}],
@@ -1059,7 +1060,7 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "test-harness and acceptance-tests built by the latest release",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "spartanlabsbuildframework-26",
@@ -1082,6 +1083,14 @@
                       "issue": 38,
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "test-harness's in-memory project helper is tested in build-base, because the harness's test JVMs bind logback",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-82",
+                      "issue": 82,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "test-harness and acceptance-tests meet the conventions of the plugin that builds them",
                       "board": true,
                       "badges": [{"id": "open", "text": "open"}]
                     }
@@ -1151,6 +1160,10 @@
               "text": "[#23](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/23) [test-harness and acceptance-tests built by the latest release](board:23) — the issue board that let the framework's latest release build the module; [as built](file:docs/plans/23-self-hosting/final-implementation.md), [its consequences and known gaps](file:docs/plans/23-self-hosting/consequences.md)"
             },
             {
+              "id": "57-framework-s-own-build",
+              "text": "[#57](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/57) [The framework's own build does not refuse a release of one module beside an upload of another](board:57) — the issue board that added a test class of the publication convention's check of an upload, in real builds of three modules; [as built](file:docs/plans/1-jvm-build-framework/3-repository-build/57-own-release-guard/final-implementation.md), [the known gaps it leaves](file:docs/plans/1-jvm-build-framework/3-repository-build/consequences.md#8-known-gaps)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -1173,6 +1186,7 @@
       "12": "at:docs/plans/1-jvm-build-framework/12-acceptance-tests",
       "14": "at:docs/plans/1-jvm-build-framework/14-first-release",
       "23": "at:docs/plans/23-self-hosting",
+      "57": "at:docs/plans/1-jvm-build-framework/3-repository-build/57-own-release-guard",
       "65": "at:docs/plans/65-roadmap-after-1-0-0"
     }
   }
