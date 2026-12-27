@@ -57,7 +57,7 @@ class SettingsBlocksIntegrationTest {
             |            enabled = false
             |            additionalBarredModules.add("org.example:backend")
             |        }
-            |        releaseMetadata { strictPins.put("org.example:core", "1.0.0") }
+            |        releaseMetadata { strictPins.put("org.example:core", "1.0.0"); failOnCatalogSnapshots = false }
             |        umbrellaJars { modules.add("core") }
             |    }
             |}
