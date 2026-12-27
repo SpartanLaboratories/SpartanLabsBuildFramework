@@ -202,6 +202,16 @@ catalogs, one of them with the JVM library plugin. Their own scripts did what th
   collection it lost the producing task when the switch's value came from a `ValueSource`: the check ran first and found
   no file. The `flatMap` form kept the task in every case, took no file while it was off, and was stored and reused by
   the configuration cache.
+- **The same switch in the checks as they are.** The released `build-publishing` 1.0.0 was applied to a library that
+  depends on another project, and `loggingBackend.enabled` was left at its default or given by a constant, a provider,
+  a Gradle property, an environment variable, a system property and a `ValueSource`.
+  - Run by its name, the logging-backend check waited for the other project's jar each time. Its files, a `map`, lose
+    that task in the last three cases when they are read alone; its coordinates, a `flatMap` over the same artifacts,
+    keep it.
+  - `check` left the logging-backend check out in those three cases, and the umbrella checks where one of the three gave
+    `umbrellaJars.modules`; release 1.0.1 does the same. What `dependsOn` gets there is a `map` to a list of tasks. A
+    `flatMap` to a provider of the list kept the tasks in every case, and so did a `Callable`.
+  - A plain `provider { … }`, through which a module's kind can be read, lost nothing in any of these forms.
 
 ### Claims about this repository
 
