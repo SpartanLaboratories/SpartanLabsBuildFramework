@@ -13,8 +13,8 @@
         "."
       ],
       "version": null,
-      "asIs": {"ref": "fix/issue-73-java-floor-versioned-classes", "sha": "186bcab", "date": "2026-12-27T00:07:34Z"},
-      "lastAmended": {"issue": 73, "sha": "186bcab"},
+      "asIs": {"ref": "fix/issue-37-isolated-projects-root-library", "sha": "4e4994a", "date": "2026-12-27T06:25:21Z"},
+      "lastAmended": {"issue": 37, "sha": "4e4994a"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/",
@@ -119,7 +119,7 @@
       "c4": {
         "workspace.dsl": "repo.jvm",
         "jvm-library-plugin/workspace.dsl": "repo.jvm"
-      }, "asIs": {"ref": "fix/issue-63-umbrella-missing-module-folder", "sha": "99fd868", "date": "2026-12-26T18:53:55Z"}, "lastAmended": {"issue": 63, "sha": "99fd868"}, "version": "1.0.1"
+      }, "asIs": {"ref": "fix/issue-37-isolated-projects-root-library", "sha": "4e4994a", "date": "2026-12-27T06:25:21Z"}, "lastAmended": {"issue": 37, "sha": "4e4994a"}, "version": "1.0.1"
     },
     {
       "slug": "publishing-plugin",
