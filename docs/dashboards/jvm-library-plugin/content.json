@@ -11,7 +11,7 @@
       {"id": "platform", "label": "platform", "value": "**Gradle plugin · Java 17**"},
       {"id": "plugin-id", "label": "plugin id", "value": "**io.github.spartanlaboratories.build.jvm-library**"},
       {"id": "module", "label": "module", "value": "**build-jvm-library**"},
-      {"id": "release", "label": "release", "value": "**1.0.0 · 2026-12-24**"},
+      {"id": "release", "label": "release", "value": "**1.0.1 · 2026-12-27**"},
       {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
@@ -19,12 +19,12 @@
     ]
   },
   "figures": [
-    {"id": "source", "label": "Source", "value": "4 files", "note": "261 lines · one package"},
+    {"id": "source", "label": "Source", "value": "4 files", "note": "266 lines · one package"},
     {"id": "types", "label": "Types", "value": "0 public", "note": "1 internal"},
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
     {"id": "plugins-brought", "label": "Plugins brought", "value": "4", "note": "the base plugin, java-library, Kotlin JVM, the validator"},
     {"id": "tests", "label": "Tests", "value": "17 classes", "note": "across 4 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "4", "note": "4 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "5", "note": "5 untyped"}
   ],
   "sides": {"server": "the plugin", "client": "the value checks", "wire": "what it configures", "consumer": "a library's build script", "external": "another plugin"},
   "words": {"sends": "Hands on"},
@@ -633,7 +633,7 @@
           "id": "list",
           "kind": "list",
           "items": [
-            {"id": "version-1-0-0-framework", "text": "Version `1.0.1`, the framework's line. The last release is `1.0.0`, of 2026-12-24."},
+            {"id": "version-1-0-0-framework", "text": "Version `1.1.0`, the framework's line. The last release is `1.0.1`, of 2026-12-27."},
             {
               "id": "checked-on-check-api-build",
               "text": "Checked on `check`: `api/build-jvm-library.api`, which is empty and has to stay so until something is made public."
@@ -780,8 +780,8 @@
                   {"name": "The release process and the publishing plugin", "state": "done"},
                   {"name": "Umbrella check: a folder that does not exist", "state": "done"},
                   {"name": "Java-floor check: versioned classes", "state": "done"},
-                  {"name": "The JVM library plugin under isolated projects", "state": "current"},
-                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "todo"},
+                  {"name": "The JVM library plugin under isolated projects", "state": "todo"},
+                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "current"},
                   {"name": "The framework's modules on a release", "state": "todo"},
                   {"name": "KotlinBottools onto the framework", "state": "todo"},
                   {"name": "The Kotlin a library promises its consumers", "state": "todo"},
@@ -845,6 +845,14 @@
                       "badges": [{"id": "open", "text": "open"}]
                     },
                     {
+                      "id": "spartanlabsbuildframework-78",
+                      "issue": 78,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "A Gradle plugin module and a version catalog in the publishing plugin",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
                       "id": "spartanlabsbuildframework-79",
                       "issue": 79,
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
@@ -863,9 +871,9 @@
                   ]
                 },
                 {
-                  "id": "33-more-its-issues-touch",
+                  "id": "32-more-its-issues-touch",
                   "kind": "text",
-                  "text": "33 more of its issues touch other systems, or are other repositories'.",
+                  "text": "32 more of its issues touch other systems, or are other repositories'.",
                   "role": "more"
                 }
               ]
@@ -941,6 +949,10 @@
               "text": "[#37](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/37) [With isolated projects, the JVM library plugin fails in a root project with any project below it](board:37) — the issue board that made the plugin say why it fails there and what to do; the issue stays open until the limit itself goes; [as built](file:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library/final-implementation.md), [the known gap it leaves](file:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/consequences.md#8-known-gaps)"
             },
             {
+              "id": "78-gradle-plugin-module-version",
+              "text": "[#78](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/78) [A Gradle plugin module and a version catalog in the publishing plugin](board:78) — the issue board that took the framework's line to `1.1.0`; [as built](file:docs/plans/78-plugin-and-catalog-modules/final-implementation.md), [its consequences and known gaps](file:docs/plans/78-plugin-and-catalog-modules/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -963,7 +975,8 @@
       "34": "at:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope",
       "37": "at:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library",
       "63": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder",
-      "65": "at:docs/plans/65-roadmap-after-1-0-0"
+      "65": "at:docs/plans/65-roadmap-after-1-0-0",
+      "78": "at:docs/plans/78-plugin-and-catalog-modules"
     }
   }
 }

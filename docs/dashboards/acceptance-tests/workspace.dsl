@@ -1,5 +1,5 @@
 // acceptance-tests — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-23-self-hosting a264202 (2026-12-26). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-78-plugin-and-catalog-modules c73a36b (2026-12-27). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -20,6 +20,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 sample = component "LibrarySample" "The sample library: it imports the published catalog, applies the two plugins by alias and gives each setting a value of its own." "internal object" "Internal"
                 library = component "Library tests" "Build, publish, sign and resolve a library that applies the framework, and two with a convention plugin of their own." "end-to-end tests" "Internal"
                 roots = component "Root-script tests" "Which root build scripts a library of several modules can have, the base plugin alone, and two framework versions in one build." "end-to-end tests" "Internal"
+                kinds = component "Module-kind tests" "Publish a Gradle plugin and a version catalog, unsigned and signed, and have a consumer take each; and publish a module with kotlin-dsl, or have it refused for a precompiled script plugin." "end-to-end tests" "Internal"
+                kindSample = component "PublishedModuleSample" "What the samples of a Gradle plugin module and of a version catalog share: the publishing settings, a repository of the build's own, the sample's Gradle plugin and the signing key of a release." "internal object" "Internal"
                 cache = component "Cache and isolation tests" "The configuration cache stored and reused, and a publication under isolated projects." "nonfunctional tests" "Internal"
                 readme = component "README tests" "Build the library the README describes, its other form, and every other Kotlin block as a module's script, under the README's own settings." "end-to-end tests" "Internal"
             }
@@ -51,6 +53,14 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.at.library -> repo.th "Run nested builds with"
         repo.at.roots -> repo.at.repos "Take the framework from"
         repo.at.roots -> repo.th "Run nested builds with"
+        repo.at.kinds -> repo.at.kindSample "Build"
+        repo.at.kinds -> repo.at.repos "Take the framework from"
+        repo.at.kinds -> repo.at.files "Look the published files up with"
+        repo.at.kinds -> repo.th "Run nested builds with"
+        repo.at.kinds -> repo.cat "Import, as published"
+        repo.at.kinds -> repo.jvm "Apply, as published"
+        repo.at.kinds -> repo.pub "Apply, as published"
+        repo.at.kindSample -> repo.at.sample "Takes the group, the version and the address of"
         repo.at.cache -> repo.at.repos "Take the framework from"
         repo.at.cache -> repo.th "Run nested builds with"
         repo.at.readme -> repo.at.repos "Take the framework from"

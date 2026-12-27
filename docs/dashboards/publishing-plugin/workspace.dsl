@@ -1,31 +1,32 @@
 // publishing-plugin — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework fix/issue-63-umbrella-missing-module-folder 99fd868 (2026-12-26). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-78-plugin-and-catalog-modules c73a36b (2026-12-27). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
 
     model {
-        user = person "Library author" "Applies the plugin beside the JVM library plugin, and publishes the library."
-        central = softwareSystem "Maven Central" "Validates and serves a library's releases." "External"
-        github = softwareSystem "GitHub" "Holds a library's sources, which its API reference links to." "External"
+        user = person "Library author" "Applies the plugin to a library, a Gradle plugin module or a version catalog, and publishes it."
+        central = softwareSystem "Maven Central" "Validates and serves the releases of what a build publishes." "External"
+        github = softwareSystem "GitHub" "Holds a module's sources, which its API reference links to." "External"
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
-            pub = container "Publishing plugin" "Publishes a Kotlin/JVM library signed to Maven Central, with its sources, its POM and its API reference." "Gradle plugin · framework line" {
+            pub = container "Publishing plugin" "Publishes a Kotlin/JVM library, a module of Gradle plugins or a version catalog, signed, to Maven Central, with a POM and, for the first two, their sources and their API reference." "Gradle plugin · framework line" {
                 // ---- the settings ----
-                repository = component "RepositorySettings" "The block repository: the library's address on GitHub, and the branch, tag or commit its source links lead to." "abstract class" "Public"
-                pom = component "PomSettings" "The block pom: the description, the name, the licence, the developer, the organization, and customize for the rest." "abstract class with three nested blocks' types" "Public"
+                repository = component "RepositorySettings" "The block repository: the module's address on GitHub, and the branch, tag or commit its source links lead to." "abstract class" "Public"
+                pom = component "PomSettings" "The block pom: the description, the name, the licence, the developer, the organization, and customize for the rest; a plugin's marker takes from it what the plugin's declaration leaves out." "abstract class with three nested blocks' types" "Public"
                 apiDocs = component "ApiDocsSettings" "The block apiDocs: the style sheets, their assets and the footer of the API reference." "abstract class" "Public"
                 // ---- the publication ----
-                id = component "Plugin id" "io.github.spartanlaboratories.build.publishing: what a library names to publish." "Gradle plugin id" "Public"
+                id = component "Plugin id" "io.github.spartanlaboratories.build.publishing: what a module names to publish." "Gradle plugin id" "Public"
                 plugin = component "BuildPublishingPlugin" "The entry: checks the framework version, applies three plugins, adds the four blocks and configures the rest around them." "internal class · Plugin of Project" "Internal"
-                publication = component "Publication" "The publication maven: jar, sources jar, javadoc jar, POM, signatures, and the guard of an upload that must not be released." "internal functions" "Internal"
-                supported = component "Module check" "Fails a module that is not a Kotlin/JVM library, or whose Kotlin plugin Dokka cannot see." "internal function" "Internal"
+                kind = component "ModuleKind" "Library, Gradle plugin or version catalog, told from the plugins the module applies, with the name of its main publication and whether it has a jar." "internal enum class" "Internal"
+                publication = component "Publication" "The main publication of the module's kind and the plugins' markers, their POMs and signatures, and the guard of an upload that must not be released." "internal functions" "Internal"
+                supported = component "Module check" "Fails a module of none of the three kinds, one that cannot be published as its kind, and one whose Kotlin plugin Dokka cannot see." "internal function" "Internal"
                 // ---- the API reference ----
-                docs = component "API reference" "Dokka with the library's theme, footer and Kotlin versions, failing on a warning and reporting what is undocumented." "internal functions" "Internal"
+                docs = component "API reference" "Dokka with the module's theme, footer and Kotlin versions, failing on a warning and reporting what is undocumented; off by default for a version catalog." "internal functions" "Internal"
                 links = component "GitHub addresses" "Reads the repository's address once for the POM's SCM entries and the source links." "internal type" "Internal"
             }
             base = container "Base plugin" "The settings spartanBuild, which this plugin adds its blocks to." "Gradle plugin"
-            jvm = container "JVM library plugin" "Makes the library this plugin publishes; applied beside it, in either order." "Gradle plugin"
-            chk = container "Published-output checks" "Check what the library publishes; in the same module." "Checks in build-publishing"
+            jvm = container "JVM library plugin" "Makes the library this plugin publishes, and may make a Gradle plugin module; applied beside it, in either order." "Gradle plugin"
+            chk = container "Published-output checks" "Check what the module publishes; in the same module of the framework." "Checks in build-publishing"
             rb = container "Repository build" "Builds, tests and publishes this module." "Included build"
             cat = container "Version catalog" "Names the plugin under the alias build-publishing." "Gradle version catalog"
             th = container "Test harness" "Runs this module's nested-build tests." "Kotlin/JVM test module"
@@ -41,8 +42,11 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.pub.plugin -> repo.chk "Registers, with the settings of the block checks"
         repo.pub.plugin -> repo.pub.supported "Checks the module with, once its script has run"
         repo.pub.plugin -> repo.pub.publication "Configures"
+        repo.pub.supported -> repo.pub.kind "Reads the kind of the module from"
+        repo.pub.publication -> repo.pub.kind "Takes its form from"
+        repo.pub.docs -> repo.pub.kind "Is on by default where the kind publishes a jar, by"
         repo.pub.plugin -> repo.pub.docs "Configures"
-        repo.pub.publication -> repo.pub.pom "Fills the POM from"
+        repo.pub.publication -> repo.pub.pom "Fills the POMs from"
         repo.pub.publication -> repo.pub.links "Takes the SCM entries from"
         repo.pub.publication -> repo.pub.docs "Publishes as the javadoc jar"
         repo.pub.publication -> central "Uploads to, and releases on"
@@ -70,7 +74,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             user -> repo.pub.id "Applies the plugin and sets three values"
             repo.pub.id -> repo.pub.plugin "Runs its entry"
             repo.pub.plugin -> repo.pub.supported "Checks the module once its script has run"
-            repo.pub.plugin -> repo.pub.publication "Makes the publication maven"
+            repo.pub.plugin -> repo.pub.publication "Makes the publication maven, a library's"
             repo.pub.publication -> repo.pub.docs "Packs the API reference as the javadoc jar"
             repo.pub.publication -> central "Uploads, validates and releases"
             autoLayout lr

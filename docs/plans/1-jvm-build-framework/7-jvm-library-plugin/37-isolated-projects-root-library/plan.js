@@ -9,8 +9,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "kind": "issue",
   "title": "Isolated projects root library",
   "issueTitle": "With isolated projects, the JVM library plugin fails in a root project with any project below it",
-  "function": "The JVM library plugin makes a module a Kotlin/JVM library and applies the binary-compatibility validator to it, which configures the module and every project below it. Gradle's isolated projects forbid a project to reach into another. So a library in the root project with any project below it, a plain one too, fails while it is configured once isolated projects are on, in the validator's words. With them off the same build works. The issue proposes one of two answers: state the limit in the README and in the known gaps of #7, which built the plugin, or have the plugin fail early with a clear message of its own. Either way an integration test holds the behaviour chosen. #19, which replaces the validator, ends the cause later. The roadmap after 1.0.0 (#65) plans this for the first fix release, with #63 and #73, which have landed; release 1.0.1 waits for it.",
-  "status": "building",
+  "function": "The JVM library plugin makes a module a Kotlin/JVM library and applies the binary-compatibility validator to it, which configures the module and every project below it. Gradle's isolated projects forbid a project to reach into another. So a library in the root project with any project below it, a plain one too, fails while it is configured once isolated projects are on. With them off the same build works. The issue proposes one of two answers: state the limit in the README and in the known gaps of #7, which built the plugin, or have the plugin fail early with a clear message of its own. This run did the interim part, both answers with tests: the plugin's failure now says why and what to do, and the README and the known gaps state the limit. The limit itself remains. The issue stays open for that rest, which waits for #19, the change that replaces the validator. In the roadmap after 1.0.0 (#65) the part done here belongs to the first fix release, with #63 and #73.",
+  "status": "built",
   "sized": "2026-12-27T05:20:49Z",
   "parent": null,
   "fixOf": {
@@ -24,7 +24,447 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "f72c54bfee86afa13f7ba7107837e19a7f6c9bd8",
     "date": "2026-12-26"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "e2f198c1e4cb5940e23ef3bd3553536debf6b497",
+    "merge": "e2f198c1e4cb5940e23ef3bd3553536debf6b497",
+    "pr": 89,
+    "date": "2026-12-27",
+    "at": "2026-12-27T07:06:05Z",
+    "commits": [
+      {
+        "sha": "52520df",
+        "at": "2026-12-27T05:49:17Z",
+        "step": "plan"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "f72c54b",
+        "merge": "e2f198c",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 29,
+        "add": 15927,
+        "del": 888,
+        "byKind": {
+          "code": {
+            "files": 2,
+            "add": 67,
+            "del": 7
+          },
+          "tests": {
+            "files": 4,
+            "add": 291,
+            "del": 3
+          },
+          "documents": {
+            "files": 5,
+            "add": 258,
+            "del": 4
+          },
+          "boards": {
+            "files": 18,
+            "add": 15311,
+            "del": 874
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 21,
+          "add": 15560,
+          "del": 874,
+          "kinds": {
+            "documents": 249,
+            "boards": 16185
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 12,
+              "add": 15386,
+              "del": 780,
+              "kinds": {
+                "documents": 249,
+                "boards": 15917
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 9,
+                  "add": 14624,
+                  "del": 654,
+                  "kinds": {
+                    "documents": 249,
+                    "boards": 15029
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/",
+                      "files": 6,
+                      "add": 11852,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 249,
+                        "boards": 11603
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/",
+                      "files": 3,
+                      "add": 2772,
+                      "del": 654,
+                      "kinds": {
+                        "boards": 3426
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 9,
+              "add": 174,
+              "del": 94,
+              "kinds": {
+                "boards": 268
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/jvm-library-plugin/",
+                  "files": 4,
+                  "add": 128,
+                  "del": 58,
+                  "kinds": {
+                    "boards": 186
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-jvm-library/",
+          "files": 6,
+          "add": 358,
+          "del": 10,
+          "kinds": {
+            "code": 74,
+            "tests": 294
+          },
+          "system": "jvm-library-plugin",
+          "children": [
+            {
+              "path": "build-jvm-library/src/",
+              "files": 6,
+              "add": 358,
+              "del": 10,
+              "kinds": {
+                "code": 74,
+                "tests": 294
+              },
+              "system": "jvm-library-plugin",
+              "children": [
+                {
+                  "path": "build-jvm-library/src/test/",
+                  "files": 4,
+                  "add": 291,
+                  "del": 3,
+                  "kinds": {
+                    "tests": 294
+                  },
+                  "system": "jvm-library-plugin",
+                  "children": [
+                    {
+                      "path": "build-jvm-library/src/test/kotlin/",
+                      "files": 4,
+                      "add": 291,
+                      "del": 3,
+                      "kinds": {
+                        "tests": 294
+                      },
+                      "system": "jvm-library-plugin"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-jvm-library/src/main/",
+                  "files": 2,
+                  "add": 67,
+                  "del": 7,
+                  "kinds": {
+                    "code": 74
+                  },
+                  "system": "jvm-library-plugin",
+                  "children": [
+                    {
+                      "path": "build-jvm-library/src/main/kotlin/",
+                      "files": 2,
+                      "add": 67,
+                      "del": 7,
+                      "kinds": {
+                        "code": 74
+                      },
+                      "system": "jvm-library-plugin"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library/dashboard.html",
+          "add": 7674,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library/plan.js",
+          "add": 1966,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library/plan.json",
+          "add": 1963,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/dashboard.html",
+          "add": 924,
+          "del": 218,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/plan.js",
+          "add": 924,
+          "del": 218,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/plan.json",
+          "add": 924,
+          "del": 218,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 254,
+          "del": 42,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 254,
+          "del": 42,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 254,
+          "del": 42,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library/plan.md",
+          "add": 162,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/component/build/jvm/ValidatorFailureComponentTest.kt",
+          "add": 120,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/index.html",
+          "add": 64,
+          "del": 29,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/deterministic/build/jvm/ValidatorFailureDeterministicTest.kt",
+          "add": 79,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/content.json",
+          "add": 54,
+          "del": 21,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library/final-implementation.md",
+          "add": 71,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/BuildFeaturesIntegrationTest.kt",
+          "add": 56,
+          "del": 3,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 23,
+          "del": 18,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/BuildJvmLibraryPlugin.kt",
+          "add": 30,
+          "del": 7,
+          "bin": false,
+          "kind": "code",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/ValidatorFailure.kt",
+          "add": 37,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/gating/build/jvm/RefusalsGatingTest.kt",
+          "add": 36,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 13,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/consequences.md",
+          "add": 16,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "README.md",
+          "add": 7,
+          "del": 4,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/workspace.dsl",
+          "add": 4,
+          "del": 2,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 3,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 2,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "jvm-library-plugin",
@@ -36,10 +476,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-27T06:25:43Z",
-    "updated": "2026-12-27T06:53:58Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-27T07:22:44Z",
+    "updated": "2026-12-27T07:22:44Z",
+    "detail": "Landed in PR #89: the interim part of the issue. The issue stays open, and its rest waits for #19.",
     "steps": [
       "sizing",
       "plan",
@@ -52,9 +492,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -76,9 +514,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-27T06:53:58Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-27T07:22:44Z"
     },
     "history": {
       "sizing": [
@@ -367,6 +804,100 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-27T06:25:43Z",
+          "ended": "2026-12-27T06:55:30Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-27T06:53:58Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-27T06:25:43Z",
+                "finished": "2026-12-27T06:30:50Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-27T06:30:50Z",
+                "finished": "2026-12-27T06:35:57Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-27T06:35:57Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-27T06:35:57Z",
+                "finished": "2026-12-27T06:40:33Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-27T06:40:33Z",
+                "finished": "2026-12-27T06:41:16Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-27T06:42:09Z",
+                "finished": "2026-12-27T06:50:45Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-27T06:50:45Z",
+                "finished": "2026-12-27T06:53:58Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-27T06:55:30Z",
+          "ended": "2026-12-27T06:56:14Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-27T06:55:30Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-27T06:56:14Z",
+          "ended": "2026-12-27T07:22:44Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-27T06:56:14Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
+        }
       ]
     },
     "next": null,
@@ -522,6 +1053,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-27",
       "ref": "plan.md",
       "note": "the failure stays and gets a message that says what to do; the limit itself waits for #19"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-27",
+      "ref": "PR #89",
+      "note": "merged as e2f198c"
     }
   ],
   "trail": [
@@ -640,6 +1178,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-27",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "Landed in PR #89, merge e2f198c",
+      "ref": "PR #89"
     }
   ],
   "rows": [
@@ -660,94 +1214,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#37",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/37"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "With isolated projects, the plugin fails in a project that has projects below it with a message that names the project, says why and gives both ways out, for a root library and for one below the root.",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
-              "hash": "d53a9082f3c6"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The failure is a `GradleScriptException` with the validator's own failure as its cause.",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
-              "hash": "d53a9082f3c6"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "Any other failure to apply the validator is thrown on as it is: `explainValidatorFailure` gives it back unchanged.",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
-              "hash": "d53a9082f3c6"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The builds that passed before still pass, one where Gradle is told to ignore the violations among them. The plugin changes only what is thrown once the validator has failed.",
-            "ref": "final-implementation.md#acceptance",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance",
-              "heading": "Acceptance",
-              "paragraph": "",
-              "hash": "eafdd02e2917"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "`applyValidator` applies the validator right after the other plugins, in a step of its own. Only a failure there reads the isolated-projects feature and the child projects.",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
-              "hash": "d53a9082f3c6"
-            }
-          },
-          {
-            "state": "amended",
-            "text": "The class's KDoc states the limit, what the plugin throws there, and that it adds nothing where Gradle defers the violations or is told to ignore them. It says two things more than planned: another failure of the validator is thrown on as it is, and the settings it does not read while it is applied are those of `spartanBuild`.",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "Two test classes the plan does not list (section 4), so the change holds four, where section 6 has two. · `ValidatorFailureComponentTest`, of the component set, applies the plugin to an in-memory root project with a project below it, with build features given by hand and a stand-in for Gradle's refusal. It holds what `apply` throws, with no nested build: the violation with the message, and, with isolated projects off or for another failure of the validator, the failure with nothing of the plugin's added. · `RefusalsGatingTest`, of the gating set, calls `explainValidatorFailure` for a …",
-              "hash": "7ef3b73735d0"
-            }
-          }
-        ],
-        "files": [
-          "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/ValidatorFailure.kt",
-          "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/BuildJvmLibraryPlugin.kt"
-        ],
-        "commits": [
-          "4e4994a",
-          "36e04f0"
-        ],
-        "changes": [
-          {
-            "what": "The comments and KDoc go further than the plan lists. The class's KDoc narrows \"reads no setting while it is applied\" to the settings of `spartanBuild` and says that another failure is thrown on as it is. The function's KDoc says that it changes nothing and may be called from any thread. Line comments give the reasons of the code.",
-            "why": "The plugin now reads a build feature when the validator fails, so the older wording no longer held.",
-            "when": "Document",
-            "ref": "36e04f0",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
       },
       "options": [
         {
@@ -886,6 +1352,94 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §1, §2, §3, §5",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "With isolated projects, the plugin fails in a project that has projects below it with a message that names the project, says why and gives both ways out, for a root library and for one below the root.",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
+              "hash": "d53a9082f3c6"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The failure is a `GradleScriptException` with the validator's own failure as its cause.",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
+              "hash": "d53a9082f3c6"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "Any other failure to apply the validator is thrown on as it is: `explainValidatorFailure` gives it back unchanged.",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
+              "hash": "d53a9082f3c6"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The builds that passed before still pass, one where Gradle is told to ignore the violations among them. The plugin changes only what is thrown once the validator has failed.",
+            "ref": "final-implementation.md#acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance",
+              "heading": "Acceptance",
+              "paragraph": "",
+              "hash": "eafdd02e2917"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "`applyValidator` applies the validator right after the other plugins, in a step of its own. Only a failure there reads the isolated-projects feature and the child projects.",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
+              "hash": "d53a9082f3c6"
+            }
+          },
+          {
+            "state": "amended",
+            "text": "The class's KDoc states the limit, what the plugin throws there, and that it adds nothing where Gradle defers the violations or is told to ignore them. It says two things more than planned: another failure of the validator is thrown on as it is, and the settings it does not read while it is applied are those of `spartanBuild`.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "Two test classes the plan does not list (section 4), so the change holds four, where section 6 has two. · `ValidatorFailureComponentTest`, of the component set, applies the plugin to an in-memory root project with a project below it, with build features given by hand and a stand-in for Gradle's refusal. It holds what `apply` throws, with no nested build: the violation with the message, and, with isolated projects off or for another failure of the validator, the failure with nothing of the plugin's added. · `RefusalsGatingTest`, of the gating set, calls `explainValidatorFailure` for a …",
+              "hash": "7ef3b73735d0"
+            }
+          }
+        ],
+        "files": [
+          "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/ValidatorFailure.kt",
+          "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/BuildJvmLibraryPlugin.kt"
+        ],
+        "commits": [
+          "4e4994a",
+          "36e04f0"
+        ],
+        "changes": [
+          {
+            "what": "The comments and KDoc go further than the plan lists. The class's KDoc narrows \"reads no setting while it is applied\" to the settings of `spartanBuild` and says that another failure is thrown on as it is. The function's KDoc says that it changes nothing and may be called from any thread. Line comments give the reasons of the code.",
+            "why": "The plugin now reads a build feature when the validator fails, so the older wording no longer held.",
+            "when": "Document",
+            "ref": "36e04f0",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -904,107 +1458,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#37",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/37"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "files": [
-          "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/BuildFeaturesIntegrationTest.kt",
-          "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/deterministic/build/jvm/ValidatorFailureDeterministicTest.kt",
-          "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/gating/build/jvm/RefusalsGatingTest.kt",
-          "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/component/build/jvm/ValidatorFailureComponentTest.kt"
-        ],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The integration test of a root library was added to `BuildFeaturesIntegrationTest`. It failed before the fix and passes after it, and it finds Gradle's own message in the output too.",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on 2026-12-27 (UTC).",
-              "hash": "2e195004d112"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The same test runs `help` with isolated projects off, and with them on where Gradle is told to ignore the violations. Both builds pass.",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
-              "hash": "d53a9082f3c6"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The integration test of a library below the root, `:core` with a plain `:core:extra`, was added to the same class, which now has three tests. It too failed before the fix and passes after it.",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on 2026-12-27 (UTC).",
-              "hash": "2e195004d112"
-            }
-          },
-          {
-            "state": "amended",
-            "text": "`ValidatorFailureDeterministicTest` was added, with six tests. A violation gets the message and keeps the failure as its cause, also where the violation is the failure itself or lies several causes deep. Two classes beyond the plan hold that the refusal names the project and that the plugin itself throws the message with its cause.",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "Two test classes the plan does not list (section 4), so the change holds four, where section 6 has two. · `ValidatorFailureComponentTest`, of the component set, applies the plugin to an in-memory root project with a project below it, with build features given by hand and a stand-in for Gradle's refusal. It holds what `apply` throws, with no nested build: the violation with the message, and, with isolated projects off or for another failure of the validator, the failure with nothing of the plugin's added. · `RefusalsGatingTest`, of the gating set, calls `explainValidatorFailure` for a …",
-              "hash": "7ef3b73735d0"
-            }
-          },
-          {
-            "state": "amended",
-            "text": "The deterministic class holds the three cases in which the failure comes back as it is. Two component tests beyond the plan hold that the plugin itself throws any other failure on as it is, and does the same with a violation where isolated projects are off, its cause kept.",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "Two test classes the plan does not list (section 4), so the change holds four, where section 6 has two. · `ValidatorFailureComponentTest`, of the component set, applies the plugin to an in-memory root project with a project below it, with build features given by hand and a stand-in for Gradle's refusal. It holds what `apply` throws, with no nested build: the violation with the message, and, with isolated projects off or for another failure of the validator, the failure with nothing of the plugin's added. · `RefusalsGatingTest`, of the gating set, calls `explainValidatorFailure` for a …",
-              "hash": "7ef3b73735d0"
-            }
-          }
-        ],
-        "summary": null,
-        "changes": [
-          {
-            "what": "`RefusalsGatingTest` is a new class in the gating set, with one test, which the plan does not list: the refusal names the project.",
-            "why": "Quality Review 1 found that the change had no gating test.",
-            "when": "Quality Review 1 fixes",
-            "ref": "4e4994a",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`ValidatorFailureComponentTest` is a new class in the component set, with two tests, which the plan does not list: the plugin itself throws the message with its cause, and throws any other failure on as it is.",
-            "why": "Quality Review 1 found no fast test of the plugin's own failure path.",
-            "when": "Quality Review 1 fixes",
-            "ref": "4e4994a",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`ValidatorFailureDeterministicTest` has two cases more than the plan lists: the violation as the failure itself, and the violation three causes deep.",
-            "why": "Quality Review 1 found the causes of a failure tested at one depth alone.",
-            "when": "Quality Review 1 fixes",
-            "ref": "4e4994a",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`ValidatorFailureComponentTest` has a third test, which the plan does not list: with isolated projects off, the plugin itself throws the same failure on as it is, and keeps its cause.",
-            "why": "Quality Review 2 found that no test applies the plugin with isolated projects off and the same violation thrown.",
-            "when": "Quality Review 2 fixes",
-            "ref": "4e4994a",
-            "link": "final-implementation.md#deviations"
-          }
-        ],
-        "commits": [
-          "4e4994a",
-          "36e04f0"
-        ]
       },
       "options": [
         {
@@ -1109,6 +1562,107 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §4, §5",
         "link": "plan.md#4-regression-test"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/BuildFeaturesIntegrationTest.kt",
+          "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/deterministic/build/jvm/ValidatorFailureDeterministicTest.kt",
+          "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/gating/build/jvm/RefusalsGatingTest.kt",
+          "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/component/build/jvm/ValidatorFailureComponentTest.kt"
+        ],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The integration test of a root library was added to `BuildFeaturesIntegrationTest`. It failed before the fix and passes after it, and it finds Gradle's own message in the output too.",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on 2026-12-27 (UTC).",
+              "hash": "2e195004d112"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The same test runs `help` with isolated projects off, and with them on where Gradle is told to ignore the violations. Both builds pass.",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
+              "hash": "d53a9082f3c6"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The integration test of a library below the root, `:core` with a plain `:core:extra`, was added to the same class, which now has three tests. It too failed before the fix and passes after it.",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on 2026-12-27 (UTC).",
+              "hash": "2e195004d112"
+            }
+          },
+          {
+            "state": "amended",
+            "text": "`ValidatorFailureDeterministicTest` was added, with six tests. A violation gets the message and keeps the failure as its cause, also where the violation is the failure itself or lies several causes deep. Two classes beyond the plan hold that the refusal names the project and that the plugin itself throws the message with its cause.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "Two test classes the plan does not list (section 4), so the change holds four, where section 6 has two. · `ValidatorFailureComponentTest`, of the component set, applies the plugin to an in-memory root project with a project below it, with build features given by hand and a stand-in for Gradle's refusal. It holds what `apply` throws, with no nested build: the violation with the message, and, with isolated projects off or for another failure of the validator, the failure with nothing of the plugin's added. · `RefusalsGatingTest`, of the gating set, calls `explainValidatorFailure` for a …",
+              "hash": "7ef3b73735d0"
+            }
+          },
+          {
+            "state": "amended",
+            "text": "The deterministic class holds the three cases in which the failure comes back as it is. Two component tests beyond the plan hold that the plugin itself throws any other failure on as it is, and does the same with a violation where isolated projects are off, its cause kept.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "Two test classes the plan does not list (section 4), so the change holds four, where section 6 has two. · `ValidatorFailureComponentTest`, of the component set, applies the plugin to an in-memory root project with a project below it, with build features given by hand and a stand-in for Gradle's refusal. It holds what `apply` throws, with no nested build: the violation with the message, and, with isolated projects off or for another failure of the validator, the failure with nothing of the plugin's added. · `RefusalsGatingTest`, of the gating set, calls `explainValidatorFailure` for a …",
+              "hash": "7ef3b73735d0"
+            }
+          }
+        ],
+        "summary": null,
+        "changes": [
+          {
+            "what": "`RefusalsGatingTest` is a new class in the gating set, with one test, which the plan does not list: the refusal names the project.",
+            "why": "Quality Review 1 found that the change had no gating test.",
+            "when": "Quality Review 1 fixes",
+            "ref": "4e4994a",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`ValidatorFailureComponentTest` is a new class in the component set, with two tests, which the plan does not list: the plugin itself throws the message with its cause, and throws any other failure on as it is.",
+            "why": "Quality Review 1 found no fast test of the plugin's own failure path.",
+            "when": "Quality Review 1 fixes",
+            "ref": "4e4994a",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`ValidatorFailureDeterministicTest` has two cases more than the plan lists: the violation as the failure itself, and the violation three causes deep.",
+            "why": "Quality Review 1 found the causes of a failure tested at one depth alone.",
+            "when": "Quality Review 1 fixes",
+            "ref": "4e4994a",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`ValidatorFailureComponentTest` has a third test, which the plan does not list: with isolated projects off, the plugin itself throws the same failure on as it is, and keeps its cause.",
+            "why": "Quality Review 2 found that no test applies the plugin with isolated projects off and the same violation thrown.",
+            "when": "Quality Review 2 fixes",
+            "ref": "4e4994a",
+            "link": "final-implementation.md#deviations"
+          }
+        ],
+        "commits": [
+          "4e4994a",
+          "36e04f0"
+        ]
       }
     },
     {
@@ -1125,50 +1679,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#37",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/37"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "README.md"
-        ],
-        "commits": [
-          "0526fb6"
-        ],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The README's item on the validator's two limits says that a library in the root project with a plain project below it, and `ignoredProjects` with it, works only without isolated projects.",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
-              "hash": "d53a9082f3c6"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "It says that with them the plugin fails in any project that has a project below it, whatever that one applies, and that `ignoredProjects` does not help.",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
-              "hash": "d53a9082f3c6"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "It gives both ways out: the library in a module of its own with no project below it, or isolated projects off.",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
-              "hash": "d53a9082f3c6"
-            }
-          }
-        ]
       },
       "options": [
         {
@@ -1232,6 +1742,50 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §1, §3",
         "link": "plan.md#documents-and-the-version"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "README.md"
+        ],
+        "commits": [
+          "0526fb6"
+        ],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The README's item on the validator's two limits says that a library in the root project with a plain project below it, and `ignoredProjects` with it, works only without isolated projects.",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
+              "hash": "d53a9082f3c6"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "It says that with them the plugin fails in any project that has a project below it, whatever that one applies, and that `ignoredProjects` does not help.",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
+              "hash": "d53a9082f3c6"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "It gives both ways out: the library in a module of its own with no project below it, or isolated projects off.",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
+              "hash": "d53a9082f3c6"
+            }
+          }
+        ]
       }
     },
     {
@@ -1249,39 +1803,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#65, architecture §10.2",
         "link": "../../../65-roadmap-after-1-0-0/architecture.md#102-the-releases-the-order-implies"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "CHANGELOG.md"
-        ],
-        "commits": [
-          "0526fb6"
-        ],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "Under `### Fixed` of `## [1.0.1]` the changelog says that the plugin, which fails with isolated projects in a project that has projects below it, now says why and what to do.",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
-              "hash": "d53a9082f3c6"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "No version line moved. The fix goes out with `1.0.1`, which Maven Central does not serve yet.",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
-              "hash": "d53a9082f3c6"
-            }
-          }
-        ]
       },
       "options": [
         {
@@ -1334,6 +1855,39 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §3, §6",
         "link": "plan.md#documents-and-the-version"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "CHANGELOG.md"
+        ],
+        "commits": [
+          "0526fb6"
+        ],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "Under `### Fixed` of `## [1.0.1]` the changelog says that the plugin, which fails with isolated projects in a project that has projects below it, now says why and what to do.",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
+              "hash": "d53a9082f3c6"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "No version line moved. The fix goes out with `1.0.1`, which Maven Central does not serve yet.",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The failure (section 3). `BuildJvmLibraryPlugin` takes `BuildFeatures` by injection and applies the validator after its other plugins, in `applyValidator`. Where that fails, it throws what `explainValidatorFailure`, in `ValidatorFailure.kt`, gives. With isolated projects on, a project below, and an `InvalidUserCodeException` as the failure or one of its causes, that is a `GradleScriptException` with the plan's message and the failure as its cause; otherwise it is the failure itself. A build that passes reads neither the feature nor the child projects. The API dump is unchanged. · The tests …",
+              "hash": "d53a9082f3c6"
+            }
+          }
+        ]
       }
     },
     {
@@ -1352,50 +1906,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#7, plan §2 and §10; consequences §8",
         "link": "../consequences.md#8-known-gaps"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/consequences.md"
-        ],
-        "commits": [
-          "0526fb6"
-        ],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "Section 8 of #7's record has the limit as a known gap: with isolated projects the plugin cannot be applied to a project that has projects below it.",
-            "ref": "../consequences.md#8-known-gaps",
-            "excerpt": {
-              "ref": "../consequences.md#8-known-gaps",
-              "heading": "8. Known gaps",
-              "paragraph": "Library projects below one another do not work. `:core` and `:core:extra`, both with the plugin, fail while the build is configured, with the validator's message. Modules side by side work. The README says so, and [#19][i19] ends it. · A floor above 22 needs a line in the library's script. Without it the compile passes and `apiBuild` fails with \"Unsupported class file major version\", because the validator reads class files with a version of ASM that knows Java up to 22. The README has the line, and [#19][i19] ends the need for it. · A misspelled marker leaves nothing out, without a word. A …",
-              "hash": "cca3331ca502"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "A correction there says that what #7's plan states of a library in the root project with a plain project below it holds only without isolated projects.",
-            "ref": "../consequences.md#8-known-gaps",
-            "excerpt": {
-              "ref": "../consequences.md#8-known-gaps",
-              "heading": "8. Known gaps",
-              "paragraph": "Library projects below one another do not work. `:core` and `:core:extra`, both with the plugin, fail while the build is configured, with the validator's message. Modules side by side work. The README says so, and [#19][i19] ends it. · A floor above 22 needs a line in the library's script. Without it the compile passes and `apiBuild` fails with \"Unsupported class file major version\", because the validator reads class files with a version of ASM that knows Java up to 22. The README has the line, and [#19][i19] ends the need for it. · A misspelled marker leaves nothing out, without a word. A …",
-              "hash": "cca3331ca502"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "Section 7 of the record has the follow-up for #19: the message and its tests go with the validator, and #37 then closes.",
-            "ref": "../consequences.md#7-follow-ups-this-unit-leaves",
-            "excerpt": {
-              "ref": "../consequences.md#7-follow-ups-this-unit-leaves",
-              "heading": "7. Follow-ups this unit leaves",
-              "paragraph": "The other follow-ups of `plan.md` section 13 are the two limits of the validator, which [#19][i19] ends (section 8), and two that this unit carries on, R-30's sentence and the plugin-test job's time (section 6).",
-              "hash": "895bc28c8e30"
-            }
-          }
-        ]
       },
       "options": [
         {
@@ -1459,6 +1969,50 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §1, §3",
         "link": "plan.md#documents-and-the-version"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/consequences.md"
+        ],
+        "commits": [
+          "0526fb6"
+        ],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "Section 8 of #7's record has the limit as a known gap: with isolated projects the plugin cannot be applied to a project that has projects below it.",
+            "ref": "../consequences.md#8-known-gaps",
+            "excerpt": {
+              "ref": "../consequences.md#8-known-gaps",
+              "heading": "8. Known gaps",
+              "paragraph": "Library projects below one another do not work. `:core` and `:core:extra`, both with the plugin, fail while the build is configured, with the validator's message. Modules side by side work. The README says so, and [#19][i19] ends it. · A floor above 22 needs a line in the library's script. Without it the compile passes and `apiBuild` fails with \"Unsupported class file major version\", because the validator reads class files with a version of ASM that knows Java up to 22. The README has the line, and [#19][i19] ends the need for it. · A misspelled marker leaves nothing out, without a word. A …",
+              "hash": "cca3331ca502"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "A correction there says that what #7's plan states of a library in the root project with a plain project below it holds only without isolated projects.",
+            "ref": "../consequences.md#8-known-gaps",
+            "excerpt": {
+              "ref": "../consequences.md#8-known-gaps",
+              "heading": "8. Known gaps",
+              "paragraph": "Library projects below one another do not work. `:core` and `:core:extra`, both with the plugin, fail while the build is configured, with the validator's message. Modules side by side work. The README says so, and [#19][i19] ends it. · A floor above 22 needs a line in the library's script. Without it the compile passes and `apiBuild` fails with \"Unsupported class file major version\", because the validator reads class files with a version of ASM that knows Java up to 22. The README has the line, and [#19][i19] ends the need for it. · A misspelled marker leaves nothing out, without a word. A …",
+              "hash": "cca3331ca502"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "Section 7 of the record has the follow-up for #19: the message and its tests go with the validator, and #37 then closes.",
+            "ref": "../consequences.md#7-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "../consequences.md#7-follow-ups-this-unit-leaves",
+              "heading": "7. Follow-ups this unit leaves",
+              "paragraph": "The other follow-ups of `plan.md` section 13 are the two limits of the validator, which [#19][i19] ends (section 8), and two that this unit carries on, R-30's sentence and the plugin-test job's time (section 6).",
+              "hash": "895bc28c8e30"
+            }
+          }
+        ]
       }
     },
     {
@@ -1476,40 +2030,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#19; #65, architecture §10.3",
         "link": "../../../65-roadmap-after-1-0-0/architecture.md#103-what-waits-and-for-what"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/consequences.md"
-        ],
-        "commits": [
-          "4e4994a",
-          "0526fb6"
-        ],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The limit stays. The change gives the failure its message and leaves the validator as it was.",
-            "ref": "../consequences.md#8-known-gaps",
-            "excerpt": {
-              "ref": "../consequences.md#8-known-gaps",
-              "heading": "8. Known gaps",
-              "paragraph": "Library projects below one another do not work. `:core` and `:core:extra`, both with the plugin, fail while the build is configured, with the validator's message. Modules side by side work. The README says so, and [#19][i19] ends it. · A floor above 22 needs a line in the library's script. Without it the compile passes and `apiBuild` fails with \"Unsupported class file major version\", because the validator reads class files with a version of ASM that knows Java up to 22. The README has the line, and [#19][i19] ends the need for it. · A misspelled marker leaves nothing out, without a word. A …",
-              "hash": "cca3331ca502"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "#37 stays open, and its rest waits for #19.",
-            "ref": "../consequences.md#7-follow-ups-this-unit-leaves",
-            "excerpt": {
-              "ref": "../consequences.md#7-follow-ups-this-unit-leaves",
-              "heading": "7. Follow-ups this unit leaves",
-              "paragraph": "The other follow-ups of `plan.md` section 13 are the two limits of the validator, which [#19][i19] ends (section 8), and two that this unit carries on, R-30's sentence and the plugin-test job's time (section 6).",
-              "hash": "895bc28c8e30"
-            }
-          }
-        ]
       },
       "options": [
         {
@@ -1562,16 +2082,50 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §2, §5, §6",
         "link": "plan.md#5-risks-and-edge-cases"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/consequences.md"
+        ],
+        "commits": [
+          "4e4994a",
+          "0526fb6"
+        ],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The limit stays. The change gives the failure its message and leaves the validator as it was.",
+            "ref": "../consequences.md#8-known-gaps",
+            "excerpt": {
+              "ref": "../consequences.md#8-known-gaps",
+              "heading": "8. Known gaps",
+              "paragraph": "Library projects below one another do not work. `:core` and `:core:extra`, both with the plugin, fail while the build is configured, with the validator's message. Modules side by side work. The README says so, and [#19][i19] ends it. · A floor above 22 needs a line in the library's script. Without it the compile passes and `apiBuild` fails with \"Unsupported class file major version\", because the validator reads class files with a version of ASM that knows Java up to 22. The README has the line, and [#19][i19] ends the need for it. · A misspelled marker leaves nothing out, without a word. A …",
+              "hash": "cca3331ca502"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "#37 stays open, and its rest waits for #19.",
+            "ref": "../consequences.md#7-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "../consequences.md#7-follow-ups-this-unit-leaves",
+              "heading": "7. Follow-ups this unit leaves",
+              "paragraph": "The other follow-ups of `plan.md` section 13 are the two limits of the validator, which [#19][i19] ends (section 8), and two that this unit carries on, R-30's sentence and the plugin-test job's time (section 6).",
+              "hash": "895bc28c8e30"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "With isolated projects on, a library in a project that has projects below it still fails while it is configured. From `1.0.1` on the failure names the project, says why and gives both ways out. No build that passes today fails, and no setting, task name or API changes. `1.0.1` is not published yet.",
+    "basis": "as-built",
+    "summary": "With isolated projects on, a library in a project that has projects below it still fails while it is configured. From `1.0.1` on the failure names the project, says why and gives both ways out. No build that passes today fails, and no setting, task name or API changes. This is the interim part of #37: the limit itself remains, and the issue stays open until #19 ends it.",
     "release": {
       "bump": "none",
       "rides": "1.0.1",
-      "note": "`gradle.properties` names `1.0.1` already, so no version line moves"
+      "note": "`gradle.properties` named `1.0.1` already, so no version line moved"
     },
     "none": null,
     "downstream": [
@@ -1580,16 +2134,16 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "consumer",
         "system": null,
         "effect": "additive",
-        "summary": "The build fails as before. Its failure now carries the plugin's message, with Gradle's own as the cause.",
-        "link": "plan.md#1-requirements"
+        "summary": "The build fails as before. Its failure now carries the plugin's message, with Gradle's own as the cause. Gradle's message still stands alone where Gradle defers the violations, as in its diagnostics mode, and where a script applies the validator ahead of the plugin.",
+        "link": "../consequences.md#8-known-gaps"
       },
       {
         "who": "Every other library built with the framework",
         "kind": "consumer",
         "system": null,
         "effect": "none",
-        "summary": "Nothing changes, also where Gradle is told to ignore the violations of isolated projects.",
-        "link": "plan.md#1-requirements"
+        "summary": "Nothing changes, also where Gradle is told to ignore the violations of isolated projects. Any other failure of the validator is thrown on as it is.",
+        "link": "final-implementation.md#acceptance"
       }
     ],
     "adaptation": [
@@ -1597,21 +2151,165 @@ window.dashboardLive&&window.dashboardLive("plan",
         "who": "Libraries that meet the failure",
         "need": "optional",
         "system": null,
-        "summary": "To build with isolated projects, move the library into a module of its own with no project below it; otherwise turn isolated projects off. The limit is not new, and the message now says so.",
-        "link": "plan.md#documents-and-the-version"
+        "summary": "To build with isolated projects, move the library into a module of its own with no project below it; otherwise turn isolated projects off. For two library projects one below the other only the first helps: without isolated projects they fail too, on a limit of the validator the README states. Neither limit is new, and #19 ends both.",
+        "link": "../consequences.md#8-known-gaps"
       },
       {
         "who": "Every other library built with the framework",
         "need": "none",
         "system": null,
         "summary": "Nothing to adopt.",
-        "link": "plan.md#1-requirements"
+        "link": "final-implementation.md#acceptance"
       }
     ],
     "api": [],
     "conversion": [],
-    "source": "plan.md §1, §3, §5, §6",
-    "link": "plan.md#1-requirements"
+    "source": "final-implementation.md; #7's consequences.md §7, §8; plan.md §1, §3, §5, §6",
+    "link": "final-implementation.md#as-built",
+    "changes": [
+      {
+        "entry": "adaptation.0",
+        "what": "Turning isolated projects off is no way out for two library projects one below the other: they then fail on the validator's other limit. The known gaps now say so.",
+        "why": "The plan gave both ways out without that case. It was written down when the limit was recorded in #7's known gaps.",
+        "when": "Document",
+        "ref": "0526fb6",
+        "link": "../consequences.md#8-known-gaps"
+      }
+    ],
+    "dump": {
+      "computed": {
+        "base": "f72c54b",
+        "merge": "e2f198c",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "acceptance-tests/api/acceptance-tests.api",
+          "module": "acceptance-tests",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": false,
+          "before": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "after": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "markers-core/api/markers-core.api",
+          "module": "markers-core",
+          "changed": false,
+          "before": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "after": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "base": "origin/main",
