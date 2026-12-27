@@ -17,7 +17,8 @@ import org.junit.jupiter.params.provider.ValueSource
 
 /**
  * Deterministic tests - the reader of a version catalog's file: each form of a line that Gradle writes, in each table,
- * with the versions it asks for, and each form the reader does not know, which fails with the number of its line.
+ * with the versions it asks for, a list of thousands of entries among them, and each form the reader does not know,
+ * which fails with the number of its line.
  */
 class CatalogReaderDeterministicTest {
 
@@ -32,6 +33,9 @@ class CatalogReaderDeterministicTest {
             assertEquals(table, it.table)
             it.alias to it.version
         }
+
+    /** The strings of a list far longer than a catalog's own, without the brackets. */
+    private fun longList(): String = (1..LONG_LIST).joinToString { "\"entry-$it\"" }
 
     private fun assertFails(message: String, text: String) {
         val failure = assertIs<IllegalArgumentException>(CatalogReader.read(text).exceptionOrNull())
@@ -149,6 +153,17 @@ class CatalogReaderDeterministicTest {
             ).getOrThrow(),
         )
     }
+
+    @JUnitTest
+    fun `a list of thousands of entries is read, in a bundle and as the rejected versions of each table`() {
+        val list = longList()
+        val rich = """{ require = "1.0", reject = [$list] }"""
+
+        assertEquals(emptyList(), read("bundles", "all = [$list]"))
+        assertEquals(listOf("v" to "1.0"), read("versions", "v = $rich"))
+        assertEquals(listOf("l" to "1.0"), read("libraries", """l = {group = "g", name = "l", version = $rich }"""))
+        assertEquals(listOf("p" to "1.0"), read("plugins", """p = {id = "p", version = $rich }"""))
+    }
     //endregion
 
     //region the forms the reader does not know
@@ -190,6 +205,14 @@ class CatalogReaderDeterministicTest {
     }
 
     @JUnitTest
+    fun `a list of thousands of entries with an unknown form at its end fails with its line`() {
+        listOf(
+            "bundles" to "all = [${longList()}, ]",
+            "versions" to "v = { reject = [${longList()}, 1] }",
+        ).forEach { (table, line) -> assertFails("line 8: unknown form: $line", catalog("[$table]", line)) }
+    }
+
+    @JUnitTest
     fun `an unknown table and an entry under no table fail with their line`() {
         assertFails("line 7: unknown form: [toolchains]", catalog("[toolchains]"))
         assertFails("""line 1: unknown form: v = "1.0"""", """v = "1.0"""")
@@ -212,6 +235,7 @@ class CatalogReaderDeterministicTest {
     //endregion
 
     private companion object {
+        const val LONG_LIST = 5_000
         const val FORMAT = """format.version = "1.1""""
 
         // What Gradle writes before the first table.

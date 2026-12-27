@@ -12,6 +12,11 @@
 2. **The test support has a value source the plan does not list** ([`plan.md`](plan.md#97-test-support) section 9.7).
    `InMemoryLibraries.kt` also holds `TrueSource` and `trueFromValueSource`, since two component classes give a setting
    by a value source ([`plan.md`](plan.md#92-component) section 9.2).
+3. **The repeated groups in `CatalogReader`'s patterns are possessive** ([`plan.md`](plan.md#68-mcatalogreaderkt-new)
+   section 6.8). `LIST`, `VERSION` and the pattern of a bundle repeat a group with `*+`, where the plan has `*`. Java
+   matches the plan's form by recursion, so a bundle or a `reject` list of thousands of entries ended in a stack
+   overflow. The lines that match are the same, since none of these groups ever has to give an element back.
+   `CatalogReaderDeterministicTest` reads such lists.
 
 ## Verification
 

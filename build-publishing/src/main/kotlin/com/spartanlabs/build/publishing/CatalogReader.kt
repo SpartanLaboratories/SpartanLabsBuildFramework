@@ -25,9 +25,10 @@ internal object CatalogReader {
     //language=RegExp
     private const val TEXT = """"[^"\\\u0000-\u001F\u007F]*""""
 
-    // A list with at least one string, as `reject` has it: ["1.4", "1.5"].
+    // A list with at least one string, as `reject` has it: ["1.4", "1.5"]. A repeated group here and below is
+    // possessive, `*+`, since Java matches a greedy one by recursion and a list of thousands overflows the stack.
     //language=RegExp
-    private const val LIST = """\[$TEXT(?:, $TEXT)*]"""
+    private const val LIST = """\[$TEXT(?:, $TEXT)*+]"""
 
     // One part of a rich version: strictly = "1.0", reject = ["1.1"] or rejectAll = true.
     //language=RegExp
@@ -35,7 +36,7 @@ internal object CatalogReader {
 
     // A version, plain or rich: "1.0", or { strictly = "[1.0, 2.0[", prefer = "1.5" }.
     //language=RegExp
-    private const val VERSION = """(?<version>$TEXT|\{ $PART(?:, $PART)* })"""
+    private const val VERSION = """(?<version>$TEXT|\{ $PART(?:, $PART)*+ })"""
 
     // The alias at the head of an entry, letters, digits and hyphens.
     //language=RegExp
@@ -61,7 +62,7 @@ internal object CatalogReader {
         "libraries" to Regex("""$ALIAS = \{group = $TEXT, name = $TEXT, $TAIL"""),
         // sample = ["sample-core", "sample-more"], or an empty list.
         //language=RegExp
-        BUNDLES to Regex("""[A-Za-z0-9-]+ = \[(?:$TEXT(?:, $TEXT)*)?]"""),
+        BUNDLES to Regex("""[A-Za-z0-9-]+ = \[(?:$TEXT(?:, $TEXT)*+)?]"""),
         // sample = {id = "com.example.sample", version = "1.0" }.
         //language=RegExp
         "plugins" to Regex("""$ALIAS = \{id = $TEXT, $TAIL"""),
