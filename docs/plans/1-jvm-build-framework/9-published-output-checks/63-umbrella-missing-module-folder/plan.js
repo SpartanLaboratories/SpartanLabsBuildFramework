@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Umbrella missing module folder",
   "issueTitle": "The umbrella-jar check does not notice a module folder that does not exist",
   "function": "An umbrella module folds other modules into one artifact, and two checks of the publishing plugin hold its sources jar and its javadoc jar to what those modules contain. The modules are named by folder in `checks.umbrellaJars.modules`. A name that matches no folder is read as a module with no Kotlin source, so neither check asks anything for it. When that module's sources are missing from the jar as well, which is the fault the checks are there to find, both pass. The fix the issue proposes: a finding for each named module whose folder does not exist, naming the setting and the folder, with a test and a line in the README. Whether a folder that exists and holds no Kotlin source is a finding too is decided apart. The roadmap after 1.0.0 (#65) plans it for the first fix release, with #73 and #37.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-26T16:30:34Z",
   "parent": null,
   "fixOf": {
@@ -24,7 +24,690 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "cb54f18e6139cb17a8c1e67da046069df6049493",
     "date": "2026-12-26"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "1972e019ceb0a37e3b582d6587bd07a8c3b44e57",
+    "merge": "1972e019ceb0a37e3b582d6587bd07a8c3b44e57",
+    "pr": 85,
+    "date": "2026-12-26",
+    "at": "2026-12-26T19:33:45Z",
+    "commits": [
+      {
+        "sha": "a22b7c4",
+        "at": "2026-12-26T16:46:36Z",
+        "step": "plan"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "cb54f18",
+        "merge": "1972e01",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 54,
+        "add": 16444,
+        "del": 1204,
+        "byKind": {
+          "code": {
+            "files": 3,
+            "add": 42,
+            "del": 17
+          },
+          "tests": {
+            "files": 5,
+            "add": 161,
+            "del": 6
+          },
+          "build": {
+            "files": 1,
+            "add": 1,
+            "del": 1
+          },
+          "documents": {
+            "files": 7,
+            "add": 239,
+            "del": 3
+          },
+          "boards": {
+            "files": 38,
+            "add": 16001,
+            "del": 1177
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 43,
+          "add": 16232,
+          "del": 1178,
+          "kinds": {
+            "documents": 232,
+            "boards": 17178
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 14,
+              "add": 15356,
+              "del": 856,
+              "kinds": {
+                "documents": 232,
+                "boards": 15980
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 9,
+                  "add": 14576,
+                  "del": 717,
+                  "kinds": {
+                    "documents": 225,
+                    "boards": 15068
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/",
+                      "files": 6,
+                      "add": 11540,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 225,
+                        "boards": 11315
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/3-repository-build/",
+                      "files": 3,
+                      "add": 3036,
+                      "del": 717,
+                      "kinds": {
+                        "boards": 3753
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "docs/plans/65-roadmap-after-1-0-0/",
+                  "files": 1,
+                  "add": 4,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 4
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/plans/23-self-hosting/",
+                  "files": 1,
+                  "add": 2,
+                  "del": 1,
+                  "kinds": {
+                    "documents": 3
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 29,
+              "add": 876,
+              "del": 322,
+              "kinds": {
+                "boards": 1198
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/publishing-plugin/",
+                  "files": 4,
+                  "add": 268,
+                  "del": 76,
+                  "kinds": {
+                    "boards": 344
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/published-output-checks/",
+                  "files": 4,
+                  "add": 268,
+                  "del": 54,
+                  "kinds": {
+                    "boards": 322
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/base-plugin/",
+                  "files": 4,
+                  "add": 62,
+                  "del": 34,
+                  "kinds": {
+                    "boards": 96
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/jvm-library-plugin/",
+                  "files": 4,
+                  "add": 60,
+                  "del": 32,
+                  "kinds": {
+                    "boards": 92
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/version-catalog/",
+                  "files": 4,
+                  "add": 60,
+                  "del": 32,
+                  "kinds": {
+                    "boards": 92
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/repository-build/",
+                  "files": 4,
+                  "add": 52,
+                  "del": 26,
+                  "kinds": {
+                    "boards": 78
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-publishing/",
+          "files": 8,
+          "add": 203,
+          "del": 23,
+          "kinds": {
+            "code": 59,
+            "tests": 167
+          },
+          "system": "published-output-checks",
+          "children": [
+            {
+              "path": "build-publishing/src/",
+              "files": 8,
+              "add": 203,
+              "del": 23,
+              "kinds": {
+                "code": 59,
+                "tests": 167
+              },
+              "system": "published-output-checks",
+              "children": [
+                {
+                  "path": "build-publishing/src/test/",
+                  "files": 5,
+                  "add": 161,
+                  "del": 6,
+                  "kinds": {
+                    "tests": 167
+                  },
+                  "system": "published-output-checks",
+                  "children": [
+                    {
+                      "path": "build-publishing/src/test/kotlin/",
+                      "files": 5,
+                      "add": 161,
+                      "del": 6,
+                      "kinds": {
+                        "tests": 167
+                      },
+                      "system": "published-output-checks"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-publishing/src/main/",
+                  "files": 3,
+                  "add": 42,
+                  "del": 17,
+                  "kinds": {
+                    "code": 59
+                  },
+                  "system": "published-output-checks",
+                  "children": [
+                    {
+                      "path": "build-publishing/src/main/kotlin/",
+                      "files": 3,
+                      "add": 42,
+                      "del": 17,
+                      "kinds": {
+                        "code": 59
+                      },
+                      "system": "published-output-checks"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/dashboard.html",
+          "add": 7578,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/plan.js",
+          "add": 1870,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/plan.json",
+          "add": 1867,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/57-own-release-guard/dashboard.html",
+          "add": 1012,
+          "del": 239,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/57-own-release-guard/plan.js",
+          "add": 1012,
+          "del": 239,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/57-own-release-guard/plan.json",
+          "add": 1012,
+          "del": 239,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 258,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 258,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 258,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/publishing-plugin/index.html",
+          "add": 134,
+          "del": 38,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/published-output-checks/index.html",
+          "add": 134,
+          "del": 27,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/publishing-plugin/content.json",
+          "add": 125,
+          "del": 29,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/published-output-checks/content.json",
+          "add": 123,
+          "del": 16,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/plan.md",
+          "add": 135,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 53,
+          "del": 34,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/final-implementation.md",
+          "add": 74,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/UmbrellaModuleFolderGatingTest.kt",
+          "add": 60,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyUmbrellaJarsComponentTest.kt",
+          "add": 58,
+          "del": 1,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 37,
+          "del": 19,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/base-plugin/index.html",
+          "add": 31,
+          "del": 17,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/index.html",
+          "add": 30,
+          "del": 16,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/version-catalog/index.html",
+          "add": 30,
+          "del": 16,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-build/index.html",
+          "add": 26,
+          "del": 13,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyUmbrellaJars.kt",
+          "add": 24,
+          "del": 13,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/dashboards/base-plugin/content.json",
+          "add": 22,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/content.json",
+          "add": 22,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/version-catalog/content.json",
+          "add": 22,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-build/content.json",
+          "add": 21,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/UmbrellaJarsIntegrationTest.kt",
+          "add": 22,
+          "del": 1,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 9,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/base-plugin/state.json",
+          "add": 8,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/published-output-checks/state.json",
+          "add": 8,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/publishing-plugin/state.json",
+          "add": 8,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/consequences.md",
+          "add": 16,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/UmbrellaJarScan.kt",
+          "add": 14,
+          "del": 1,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UmbrellaJarScanComponentTest.kt",
+          "add": 14,
+          "del": 1,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/state.json",
+          "add": 7,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/version-catalog/state.json",
+          "add": 7,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/CheckSamples.kt",
+          "add": 7,
+          "del": 3,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/dashboards/repository-build/state.json",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt",
+          "add": 4,
+          "del": 3,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/dashboards/published-output-checks/workspace.dsl",
+          "add": 3,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 5,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "README.md",
+          "add": 3,
+          "del": 2,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/65-roadmap-after-1-0-0/architecture.md",
+          "add": 4,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/23-self-hosting/consequences.md",
+          "add": 2,
+          "del": 1,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/base-plugin/workspace.dsl",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/workspace.dsl",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/publishing-plugin/workspace.dsl",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 4,
+        "add": 4,
+        "del": 4
+      }
+    }
+  },
   "systems": [
     {
       "slug": "published-output-checks",
@@ -36,10 +719,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-26T18:52:32Z",
-    "updated": "2026-12-26T19:21:07Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-26T19:37:39Z",
+    "updated": "2026-12-26T19:37:39Z",
+    "detail": "Landed in PR #85.",
     "steps": [
       "sizing",
       "plan",
@@ -52,9 +735,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -79,9 +760,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-26T19:21:07Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-26T19:37:39Z"
     },
     "history": {
       "sizing": [
@@ -264,6 +944,100 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-26T18:52:32Z",
+          "ended": "2026-12-26T19:22:46Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-26T19:21:07Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-26T18:52:33Z",
+                "finished": "2026-12-26T18:57:20Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-26T18:57:20Z",
+                "finished": "2026-12-26T19:02:20Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-26T19:02:20Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-26T19:02:20Z",
+                "finished": "2026-12-26T19:09:00Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-26T19:09:00Z",
+                "finished": "2026-12-26T19:10:50Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-26T19:10:50Z",
+                "finished": "2026-12-26T19:17:49Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-26T19:17:49Z",
+                "finished": "2026-12-26T19:21:07Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-26T19:22:46Z",
+          "ended": "2026-12-26T19:23:30Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-26T19:22:46Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-26T19:23:30Z",
+          "ended": "2026-12-26T19:37:39Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-26T19:23:30Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
+        }
       ]
     },
     "next": null,
@@ -381,6 +1155,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-26",
       "ref": "plan.md",
       "note": "a listed module with no folder is a finding of both checks and an input of their tasks"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-26",
+      "ref": "PR #85",
+      "note": "merged as 1972e01"
     }
   ],
   "trail": [
@@ -464,6 +1245,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-26",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Landed in PR #85, merge 1972e01",
+      "ref": "PR #85"
     }
   ],
   "rows": [
@@ -485,38 +1282,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#63",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/63"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/UmbrellaJarScan.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyUmbrellaJars.kt"
-        ],
-        "commits": [
-          "8093e66"
-        ],
-        "statements": [
-          {
-            "text": "Both checks fail on every listed name that is no folder under the settings directory, whatever the jar holds. The failure is in the code the two tasks share, so neither can pass on such a name.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`missingFolders` gives one line for each such name. It names the setting and says that the settings directory has no such folder. A name that is a file is reported as well.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The folder lines were put ahead of the scan's own in the one list that is cut at 20 lines. \"Nothing to fold\" and \"belongs to no module\" follow for the same name.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`moduleSources` and the two comparisons with the jars were left as they were. The object's KDoc now says that a module with no folder is a finding of both checks.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The other findings kept their words, and the line each check writes when it passes is the same.",
-            "state": "as-planned"
-          }
-        ]
       },
       "options": [
         {
@@ -623,6 +1388,38 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §1, §2, §3, §5",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/UmbrellaJarScan.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyUmbrellaJars.kt"
+        ],
+        "commits": [
+          "8093e66"
+        ],
+        "statements": [
+          {
+            "text": "Both checks fail on every listed name that is no folder under the settings directory, whatever the jar holds. The failure is in the code the two tasks share, so neither can pass on such a name.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`missingFolders` gives one line for each such name. It names the setting and says that the settings directory has no such folder. A name that is a file is reported as well.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The folder lines were put ahead of the scan's own in the one list that is cut at 20 lines. \"Nothing to fold\" and \"belongs to no module\" follow for the same name.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`moduleSources` and the two comparisons with the jars were left as they were. The object's KDoc now says that a module with no folder is a finding of both checks.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The other findings kept their words, and the line each check writes when it passes is the same.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -760,29 +1557,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         "source": "#63; #9, plan §5.5",
         "link": "../plan.md#55-the-umbrella-jar-checks"
       },
-      "asBuilt": {
-        "state": "as-planned",
-        "commits": [
-          "8093e66"
-        ],
-        "statements": [
-          {
-            "text": "A listed folder with no Kotlin source is still no finding. `missingFolders` asks only whether the folder is there, and the scan still asks nothing of either jar for it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Section 8 of #9's record holds the known gap: beside a listed module that has sources, a wrong name that happens to name such a folder passes where the meant module's files are missing from the jars.",
-            "state": "as-planned",
-            "ref": "../consequences.md#8-known-gaps",
-            "excerpt": {
-              "ref": "../consequences.md#8-known-gaps",
-              "heading": "8. Known gaps",
-              "paragraph": "What the build leaves open. What the design leaves out on purpose is in the plan's non-goals (`plan.md` section 4).",
-              "hash": "6f555191c40a"
-            }
-          }
-        ]
-      },
       "options": [
         {
           "id": "no-finding",
@@ -837,6 +1611,29 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §1, §3, §5",
         "link": "plan.md#1-requirements"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "commits": [
+          "8093e66"
+        ],
+        "statements": [
+          {
+            "text": "A listed folder with no Kotlin source is still no finding. `missingFolders` asks only whether the folder is there, and the scan still asks nothing of either jar for it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Section 8 of #9's record holds the known gap: beside a listed module that has sources, a wrong name that happens to name such a folder passes where the meant module's files are missing from the jars.",
+            "state": "as-planned",
+            "ref": "../consequences.md#8-known-gaps",
+            "excerpt": {
+              "ref": "../consequences.md#8-known-gaps",
+              "heading": "8. Known gaps",
+              "paragraph": "What the build leaves open. What the design leaves out on purpose is in the plan's non-goals (`plan.md` section 4).",
+              "hash": "6f555191c40a"
+            }
+          }
+        ]
       }
     },
     {
@@ -856,58 +1653,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#63",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/63"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "files": [
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyUmbrellaJarsComponentTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UmbrellaJarScanComponentTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/UmbrellaJarsIntegrationTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/CheckSamples.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/UmbrellaModuleFolderGatingTest.kt"
-        ],
-        "commits": [
-          "8093e66",
-          "6e5fd75"
-        ],
-        "statements": [
-          {
-            "text": "The regression test lists `core` and `stast` beside jars that hold all that `core` asks for, and holds the failure of each check to its whole message. It failed before the fix and passes after it. A test the plan does not list was added, `UmbrellaModuleFolderGatingTest`: it holds the same refusal by the sources check, as the plugin registers it.",
-            "state": "amended"
-          },
-          {
-            "text": "A second test lists `stast` alone and holds the order of the three lines: the folder's, \"nothing to fold\", \"belongs to no module\". Another the plan does not list was added to the class: two names with no folder get one line each, sorted by name.",
-            "state": "amended"
-          },
-          {
-            "text": "The test of `missingFolders` has an absent name and a file reported, and a folder with no Kotlin file not.",
-            "state": "as-planned"
-          },
-          {
-            "text": "In the nested build, the sources check passes with the empty folder listed as `./gamma`, and fails with the finding once the folder is deleted. The umbrella sample takes the extra name from the Gradle property `extraModule`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`UmbrellaJarScanDeterministicTest` was left as it was.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`UmbrellaModuleFolderGatingTest` is a new class in `build-publishing`'s gating set, which the plan does not list. In an in-memory library with the plugin applied, the sources check refuses the listed `stast`, which has no folder, though the jar holds all that `core` asks for. The whole message is held.",
-            "why": "The component tests make the tasks themselves. This one takes the task as the plugin registers and wires it, with no nested build. Quality Review 1 asked for a gating test of the refusal.",
-            "when": "Quality Review 1 fixes",
-            "ref": "6e5fd75",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`VerifyUmbrellaJarsComponentTest` has one more test, which the plan does not list. With `stast`, `core` and `alpah` listed, the failure has one line for `alpah` and then one for `stast`, and nothing else.",
-            "why": "The tests before it list one missing folder at a time, so none held the order of two. Quality Review 1 asked for the test.",
-            "when": "Quality Review 1 fixes",
-            "ref": "6e5fd75",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
       },
       "options": [
         {
@@ -1021,6 +1766,58 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §4",
         "link": "plan.md#4-regression-test"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyUmbrellaJarsComponentTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UmbrellaJarScanComponentTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/UmbrellaJarsIntegrationTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/CheckSamples.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/UmbrellaModuleFolderGatingTest.kt"
+        ],
+        "commits": [
+          "8093e66",
+          "6e5fd75"
+        ],
+        "statements": [
+          {
+            "text": "The regression test lists `core` and `stast` beside jars that hold all that `core` asks for, and holds the failure of each check to its whole message. It failed before the fix and passes after it. A test the plan does not list was added, `UmbrellaModuleFolderGatingTest`: it holds the same refusal by the sources check, as the plugin registers it.",
+            "state": "amended"
+          },
+          {
+            "text": "A second test lists `stast` alone and holds the order of the three lines: the folder's, \"nothing to fold\", \"belongs to no module\". Another the plan does not list was added to the class: two names with no folder get one line each, sorted by name.",
+            "state": "amended"
+          },
+          {
+            "text": "The test of `missingFolders` has an absent name and a file reported, and a folder with no Kotlin file not.",
+            "state": "as-planned"
+          },
+          {
+            "text": "In the nested build, the sources check passes with the empty folder listed as `./gamma`, and fails with the finding once the folder is deleted. The umbrella sample takes the extra name from the Gradle property `extraModule`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`UmbrellaJarScanDeterministicTest` was left as it was.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`UmbrellaModuleFolderGatingTest` is a new class in `build-publishing`'s gating set, which the plan does not list. In an in-memory library with the plugin applied, the sources check refuses the listed `stast`, which has no folder, though the jar holds all that `core` asks for. The whole message is held.",
+            "why": "The component tests make the tasks themselves. This one takes the task as the plugin registers and wires it, with no nested build. Quality Review 1 asked for a gating test of the refusal.",
+            "when": "Quality Review 1 fixes",
+            "ref": "6e5fd75",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`VerifyUmbrellaJarsComponentTest` has one more test, which the plan does not list. With `stast`, `core` and `alpah` listed, the failure has one line for `alpah` and then one for `stast`, and nothing else.",
+            "why": "The tests before it list one missing folder at a time, so none held the order of two. Quality Review 1 asked for the test.",
+            "when": "Quality Review 1 fixes",
+            "ref": "6e5fd75",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1039,56 +1836,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#63",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/63"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "files": [
-          "README.md",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt"
-        ],
-        "commits": [
-          "8093e66",
-          "f633583",
-          "2c29a98"
-        ],
-        "statements": [
-          {
-            "text": "The README's account of the two checks says that a name in `umbrellaJars.modules` that is no folder under the settings directory fails both.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The finding (section 3). `UmbrellaJarScan.missingFolders` gives one line for each listed module that is no directory under the settings directory. `VerifyUmbrellaJar` holds the lines, sorted by module, in the computed input `folderFindings`, and `verifyJar` fails on them ahead of the scans' findings, so `verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar` both report them. `moduleSources`, `sources`, `javadoc` and the two reports are as they were, and the API dump is unchanged. · Why the lines are an input (section 3). Gradle records the folders that the tree of `sourceFiles` enters, so …",
-              "hash": "4b94a7b078ac"
-            }
-          },
-          {
-            "text": "The KDoc of `modules` says that each name is a folder there, and that one that is not fails both checks. The KDoc of its class, which the plan does not list, names both ways the checks fail.",
-            "state": "amended"
-          },
-          {
-            "text": "The API dump did not change.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The finding (section 3). `UmbrellaJarScan.missingFolders` gives one line for each listed module that is no directory under the settings directory. `VerifyUmbrellaJar` holds the lines, sorted by module, in the computed input `folderFindings`, and `verifyJar` fails on them ahead of the scans' findings, so `verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar` both report them. `moduleSources`, `sources`, `javadoc` and the two reports are as they were, and the API dump is unchanged. · Why the lines are an input (section 3). Gradle records the folders that the tree of `sourceFiles` enters, so …",
-              "hash": "4b94a7b078ac"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The KDoc of the class `UmbrellaJarsSettings` says that the checks fail when a jar lacks what the modules hold, or when a listed module has no folder.",
-            "why": "The plan's section 3 lists the KDoc of `modules` alone. The class's own account named one of the two ways the checks fail.",
-            "when": "Document",
-            "ref": "f633583",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
       },
       "options": [
         {
@@ -1157,6 +1904,56 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §3",
         "link": "plan.md#documents-and-the-version"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "files": [
+          "README.md",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt"
+        ],
+        "commits": [
+          "8093e66",
+          "f633583",
+          "2c29a98"
+        ],
+        "statements": [
+          {
+            "text": "The README's account of the two checks says that a name in `umbrellaJars.modules` that is no folder under the settings directory fails both.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The finding (section 3). `UmbrellaJarScan.missingFolders` gives one line for each listed module that is no directory under the settings directory. `VerifyUmbrellaJar` holds the lines, sorted by module, in the computed input `folderFindings`, and `verifyJar` fails on them ahead of the scans' findings, so `verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar` both report them. `moduleSources`, `sources`, `javadoc` and the two reports are as they were, and the API dump is unchanged. · Why the lines are an input (section 3). Gradle records the folders that the tree of `sourceFiles` enters, so …",
+              "hash": "4b94a7b078ac"
+            }
+          },
+          {
+            "text": "The KDoc of `modules` says that each name is a folder there, and that one that is not fails both checks. The KDoc of its class, which the plan does not list, names both ways the checks fail.",
+            "state": "amended"
+          },
+          {
+            "text": "The API dump did not change.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The finding (section 3). `UmbrellaJarScan.missingFolders` gives one line for each listed module that is no directory under the settings directory. `VerifyUmbrellaJar` holds the lines, sorted by module, in the computed input `folderFindings`, and `verifyJar` fails on them ahead of the scans' findings, so `verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar` both report them. `moduleSources`, `sources`, `javadoc` and the two reports are as they were, and the API dump is unchanged. · Why the lines are an input (section 3). Gradle records the folders that the tree of `sourceFiles` enters, so …",
+              "hash": "4b94a7b078ac"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The KDoc of the class `UmbrellaJarsSettings` says that the checks fail when a jar lacks what the modules hold, or when a listed module has no folder.",
+            "why": "The plan's section 3 lists the KDoc of `modules` alone. The class's own account named one of the two ways the checks fail.",
+            "when": "Document",
+            "ref": "f633583",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1174,32 +1971,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#63",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/63"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "CHANGELOG.md"
-        ],
-        "commits": [
-          "2c29a98"
-        ],
-        "statements": [
-          {
-            "text": "`CHANGELOG.md` has the section `## [1.0.1] - 2026-12-26`, which took the entries that stood under `[Unreleased]`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The finding (section 3). `UmbrellaJarScan.missingFolders` gives one line for each listed module that is no directory under the settings directory. `VerifyUmbrellaJar` holds the lines, sorted by module, in the computed input `folderFindings`, and `verifyJar` fails on them ahead of the scans' findings, so `verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar` both report them. `moduleSources`, `sources`, `javadoc` and the two reports are as they were, and the API dump is unchanged. · Why the lines are an input (section 3). Gradle records the folders that the tree of `sourceFiles` enters, so …",
-              "hash": "4b94a7b078ac"
-            }
-          },
-          {
-            "text": "Its entry under `### Fixed` says that both checks report a listed module with no folder, so a library with such a name now fails `check` where it passed.",
-            "state": "as-planned"
-          }
-        ]
       },
       "options": [
         {
@@ -1262,6 +2033,32 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §3, §4",
         "link": "plan.md#documents-and-the-version"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "CHANGELOG.md"
+        ],
+        "commits": [
+          "2c29a98"
+        ],
+        "statements": [
+          {
+            "text": "`CHANGELOG.md` has the section `## [1.0.1] - 2026-12-26`, which took the entries that stood under `[Unreleased]`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The finding (section 3). `UmbrellaJarScan.missingFolders` gives one line for each listed module that is no directory under the settings directory. `VerifyUmbrellaJar` holds the lines, sorted by module, in the computed input `folderFindings`, and `verifyJar` fails on them ahead of the scans' findings, so `verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar` both report them. `moduleSources`, `sources`, `javadoc` and the two reports are as they were, and the API dump is unchanged. · Why the lines are an input (section 3). Gradle records the folders that the tree of `sourceFiles` enters, so …",
+              "hash": "4b94a7b078ac"
+            }
+          },
+          {
+            "text": "Its entry under `### Fixed` says that both checks report a listed module with no folder, so a library with such a name now fails `check` where it passed.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1613,8 +2410,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "A library whose umbrella setting names a folder that is not there now fails `check`, where both umbrella checks passed. Every other library sees no difference. No setting, task name or API changes, and the fix takes the framework line to `1.0.1`.",
+    "basis": "as-built",
+    "summary": "From `1.0.1` on, a library whose umbrella setting names a folder that is not there fails `check`, where both umbrella checks passed. Every other library sees no difference. No setting, task name or API changes.",
     "release": {
       "bump": "fix",
       "version": "1.0.1",
@@ -1627,16 +2424,16 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "consumer",
         "system": null,
         "effect": "behaviour",
-        "summary": "`check` fails where it passed. The failure names the setting and each such name.",
-        "link": "plan.md#5-risks-and-edge-cases"
+        "summary": "`check` fails where it passed. The failure names the setting and each such name, ahead of what else is missing from the jar.",
+        "link": "final-implementation.md#as-built"
       },
       {
         "who": "Every other library built with the framework",
         "kind": "consumer",
         "system": null,
         "effect": "none",
-        "summary": "A library with no umbrella module skips both checks as before. A folder that holds no Kotlin source is still no finding.",
-        "link": "plan.md#1-requirements"
+        "summary": "A library with no umbrella module skips both checks as before. A folder that holds no Kotlin source is still no finding, so a wrong name that happens to name one can still pass.",
+        "link": "../consequences.md#8-known-gaps"
       }
     ],
     "adaptation": [
@@ -1657,9 +2454,152 @@ window.dashboardLive&&window.dashboardLive("plan",
     ],
     "api": [],
     "conversion": [],
-    "source": "plan.md §1, §3, §5, §6",
-    "link": "plan.md#5-risks-and-edge-cases",
-    "changes": []
+    "source": "final-implementation.md; #9's consequences.md §7, §8; plan.md §1, §3, §5, §6",
+    "link": "final-implementation.md#as-built",
+    "changes": [
+      {
+        "entry": "downstream.1",
+        "what": "Two limits of the checks are recorded as known gaps: a wrong name that names a folder with no Kotlin source passes, and the names `\"\"`, `\".\"` and `\"..\"` get no finding for a missing folder.",
+        "why": "The plan named the first among its risks and edge cases, and not the second: each of those names is a directory that exists. The record of the published-output checks (#9) now holds both.",
+        "when": "Document",
+        "ref": "2c29a98",
+        "link": "../consequences.md#8-known-gaps"
+      }
+    ],
+    "dump": {
+      "computed": {
+        "base": "cb54f18",
+        "merge": "1972e01",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "acceptance-tests/api/acceptance-tests.api",
+          "module": "acceptance-tests",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": false,
+          "before": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "after": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "markers-core/api/markers-core.api",
+          "module": "markers-core",
+          "changed": false,
+          "before": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "after": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-26T18:52:32Z",
