@@ -8,6 +8,23 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-27
+
+### Added
+
+- The publishing plugin publishes two more kinds of module: a Gradle plugin written in Kotlin, with the marker of each
+  plugin it declares, and a Gradle version catalog. A marker's POM takes its name and its description from the plugin's
+  declaration, and from `spartanBuild.pom` where the declaration gives none. (#78)
+- `spartanBuild.checks.releaseMetadata.failOnCatalogSnapshots`, `true` by default: at a release version,
+  `verifyReleasableMetadata` fails a version catalog with a `-SNAPSHOT` version in an entry. `false` turns that rule
+  off. It reaches version catalogs only. (#78)
+
+### Changed
+
+- A module the publishing plugin does not publish fails with a message that names the three kinds it publishes; a module
+  with `com.gradle.plugin-publish`, with a precompiled script plugin, or of two kinds fails with a message of its own.
+  (#78)
+
 ## [1.0.1] - 2026-12-26
 
 ### Changed

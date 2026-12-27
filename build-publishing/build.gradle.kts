@@ -5,7 +5,8 @@ import com.spartanlabs.buildlogic.TestSet
 import com.spartanlabs.buildlogic.marker
 //endregion
 
-// The publishing plugin: a Kotlin/JVM library's publication to Maven Central and its API reference, on the base plugin.
+// The publishing plugin: the publication of a library, a Gradle plugin or a version catalog to Maven Central, and the
+// API reference, on the base plugin.
 
 plugins {
     id("buildframework.plugin-module")
@@ -25,8 +26,9 @@ gradlePlugin {
 mavenPublishing {
     pom {
         name = "build-publishing"
-        description = "The publishing plugin of the Spartan Laboratories build framework: a Kotlin/JVM library's signed " +
-            "publication to Maven Central, with its POM, its sources and its API reference."
+        description = "The publishing plugin of the Spartan Laboratories build framework: the signed publication of " +
+            "a Kotlin/JVM library, a Gradle plugin or a version catalog to Maven Central, with its POM, its sources " +
+            "and its API reference."
     }
 }
 //endregion

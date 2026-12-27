@@ -273,8 +273,8 @@ marker is [MyGameTools#79][mgt79]. GeneralTools' copy stands on the branch for `
   (`-android`, `-web`). No unit here builds for them.
 - **A plugin of the framework for Gradle plugin modules or for version catalogs.** This repository has both kinds, and
   the publishing plugin publishes them from `plugin-and-catalog-modules` (5a) on, with no plugin id of their own. A
-  Gradle plugin module without Kotlin stays refused, and one that applies `com.gradle.plugin-publish` is not covered: no
-  build of the organization has either ([findings][f-pub], sections 1 and 4).
+  Gradle plugin module without Kotlin stays refused, and so is one that applies `com.gradle.plugin-publish`, each with
+  an error that says why: no build of the organization has either ([findings][f-pub], sections 1 and 4).
 - **`build-logic` built by a release.** It is the part of this build that needs no release, and the way back when none
   works (section 7.1).
 - **The carried tools' routine moves.** A new Kotlin, Dokka, detekt or Maven publish plugin is a release of the
@@ -878,7 +878,7 @@ modules, and what those modules publish stays identical (section 7.1).
 
 | Surface | Unit | Open or closed | Tier |
 |---|---|---|---|
-| A Gradle plugin module and a version catalog as kinds of module the publishing plugin publishes | `plugin-and-catalog-modules` (5a) | Closed: the kinds are a list in the plugin, which a library cannot add to. No plugin id, setting or task name is added. The publications of a plugin module are Gradle's own, `pluginMaven` and one `<name>PluginMarkerMaven` for each plugin id, and a catalog's is `maven`, as a library's is ([findings][f-pub], sections 1 and 3) | Stable Core, as an addition: a build that failed with an error publishes. Publishing a module is what the plugin is for, and the promise is that both kinds go on publishing through `1.x`. Which checks apply to a kind is what the checks report, and no part of the surface (`README.md:169-173`) |
+| A Gradle plugin module and a version catalog as kinds of module the publishing plugin publishes | `plugin-and-catalog-modules` (5a) | Closed: the kinds are a list in the plugin, which a library cannot add to. No plugin id and no task name is added, and one setting is: `checks.releaseMetadata.failOnCatalogSnapshots`, `true` by default, which turns the rule for a catalog's versions off. The publications of a plugin module are Gradle's own, `pluginMaven` and one `<name>PluginMarkerMaven` for each plugin id, and a catalog's is `maven`, as a library's is ([findings][f-pub], sections 1 and 3) | Stable Core, as an addition: a build that failed with an error publishes. Publishing a module is what the plugin is for, and the promise is that both kinds go on publishing through `1.x`. Which checks apply to a kind is what the checks report, and no part of the surface (`README.md:169-173`) |
 | A setting for the Kotlin a library promises its consumers, and a published-output check that holds what is published to it | `kotlin-consumer-floor` | Open by parameter, as `javaFloor` is. Unset, a library publishes what it does today | Stable Core. It is the Kotlin counterpart of `javaFloor`, and three builds already hold such a floor |
 | Settings for a module's test fixtures, and the name of a sixth published-output check | `test-fixtures` | Open by parameter. Unset, a module's fixtures are published as Gradle publishes them today, since a changed default is a major release | Stable Core for keeping them out. Experimental for publishing them: one hand-built variant on a multiplatform module, in `webtools-http`, is all the evidence there is |
 | The plugin id of the multiplatform library plugin, its catalog alias, and the multiplatform module kind in the publishing plugin | [#15][i15] | Closed: names. The plugin reads the same settings as the JVM library plugin | Stable Core for the names. A setting it adds for a target starts in the tier its own design gives it: Experimental until its first library has built against it (R-131) |
@@ -1008,7 +1008,7 @@ landed unit is built and closed.
 | 3 | `own-release-guard` | This repository | [#57][i57] | This build refuses a release of one module beside an upload of another | — | — |
 | 4 | `release-process` | `SpartanLaboratories/.github` | [.github#36][gh36], amended | The release process recognises every module the publishing plugin publishes: a library's module, a Gradle plugin module with its plugin markers, and a version catalog | — | — |
 | 5 | `first-fixes` | This repository | [#63][i63], [#73][i73], [#37][i37] | The umbrella check reports a module folder that does not exist; the Java floor's check holds a versioned class to the floor where a runtime of the floor's release loads it; the JVM library plugin's limit under isolated projects is stated, or fails early. Released as the first fix release | — | 3 |
-| 5a | `plugin-and-catalog-modules` | This repository | New | The publishing plugin publishes a Gradle plugin module that has Kotlin, and a version catalog: the POMs of the plugin markers filled, each check and the API reference applied by kind, and a rule of the release-metadata check for a catalog. No plugin id, setting or task name is added | — | 3 |
+| 5a | `plugin-and-catalog-modules` | This repository | [#78][i78] | The publishing plugin publishes a Gradle plugin module that has Kotlin, and a version catalog: the POMs of the plugin markers filled, each check and the API reference applied by kind, and a rule of the release-metadata check for a catalog. No plugin id and no task name is added, and one setting is, which turns that rule off | — | 3 |
 | 5b | `self-publication` | This repository | New | `build-base`, `build-jvm-library`, `build-publishing` and `build-catalog` built, checked and published by the latest release, with any plugin module that has landed by then; `buildframework.plugin-module` shrinks to two lines, and the two kinds leave `buildframework.publication`. It moves no version | 2 (L); 4 (L); 5a (P `io.github.spartanlaboratories:build-publishing`) | — |
 | | **Stage 2: the first library** | | | | | |
 | 6 | `move-kotlinbottools` | KotlinBottools | [KotlinBottools#89][kb89] | Its six modules on the JVM library and publishing plugins; `markers-core` for its marker; a smaller build of its own for what section 7.2 lists | 4 (L) | 2, 5 |
@@ -1251,6 +1251,7 @@ changed default is a major release, and that design states its own route.
 [i71]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/71
 [i73]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/73
 [i74]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/74
+[i78]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/78
 [gh36]: https://github.com/SpartanLaboratories/.github/issues/36
 [gh37]: https://github.com/SpartanLaboratories/.github/issues/37
 [kb6]: https://github.com/SpartanLaboratories/KotlinBottools/issues/6

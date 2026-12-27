@@ -45,8 +45,9 @@ class PublishedPluginGatingTest {
 
         assertEquals("build-publishing", pom.text("name"))
         assertEquals(
-            "The publishing plugin of the Spartan Laboratories build framework: a Kotlin/JVM library's signed " +
-                "publication to Maven Central, with its POM, its sources and its API reference.",
+            "The publishing plugin of the Spartan Laboratories build framework: the signed publication of a " +
+                "Kotlin/JVM library, a Gradle plugin or a version catalog to Maven Central, with its POM, its " +
+                "sources and its API reference.",
             pom.text("description"),
         )
     }
