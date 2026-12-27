@@ -11,6 +11,12 @@ A section number below is one of the plan's.
    names the file and not the holder). Inside the object it is the twelfth function, and detekt's `TooManyFunctions`
    allows eleven, so `:build-publishing:check` failed. `MULTI_RELEASE_PREFIX`, which it alone reads, stands beside it
    at file level. The signature and the behaviour are the plan's.
+2. **The jar of `in a jar a versioned class is held to the floor unless its folder is above it` has one entry more**
+   ([section 4](plan.md#4-regression-test)): `META-INF/versions/2147483647/a/A.class` at major 66, which both scans
+   leave out, so the expected values are the plan's. [Section 3](plan.md#3-fix) compares releases so that this folder
+   does not overflow, and no listed test holds that. With the folder's class-file major compared instead, the major
+   overflows to a negative number, the class is held to the floor, and the test fails with a fourth class and a finding
+   for it.
 
 ## The regression tests without the fix
 
