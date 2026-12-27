@@ -4,6 +4,7 @@ package com.spartanlabs.testing.gating.build.publishing
 // 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.publishing.dependenciesOf
 import com.spartanlabs.testing.support.publishing.evaluated
+import com.spartanlabs.testing.support.publishing.generatedPom
 import com.spartanlabs.testing.support.publishing.inMemoryCatalog
 import com.spartanlabs.testing.support.publishing.inMemoryLibrary
 import com.spartanlabs.testing.support.publishing.inMemoryPluginModule
@@ -37,7 +38,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  * evaluates, and it has one mark of each part of the plugin, its four blocks, the publication with the POM's
  * description, Dokka's link to the source, and the API reference and the floor, release-metadata and logging-backend
  * checks among the tasks of `check`; and the five tasks of the published-output checks, by their names. A Gradle plugin
- * module and a version catalog evaluate, each with its publications and its checks.
+ * module and a version catalog evaluate, each with its publications and its checks, and the module's marker has the
+ * settings' description.
  */
 class PluginAppliesGatingTest {
 
@@ -79,6 +81,7 @@ class PluginAppliesGatingTest {
         val project = inMemoryPluginModule(directory).evaluated()
 
         assertEquals(setOf("pluginMaven", "greetingPluginMarkerMaven"), project.publicationNames())
+        assertEquals("A sample.", project.generatedPom("greetingPluginMarkerMaven").text("description"))
         val check = project.dependenciesOf("check")
         listOf("dokkaGeneratePublicationHtml", "verifyJavaFloor", "verifyReleasableMetadata", "verifyNoLoggingBackend")
             .forEach { assertTrue(it in check, it) }

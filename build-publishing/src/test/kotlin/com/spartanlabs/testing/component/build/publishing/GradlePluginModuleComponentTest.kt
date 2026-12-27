@@ -5,10 +5,12 @@ package com.spartanlabs.testing.component.build.publishing
 import com.spartanlabs.build.publishing.VERIFY_JAVA_FLOOR
 import com.spartanlabs.build.publishing.VERIFY_NO_LOGGING_BACKEND
 import com.spartanlabs.build.publishing.VERIFY_RELEASABLE_METADATA
+import com.spartanlabs.build.publishing.VerifyReleasableMetadata
 import com.spartanlabs.build.publishing.mavenPublications
 import com.spartanlabs.testing.support.build.PomFile
 import com.spartanlabs.testing.support.build.inMemoryProject
 import com.spartanlabs.testing.support.publishing.PluginIds
+import com.spartanlabs.testing.support.publishing.checksSettings
 import com.spartanlabs.testing.support.publishing.declarePlugin
 import com.spartanlabs.testing.support.publishing.dependenciesOf
 import com.spartanlabs.testing.support.publishing.evaluated
@@ -37,6 +39,7 @@ import java.io.File
 // 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.io.TempDir
 import org.junit.jupiter.api.Test as JUnitTest
@@ -45,7 +48,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Component tests - an evaluated in-memory Gradle plugin module written in Kotlin: Gradle's own publications in every
  * order of the plugins, the files of the module's, the name and the description of each marker's POM, field by field,
- * the rest of that POM, what the script sets or chooses itself, and what `check` and each publication depend on.
+ * the rest of that POM, what the script sets or chooses itself, its coordinates among it, what `check` and each
+ * publication depend on, and what the release-metadata check takes.
  */
 class GradlePluginModuleComponentTest {
 
@@ -65,6 +69,9 @@ class GradlePluginModuleComponentTest {
         orders.mapIndexed { index, plugins ->
             inMemoryPluginModule(directory.resolve("$index"), *plugins.toTypedArray()).apply(configure).evaluated()
         }
+
+    private val Project.metadataCheck: VerifyReleasableMetadata
+        get() = tasks.getByName(VERIFY_RELEASABLE_METADATA) as VerifyReleasableMetadata
 
     /** The classifier and extension of each file of the module's own publication. */
     private fun Project.pluginFiles(): Set<Pair<String?, String>> =
@@ -127,6 +134,24 @@ class GradlePluginModuleComponentTest {
             .configure(GradlePlugin(JavadocJar.None(), SourcesJar.None()))
 
         assertEquals(setOf(null to "jar"), project.evaluated().pluginFiles())
+    }
+
+    @JUnitTest
+    fun `the coordinates the script states are the module's, the metadata check's and those a marker leads to`() {
+        val projects = inEachOrder {
+            extensions.getByType(MavenPublishBaseExtension::class.java).coordinates("org.other", "own", "1.0.3")
+        }
+
+        projects.forEach { project ->
+            val own = project.mavenPublications.getByName("pluginMaven")
+            assertEquals(listOf("org.other", "own", "1.0.3"), listOf(own.groupId, own.artifactId, own.version))
+            assertEquals("1.0.3", project.metadataCheck.publishedVersion.get())
+            val dependency = project.markerPom("greeting").dependencies().single()
+            assertEquals(
+                listOf("org.other", "own", "1.0.3"),
+                listOf(dependency.groupId, dependency.artifactId, dependency.version),
+            )
+        }
     }
     //endregion
 
@@ -264,6 +289,26 @@ class GradlePluginModuleComponentTest {
                 setOf("generateMetadataFileForPluginMavenPublication"),
                 project.dependenciesOf(VERIFY_RELEASABLE_METADATA),
             )
+        }
+    }
+
+    @JUnitTest
+    fun `the metadata check takes the strict pins and no catalog, and never reads the catalog's setting`() {
+        val projects = inEachOrder {
+            checksSettings().releaseMetadata {
+                it.strictPins.put("org.example:core", "1.0.0")
+                it.failOnCatalogSnapshots.set(provider<Boolean> { error("the catalog's setting was read") })
+            }
+        }
+
+        projects.forEach { project ->
+            val check = project.metadataCheck
+            assertEquals(mapOf("org.example:core" to "1.0.0"), check.strictPins.get())
+            assertFalse(check.publishesCatalog.get())
+            assertEquals(emptySet(), check.catalog.files)
+            // Every input, as Gradle reads them before it runs the task.
+            assertTrue("publishesCatalog" in check.inputs.properties)
+            assertEquals(listOf("module.json"), check.inputs.files.map { it.name })
         }
     }
     //endregion

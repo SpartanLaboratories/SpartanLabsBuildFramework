@@ -2,12 +2,15 @@ package com.spartanlabs.testing.gating.build.publishing
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.build.publishing.VERIFY_RELEASABLE_METADATA
+import com.spartanlabs.build.publishing.VerifyReleasableMetadata
 import com.spartanlabs.build.publishing.checkFrameworkVersion
 import com.spartanlabs.testing.support.build.inMemoryProject
 import com.spartanlabs.testing.support.publishing.PluginIds
 import com.spartanlabs.testing.support.publishing.PluginPublishStub
 import com.spartanlabs.testing.support.publishing.evaluated
 import com.spartanlabs.testing.support.publishing.generatedPom
+import com.spartanlabs.testing.support.publishing.inMemoryCatalog
 import com.spartanlabs.testing.support.publishing.inMemoryLibrary
 import com.spartanlabs.testing.support.publishing.repositorySettings
 //endregion
@@ -16,6 +19,7 @@ import com.spartanlabs.testing.support.publishing.repositorySettings
 import org.gradle.api.ProjectConfigurationException
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
+import org.gradle.api.tasks.VerificationException
 //endregion
 
 //region 3. Utility / Catch-all
@@ -34,8 +38,9 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Gating tests - the plugin's refusals, one in-memory module each and no nested build: a module of another kind, one
  * with `com.gradle.plugin-publish`, a publication named `maven` that the script makes, a missing required setting, an
- * API reference without a footer, an address that is not a repository's page, and a `build-base` of another version,
- * each refused with a message that names the kind, the plugin, the publication, the setting or the version.
+ * API reference without a footer, an address that is not a repository's page, a release of a version catalog that asks
+ * for a snapshot, and a `build-base` of another version, each refused with a message that names the kind, the plugin,
+ * the publication, the setting or the version.
  */
 class RefusalsGatingTest {
 
@@ -46,6 +51,11 @@ class RefusalsGatingTest {
 
     private fun assertNamed(fragment: String, message: String?) {
         assertTrue(message.orEmpty().contains(fragment), "$message")
+    }
+
+    private fun File.write(text: String) {
+        parentFile.mkdirs()
+        writeText(text)
     }
 
     @JUnitTest
@@ -105,6 +115,32 @@ class RefusalsGatingTest {
         val failure = assertFailsWith<Exception> { project.evaluated().generatedPom() }
 
         assertNamed("spartanBuild.repository.url is not the address of a GitHub repository", rootMessage(failure))
+    }
+
+    @JUnitTest
+    fun `a release of a version catalog that asks for a snapshot is refused with the setting's name`() {
+        val project = inMemoryCatalog(directory).also { it.version = "1.0.0" }.evaluated()
+        val check = project.tasks.getByName(VERIFY_RELEASABLE_METADATA) as VerifyReleasableMetadata
+        // The two files Gradle would write, at the places the check reads them from.
+        check.moduleMetadata.singleFile.write(
+            //language=JSON
+            """{"component": {"group": "com.example", "module": "sample", "version": "1.0.0"}, "variants": []}""",
+        )
+        check.catalog.singleFile.write(
+            //language=TOML
+            """
+            |[metadata]
+            |format.version = "1.1"
+            |
+            |[versions]
+            |core = "2.0-SNAPSHOT"
+            |""".trimMargin(),
+        )
+
+        val failure = assertFailsWith<VerificationException> { check.verify() }
+
+        assertNamed("[versions] core asks for 2.0-SNAPSHOT, a snapshot, for the release 1.0.0", failure.message)
+        assertNamed("spartanBuild.checks.releaseMetadata.failOnCatalogSnapshots", failure.message)
     }
 
     @JUnitTest
