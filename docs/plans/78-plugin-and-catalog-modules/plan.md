@@ -1707,8 +1707,8 @@ hands the task `publishesCatalog = false` and no file: `catalog-rule` adds that 
   Gradle warns of the second Kotlin.
 - **`check` and a setting that a value source gives:** `check` leaves out the logging-backend check and the umbrella
   checks where their setting comes from an environment variable, a system property or a `ValueSource`
-  ([5.5](#55-the-checks-and-the-api-reference-by-kind)). It is a defect of the checks as they are, for an issue of its
-  own: `whenOn` gives `dependsOn` a `map`, where a `Callable`, or a `flatMap` to a provider of the tasks, keeps them.
+  ([5.5](#55-the-checks-and-the-api-reference-by-kind)). It is a defect of the checks as they are, with an issue of
+  its own, [#91][i91]: `whenOn` gives `dependsOn` a `map`, where a `Callable`, or a `flatMap` to a provider of the tasks, keeps them.
 
 ## 14. Considerations
 
@@ -1733,4 +1733,5 @@ None.
 [i86]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/86
 [i87]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/87
 [i90]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/90
+[i91]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/91
 [gh36]: https://github.com/SpartanLaboratories/.github/issues/36

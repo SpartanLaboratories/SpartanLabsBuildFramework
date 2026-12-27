@@ -143,7 +143,7 @@ The follow-ups of [`plan.md`](plan.md#follow-ups) section 13, and what else is s
 |---|---|---|
 | The release of `1.1.0` | A step of its own ([Releases](../../../CONTRIBUTING.md#releases)), then the change that moves this repository's settings to it ([The modules the latest release builds](../../../CONTRIBUTING.md#the-modules-the-latest-release-builds)) | Both kinds on Maven Central, which [#79][i79] waits for |
 | The first release of either kind by this plugin | The first release of the framework line after [#79][i79] | Maven Central's answer to both (section 9) |
-| `check` and a setting that a value source gives: `check` leaves out the logging-backend check and the umbrella checks where an environment variable, a system property or a `ValueSource` gives their setting | An issue of its own, which is not filed yet | A check that is switched on runs on `check`, whatever its switch comes from. The defect is in `1.0.0` and `1.0.1`, and this change leaves it as it is |
+| `check` and a setting that a value source gives: `check` leaves out the logging-backend check and the umbrella checks where an environment variable, a system property or a `ValueSource` gives their setting | [#91](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/91) | A check that is switched on runs on `check`, whatever its switch comes from. The defect is in `1.0.0` and `1.0.1`, and this change leaves it as it is |
 | A precompiled script plugin, published | When a library of the organization has to publish one | A module whose plugins are scripts publishes as one whose plugins are classes does |
 | The JVM library plugin beside `kotlin-dsl` | When a module wants both | A `kotlin-dsl` module under every convention of a library |
 
