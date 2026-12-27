@@ -153,7 +153,8 @@ module the POMs stayed as today, because Gradle had already read the strings.
   that repository unless the script makes a marker itself.
 - For Maven Central (read in the source, not run): the Maven publish plugin's prepare task is a dependency of the
   `PublishToMavenRepository` tasks alone (claim 10). With no publication there is no such task, nothing is registered
-  for upload, and `publishToMavenCentral` succeeds with nothing uploaded.
+  for upload, and `publishToMavenCentral` succeeds with nothing uploaded. So does `publishAndReleaseToMavenCentral`,
+  whose one further task, `enableAutomaticMavenCentralPublishing`, uploads nothing itself.
 
 ### 3.5 Gradle 9.7.1 against 9.9.4
 
@@ -284,6 +285,7 @@ that a later Gradle that renames the markers or moves its action fails the test 
 8. **The guide says the same.** "To opt out and define the publications yourself, set `automatedPublishing = false` in
    the `gradlePlugin {}` block; the plugin then creates no publications automatically."
    ([the guide at `v9.9.4`](https://github.com/gradle/gradle/blob/v9.9.4/platforms/documentation/docs/src/docs/userguide/reference/core-plugins/java_gradle_plugin.adoc).)
+   The guide at `v9.7.1` does not have this sentence; there the code of claim 7 shows it.
 9. **The Maven publish plugin skips markers when it adds jars.** `project.mavenPublicationsWithoutPluginMarker {`
    ([`GradlePlugin.configure`](https://github.com/vanniktech/gradle-maven-publish-plugin/blob/0.37.0/plugin/src/main/kotlin/com/vanniktech/maven/publish/Platform.kt)),
    which is `if (!it.name.endsWith("PluginMarkerMaven")) {`

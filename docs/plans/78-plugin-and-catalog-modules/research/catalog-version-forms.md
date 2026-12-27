@@ -133,13 +133,15 @@ neither a quote, a backslash nor a control character unescaped, and any characte
 ### 3.4 A snapshot that the text does not show (Observed; Gradle 9.7.1)
 
 - **Escape.** `version("aa", "1.0-\\u0053NAPSHOT")` published `aa = "1.0-\u0053NAPSHOT"`. A consuming build that
-  imported it got `aa = "1.0-SNAPSHOT"`. Gradle 8.14.7 and 9.9.1 onwards reject `\u`
-  ([advisory](https://github.com/gradle/gradle/security/advisories/GHSA-3cfg-jpcr-gfp3)). Their check names `\u` and
-  `*/`, not `\U` (Established consensus for `\u`; that `\U` passes is read from the source, not run).
+  imported it got `aa = "1.0-SNAPSHOT"`. Of Gradle's open-source releases, 8.14.7 and 9.9.1 onwards reject `\u`; so do
+  some that only subscribers get, 9.7.3 among them
+  ([advisory](https://github.com/gradle/gradle/security/advisories/GHSA-3cfg-jpcr-gfp3)). 9.7.1 does not. Their check
+  names `\u` and `*/`, not `\U` (Established consensus for `\u`; that `\U` passes is read from the source, not run).
 - **Shorthand.** `require("1.0-SNAPSHOT!!")` inside a block published `aa = "1.0-SNAPSHOT!!"`, and
   `require("2.0-SNAPSHOT!!2.1")` on a library published `version = "2.0-SNAPSHOT!!2.1"`. The consuming build got
   `{ strictly = "1.0-SNAPSHOT" }` and `{ strictly = "2.0-SNAPSHOT", prefer = "2.1" }`.
-  `TomlCatalogFileParser` splits every plain string at `!!`, and takes the parts of a rich table as they are
+  `TomlCatalogFileParser` splits every plain string at `!!`, fails on one that begins with it, and takes the parts of
+  a rich table as they are
   ([v9.7.1](https://github.com/gradle/gradle/blob/v9.7.1/subprojects/core/src/main/java/org/gradle/api/internal/catalog/parser/TomlCatalogFileParser.java)).
 
 ### 3.5 Parsers and models a plugin can reach (Observed; Gradle 9.7.1)
@@ -165,7 +167,8 @@ The model behind `generateCatalogAsToml` is `DefaultVersionCatalog`, an internal
   unchanged, and `TomlCatalogFileParser.CURRENT_VERSION` is `"1.1"` there and on `master`.
 - From 9.9.0, a plugin version with `strictly`, `prefer` or `reject` is deprecated, and it becomes an error in Gradle 10
   ([upgrade guide](https://docs.gradle.org/9.9.4/userguide/upgrading_version_9.html#version_catalog_plugin_non_required_versions));
-  `master` already fails it. The reader still has to accept the rich form on a plugin for earlier releases.
+  `master` already fails it. A plugin's `version.ref` to such a version counts too. The reader still has to accept the
+  rich form on a plugin for earlier releases.
 - `master` also refuses `/`, `\` and control characters in a version that a library or plugin uses
   (`validateEntry` in
   [DefaultVersionCatalogBuilder](https://github.com/gradle/gradle/blob/992b192517026bf1986e916823109c25fc98118e/platforms/software/dependency-management/src/main/java/org/gradle/api/internal/catalog/DefaultVersionCatalogBuilder.java)).
@@ -313,10 +316,12 @@ internal object CatalogReader {
    called from `parseVersion`: `StrictVersionParser.RichVersion richVersion = strictVersionParser.parse(require);`
    ([TomlCatalogFileParser.java](https://github.com/gradle/gradle/blob/v9.7.1/subprojects/core/src/main/java/org/gradle/api/internal/catalog/parser/TomlCatalogFileParser.java), v9.7.1).
 6. **TOML decodes escapes.** "Any Unicode character may be escaped with the `\uXXXX` or `\UXXXXXXXX` forms."
-   ([TOML 1.0.0](https://github.com/toml-lang/toml/blob/1.0.0/toml.md#string)).
+   ([TOML 1.0.0](https://github.com/toml-lang/toml/blob/1.0.0/toml.md#string)). TOML 1.1.0 adds `\xHH`, which begins
+   with a backslash too.
 7. **Later releases reject some sequences only.** "Gradle now rejects version catalog entries that contain `*/` or
    `\u`." ([GHSA-3cfg-jpcr-gfp3](https://github.com/gradle/gradle/security/advisories/GHSA-3cfg-jpcr-gfp3), also
-   [OSV](https://osv.dev/vulnerability/GRADLE-2026-0008); patched in 8.14.7 and 9.9.1, published 2026-11-10).
+   [OSV](https://osv.dev/vulnerability/GRADLE-2026-0008); published 2026-11-10). It is patched in the open-source
+   releases 8.14.7 and 9.9.1, and for subscribers in 7.6.8, 9.2.3, 9.3.3, 9.4.3, 9.5.3, 9.6.3, 9.7.3 and 9.8.3.
 8. **Rich plugin versions are on the way out.** "Declaring a plugin version in a version catalog with constraints other
    than a required version is now deprecated and will become an error in Gradle 10."
    ([upgrade guide](https://docs.gradle.org/9.9.4/userguide/upgrading_version_9.html#version_catalog_plugin_non_required_versions), 9.9.4).
@@ -336,8 +341,8 @@ internal object CatalogReader {
 - **The advisory page** was read through a page-to-text reader, and its two quoted sentences match the OSV record.
 - **The tracker search** covered issue and pull request pages by a few queries. A planned change under other words
   would not have been found.
-- **The shorthand in a library's module metadata** was not tried: whether `requires` there can be `1.0-SNAPSHOT!!`,
-  which the metadata scan would not take for a snapshot, is unknown.
+- **The shorthand in a library's module metadata** was not tried here. A later trial shows that Gradle splits it there,
+  so that the metadata scan reads it ([`README.md`](README.md#tried-beside-the-findings)).
 - **An empty catalog** (header and metadata only) gives the reader no versions. Whether the check passes it, as it
   would with the shape above, or calls it nothing to check, as the library rule does, is open.
 - **What the switch turns off** could be read two ways: the findings only, or the reading as well. The recommendation

@@ -69,9 +69,12 @@ w: Undocumented: com.example/ConventionsPlugin/apply/#org.gradle.api.Project/ (j
 
 ### F3. No suppression setting of Dokka is enough; the source roots are (observed: trial build; source at `v2.3.1`)
 
-- `suppressGeneratedFiles` is on by default and covers `{buildDir}/generated`
-  ([`DokkaSourceSetSpec`](https://github.com/Kotlin/dokka/blob/v2.3.1/dokka-runners/dokka-gradle-plugin/src/main/kotlin/engine/parameters/DokkaSourceSetSpec.kt)).
-  `kotlin-dsl` writes to `{buildDir}/generated-sources`, so the default does not apply.
+- `suppressGeneratedFiles` is on by default and covers two places: `{buildDir}/generated`
+  ([`DokkaBasePlugin`](https://github.com/Kotlin/dokka/blob/v2.3.1/dokka-runners/dokka-gradle-plugin/src/main/kotlin/DokkaBasePlugin.kt)) and,
+  with the Kotlin Gradle plugin 2.3.0 or later, the folders in the `generatedKotlin` set of a Kotlin source set
+  ([`KotlinAdapter`](https://github.com/Kotlin/dokka/blob/v2.3.1/dokka-runners/dokka-gradle-plugin/src/main/kotlin/adapters/KotlinAdapter.kt)).
+  `kotlin-dsl` writes to `{buildDir}/generated-sources` and adds those folders to the ordinary `kotlin` set (claim 2),
+  so the default reaches none of them.
 - Adding `build/generated-sources` and the scripts to `suppressedFiles` removes the `Undocumented` and `unresolved`
   warnings. The four `Couldn't resolve link` warnings stay: Dokka resolves KDoc links of a suppressed file too.
 - Taking both out of `sourceRoots` passes. All four modules of F1 and F2 passed with roots set from the `main` source
@@ -140,6 +143,9 @@ projects problems in the IDE's script model for precompiled scripts outside the 
   path and warns that a version other than Gradle's "is not recommended"
   ([`EmbeddedKotlinPlugin`](https://github.com/gradle/gradle/blob/v9.7.1/platforms/core-configuration/kotlin-dsl-plugins/src/main/kotlin/org/gradle/kotlin/dsl/plugins/embedded/EmbeddedKotlinPlugin.kt)).
   `build-jvm-library` carries 2.5.0, so a module with both can be configured with that warning.
+- At `v9.9.4` it still only warns, and compares the Kotlin compiler's version when the build runs
+  ([source](https://github.com/gradle/gradle/blob/v9.9.4/platforms/core-configuration/kotlin-dsl-plugins/src/main/kotlin/org/gradle/kotlin/dsl/plugins/embedded/EmbeddedKotlinPlugin.kt)).
+  One case fails at both releases: a Kotlin Gradle plugin older than 1.8.0 in a module with precompiled scripts.
 - `build-jvm-library` also turns explicit API mode on. In the trial, that mode made `compileKotlin` fail on a script's
   top-level `val`, `fun` and class without visibility; the errors named the script, not the generated files.
 
@@ -148,7 +154,8 @@ projects problems in the IDE's script model for precompiled scripts outside the 
 - Gradle 9.9.4's documentation still says that publishing precompiled script plugins "is not recommended", as F1 of the
   [earlier findings](../../1-jvm-build-framework/research/plugin-implementation-and-compatibility.md) quotes it for
   9.7.1. The advice is about precompiled scripts, not about classes built with
-  `kotlin-dsl`.
+  `kotlin-dsl`. It is advice and no restriction: the same section begins with "You can publish a precompiled script
+  plugin to a repository".
 - The wrapper template and the `generated-sources` folders are the same at `v9.9.4`.
 - Dokka 2.3.1 is still the newest release on Maven Central.
 - Dokka got `languageVersion` 2.4 and no `apiVersion` in the trial, although `kotlin-dsl` compiles at 2.2: it sets the
@@ -214,11 +221,19 @@ same adjustment. Refusing it instead would be a separate rule with its own error
    > `buildDir("generated-sources/kotlin-dsl-$purpose/kotlin")` … `kotlinSourceDirectorySet.srcDir(files(outputDir).builtBy(task))`
 
    <https://github.com/gradle/gradle/blob/v9.7.1/platforms/core-configuration/kotlin-dsl-provider-plugins/src/main/kotlin/org/gradle/kotlin/dsl/provider/plugins/precompiled/DefaultPrecompiledScriptPluginsSupport.kt>
-3. **Dokka's suppression of generated files covers `build/generated`** (Dokka 2.3.1):
-   > "Generated files are expected to be present under `{project}/{buildDir}/generated` directory. If set to `true`, it
-   > effectively adds all files from that directory to [suppressedFiles]"
+3. **Dokka's suppression of generated files covers two places, and neither holds what `kotlin-dsl` generates** (Dokka
+   2.3.1). They are `build/generated` and, with the Kotlin Gradle plugin 2.3.0 or later, the `generatedKotlin` folders
+   of a source set:
+   > `suppressGeneratedFiles.map { suppressGenerated ->` … `layout.buildDirectory.dir("generated")`
 
-   <https://github.com/Kotlin/dokka/blob/v2.3.1/dokka-runners/dokka-gradle-plugin/src/main/kotlin/engine/parameters/DokkaSourceSetSpec.kt>
+   <https://github.com/Kotlin/dokka/blob/v2.3.1/dokka-runners/dokka-gradle-plugin/src/main/kotlin/DokkaBasePlugin.kt>
+   > `suppressGeneratedFiles.map { suppressGenerated ->` … `details.generatedSourceDirectories`, which is filled from
+   > `generatedKotlin.sourceDirectories`
+
+   <https://github.com/Kotlin/dokka/blob/v2.3.1/dokka-runners/dokka-gradle-plugin/src/main/kotlin/adapters/KotlinAdapter.kt>
+
+   The option's own documentation names the first place alone: "Generated files are expected to be present under
+   `{project}/{buildDir}/generated` directory."
 4. **A script's declaration has an id and a class only** (9.7.1):
    ```kotlin
    plugins.create(scriptPlugin.id) {
@@ -233,9 +248,11 @@ same adjustment. Refusing it instead would be a separate rule with its own error
    > plugin (`kotlin(jvm)`)) in the same project is not recommended."
 
    <https://github.com/gradle/gradle/blob/v9.7.1/platforms/core-configuration/kotlin-dsl-plugins/src/main/kotlin/org/gradle/kotlin/dsl/plugins/embedded/EmbeddedKotlinPlugin.kt>
-6. **Gradle advises against publishing precompiled scripts** (user guide 9.9.4):
-   > "However, publishing precompiled script plugins is not recommended (they are meant for internal use only). To
-   > publish them, you should first convert the precompiled script plugin into a binary plugin."
+6. **Gradle advises against publishing precompiled scripts, and does not forbid it** (user guide 9.9.4, the same at
+   9.7.1):
+   > "You can publish a precompiled script plugin to a repository" … "However, publishing precompiled script plugins is
+   > not recommended (they are meant for internal use only). To publish them, you should first convert the precompiled
+   > script plugin into a binary plugin."
 
    <https://docs.gradle.org/current/userguide/pre_compiled_script_plugin_advanced.html>
 7. **Maven Central takes components only under a verified namespace, which is a group id** (page read 2026-12-27):
@@ -244,6 +261,9 @@ same adjustment. Refusing it instead would be a separate rule with its own error
    > that you own the web domain reflected by your namespace."
 
    <https://central.sonatype.org/register/namespace/>
+
+   A namespace covers the group ids under it too: "if you control example.com, you can use any groupId starting with
+   com.example". A namespace of a code host, such as `io.github.<account>`, needs no web domain.
 
 ## 8. Gaps
 
