@@ -127,6 +127,7 @@ class JavaFloorScanDeterministicTest {
             "META-INF/versions/11/a/A.class" to header(66),
             "META-INF/versions/17/a/A.class" to header(66),
             "META-INF/versions/18/a/A.class" to header(66),
+            "META-INF/versions/2147483647/a/A.class" to header(66),
         )
 
         assertEquals(
