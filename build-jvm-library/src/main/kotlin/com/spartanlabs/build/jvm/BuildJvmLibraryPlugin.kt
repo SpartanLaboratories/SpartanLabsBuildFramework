@@ -35,18 +35,19 @@ import java.util.concurrent.Callable
  * validator, hands the settings of `spartanBuild` to the compilers and the validator, turns explicit API mode on where
  * the build has chosen no mode, and gives the `test` source set the named test sets and the test dependencies.
  *
- * It reads no setting while it is applied. What a script sets itself wins, also when it is set before this plugin is
- * applied: the explicit API mode, and in Kotlin's own block or on a compile task the Kotlin versions and the
- * `jvmTarget`. A `jvmTarget` on a Kotlin compile task needs the same `release` on the Java compile task of its source
- * set: the Kotlin plugin fails a build where the two differ.
+ * It reads no setting of `spartanBuild` while it is applied. What a script sets itself wins, also when it is set before
+ * this plugin is applied: the explicit API mode, and in Kotlin's own block or on a compile task the Kotlin versions and
+ * the `jvmTarget`. A `jvmTarget` on a Kotlin compile task needs the same `release` on the Java compile task of its
+ * source set: the Kotlin plugin fails a build where the two differ.
  *
  * Beside a `build-base` of another framework version it fails when it is applied, with an `InvalidUserDataException`
  * that names both versions.
  *
  * With Gradle's isolated projects it cannot be applied to a project that has projects below it, because the validator
- * configures each of them. It fails there with a `GradleScriptException` that names the project, the reason and both
- * ways out, and has Gradle's failure as its cause. Where Gradle defers the violations or is told to ignore them, the
- * plugin adds nothing.
+ * configures each of them. When the validator's failure there is a violation of isolated projects, the plugin fails
+ * with a `GradleScriptException` that names the project, the reason and both ways out, and has Gradle's failure as its
+ * cause. Any other failure of the validator is thrown on as it is. Where Gradle defers the violations or is told to
+ * ignore them, the plugin adds nothing.
  *
  * @param features Gradle's build features; the plugin reads whether isolated projects are on when applying the
  *   validator has failed.
@@ -68,6 +69,8 @@ internal class BuildJvmLibraryPlugin @Inject constructor(private val features: B
     }
 
     private fun Project.applyValidator() {
+        // Under isolated projects Gradle refuses the validator's configuration of a project below this one, and its
+        // message says neither that the project below is the reason nor what to do, so the failure is explained here.
         runCatching { pluginManager.apply(API_VALIDATOR) }.getOrElse { failure ->
             val isolated = features.isolatedProjects.active.get()
             throw explainValidatorFailure(failure, displayName, isolated, childProjects.isNotEmpty())

@@ -61,6 +61,7 @@ class BuildFeaturesIntegrationTest {
                 "Project ':' cannot access 'Project.configurations' functionality on subprojects" in output,
                 output,
             )
+            // Without isolated projects, and where Gradle is told to ignore the violations, the same build passes.
             build.build("help")
             build.build("help", ISOLATED, IGNORE)
         }

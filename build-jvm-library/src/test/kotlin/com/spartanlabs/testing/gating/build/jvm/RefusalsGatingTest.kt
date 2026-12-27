@@ -16,8 +16,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Gating tests - the plugin's refusal, with no nested build: a project with projects below it, under isolated projects,
- * is refused with a message that names the project.
+ * Gating tests - the failure that `explainValidatorFailure` gives for a violation of isolated projects in a project
+ * with a project below it: its message names the project. The function is called directly, and no plugin is applied.
  */
 class RefusalsGatingTest {
 

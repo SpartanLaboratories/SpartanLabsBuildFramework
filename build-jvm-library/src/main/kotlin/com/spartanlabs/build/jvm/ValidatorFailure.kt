@@ -6,7 +6,8 @@ import org.gradle.api.InvalidUserCodeException
 //endregion
 
 /**
- * What to throw when applying the binary-compatibility validator has failed. It throws nothing itself.
+ * What to throw when applying the binary-compatibility validator has failed. It throws nothing itself, changes
+ * nothing and may be called from any thread.
  *
  * @param failure what applying the validator threw.
  * @param project the display name of the project the validator was applied to, such as `root project 'sample'`.
@@ -22,6 +23,7 @@ internal fun explainValidatorFailure(
     isolatedProjects: Boolean,
     hasChildProjects: Boolean,
 ): Throwable {
+    // Gradle gives the violation as a cause of its failure to apply the plugin, so the causes are searched too.
     val violation = generateSequence(failure) { it.cause }.any { it is InvalidUserCodeException }
     if (!isolatedProjects || !hasChildProjects || !violation) return failure
     // Gradle prints the message of a GradleScriptException above its cause's, and leaves out that of an
