@@ -21,9 +21,10 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 
 ### Changed
 
-- A module the publishing plugin does not publish fails with a message that names the three kinds it publishes; a module
-  with `com.gradle.plugin-publish`, with a precompiled script plugin, or of two kinds fails with a message of its own.
-  (#78)
+- A module the publishing plugin does not publish fails with a message that names the three kinds it publishes. A module
+  with `com.gradle.plugin-publish` or of two kinds fails with a message of its own, and so does a Gradle plugin module
+  with a precompiled `.gradle.kts` script plugin, with `automatedPublishing` set to `false`, with no declared plugin or
+  with a publication beside Gradle's own. (#78)
 
 ## [1.0.1] - 2026-12-26
 
