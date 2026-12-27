@@ -127,6 +127,7 @@ class JavaFloorScanDeterministicTest {
             "META-INF/versions/11/a/A.class" to header(66),
             "META-INF/versions/17/a/A.class" to header(66),
             "META-INF/versions/18/a/A.class" to header(66),
+            // The largest Int: a release above the floor, whose class-file major would overflow to a negative number.
             "META-INF/versions/2147483647/a/A.class" to header(66),
         )
 
@@ -150,6 +151,7 @@ class JavaFloorScanDeterministicTest {
 
     @JUnitTest
     fun `a class in a folder that names no release is held to the floor`() {
+        // In order: straight under versions/, no number, a leading zero, a sign, and a number too large for an Int.
         val entries = listOf("A.class", "abc/a/A.class", "022/a/A.class", "+22/a/A.class", "99999999999/a/A.class")
             .map { "META-INF/versions/$it" }
         val jar = jar("lib.jar", *entries.map { it to header(66) }.toTypedArray())
@@ -213,7 +215,12 @@ class JavaFloorScanDeterministicTest {
 
     @JUnitTest
     fun `a metadata file that is not a JSON object is a failure`() {
-        assertTrue(JavaFloorScan.moduleMetadata(metadata("[]"), 17).isFailure)
+        val file = metadata(
+            //language=JSON
+            "[]",
+        )
+
+        assertTrue(JavaFloorScan.moduleMetadata(file, 17).isFailure)
     }
     //endregion
 

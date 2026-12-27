@@ -19,6 +19,7 @@ private const val OLDEST_JAVA_FLOOR = 11
 private const val MULTI_RELEASE_PREFIX = "META-INF/versions/"
 
 /** A Java release as the JAR specification writes one in a folder's name: no sign and no leading zero. */
+//language=RegExp
 private val RELEASE_FOLDER = Regex("[1-9][0-9]*")
 
 /**
@@ -93,7 +94,7 @@ internal object JavaFloorScan {
      * @param root a jar, or a folder of class files.
      * @param maxMajor the highest class-file major version allowed, such as 61 for Java 17.
      * @return the scan, with a violation for each class above [maxMajor] or without a class file's header; or a failure
-     *   when [root] does not exist or cannot be read as a zip file.
+     *   when [root] does not exist, is a file that cannot be read as a zip file, or holds a class that cannot be read.
      */
     fun classFiles(root: File, maxMajor: Int): Result<FloorScan> = runCatching {
         when {
@@ -205,6 +206,7 @@ private fun versionedRelease(entryName: String): Int? =
         ?.removePrefix(MULTI_RELEASE_PREFIX)
         ?.substringBefore('/', missingDelimiterValue = "")
         ?.takeIf { RELEASE_FOLDER.matches(it) }
+        // A number too large for an Int counts as no release, so the classes of its folder stay held to the floor.
         ?.toIntOrNull()
 
 /**

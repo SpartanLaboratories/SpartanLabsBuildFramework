@@ -34,8 +34,9 @@ import java.io.File
  * [moduleMetadata]. Where [sources] holds no file, a jar with no class passes with a count of zero classes; the module
  * metadata still needs a library variant.
  *
- * It deletes [report] at the start of each run, so a failing run leaves none, and writes a line to it when it passes.
- * Its result is cacheable: an unchanged module is not scanned again, in this build or from Gradle's build cache.
+ * Once [javaFloor] is accepted, it deletes [report] before it checks anything, so a check that fails leaves none, and
+ * it writes a line to it when it passes. A run that refuses [javaFloor] leaves an earlier report in place. Its result
+ * is cacheable: an unchanged module is not scanned again, in this build or from Gradle's build cache.
  */
 @CacheableTask
 internal abstract class VerifyJavaFloor : DefaultTask() {
