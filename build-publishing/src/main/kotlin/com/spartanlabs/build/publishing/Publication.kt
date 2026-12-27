@@ -5,6 +5,7 @@ import com.vanniktech.maven.publish.DeploymentValidation
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.MavenPublishBaseExtension
 import com.vanniktech.maven.publish.SourcesJar
+import com.vanniktech.maven.publish.VersionCatalog
 import org.gradle.api.InvalidUserDataException
 import org.gradle.api.NamedDomainObjectCollection
 import org.gradle.api.Project
@@ -15,6 +16,7 @@ import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPom
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.publish.maven.tasks.GenerateMavenPom
+import org.gradle.plugin.devel.GradlePluginDevelopmentExtension
 //endregion
 
 //region 3. Utility / Catch-all
@@ -23,8 +25,14 @@ import java.net.URI
 //endregion
 
 //region the publication
-/** The name the Maven publish plugin gives the library's publication. */
+/** The name of a library's and of a catalog's publication. */
 internal const val PUBLICATION = "maven"
+
+/** The name Gradle gives the publication of a plugin module itself. */
+internal const val PLUGIN_PUBLICATION = "pluginMaven"
+
+/** What the name of a plugin marker's publication ends in, after the declaration's name. */
+internal const val MARKER_SUFFIX = "PluginMarkerMaven"
 
 /** The module's Maven publications, the ones added later included. */
 internal val Project.mavenPublications: NamedDomainObjectCollection<MavenPublication>
@@ -34,9 +42,9 @@ internal val Project.mavenPublications: NamedDomainObjectCollection<MavenPublica
  * Makes Maven Central a repository the module publishes to, signs every publication, fills each one's POM from the
  * settings, and makes `check` generate the POMs. The Maven publish plugin signs with the key of the Gradle properties
  * `signingInMemoryKey` and `signingInMemoryKeyPassword`; this function reads no key. What a script sets on a POM itself
- * wins. An upload to Maven Central does not release the library; `publishAndReleaseToMavenCentral` does, and waits
- * until Central has validated it. A build that would release the library without that task, because another module's
- * release releases the one deployment of the whole build, fails before any of its tasks runs, so the library is not
+ * wins. An upload to Maven Central does not release the module; `publishAndReleaseToMavenCentral` does, and waits
+ * until Central has validated it. A build that would release the module without that task, because another module's
+ * release releases the one deployment of the whole build, fails before any of its tasks runs, so the module is not
  * made public by a release it was not part of.
  *
  * @param settings the block `pom`; it gets its defaults here.
@@ -59,36 +67,49 @@ internal fun Project.configurePublication(
     val source = required(repository.url, "repository.url", "'https://github.com/<owner>/<repository>'")
         .map { GitHubRepository.of(it).getOrThrow() }
     mavenPublications.configureEach { publication -> publication.pom { describe(it, settings, source) } }
-    pluginManager.withPlugin(KOTLIN_JVM_PLUGIN) {
+    pluginManager.withPlugin(LIFECYCLE_PLUGIN) {
         tasks.named("check") { check -> check.dependsOn(tasks.withType(GenerateMavenPom::class.java)) }
     }
 }
 
 /**
- * Creates the library's publication, `maven`: the jar, the sources jar, and the API reference as the javadoc jar. It is
- * for a module whose script has run. Where the script has chosen the jars itself, with
- * `mavenPublishing { configure(…) }`, the publication stays as that call has made it.
+ * Creates the module's main publication, or has it made, in the form of its kind. It is for a module whose script has
+ * run and is supported. Where the script has chosen a form itself, with `mavenPublishing { configure(…) }`, the
+ * publications stay as that call has made them.
  *
+ * @param kind the module's kind.
  * @throws InvalidUserDataException when the module has a publication named `maven` that no such call has made; and,
  *   rethrown as it is, Gradle's own, where the Maven publish plugin fails with one to make the publication while the
  *   module had no publication of that name.
  */
-internal fun Project.addPublication() {
-    // Also true after the script's call of `configure`. The detection below then does nothing; a publication of this
-    // name that was made in another way makes it fail.
+internal fun Project.addPublication(kind: ModuleKind) {
+    val publishing = extensions.getByType(MavenPublishBaseExtension::class.java)
+    val detect = {
+        publishing.configureBasedOnAppliedPlugins(JavadocJar.Dokka(API_REFERENCE_TASK), SourcesJar.Sources())
+    }
+    // Also true after the script's call of `configure`. The detection then does nothing; a publication of this name
+    // that was made in another way makes it fail.
     val taken = PUBLICATION in extensions.getByType(PublishingExtension::class.java).publications.names
     try {
-        extensions.getByType(MavenPublishBaseExtension::class.java)
-            .configureBasedOnAppliedPlugins(JavadocJar.Dokka(API_REFERENCE_TASK), SourcesJar.Sources())
+        when (kind) {
+            ModuleKind.LIBRARY, ModuleKind.GRADLE_PLUGIN -> detect()
+            // The detection takes a catalog with Kotlin for a library, so a catalog's form is given here. A form is
+            // chosen once: where the script has chosen one, the detection leaves it as it is.
+            ModuleKind.VERSION_CATALOG -> if (taken) detect() else publishing.configure(VersionCatalog())
+        }
     } catch (failure: InvalidUserDataException) {
         if (!taken) throw failure
-        throw InvalidUserDataException(
-            "io.github.spartanlaboratories.build.publishing creates the library's publication '$PUBLICATION', and " +
-                "the module already has one of that name. Remove that one. To choose the jars the library publishes, " +
-                "call `mavenPublishing { configure(KotlinJvm(javadocJar, sourcesJar)) }`.",
-            failure,
-        )
+        throw InvalidUserDataException(takenPublication(kind), failure)
     }
+}
+
+// The message about a publication of the main one's name that the script has made.
+private fun takenPublication(kind: ModuleKind): String {
+    val refusal = "io.github.spartanlaboratories.build.publishing creates the ${kind.noun}'s publication " +
+        "'${kind.publication}', and the module already has one of that name. Remove that one."
+    val choice = " To choose the jars the library publishes, call " +
+        "`mavenPublishing { configure(KotlinJvm(javadocJar, sourcesJar)) }`."
+    return if (kind == ModuleKind.LIBRARY) refusal + choice else refusal
 }
 //endregion
 
@@ -207,8 +228,7 @@ private fun Project.setDefaults(settings: PomSettings) {
 
 private fun Project.describe(pom: MavenPom, settings: PomSettings, source: Provider<GitHubRepository>) {
     pom.name.convention(settings.name)
-    pom.description
-        .convention(required(settings.description, "pom.description", "what the library does, in a sentence"))
+    pom.description.convention(requiredDescription(settings))
     pom.url.convention(source.map { it.url })
     pom.inceptionYear.convention(settings.inceptionYear)
     pom.licenses { licenses ->
@@ -230,6 +250,32 @@ private fun Project.describe(pom: MavenPom, settings: PomSettings, source: Provi
         scm.url.convention(source.map { it.url })
         scm.connection.convention(source.map { it.connection })
         scm.developerConnection.convention(source.map { it.developerConnection })
+    }
+}
+
+private fun Project.requiredDescription(settings: PomSettings): Provider<String> =
+    required(settings.description, "pom.description", "what the library does, in a sentence")
+
+/**
+ * Gives the POM of each plugin marker a name and a description where the plugin's declaration states none. Each field
+ * stands for itself: a value the script sets on the POM wins; else the declaration's string, a blank one counting as
+ * none; else the setting `pom.name` or `pom.description`. It is for a module whose script has run, and does nothing in
+ * a module without the block `gradlePlugin`. It reads no setting itself.
+ *
+ * @param settings the block `pom`.
+ */
+internal fun Project.describeMarkers(settings: PomSettings) {
+    val development = extensions.findByType(GradlePluginDevelopmentExtension::class.java) ?: return
+    val description = requiredDescription(settings)
+    development.plugins.configureEach { declaration ->
+        mavenPublications.matching { it.name == "${declaration.name}$MARKER_SUFFIX" }.configureEach { marker ->
+            marker.pom.name.convention(
+                providers.provider { declaration.displayName?.takeIf(String::isNotBlank) }.orElse(settings.name),
+            )
+            marker.pom.description.convention(
+                providers.provider { declaration.description?.takeIf(String::isNotBlank) }.orElse(description),
+            )
+        }
     }
 }
 

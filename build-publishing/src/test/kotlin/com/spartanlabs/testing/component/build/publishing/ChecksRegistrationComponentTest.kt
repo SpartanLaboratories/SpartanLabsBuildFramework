@@ -18,15 +18,14 @@ import com.spartanlabs.testing.support.publishing.checksSettings
 import com.spartanlabs.testing.support.publishing.dependenciesOf
 import com.spartanlabs.testing.support.publishing.evaluated
 import com.spartanlabs.testing.support.publishing.inMemoryLibrary
+import com.spartanlabs.testing.support.publishing.skipReason
 import com.spartanlabs.testing.support.publishing.spartanBuild
+import com.spartanlabs.testing.support.publishing.trueFromValueSource
 //endregion
 
 //region 2. Intended Function
 import com.vanniktech.maven.publish.MavenPublishBaseExtension
 import org.gradle.api.Project
-import org.gradle.api.Task
-import org.gradle.api.internal.TaskInternal
-import org.gradle.api.internal.tasks.execution.DescribingAndSpec
 import org.gradle.api.provider.Provider
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.tasks.CacheableTask
@@ -48,10 +47,11 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Component tests - the registration of the five checks in an in-memory project: the tasks the Kotlin plugin brings,
- * their group, their types and that their results may be cached, what `check` and the publications depend on by the
- * settings, the inputs a check that is off does not build, the reason it is skipped, and the version the
- * release-metadata check reads, which no registration reads.
+ * Component tests - the registration of the five checks in an in-memory project: the release-metadata check, which the
+ * publishing plugin brings alone, and the four checks of the jar, which come with the Kotlin plugin, their group, their
+ * types and that their results may be cached, what `check` and the publications depend on by the settings, the inputs a
+ * check that is off does not build, the reason it is skipped, what a library's release-metadata check takes of a
+ * version catalog, which is nothing, and the version it reads, which no registration reads.
  */
 class ChecksRegistrationComponentTest {
 
@@ -66,22 +66,17 @@ class ChecksRegistrationComponentTest {
         VERIFY_UMBRELLA_JAVADOC_JAR,
     )
 
-    private val umbrellaChecks = setOf(VERIFY_UMBRELLA_SOURCES_JAR, VERIFY_UMBRELLA_JAVADOC_JAR)
+    private val jarChecks = checks - VERIFY_RELEASABLE_METADATA
 
-    // The reason of the task's first onlyIf spec that is not met, read through Gradle's internal model; none when the
-    // task runs.
-    private fun Task.skipReason(): String? {
-        @Suppress("UNCHECKED_CAST")
-        val onlyIf = (this as TaskInternal).onlyIf as DescribingAndSpec<TaskInternal>
-        return onlyIf.findUnsatisfiedSpec(this)?.displayName
-    }
+    private val umbrellaChecks = setOf(VERIFY_UMBRELLA_SOURCES_JAR, VERIFY_UMBRELLA_JAVADOC_JAR)
     //endregion
 
     //region tests
     @JUnitTest
-    fun `the five checks come with the Kotlin plugin, in the group verification`() {
+    fun `the metadata check comes with the publishing plugin and the other four with Kotlin, in verification`() {
         val project = inMemoryProject(directory, PluginIds.PUBLISHING)
-        assertTrue(checks.none { it in project.tasks.names })
+        assertEquals("verification", project.metadataCheck().group)
+        assertTrue(jarChecks.none { it in project.tasks.names })
 
         project.pluginManager.apply(PluginIds.KOTLIN_JVM)
 
@@ -89,10 +84,10 @@ class ChecksRegistrationComponentTest {
     }
 
     @JUnitTest
-    fun `a module with no Kotlin plugin has no check`() {
+    fun `a module with no Kotlin plugin has the release-metadata check and none of the jar`() {
         val project = inMemoryProject(directory, PluginIds.PUBLISHING)
 
-        assertTrue(checks.none { it in project.tasks.names }, "${project.tasks.names}")
+        assertEquals(listOf(VERIFY_RELEASABLE_METADATA), checks.filter { it in project.tasks.names })
     }
 
     @JUnitTest
@@ -164,6 +159,27 @@ class ChecksRegistrationComponentTest {
     }
 
     @JUnitTest
+    fun `the logging check builds its inputs also where a value source switches it on`() {
+        val project = libraryWithBuiltDependency(directory)
+        project.checksSettings().loggingBackend { it.enabled.set(project.trueFromValueSource()) }
+
+        assertTrue("makeDependency" in project.evaluated().dependenciesOf(VERIFY_NO_LOGGING_BACKEND))
+    }
+
+    @JUnitTest
+    fun `a library's metadata check takes no catalog and never reads the catalog's setting`() {
+        val project = inMemoryLibrary(directory)
+        project.checksSettings().releaseMetadata { it.failOnCatalogSnapshots.set(project.unread<Boolean>()) }
+        val check = project.evaluated().metadataCheck()
+
+        assertFalse(check.publishesCatalog.get())
+        assertEquals(emptySet(), check.catalog.files)
+        // Every input, as Gradle reads them before it runs the task.
+        assertTrue("publishesCatalog" in check.inputs.properties)
+        assertEquals(listOf("module.json"), check.inputs.files.map { it.name })
+    }
+
+    @JUnitTest
     fun `the umbrella checks build their jar while they are on and none while they are off`() {
         val on = inMemoryLibrary(directory.resolve("on"))
         on.checksSettings().umbrellaJars { it.modules.add("core") }
@@ -211,8 +227,7 @@ class ChecksRegistrationComponentTest {
 
     @JUnitTest
     fun `the version checked is the one set after the plugins, in an afterEvaluate or through coordinates`() {
-        // also, not apply { }: on a Project, apply resolves to Gradle's Project.apply, which applies plugins and
-        // scripts.
+        // `also { }` and not Kotlin's `apply { }`: on a Project, `apply` is Gradle's own, which applies plugins.
         val afterPlugins = inMemoryLibrary(directory.resolve("a")).also { it.version = "1.0.1" }
         val inAfterEvaluate =
             inMemoryLibrary(directory.resolve("b")).also { library -> library.afterEvaluate { it.version = "1.0.2" } }
@@ -235,6 +250,7 @@ class ChecksRegistrationComponentTest {
             loggingBackend.enabled.set(project.unread<Boolean>())
             loggingBackend.additionalBarredModules.set(project.unread<Set<String>>())
             releaseMetadata.strictPins.set(project.unread<Map<String, String>>())
+            releaseMetadata.failOnCatalogSnapshots.set(project.unread<Boolean>())
             umbrellaJars.modules.set(project.unread<Set<String>>())
         }
 

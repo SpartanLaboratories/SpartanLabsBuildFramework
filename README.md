@@ -26,7 +26,7 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories { mavenCentral() }
     versionCatalogs {
-        create("spartan") { from("io.github.spartanlaboratories:build-catalog:1.0.1") }
+        create("spartan") { from("io.github.spartanlaboratories:build-catalog:1.1.0") }
     }
 }
 
@@ -312,8 +312,9 @@ annotation has leaves nothing out of the dump and fails no build.
 
 ## The publishing plugin
 
-`build-publishing` publishes a Kotlin/JVM library to Maven Central, signed, with its sources and its API reference:
-`io.github.spartanlaboratories.build.publishing`. It applies the base plugin, Dokka and
+`build-publishing` publishes a module to Maven Central, signed: `io.github.spartanlaboratories.build.publishing`. The
+module is a Kotlin/JVM library, a Gradle plugin written in Kotlin, or a Gradle version catalog; the first two go with
+their sources and their API reference. The plugin applies the base plugin, Dokka and
 `com.vanniktech.maven.publish.base`, in that order, and adds four blocks to `spartanBuild`. It brings no Kotlin plugin,
 so a library applies it beside the JVM library plugin, in either order:
 
@@ -330,24 +331,26 @@ spartanBuild {
 }
 ```
 
-These three values are required. Every other setting has a default or is optional:
+These three values are required, and a version catalog needs no footer. Every other setting has a default or is
+optional:
 
 | Setting | Default | What it says |
 |---|---|---|
-| `repository.url` | required | the library's repository on GitHub, `https://github.com/<owner>/<repository>` with nothing after it |
+| `repository.url` | required | the module's repository on GitHub, `https://github.com/<owner>/<repository>` with nothing after it |
 | `repository.sourceRef` | `HEAD`, GitHub's name for the default branch | the branch, tag or commit the API reference's source links lead to |
-| `pom.name` | the project's name | the library's name |
-| `pom.description` | required | what the library does, in a sentence |
-| `pom.inceptionYear` | none | the year the library was begun |
-| `pom.license.name`, `pom.license.url` | `Apache-2.0` and the address of its text | the licence; a library under another one sets both |
+| `pom.name` | the project's name | the module's name, and a plugin marker's where its declaration states none |
+| `pom.description` | required | what the module does, in a sentence, and a plugin marker's description where its declaration states none |
+| `pom.inceptionYear` | none | the year the module was begun |
+| `pom.license.name`, `pom.license.url` | `Apache-2.0` and the address of its text | the licence; a module under another one sets both |
 | `pom.developer.id`, `pom.developer.name`, `pom.developer.url` | `SpaSinghOut`, `Spartak Singh` and the GitHub page of the `id` | the developer; another `id` needs a `name` |
-| `pom.organization.name`, `pom.organization.url` | none | the organization behind the library |
-| `apiDocs.styleSheets` | the `.css` files in `docs/dokka/styles` at the root, if there are any | the style sheets of the API reference |
-| `apiDocs.assets` | the files in `docs/brand` at the root, if there are any | the files the style sheets refer to, such as the logo |
-| `apiDocs.footer` | required, unless Dokka's own `footerMessage` is set | the text at the foot of every page, which may hold HTML |
+| `pom.organization.name`, `pom.organization.url` | none | the organization behind the module |
+| `apiDocs.styleSheets` | the `.css` files directly in `docs/dokka/styles` at the root, if there are any | the style sheets of the API reference |
+| `apiDocs.assets` | the files directly in `docs/brand` at the root, if there are any | the files the style sheets refer to, such as the logo |
+| `apiDocs.footer` | required for a library and a Gradle plugin, unless Dokka's own `footerMessage` is set | the text at the foot of every page, which may hold HTML |
 | `checks.loggingBackend.enabled` | `true` | whether `check` runs the logging-backend check |
 | `checks.loggingBackend.additionalBarredModules` | none | the modules, as `group:module`, that the logging-backend check bars beside the framework's own |
-| `checks.releaseMetadata.strictPins` | none | each module, as `group:module`, that the library pins with `strictly`, to the version it pins; a value may be a provider |
+| `checks.releaseMetadata.strictPins` | none | each dependency, as `group:module`, that the module pins with `strictly`, to the version it pins; a value may be a provider; no effect on a version catalog |
+| `checks.releaseMetadata.failOnCatalogSnapshots` | `true` | for a version catalog, whether the release-metadata check fails a release with a `-SNAPSHOT` version in an entry; the release of a library or a Gradle plugin always fails on a snapshot dependency |
 | `checks.umbrellaJars.modules` | none | for an umbrella module, the folders under the settings directory of the modules its jars fold in |
 
 On `apiDocs.styleSheets` and `apiDocs.assets`, `from(…)` adds to the default, and `setFrom(…)` and `=` replace it. The
@@ -368,33 +371,124 @@ spartanBuild {
 
 A required value that is missing, or an address of another form, fails only the builds that need it, with a message that
 names the setting: the POM needs the address and the description, and the API reference needs the footer. `check` makes
-both; a build that compiles or runs the tests makes neither.
+both, in a version catalog the POM alone; a build that compiles or runs the tests makes neither.
 
-- **What is published** is the library's jar, its sources jar, its API reference as the javadoc jar, its POM and
-  Gradle's module metadata, under the project's name and Gradle's own `group` and `version`.
+- **What is published** of a library is its jar, its sources jar, its API reference as the javadoc jar, its POM and
+  Gradle's module metadata, under the project's name and Gradle's own `group` and `version`; the next two bullets say it
+  of the other two kinds.
   `./gradlew publishToMavenCentral` uploads them and does not release them, whatever Gradle property is set.
   `./gradlew publishAndReleaseToMavenCentral` also releases them, and waits until Central has validated them: for 15
   minutes at most, or for as many seconds as the Gradle property `SONATYPE_CLOSE_TIMEOUT_SECONDS` says. A build that
   fails there can still end in a release, so read the deployment's state on the
   [Central Portal](https://central.sonatype.com/publishing/deployments) before you upload again. One build uploads all
   its modules as one deployment, which a release of any module releases whole, so a build that releases another module
-  and uploads the library without its release fails before any task runs. With Gradle's isolated projects the plugin
+  and uploads the module without its release fails before any task runs. With Gradle's isolated projects the plugin
   cannot see another module's tasks, so there an upload without the release fails in any build of more than one project.
   An upload at a `-SNAPSHOT` version goes to Central's repository of snapshots and is not part of the deployment, as
   long as the version is set before the script's `afterEvaluate` actions run: the Maven publish plugin chooses the
   repository by the version then, and a version set later is uploaded with the deployment.
-- **The published-output checks** look at what the library publishes. Each fails with a message that names what it
+- **A Gradle plugin** written in Kotlin is published with the marker of each plugin the module declares, by which a
+  build finds the module from the plugin's id:
+
+  ```kotlin
+  plugins {
+      `java-gradle-plugin`
+      alias(spartan.plugins.build.jvm.library)
+      alias(spartan.plugins.build.publishing)
+  }
+
+  group = "io.github.spartanlaboratories"
+  version = "1.0.0"
+
+  gradlePlugin {
+      plugins {
+          create("sample") {
+              id = "io.github.spartanlaboratories.sample"
+              implementationClass = "com.example.SamplePlugin"
+              displayName = "Sample"
+              description = "What the plugin does, in a sentence."
+          }
+      }
+  }
+
+  spartanBuild {
+      // The Kotlin of the Gradle the plugin runs in: 2.4 in Gradle 9.7.
+      kotlinLanguageVersion = "2.4"
+      repository { url = "https://github.com/SpartanLaboratories/Sample" }
+      pom { description = "What the module does, in a sentence." }
+      apiDocs { footer = "&copy; 2026 Spartan Laboratories" }
+  }
+  ```
+
+  The publications are Gradle's own. `pluginMaven` has the files a library has, and each `<name>PluginMarkerMaven` is a
+  marker, a POM alone. The marker's group id is the plugin's id, so the id has to lie in a namespace that the account at
+  Maven Central owns.
+
+  A marker's POM takes its name from the declaration's `displayName` and its description from the declaration's
+  `description`, and each that is missing or blank from `pom.name` or `pom.description`. A value that a script sets on
+  every POM, as in `mavenPublishing { pom { } }`, reaches the markers too and wins over a declaration.
+
+  The plugin's class may be `internal`, since Gradle finds it by its name, and is then not in the API reference. A
+  public one needs KDoc on its `apply` too, or the reference fails.
+
+  `mavenPublishing { coordinates(…) }` gives `pluginMaven` its group id and its artifact id, and
+  `mavenPublishing { configure(GradlePlugin(…)) }` chooses its jars. The module has no publication beside Gradle's own:
+  another one fails the build.
+
+  A module with `kotlin-dsl` is a Gradle plugin module too. With plugins that are classes it is published as it is, with
+  this plugin and without the JVM library plugin. `kotlin-dsl` comes from the Gradle Plugin Portal, which
+  [the settings script](#the-settings) then names, and the module sets its Java floor as the module with the Kotlin
+  plugin alone does, below. A precompiled script plugin, a `.gradle.kts` file in the main sources, is refused by name.
+- **A version catalog** is published as its TOML file, its POM and Gradle's module metadata, through the publication
+  `maven`:
+
+  ```kotlin
+  plugins {
+      `version-catalog`
+      alias(spartan.plugins.build.publishing)
+  }
+
+  group = "io.github.spartanlaboratories"
+  version = "1.0.0"
+
+  catalog {
+      versionCatalog {
+          version("sample", project.version.toString())
+          library("sample-core", "io.github.spartanlaboratories", "sample-core").versionRef("sample")
+      }
+  }
+
+  spartanBuild {
+      repository { url = "https://github.com/SpartanLaboratories/Sample" }
+      pom { description = "What the catalog holds, in a sentence." }
+  }
+  ```
+
+  A catalog has no jar, so it needs no footer and has neither the API reference nor the checks of the jar. That holds
+  also where the module has Kotlin for tests of its own, whose classes are published nowhere. A root script with one API
+  reference over the modules leaves the catalog out of its list.
+
+  The release-metadata check fails a release whose catalog has an entry that asks for a `-SNAPSHOT` version. A catalog
+  that names a snapshot on purpose, or holds a line the check cannot read, turns that rule off:
+
+  ```kotlin
+  spartanBuild { checks { releaseMetadata { failOnCatalogSnapshots = false } } }
+  ```
+
+- **The published-output checks** look at what the module publishes. Each fails with a message that names what it
   found, and writes a line under `build/reports/` when it passes. A check whose inputs have not changed does not run
   again, and its result can come from Gradle's build cache:
-  - `verifyJavaFloor`: no class of the library's jar or of its runtime classpath is for a Java above `javaFloor`, and
+  - `verifyJavaFloor`: no class of the module's jar or of its runtime classpath is for a Java above `javaFloor`, and
     every library variant of its module metadata declares `javaFloor` as `org.gradle.jvm.version`. Classes under
     `META-INF/versions/` are held to `javaFloor` too, except those in the folder of a release above it, which only a
     runtime of that release or newer loads. A floor below 11 fails it.
   - `verifyNoLoggingBackend`: the runtime classpath holds no logging backend, which the check knows by the framework's
-    list of modules, by `additionalBarredModules` and by the files of slf4j's providers. A library leaves the choice of
-    a backend to the application, and puts the one of its tests in `testRuntimeOnly`.
+    list of modules, by `additionalBarredModules` and by the files of slf4j's providers. A published module leaves the
+    choice of a backend to the application, and puts the one of its tests in `testRuntimeOnly`.
   - `verifyReleasableMetadata`: the module metadata is at the version published, asks for no `-SNAPSHOT` version at a
-    release version, carries each pin of `strictPins` as `strictly`, and matches the release tag when there is one.
+    release version, carries each pin of `strictPins` as `strictly`, and matches the release tag when there is one. Of
+    a version catalog it asks for the version and the tag, and, while `failOnCatalogSnapshots` is true, that no entry of
+    the published file asks for a `-SNAPSHOT` version at a release version.
   - `verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar`, for a module that folds others into one artifact: its
     sources jar holds every Kotlin file of the modules of `umbrellaJars.modules`, and its javadoc jar the pages of
     each. A name in `umbrellaJars.modules` that is no folder under the settings directory fails both. The module's own
@@ -405,9 +499,12 @@ both; a build that compiles or runs the tests makes neither.
   metadata, and the javadoc jar while the umbrella checks run. Every publication, to Maven Central, to Maven Local or to
   a repository of the script, runs the release-metadata check first, and its failure stops the upload. A check that is
   off is not part of `check`; run by its name, it is skipped and builds nothing it would read.
+
+  A Gradle plugin module has the same checks as a library, on the module metadata of `pluginMaven`. In a version catalog
+  `check` runs the release-metadata check alone.
 - **The release tag** is the Gradle property `spartanBuild.releaseTag`, which a release passes, as in
   `./gradlew publishAndReleaseToMavenCentral -PspartanBuild.releaseTag=v1.0.0`. The release-metadata check accepts the
-  version, `v` and the version, or the library's artifactId, `-` and the version, such as `sample-1.0.0`. Any other tag, an
+  version, `v` and the version, or the module's artifactId, `-` and the version, such as `sample-1.0.0`. Any other tag, an
   empty one included, fails it, and without the property it compares no tag. The third form is for a build that runs
   one module's check alone, `./gradlew :sample:verifyReleasableMetadata -PspartanBuild.releaseTag=sample-1.0.0`: in a
   build of several modules each module compares the tag with its own name. A build with another tag reuses the
@@ -436,14 +533,16 @@ both; a build that compiles or runs the tests makes neither.
   version fails.
 - **The API reference** is Dokka's, from `./gradlew dokkaGeneratePublicationHtml`. A warning fails it, such as one for a
   public declaration without KDoc or for a link that leads nowhere. Dokka reads the sources at the Kotlin versions the
-  library compiles at, which the JVM library plugin takes from `spartanBuild`. Dokka reads Java's own classes from the
-  JDK that runs Gradle, not from the toolchain, and reports a type that JDK does not have as unresolved: a library that
+  module compiles at, which the JVM library plugin takes from `spartanBuild`. Dokka reads Java's own classes from the
+  JDK that runs Gradle, not from the toolchain, and reports a type that JDK does not have as unresolved: a module that
   uses the API of Java 21 needs Gradle on a JDK 21 or newer. Each declaration links to its source on GitHub, except in a
   module whose sources are outside the settings directory, which has no links. A link to a branch shows the branch as it
-  is when the reader follows it, where the line may have moved since the release.
+  is when the reader follows it, where the line may have moved since the release. In a version catalog the task is
+  skipped, unless the script sets `enabled = true` on Dokka's publication.
 - **What a script can still set.** A value that a script sets in Dokka's `dokka { }`, or on a POM in Gradle's
-  `publishing { }` or in `mavenPublishing { pom { } }`, wins over the setting. Only a licence or a developer added there
-  comes beside the one of the settings, not in its place. What the POM's settings do not cover goes in `customize`:
+  `publishing { }` or in `mavenPublishing { pom { } }`, wins over the setting. What a script adds there,
+  a licence, a developer, a style sheet, an asset or a source link, comes beside that of the settings, not in its place.
+  What the POM's settings do not cover goes in `customize`:
 
   ```kotlin
   spartanBuild {
@@ -451,12 +550,14 @@ both; a build that compiles or runs the tests makes neither.
   }
   ```
 
-- **The library's publication** is the plugin's, and its name is `maven`. A script that itself makes a publication of
-  that name fails, with a message that says what to call instead. A script states other coordinates with
-  `mavenPublishing { coordinates(…) }`, and chooses the jars with `mavenPublishing { configure(KotlinJvm(…)) }`, whose
-  types are in `com.vanniktech.maven.publish`. It leaves out `java { withJavadocJar() }`, because the API reference is
-  the javadoc jar: with both, `check` passes and publishing fails. A second publication needs an `artifactId` of its
-  own: with the library's coordinates the two overwrite each other, and Gradle only warns.
+- **The library's publication** is the plugin's, and its name is `maven`. A version catalog's has the same name, and a
+  Gradle plugin module's are Gradle's own, as [**A Gradle plugin**](#the-publishing-plugin) above says. A script that
+  itself makes a publication of that name fails; a library's message says what to call instead. A script states other
+  coordinates with `mavenPublishing { coordinates(…) }`, and chooses the jars with
+  `mavenPublishing { configure(KotlinJvm(…)) }`, whose types are in `com.vanniktech.maven.publish`. It leaves out
+  `java { withJavadocJar() }`, because the API reference is the javadoc jar: with both, `check` passes and publishing
+  fails. A second publication needs an `artifactId` of its own: with the library's coordinates the two overwrite each
+  other, and Gradle only warns.
 
   A script does not call `publishToMavenCentral()` or `signAllPublications()` in `mavenPublishing { }`: the plugin calls
   both, and a second call fails with "The value for this property is final and cannot be changed any further."
@@ -473,9 +574,12 @@ both; a build that compiles or runs the tests makes neither.
   modules, it names both plugins above, with `apply false`. Without those lines the build of the modules fails, because
   a plugin the root script names does not see the Kotlin plugin a module brings. The script, with the root's own API
   reference, is in [The root script of a library of several modules](#the-root-script-of-a-library-of-several-modules).
-- **What the plugin does not publish** is any module that is not a Kotlin/JVM library: a Kotlin Multiplatform module, a
-  Gradle plugin, a version catalog, a platform, and a module without the Kotlin JVM plugin. Each fails once its script
-  has run, with a message that says what the module is.
+- **What the plugin does not publish:** a Kotlin Multiplatform module, a platform, a Gradle plugin module without
+  Kotlin, one that declares no plugin, one with `com.gradle.plugin-publish`, with `automatedPublishing` set to `false`,
+  with a precompiled script plugin in a `.gradle.kts` file or with a publication beside Gradle's own, a module that is a
+  Gradle plugin and a version catalog at once, and, version catalogs aside, any other module without the Kotlin JVM
+  plugin. Each fails once its script has run, with a message that says what the module is and, where there is a way out,
+  what to do.
 - **One framework version.** As with the JVM library plugin, a `build-base` of another version fails the build when the
   plugin is applied.
 
@@ -584,7 +688,8 @@ and `nonfunctional` tests take the framework as a library does: before those two
 `build/test-repo`, and the tests read those files and build sample libraries that apply the plugins by alias from the
 published catalog; its gating tests read the module's own build files. The two sets check the plugin modules' jars, POMs
 and plugin markers and the catalog; a library that gets every convention, publishes a signed release and is resolved by
-a consumer; the root scripts a library can and cannot have; two framework versions in one build; a library's own
+a consumer; a Gradle plugin and a version catalog that are published, signed and taken by a consumer; a module with
+`kotlin-dsl`; the root scripts a library can and cannot have; two framework versions in one build; a library's own
 convention plugin; the configuration cache and isolated projects; and the library this README describes, with every
 Kotlin snippet it shows. A file repository proves the coordinates under the namespace, the markers' `pom` packaging, the
 catalog's files and every file's POM metadata and checksums. The signatures of the framework's own files and Maven

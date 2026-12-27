@@ -48,6 +48,7 @@ public abstract class com/spartanlabs/build/publishing/PomSettings {
 }
 
 public abstract class com/spartanlabs/build/publishing/ReleaseMetadataSettings {
+	public abstract fun getFailOnCatalogSnapshots ()Lorg/gradle/api/provider/Property;
 	public abstract fun getStrictPins ()Lorg/gradle/api/provider/MapProperty;
 }
 

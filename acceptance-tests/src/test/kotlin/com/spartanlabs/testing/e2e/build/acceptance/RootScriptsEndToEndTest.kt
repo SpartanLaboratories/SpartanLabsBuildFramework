@@ -34,10 +34,10 @@ import org.junit.jupiter.api.Test as JUnitTest
  * plugin beside Dokka; the JVM library plugin beside the base plugin or beside an older Kotlin plugin; or the Kotlin
  * plugin at the catalog's version alone. Dokka alone fails with the publishing plugin's own refusal; the publishing
  * plugin, the base plugin or the older Kotlin plugin alone fails the build, with neither of the framework's refusals;
- * and a module of a build without any Kotlin plugin fails with the refusal of a module that is not a Kotlin/JVM
- * library, with no error of a missing class. Each case is one build of the same workspace with another root script, and a
- * passing case runs its tasks again rather than taking them as up to date from the case before. A failing case's root
- * script records that it ran, so its plugins resolved and the failure is the modules'.
+ * and a module of a build without any Kotlin plugin fails with the refusal of a module of none of the kinds the plugin
+ * publishes, with no error of a missing class. Each case is one build of the same workspace with another root script,
+ * and a passing case runs its tasks again rather than taking them as up to date from the case before. A failing case's
+ * root script records that it ran, so its plugins resolved and the failure is the modules'.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class RootScriptsEndToEndTest {
@@ -67,6 +67,7 @@ class RootScriptsEndToEndTest {
         PASSING.forEach { (case, root) ->
             rootScript(root)
             results[case] = build.build(*TASKS, "--rerun-tasks")
+            // Read before case e, which renders an aggregate into the same folder.
             if (case == 'd') aggregateAfterD = AGGREGATE_PAGES.filter { Files.exists(workspace.resolve(it)) }
         }
         FAILING.forEach { (case, root) ->
@@ -113,7 +114,7 @@ class RootScriptsEndToEndTest {
     }
 
     // A failure in the modules, after the root script ran and so after its plugins resolved, that names neither of the
-    // framework's refusals, so a later message that names the cause changes the case's row.
+    // framework's refusals. Once the framework names the cause in a message of its own, the case expects that message.
     private fun assertFailedWithoutARefusal(case: Char) {
         val output = results.getValue(case).output
         assertTrue(rootRan.getValue(case), "case $case: the root script did not run\n$output")
@@ -237,12 +238,14 @@ layout.projectDirectory.file("$ROOT_RAN_FILE").asFile.apply { parentFile.mkdirs(
         //endregion
 
         const val DOKKA_REFUSAL =
-            "Dokka cannot see the module's Kotlin plugin, so the library's API reference would be empty. In the root " +
-                "build script, name the plugins of the build framework with `apply false` beside Dokka."
+            "Dokka cannot see the module's Kotlin plugin, so the module's API reference would be empty. In the root " +
+                "build script, name the plugin that brings Kotlin and the plugins of the build framework with " +
+                "`apply false` beside Dokka."
 
         const val KIND_REFUSAL =
-            "io.github.spartanlaboratories.build.publishing publishes a Kotlin/JVM library, and this module is not " +
-                "one: it does not apply org.jetbrains.kotlin.jvm."
+            "io.github.spartanlaboratories.build.publishing publishes a Kotlin/JVM library, a Gradle plugin " +
+                "written in Kotlin and a version catalog, and this module is none of them: it does not apply " +
+                "org.jetbrains.kotlin.jvm."
 
         //language=kotlin
         val MODULE_SCRIPT: String = """

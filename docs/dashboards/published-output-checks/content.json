@@ -5,13 +5,13 @@
   "header": {
     "trail": "[SpartanLabsBuildFramework](at:docs/dashboards) › published-output-checks",
     "name": "Published-output checks",
-    "function": "Fails a build whose published output breaks an organization rule: the Java floor, no logging backend, releasable metadata, and complete umbrella jars, each a scan of the files a consumer would receive.",
+    "function": "Fails a build whose published output breaks an organization rule: the Java floor, no logging backend, releasable metadata, a version catalog's entries among it, and complete umbrella jars, each a scan of the files a consumer would receive.",
     "chips": [
       {"from": "version"},
       {"id": "platform", "label": "platform", "value": "**Gradle tasks · Java 17**"},
       {"id": "module", "label": "module", "value": "**build-publishing**"},
       {"id": "registered-by", "label": "registered by", "value": "**the publishing plugin**"},
-      {"id": "release", "label": "release", "value": "**1.0.0 · 2026-12-24**"},
+      {"id": "release", "label": "release", "value": "**1.0.1 · 2026-12-27**"},
       {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
@@ -19,12 +19,12 @@
     ]
   },
   "figures": [
-    {"id": "source", "label": "Source", "value": "12 files", "note": "1,651 lines · in the publishing plugin's package"},
-    {"id": "types", "label": "Types", "value": "4 public", "note": "15 internal"},
+    {"id": "source", "label": "Source", "value": "15 files", "note": "2,008 lines · in the publishing plugin's package"},
+    {"id": "types", "label": "Types", "value": "4 public", "note": "21 internal"},
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "each check on its task's thread"},
-    {"id": "checks", "label": "Checks", "value": "5 tasks", "note": "2 always on check · 1 by default · 2 for an umbrella"},
-    {"id": "tests", "label": "Tests", "value": "25 classes", "note": "across 4 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "5", "note": "5 untyped"}
+    {"id": "checks", "label": "Checks", "value": "5 tasks", "note": "1 on every module · 1 on every jar · 1 by default · 2 for an umbrella"},
+    {"id": "tests", "label": "Tests", "value": "28 classes", "note": "across 4 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "7", "note": "7 untyped"}
   ],
   "sides": {"server": "the settings", "client": "the tasks", "wire": "the scans", "consumer": "a library's build", "external": "the module's published files"},
   "words": {"sends": "Hands on"},
@@ -36,11 +36,11 @@
       "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
       "alt": "Component map of published-output-checks",
       "map": {
-        "h": 540,
+        "h": 618,
         "lanes": [
           {"id": "what-build-script-sets", "text": "WHAT A BUILD SCRIPT SETS", "at": {"x": 40, "y": 34}, "align": "start"},
           {"id": "one-task-for-each-check", "text": "ONE TASK FOR EACH CHECK", "at": {"x": 40, "y": 204}, "align": "start"},
-          {"id": "one-scan-behind-each-task", "text": "ONE SCAN BEHIND EACH TASK · NO GRADLE TYPE", "at": {"x": 40, "y": 344}, "align": "start"}
+          {"id": "one-scan-behind-each-task", "text": "THE SCANS BEHIND THE TASKS · NO GRADLE TYPE", "at": {"x": 40, "y": 358}, "align": "start"}
         ],
         "notes": [],
         "nodes": [
@@ -53,9 +53,13 @@
             "w": 440,
             "h": 86,
             "t": "checks { … } · ChecksSettings",
-            "s": ["loggingBackend { enabled = true, additionalBarredModules }", "releaseMetadata { strictPins }", "umbrellaJars { modules }"],
+            "s": [
+              "loggingBackend { enabled = true, additionalBarredModules }",
+              "releaseMetadata { strictPins, failOnCatalogSnapshots = true }",
+              "umbrellaJars { modules }"
+            ],
             "d": {
-              "role": "The fourth block the publishing plugin adds to spartanBuild. The Java floor has no setting here: it is spartanBuild's own javaFloor.",
+              "role": "The fourth block the publishing plugin adds to spartanBuild. The Java floor has no setting here: it is spartanBuild's own javaFloor. failOnCatalogSnapshots reaches a version catalog alone, and strictPins every other module.",
               "vis": "public · abstract class, with LoggingBackendSettings, ReleaseMetadataSettings and UmbrellaJarsSettings",
               "files": ["ChecksSettings.kt"],
               "threads": ["configuration", "task-worker"]
@@ -70,11 +74,11 @@
             "w": 440,
             "h": 62,
             "t": "configureChecks",
-            "s": ["five tasks once the Kotlin JVM plugin is applied; joins them to check;", "the metadata check before every publication"],
+            "s": ["the metadata check in a module of any kind, before every publication;", "four checks of the jar once the Kotlin JVM plugin is applied"],
             "d": {
-              "role": "Registers the tasks and wires their inputs lazily, so a check that is off builds nothing. The two umbrella checks and the logging check join check by their settings.",
+              "role": "Registers the tasks and wires their inputs lazily, so a check that is off builds nothing, and joins them to check. The logging check and the two umbrella checks join it by their settings; in a version catalog, which has no jar, the four checks of the jar are off.",
               "vis": "internal · functions",
-              "files": ["Checks.kt"],
+              "files": ["Checks.kt", "MetadataCheck.kt"],
               "threads": ["configuration"]
             }
           },
@@ -86,11 +90,11 @@
             "y": 122,
             "w": 440,
             "h": 56,
-            "t": "PublishedOutputs",
-            "s": ["jar · runtime class path · sources · module metadata · version ·", "sources jar · javadoc jar, each looked up when asked for"],
+            "t": "PublishedMetadata · PublishedOutputs",
+            "s": ["any kind: module metadata · version — with a jar also: jar · runtime", "class path · sources · sources and javadoc jar, each looked up late"],
             "d": {
-              "role": "What a module publishes, behind an interface with one implementation, for a Kotlin/JVM module. It holds the module's containers and never the project, as the configuration cache requires.",
-              "vis": "internal · interface",
+              "role": "What a module publishes, behind two interfaces with one implementation each: the metadata of a module of any kind, and beside it the files of a module with a jar. They hold the module's containers and never the project, as the configuration cache requires.",
+              "vis": "internal · interfaces",
               "files": ["PublishedOutputs.kt"],
               "threads": ["configuration"]
             }
@@ -102,11 +106,11 @@
             "x": 40,
             "y": 216,
             "w": 215,
-            "h": 62,
+            "h": 76,
             "t": "verifyJavaFloor",
             "s": ["the jar, its metadata and the", "runtime class path, always"],
             "d": {
-              "role": "Fails when the library's published bytes, what its metadata declares or a dependency is above its Java floor.",
+              "role": "Fails when the module's published bytes, what its metadata declares or a dependency is above its Java floor.",
               "vis": "internal · cacheable task",
               "files": ["VerifyJavaFloor.kt"],
               "threads": ["task-worker"]
@@ -119,7 +123,7 @@
             "x": 275,
             "y": 216,
             "w": 215,
-            "h": 62,
+            "h": 76,
             "t": "verifyNoLoggingBackend",
             "s": ["the runtime class path,", "unless switched off"],
             "d": {
@@ -136,11 +140,11 @@
             "x": 510,
             "y": 216,
             "w": 215,
-            "h": 62,
+            "h": 76,
             "t": "verifyReleasableMetadata",
-            "s": ["the module metadata, always,", "and before every publication"],
+            "s": ["the module metadata, always, and", "a catalog's entries; before every", "publication"],
             "d": {
-              "role": "Reads the metadata as a consumer receives it. Its failure stops an upload.",
+              "role": "Reads the metadata as a consumer receives it and, in a version catalog, the versions of its entries. Its failure stops an upload, of a plugin's marker too.",
               "vis": "internal · cacheable task",
               "files": ["VerifyReleasableMetadata.kt"],
               "threads": ["task-worker"]
@@ -153,7 +157,7 @@
             "x": 745,
             "y": 216,
             "w": 215,
-            "h": 62,
+            "h": 76,
             "t": "verifyUmbrella…Jar",
             "s": ["the sources jar and the javadoc", "jar of an umbrella module"],
             "d": {
@@ -168,7 +172,7 @@
             "side": "wire",
             "vis": "int",
             "x": 40,
-            "y": 356,
+            "y": 370,
             "w": 215,
             "h": 62,
             "t": "JavaFloorScan",
@@ -185,7 +189,7 @@
             "side": "wire",
             "vis": "int",
             "x": 275,
-            "y": 356,
+            "y": 370,
             "w": 215,
             "h": 62,
             "t": "LoggingBackendScan",
@@ -202,7 +206,7 @@
             "side": "wire",
             "vis": "int",
             "x": 510,
-            "y": 356,
+            "y": 370,
             "w": 215,
             "h": 62,
             "t": "ReleasableMetadataScan",
@@ -215,11 +219,45 @@
             }
           },
           {
+            "id": "catScan",
+            "side": "wire",
+            "vis": "int",
+            "x": 510,
+            "y": 446,
+            "w": 215,
+            "h": 62,
+            "t": "ReleasableCatalogScan",
+            "s": ["at a release, each entry of a", "catalog that asks for a snapshot"],
+            "d": {
+              "role": "Judges every version of a published version catalog, those of its libraries and plugins among them. At a snapshot version it finds nothing.",
+              "vis": "internal · object",
+              "files": ["ReleasableCatalogScan.kt"],
+              "threads": ["task-worker"]
+            }
+          },
+          {
+            "id": "catReader",
+            "side": "wire",
+            "vis": "int",
+            "x": 745,
+            "y": 446,
+            "w": 215,
+            "h": 62,
+            "t": "CatalogReader",
+            "s": ["libs.versions.toml, line by line,", "in the forms Gradle writes"],
+            "d": {
+              "role": "Reads the file Gradle generates for the catalog. A line of a form it does not know is a failure and never skipped, so an entry is not missed.",
+              "vis": "internal · object",
+              "files": ["CatalogReader.kt"],
+              "threads": ["task-worker"]
+            }
+          },
+          {
             "id": "jarScan",
             "side": "wire",
             "vis": "int",
             "x": 745,
-            "y": 356,
+            "y": 370,
             "w": 215,
             "h": 62,
             "t": "UmbrellaJarScan",
@@ -236,7 +274,7 @@
             "side": "client",
             "vis": "int",
             "x": 40,
-            "y": 446,
+            "y": 536,
             "w": 920,
             "h": 50,
             "t": "Check results",
@@ -274,6 +312,8 @@
         "floorScan": "repo.chk.floorScan",
         "logScan": "repo.chk.logScan",
         "metaScan": "repo.chk.metaScan",
+        "catScan": "repo.chk.catScan",
+        "catReader": "repo.chk.catReader",
         "jarScan": "repo.chk.jarScan"
       }
     },
@@ -293,7 +333,7 @@
           "kind": "Gradle's configuration thread",
           "daemon": false,
           "created": "by Gradle, when the module is configured; not at all when the configuration cache is reused",
-          "runs": "the registration of the five tasks, their place on check and before the publish tasks.",
+          "runs": "the registration of the five tasks, their place on check and before the publish tasks. A version catalog without the Kotlin JVM plugin gets the release-metadata check alone.",
           "sends": ["the registered tasks, to Gradle"],
           "note": "The version is read when the task graph is ready, because a script may set it late.",
           "start": {"kind": "eager", "word": "eager"},
@@ -327,7 +367,7 @@
       "id": "datagrams",
       "label": "Decision path",
       "title": "Which checks run, and what one makes of a finding",
-      "lede": "Two variants: whether a check runs in a build, and how the release-metadata check judges a publication.",
+      "lede": "Three variants: whether a check runs, and how release metadata is judged in a module with a jar and in a version catalog.",
       "alt": "Decision path",
       "flows": [
         {
@@ -335,8 +375,9 @@
           "label": "does it run",
           "kicker": "DECISION PATH",
           "runsOn": "configuration",
-          "foot": "decided from the settings of the block checks",
+          "foot": "decided from the module's kind and the settings of the block checks",
           "controls": [
+            {"id": "mod", "label": "The module", "def": "jar", "options": [["jar", "has a jar"], ["cat", "is a version catalog"]]},
             {
               "id": "check",
               "label": "Check",
@@ -348,22 +389,25 @@
           ],
           "names": {"floor": "the Java-floor check", "meta": "the release-metadata check", "log": "the logging-backend check", "jar": "the umbrella checks"},
           "nodes": {
-            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a build of a", "library starts"]},
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a build of a", "module starts"]},
             "P": {"c": 1, "r": 0, "k": "d", "t": ["does it only", "publish?"]},
             "M": {"c": 2, "r": 1, "k": "d", "t": ["the release", "metadata check?"]},
             "NO": {"c": 3, "r": 2, "k": "t", "status": "neutral", "t": ["not part of", "this build"]},
-            "S": {"c": 2, "r": 0, "k": "d", "t": ["can a setting", "turn it off?"]},
-            "E": {"c": 3, "r": 0, "k": "d", "t": ["is it on?", ""]},
-            "OFF": {"c": 4, "r": 1, "k": "t", "status": "neutral", "t": ["not on check;", "skipped by name"]},
-            "RUN": {"c": 4, "r": 0, "k": "t", "status": "good", "t": ["runs, or comes", "from the cache"]},
-            "ALW": {"c": 3, "r": 1, "k": "t", "status": "good", "t": ["always runs", ""]}
+            "S": {"c": 3, "r": 0, "k": "d", "t": ["can a setting", "turn it off?"]},
+            "E": {"c": 4, "r": 0, "k": "d", "t": ["is it on?", ""]},
+            "OFF": {"c": 5, "r": 1, "k": "t", "status": "neutral", "t": ["not on check;", "skipped by name"]},
+            "RUN": {"c": 5, "r": 0, "k": "t", "status": "good", "t": ["runs, or comes", "from the cache"]},
+            "ALW": {"c": 4, "r": 1, "k": "t", "status": "good", "t": ["always runs", ""]},
+            "J": {"c": 2, "r": 0, "k": "d", "t": ["the metadata, or a", "jar it has?"]}
           },
           "edges": [
             ["IN", "P"],
-            ["P", "S", "no"],
+            ["P", "J", "no"],
             ["P", "M", "yes"],
             ["M", "ALW", "yes"],
             ["M", "NO", "no"],
+            ["J", "S", "yes"],
+            ["J", "OFF", "no"],
             ["S", "ALW", "no"],
             ["S", "E", "yes"],
             ["E", "RUN", "yes"],
@@ -371,10 +415,24 @@
           ],
           "paths": [
             {
-              "id": "floor-meta-check",
-              "when": {"check": ["floor", "meta"], "build": "check"},
-              "path": ["IN", "P", "S", "ALW"],
-              "outcome": "On check in every library, with no setting to turn it off.",
+              "id": "meta-check",
+              "when": {"check": "meta", "build": "check"},
+              "path": ["IN", "P", "J", "S", "ALW"],
+              "outcome": "On check in a module of every kind, with no setting to turn it off.",
+              "irrelevant": ["mod", "set"]
+            },
+            {
+              "id": "floor-check",
+              "when": {"check": "floor", "mod": "jar", "build": "check"},
+              "path": ["IN", "P", "J", "S", "ALW"],
+              "outcome": "On check in every library and every Gradle plugin module, with no setting to turn it off.",
+              "irrelevant": ["set"]
+            },
+            {
+              "id": "cat-check",
+              "when": {"check": ["floor", "log", "jar"], "mod": "cat", "build": "check"},
+              "path": ["IN", "P", "J", "OFF"],
+              "outcome": "A version catalog has no jar, so the four checks of one are off, also where Kotlin is applied for its tests.",
               "irrelevant": ["set"]
             },
             {
@@ -382,40 +440,40 @@
               "when": {"check": ["floor", "log", "jar"], "build": "publish"},
               "path": ["IN", "P", "M", "NO"],
               "outcome": "Only the release-metadata check stands before a publication; the others are on check.",
-              "irrelevant": ["set"]
+              "irrelevant": ["mod", "set"]
             },
             {
               "id": "meta-publish",
               "when": {"check": "meta", "build": "publish"},
               "path": ["IN", "P", "M", "ALW"],
               "outcome": "Every publication, to any repository, waits for this check, and its failure stops it.",
-              "irrelevant": ["set"]
+              "irrelevant": ["mod", "set"]
             },
             {
               "id": "log-on-check",
-              "when": {"check": "log", "set": "on", "build": "check"},
-              "path": ["IN", "P", "S", "E", "RUN"],
+              "when": {"check": "log", "set": "on", "build": "check", "mod": "jar"},
+              "path": ["IN", "P", "J", "S", "E", "RUN"],
               "outcome": "On by default.",
               "irrelevant": []
             },
             {
               "id": "log-changed-check",
-              "when": {"check": "log", "set": "changed", "build": "check"},
-              "path": ["IN", "P", "S", "E", "OFF"],
+              "when": {"check": "log", "set": "changed", "build": "check", "mod": "jar"},
+              "path": ["IN", "P", "J", "S", "E", "OFF"],
               "outcome": "With enabled = false the check is off.",
               "irrelevant": []
             },
             {
               "id": "jar-on-check",
-              "when": {"check": "jar", "set": "on", "build": "check"},
-              "path": ["IN", "P", "S", "E", "OFF"],
+              "when": {"check": "jar", "set": "on", "build": "check", "mod": "jar"},
+              "path": ["IN", "P", "J", "S", "E", "OFF"],
               "outcome": "Off by default: umbrellaJars.modules names no module.",
               "irrelevant": []
             },
             {
               "id": "jar-changed-check",
-              "when": {"check": "jar", "set": "changed", "build": "check"},
-              "path": ["IN", "P", "S", "E", "RUN"],
+              "when": {"check": "jar", "set": "changed", "build": "check", "mod": "jar"},
+              "path": ["IN", "P", "J", "S", "E", "RUN"],
               "outcome": "On, because umbrellaJars.modules names a module.",
               "irrelevant": []
             }
@@ -423,10 +481,10 @@
         },
         {
           "id": "meta",
-          "label": "release metadata",
+          "label": "release metadata, a jar",
           "kicker": "DECISION PATH",
           "runsOn": "task-worker",
-          "foot": "all findings are collected before the task fails; the path shows the first",
+          "foot": "for a library and a Gradle plugin; all findings are collected before the task fails; the path shows the first",
           "controls": [
             {"id": "ver", "label": "Published version", "def": "rel", "options": [["rel", "1.0.0"], ["snap", "1.0.0-SNAPSHOT"]]},
             {"id": "dep", "label": "A dependency asks for", "def": "rel", "options": [["rel", "releases only"], ["snap", "a snapshot"]]},
@@ -507,6 +565,80 @@
               "irrelevant": ["dep"]
             }
           ]
+        },
+        {
+          "id": "catalog",
+          "label": "release metadata, a catalog",
+          "kicker": "DECISION PATH",
+          "runsOn": "task-worker",
+          "foot": "all findings are collected before the task fails; the path shows the first",
+          "controls": [
+            {"id": "on", "label": "failOnCatalogSnapshots", "def": "on", "options": [["on", "true, the default"], ["off", "false"]]},
+            {"id": "form", "label": "The file's lines", "def": "known", "options": [["known", "all of a known form"], ["new", "one of another form"]]},
+            {"id": "ver", "label": "Published version", "def": "rel", "options": [["rel", "1.0.0"], ["snap", "1.0.0-SNAPSHOT"]]},
+            {"id": "entry", "label": "Its entries ask for", "def": "rel", "options": [["rel", "releases only"], ["snap", "a snapshot"]]}
+          ],
+          "names": {"rel": "a release, 1.0.0", "snap": "a snapshot, 1.0.0-SNAPSHOT"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["the catalog, as", "published"]},
+            "S": {"c": 1, "r": 0, "k": "d", "t": ["does the setting", "read its entries?"]},
+            "M": {"c": 2, "r": 1, "k": "t", "status": "good", "t": ["its version and the", "tag alone are checked"]},
+            "K": {"c": 2, "r": 0, "k": "d", "t": ["every line of a", "known form?"]},
+            "FK": {"c": 3, "r": 1, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["names the line and", "the setting"]},
+            "R": {"c": 3, "r": 0, "k": "d", "t": ["a release", "version?"]},
+            "E": {"c": 4, "r": 0, "k": "d", "t": ["an entry at a", "snapshot?"]},
+            "FE": {"c": 5, "r": 1, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["names each entry", "and the setting"]},
+            "OK": {"c": 5, "r": 0, "k": "t", "status": "good", "t": ["one report line,", "it may go"]},
+            "SN": {"c": 4, "r": 1, "k": "t", "status": "good", "t": ["one report line,", "no entry judged"]}
+          },
+          "edges": [
+            ["IN", "S"],
+            ["S", "M", "no"],
+            ["S", "K", "yes"],
+            ["K", "FK", "no"],
+            ["K", "R", "yes"],
+            ["R", "SN", "no"],
+            ["R", "E", "yes"],
+            ["E", "FE", "yes"],
+            ["E", "OK", "no"]
+          ],
+          "paths": [
+            {
+              "id": "off",
+              "when": {"on": "off"},
+              "path": ["IN", "S", "M"],
+              "outcome": "The file is not read; the version of the module metadata and the release tag are still checked.",
+              "irrelevant": ["form", "ver", "entry"]
+            },
+            {
+              "id": "on-new",
+              "when": {"on": "on", "form": "new"},
+              "path": ["IN", "S", "K", "FK"],
+              "outcome": "A line the check does not know fails it at any version, so no entry goes unread.",
+              "irrelevant": ["ver", "entry"]
+            },
+            {
+              "id": "on-known-snap",
+              "when": {"on": "on", "form": "known", "ver": "snap"},
+              "path": ["IN", "S", "K", "R", "SN"],
+              "outcome": "A snapshot of a catalog may name snapshots.",
+              "irrelevant": ["entry"]
+            },
+            {
+              "id": "on-known-rel-snap",
+              "when": {"on": "on", "form": "known", "ver": "rel", "entry": "snap"},
+              "path": ["IN", "S", "K", "R", "E", "FE"],
+              "outcome": "A released catalog would hand a snapshot to everyone who imports it: the check fails and names the entry.",
+              "irrelevant": []
+            },
+            {
+              "id": "on-known-rel-rel",
+              "when": {"on": "on", "form": "known", "ver": "rel", "entry": "rel"},
+              "path": ["IN", "S", "K", "R", "E", "OK"],
+              "outcome": "Fit to publish.",
+              "irrelevant": []
+            }
+          ]
         }
       ]
     },
@@ -532,7 +664,7 @@
             "from": "library-build",
             "to": "registration",
             "label": "Kotlin JVM applied",
-            "n": "The publishing plugin registers the checks once the module has a Kotlin/JVM library to publish."
+            "n": "The publishing plugin registers the four checks of the jar once the module has the Kotlin JVM plugin; the release-metadata check is there from the start."
           },
           {
             "id": "register-on-check",
@@ -615,14 +747,19 @@
               "id": "table",
               "kind": "table",
               "use": "facts",
-              "columns": [{"id": "task", "text": "Task"}, {"id": "on-check", "text": "On `check`"}, {"id": "before-publication", "text": "Before a publication"}],
+              "columns": [
+                {"id": "task", "text": "Task"},
+                {"id": "on-check", "text": "On `check`"},
+                {"id": "before-publication", "text": "Before a publication"},
+                {"id": "version-catalog", "text": "In a version catalog"}
+              ],
               "rows": [
-                {"id": "verifyjavafloor", "cells": ["`verifyJavaFloor`", "always", "no"]},
-                {"id": "verifyreleasablemetadata", "cells": ["`verifyReleasableMetadata`", "always", "always, to any repository"]},
-                {"id": "verifynologgingbackend", "cells": ["`verifyNoLoggingBackend`", "while `loggingBackend.enabled`, the default", "no"]},
+                {"id": "verifyjavafloor", "cells": ["`verifyJavaFloor`", "always", "no", "off"]},
+                {"id": "verifyreleasablemetadata", "cells": ["`verifyReleasableMetadata`", "always", "always, to any repository", "the same"]},
+                {"id": "verifynologgingbackend", "cells": ["`verifyNoLoggingBackend`", "while `loggingBackend.enabled`, the default", "no", "off"]},
                 {
                   "id": "verifyumbrellasourcesjar-verifyumbrellajavadocjar",
-                  "cells": ["`verifyUmbrellaSourcesJar`, `verifyUmbrellaJavadocJar`", "while `umbrellaJars.modules` names one", "no"]
+                  "cells": ["`verifyUmbrellaSourcesJar`, `verifyUmbrellaJavadocJar`", "while `umbrellaJars.modules` names one", "no", "off"]
                 }
               ]
             },
@@ -659,7 +796,7 @@
                   "id": "release-metadata",
                   "cells": [
                     "Release metadata",
-                    "another version than the published one; a snapshot asked for at a release; a pin not carried; a tag that names another version"
+                    "another version than the published one; a snapshot asked for at a release; a pin not carried; a tag that names another version. In a version catalog: no module metadata, an entry that asks for a snapshot at a release, and a line of an unknown form"
                   ]
                 },
                 {
@@ -685,7 +822,12 @@
               "kind": "note",
               "text": "**An unchanged module is not scanned again.** Each result can come from Gradle's build cache."
             },
-            {"id": "nothing-to-check-is-finding", "kind": "note", "text": "**Nothing to check is a finding**, so an empty input never reads as a pass."}
+            {"id": "nothing-to-check-is-finding", "kind": "note", "text": "**Nothing to check is a finding**, so an empty input never reads as a pass."},
+            {
+              "id": "catalog-line-not-skipped",
+              "kind": "note",
+              "text": "**No line of a catalog is skipped.** Where the check meets a form it does not know it fails, at any version, and names the setting that turns the rule off: `releaseMetadata.failOnCatalogSnapshots = false`."
+            }
           ]
         },
         {
@@ -725,7 +867,7 @@
             },
             {
               "id": "file-that-cannot-be-read",
-              "text": "A file that cannot be read is a `GradleException`; a floor that is missing or below 11 an `InvalidUserDataException`."
+              "text": "A file that cannot be read, a catalog with a line of an unknown form among them, is a `GradleException`; a floor that is missing or below 11 an `InvalidUserDataException`."
             },
             {"id": "scans-return-kotlin-result-never", "text": "The scans return `kotlin.Result` and never throw; the tasks turn a failure into the exception."},
             {"id": "nothing-is-retried", "text": "Nothing is retried."},
@@ -742,7 +884,20 @@
             {
               "id": "gap-sources-of-unmatched-name",
               "text": "{gap|Gap: for a module listed by a name such as `./core`, a change in its sources alone does not run the umbrella checks again; the last passing result stands.}"
-            }
+            },
+            {
+              "id": "gap-value-source-leaves-check",
+              "text": "{gap|Gap: where `loggingBackend.enabled` or `umbrellaJars.modules` comes from an environment variable, a system property or a value source, `check` leaves the check out; run by name it works.}"
+            },
+            {
+              "id": "gap-messages-say-library",
+              "text": "{gap|Gap: the messages of the Java-floor and the logging-backend check say \"library\" in a Gradle plugin module too.}"
+            },
+            {
+              "id": "gap-catalog-forms",
+              "text": "{gap|Gap: the catalog rule knows the lines Gradle 9.7.1 writes; another Gradle may write one it does not know, and the check then fails.}"
+            },
+            {"id": "gap-catalog-with-jars", "text": "{gap|Gap: a version catalog whose script chooses a library's jars gets no check of them.}"}
           ]
         }
       ]
@@ -761,7 +916,7 @@
             },
             {
               "id": "additionalbarredmodules-strictpins-add-to-what",
-              "text": "`additionalBarredModules` and `strictPins` add to what two of the checks look for."
+              "text": "`additionalBarredModules` and `strictPins` add to what two of the checks look for; `failOnCatalogSnapshots` takes one rule away, for a version catalog alone."
             },
             {
               "id": "readme-counts-settings-their-defaults",
@@ -775,16 +930,16 @@
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "25 classes",
+      "sub": "28 classes",
       "body": [
         {
           "id": "bars",
           "kind": "bars",
           "label": "Test classes per test set",
           "rows": [
-            {"id": "component", "name": "component", "count": 11, "text": "11"},
-            {"id": "integration", "name": "integration", "count": 7, "text": "7"},
-            {"id": "deterministic", "name": "deterministic", "count": 5, "text": "5"},
+            {"id": "component", "name": "component", "count": 12, "text": "12"},
+            {"id": "integration", "name": "integration", "count": 8, "text": "8"},
+            {"id": "deterministic", "name": "deterministic", "count": 6, "text": "6"},
             {"id": "gating", "name": "gating", "count": 2, "text": "2"}
           ]
         },
@@ -805,7 +960,7 @@
           "items": [
             {
               "id": "version-1-0-0-framework",
-              "text": "Version `1.0.1`, the framework's line, with the publishing plugin's module. The last release is `1.0.0`, of 2026-12-24."
+              "text": "Version `1.1.0`, the framework's line, with the publishing plugin's module. The last release is `1.0.1`, of 2026-12-27; it has no check of a version catalog and no `failOnCatalogSnapshots`."
             },
             {"id": "checked-on-check-settings-types", "text": "Checked on `check`: the settings types, in the module's API dump `api/build-publishing.api`."},
             {
@@ -926,7 +1081,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
               "chain": {
-                "landed": 5,
+                "landed": 6,
                 "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
@@ -934,9 +1089,9 @@
                   {"name": "This build's release guard", "state": "done"},
                   {"name": "The release process and the publishing plugin", "state": "done"},
                   {"name": "Umbrella check: a folder that does not exist", "state": "done"},
-                  {"name": "Java-floor check: versioned classes", "state": "current"},
+                  {"name": "Java-floor check: versioned classes", "state": "done"},
                   {"name": "The JVM library plugin under isolated projects", "state": "todo"},
-                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "todo"},
+                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "current"},
                   {"name": "The framework's modules on a release", "state": "todo"},
                   {"name": "KotlinBottools onto the framework", "state": "todo"},
                   {"name": "The Kotlin a library promises its consumers", "state": "todo"},
@@ -989,6 +1144,14 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "verifyJavaFloor skips versioned classes that the floor's own Java release loads",
                       "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-78",
+                      "issue": 78,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "A Gradle plugin module and a version catalog in the publishing plugin",
+                      "board": true,
                       "badges": [{"id": "open", "text": "open"}]
                     },
                     {
@@ -1002,9 +1165,9 @@
                   ]
                 },
                 {
-                  "id": "35-more-its-issues-touch",
+                  "id": "34-more-its-issues-touch",
                   "kind": "text",
-                  "text": "35 more of its issues touch other systems, or are other repositories'.",
+                  "text": "34 more of its issues touch other systems, or are other repositories'.",
                   "role": "more"
                 }
               ]
@@ -1016,7 +1179,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "3 open · 2026-12-27",
+      "sub": "5 open · 2026-12-27",
       "body": [
         {
           "id": "issues",
@@ -1043,6 +1206,22 @@
               "issue": 87,
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "verifyJavaFloor leaves an earlier passing report when javaFloor is missing or below 11",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-91",
+              "issue": 91,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "`check` leaves out the logging-backend and umbrella-jar checks when their setting comes from an environment variable, a system property or a value source",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-92",
+              "issue": 92,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "The publishing plugin's messages say \"library\" in a Gradle plugin module and in a version catalog",
               "board": true,
               "badges": [{"id": "open", "text": "open"}]
             }
@@ -1084,6 +1263,10 @@
               "text": "[#73](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/73) [verifyJavaFloor skips versioned classes that the floor's own Java release loads](board:73) — the issue board that made the Java-floor check hold the versioned classes the floor's own release loads; [as built](file:docs/plans/1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/final-implementation.md), [the known gaps it leaves](file:docs/plans/1-jvm-build-framework/9-published-output-checks/consequences.md#8-known-gaps)"
             },
             {
+              "id": "78-gradle-plugin-module-version",
+              "text": "[#78](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/78) [A Gradle plugin module and a version catalog in the publishing plugin](board:78) — the issue board that registered the release-metadata check in a module of any kind and gave it the rule for a version catalog's entries; [as built](file:docs/plans/78-plugin-and-catalog-modules/final-implementation.md), [its consequences and known gaps](file:docs/plans/78-plugin-and-catalog-modules/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -1103,7 +1286,8 @@
       "14": "at:docs/plans/1-jvm-build-framework/14-first-release",
       "63": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder",
       "65": "at:docs/plans/65-roadmap-after-1-0-0",
-      "73": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes"
+      "73": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes",
+      "78": "at:docs/plans/78-plugin-and-catalog-modules"
     }
   }
 }

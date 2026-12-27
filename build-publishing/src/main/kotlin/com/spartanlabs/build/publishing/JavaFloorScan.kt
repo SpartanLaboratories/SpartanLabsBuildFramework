@@ -12,7 +12,7 @@ import java.io.FileNotFoundException
 import java.util.zip.ZipFile
 //endregion
 
-/** The organization's Java floor (R-134): a library may have a higher one, and none has a lower one. */
+/** The organization's Java floor (R-134): a module may have a higher one, and none has a lower one. */
 private const val OLDEST_JAVA_FLOOR = 11
 
 /** The folder of a multi-release jar's versioned entries, each in a folder there named after its Java release. */

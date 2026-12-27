@@ -4,10 +4,10 @@ package com.spartanlabs.build.publishing
 import org.gradle.api.Project
 import org.gradle.api.artifacts.ArtifactCollection
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.file.FileCollection
 import org.gradle.api.file.RegularFile
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
-import org.gradle.api.publish.maven.tasks.AbstractPublishToMaven
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.language.base.plugins.LifecycleBasePlugin
 //endregion
@@ -34,108 +34,120 @@ internal const val VERIFY_UMBRELLA_JAVADOC_JAR = "verifyUmbrellaJavadocJar"
 
 //region registration
 /**
- * Registers the published-output checks of a Kotlin/JVM module once the Kotlin plugin is applied, before or after this
- * plugin. It reads no setting.
+ * Registers the published-output checks of a module: the release-metadata check in every module, and the four checks of
+ * the jar once the Kotlin plugin is applied, before or after this plugin. It reads no setting.
  *
  * @param settings the block `checks`.
  * @param floor the setting `spartanBuild.javaFloor`.
  */
 internal fun Project.configureChecks(settings: ChecksSettings, floor: Property<Int>) {
-    pluginManager.withPlugin(KOTLIN_JVM_PLUGIN) { registerChecks(settings, floor, kotlinJvmOutputs()) }
+    val kind = moduleKind()
+    val metadata = publishedMetadata(kind)
+    registerMetadataCheck(settings.releaseMetadata, kind, metadata)
+    pluginManager.withPlugin(KOTLIN_JVM_PLUGIN) {
+        registerJarChecks(settings, floor, kotlinJvmOutputs(metadata), kind.map { module -> module.publishesJar })
+    }
 }
 
 /**
- * Registers the five tasks of the published-output checks on a module's outputs, joins them to `check` and runs the
- * release-metadata check before every publication. The Java-floor and release-metadata checks always join `check`; the
- * logging-backend check joins it while `loggingBackend.enabled` is true, and the two umbrella-jar checks while
- * `umbrellaJars.modules` holds a module. A check that is off is skipped when it is run by name, and builds none of its
- * inputs. No setting is read here: each is read through a provider when the task graph is built.
+ * Registers the four checks of the published jar on a module's outputs and joins them to `check`. In a module that
+ * publishes a jar the Java-floor check always joins `check`; the logging-backend check joins it while
+ * `loggingBackend.enabled` is true, and the two umbrella-jar checks while `umbrellaJars.modules` holds a module. In a
+ * module that publishes none, all four are off. A check that is off is skipped when it is run by name, and builds none
+ * of its inputs. No setting is read here: each is read through a provider when the task graph is built.
  *
  * @param settings the block `checks`.
  * @param floor the setting `spartanBuild.javaFloor`.
  * @param outputs the module's published outputs.
+ * @param publishesJar whether the module's kind publishes a jar.
  */
-internal fun Project.registerChecks(settings: ChecksSettings, floor: Property<Int>, outputs: PublishedOutputs) {
-    val loggingOn = settings.loggingBackend.enabled
-    val umbrellaOn = settings.umbrellaJars.modules.map { it.isNotEmpty() }
-    val javaFloor = registerJavaFloor(floor, outputs)
-    val logging = registerNoLoggingBackend(settings.loggingBackend, loggingOn, outputs)
-    val metadata = registerReleasableMetadata(settings.releaseMetadata, outputs)
-    val sources = registerUmbrellaSourcesJar(settings.umbrellaJars, umbrellaOn, outputs)
-    val javadoc = registerUmbrellaJavadocJar(settings.umbrellaJars, umbrellaOn, outputs)
-    logger.info("spartanBuild: registered {} checks in {}", CHECKS, path)
+internal fun Project.registerJarChecks(
+    settings: ChecksSettings,
+    floor: Property<Int>,
+    outputs: PublishedOutputs,
+    publishesJar: Provider<Boolean>,
+) {
+    val loggingOn = publishesJar.zip(settings.loggingBackend.enabled) { jar, on -> jar && on }
+    val umbrellaOn = publishesJar.zip(settings.umbrellaJars.modules) { jar, modules -> jar && modules.isNotEmpty() }
+    val javaFloor = registerJavaFloor(floor, outputs, publishesJar)
+    val logging = registerNoLoggingBackend(settings.loggingBackend, loggingOn, outputs, publishesJar)
+    val sources = registerUmbrellaSourcesJar(settings.umbrellaJars, umbrellaOn, outputs, publishesJar)
+    val javadoc = registerUmbrellaJavadocJar(settings.umbrellaJars, umbrellaOn, outputs, publishesJar)
 
     tasks.named(LifecycleBasePlugin.CHECK_TASK_NAME) {
-        it.dependsOn(javaFloor, metadata, whenOn(loggingOn, logging), whenOn(umbrellaOn, sources, javadoc))
+        it.dependsOn(whenOn(publishesJar, javaFloor), whenOn(loggingOn, logging), whenOn(umbrellaOn, sources, javadoc))
     }
     logger.info(
-        "spartanBuild: {} and {} join check in {}; the logging and umbrella checks join by their settings",
-        VERIFY_JAVA_FLOOR,
-        VERIFY_RELEASABLE_METADATA,
+        "spartanBuild: registered {} checks of the published jar in {}; {} joins check, and the others join it by " +
+            "their settings",
+        CHECKS,
         path,
+        VERIFY_JAVA_FLOOR,
     )
-    tasks.withType(AbstractPublishToMaven::class.java).configureEach { it.dependsOn(metadata) }
-    logger.info("spartanBuild: {} runs before every publication in {}", VERIFY_RELEASABLE_METADATA, path)
 }
 //endregion
 
-//region the five tasks
-/** How many tasks [registerChecks] registers. */
-private const val CHECKS = 5
+//region the four checks of the jar
+/** How many checks of the published jar [registerJarChecks] registers. */
+private const val CHECKS = 4
 
-private fun Project.registerJavaFloor(floor: Property<Int>, outputs: PublishedOutputs): TaskProvider<VerifyJavaFloor> =
-    tasks.register(VERIFY_JAVA_FLOOR, VerifyJavaFloor::class.java) { task ->
+/** Why a check of the jar is skipped in a module of a kind that publishes none. */
+private const val PUBLISHES_A_JAR = "the module publishes a jar"
+
+private fun Project.registerJavaFloor(
+    floor: Property<Int>,
+    outputs: PublishedOutputs,
+    publishesJar: Provider<Boolean>,
+): TaskProvider<VerifyJavaFloor> {
+    val jars = filesWhen(publishesJar, outputs.jar)
+    val moduleMetadata = filesWhen(publishesJar, outputs.moduleMetadata)
+    val runtimeClasspath = filesWhen(publishesJar, outputs.runtimeArtifacts.artifactFiles)
+    val sources = filesWhen(publishesJar, outputs.sources)
+    return tasks.register(VERIFY_JAVA_FLOOR, VerifyJavaFloor::class.java) { task ->
         task.group = LifecycleBasePlugin.VERIFICATION_GROUP
         task.description = "Checks that the library's jar, its module metadata and its runtime classpath hold to " +
             "spartanBuild.javaFloor."
         task.javaFloor.set(floor)
-        task.jars.from(outputs.jar)
-        task.moduleMetadata.from(outputs.moduleMetadata)
-        task.runtimeClasspath.from(outputs.runtimeArtifacts.artifactFiles)
-        task.sources.from(outputs.sources)
+        task.jars.from(jars)
+        task.moduleMetadata.from(moduleMetadata)
+        task.runtimeClasspath.from(runtimeClasspath)
+        task.sources.from(sources)
         task.report.set(layout.buildDirectory.file("reports/java-floor/$VERIFY_JAVA_FLOOR.txt"))
+        task.onlyIf(PUBLISHES_A_JAR) { publishesJar.get() }
     }
+}
 
 private fun Project.registerNoLoggingBackend(
     settings: LoggingBackendSettings,
     on: Provider<Boolean>,
     outputs: PublishedOutputs,
+    publishesJar: Provider<Boolean>,
 ): TaskProvider<VerifyNoLoggingBackend> {
     // Made once, here: the values of a check that is off, so that it builds none of its inputs.
-    val noFiles = objects.fileCollection()
+    val files = filesWhen(on, outputs.runtimeArtifacts.artifactFiles)
     val noCoordinates = providers.provider { emptyMap<String, String>() }
     return tasks.register(VERIFY_NO_LOGGING_BACKEND, VerifyNoLoggingBackend::class.java) { task ->
         task.group = LifecycleBasePlugin.VERIFICATION_GROUP
         task.description = "Checks that the library's runtime classpath holds no logging backend."
-        task.files.from(on.map { if (it) outputs.runtimeArtifacts.artifactFiles else noFiles })
+        task.files.from(files)
+        // flatMap: it keeps the tasks that build the artifacts also where a value source gives the setting.
         task.coordinates.set(on.flatMap { if (it) coordinatesOf(outputs.runtimeArtifacts) else noCoordinates })
         task.additionalBarredModules.set(settings.additionalBarredModules)
         task.report.set(layout.buildDirectory.file("reports/logging-backend/$VERIFY_NO_LOGGING_BACKEND.txt"))
+        task.onlyIf(PUBLISHES_A_JAR) { publishesJar.get() }
         task.onlyIf("spartanBuild.checks.loggingBackend.enabled is true") { on.get() }
     }
 }
-
-private fun Project.registerReleasableMetadata(
-    settings: ReleaseMetadataSettings,
-    outputs: PublishedOutputs,
-): TaskProvider<VerifyReleasableMetadata> =
-    tasks.register(VERIFY_RELEASABLE_METADATA, VerifyReleasableMetadata::class.java) { task ->
-        task.group = LifecycleBasePlugin.VERIFICATION_GROUP
-        task.description = "Checks that the library's module metadata is fit to publish."
-        task.moduleMetadata.from(outputs.moduleMetadata)
-        task.publishedVersion.set(outputs.version)
-        task.strictPins.set(settings.strictPins)
-        task.releaseTag.set(providers.gradleProperty(RELEASE_TAG_PROPERTY))
-        task.report.set(layout.buildDirectory.file("reports/releasable-metadata/$VERIFY_RELEASABLE_METADATA.txt"))
-    }
 
 private fun Project.registerUmbrellaSourcesJar(
     settings: UmbrellaJarsSettings,
     on: Provider<Boolean>,
     outputs: PublishedOutputs,
+    publishesJar: Provider<Boolean>,
 ): TaskProvider<VerifyUmbrellaSourcesJar> =
     tasks.register(VERIFY_UMBRELLA_SOURCES_JAR, VerifyUmbrellaSourcesJar::class.java) { task ->
         task.description = "Checks that the umbrella's sources jar holds the sources of its modules."
+        task.onlyIf(PUBLISHES_A_JAR) { publishesJar.get() }
         umbrellaInputs(task, settings, on, outputs.sourcesJar)
     }
 
@@ -143,14 +155,16 @@ private fun Project.registerUmbrellaJavadocJar(
     settings: UmbrellaJarsSettings,
     on: Provider<Boolean>,
     outputs: PublishedOutputs,
+    publishesJar: Provider<Boolean>,
 ): TaskProvider<VerifyUmbrellaJavadocJar> =
     tasks.register(VERIFY_UMBRELLA_JAVADOC_JAR, VerifyUmbrellaJavadocJar::class.java) { task ->
         task.description = "Checks that the umbrella's javadoc jar holds the API reference of its modules."
+        task.onlyIf(PUBLISHES_A_JAR) { publishesJar.get() }
         umbrellaInputs(task, settings, on, outputs.javadocJar)
     }
 
-// The inputs both umbrella checks share. With no module, the archive is unset and there is no source tree, so a check
-// that is off builds no jar and runs no Dokka.
+// The inputs both umbrella checks share. While the check is off, the archive is unset and there is no source tree, so
+// it builds no jar and runs no Dokka.
 private fun Project.umbrellaInputs(
     task: VerifyUmbrellaJar,
     settings: UmbrellaJarsSettings,
@@ -166,12 +180,12 @@ private fun Project.umbrellaInputs(
     // One tree under the root, so each file's path names its module: a file that moves between modules changes the
     // input. Only the modules' source folders are walked.
     task.sourceFiles.from(
-        settings.modules.map { modules ->
-            if (modules.isEmpty()) {
-                emptyList()
-            } else {
+        on.zip(settings.modules) { active, modules ->
+            if (active) {
                 val patterns = modules.sorted().map { "$it/src/main/kotlin/**/*.kt" }
                 listOf(root.asFileTree.matching { it.include(patterns) })
+            } else {
+                emptyList()
             }
         },
     )
@@ -184,6 +198,15 @@ private fun Project.umbrellaInputs(
 // The tasks, or none while the check is off; read when the task graph is built.
 private fun whenOn(on: Provider<Boolean>, vararg tasks: TaskProvider<*>): Provider<List<TaskProvider<*>>> =
     on.map { if (it) tasks.toList() else emptyList() }
+
+// The files, or none while the check is off. `map` hands a file tree over whole, with the root its paths are relative
+// to. Where a value source gives the switch, `map` loses the tasks that build the files, and another input of the task
+// has to keep them.
+private fun Project.filesWhen(on: Provider<Boolean>, files: Any): Provider<FileCollection> {
+    val all = objects.fileCollection().from(files)
+    val none = objects.fileCollection()
+    return on.map { if (it) all else none }
+}
 
 // The coordinates of each artifact that is a module component, by the artifact's file name.
 private fun coordinatesOf(artifacts: ArtifactCollection): Provider<Map<String, String>> =

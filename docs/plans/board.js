@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-27T06:51:06Z",
+  "generated": "2026-12-27T22:04:12Z",
   "asOf": "2026-12-27",
   "tree": {
     "ref": "main",
-    "sha": "0526fb6"
+    "sha": "4ca4fac"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -308,7 +308,7 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 37,
           "state": "OPEN",
-          "build": "blocking",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -386,7 +386,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "6 of 37 units landed; #37 in progress; #78 up next.",
+      "detail": "6 of 37 units landed; #78, SpartanLaboratories/KotlinBottools#89 in progress; #68 up next.",
       "since": "2026-12-25T16:52:29Z",
       "updated": "2026-12-27T01:00:25Z",
       "qa": [],
@@ -410,14 +410,20 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 37,
-            "slug": "isolated-projects-limit",
+            "issue": 78,
+            "slug": "plugin-and-catalog-modules",
             "step": "document"
+          },
+          {
+            "issue": 89,
+            "repo": "SpartanLaboratories/KotlinBottools",
+            "slug": "move-kotlinbottools",
+            "step": "plan"
           }
         ],
         "next": {
-          "issue": 78,
-          "slug": "plugin-and-catalog-modules",
+          "issue": 68,
+          "slug": "kotlin-consumer-floor",
           "blockedBy": []
         },
         "units": [
@@ -462,13 +468,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 7,
             "issue": 37,
             "name": "The JVM library plugin under isolated projects",
-            "state": "current"
+            "state": "todo"
           },
           {
             "n": 8,
             "issue": 78,
             "name": "Plugin modules and catalogs in the publishing plugin",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 9,
@@ -481,7 +487,7 @@ window.dashboardLive&&window.dashboardLive("board",
             "issue": 89,
             "repo": "SpartanLaboratories/KotlinBottools",
             "name": "KotlinBottools onto the framework",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 11,
@@ -6184,17 +6190,17 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 65,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library/dashboard.html",
       "folder": "1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library/",
-      "branch": "fix/issue-37-isolated-projects-root-library",
+      "branch": null,
       "system": "jvm-library-plugin",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-27T06:25:43Z",
-      "updated": "2026-12-27T06:50:45Z",
+      "step": "landed",
+      "detail": "Landed in PR #89: the interim part of the issue. The issue stays open, and its rest waits for #19.",
+      "since": "2026-12-27T07:22:44Z",
+      "updated": "2026-12-27T07:22:44Z",
       "qa": [
         {
           "pass": 1,
@@ -6244,15 +6250,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": 7,
-      "landed": null,
+      "landed": {
+        "pr": 89,
+        "merge": "e2f198c1e4cb5940e23ef3bd3553536debf6b497",
+        "version": null,
+        "date": "2026-12-27"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "JVM library plugin",
       "run": {
         "visits": [
@@ -6336,9 +6347,36 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-27T06:24:19Z",
             "to": "2026-12-27T06:25:43Z",
             "ms": 84000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-27T06:25:43Z",
+            "to": "2026-12-27T06:55:30Z",
+            "ms": 1787000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-27T06:55:30Z",
+            "to": "2026-12-27T06:56:14Z",
+            "ms": 44000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-27T06:56:14Z",
+            "to": "2026-12-27T07:06:05Z",
+            "ms": 591000
           }
         ],
-        "activeMs": 3277000,
+        "activeMs": 5699000,
         "untimed": 1,
         "rows": 6,
         "asBuilt": {
@@ -6378,7 +6416,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-27T05:20:49Z",
-        "merged": null
+        "merged": "2026-12-27T07:06:05Z"
       },
       "group": "other",
       "order": 27
@@ -7894,23 +7932,187 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "78-plugin-and-catalog-modules/dashboard.html",
+      "folder": "78-plugin-and-catalog-modules/",
+      "branch": "feat/issue-78-plugin-and-catalog-modules",
       "system": "publishing-plugin",
-      "step": null,
-      "detail": "",
-      "qa": [],
-      "status": "not-started",
-      "tracker": {
-        "branch": null,
-        "pr": null
-      },
-      "active": false,
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-27T20:34:00Z",
+      "updated": "2026-12-27T22:03:33Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-27",
+          "at": "2026-12-27T20:12:30Z",
+          "findings": {
+            "test": 4,
+            "code": 0
+          },
+          "severity": {
+            "minor": 3,
+            "other": 1
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "note": "Changes requested on 4 findings, all on the tests, 3 of them minor; none on the code. They touch two Rows: the release-metadata check of each kind, and the tests of the two kinds. Three small tests are missing. The fourth finding is not minor: the patterns with which the catalog reader matches a list can overflow the stack on a list of about two thousand entries. The run reports that 746 tests ran in all, with none failed and none skipped. The fixes are made, then comes Quality Review 2."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-27",
+          "at": "2026-12-27T20:24:30Z",
+          "findings": {
+            "test": 1,
+            "code": 0
+          },
+          "severity": {
+            "minor": 1
+          },
+          "route": "on-the-spot",
+          "note": "Changes requested on 1 finding, minor and on the tests; none on the code. The four findings of Quality Review 1 are closed. One small test is missing: that a Gradle plugin module with a `.gradle.kts` file in its main sources, but without `kotlin-dsl`, is accepted. It touches one Row: the kinds of module the plugin takes. The run reports that 763 tests ran in all, with none failed and none skipped. The test is written on the spot, with no further review.",
+          "report": "build/reports/tests/index.html",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Publishing plugin",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-27T07:26:13Z",
+            "to": "2026-12-27T07:29:43Z",
+            "ms": 210000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-27T14:47:07Z",
+            "to": "2026-12-27T15:08:03Z",
+            "ms": 1256000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-27T15:08:03Z",
+            "to": "2026-12-27T17:57:37Z",
+            "ms": 10174000
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-27T17:57:37Z",
+            "to": "2026-12-27T18:59:52Z",
+            "ms": 3735000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-27T18:59:52Z",
+            "to": "2026-12-27T19:02:52Z",
+            "ms": 180000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-27T19:02:52Z",
+            "to": "2026-12-27T20:00:28Z",
+            "ms": 3456000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-27T20:00:28Z",
+            "to": "2026-12-27T20:12:30Z",
+            "ms": 722000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-27T20:12:30Z",
+            "to": "2026-12-27T20:16:30Z",
+            "ms": 240000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-27T20:16:30Z",
+            "to": "2026-12-27T20:24:30Z",
+            "ms": 480000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-27T20:24:30Z",
+            "to": "2026-12-27T20:34:00Z",
+            "ms": 570000
+          }
+        ],
+        "activeMs": 21023000,
+        "untimed": 1,
+        "rows": 12,
+        "asBuilt": {
+          "as-planned": 8,
+          "amended": 3,
+          "pending": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-27T20:12:30Z",
+            "findings": {
+              "test": 4,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-27T20:24:30Z",
+            "findings": {
+              "test": 1,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-27T07:26:13Z",
+        "merged": null
+      },
       "group": "other",
       "order": 41
     },
@@ -8286,6 +8488,27 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "unscheduled": [
+    {
+      "issue": 92,
+      "title": "The publishing plugin's messages say \"library\" in a Gradle plugin module and in a version catalog",
+      "labels": [],
+      "created": "2026-12-27",
+      "system": "publishing-plugin"
+    },
+    {
+      "issue": 91,
+      "title": "`check` leaves out the logging-backend and umbrella-jar checks when their setting comes from an environment variable, a system property or a value source",
+      "labels": [],
+      "created": "2026-12-27",
+      "system": "published-output-checks"
+    },
+    {
+      "issue": 90,
+      "title": "detekt's type-resolving analysis does not know a module's compiler plugins",
+      "labels": [],
+      "created": "2026-12-27",
+      "system": "base-plugin"
+    },
     {
       "issue": 87,
       "title": "verifyJavaFloor leaves an earlier passing report when javaFloor is missing or below 11",

@@ -38,17 +38,21 @@ internal fun verificationFailure(heading: String, findings: List<String>, hint: 
  *
  * @param path the task's path, which the failure names.
  * @param file the file the scan read.
+ * @param hint a last line that says what to do about a file the scan cannot read; none by default.
  * @return the value.
  * @throws GradleException naming the task and the file, with the scan's exception as its cause, when the scan failed.
  */
-internal fun <T> Result<T>.orUnreadable(path: String, file: File): T =
-    getOrElse { throw GradleException("$path: cannot read $file: ${it.message}", it) }
+internal fun <T> Result<T>.orUnreadable(path: String, file: File, hint: String? = null): T =
+    getOrElse { failure ->
+        val lastLine = hint?.let { "\n$it" }.orEmpty()
+        throw GradleException("$path: cannot read $file: ${failure.message}$lastLine", failure)
+    }
 
 /**
  * Writes a check's report, the line that says what it checked, and makes its folder.
  *
  * @param report the report's file.
- * @param line the line.
+ * @param line what the check checked, without a line break.
  * @throws java.io.IOException when the file cannot be written.
  */
 internal fun writeReport(report: File, line: String) {

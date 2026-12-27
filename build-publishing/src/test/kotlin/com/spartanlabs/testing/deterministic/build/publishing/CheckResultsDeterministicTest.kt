@@ -3,8 +3,13 @@ package com.spartanlabs.testing.deterministic.build.publishing
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.build.publishing.counted
+import com.spartanlabs.build.publishing.orUnreadable
 import com.spartanlabs.build.publishing.reportName
 import com.spartanlabs.build.publishing.verificationFailure
+//endregion
+
+//region 2. Intended Function
+import org.gradle.api.GradleException
 //endregion
 
 //region 3. Utility / Catch-all
@@ -15,13 +20,16 @@ import java.io.File
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertSame
 import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Deterministic tests - the text of a check's failure, which lists at most twenty findings and counts the rest, and the
- * count of a noun in a report's line, and the name a report goes by in the log, which holds no path of the machine.
+ * Deterministic tests - the text of a check's failure, which lists at most twenty findings and counts the rest, the
+ * text about a file that a scan cannot read, the count of a noun in a report's line, and the name a report goes by in
+ * the log, which holds no path of the machine.
  */
 class CheckResultsDeterministicTest {
 
@@ -51,6 +59,21 @@ class CheckResultsDeterministicTest {
             "heading:" + listed(20) + "\n  ... and 20 more",
             verificationFailure("heading:", findings(40)).message,
         )
+    }
+
+    @JUnitTest
+    fun `a file a scan cannot read fails with the task, the file and the cause, and a hint on a line of its own`() {
+        val file = File("libs.versions.toml")
+        val cause = IllegalArgumentException("line 3: unknown form: x")
+        val scan = Result.failure<Int>(cause)
+
+        val plain = assertFailsWith<GradleException> { scan.orUnreadable(":verify", file) }
+        val hinted = assertFailsWith<GradleException> { scan.orUnreadable(":verify", file, "fix it.") }
+
+        assertEquals(":verify: cannot read libs.versions.toml: line 3: unknown form: x", plain.message)
+        assertEquals("${plain.message}\nfix it.", hinted.message)
+        assertSame(cause, hinted.cause)
+        assertEquals(1, Result.success(1).orUnreadable(":verify", file, "fix it."))
     }
 
     @JUnitTest

@@ -95,6 +95,7 @@ class AppliedPluginsComponentTest {
             loggingBackend.enabled.set(project.provider<Boolean> { error("a setting was read") })
             loggingBackend.additionalBarredModules.set(project.provider<Set<String>> { error("a setting was read") })
             releaseMetadata.strictPins.set(project.provider<Map<String, String>> { error("a setting was read") })
+            releaseMetadata.failOnCatalogSnapshots.set(project.provider<Boolean> { error("a setting was read") })
             umbrellaJars.modules.set(project.provider<Set<String>> { error("a setting was read") })
         }
 

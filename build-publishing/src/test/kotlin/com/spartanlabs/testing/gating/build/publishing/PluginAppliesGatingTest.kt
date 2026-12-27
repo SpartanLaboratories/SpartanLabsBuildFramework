@@ -4,11 +4,15 @@ package com.spartanlabs.testing.gating.build.publishing
 // 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.publishing.dependenciesOf
 import com.spartanlabs.testing.support.publishing.evaluated
+import com.spartanlabs.testing.support.publishing.generatedPom
+import com.spartanlabs.testing.support.publishing.inMemoryCatalog
 import com.spartanlabs.testing.support.publishing.inMemoryLibrary
+import com.spartanlabs.testing.support.publishing.inMemoryPluginModule
 import com.spartanlabs.testing.support.publishing.spartanBuild
 //endregion
 
 //region 2. Intended Function
+import org.gradle.api.Project
 import org.gradle.api.plugins.ExtensionAware
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
@@ -30,10 +34,12 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Gating tests - one in-memory Kotlin/JVM library with the plugin, and no nested build: it evaluates, and it has one
- * mark of each part of the plugin, its four blocks, the publication with the POM's description, Dokka's link to the
- * source, and the API reference and the floor, release-metadata and logging-backend checks among the tasks of
- * `check`; and the five tasks of the published-output checks, by their names.
+ * Gating tests - one in-memory module of each kind with the plugin, and no nested build. A Kotlin/JVM library
+ * evaluates, and it has one mark of each part of the plugin, its four blocks, the publication with the POM's
+ * description, Dokka's link to the source, and the API reference and the floor, release-metadata and logging-backend
+ * checks among the tasks of `check`; and the five tasks of the published-output checks, by their names. A Gradle plugin
+ * module and a version catalog evaluate, each with its publications and its checks, and the module's marker has the
+ * settings' description.
  */
 class PluginAppliesGatingTest {
 
@@ -69,4 +75,27 @@ class PluginAppliesGatingTest {
             "verifyUmbrellaJavadocJar",
         ).forEach { assertTrue(it in tasks, it) }
     }
+
+    @JUnitTest
+    fun `a Gradle plugin module with the plugin evaluates, with its own publication, a marker and its checks`() {
+        val project = inMemoryPluginModule(directory).evaluated()
+
+        assertEquals(setOf("pluginMaven", "greetingPluginMarkerMaven"), project.publicationNames())
+        assertEquals("A sample.", project.generatedPom("greetingPluginMarkerMaven").text("description"))
+        val check = project.dependenciesOf("check")
+        listOf("dokkaGeneratePublicationHtml", "verifyJavaFloor", "verifyReleasableMetadata", "verifyNoLoggingBackend")
+            .forEach { assertTrue(it in check, it) }
+    }
+
+    @JUnitTest
+    fun `a version catalog with the plugin evaluates, with its publication and its check`() {
+        val project = inMemoryCatalog(directory).evaluated()
+
+        assertEquals(setOf("maven"), project.publicationNames())
+        assertTrue("verifyReleasableMetadata" in project.dependenciesOf("check"))
+        assertEquals(listOf("verifyReleasableMetadata"), project.tasks.names.filter { it.startsWith("verify") })
+    }
+
+    private fun Project.publicationNames(): Set<String> =
+        extensions.getByType(PublishingExtension::class.java).publications.names.toSet()
 }

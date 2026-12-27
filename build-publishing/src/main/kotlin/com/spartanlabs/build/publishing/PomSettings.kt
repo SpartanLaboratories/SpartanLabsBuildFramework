@@ -16,7 +16,8 @@ import org.gradle.api.tasks.Nested
 //endregion
 
 /**
- * The settings of the POM a library is published with. They apply to every Maven publication of the module.
+ * The settings of the POM a module is published with. They apply to every Maven publication of the module, the markers
+ * of its Gradle plugins included.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.
@@ -28,21 +29,24 @@ public abstract class PomSettings @Inject internal constructor(
     private val publications: NamedDomainObjectCollection<MavenPublication>,
 ) {
     //region the values
-    /** The library's name. Default: the name of the Gradle project. */
+    /**
+     * The module's name. Default: the name of the Gradle project. A plugin marker takes it where the plugin's
+     * declaration gives no `displayName`.
+     */
     public abstract val name: Property<String>
 
     /**
-     * What the library does, in a sentence. Required: without it the POM is not generated, and the failure names this
-     * setting.
+     * What the module does, in a sentence. Required: without it the POM is not generated, and the failure names this
+     * setting. A plugin marker takes it where the plugin's declaration gives no `description`.
      */
     public abstract val description: Property<String>
 
-    /** The year the library was begun, for example `"2026"`. No default: unset, the POM states none. */
+    /** The year the module was begun, for example `"2026"`. No default: unset, the POM states none. */
     public abstract val inceptionYear: Property<String>
     //endregion
 
     //region the blocks
-    /** The licence the library is published under. */
+    /** The licence the module is published under. */
     @get:Nested
     public abstract val license: LicenseSettings
 
@@ -55,7 +59,7 @@ public abstract class PomSettings @Inject internal constructor(
         action.execute(license)
     }
 
-    /** The library's developer. */
+    /** The module's developer. */
     @get:Nested
     public abstract val developer: DeveloperSettings
 
@@ -68,7 +72,7 @@ public abstract class PomSettings @Inject internal constructor(
         action.execute(developer)
     }
 
-    /** The organization behind the library. */
+    /** The organization behind the module. */
     @get:Nested
     public abstract val organization: OrganizationSettings
 
@@ -87,7 +91,8 @@ public abstract class PomSettings @Inject internal constructor(
      * Configures what the other settings do not cover, such as the issue tracker or a second developer, on Gradle's own
      * model of the POM.
      *
-     * A value set here wins over the setting's. A licence or a developer added here comes beside the one of [license]
+     * A value set here wins over the setting's. It reaches the markers of the module's Gradle plugins too, and wins
+     * there over a plugin's declaration. A licence or a developer added here comes beside the one of [license]
      * or [developer], not in its place. In a script none of these settings is in reach inside the block: `license { }`
      * there does not compile, and Gradle's `licenses { license { } }` adds a licence.
      *
@@ -101,7 +106,7 @@ public abstract class PomSettings @Inject internal constructor(
 
 //region the blocks inside pom
 /**
- * The licence a library is published under. A library with another licence sets both values.
+ * The licence a module is published under. A module with another licence sets both values.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.
@@ -123,7 +128,7 @@ public abstract class LicenseSettings internal constructor() {
 }
 
 /**
- * The developer a library names.
+ * The developer a module names.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.
@@ -148,7 +153,7 @@ public abstract class DeveloperSettings internal constructor() {
 }
 
 /**
- * The organization behind a library. It has no default: while neither value is set, the POM names no organization.
+ * The organization behind a module. It has no default: while neither value is set, the POM names no organization.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.

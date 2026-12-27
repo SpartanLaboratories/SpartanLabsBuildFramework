@@ -51,9 +51,9 @@ internal object LoggingBackendScan {
     )
 
     /**
-     * The modules the check bars: the framework's list and a library's additions.
+     * The modules the check bars: the framework's list and the script's additions.
      *
-     * @param additions the modules a library bars beside the framework's list, each as `group:module`.
+     * @param additions the modules the script bars beside the framework's list, each as `group:module`.
      * @return a new read-only set holding [DEFAULT_BARRED_MODULES] and [additions].
      */
     fun barredModules(additions: Set<String>): Set<String> = DEFAULT_BARRED_MODULES + additions
@@ -65,8 +65,8 @@ internal object LoggingBackendScan {
      * read.
      *
      * @param root a jar, or a folder of class files.
-     * @return the entries found, sorted, each as [root] names it; none when there is none; or a failure when [root]
-     *   does not exist or cannot be read as a zip file.
+     * @return the entries found, sorted, each as its path inside [root] with `/` between its parts; none when there is
+     *   none; or a failure when [root] does not exist or cannot be read as a zip file.
      */
     fun providerEntries(root: File): Result<List<String>> = runCatching {
         val names = when {
@@ -81,7 +81,7 @@ internal object LoggingBackendScan {
     }
 
     /**
-     * Whether a module is barred, by its group and its name alone.
+     * Finds the barred module that a module is, by its group and its name alone.
      *
      * @param coordinates the module as `group:module:version`, whose version is not read; `null` for a file of no
      *   module.

@@ -566,6 +566,9 @@ target.
   multiplatform module with F1, so what the plugin does on one is not frozen before a plugin that needs it has shown what
   it needs.
 
+  > **Corrected 2026-12-27 (#78 as built):** from `1.1.0` the plugin also publishes a Gradle plugin module written in
+  > Kotlin and a version catalog, each in its own form ([the plan](../78-plugin-and-catalog-modules/plan.md)).
+
 ### 6.6 The published-output checks (`build-publishing`)
 
 **Responsibility:** fail a build whose published output breaks an organization rule.

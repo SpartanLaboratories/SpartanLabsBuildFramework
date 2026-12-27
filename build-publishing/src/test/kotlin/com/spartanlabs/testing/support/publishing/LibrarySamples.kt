@@ -12,7 +12,7 @@ import java.nio.file.Files
 //endregion
 
 /**
- * What the sample libraries of the integration tests are made of. No sample names a plugin's version. The object also
+ * What the sample modules of the integration tests are made of. No sample names a plugin's version. The object also
  * reads the records of created tasks that a workspace's builds leave: see [createdTasks].
  */
 internal object LibrarySamples {
@@ -27,18 +27,19 @@ internal object LibrarySamples {
         |""".trimMargin()
 
     /**
-     * The body of a library's build script that publishes to a repository named `local`, the directory
-     * `build/repository` of the whole build: its group, `com.example`, its version, [SETTINGS] and the repository.
+     * The body of a module's build script that publishes to a repository named `local`, the directory
+     * `build/repository` of the whole build: its group, `com.example`, its version, its settings and the repository.
      *
-     * @param version the library's version.
+     * @param version the module's version.
+     * @param settings the module's settings; [SETTINGS] by default.
      * @return the script's text after its `plugins` block.
      */
     //language=kotlin
-    fun published(version: String): String = """
+    fun published(version: String, settings: String = SETTINGS): String = """
         |group = "com.example"
         |version = "$version"
         |
-        |$SETTINGS
+        |$settings
         |publishing {
         |    repositories { maven { name = "local"; url = uri(layout.settingsDirectory.dir("build/repository")) } }
         |}
@@ -82,7 +83,7 @@ internal object LibrarySamples {
      * @return the paths of the tasks that Gradle created in them, such as `:a:prepareMavenCentralPublishing`; none
      *   where no task of [CREATED]'s was created.
      * @throws java.io.IOException when the directory of the records cannot be listed or a record cannot be read.
-     * @throws java.io.UncheckedIOException when listing the records or reading one fails while they are enumerated.
+     * @throws java.io.UncheckedIOException when listing the records fails while they are enumerated.
      */
     fun createdTasks(workspace: ProjectWorkspace): Set<String> {
         val records = workspace.resolve(RECORDS)
@@ -116,6 +117,91 @@ internal object LibrarySamples {
             |$body
             |""".trimMargin()
     }
+
+    /**
+     * A Gradle plugin module's build script. It declares no plugin: [body] does.
+     *
+     * @param body what follows the `plugins` block, with the block `gradlePlugin`.
+     * @param plugins the ids of the `plugins` block, in order; Gradle's own for plugin development, the JVM library
+     *   plugin and the publishing plugin by default.
+     * @return the script's text.
+     */
+    fun pluginScript(
+        body: String,
+        plugins: List<String> = listOf("java-gradle-plugin", PluginIds.JVM_LIBRARY, PluginIds.PUBLISHING),
+    ): String = script(body, plugins)
+
+    /**
+     * A build script's declarations of two Gradle plugins, `both`, with a name and a description of its own, and
+     * `described`, with a description alone. [withPluginClass] adds the class both name.
+     *
+     * @param prefix the start of the two ids, `<prefix>.both` and `<prefix>.described`.
+     * @return the block `gradlePlugin`.
+     */
+    //language=kotlin
+    fun twoPlugins(prefix: String): String = """
+        |gradlePlugin {
+        |    plugins {
+        |        create("both") {
+        |            id = "$prefix.both"
+        |            implementationClass = "sample.SamplePlugin"
+        |            displayName = "Both"
+        |            description = "Has both."
+        |        }
+        |        create("described") {
+        |            id = "$prefix.described"
+        |            implementationClass = "sample.SamplePlugin"
+        |            description = "Has a description."
+        |        }
+        |    }
+        |}
+        |""".trimMargin()
+
+    /** A value for each setting a version catalog requires, which leaves out the footer of the API reference. */
+    //language=kotlin
+    val CATALOG_SETTINGS: String = """
+        |spartanBuild {
+        |    repository { url = "https://github.com/SpartanLaboratories/Sample" }
+        |    pom { description = "A sample." }
+        |}
+        |""".trimMargin()
+
+    /**
+     * A version catalog's build script, without a footer for the API reference.
+     *
+     * @param body what follows the `plugins` block; [CATALOG_SETTINGS] by default.
+     * @param plugins the ids of the `plugins` block, in order; Gradle's own for a catalog and the publishing plugin by
+     *   default.
+     * @return the script's text.
+     */
+    fun catalogScript(
+        body: String = CATALOG_SETTINGS,
+        plugins: List<String> = listOf("version-catalog", PluginIds.PUBLISHING),
+    ): String = script(body, plugins)
+
+    /**
+     * Adds `sample.SamplePlugin`, a documented public Gradle plugin that logs a line.
+     *
+     * @param module the directory of the module the class is in.
+     * @return the sample with the file.
+     */
+    fun SampleProject.withPluginClass(module: String): SampleProject =
+        withFile(
+            "$module/src/main/kotlin/sample/SamplePlugin.kt",
+            //language=kotlin
+            """
+            |package sample
+            |
+            |import org.gradle.api.Plugin
+            |import org.gradle.api.Project
+            |
+            |/** Logs a line. */
+            |public class SamplePlugin : Plugin<Project> {
+            |    /** Logs a line in [target]. */
+            |    override fun apply(target: Project): Unit = target.logger.info("Sample applied.")
+            |}
+            |""".trimMargin(),
+        )
 
     /**
      * Adds `sample.Greeter`, a documented public class with one function on its line 7.

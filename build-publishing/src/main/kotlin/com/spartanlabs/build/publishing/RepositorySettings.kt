@@ -10,7 +10,7 @@ import org.gradle.api.provider.Property
 //endregion
 
 /**
- * The settings of the repository a library's source is in. The POM's address, its SCM entries and the source links of
+ * The settings of the repository a module's source is in. The POM's address, its SCM entries and the source links of
  * the API reference follow from them.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
