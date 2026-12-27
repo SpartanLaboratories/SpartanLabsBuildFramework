@@ -10,11 +10,13 @@ import com.spartanlabs.build.registerTestSetTasks
 //endregion
 
 //region 2. Intended Function
+import javax.inject.Inject
 import kotlinx.validation.ApiValidationExtension
 import kotlinx.validation.KotlinApiBuildTask
 import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.configuration.BuildFeatures
 import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.api.tasks.SourceSet
 import org.gradle.api.tasks.compile.JavaCompile
@@ -40,20 +42,36 @@ import java.util.concurrent.Callable
  *
  * Beside a `build-base` of another framework version it fails when it is applied, with an `InvalidUserDataException`
  * that names both versions.
+ *
+ * With Gradle's isolated projects it cannot be applied to a project that has projects below it, because the validator
+ * configures each of them. It fails there with a `GradleScriptException` that names the project, the reason and both
+ * ways out, and has Gradle's failure as its cause. Where Gradle defers the violations or is told to ignore them, the
+ * plugin adds nothing.
+ *
+ * @param features Gradle's build features; the plugin reads whether isolated projects are on when applying the
+ *   validator has failed.
  */
 // For the version of build-base, and for the base plugin's target seam that addTestSets calls.
 @OptIn(ExperimentalSpartanBuildApi::class)
-internal class BuildJvmLibraryPlugin : Plugin<Project> {
+internal class BuildJvmLibraryPlugin @Inject constructor(private val features: BuildFeatures) : Plugin<Project> {
     override fun apply(target: Project) {
         // Comes first: a build-base of another version may lack what the rest of this class calls.
         checkFrameworkVersion(SpartanBuildFramework.version).getOrThrow()
 
         APPLIED_PLUGINS.forEach(target.pluginManager::apply)
+        target.applyValidator()
         val settings = target.extensions.getByType(SpartanBuildExtension::class.java)
         target.configureCompilers(settings)
         target.excludeMarkedApi(settings)
         target.addTestSets()
         target.logger.info("spartanBuild: JVM library plugin {} applied in {}", BuildVersions.FRAMEWORK, target.path)
+    }
+
+    private fun Project.applyValidator() {
+        runCatching { pluginManager.apply(API_VALIDATOR) }.getOrElse { failure ->
+            val isolated = features.isolatedProjects.active.get()
+            throw explainValidatorFailure(failure, displayName, isolated, childProjects.isNotEmpty())
+        }
     }
 
     private fun Project.configureCompilers(settings: SpartanBuildExtension) {
@@ -105,12 +123,14 @@ internal class BuildJvmLibraryPlugin : Plugin<Project> {
     }
 
     private companion object {
-        /** The ids of the plugins a library gets from this one. */
+        /** The ids of the plugins a library gets from this one, but for [API_VALIDATOR], which comes after them. */
         val APPLIED_PLUGINS = listOf(
             "io.github.spartanlaboratories.build.base",
             "java-library",
             "org.jetbrains.kotlin.jvm",
-            "org.jetbrains.kotlinx.binary-compatibility-validator",
         )
+
+        /** The id of the binary-compatibility validator. */
+        const val API_VALIDATOR = "org.jetbrains.kotlinx.binary-compatibility-validator"
     }
 }
