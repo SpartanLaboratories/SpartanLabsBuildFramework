@@ -63,13 +63,15 @@ internal class BuildPublishingPlugin @Inject constructor(private val features: B
         // One action, whose first step stops the others: Gradle runs each action even when an earlier one has failed,
         // and a module of another kind is to fail with one error.
         target.afterEvaluate { project ->
-            project.requireSupportedModule()
-            project.addPublication()
-            // These two ask whether a setting has a value. Gradle runs an action added here after every one the script
-            // has added, so a value set there counts too.
+            val kind = project.requireSupportedModule()
+            project.addPublication(kind)
+            // Gradle runs an action added here after every one the script and the plugins have added. The first two ask
+            // whether a setting has a value, and one set there counts too; the third lays its defaults after
+            // java-gradle-plugin has laid each declaration's own.
             project.afterEvaluate {
                 it.linkSources(repository)
                 it.nameOrganization(pom.organization)
+                it.describeMarkers(pom)
             }
         }
         target.logger.info("spartanBuild: publishing plugin {} applied in {}", BuildVersions.FRAMEWORK, target.path)
