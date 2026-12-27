@@ -51,9 +51,9 @@ internal object LoggingBackendScan {
     )
 
     /**
-     * The modules the check bars: the framework's list and a library's additions.
+     * The modules the check bars: the framework's list and the script's additions.
      *
-     * @param additions the modules a library bars beside the framework's list, each as `group:module`.
+     * @param additions the modules the script bars beside the framework's list, each as `group:module`.
      * @return a new read-only set holding [DEFAULT_BARRED_MODULES] and [additions].
      */
     fun barredModules(additions: Set<String>): Set<String> = DEFAULT_BARRED_MODULES + additions

@@ -25,7 +25,7 @@ import java.io.File
 //endregion
 
 /**
- * The task `verifyJavaFloor`: fails when the library's published bytes or its dependencies are above its Java floor.
+ * The task `verifyJavaFloor`: fails when the module's published bytes or its dependencies are above its Java floor.
  *
  * It reads the files a consumer receives, and fails when a class of [jars] or of [runtimeClasspath] is above the
  * floor's class-file major version, the classes of a `META-INF/versions/N/` folder with `N` above the floor left out of
@@ -40,7 +40,7 @@ import java.io.File
  */
 @CacheableTask
 internal abstract class VerifyJavaFloor : DefaultTask() {
-    /** The Java release the library runs on, `spartanBuild.javaFloor`; 11 or newer. */
+    /** The Java release the module runs on, `spartanBuild.javaFloor`; 11 or newer. */
     @get:Input
     @get:Optional
     abstract val javaFloor: Property<Int>
@@ -49,13 +49,13 @@ internal abstract class VerifyJavaFloor : DefaultTask() {
     @get:Classpath
     abstract val jars: ConfigurableFileCollection
 
-    /** The module metadata file of the library's publication. */
+    /** The module metadata file of the module's main publication. */
     @get:InputFiles
     // The file's content is checked; its folder only names the publication in a finding.
     @get:PathSensitive(PathSensitivity.NAME_ONLY)
     abstract val moduleMetadata: ConfigurableFileCollection
 
-    /** The module's resolved runtime classpath: the jars and folders a consumer loads with the library. */
+    /** The module's resolved runtime classpath: the jars and folders a consumer loads with the module. */
     @get:Classpath
     abstract val runtimeClasspath: ConfigurableFileCollection
 

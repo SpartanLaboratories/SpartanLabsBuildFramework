@@ -41,12 +41,12 @@ public abstract class PomSettings @Inject internal constructor(
      */
     public abstract val description: Property<String>
 
-    /** The year the library was begun, for example `"2026"`. No default: unset, the POM states none. */
+    /** The year the module was begun, for example `"2026"`. No default: unset, the POM states none. */
     public abstract val inceptionYear: Property<String>
     //endregion
 
     //region the blocks
-    /** The licence the library is published under. */
+    /** The licence the module is published under. */
     @get:Nested
     public abstract val license: LicenseSettings
 
@@ -59,7 +59,7 @@ public abstract class PomSettings @Inject internal constructor(
         action.execute(license)
     }
 
-    /** The library's developer. */
+    /** The module's developer. */
     @get:Nested
     public abstract val developer: DeveloperSettings
 
@@ -72,7 +72,7 @@ public abstract class PomSettings @Inject internal constructor(
         action.execute(developer)
     }
 
-    /** The organization behind the library. */
+    /** The organization behind the module. */
     @get:Nested
     public abstract val organization: OrganizationSettings
 
@@ -106,7 +106,7 @@ public abstract class PomSettings @Inject internal constructor(
 
 //region the blocks inside pom
 /**
- * The licence a library is published under. A library with another licence sets both values.
+ * The licence a module is published under. A module with another licence sets both values.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.
@@ -128,7 +128,7 @@ public abstract class LicenseSettings internal constructor() {
 }
 
 /**
- * The developer a library names.
+ * The developer a module names.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.
@@ -153,7 +153,7 @@ public abstract class DeveloperSettings internal constructor() {
 }
 
 /**
- * The organization behind a library. It has no default: while neither value is set, the POM names no organization.
+ * The organization behind a module. It has no default: while neither value is set, the POM names no organization.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.

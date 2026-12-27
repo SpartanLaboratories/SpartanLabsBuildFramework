@@ -48,14 +48,14 @@ internal interface PublishedOutputs : PublishedMetadata {
 }
 
 /**
- * The published metadata of the main publication of the module's kind. Its providers hold the module's task and
- * publication containers, and never the project.
+ * The published metadata of the main publication of the module's kind.
  *
  * @param tasks the module's tasks.
  * @param providers the factory of the module's providers.
  * @param publications the module's Maven publications, the ones added later included.
  * @param kind the module's kind.
  */
+// Takes the containers and not the project: its providers are kept with the tasks that read them.
 internal class PublicationMetadata(
     tasks: TaskContainer,
     providers: ProviderFactory,
@@ -72,8 +72,7 @@ internal class PublicationMetadata(
 }
 
 /**
- * The published outputs of a Kotlin/JVM module. Its providers hold the module's task, configuration and publication
- * containers, and never the project.
+ * The published outputs of a Kotlin/JVM module.
  *
  * @param tasks the module's tasks.
  * @param providers the factory of the module's providers.
@@ -81,6 +80,7 @@ internal class PublicationMetadata(
  * @param runtimeArtifacts the incoming artifacts of the module's runtime classpath.
  * @param sources the Kotlin files of the module's main sources.
  */
+// Takes the containers and not the project, for the same reason as the class above.
 internal class KotlinJvmOutputs(
     tasks: TaskContainer,
     providers: ProviderFactory,

@@ -56,9 +56,10 @@ internal fun PluginManager.moduleKind(): ModuleKind = when {
 /**
  * The module's kind, read when it is asked for, so a plugin applied after this one counts.
  *
- * @return a provider of the kind, which holds the plugin manager and not the project.
+ * @return a provider of the kind.
  */
 internal fun Project.moduleKind(): Provider<ModuleKind> {
+    // The manager and not the project: the provider is kept with the tasks that read it.
     val plugins = pluginManager
     return providers.provider { plugins.moduleKind() }
 }

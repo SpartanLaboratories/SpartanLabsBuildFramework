@@ -8,7 +8,7 @@ import java.io.File
 /**
  * What a scan of a version catalog found. Immutable.
  *
- * @property findings one line for each entry that asks for a snapshot at a release version; empty when none does.
+ * @property findings one line for each snapshot an entry asks for at a release version; empty when none does.
  * @property versions how many versions the scan read.
  */
 internal data class CatalogScan(val findings: List<String>, val versions: Int)
@@ -23,7 +23,8 @@ internal object ReleasableCatalogScan {
      *
      * @param file the catalog's published file.
      * @param publishedVersion the version the catalog is published at.
-     * @return the scan; or a failure when [file] cannot be read or has a line of a form [CatalogReader] does not know.
+     * @return the scan; or a failure when [file] cannot be read, has a line of a form [CatalogReader] does not know, or
+     *   has no format version.
      */
     fun scan(file: File, publishedVersion: String): Result<CatalogScan> = runCatching {
         val versions = CatalogReader.read(file.readText()).getOrThrow()

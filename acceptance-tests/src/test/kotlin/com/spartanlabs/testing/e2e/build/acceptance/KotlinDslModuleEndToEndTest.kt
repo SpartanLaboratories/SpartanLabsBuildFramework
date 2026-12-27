@@ -81,8 +81,10 @@ class KotlinDslModuleEndToEndTest {
         assertEquals(
             listOf(".jar", "-javadoc.jar", "-sources.jar", ".module", ".pom")
                 .map { "$NAME-${LibrarySample.VERSION}$it" }.sorted(),
+            // Beside a snapshot's files stands the repository's own metadata.
             module.namesWithoutChecksums() - "maven-metadata.xml",
         )
+        // Dokka names a class's pages in lower case, with a hyphen before each word: GreetingPlugin, -greeting-plugin.
         val pages = JarClasses.entries(module.file("jar", "javadoc")).getOrThrow()
         assertTrue("index.html" in pages && pages.any { "-greeting-plugin/" in it }, "$pages")
     }

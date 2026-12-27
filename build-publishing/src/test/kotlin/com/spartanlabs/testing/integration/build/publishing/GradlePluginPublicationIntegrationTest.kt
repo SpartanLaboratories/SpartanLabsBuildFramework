@@ -79,7 +79,7 @@ class GradlePluginPublicationIntegrationTest {
     //region reading what was published
     /**
      * The files an artifact was published with, its checksums and repository metadata aside, by what follows the
-     * version: `.jar`, `-sources.jar`.
+     * version: `.jar`, `-sources.jar`, `-javadoc.jar`, `.pom`, `.module`; a marker has `.pom` alone.
      */
     private fun published(group: String, artifact: String): Map<String, Path> {
         val directory = workspace.resolve("build/repository").moduleDirectory(group, artifact, "1.0-SNAPSHOT")
@@ -116,6 +116,7 @@ class GradlePluginPublicationIntegrationTest {
             }
             val sources = entries(module, "-sources.jar")
             assertTrue(sources.any { it.endsWith("sample/SamplePlugin.kt") }, "$sources")
+            // Dokka names a class's pages in lower case, with a hyphen before each word: SamplePlugin, -sample-plugin.
             val pages = entries(module, "-javadoc.jar")
             assertTrue("index.html" in pages && pages.any { "-sample-plugin" in it && it.endsWith(".html") }, "$pages")
         }

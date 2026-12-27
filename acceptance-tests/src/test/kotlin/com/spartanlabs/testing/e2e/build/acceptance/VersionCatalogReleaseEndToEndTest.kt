@@ -58,6 +58,7 @@ class VersionCatalogReleaseEndToEndTest {
 
         workspace.write(catalog.withSigningKey()).getOrThrow()
         release = build.build("publishAllPublicationsToOwnRepository", RELEASE)
+        // The script reads both properties: the first adds an entry at a snapshot, the second turns the setting off.
         snapshotEntry = build.buildAndFail(TASK, RELEASE, "-PsnapshotEntry=true")
         settingOff = build.build(TASK, RELEASE, "-PsnapshotEntry=true", "-PsnapshotsAllowed=true")
 
@@ -93,6 +94,7 @@ class VersionCatalogReleaseEndToEndTest {
     fun `the snapshot is published unsigned`() {
         val names = files(LibrarySample.VERSION).namesWithoutChecksums()
 
+        // Beside a snapshot's files stands the repository's own metadata.
         assertEquals(expected(LibrarySample.VERSION), names - "maven-metadata.xml")
     }
 

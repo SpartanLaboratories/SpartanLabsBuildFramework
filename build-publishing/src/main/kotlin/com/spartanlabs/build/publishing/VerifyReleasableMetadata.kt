@@ -44,7 +44,7 @@ private const val UNREAD_HINT =
  * A version catalog, [publishesCatalog], has no library variant and needs none: it fails when it has no module
  * metadata. While [catalog] holds its published file, it also fails when [publishedVersion] is a release and a version,
  * a library or a plugin of the catalog asks for a snapshot, and, at any version, when the file has a line of a form
- * [CatalogReader] does not know.
+ * [CatalogReader] does not know or no format version.
  *
  * It deletes [report] at the start of each run, so a failing run leaves none, and writes a line to it when it passes.
  * Its result is cacheable: unchanged metadata is not read again, in this build or from Gradle's build cache.
@@ -70,7 +70,7 @@ internal abstract class VerifyReleasableMetadata : DefaultTask() {
     @get:PathSensitive(PathSensitivity.NAME_ONLY)
     abstract val catalog: ConfigurableFileCollection
 
-    /** The modules the library pins with `strictly`, each as `group:module` to the version it is pinned at. */
+    /** The dependencies the module pins with `strictly`, each as `group:module` to its version. */
     @get:Input
     abstract val strictPins: MapProperty<String, String>
 
@@ -88,7 +88,8 @@ internal abstract class VerifyReleasableMetadata : DefaultTask() {
      *
      * @throws VerificationException listing the findings when the metadata is not fit to publish or has nothing to
      *   check, or when a release of a version catalog asks for a snapshot.
-     * @throws GradleException when a file cannot be read, or a catalog's file has a line of an unknown form.
+     * @throws GradleException when a file cannot be read, or a catalog's file has a line of an unknown form or no
+     *   format version.
      */
     @TaskAction
     fun verify() {

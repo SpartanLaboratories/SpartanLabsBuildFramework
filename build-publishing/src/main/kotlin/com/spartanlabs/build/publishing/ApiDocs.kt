@@ -20,7 +20,7 @@ internal const val API_REFERENCE_TASK = "dokkaGeneratePublicationHtml"
 
 /**
  * Hands the look of the API reference to Dokka, makes Dokka fail on a warning and report undocumented declarations, has
- * it read the sources at the Kotlin versions the library compiles at, and makes `check` generate the reference. What a
+ * it read the sources at the Kotlin versions the module compiles at, and makes `check` generate the reference. What a
  * script sets on Dokka itself wins.
  *
  * In a module of a kind that publishes no jar, which has no javadoc jar either, Dokka's publications are off by default

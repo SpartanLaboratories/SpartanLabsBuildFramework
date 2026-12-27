@@ -67,6 +67,7 @@ class RootScriptsEndToEndTest {
         PASSING.forEach { (case, root) ->
             rootScript(root)
             results[case] = build.build(*TASKS, "--rerun-tasks")
+            // Read before case e, which renders an aggregate into the same folder.
             if (case == 'd') aggregateAfterD = AGGREGATE_PAGES.filter { Files.exists(workspace.resolve(it)) }
         }
         FAILING.forEach { (case, root) ->

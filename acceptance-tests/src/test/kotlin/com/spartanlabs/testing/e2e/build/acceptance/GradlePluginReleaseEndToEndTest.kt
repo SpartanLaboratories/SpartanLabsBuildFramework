@@ -86,6 +86,7 @@ class GradlePluginReleaseEndToEndTest {
     @JUnitTest
     fun `the snapshot of the module and of each marker is published unsigned`() {
         publications(LibrarySample.VERSION).forEach { files ->
+            // Beside a snapshot's files stands the repository's own metadata.
             assertEquals(expected(files), files.namesWithoutChecksums() - "maven-metadata.xml")
         }
     }

@@ -37,8 +37,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  * a theme to a directory. The first build stores the cache with no problem, and creates neither of the Maven publish
  * plugin's tasks for an upload to Maven Central. The second reuses it and does not generate the API references again.
  * The third has one more style sheet, which reaches the pages. The release-metadata check runs in the first and is up
- * to date in the second. A Gradle plugin module and a version catalog without a footer stand beside the libraries in
- * all three: both are published in the second as well, and the catalog's API reference is skipped.
+ * to date in the second. A Gradle plugin module, and a version catalog, which has no footer, stand beside the libraries
+ * in all three: both are published in the second as well, and the catalog's API reference is skipped.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class BuildFeaturesIntegrationTest {

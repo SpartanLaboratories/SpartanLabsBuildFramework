@@ -227,8 +227,7 @@ class ChecksRegistrationComponentTest {
 
     @JUnitTest
     fun `the version checked is the one set after the plugins, in an afterEvaluate or through coordinates`() {
-        // also, not apply { }: on a Project, apply resolves to Gradle's Project.apply, which applies plugins and
-        // scripts.
+        // `also { }` and not Kotlin's `apply { }`: on a Project, `apply` is Gradle's own, which applies plugins.
         val afterPlugins = inMemoryLibrary(directory.resolve("a")).also { it.version = "1.0.1" }
         val inAfterEvaluate =
             inMemoryLibrary(directory.resolve("b")).also { library -> library.afterEvaluate { it.version = "1.0.2" } }

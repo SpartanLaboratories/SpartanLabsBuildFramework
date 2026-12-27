@@ -15,9 +15,9 @@ import org.gradle.api.tasks.Nested
 
 /**
  * The settings of the checks of a module's published output. The Java-floor check, the release-metadata check and the
- * logging-backend check run by default; the two umbrella-jar checks run once [umbrellaJars] names a module. A library
- * switches the logging-backend check off, bars more modules, states its strict pins and names an umbrella's modules
- * here. The Java floor the checks hold the library to is `spartanBuild.javaFloor`. A version catalog has the
+ * logging-backend check run by default; the two umbrella-jar checks run once [umbrellaJars] names a module. A script
+ * switches the logging-backend check off, bars more modules, states the strict pins and names an umbrella's modules
+ * here. The Java floor the checks hold the module to is `spartanBuild.javaFloor`. A version catalog has the
  * release-metadata check alone.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
@@ -29,7 +29,7 @@ import org.gradle.api.tasks.Nested
 @Suppress("AbstractClassCanBeInterface")
 @SpartanBuildDsl
 public abstract class ChecksSettings internal constructor() {
-    /** The settings of the check that the library's runtime classpath holds no logging backend. */
+    /** The settings of the check that the module's runtime classpath holds no logging backend. */
     @get:Nested
     public abstract val loggingBackend: LoggingBackendSettings
 
@@ -71,8 +71,8 @@ public abstract class ChecksSettings internal constructor() {
 
 //region the blocks inside checks
 /**
- * The settings of the logging-backend check, which fails when the library's runtime classpath holds a logging backend.
- * A library ships no logging backend: the application chooses one.
+ * The settings of the logging-backend check, which fails when the module's runtime classpath holds a logging backend.
+ * A published module ships none: the application chooses one.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.
@@ -99,9 +99,9 @@ public abstract class LoggingBackendSettings internal constructor() {
 /**
  * The settings of the release-metadata check, which fails when a module's published metadata is not fit to publish:
  * when its version is not the published one, when a release depends on a snapshot, when a strict pin is missing, when
- * it has no library variant to check, when the release tag in the Gradle property `spartanBuild.releaseTag` is none of
- * the published version, `v` and that version, and the module's artifactId, `-` and that version, and, for a version
- * catalog, when a release names a snapshot in an entry.
+ * there is no library variant to check, and when the release tag in the Gradle property `spartanBuild.releaseTag` is
+ * none of the published version, `v` and that version, and the module's artifactId, `-` and that version. A version
+ * catalog needs no library variant, and fails when a release names a snapshot in an entry.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.
@@ -113,7 +113,7 @@ public abstract class LoggingBackendSettings internal constructor() {
 @SpartanBuildDsl
 public abstract class ReleaseMetadataSettings internal constructor() {
     /**
-     * The modules the library pins with `strictly`, each as `group:module` to the version it is pinned at, such as
+     * The dependencies the module pins with `strictly`, each as `group:module` to its version, such as
      * `strictPins.put("org.example:core", "1.0.0")`. Default: empty. A value may be a provider, so a pin can follow a
      * module's version. The check fails where the metadata does not carry a pin as `strictly` at its version, and
      * where no library variant depends on a pinned module. It has no effect on a version catalog.

@@ -77,7 +77,7 @@ class VersionCatalogPublicationIntegrationTest {
 
     /**
      * The files a catalog was published with, its checksums and repository metadata aside, by what follows the
-     * version: `.toml`, `.pom`.
+     * version: `.toml`, `.pom`, `.module`.
      */
     private fun published(catalog: String): Map<String, Path> {
         val directory = workspace.resolve("build/repository").moduleDirectory("com.example", catalog, "1.0-SNAPSHOT")

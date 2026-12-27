@@ -102,6 +102,7 @@ class RefusalsGatingTest {
         val project = inMemoryProject(directory, PluginIds.KOTLIN_JVM, PluginIds.PUBLISHING).evaluated()
         val task = project.tasks.getByName("dokkaGeneratePublicationHtml")
 
+        // The plugin puts its check of the footer before Dokka's own action. In memory no build runs the task.
         val failure = assertFailsWith<Exception> { task.actions.first().execute(task) }
 
         assertNamed("spartanBuild.apiDocs.footer has no value", failure.message)

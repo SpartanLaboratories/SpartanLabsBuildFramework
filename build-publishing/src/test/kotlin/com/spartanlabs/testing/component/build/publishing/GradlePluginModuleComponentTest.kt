@@ -228,6 +228,7 @@ class GradlePluginModuleComponentTest {
 
         assertEquals(
             "spartanBuild.pom.description has no value. It takes what the library does, in a sentence.",
+            // The root cause: Gradle wraps the failure of a property's value.
             generateSequence<Throwable>(failure) { it.cause }.last().message,
         )
         assertEquals("Has a description.", project.markerPom("described").text("description"))

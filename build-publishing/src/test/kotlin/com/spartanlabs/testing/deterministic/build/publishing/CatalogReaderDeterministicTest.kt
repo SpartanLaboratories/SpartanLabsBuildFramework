@@ -171,7 +171,9 @@ class CatalogReaderDeterministicTest {
     @ValueSource(
         strings = [
             """v = "1.0"-SNAPSHOT"""",
+            // TOML reads this escape as an S; the raw string keeps it as it is written.
             """v = "1.0-\u0053NAPSHOT"""",
+            // A tab.
             """v = "1.0	tab"""",
             """v = '1.0'""",
             """v = { branch = "main" }""",
@@ -235,6 +237,7 @@ class CatalogReaderDeterministicTest {
     //endregion
 
     private companion object {
+        // Long enough to overflow the stack of a pattern that matches the entries by recursion.
         const val LONG_LIST = 5_000
         const val FORMAT = """format.version = "1.1""""
 

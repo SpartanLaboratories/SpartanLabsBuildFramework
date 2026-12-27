@@ -93,8 +93,8 @@ internal fun Project.addPublication(kind: ModuleKind) {
     try {
         when (kind) {
             ModuleKind.LIBRARY, ModuleKind.GRADLE_PLUGIN -> detect()
-            // Stated: the detection takes a catalog with Kotlin for a library. A form is chosen once, so where the
-            // script has chosen one the detection leaves it as it is.
+            // The detection takes a catalog with Kotlin for a library, so a catalog's form is given here. A form is
+            // chosen once: where the script has chosen one, the detection leaves it as it is.
             ModuleKind.VERSION_CATALOG -> if (taken) detect() else publishing.configure(VersionCatalog())
         }
     } catch (failure: InvalidUserDataException) {

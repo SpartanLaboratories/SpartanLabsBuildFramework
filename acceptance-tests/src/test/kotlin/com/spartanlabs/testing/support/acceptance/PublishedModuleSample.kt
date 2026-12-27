@@ -8,8 +8,9 @@ import com.spartanlabs.testing.support.build.ThrowawayPgpKey
 
 /**
  * What the samples of a Gradle plugin module and of a version catalog share: the part of a build script that gives the
- * publishing plugin its settings and a repository of the build's own, the sample's Gradle plugin, and the key a release
- * is signed with. Each sample is one project, in the group of [LibrarySample] and at its snapshot version. Stateless.
+ * publishing plugin its settings and a repository of the build's own, and the key a release is signed with. It also
+ * holds the Gradle plugin of the plugin modules' samples. Each sample is one project, in the group of [LibrarySample]
+ * and at its snapshot version. Stateless.
  */
 internal object PublishedModuleSample {
 
@@ -100,8 +101,8 @@ internal object PublishedModuleSample {
         |""".trimMargin()
 
     /**
-     * A sample of one project that takes the framework by alias from its test publication, at
-     * [LibrarySample.VERSION].
+     * A sample of one project at [LibrarySample.VERSION], which takes the framework by alias from its test publication,
+     * at the build's version.
      *
      * @param name the project's name, which is also its artifact.
      * @param script the build script.

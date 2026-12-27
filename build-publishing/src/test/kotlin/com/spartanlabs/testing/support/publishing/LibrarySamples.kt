@@ -83,7 +83,7 @@ internal object LibrarySamples {
      * @return the paths of the tasks that Gradle created in them, such as `:a:prepareMavenCentralPublishing`; none
      *   where no task of [CREATED]'s was created.
      * @throws java.io.IOException when the directory of the records cannot be listed or a record cannot be read.
-     * @throws java.io.UncheckedIOException when listing the records or reading one fails while they are enumerated.
+     * @throws java.io.UncheckedIOException when listing the records fails while they are enumerated.
      */
     fun createdTasks(workspace: ProjectWorkspace): Set<String> {
         val records = workspace.resolve(RECORDS)

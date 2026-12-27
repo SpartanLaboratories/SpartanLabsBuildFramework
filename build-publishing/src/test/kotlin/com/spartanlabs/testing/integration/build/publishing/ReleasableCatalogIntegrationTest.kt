@@ -51,6 +51,7 @@ class ReleasableCatalogIntegrationTest {
             LIBRARY to entries("""library("sample-core", "com.example", "core").version("1.2-SNAPSHOT")"""),
             IMPORTED to entries("""from(files("imported.toml"))"""),
             OFF to entries("""version("sample", "1.4-SNAPSHOT")""") + SETTING_OFF,
+            // One backslash in the catalog's file, a form the check does not know.
             UNREAD to entries("""version("sample", "1\\0")"""),
         ).mapValues { (_, lines) -> LibrarySamples.catalogScript(body + lines) }
         val sample = SampleProject.multiProject(PluginSource.Injected, "sample", "", modules).withFile(
@@ -114,7 +115,7 @@ class ReleasableCatalogIntegrationTest {
         assertEquals(report, Files.readString(file).trim())
     }
 
-    /** What Gradle reports of the failed check of [catalog], up to the next failure. */
+    /** What Gradle reports of the failed check of [catalog], after its heading and up to its `* Try:`. */
     private fun failureOf(catalog: String): String {
         assertEquals(TaskOutcome.FAILED, result.task(":$catalog:$TASK")?.outcome, result.output)
         return result.output.substringAfter("Execution failed for task ':$catalog:$TASK'").substringBefore("* Try:")

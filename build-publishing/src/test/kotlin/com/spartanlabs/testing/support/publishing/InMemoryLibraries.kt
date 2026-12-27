@@ -139,11 +139,11 @@ internal abstract class TrueSource : ValueSource<Boolean, ValueSourceParameters.
 internal fun Project.trueFromValueSource(): Provider<Boolean> = providers.of(TrueSource::class.java) {}
 
 /**
- * Evaluates the project, as Gradle does once the script has run. The one place that reaches Gradle's evaluation, an
- * internal API.
+ * Evaluates the project, as Gradle does once the script has run.
  *
  * @return this project.
  */
+// The one place that reaches Gradle's evaluation, an internal API.
 internal fun Project.evaluated(): Project = also { (it as ProjectInternal).evaluate() }
 
 /**
@@ -183,12 +183,12 @@ internal fun Project.dependenciesOf(task: String): Set<String> {
 }
 
 /**
- * Why Gradle would skip the task: the reason of its first `onlyIf` that is not met, read through Gradle's internal
- * model.
+ * Why Gradle would skip the task: the reason of its first `onlyIf` that is not met.
  *
  * @return the reason, or null when the task runs.
  */
 internal fun Task.skipReason(): String? {
+    // Read through Gradle's internal model of a task.
     @Suppress("UNCHECKED_CAST")
     val onlyIf = (this as TaskInternal).onlyIf as DescribingAndSpec<TaskInternal>
     return onlyIf.findUnsatisfiedSpec(this)?.displayName

@@ -16,13 +16,13 @@ import org.gradle.api.tasks.VerificationException
 //endregion
 
 /**
- * The task `verifyNoLoggingBackend`: fails when the library's runtime classpath holds a logging backend.
+ * The task `verifyNoLoggingBackend`: fails when the module's runtime classpath holds a logging backend.
  *
- * A library logs through an API and leaves the backend to the application. The task fails when a file of [files] holds
- * the entry slf4j looks for to find its backend, the slf4j 2 provider file or the slf4j 1 binder class, also under
- * `META-INF/versions/<n>/`; and when it comes from a module the framework bars or one of [additionalBarredModules],
- * whatever it holds. The slf4j API, the bridges that route another logging API to slf4j, and kotlin-logging pass, and
- * so does an empty classpath. The module's own jar is not one of [files].
+ * A published module logs through an API and leaves the backend to the application. The task fails when a file of
+ * [files] holds the entry slf4j looks for to find its backend, the slf4j 2 provider file or the slf4j 1 binder class,
+ * also under `META-INF/versions/<n>/`; and when it comes from a module the framework bars or one of
+ * [additionalBarredModules], whatever it holds. The slf4j API, the bridges that route another logging API to slf4j, and
+ * kotlin-logging pass, and so does an empty classpath. The module's own jar is not one of [files].
  *
  * It deletes [report] at the start of each run, so a failing run leaves none, and writes a line to it when it passes.
  * Its result is cacheable: an unchanged classpath is not scanned again, in this build or from Gradle's build cache.
@@ -40,7 +40,7 @@ internal abstract class VerifyNoLoggingBackend : DefaultTask() {
     @get:Input
     abstract val coordinates: MapProperty<String, String>
 
-    /** The modules a library bars beside the framework's list, each as `group:module`. */
+    /** The modules the script bars beside the framework's list, each as `group:module`. */
     @get:Input
     abstract val additionalBarredModules: SetProperty<String>
 
