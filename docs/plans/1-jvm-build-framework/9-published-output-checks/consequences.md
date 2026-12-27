@@ -192,6 +192,9 @@ that concern it:
 | A second kind of the module-kind seam, for a multiplatform module | [#15][i15] | The checks for a multiplatform library, from the one publishing plugin |
 | Each library onto the checks: KotlinBottools' checks with its pins and umbrella, MyGameTools' umbrella guards, and WebTools' Java-floor check for its JVM modules (section 3) | Each library's own issue (F7) | One copy of each check, the framework's |
 | A module name that the include pattern of the umbrella checks' source files cannot match, such as `./core`, with its sources in the checks' inputs. Left by [#63][i63], whose fix covers the module's folder alone ([`63-umbrella-missing-module-folder/plan.md`](63-umbrella-missing-module-folder/plan.md#5-risks-and-edge-cases), section 5) | [#84][i84] | A file added to such a module and missing from the jar runs the check again. Until then the last passing result stands |
+| A versioned class held to its own folder's release, in a folder above the floor (section 8). Left by [#73][i73], whose floor rule leaves that folder out ([`73-java-floor-versioned-classes/plan.md`](73-java-floor-versioned-classes/plan.md#5-risks-and-edge-cases), section 5) | [#86][i86] | A class built for a newer release than its folder names fails a check |
+| `verifyJavaFloor`'s report deleted before `javaFloor` is checked (section 8). Found with [#73][i73], which corrects the KDoc alone ([`73-java-floor-versioned-classes/final-implementation.md`](73-java-floor-versioned-classes/final-implementation.md#deviations), deviation 3) | [#87][i87] | A run that refuses the floor leaves no report of an earlier pass |
+| The same exclusion in the copies of the check in KotlinBottools, which the scan came from, and in WebTools. Left by [#73][i73], which corrects the framework's alone ([`73-java-floor-versioned-classes/plan.md`](73-java-floor-versioned-classes/plan.md#2-root-cause), section 2) | [KotlinBottools#102][kb102], [WebTools#131][wt131] | Each library's check holds the versioned classes that its floor's release loads. Until then, or until the library takes the framework's check, its own leaves them unread |
 | The first-run time of the sets that start nested builds, measured again with this unit's tests, in the README's section on testing and in CONTRIBUTING | [#12][i12], with the plugin-test job's time of every module's sets | A stated time that holds for the sets as they are (section 8). **Closed** by [#12][i12]: measured again from an empty TestKit home with every module's sets, the README and `CONTRIBUTING.md` say about thirteen minutes and about 1.5 GB ([`../12-acceptance-tests/final-implementation.md`](../12-acceptance-tests/final-implementation.md#verification)); the plugin-test job's time is read on the first run of [#12][i12]'s pull request ([`../12-acceptance-tests/consequences.md`](../12-acceptance-tests/consequences.md#9-the-plans-assumptions), section 9) |
 
 Each follow-up of [`plan.md`](plan.md#13-sequencing-and-follow-ups) section 13 is a row above, but the open issues #32
@@ -227,11 +230,24 @@ What the build leaves open. What the design leaves out on purpose is in the plan
 - **The names `""`, `"."` and `".."` get no finding for a missing folder.** Each is a directory that exists, the settings
   directory itself for the first two and the one above it for `".."`, so [#63][i63]'s fix reports none of them. Where
   that directory's `src/main/kotlin` holds no Kotlin file, such a name also asks nothing of either jar.
+- **Above the floor, no check holds a versioned class to its folder's release.** `verifyJavaFloor` leaves out a
+  `META-INF/versions/N/` folder with `N` above the floor, so a class there built for a release after `N`, such as
+  class-file major 67 in `versions/22`, passes, and fails to load on Java 22. It takes a wrongly built jar. Left by
+  [#73][i73]; [#86][i86] holds it (section 7).
+- **A refused floor leaves an earlier report.** `verifyJavaFloor` checks `javaFloor` before it deletes its report,
+  so a run with no floor or one below 11 fails and leaves the last pass's line under `build/reports/java-floor/`,
+  where the plan has a failing run leave none ([`plan.md`](plan.md#59-reports-and-logging), section 5.9). The other
+  checks delete theirs first. The task's KDoc says so since [#73][i73]; [#87][i87] holds it (section 7).
 
 > **Corrected 2026-12-26 (#63 as built):** the plan's non-goal that a module name that is not well formed is taken as
 > written ([`plan.md`](plan.md#4-non-goals), section 4) no longer holds for a name that is no folder under the settings
 > directory: since [#63][i63] both umbrella checks fail on it
 > ([`63-umbrella-missing-module-folder/final-implementation.md`](63-umbrella-missing-module-folder/final-implementation.md#as-built)).
+
+> **Corrected 2026-12-27 (#73 as built):** the plan takes the scan's multi-release exclusion unchanged from
+> KotlinBottools and skips the entries under `META-INF/versions/` ([`plan.md`](plan.md#52-the-java-floor-check),
+> sections 5.2 and 6.6). Since [#73][i73] only the classes of a release folder above the floor are left out
+> ([`73-java-floor-versioned-classes/final-implementation.md`](73-java-floor-versioned-classes/final-implementation.md#as-built)).
 
 ## 9. The plan's assumptions
 
@@ -277,4 +293,9 @@ to the time the design's A9 bounds, which [#12][i12] measures with every module'
 [i38]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/38
 [i39]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/39
 [i63]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/63
+[i73]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/73
 [i84]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/84
+[i86]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/86
+[i87]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/87
+[kb102]: https://github.com/SpartanLaboratories/KotlinBottools/issues/102
+[wt131]: https://github.com/SpartanLaboratories/WebTools/issues/131

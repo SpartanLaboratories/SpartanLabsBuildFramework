@@ -384,8 +384,9 @@ both; a build that compiles or runs the tests makes neither.
   found, and writes a line under `build/reports/` when it passes. A check whose inputs have not changed does not run
   again, and its result can come from Gradle's build cache:
   - `verifyJavaFloor`: no class of the library's jar or of its runtime classpath is for a Java above `javaFloor`, and
-    every library variant of its module metadata declares `javaFloor` as `org.gradle.jvm.version`. A floor below 11
-    fails it.
+    every library variant of its module metadata declares `javaFloor` as `org.gradle.jvm.version`. Classes under
+    `META-INF/versions/` are held to `javaFloor` too, except those in the folder of a release above it, which only a
+    runtime of that release or newer loads. A floor below 11 fails it.
   - `verifyNoLoggingBackend`: the runtime classpath holds no logging backend, which the check knows by the framework's
     list of modules, by `additionalBarredModules` and by the files of slf4j's providers. A library leaves the choice of
     a backend to the application, and puts the one of its tests in `testRuntimeOnly`.

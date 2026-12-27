@@ -26,7 +26,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Component tests - the Java-floor scan on files on disk: a jar written as the JDK writes one, with its manifest, a
- * jar cut short, a file that does not exist, a tree of folders, and metadata files that are missing or not JSON.
+ * multi-release jar, a jar cut short, a file that does not exist, a tree of folders, and metadata files that are
+ * missing or not JSON.
  */
 class JavaFloorScanComponentTest {
 
@@ -37,9 +38,12 @@ class JavaFloorScanComponentTest {
         byteArrayOf(0xCA.toByte(), 0xFE.toByte(), 0xBA.toByte(), 0xBE.toByte(), 0, 0) +
             byteArrayOf((major shr 8).toByte(), major.toByte())
 
-    private fun realJar(name: String, vararg classes: Pair<String, Int>): File =
+    private fun realJar(name: String, vararg classes: Pair<String, Int>, multiRelease: Boolean = false): File =
         File(directory, name).also { file ->
-            val manifest = Manifest().apply { mainAttributes.putValue("Manifest-Version", "1.0") }
+            val manifest = Manifest().apply {
+                mainAttributes.putValue("Manifest-Version", "1.0")
+                if (multiRelease) mainAttributes.putValue("Multi-Release", "true")
+            }
             JarOutputStream(file.outputStream(), manifest)
                 .use { jar ->
                     classes.forEach { (entry, major) ->
@@ -57,6 +61,19 @@ class JavaFloorScanComponentTest {
 
         assertEquals(
             FloorScan(3, listOf("lib.jar!a/b/C.class: class-file major 65 (Java 21), above 61 (Java 17)")),
+            JavaFloorScan.classFiles(jar, maxMajor = 61).getOrThrow(),
+        )
+    }
+
+    @JUnitTest
+    fun `in a multi-release jar a class in a folder below the floor is held to the floor`() {
+        val jar = realJar("lib.jar", "a/A.class" to 55, "META-INF/versions/11/a/A.class" to 66, multiRelease = true)
+
+        assertEquals(
+            FloorScan(
+                2,
+                listOf("lib.jar!META-INF/versions/11/a/A.class: class-file major 66 (Java 22), above 61 (Java 17)"),
+            ),
             JavaFloorScan.classFiles(jar, maxMajor = 61).getOrThrow(),
         )
     }

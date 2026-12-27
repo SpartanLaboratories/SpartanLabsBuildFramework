@@ -27,15 +27,16 @@ import java.io.File
 /**
  * The task `verifyJavaFloor`: fails when the library's published bytes or its dependencies are above its Java floor.
  *
- * It reads the files a consumer receives, and fails when a class of [jars] is above the floor's class-file major
- * version, `META-INF/versions/` left out; when a library variant of [moduleMetadata] declares an
- * `org.gradle.jvm.version` other than the floor; when a class of [runtimeClasspath] is above the floor; and when there
- * is nothing to check: no class in [jars] although [sources] holds a file, or no library variant in [moduleMetadata].
- * Where [sources] holds no file, a jar with no class passes with a count of zero classes; the module metadata still
- * needs a library variant.
+ * It reads the files a consumer receives, and fails when a class of [jars] or of [runtimeClasspath] is above the
+ * floor's class-file major version, the classes of a `META-INF/versions/N/` folder with `N` above the floor left out of
+ * both; when a library variant of [moduleMetadata] declares an `org.gradle.jvm.version` other than the floor; and when
+ * there is nothing to check: no class in [jars] although [sources] holds a file, or no library variant in
+ * [moduleMetadata]. Where [sources] holds no file, a jar with no class passes with a count of zero classes; the module
+ * metadata still needs a library variant.
  *
- * It deletes [report] at the start of each run, so a failing run leaves none, and writes a line to it when it passes.
- * Its result is cacheable: an unchanged module is not scanned again, in this build or from Gradle's build cache.
+ * Once [javaFloor] is accepted, it deletes [report] before it checks anything, so a check that fails leaves none, and
+ * it writes a line to it when it passes. A run that refuses [javaFloor] leaves an earlier report in place. Its result
+ * is cacheable: an unchanged module is not scanned again, in this build or from Gradle's build cache.
  */
 @CacheableTask
 internal abstract class VerifyJavaFloor : DefaultTask() {

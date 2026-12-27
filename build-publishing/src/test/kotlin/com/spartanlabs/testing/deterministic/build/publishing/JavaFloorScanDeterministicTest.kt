@@ -29,8 +29,9 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Deterministic tests - the Java-floor scan on class headers and metadata texts the test writes: the class-file major
- * of a floor, classes at the floor and above it in a folder and in a jar with `META-INF/versions/` left out, the
- * library variants of a metadata file at, above and below the floor, and the floor's own check.
+ * of a floor, classes at the floor and above it in a folder and in a jar, the classes under `META-INF/versions/` held
+ * to the floor unless their folder names a release above it, the library variants of a metadata file at, above and
+ * below the floor, and the floor's own check.
  */
 class JavaFloorScanDeterministicTest {
 
@@ -80,7 +81,7 @@ class JavaFloorScanDeterministicTest {
     }
 
     @JUnitTest
-    fun `in a jar a class above the floor is a violation, and META-INF versions is left out`() {
+    fun `in a jar a class above the floor is a violation, and a versioned folder above the floor is left out`() {
         val scan = JavaFloorScan.classFiles(
             jar(
                 "lib.jar",
@@ -98,14 +99,67 @@ class JavaFloorScanDeterministicTest {
     }
 
     @JUnitTest
-    fun `in a folder a class at the floor passes, and META-INF versions is left out`() {
+    fun `in a folder a class at the floor passes, and a versioned folder above the floor is left out`() {
         val classes = File(directory, "classes")
         File(classes, "a").mkdirs()
         File(classes, "a/A.class").writeBytes(header(61))
-        File(classes, "META-INF/versions/22/a").mkdirs()
-        File(classes, "META-INF/versions/22/a/A.class").writeBytes(header(66))
+        listOf(11, 22).forEach { release ->
+            File(classes, "META-INF/versions/$release/a").mkdirs()
+            File(classes, "META-INF/versions/$release/a/A.class").writeBytes(header(66))
+        }
 
-        assertEquals(FloorScan(1, emptyList()), JavaFloorScan.classFiles(classes, maxMajor = 61).getOrThrow())
+        assertEquals(
+            FloorScan(
+                2,
+                listOf(
+                    "classes/META-INF/versions/11/a/A.class: class-file major 66 (Java 22), above 61 (Java 17)",
+                ),
+            ),
+            JavaFloorScan.classFiles(classes, maxMajor = 61).getOrThrow(),
+        )
+    }
+
+    @JUnitTest
+    fun `in a jar a versioned class is held to the floor unless its folder is above it`() {
+        val jar = jar(
+            "lib.jar",
+            "a/A.class" to header(55),
+            "META-INF/versions/11/a/A.class" to header(66),
+            "META-INF/versions/17/a/A.class" to header(66),
+            "META-INF/versions/18/a/A.class" to header(66),
+            // The largest Int: a release above the floor, whose class-file major would overflow to a negative number.
+            "META-INF/versions/2147483647/a/A.class" to header(66),
+        )
+
+        assertEquals(
+            FloorScan(
+                3,
+                listOf(11, 17).map {
+                    "lib.jar!META-INF/versions/$it/a/A.class: class-file major 66 (Java 22), above 61 (Java 17)"
+                },
+            ),
+            JavaFloorScan.classFiles(jar, maxMajor = 61).getOrThrow(),
+        )
+        assertEquals(
+            FloorScan(
+                2,
+                listOf("lib.jar!META-INF/versions/11/a/A.class: class-file major 66 (Java 22), above 55 (Java 11)"),
+            ),
+            JavaFloorScan.classFiles(jar, maxMajor = 55).getOrThrow(),
+        )
+    }
+
+    @JUnitTest
+    fun `a class in a folder that names no release is held to the floor`() {
+        // In order: straight under versions/, no number, a leading zero, a sign, and a number too large for an Int.
+        val entries = listOf("A.class", "abc/a/A.class", "022/a/A.class", "+22/a/A.class", "99999999999/a/A.class")
+            .map { "META-INF/versions/$it" }
+        val jar = jar("lib.jar", *entries.map { it to header(66) }.toTypedArray())
+
+        assertEquals(
+            FloorScan(5, entries.map { "lib.jar!$it: class-file major 66 (Java 22), above 61 (Java 17)" }),
+            JavaFloorScan.classFiles(jar, maxMajor = 61).getOrThrow(),
+        )
     }
 
     @JUnitTest
@@ -161,7 +215,12 @@ class JavaFloorScanDeterministicTest {
 
     @JUnitTest
     fun `a metadata file that is not a JSON object is a failure`() {
-        assertTrue(JavaFloorScan.moduleMetadata(metadata("[]"), 17).isFailure)
+        val file = metadata(
+            //language=JSON
+            "[]",
+        )
+
+        assertTrue(JavaFloorScan.moduleMetadata(file, 17).isFailure)
     }
     //endregion
 

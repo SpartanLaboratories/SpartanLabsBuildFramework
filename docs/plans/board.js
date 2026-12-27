@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-26T19:18:11Z",
-  "asOf": "2026-12-26",
+  "generated": "2026-12-27T00:39:20Z",
+  "asOf": "2026-12-27",
   "tree": {
     "ref": "main",
-    "sha": "2c29a98"
+    "sha": "29ae80f"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -275,8 +275,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 63,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-26T19:33:46Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -382,9 +384,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "3 of 37 units landed; #23 in progress; #63 up next.",
+      "detail": "5 of 37 units landed; #73 in progress; #37 up next.",
       "since": "2026-12-25T16:52:29Z",
-      "updated": "2026-12-26T16:24:22Z",
+      "updated": "2026-12-26T19:43:36Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -392,13 +394,13 @@ window.dashboardLive&&window.dashboardLive("board",
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 3,
+        "landed": 5,
         "total": 37
       },
       "active": false,
       "chain": {
         "total": 37,
-        "landed": 3,
+        "landed": 5,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -406,14 +408,14 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 23,
-            "slug": "self-hosting",
+            "issue": 73,
+            "slug": "java-floor-versioned-classes",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 63,
-          "slug": "umbrella-check-missing-folder",
+          "issue": 37,
+          "slug": "isolated-projects-limit",
           "blockedBy": []
         },
         "units": [
@@ -427,7 +429,7 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 2,
             "issue": 23,
             "name": "The framework built by its own release",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 3,
@@ -446,13 +448,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 5,
             "issue": 63,
             "name": "Umbrella check: a folder that does not exist",
-            "state": "todo"
+            "state": "done"
           },
           {
             "n": 6,
             "issue": 73,
             "name": "Java-floor check: versioned classes",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 7,
@@ -5403,12 +5405,12 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "board": "23-self-hosting/dashboard.html",
       "folder": "23-self-hosting/",
-      "branch": "feat/issue-23-self-hosting",
+      "branch": null,
       "system": "test-harness",
-      "step": "document",
-      "detail": "Document: 7 of 7 stages done; every stage done.",
-      "since": "2026-12-26T04:15:42Z",
-      "updated": "2026-12-26T05:23:39Z",
+      "step": "landed",
+      "detail": "Landed in PR #81.",
+      "since": "2026-12-26T19:43:16Z",
+      "updated": "2026-12-26T19:43:16Z",
       "qa": [
         {
           "pass": 1,
@@ -5447,15 +5449,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 81,
+        "merge": "c9b3b6aebef5d44871065e3739eae297e5d45912",
+        "version": null,
+        "date": "2026-12-26"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Test harness",
       "run": {
         "visits": [
@@ -5539,9 +5546,36 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-26T04:13:16Z",
             "to": "2026-12-26T04:15:42Z",
             "ms": 146000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-26T04:15:42Z",
+            "to": "2026-12-26T05:27:33Z",
+            "ms": 4311000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-26T05:27:33Z",
+            "to": "2026-12-26T05:27:33Z",
+            "ms": 0
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-26T05:27:33Z",
+            "to": "2026-12-26T05:40:44Z",
+            "ms": 791000
           }
         ],
-        "activeMs": 11462000,
+        "activeMs": 16564000,
         "untimed": 1,
         "rows": 12,
         "asBuilt": {
@@ -5571,7 +5605,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-26T01:04:40Z",
-        "merged": null
+        "merged": "2026-12-26T05:40:44Z"
       },
       "group": "other",
       "order": 19
@@ -7002,7 +7036,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 63,
       "title": "The umbrella-jar check does not notice a module folder that does not exist",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-24",
       "parent": null,
       "waitsOn": [],
@@ -7010,17 +7045,17 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 65,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/dashboard.html",
       "folder": "1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/",
-      "branch": "fix/issue-63-umbrella-missing-module-folder",
+      "branch": null,
       "system": "published-output-checks",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-26T18:52:32Z",
-      "updated": "2026-12-26T19:17:49Z",
+      "step": "landed",
+      "detail": "Landed in PR #85.",
+      "since": "2026-12-26T19:37:39Z",
+      "updated": "2026-12-26T19:37:39Z",
       "qa": [
         {
           "pass": 1,
@@ -7054,15 +7089,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": 9,
-      "landed": null,
+      "landed": {
+        "pr": 85,
+        "merge": "1972e019ceb0a37e3b582d6587bd07a8c3b44e57",
+        "version": null,
+        "date": "2026-12-26"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Published-output checks",
       "run": {
         "visits": [
@@ -7119,9 +7159,36 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-26T18:51:30Z",
             "to": "2026-12-26T18:52:32Z",
             "ms": 62000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-26T18:52:32Z",
+            "to": "2026-12-26T19:22:46Z",
+            "ms": 1814000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-26T19:22:46Z",
+            "to": "2026-12-26T19:23:30Z",
+            "ms": 44000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-26T19:23:30Z",
+            "to": "2026-12-26T19:33:45Z",
+            "ms": 615000
           }
         ],
-        "activeMs": 8518000,
+        "activeMs": 10991000,
         "untimed": 1,
         "rows": 9,
         "asBuilt": {
@@ -7151,7 +7218,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-26T16:30:34Z",
-        "merged": null
+        "merged": "2026-12-26T19:33:45Z"
       },
       "group": "other",
       "order": 33
@@ -7416,23 +7483,150 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/dashboard.html",
+      "folder": "1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/",
+      "branch": "fix/issue-73-java-floor-versioned-classes",
       "system": "published-output-checks",
-      "step": null,
-      "detail": "",
-      "qa": [],
-      "status": "not-started",
-      "tracker": {
-        "branch": null,
-        "pr": null
-      },
-      "active": false,
+      "step": "document",
+      "detail": "Document: 5 of 7 stages done; State boards current.",
+      "since": "2026-12-27T00:08:48Z",
+      "updated": "2026-12-27T00:33:17Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-27",
+          "at": "2026-12-27T00:07:00Z",
+          "findings": {
+            "documentation": 0,
+            "test": 1,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 1
+          },
+          "route": "remediation",
+          "note": "Changes requested on 1 finding, on the tests, not a minor one; none on the code. It touches one Row, the tests of versioned classes around the floor. No test had a versioned folder whose number is the largest an `Int` holds, 2147483647, the case for which the plan compares releases and not class-file versions. A scan that compared the class-file versions would get that folder wrong, and every test would still pass. The run reports that all 389 tests of the two modules the change touches passed, the 53 of the six test classes it names among them. The Correction adds the case, then comes Quality Review 2."
+        },
+        {
+          "pass": 2,
+          "verdict": "approved",
+          "date": "2026-12-27",
+          "at": "2026-12-27T00:08:48Z",
+          "findings": {
+            "documentation": 0,
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          }
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": 9,
       "landed": null,
-      "reconciliation": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Published-output checks",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-26T19:49:12Z",
+            "to": "2026-12-26T20:00:58Z",
+            "ms": 706000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-26T20:00:58Z",
+            "to": "2026-12-26T20:01:05Z",
+            "ms": 7000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-26T20:01:05Z",
+            "to": "2026-12-26T22:55:10Z",
+            "ms": 10445000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-26T22:55:10Z",
+            "to": "2026-12-27T00:07:00Z",
+            "ms": 4310000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-27T00:07:00Z",
+            "to": "2026-12-27T00:07:36Z",
+            "ms": 36000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-27T00:07:36Z",
+            "to": "2026-12-27T00:08:48Z",
+            "ms": 72000
+          }
+        ],
+        "activeMs": 15576000,
+        "untimed": 1,
+        "rows": 8,
+        "asBuilt": {
+          "as-planned": 5,
+          "amended": 3
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-27T00:07:00Z",
+            "findings": {
+              "documentation": 0,
+              "test": 1,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "approved",
+            "at": "2026-12-27T00:08:48Z",
+            "findings": {
+              "documentation": 0,
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-26T19:49:12Z",
+        "merged": null
+      },
       "group": "other",
       "order": 39
     },
@@ -7795,7 +7989,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 63,
           "title": "The umbrella-jar check does not notice a module folder that does not exist",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 57,
@@ -7879,6 +8074,20 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "unscheduled": [
+    {
+      "issue": 87,
+      "title": "verifyJavaFloor leaves an earlier passing report when javaFloor is missing or below 11",
+      "labels": [],
+      "created": "2026-12-27",
+      "system": "published-output-checks"
+    },
+    {
+      "issue": 86,
+      "title": "No check finds a versioned class built for a newer release than its META-INF/versions folder",
+      "labels": [],
+      "created": "2026-12-26",
+      "system": "published-output-checks"
+    },
     {
       "issue": 84,
       "title": "The umbrella-jar checks do not run again when a source of a module listed as ./x changes",

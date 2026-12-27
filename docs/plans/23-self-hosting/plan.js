@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "The latest release builds two of the framework's own modules",
   "issueTitle": "test-harness and acceptance-tests built by the latest release",
   "function": "Until now `build-logic` builds every module of this repository, so nothing here uses the framework as Maven Central serves it. This change has the framework's latest release build the two modules that are never published, `test-harness` and `acceptance-tests`, through its JVM library plugin, applied as the README tells a library to. The settings name the release once, at one exact version, and Dependabot may move that version. `build-logic` builds every other module and takes nothing from a release. Everything the two modules' tests check today is still checked, and no published file and no version changes. The change also marks, in the older documents, what the release of 2026-12-24 settled. It is follow-up F10 of the framework's design, #1, and a unit of the roadmap, #65.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-26T01:04:40Z",
   "parent": null,
   "fixOf": null,
@@ -20,7 +20,848 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "c60fbcfb0710c4a1b5a2541010d76f10a8b9ace3",
     "date": "2026-12-25"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "c9b3b6aebef5d44871065e3739eae297e5d45912",
+    "merge": "c9b3b6aebef5d44871065e3739eae297e5d45912",
+    "pr": 81,
+    "date": "2026-12-26",
+    "at": "2026-12-26T05:40:44Z",
+    "footprint": {
+      "computed": {
+        "base": "c60fbcf",
+        "merge": "c9b3b6a",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 75,
+        "add": 35899,
+        "del": 2844,
+        "byKind": {
+          "tests": {
+            "files": 7,
+            "add": 306,
+            "del": 46
+          },
+          "dump": {
+            "files": 1,
+            "add": 0,
+            "del": 0
+          },
+          "build": {
+            "files": 6,
+            "add": 102,
+            "del": 53
+          },
+          "documents": {
+            "files": 16,
+            "add": 3907,
+            "del": 31
+          },
+          "boards": {
+            "files": 45,
+            "add": 31584,
+            "del": 2714
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 59,
+          "add": 35431,
+          "del": 2731,
+          "kinds": {
+            "documents": 3864,
+            "boards": 34298
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 26,
+              "add": 33783,
+              "del": 2053,
+              "kinds": {
+                "documents": 3864,
+                "boards": 31972
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/23-self-hosting/",
+                  "files": 7,
+                  "add": 22976,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 3765,
+                    "boards": 19211
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/23-self-hosting/superseded/",
+                      "files": 1,
+                      "add": 1619,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 1619
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "docs/plans/65-roadmap-after-1-0-0/",
+                  "files": 5,
+                  "add": 4909,
+                  "del": 1035,
+                  "kinds": {
+                    "documents": 18,
+                    "boards": 5926
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 11,
+                  "add": 3626,
+                  "del": 510,
+                  "kinds": {
+                    "documents": 81,
+                    "boards": 4055
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/5-ci/",
+                      "files": 3,
+                      "add": 3559,
+                      "del": 496,
+                      "kinds": {
+                        "boards": 4055
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/14-first-release/",
+                      "files": 1,
+                      "add": 11,
+                      "del": 7,
+                      "kinds": {
+                        "documents": 18
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/10-published-version-catalog/",
+                      "files": 1,
+                      "add": 4,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 5
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/",
+                      "files": 1,
+                      "add": 2,
+                      "del": 2,
+                      "kinds": {
+                        "documents": 4
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/3-repository-build/",
+                      "files": 1,
+                      "add": 3,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 4
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/11-markers/",
+                      "files": 1,
+                      "add": 1,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 2
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/4-test-harness/",
+                      "files": 1,
+                      "add": 1,
+                      "del": 1,
+                      "kinds": {
+                        "documents": 2
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 33,
+              "add": 1648,
+              "del": 678,
+              "kinds": {
+                "boards": 2326
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/base-plugin/",
+                  "files": 4,
+                  "add": 296,
+                  "del": 106,
+                  "kinds": {
+                    "boards": 402
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/test-harness/",
+                  "files": 4,
+                  "add": 248,
+                  "del": 128,
+                  "kinds": {
+                    "boards": 376
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/acceptance-tests/",
+                  "files": 4,
+                  "add": 206,
+                  "del": 92,
+                  "kinds": {
+                    "boards": 298
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/jvm-library-plugin/",
+                  "files": 4,
+                  "add": 236,
+                  "del": 58,
+                  "kinds": {
+                    "boards": 294
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/version-catalog/",
+                  "files": 4,
+                  "add": 202,
+                  "del": 28,
+                  "kinds": {
+                    "boards": 230
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/repository-build/",
+                  "files": 4,
+                  "add": 138,
+                  "del": 84,
+                  "kinds": {
+                    "boards": 222
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/continuous-integration/",
+                  "files": 4,
+                  "add": 80,
+                  "del": 34,
+                  "kinds": {
+                    "boards": 114
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "acceptance-tests/",
+          "files": 5,
+          "add": 144,
+          "del": 41,
+          "kinds": {
+            "tests": 133,
+            "dump": 0,
+            "build": 52
+          },
+          "system": "acceptance-tests",
+          "children": [
+            {
+              "path": "acceptance-tests/src/",
+              "files": 3,
+              "add": 112,
+              "del": 21,
+              "kinds": {
+                "tests": 133
+              },
+              "system": "acceptance-tests",
+              "children": [
+                {
+                  "path": "acceptance-tests/src/test/",
+                  "files": 3,
+                  "add": 112,
+                  "del": 21,
+                  "kinds": {
+                    "tests": 133
+                  },
+                  "system": "acceptance-tests",
+                  "children": [
+                    {
+                      "path": "acceptance-tests/src/test/kotlin/",
+                      "files": 3,
+                      "add": 112,
+                      "del": 21,
+                      "kinds": {
+                        "tests": 133
+                      },
+                      "system": "acceptance-tests"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "acceptance-tests/api/",
+              "files": 1,
+              "add": 0,
+              "del": 0,
+              "kinds": {
+                "dump": 0
+              },
+              "system": "acceptance-tests"
+            }
+          ]
+        },
+        {
+          "path": "test-harness/",
+          "files": 3,
+          "add": 131,
+          "del": 34,
+          "kinds": {
+            "tests": 105,
+            "build": 60
+          },
+          "system": "test-harness",
+          "children": [
+            {
+              "path": "test-harness/src/",
+              "files": 2,
+              "add": 96,
+              "del": 9,
+              "kinds": {
+                "tests": 105
+              },
+              "system": "test-harness",
+              "children": [
+                {
+                  "path": "test-harness/src/test/",
+                  "files": 2,
+                  "add": 96,
+                  "del": 9,
+                  "kinds": {
+                    "tests": 105
+                  },
+                  "system": "test-harness",
+                  "children": [
+                    {
+                      "path": "test-harness/src/test/kotlin/",
+                      "files": 2,
+                      "add": 96,
+                      "del": 9,
+                      "kinds": {
+                        "tests": 105
+                      },
+                      "system": "test-harness"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 3,
+          "add": 101,
+          "del": 18,
+          "kinds": {
+            "tests": 114,
+            "build": 5
+          },
+          "system": "repository-build",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 2,
+              "add": 98,
+              "del": 16,
+              "kinds": {
+                "tests": 114
+              },
+              "system": "repository-build",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 2,
+                  "add": 98,
+                  "del": 16,
+                  "kinds": {
+                    "tests": 114
+                  },
+                  "system": "repository-build",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 2,
+                      "add": 98,
+                      "del": 16,
+                      "kinds": {
+                        "tests": 114
+                      },
+                      "system": "repository-build"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/",
+          "files": 1,
+          "add": 14,
+          "del": 0,
+          "kinds": {
+            "build": 14
+          },
+          "system": "repository-build"
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/23-self-hosting/dashboard.html",
+          "add": 10210,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/23-self-hosting/plan.js",
+          "add": 4502,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/23-self-hosting/plan.json",
+          "add": 4499,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/65-roadmap-after-1-0-0/dashboard.html",
+          "add": 1638,
+          "del": 348,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/65-roadmap-after-1-0-0/plan.js",
+          "add": 1628,
+          "del": 342,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/65-roadmap-after-1-0-0/plan.json",
+          "add": 1628,
+          "del": 342,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/23-self-hosting/plan.md",
+          "add": 1816,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/23-self-hosting/superseded/plan-2026-12-25.md",
+          "add": 1619,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dashboard.html",
+          "add": 1187,
+          "del": 166,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/plan.js",
+          "add": 1186,
+          "del": 165,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/plan.json",
+          "add": 1186,
+          "del": 165,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 760,
+          "del": 170,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 756,
+          "del": 169,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 756,
+          "del": 169,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/base-plugin/index.html",
+          "add": 148,
+          "del": 53,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/23-self-hosting/consequences.md",
+          "add": 199,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 121,
+          "del": 74,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/test-harness/index.html",
+          "add": 124,
+          "del": 64,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/base-plugin/content.json",
+          "add": 140,
+          "del": 45,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/test-harness/content.json",
+          "add": 114,
+          "del": 55,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/acceptance-tests/index.html",
+          "add": 103,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/index.html",
+          "add": 118,
+          "del": 29,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 95,
+          "del": 50,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/23-self-hosting/final-implementation.md",
+          "add": 131,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/content.json",
+          "add": 107,
+          "del": 21,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/acceptance-tests/content.json",
+          "add": 91,
+          "del": 34,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/version-catalog/index.html",
+          "add": 101,
+          "del": 14,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-build/index.html",
+          "add": 69,
+          "del": 42,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+          "add": 93,
+          "del": 11,
+          "bin": false,
+          "kind": "tests",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/dashboards/version-catalog/content.json",
+          "add": 92,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-build/content.json",
+          "add": 54,
+          "del": 28,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 54,
+          "del": 14,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/HarnessModuleGatingTest.kt",
+          "add": 68,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "test-harness/build.gradle.kts",
+          "add": 35,
+          "del": 25,
+          "bin": false,
+          "kind": "build",
+          "system": "test-harness"
+        },
+        {
+          "path": "docs/dashboards/continuous-integration/index.html",
+          "add": 40,
+          "del": 17,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "acceptance-tests/build.gradle.kts",
+          "add": 32,
+          "del": 20,
+          "bin": false,
+          "kind": "build",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/AcceptanceModuleGatingTest.kt",
+          "add": 41,
+          "del": 11,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "docs/dashboards/continuous-integration/content.json",
+          "add": 34,
+          "del": 11,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/LoggingProviderGatingTest.kt",
+          "add": 43,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/architecture.md",
+          "add": 41,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/TestSetsGatingTest.kt",
+          "add": 28,
+          "del": 10,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/TestSetsGatingTest.kt",
+          "add": 28,
+          "del": 9,
+          "bin": false,
+          "kind": "tests",
+          "system": "test-harness"
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 13,
+          "del": 12,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-build/workspace.dsl",
+          "add": 11,
+          "del": 10,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/14-first-release/consequences.md",
+          "add": 11,
+          "del": 7,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": ".github/dependabot.yml",
+          "add": 14,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        },
+        {
+          "path": "docs/dashboards/base-plugin/state.json",
+          "add": 7,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/65-roadmap-after-1-0-0/architecture.md",
+          "add": 13,
+          "del": 1,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 7,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build.gradle.kts",
+          "add": 9,
+          "del": 3,
+          "bin": false,
+          "kind": "build",
+          "system": "repository-build"
+        }
+      ],
+      "rest": {
+        "files": 25,
+        "add": 99,
+        "del": 73
+      }
+    }
+  },
   "systems": [
     {
       "slug": "test-harness",
@@ -52,10 +893,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-26T04:15:42Z",
-    "updated": "2026-12-26T05:23:39Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-26T19:43:16Z",
+    "updated": "2026-12-26T19:43:16Z",
+    "detail": "Landed in PR #81.",
     "steps": [
       "sizing",
       "interview",
@@ -70,9 +911,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -310,9 +1149,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-26T05:23:39Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-26T19:43:16Z"
     },
     "history": {
       "sizing": [
@@ -793,6 +1631,85 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-26T04:15:42Z",
+          "ended": "2026-12-26T05:27:33Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "document",
+            "at": "2026-12-26T05:23:39Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "The comments read against the standard",
+                "state": "done",
+                "started": "2026-12-26T04:15:42Z",
+                "finished": "2026-12-26T04:28:49Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "The comments corrected",
+                "state": "done",
+                "started": "2026-12-26T04:28:49Z",
+                "finished": "2026-12-26T04:47:49Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "The API reference made",
+                "state": "done",
+                "finished": "2026-12-26T04:47:49Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "The plan's documents brought to the build",
+                "state": "done",
+                "started": "2026-12-26T04:47:49Z",
+                "finished": "2026-12-26T05:06:06Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-26T05:06:06Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "The state boards",
+                "state": "done",
+                "started": "2026-12-26T05:06:06Z",
+                "finished": "2026-12-26T05:22:04Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-26T05:22:04Z",
+                "finished": "2026-12-26T05:23:39Z"
+              }
+            ]
+          }
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-26T05:27:33Z",
+          "ended": "2026-12-26T19:43:16Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-26T05:27:33Z",
+            "note": "merging PR #81"
+          },
+          "detail": "Merge: merging it in PR #81."
+        }
       ]
     },
     "next": null,
@@ -912,6 +1829,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "label": "Plan accepted",
       "date": "2026-12-26",
       "ref": "plan.md"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-26",
+      "ref": "PR #81",
+      "note": "merged as c9b3b6a"
     }
   ],
   "trail": [
@@ -1055,6 +1979,18 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-26",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Merge: merging it in PR #81",
+      "ref": "PR #81"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Landed in PR #81, merge c9b3b6a",
+      "ref": "PR #81"
     }
   ],
   "rows": [
@@ -1125,68 +2061,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#51-what-names-the-release"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "The settings import `io.github.spartanlaboratories:build-catalog:1.0.0` as the catalog `spartan`, and no other file of the build names the release.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "The version is the one exact release `1.0.0`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "`gradle.properties` is unchanged. The test asks for one exact release version, and names neither `1.0.0` nor the `version` of that file.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "`build-logic` takes nothing from a release, and a gating test holds that.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          }
-        ],
-        "files": [
-          "settings.gradle.kts",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt"
-        ],
-        "changes": [
-          {
-            "what": "The header of the settings says that the two modules take their JVM library conventions from the release and their nested-build convention from `build-logic`.",
-            "why": "The plan's comment gave the release all of their conventions. No statement of the script differs.",
-            "when": "Document step",
-            "ref": "720237e",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1261,6 +2135,68 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.1, §6.1, §10",
         "link": "plan.md#51-what-names-the-release"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The settings import `io.github.spartanlaboratories:build-catalog:1.0.0` as the catalog `spartan`, and no other file of the build names the release.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "The version is the one exact release `1.0.0`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "`gradle.properties` is unchanged. The test asks for one exact release version, and names neither `1.0.0` nor the `version` of that file.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "`build-logic` takes nothing from a release, and a gating test holds that.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          }
+        ],
+        "files": [
+          "settings.gradle.kts",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt"
+        ],
+        "changes": [
+          {
+            "what": "The header of the settings says that the two modules take their JVM library conventions from the release and their nested-build convention from `build-logic`.",
+            "why": "The plan's comment gave the release all of their conventions. No statement of the script differs.",
+            "when": "Document step",
+            "ref": "720237e",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1298,48 +2234,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#52-one-copy-of-each-carried-tool"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "The root script requests the release's JVM library plugin with `apply false`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "Beside it stand detekt and the binary-compatibility validator, from `gradle/libs.versions.toml`, with `apply false`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "The whole build loads one copy of each tool, the newer of this build's version and the release's.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          }
-        ],
-        "files": [
-          "build.gradle.kts",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1404,6 +2298,48 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.2, §6.2, §10",
         "link": "plan.md#52-one-copy-of-each-carried-tool"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The root script requests the release's JVM library plugin with `apply false`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "Beside it stand detekt and the binary-compatibility validator, from `gradle/libs.versions.toml`, with `apply false`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "The whole build loads one copy of each tool, the newer of this build's version and the release's.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          }
+        ],
+        "files": [
+          "build.gradle.kts",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt"
+        ]
       }
     },
     {
@@ -1441,68 +2377,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#54-what-the-sources-do-not-meet"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "The module applies `alias(spartan.plugins.build.jvm.library)`, then `buildframework.nested-build-tests`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "The script switches off explicit API mode, the API check and detekt, each through the tool's own setting or task.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "The block `spartanBuild` sets Java 17 and Kotlin's API version 2.4.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "Each setting the harness had is kept, or its change is named in the plan. The script declares the standard library itself.",
-            "state": "as-planned",
-            "ref": "plan.md#7-the-harnesss-settings-carried-over",
-            "excerpt": {
-              "ref": "plan.md#7-the-harnesss-settings-carried-over",
-              "heading": "7. The harness's settings, carried over",
-              "paragraph": "Section 12 of the harness's plan lists what the module's script must carry over.",
-              "hash": "7fb99d287824"
-            }
-          }
-        ],
-        "files": [
-          "test-harness/build.gradle.kts",
-          "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/HarnessModuleGatingTest.kt"
-        ],
-        "changes": [
-          {
-            "what": "The script's comments say what the plugin does and what the script changes about it: the plugin leaves `test` to run every set, and the script narrows it.",
-            "why": "The comment says more exactly what holds there than the plan's block. No statement of the script differs.",
-            "when": "Document step",
-            "ref": "720237e",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1576,6 +2450,68 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.3, §5.4, §7, §10",
         "link": "plan.md#63-test-harnessbuildgradlekts"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The module applies `alias(spartan.plugins.build.jvm.library)`, then `buildframework.nested-build-tests`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "The script switches off explicit API mode, the API check and detekt, each through the tool's own setting or task.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "The block `spartanBuild` sets Java 17 and Kotlin's API version 2.4.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "Each setting the harness had is kept, or its change is named in the plan. The script declares the standard library itself.",
+            "state": "as-planned",
+            "ref": "plan.md#7-the-harnesss-settings-carried-over",
+            "excerpt": {
+              "ref": "plan.md#7-the-harnesss-settings-carried-over",
+              "heading": "7. The harness's settings, carried over",
+              "paragraph": "Section 12 of the harness's plan lists what the module's script must carry over.",
+              "hash": "7fb99d287824"
+            }
+          }
+        ],
+        "files": [
+          "test-harness/build.gradle.kts",
+          "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/HarnessModuleGatingTest.kt"
+        ],
+        "changes": [
+          {
+            "what": "The script's comments say what the plugin does and what the script changes about it: the plugin leaves `test` to run every set, and the script narrows it.",
+            "why": "The comment says more exactly what holds there than the plan's block. No statement of the script differs.",
+            "when": "Document step",
+            "ref": "720237e",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1613,70 +2549,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#54-what-the-sources-do-not-meet"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "The module applies `alias(spartan.plugins.build.jvm.library)`, then `buildframework.nested-build-tests`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "The script switches off detekt alone.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "Explicit API mode and the API check are on, and the empty dump `api/acceptance-tests.api` is committed.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "The script leaves logback out of the tests' run time, so they log through Gradle's own slf4j provider.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          }
-        ],
-        "files": [
-          "acceptance-tests/build.gradle.kts",
-          "acceptance-tests/api/acceptance-tests.api",
-          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/AcceptanceModuleGatingTest.kt",
-          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/LoggingProviderGatingTest.kt"
-        ],
-        "changes": [
-          {
-            "what": "The script's comments say that the module itself is Java 17, and not the harness alone.",
-            "why": "The comment says more exactly what holds there than the plan's block. No statement of the script differs.",
-            "when": "Document step",
-            "ref": "720237e",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1759,6 +2631,70 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.3, §5.4, §10",
         "link": "plan.md#64-acceptance-testsbuildgradlekts-and-its-api-dump"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The module applies `alias(spartan.plugins.build.jvm.library)`, then `buildframework.nested-build-tests`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "The script switches off detekt alone.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "Explicit API mode and the API check are on, and the empty dump `api/acceptance-tests.api` is committed.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "The script leaves logback out of the tests' run time, so they log through Gradle's own slf4j provider.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          }
+        ],
+        "files": [
+          "acceptance-tests/build.gradle.kts",
+          "acceptance-tests/api/acceptance-tests.api",
+          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/AcceptanceModuleGatingTest.kt",
+          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/LoggingProviderGatingTest.kt"
+        ],
+        "changes": [
+          {
+            "what": "The script's comments say that the module itself is Java 17, and not the harness alone.",
+            "why": "The comment says more exactly what holds there than the plan's block. No statement of the script differs.",
+            "when": "Document step",
+            "ref": "720237e",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1803,50 +2739,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#55-the-test-sets"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`testSets` names five sets in `test-harness` (gating, component, deterministic, integration and nonfunctional) and three in `acceptance-tests` (gating, end-to-end and nonfunctional).",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "Each named set's task fails when it selects no test. A set named without one was tried by hand and failed.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "Run on 2026-12-25, on Windows 11 with Gradle 9.7.1 and the JDK 21 toolchain.",
-              "hash": "8099df045b6b"
-            }
-          },
-          {
-            "text": "`test` selects the named sets that start no nested build, and `check` starts none.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          }
-        ],
-        "files": [
-          "test-harness/build.gradle.kts",
-          "acceptance-tests/build.gradle.kts",
-          "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/TestSetsGatingTest.kt",
-          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/TestSetsGatingTest.kt"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1913,6 +2805,50 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.5, §10",
         "link": "plan.md#55-the-test-sets"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`testSets` names five sets in `test-harness` (gating, component, deterministic, integration and nonfunctional) and three in `acceptance-tests` (gating, end-to-end and nonfunctional).",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "Each named set's task fails when it selects no test. A set named without one was tried by hand and failed.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "Run on 2026-12-25, on Windows 11 with Gradle 9.7.1 and the JDK 21 toolchain.",
+              "hash": "8099df045b6b"
+            }
+          },
+          {
+            "text": "`test` selects the named sets that start no nested build, and `check` starts none.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          }
+        ],
+        "files": [
+          "test-harness/build.gradle.kts",
+          "acceptance-tests/build.gradle.kts",
+          "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/TestSetsGatingTest.kt",
+          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/TestSetsGatingTest.kt"
+        ]
       }
     },
     {
@@ -1949,81 +2885,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`.github/dependabot.yml` allows `io.github.spartanlaboratories:build-catalog` and nothing else.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "The file's comment names the steps Dependabot does not offer. That is read in Dependabot's source; it has not run here yet.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "The file's comment and `CONTRIBUTING.md` say that such a step is made by hand.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "Its interval is `weekly`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "Its commits have the prefix `build`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          }
-        ],
-        "files": [
-          ".github/dependabot.yml",
-          "build-logic/build.gradle.kts",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
-          "CONTRIBUTING.md"
-        ],
-        "changes": [
-          {
-            "what": "The file's comment names the version whose letter it means, the release's.",
-            "why": "The comment says more exactly what holds there than the plan's block. No setting of the file differs.",
-            "when": "Document step",
-            "ref": "720237e",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2108,6 +2969,81 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §3, §5.1, §6.5, §10",
         "link": "plan.md#65-githubdependabotyml-new"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`.github/dependabot.yml` allows `io.github.spartanlaboratories:build-catalog` and nothing else.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "The file's comment names the steps Dependabot does not offer. That is read in Dependabot's source; it has not run here yet.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "The file's comment and `CONTRIBUTING.md` say that such a step is made by hand.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "Its interval is `weekly`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "Its commits have the prefix `build`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          }
+        ],
+        "files": [
+          ".github/dependabot.yml",
+          "build-logic/build.gradle.kts",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+          "CONTRIBUTING.md"
+        ],
+        "changes": [
+          {
+            "what": "The file's comment names the version whose letter it means, the release's.",
+            "why": "The comment says more exactly what holds there than the plan's block. No setting of the file differs.",
+            "when": "Document step",
+            "ref": "720237e",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -2145,6 +3081,93 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#91-the-tests"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The changed tests hold the new scripts to what they held the old ones to, so no check is lost.",
+            "ref": "plan.md#91-the-tests",
+            "excerpt": {
+              "ref": "plan.md#91-the-tests",
+              "heading": "9.1 The tests",
+              "paragraph": "No check is lost. The changed tests hold the two scripts to what they held them to before. The standard library's line stood in `buildframework.kotlin-jvm`, whose component test holds it there (`KotlinJvmConventionComponentTest`). The two scripts declare the library themselves now, so a gating test of each module holds the line. The JDK 21 toolchain, the set tasks and JUnit come from the release, and the component tests of `build-base` hold them. No test held the modules' Java level, their Kotlin API version or the logging provider of `acceptance-tests`, and the new ones do.",
+              "hash": "677757f49958"
+            }
+          },
+          {
+            "text": "Four new tests in `build-logic` hold the settings to the catalog of one exact release, `build-logic` to nothing of a release, the root's `plugins` block line by line, and the Dependabot file whole.",
+            "ref": "plan.md#91-the-tests",
+            "excerpt": {
+              "ref": "plan.md#91-the-tests",
+              "heading": "9.1 The tests",
+              "paragraph": "No check is lost. The changed tests hold the two scripts to what they held them to before. The standard library's line stood in `buildframework.kotlin-jvm`, whose component test holds it there (`KotlinJvmConventionComponentTest`). The two scripts declare the library themselves now, so a gating test of each module holds the line. The JDK 21 toolchain, the set tasks and JUnit come from the release, and the component tests of `build-base` hold them. No test held the modules' Java level, their Kotlin API version or the logging provider of `acceptance-tests`, and the new ones do.",
+              "hash": "677757f49958"
+            }
+          },
+          {
+            "text": "A new test in each of the two modules holds that a named set fails without a test, and that `test` runs the named sets that start no nested build.",
+            "ref": "plan.md#91-the-tests",
+            "excerpt": {
+              "ref": "plan.md#91-the-tests",
+              "heading": "9.1 The tests",
+              "paragraph": "No check is lost. The changed tests hold the two scripts to what they held them to before. The standard library's line stood in `buildframework.kotlin-jvm`, whose component test holds it there (`KotlinJvmConventionComponentTest`). The two scripts declare the library themselves now, so a gating test of each module holds the line. The JDK 21 toolchain, the set tasks and JUnit come from the release, and the component tests of `build-base` hold them. No test held the modules' Java level, their Kotlin API version or the logging provider of `acceptance-tests`, and the new ones do.",
+              "hash": "677757f49958"
+            }
+          },
+          {
+            "text": "A new test in `test-harness` holds its script to the release's plugin, then the nested-build convention, and nothing that publishes.",
+            "ref": "plan.md#91-the-tests",
+            "excerpt": {
+              "ref": "plan.md#91-the-tests",
+              "heading": "9.1 The tests",
+              "paragraph": "No check is lost. The changed tests hold the two scripts to what they held them to before. The standard library's line stood in `buildframework.kotlin-jvm`, whose component test holds it there (`KotlinJvmConventionComponentTest`). The two scripts declare the library themselves now, so a gating test of each module holds the line. The JDK 21 toolchain, the set tasks and JUnit come from the release, and the component tests of `build-base` hold them. No test held the modules' Java level, their Kotlin API version or the logging provider of `acceptance-tests`, and the new ones do.",
+              "hash": "677757f49958"
+            }
+          },
+          {
+            "text": "No other set gets a test, since the change is build scripts and the two modules' own sets run on the release.",
+            "ref": "plan.md#91-the-tests",
+            "excerpt": {
+              "ref": "plan.md#91-the-tests",
+              "heading": "9.1 The tests",
+              "paragraph": "No check is lost. The changed tests hold the two scripts to what they held them to before. The standard library's line stood in `buildframework.kotlin-jvm`, whose component test holds it there (`KotlinJvmConventionComponentTest`). The two scripts declare the library themselves now, so a gating test of each module holds the line. The JDK 21 toolchain, the set tasks and JUnit come from the release, and the component tests of `build-base` hold them. No test held the modules' Java level, their Kotlin API version or the logging provider of `acceptance-tests`, and the new ones do.",
+              "hash": "677757f49958"
+            }
+          }
+        ],
+        "defense": "The build scripts are what this change is, and the gating set is where this repository holds its scripts. No other set gains anything: the two modules' own sets run on the release already.",
+        "steps": [
+          {
+            "id": "gating-changed",
+            "what": "Bring the three classes that read the old scripts to the new text.",
+            "files": [
+              "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/TestSetsGatingTest.kt",
+              "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/TestSetsGatingTest.kt",
+              "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/AcceptanceModuleGatingTest.kt"
+            ],
+            "check": "each class holds the rule it held",
+            "link": "plan.md#91-the-tests"
+          },
+          {
+            "id": "gating-new",
+            "what": "Add the tests of the release's name, the root's block, the Dependabot file and the harness's script.",
+            "files": [
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
+              "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/HarnessModuleGatingTest.kt"
+            ],
+            "check": "each fault put in on purpose fails its test",
+            "link": "plan.md#94-faults-put-in-on-purpose"
+          }
+        ],
+        "tests": [
+          "gating — `RootBuildFilesGatingTest`, `HarnessModuleGatingTest`, `AcceptanceModuleGatingTest` and both `TestSetsGatingTest` classes"
+        ],
+        "risks": [
+          "The tests read most of the two scripts as text, so they hold that a statement stands there, not what it does."
+        ],
+        "source": "plan.md §9.1, §9.4; consequences.md §8",
+        "link": "plan.md#91-the-tests"
+      },
       "asBuilt": {
         "state": "amended",
         "statements": [
@@ -2251,93 +3274,6 @@ window.dashboardLive&&window.dashboardLive("plan",
             "link": "final-implementation.md#deviations"
           }
         ]
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "The changed tests hold the new scripts to what they held the old ones to, so no check is lost.",
-            "ref": "plan.md#91-the-tests",
-            "excerpt": {
-              "ref": "plan.md#91-the-tests",
-              "heading": "9.1 The tests",
-              "paragraph": "No check is lost. The changed tests hold the two scripts to what they held them to before. The standard library's line stood in `buildframework.kotlin-jvm`, whose component test holds it there (`KotlinJvmConventionComponentTest`). The two scripts declare the library themselves now, so a gating test of each module holds the line. The JDK 21 toolchain, the set tasks and JUnit come from the release, and the component tests of `build-base` hold them. No test held the modules' Java level, their Kotlin API version or the logging provider of `acceptance-tests`, and the new ones do.",
-              "hash": "677757f49958"
-            }
-          },
-          {
-            "text": "Four new tests in `build-logic` hold the settings to the catalog of one exact release, `build-logic` to nothing of a release, the root's `plugins` block line by line, and the Dependabot file whole.",
-            "ref": "plan.md#91-the-tests",
-            "excerpt": {
-              "ref": "plan.md#91-the-tests",
-              "heading": "9.1 The tests",
-              "paragraph": "No check is lost. The changed tests hold the two scripts to what they held them to before. The standard library's line stood in `buildframework.kotlin-jvm`, whose component test holds it there (`KotlinJvmConventionComponentTest`). The two scripts declare the library themselves now, so a gating test of each module holds the line. The JDK 21 toolchain, the set tasks and JUnit come from the release, and the component tests of `build-base` hold them. No test held the modules' Java level, their Kotlin API version or the logging provider of `acceptance-tests`, and the new ones do.",
-              "hash": "677757f49958"
-            }
-          },
-          {
-            "text": "A new test in each of the two modules holds that a named set fails without a test, and that `test` runs the named sets that start no nested build.",
-            "ref": "plan.md#91-the-tests",
-            "excerpt": {
-              "ref": "plan.md#91-the-tests",
-              "heading": "9.1 The tests",
-              "paragraph": "No check is lost. The changed tests hold the two scripts to what they held them to before. The standard library's line stood in `buildframework.kotlin-jvm`, whose component test holds it there (`KotlinJvmConventionComponentTest`). The two scripts declare the library themselves now, so a gating test of each module holds the line. The JDK 21 toolchain, the set tasks and JUnit come from the release, and the component tests of `build-base` hold them. No test held the modules' Java level, their Kotlin API version or the logging provider of `acceptance-tests`, and the new ones do.",
-              "hash": "677757f49958"
-            }
-          },
-          {
-            "text": "A new test in `test-harness` holds its script to the release's plugin, then the nested-build convention, and nothing that publishes.",
-            "ref": "plan.md#91-the-tests",
-            "excerpt": {
-              "ref": "plan.md#91-the-tests",
-              "heading": "9.1 The tests",
-              "paragraph": "No check is lost. The changed tests hold the two scripts to what they held them to before. The standard library's line stood in `buildframework.kotlin-jvm`, whose component test holds it there (`KotlinJvmConventionComponentTest`). The two scripts declare the library themselves now, so a gating test of each module holds the line. The JDK 21 toolchain, the set tasks and JUnit come from the release, and the component tests of `build-base` hold them. No test held the modules' Java level, their Kotlin API version or the logging provider of `acceptance-tests`, and the new ones do.",
-              "hash": "677757f49958"
-            }
-          },
-          {
-            "text": "No other set gets a test, since the change is build scripts and the two modules' own sets run on the release.",
-            "ref": "plan.md#91-the-tests",
-            "excerpt": {
-              "ref": "plan.md#91-the-tests",
-              "heading": "9.1 The tests",
-              "paragraph": "No check is lost. The changed tests hold the two scripts to what they held them to before. The standard library's line stood in `buildframework.kotlin-jvm`, whose component test holds it there (`KotlinJvmConventionComponentTest`). The two scripts declare the library themselves now, so a gating test of each module holds the line. The JDK 21 toolchain, the set tasks and JUnit come from the release, and the component tests of `build-base` hold them. No test held the modules' Java level, their Kotlin API version or the logging provider of `acceptance-tests`, and the new ones do.",
-              "hash": "677757f49958"
-            }
-          }
-        ],
-        "defense": "The build scripts are what this change is, and the gating set is where this repository holds its scripts. No other set gains anything: the two modules' own sets run on the release already.",
-        "steps": [
-          {
-            "id": "gating-changed",
-            "what": "Bring the three classes that read the old scripts to the new text.",
-            "files": [
-              "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/TestSetsGatingTest.kt",
-              "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/TestSetsGatingTest.kt",
-              "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/gating/build/acceptance/AcceptanceModuleGatingTest.kt"
-            ],
-            "check": "each class holds the rule it held",
-            "link": "plan.md#91-the-tests"
-          },
-          {
-            "id": "gating-new",
-            "what": "Add the tests of the release's name, the root's block, the Dependabot file and the harness's script.",
-            "files": [
-              "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/buildlogic/RootBuildFilesGatingTest.kt",
-              "test-harness/src/test/kotlin/com/spartanlabs/testing/gating/harness/HarnessModuleGatingTest.kt"
-            ],
-            "check": "each fault put in on purpose fails its test",
-            "link": "plan.md#94-faults-put-in-on-purpose"
-          }
-        ],
-        "tests": [
-          "gating — `RootBuildFilesGatingTest`, `HarnessModuleGatingTest`, `AcceptanceModuleGatingTest` and both `TestSetsGatingTest` classes"
-        ],
-        "risks": [
-          "The tests read most of the two scripts as text, so they hold that a statement stands there, not what it does."
-        ],
-        "source": "plan.md §9.1, §9.4; consequences.md §8",
-        "link": "plan.md#91-the-tests"
       }
     },
     {
@@ -2375,57 +3311,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#611-what-does-not-change"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`CONTRIBUTING.md` has the section \"The modules the latest release builds\", which also names the steps of the version Dependabot does not offer. The places that said otherwise are corrected.",
-            "state": "amended",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "`CHANGELOG.md` has the entry of this change under `## [Unreleased]`, in a `Changed` group.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "The README is unchanged.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          }
-        ],
-        "files": [
-          "CONTRIBUTING.md",
-          "CHANGELOG.md"
-        ],
-        "changes": [
-          {
-            "what": "The section says that a step which adds, changes or drops the letter at the end of the version is made by hand.",
-            "why": "Dependabot offers no such step, and the plan as first accepted did not say so.",
-            "when": "Quality Review 1 fixes",
-            "ref": "a264202",
-            "link": "plan.md#51-what-names-the-release"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2485,6 +3370,57 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §6.10, §8.1",
         "link": "plan.md#81-what-moves"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`CONTRIBUTING.md` has the section \"The modules the latest release builds\", which also names the steps of the version Dependabot does not offer. The places that said otherwise are corrected.",
+            "state": "amended",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "`CHANGELOG.md` has the entry of this change under `## [Unreleased]`, in a `Changed` group.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "The README is unchanged.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          }
+        ],
+        "files": [
+          "CONTRIBUTING.md",
+          "CHANGELOG.md"
+        ],
+        "changes": [
+          {
+            "what": "The section says that a step which adds, changes or drops the letter at the end of the version is made by hand.",
+            "why": "Dependabot offers no such step, and the plan as first accepted did not say so.",
+            "when": "Quality Review 1 fixes",
+            "ref": "a264202",
+            "link": "plan.md#51-what-names-the-release"
+          }
+        ]
       }
     },
     {
@@ -2522,65 +3458,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#83-marks-on-the-older-documents"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "Ten older documents have the 32 marks the plan now lists, dated 2026-12-25, and no other edit. The roadmap's table of units gives this one as landed.",
-            "state": "amended",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "The marks on what the release settled rest on what Maven Central serves for `1.0.0`: nine version folders with the 32 files planned, each signed.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          },
-          {
-            "text": "The landed units' plans have no mark.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          }
-        ],
-        "files": [
-          "docs/plans/1-jvm-build-framework/architecture.md",
-          "docs/plans/1-jvm-build-framework/consequences.md",
-          "docs/plans/1-jvm-build-framework/3-repository-build/consequences.md",
-          "docs/plans/1-jvm-build-framework/4-test-harness/consequences.md",
-          "docs/plans/1-jvm-build-framework/10-published-version-catalog/consequences.md",
-          "docs/plans/1-jvm-build-framework/11-markers/consequences.md",
-          "docs/plans/1-jvm-build-framework/12-acceptance-tests/consequences.md",
-          "docs/plans/1-jvm-build-framework/14-first-release/consequences.md",
-          "docs/plans/65-roadmap-after-1-0-0/architecture.md",
-          "docs/plans/65-roadmap-after-1-0-0/consequences.md"
-        ],
-        "changes": [
-          {
-            "what": "Two more places have a mark, 32 in all: what configures the two modules, in section 6.1 of the framework's design, and what the roadmap assumes of Dependabot.",
-            "why": "Both said other than the build shows.",
-            "when": "Quality Review 2 fixes",
-            "ref": "a264202",
-            "link": "plan.md#83-marks-on-the-older-documents"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2651,6 +3528,65 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §8.2, §8.3",
         "link": "plan.md#83-marks-on-the-older-documents"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "Ten older documents have the 32 marks the plan now lists, dated 2026-12-25, and no other edit. The roadmap's table of units gives this one as landed.",
+            "state": "amended",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "The marks on what the release settled rest on what Maven Central serves for `1.0.0`: nine version folders with the 32 files planned, each signed.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          },
+          {
+            "text": "The landed units' plans have no mark.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          }
+        ],
+        "files": [
+          "docs/plans/1-jvm-build-framework/architecture.md",
+          "docs/plans/1-jvm-build-framework/consequences.md",
+          "docs/plans/1-jvm-build-framework/3-repository-build/consequences.md",
+          "docs/plans/1-jvm-build-framework/4-test-harness/consequences.md",
+          "docs/plans/1-jvm-build-framework/10-published-version-catalog/consequences.md",
+          "docs/plans/1-jvm-build-framework/11-markers/consequences.md",
+          "docs/plans/1-jvm-build-framework/12-acceptance-tests/consequences.md",
+          "docs/plans/1-jvm-build-framework/14-first-release/consequences.md",
+          "docs/plans/65-roadmap-after-1-0-0/architecture.md",
+          "docs/plans/65-roadmap-after-1-0-0/consequences.md"
+        ],
+        "changes": [
+          {
+            "what": "Two more places have a mark, 32 in all: what configures the two modules, in section 6.1 of the framework's design, and what the roadmap assumes of Dependabot.",
+            "why": "Both said other than the build shows.",
+            "when": "Quality Review 2 fixes",
+            "ref": "a264202",
+            "link": "plan.md#83-marks-on-the-older-documents"
+          }
+        ]
       }
     },
     {
@@ -2688,44 +3624,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "CI's workflow and its init script are unchanged. CI's first run on this change is still to come.",
-            "state": "as-planned",
-            "ref": "consequences.md#7-follow-ups-this-unit-leaves",
-            "excerpt": {
-              "ref": "consequences.md#7-follow-ups-this-unit-leaves",
-              "heading": "7. Follow-ups this unit leaves",
-              "paragraph": "The follow-ups of `plan.md` section 13, and what else is still to be done. All are open.",
-              "hash": "ea1ba34e3927"
-            }
-          },
-          {
-            "text": "The release workflow is unchanged, and resolves the release at the next change that moves a version.",
-            "state": "as-planned",
-            "ref": "consequences.md#7-follow-ups-this-unit-leaves",
-            "excerpt": {
-              "ref": "consequences.md#7-follow-ups-this-unit-leaves",
-              "heading": "7. Follow-ups this unit leaves",
-              "paragraph": "The follow-ups of `plan.md` section 13, and what else is still to be done. All are open.",
-              "hash": "ea1ba34e3927"
-            }
-          },
-          {
-            "text": "The Pages workflow is unchanged, and its mirror is still #74's.",
-            "state": "as-planned",
-            "ref": "consequences.md#7-follow-ups-this-unit-leaves",
-            "excerpt": {
-              "ref": "consequences.md#7-follow-ups-this-unit-leaves",
-              "heading": "7. Follow-ups this unit leaves",
-              "paragraph": "The follow-ups of `plan.md` section 13, and what else is still to be done. All are open.",
-              "hash": "ea1ba34e3927"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2768,6 +3666,44 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.6, §10",
         "link": "plan.md#56-ci-the-release-workflow-and-the-pages-workflow"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "CI's workflow and its init script are unchanged. CI's first run on this change is still to come.",
+            "state": "as-planned",
+            "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+              "heading": "7. Follow-ups this unit leaves",
+              "paragraph": "The follow-ups of `plan.md` section 13, and what else is still to be done. All are open.",
+              "hash": "20f33bef78cd"
+            }
+          },
+          {
+            "text": "The release workflow is unchanged, and resolves the release at the next change that moves a version.",
+            "state": "as-planned",
+            "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+              "heading": "7. Follow-ups this unit leaves",
+              "paragraph": "The follow-ups of `plan.md` section 13, and what else is still to be done. All are open.",
+              "hash": "20f33bef78cd"
+            }
+          },
+          {
+            "text": "The Pages workflow is unchanged, and its mirror is still #74's.",
+            "state": "as-planned",
+            "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+              "heading": "7. Follow-ups this unit leaves",
+              "paragraph": "The follow-ups of `plan.md` section 13, and what else is still to be done. All are open.",
+              "hash": "20f33bef78cd"
+            }
+          }
+        ]
       }
     },
     {
@@ -2804,33 +3740,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#1-requirements"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "Outside the gating set no source of either module changed. The unit `test-modules-conventions` has no issue yet.",
-            "state": "as-planned",
-            "ref": "consequences.md#7-follow-ups-this-unit-leaves",
-            "excerpt": {
-              "ref": "consequences.md#7-follow-ups-this-unit-leaves",
-              "heading": "7. Follow-ups this unit leaves",
-              "paragraph": "The follow-ups of `plan.md` section 13, and what else is still to be done. All are open.",
-              "hash": "ea1ba34e3927"
-            }
-          },
-          {
-            "text": "`test-harness` switches off explicit API mode, the API check and detekt, and `acceptance-tests` detekt alone.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2861,6 +3770,33 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §4, §13",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "Outside the gating set no source of either module changed. The unit `test-modules-conventions` has no issue yet.",
+            "state": "as-planned",
+            "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+            "excerpt": {
+              "ref": "consequences.md#7-follow-ups-this-unit-leaves",
+              "heading": "7. Follow-ups this unit leaves",
+              "paragraph": "The follow-ups of `plan.md` section 13, and what else is still to be done. All are open.",
+              "hash": "20f33bef78cd"
+            }
+          },
+          {
+            "text": "`test-harness` switches off explicit API mode, the API check and detekt, and `acceptance-tests` detekt alone.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          }
+        ]
       }
     },
     {
@@ -2905,33 +3841,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "consequences.md#3-adoption"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "The release builds no other module of this repository.",
-            "state": "as-planned",
-            "ref": "consequences.md#3-adoption",
-            "excerpt": {
-              "ref": "consequences.md#3-adoption",
-              "heading": "3. Adoption",
-              "paragraph": "In the terms of R-151 (Systems — the system types and the adoption state) this repository's build is declined until this change and augmented from then on: the framework builds two modules, and `build-logic` adds what no release gives them or the others yet. What becomes of each convention is in the roadmap's section 7.1. Every module of the build, with its verdict:",
-              "hash": "afd68dd8e7bb"
-            }
-          },
-          {
-            "text": "`build-logic` builds every other module, and none of its conventions changed.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
-              "hash": "f0191f59d3a2"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2962,11 +3871,38 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §4; consequences.md §3",
         "link": "consequences.md#3-adoption"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The release builds no other module of this repository.",
+            "state": "as-planned",
+            "ref": "consequences.md#3-adoption",
+            "excerpt": {
+              "ref": "consequences.md#3-adoption",
+              "heading": "3. Adoption",
+              "paragraph": "In the terms of R-151 (Systems — the system types and the adoption state) this repository's build is declined until this change and augmented from then on: the framework builds two modules, and `build-logic` adds what no release gives them or the others yet. What becomes of each convention is in the roadmap's section 7.1. Every module of the build, with its verdict:",
+              "hash": "afd68dd8e7bb"
+            }
+          },
+          {
+            "text": "`build-logic` builds every other module, and none of its conventions changed.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "The framework's latest release, `1.0.0` as Maven Central serves it, builds `test-harness` and `acceptance-tests`. `build-logic` builds every other module. Every statement and every test is the one the plan gives in section 6. Some comments say more than there, which is the one deviation below.",
+              "hash": "f0191f59d3a2"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "No library's build sees this change: no published file changes and no version moves. This repository's own builds need the framework's latest release from now on, and fail at their start without it. A change to the framework reaches `test-harness` and `acceptance-tests` only with the release that holds it, and each later release is taken up here by a change of its own.",
     "release": {
       "bump": "none",
@@ -3056,7 +3992,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     ],
     "api": [],
     "conversion": [],
-    "source": "consequences.md §1 to §4, §8; plan.md §5.6",
+    "source": "consequences.md §1 to §4, §8; final-implementation.md, Verification; plan.md §5.6",
     "link": "consequences.md",
     "changes": [
       {
@@ -3080,7 +4016,137 @@ window.dashboardLive&&window.dashboardLive("plan",
         "when": "Quality Review 1 fixes",
         "link": "consequences.md#2-blast-radius-in-this-repository"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "c60fbcf",
+        "merge": "c9b3b6a",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "acceptance-tests/api/acceptance-tests.api",
+          "module": "acceptance-tests",
+          "changed": false,
+          "before": null,
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": false,
+          "before": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "after": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "markers-core/api/markers-core.api",
+          "module": "markers-core",
+          "changed": false,
+          "before": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "after": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-26T04:01:27Z",

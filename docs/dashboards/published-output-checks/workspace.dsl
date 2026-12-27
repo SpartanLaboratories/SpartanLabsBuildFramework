@@ -1,5 +1,5 @@
 // published-output-checks — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework fix/issue-63-umbrella-missing-module-folder 99fd868 (2026-12-26). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework fix/issue-73-java-floor-versioned-classes 186bcab (2026-12-27). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -19,7 +19,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 jarTask = component "verifyUmbrellaSourcesJar and verifyUmbrellaJavadocJar" "Check that each listed module has a folder and that an umbrella's jars hold the modules' sources and pages." "two cacheable tasks" "Internal"
                 results = component "Check results" "The report line of a pass and the failure of a finding, the same for every check." "internal functions" "Internal"
                 // ---- the scans ----
-                floorScan = component "JavaFloorScan" "Reads class files and module metadata against a Java release." "internal object" "Internal"
+                floorScan = component "JavaFloorScan" "Reads class files, the versioned ones the release loads among them, and module metadata against a Java release." "internal object" "Internal"
                 logScan = component "LoggingBackendScan" "Knows a backend by its module or by the files slf4j looks for." "internal object" "Internal"
                 metaScan = component "ReleasableMetadataScan" "Reads a module metadata file against a version, pins and a tag." "internal object" "Internal"
                 jarScan = component "UmbrellaJarScan" "Compares a jar's entries with the modules' own source files, and finds the listed modules with no folder." "internal object" "Internal"
