@@ -124,6 +124,7 @@ private fun Project.registerReleasableMetadata(
         task.description = "Checks that the library's module metadata is fit to publish."
         task.moduleMetadata.from(outputs.moduleMetadata)
         task.publishedVersion.set(outputs.version)
+        task.publishesCatalog.set(false)
         task.strictPins.set(settings.strictPins)
         task.releaseTag.set(providers.gradleProperty(RELEASE_TAG_PROPERTY))
         task.report.set(layout.buildDirectory.file("reports/releasable-metadata/$VERIFY_RELEASABLE_METADATA.txt"))

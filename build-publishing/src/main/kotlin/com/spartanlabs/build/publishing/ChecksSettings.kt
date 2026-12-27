@@ -14,10 +14,11 @@ import org.gradle.api.tasks.Nested
 //endregion
 
 /**
- * The settings of the checks of a library's published output. The Java-floor check, the release-metadata check and the
+ * The settings of the checks of a module's published output. The Java-floor check, the release-metadata check and the
  * logging-backend check run by default; the two umbrella-jar checks run once [umbrellaJars] names a module. A library
  * switches the logging-backend check off, bars more modules, states its strict pins and names an umbrella's modules
- * here. The Java floor the checks hold the library to is `spartanBuild.javaFloor`.
+ * here. The Java floor the checks hold the library to is `spartanBuild.javaFloor`. A version catalog has the
+ * release-metadata check alone.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.
@@ -41,7 +42,7 @@ public abstract class ChecksSettings internal constructor() {
         action.execute(loggingBackend)
     }
 
-    /** The settings of the check that the library's module metadata is fit to publish. */
+    /** The settings of the check that the module's published metadata is fit to publish. */
     @get:Nested
     public abstract val releaseMetadata: ReleaseMetadataSettings
 
@@ -96,10 +97,11 @@ public abstract class LoggingBackendSettings internal constructor() {
 }
 
 /**
- * The settings of the release-metadata check, which fails when the library's module metadata is not fit to publish:
+ * The settings of the release-metadata check, which fails when a module's published metadata is not fit to publish:
  * when its version is not the published one, when a release depends on a snapshot, when a strict pin is missing, when
- * it has no library variant to check, and when the release tag in the Gradle property `spartanBuild.releaseTag` is none
- * of the published version, `v` and that version, and the module's artifactId, `-` and that version.
+ * it has no library variant to check, when the release tag in the Gradle property `spartanBuild.releaseTag` is none of
+ * the published version, `v` and that version, and the module's artifactId, `-` and that version, and, for a version
+ * catalog, when a release names a snapshot in an entry.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.
@@ -114,9 +116,17 @@ public abstract class ReleaseMetadataSettings internal constructor() {
      * The modules the library pins with `strictly`, each as `group:module` to the version it is pinned at, such as
      * `strictPins.put("org.example:core", "1.0.0")`. Default: empty. A value may be a provider, so a pin can follow a
      * module's version. The check fails where the metadata does not carry a pin as `strictly` at its version, and
-     * where no library variant depends on a pinned module.
+     * where no library variant depends on a pinned module. It has no effect on a version catalog.
      */
     public abstract val strictPins: MapProperty<String, String>
+
+    /**
+     * Whether a version catalog is held to its entries' versions: at a release version, the check fails while a
+     * version, a library or a plugin of the catalog asks for a `-SNAPSHOT` version. Default: `true`. Off, the catalog's
+     * entries are not read. It reaches version catalogs only: a library's release and a Gradle plugin's always fail on
+     * a snapshot dependency.
+     */
+    public abstract val failOnCatalogSnapshots: Property<Boolean>
 }
 
 /**

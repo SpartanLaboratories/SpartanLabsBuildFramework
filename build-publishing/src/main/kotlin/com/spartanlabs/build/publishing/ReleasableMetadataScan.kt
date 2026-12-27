@@ -27,8 +27,10 @@ internal data class MetadataScan(val findings: List<String>, val libraryVariants
  */
 internal object ReleasableMetadataScan {
     //region constants
+    /** What a version that is a snapshot ends in. */
+    internal const val SNAPSHOT_SUFFIX = "-SNAPSHOT"
+
     private const val CATEGORY = "org.gradle.category"
-    private const val SNAPSHOT_SUFFIX = "-SNAPSHOT"
     private const val DEPENDENCIES = "dependencies"
     private const val CONSTRAINTS = "dependencyConstraints"
     private const val STRICTLY = "strictly"

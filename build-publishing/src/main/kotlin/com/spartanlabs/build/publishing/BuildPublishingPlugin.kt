@@ -56,6 +56,7 @@ internal class BuildPublishingPlugin @Inject constructor(private val features: B
         val checks = blocks.create("checks", ChecksSettings::class.java)
         repository.sourceRef.convention(DEFAULT_SOURCE_REF)
         checks.loggingBackend.enabled.convention(true)
+        checks.releaseMetadata.failOnCatalogSnapshots.convention(true)
 
         target.configurePublication(pom, repository, features.isolatedProjects.active)
         target.configureApiDocs(apiDocs)

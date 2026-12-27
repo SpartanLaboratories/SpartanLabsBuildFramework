@@ -42,12 +42,13 @@ class ChecksSettingsComponentTest {
     @TempDir lateinit var directory: File
 
     @JUnitTest
-    fun `the logging-backend check is on and every collection is empty by default`() {
+    fun `the logging-backend check and the rule for a catalog are on and every collection is empty by default`() {
         val checks = inMemoryProject(directory, PluginIds.KOTLIN_JVM, PluginIds.PUBLISHING).checksSettings()
 
         assertEquals(true, checks.loggingBackend.enabled.get())
         assertEquals(emptySet(), checks.loggingBackend.additionalBarredModules.get())
         assertEquals(emptyMap(), checks.releaseMetadata.strictPins.get())
+        assertEquals(true, checks.releaseMetadata.failOnCatalogSnapshots.get())
         assertEquals(emptySet(), checks.umbrellaJars.modules.get())
     }
 
@@ -104,6 +105,7 @@ class ChecksSettingsComponentTest {
             loggingBackend.enabled.set(project.unread<Boolean>())
             loggingBackend.additionalBarredModules.set(project.unread<Set<String>>())
             releaseMetadata.strictPins.set(project.unread<Map<String, String>>())
+            releaseMetadata.failOnCatalogSnapshots.set(project.unread<Boolean>())
             umbrellaJars.modules.set(project.unread<Set<String>>())
         }
 
