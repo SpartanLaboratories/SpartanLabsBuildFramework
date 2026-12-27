@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-27T00:39:20Z",
+  "generated": "2026-12-27T06:51:06Z",
   "asOf": "2026-12-27",
   "tree": {
     "ref": "main",
-    "sha": "29ae80f"
+    "sha": "0526fb6"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -139,8 +139,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 73,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-27T00:55:31Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -384,9 +386,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "5 of 37 units landed; #73 in progress; #37 up next.",
+      "detail": "6 of 37 units landed; #37 in progress; #78 up next.",
       "since": "2026-12-25T16:52:29Z",
-      "updated": "2026-12-26T19:43:36Z",
+      "updated": "2026-12-27T01:00:25Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -394,13 +396,13 @@ window.dashboardLive&&window.dashboardLive("board",
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 5,
+        "landed": 6,
         "total": 37
       },
       "active": false,
       "chain": {
         "total": 37,
-        "landed": 5,
+        "landed": 6,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -408,14 +410,14 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 73,
-            "slug": "java-floor-versioned-classes",
+            "issue": 37,
+            "slug": "isolated-projects-limit",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 37,
-          "slug": "isolated-projects-limit",
+          "issue": 78,
+          "slug": "plugin-and-catalog-modules",
           "blockedBy": []
         },
         "units": [
@@ -454,13 +456,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 6,
             "issue": 73,
             "name": "Java-floor check: versioned classes",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 7,
             "issue": 37,
             "name": "The JVM library plugin under isolated projects",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 8,
@@ -6185,23 +6187,199 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library/dashboard.html",
+      "folder": "1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library/",
+      "branch": "fix/issue-37-isolated-projects-root-library",
       "system": "jvm-library-plugin",
-      "step": null,
-      "detail": "",
-      "qa": [],
-      "status": "not-started",
-      "tracker": {
-        "branch": null,
-        "pr": null
-      },
-      "active": false,
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-27T06:25:43Z",
+      "updated": "2026-12-27T06:50:45Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-27",
+          "at": "2026-12-27T06:18:08Z",
+          "findings": {
+            "test": 3,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 3
+          },
+          "route": "remediation",
+          "note": "All 485 tests that exercise the change pass, and the code review found nothing. The three findings are gaps in the tests: there is no gating test, no fast test of the plugin's own failure path, and the causes of a failure are tested at one depth alone. Closing them changes no production line. This rests on the run's report of the review; the review's own report was not read for this board."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-27",
+          "at": "2026-12-27T06:22:58Z",
+          "findings": {
+            "test": 1,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 1
+          },
+          "route": "remediation",
+          "note": "The three gaps of Quality Review 1 are closed and all 490 tests pass, with no finding in the code. The one finding is a gap in the tests: no test applies the plugin with isolated projects off and the same violation thrown. Closing it changes no production line. This rests on the run's report of the review; the review's own report was not read for this board."
+        },
+        {
+          "pass": 3,
+          "verdict": "approved",
+          "date": "2026-12-27",
+          "at": "2026-12-27T06:25:43Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          }
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": 7,
       "landed": null,
-      "reconciliation": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "JVM library plugin",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-27T05:20:49Z",
+            "to": "2026-12-27T05:32:12Z",
+            "ms": 683000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-27T05:42:29Z",
+            "to": "2026-12-27T05:48:58Z",
+            "ms": 389000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-27T05:48:58Z",
+            "to": "2026-12-27T05:50:29Z",
+            "ms": 91000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-27T05:50:29Z",
+            "to": "2026-12-27T06:02:42Z",
+            "ms": 733000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-27T06:02:42Z",
+            "to": "2026-12-27T06:18:08Z",
+            "ms": 926000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-27T06:18:08Z",
+            "to": "2026-12-27T06:21:14Z",
+            "ms": 186000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-27T06:21:14Z",
+            "to": "2026-12-27T06:22:58Z",
+            "ms": 104000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-27T06:22:58Z",
+            "to": "2026-12-27T06:24:19Z",
+            "ms": 81000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-27T06:24:19Z",
+            "to": "2026-12-27T06:25:43Z",
+            "ms": 84000
+          }
+        ],
+        "activeMs": 3277000,
+        "untimed": 1,
+        "rows": 6,
+        "asBuilt": {
+          "amended": 2,
+          "as-planned": 4
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-27T06:18:08Z",
+            "findings": {
+              "test": 3,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-27T06:22:58Z",
+            "findings": {
+              "test": 1,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "approved",
+            "at": "2026-12-27T06:25:43Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-27T05:20:49Z",
+        "merged": null
+      },
       "group": "other",
       "order": 27
     },
@@ -7472,7 +7650,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 73,
       "title": "verifyJavaFloor skips versioned classes that the floor's own Java release loads",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-25",
       "parent": null,
       "waitsOn": [],
@@ -7480,17 +7659,17 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 65,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/dashboard.html",
       "folder": "1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/",
-      "branch": "fix/issue-73-java-floor-versioned-classes",
+      "branch": null,
       "system": "published-output-checks",
-      "step": "document",
-      "detail": "Document: 5 of 7 stages done; State boards current.",
-      "since": "2026-12-27T00:08:48Z",
-      "updated": "2026-12-27T00:33:17Z",
+      "step": "landed",
+      "detail": "Landed in PR #88.",
+      "since": "2026-12-27T01:00:04Z",
+      "updated": "2026-12-27T01:00:04Z",
       "qa": [
         {
           "pass": 1,
@@ -7526,15 +7705,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": 9,
-      "landed": null,
+      "landed": {
+        "pr": 88,
+        "merge": "f72c54bfee86afa13f7ba7107837e19a7f6c9bd8",
+        "version": null,
+        "date": "2026-12-27"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Published-output checks",
       "run": {
         "visits": [
@@ -7591,9 +7775,36 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-27T00:07:36Z",
             "to": "2026-12-27T00:08:48Z",
             "ms": 72000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-27T00:08:48Z",
+            "to": "2026-12-27T00:44:29Z",
+            "ms": 2141000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-27T00:44:29Z",
+            "to": "2026-12-27T00:45:12Z",
+            "ms": 43000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-27T00:45:12Z",
+            "to": "2026-12-27T00:55:30Z",
+            "ms": 618000
           }
         ],
-        "activeMs": 15576000,
+        "activeMs": 18378000,
         "untimed": 1,
         "rows": 8,
         "asBuilt": {
@@ -7625,7 +7836,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-26T19:49:12Z",
-        "merged": null
+        "merged": "2026-12-27T00:55:30Z"
       },
       "group": "other",
       "order": 39
@@ -7877,7 +8088,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 73,
           "title": "verifyJavaFloor skips versioned classes that the floor's own Java release loads",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 71,

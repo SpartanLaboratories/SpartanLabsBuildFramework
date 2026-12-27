@@ -92,7 +92,7 @@
             "t": "JVM library plugin",
             "s": "built · framework line · released",
             "d": {
-              "role": "build-jvm-library, the plugin io.github.spartanlaboratories.build.jvm-library: checks first that the build-base beside it is of its own framework version, then applies the base plugin, java-library, the Kotlin JVM plugin and the binary-compatibility validator. It hands spartanBuild to them as conventions: javaFloor to Kotlin's jvmTarget, which each Kotlin compile task's -Xjdk-release and each Java compile task's release follow; the Kotlin language version, and the API version only when one is set; the library's opt-in marker to the validator's task, beside the validator's own. Explicit API mode is on unless the build chose a mode before it. It calls the base plugin's target seam once, with the test source set. Its classes are internal, so its API dump is empty. It publishes build-base in compile scope, so a convention plugin of a library's own compiles spartanBuild { } with this plugin's marker alone. Configured by build-logic's plugin-module, test-sets, nested-build-tests and publication conventions; built, and released at 1.0.0 on 2026-12-24.",
+              "role": "build-jvm-library, the plugin io.github.spartanlaboratories.build.jvm-library: checks first that the build-base beside it is of its own framework version, then applies the base plugin, java-library, the Kotlin JVM plugin and the binary-compatibility validator. When the validator fails because Gradle's isolated projects are on and the project has projects below it, it says so and names both ways out. It hands spartanBuild to them as conventions: javaFloor to Kotlin's jvmTarget, which each Kotlin compile task's -Xjdk-release and each Java compile task's release follow; the Kotlin language version, and the API version only when one is set; the library's opt-in marker to the validator's task, beside the validator's own. Explicit API mode is on unless the build chose a mode before it. It calls the base plugin's target seam once, with the test source set. Its classes are internal, so its API dump is empty. It publishes build-base in compile scope, so a convention plugin of a library's own compiles spartanBuild { } with this plugin's marker alone. Configured by build-logic's plugin-module, test-sets, nested-build-tests and publication conventions; built, and released at 1.0.0 on 2026-12-24.",
               "issues": "Built; the architecture, §6.4."
             }
           },
@@ -648,7 +648,7 @@
               "part": "sys:jvm-library-plugin",
               "cells": [
                 {"text": "JVM library plugin", "head": true},
-                "A wrong setting fails a build that needs its value with an InvalidUserDataException naming the setting: a javaFloor below 11 or above the newest release the Kotlin plugin knows, a Kotlin version it does not know, an experimentalMarker without its package. Beside a build-base of another framework version it fails as it is applied, with a message naming both versions. Nothing is retried. {gap|Known gaps: library projects below one another fail with the validator's message; a floor above 22 needs a line of the library's own or apiBuild fails; a qualified marker no annotation has leaves nothing out without a word; a release set on one compile task of a source set fails with the Kotlin plugin's message; freeCompilerArgs.set on a Kotlin compile task drops the limit on the Java API.}"
+                "A wrong setting fails a build that needs its value with an InvalidUserDataException naming the setting: a javaFloor below 11 or above the newest release the Kotlin plugin knows, a Kotlin version it does not know, an experimentalMarker without its package. Beside a build-base of another framework version it fails as it is applied, with a message naming both versions. With isolated projects it fails as it is applied in a project that has projects below it, with a GradleScriptException naming the project, the reason and both ways out. Nothing is retried. {gap|Known gaps: that limit under isolated projects, which is the validator's, stays; library projects below one another fail with the validator's message; a floor above 22 needs a line of the library's own or apiBuild fails; a qualified marker no annotation has leaves nothing out without a word; a release set on one compile task of a source set fails with the Kotlin plugin's message; freeCompilerArgs.set on a Kotlin compile task drops the limit on the Java API.}"
               ]
             },
             {
@@ -873,7 +873,7 @@
               "part": "sys:jvm-library-plugin",
               "cells": [
                 {"text": "JVM library plugin", "head": true},
-                "build-jvm-library: gating 3 classes, 6 tests · component 4, 28 · deterministic 2, 34 under check; integration 5, 22 on its own task, which starts nested builds through the test harness and is not on check. Reports: build-jvm-library/build/reports/tests/<task>/index.html."
+                "build-jvm-library: gating 4 classes, 7 tests · component 5, 31 · deterministic 3, 40 under check; integration 5, 24 on its own task, which starts nested builds through the test harness and is not on check. Reports: build-jvm-library/build/reports/tests/<task>/index.html."
               ]
             },
             {
@@ -1094,7 +1094,7 @@
               "part": "sys:jvm-library-plugin",
               "cells": [
                 {"text": "JVM library plugin", "head": true},
-                "Runs while Gradle configures a project, on the thread Gradle gives it, and starts none. It reads no setting while it is applied: the settings reach the compilers and the validator's task as providers."
+                "Runs while Gradle configures a project, on the thread Gradle gives it, and starts none. It reads no setting of spartanBuild while it is applied: the settings reach the compilers and the validator's task as providers."
               ]
             },
             {
@@ -1547,7 +1547,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue · 38 issues, 11 of them in other repositories}",
               "chain": {
-                "landed": 5,
+                "landed": 6,
                 "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
@@ -1555,8 +1555,8 @@
                   {"name": "This build's release guard", "state": "done"},
                   {"name": "The release process and the publishing plugin", "state": "done"},
                   {"name": "Umbrella check: a folder that does not exist", "state": "done"},
-                  {"name": "Java-floor check: versioned classes", "state": "current"},
-                  {"name": "The JVM library plugin under isolated projects", "state": "todo"},
+                  {"name": "Java-floor check: versioned classes", "state": "done"},
+                  {"name": "The JVM library plugin under isolated projects", "state": "current"},
                   {"name": "Plugin modules and catalogs in the publishing plugin", "state": "todo"},
                   {"name": "The framework's modules on a release", "state": "todo"},
                   {"name": "KotlinBottools onto the framework", "state": "todo"},
@@ -1669,7 +1669,7 @@
                       "board": true,
                       "badges": [
                         {"id": "published-output-checks", "text": "Published-output checks", "system": "published-output-checks"},
-                        {"id": "open", "text": "open"}
+                        {"id": "closed", "text": "closed"}
                       ]
                     },
                     {
@@ -2120,6 +2120,10 @@
               "text": "[#73](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/73) [verifyJavaFloor skips versioned classes that the floor's own Java release loads](board:73) — the issue board that made the Java-floor check hold the versioned classes the floor's own release loads; [as built](file:docs/plans/1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/final-implementation.md), [the known gaps it leaves](file:docs/plans/1-jvm-build-framework/9-published-output-checks/consequences.md#8-known-gaps)"
             },
             {
+              "id": "37-isolated-projects-root-library",
+              "text": "[#37](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/37) [With isolated projects, the JVM library plugin fails in a root project with any project below it](board:37) — the issue board that made the JVM library plugin say why it fails there and what to do; the issue stays open until the limit itself goes; [as built](file:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library/final-implementation.md), [the known gap it leaves](file:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/consequences.md#8-known-gaps)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -2149,6 +2153,7 @@
       "33": "at:docs/plans/1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence",
       "34": "at:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope",
       "36": "at:docs/plans/1-jvm-build-framework/3-repository-build/36-publication-auto-release",
+      "37": "at:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library",
       "40": "at:docs/plans/40-build-features-test-first-build-output",
       "42": "at:docs/plans/42-ci-api-docs-dokka-plugin-resolution",
       "46": "at:docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429",

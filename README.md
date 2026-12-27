@@ -290,10 +290,13 @@ annotation has leaves nothing out of the dump and fails no build.
 - **Two limits, both of the validator.** A library project below another one that has the plugin, `:core` and
   `:core:extra`, fails while it is configured, because the validator configures the project it is applied to and every
   project below it. Put the modules of a library side by side. A library in the root project with a plain project below
-  it works, and the validator's own `ignoredProjects` setting leaves the lower project out of the check. A floor above
-  22 compiles, and then `apiBuild` fails with "Unsupported class file major version", because the validator reads class
-  files with ASM 9.6, which knows Java up to 22. A newer ASM in the library's script fixes it; `bcv-rt-jvm-cp` is the
-  validator's own configuration, whose name the framework does not promise:
+  it works, and the validator's own `ignoredProjects` setting leaves the lower project out of the check. Both hold
+  without Gradle's isolated projects only: with them the plugin fails in any project that has a project below it,
+  whatever that one applies, and `ignoredProjects` does not help. Move the library into a module of its own with no
+  project below it, or turn isolated projects off. A floor above 22 compiles, and then `apiBuild` fails with
+  "Unsupported class file major version", because the validator reads class files with ASM 9.6, which knows Java
+  up to 22. A newer ASM in the library's script fixes it; `bcv-rt-jvm-cp` is the validator's own configuration, whose
+  name the framework does not promise:
 
   ```kotlin
   dependencies { "bcv-rt-jvm-cp"("org.ow2.asm:asm-tree:9.9") }

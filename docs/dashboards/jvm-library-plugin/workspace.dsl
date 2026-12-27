@@ -1,5 +1,5 @@
 // jvm-library-plugin — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework fix/issue-63-umbrella-missing-module-folder 99fd868 (2026-12-26). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework fix/issue-37-isolated-projects-root-library 4e4994a (2026-12-27). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -10,7 +10,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             jvm = container "JVM library plugin" "Makes a module a Kotlin/JVM library of the organization, from the settings spartanBuild." "Gradle plugin · framework line" {
                 // ---- the plugin ----
                 id = component "Plugin id" "io.github.spartanlaboratories.build.jvm-library: all a library names of this module." "Gradle plugin id" "Public"
-                plugin = component "BuildJvmLibraryPlugin" "The entry: checks the framework version, applies four plugins in order and configures them from the settings." "internal class · Plugin of Project" "Internal"
+                plugin = component "BuildJvmLibraryPlugin" "The entry: checks the framework version, applies four plugins in order, explains the validator's failure under isolated projects and configures them from the settings." "internal class · Plugin of Project" "Internal"
+                explain = component "Validator failure message" "Says why the validator cannot be applied to a project that has projects below it with isolated projects, and the ways out; gives any other failure back as it is." "internal function" "Internal"
                 // ---- the value checks ----
                 version = component "Framework version check" "Fails when the build-base beside this module is of another framework version, naming both." "internal function" "Internal"
                 values = component "Setting values" "Turns the Java floor, the Kotlin versions and the marker's name into the tools' own values, or a failure that names the setting." "internal functions" "Internal"
@@ -31,6 +32,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.rb -> repo.jvm "Configures"
         repo.jvm.id -> repo.jvm.plugin "Is implemented by"
         repo.jvm.plugin -> repo.jvm.version "Checks first"
+        repo.jvm.plugin -> repo.jvm.explain "Explains the validator's failure with"
         repo.jvm.plugin -> repo.base "Depends on (api) and applies"
         repo.jvm.plugin -> repo.jvm.compilers "Sets up"
         repo.jvm.plugin -> repo.jvm.api "Sets up"

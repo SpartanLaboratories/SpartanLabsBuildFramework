@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Java floor versioned classes",
   "issueTitle": "verifyJavaFloor skips versioned classes that the floor's own Java release loads",
   "function": "The check `verifyJavaFloor` of the publishing plugin fails a library whose classes, or those of its runtime classpath, are for a newer Java than its floor. A multi-release jar also carries classes for newer Java releases, each in a folder `META-INF/versions/<release>/`, and the check leaves all of those out. That is right only for a release above the floor: a runtime of the floor's own release loads the ones up to its release. So a versioned class compiled for a newer Java than its folder names passes the check and then fails to load on the floor. The fix the issue proposes: leave out only the folders above the floor and hold every other versioned class to it, one in a folder whose name is no number among them, with tests around the floor and the documentation of the scan and the task corrected. The roadmap after 1.0.0 (#65) plans it for the first fix release, with #63 and #37, and release 1.0.1 waits until all three have landed.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-26T19:49:12Z",
   "parent": null,
   "fixOf": {
@@ -24,7 +24,455 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "1972e019ceb0a37e3b582d6587bd07a8c3b44e57",
     "date": "2026-12-26"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "f72c54bfee86afa13f7ba7107837e19a7f6c9bd8",
+    "merge": "f72c54bfee86afa13f7ba7107837e19a7f6c9bd8",
+    "pr": 88,
+    "date": "2026-12-27",
+    "at": "2026-12-27T00:55:30Z",
+    "commits": [
+      {
+        "sha": "35f98e5",
+        "at": "2026-12-26T20:00:55Z",
+        "step": "plan"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "1972e01",
+        "merge": "f72c54b",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 30,
+        "add": 20941,
+        "del": 2939,
+        "byKind": {
+          "code": {
+            "files": 2,
+            "add": 51,
+            "del": 20
+          },
+          "tests": {
+            "files": 2,
+            "add": 87,
+            "del": 11
+          },
+          "documents": {
+            "files": 5,
+            "add": 263,
+            "del": 2
+          },
+          "boards": {
+            "files": 21,
+            "add": 20540,
+            "del": 2906
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 24,
+          "add": 20797,
+          "del": 2906,
+          "kinds": {
+            "documents": 257,
+            "boards": 23446
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 15,
+              "add": 20611,
+              "del": 2820,
+              "kinds": {
+                "documents": 257,
+                "boards": 23174
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 9,
+                  "add": 14554,
+                  "del": 588,
+                  "kinds": {
+                    "documents": 257,
+                    "boards": 14885
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/",
+                      "files": 9,
+                      "add": 14554,
+                      "del": 588,
+                      "kinds": {
+                        "documents": 257,
+                        "boards": 14885
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "docs/plans/23-self-hosting/",
+                  "files": 3,
+                  "add": 5265,
+                  "del": 2067,
+                  "kinds": {
+                    "boards": 7332
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 9,
+              "add": 186,
+              "del": 86,
+              "kinds": {
+                "boards": 272
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/published-output-checks/",
+                  "files": 4,
+                  "add": 104,
+                  "del": 46,
+                  "kinds": {
+                    "boards": 150
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-publishing/",
+          "files": 4,
+          "add": 138,
+          "del": 31,
+          "kinds": {
+            "code": 71,
+            "tests": 98
+          },
+          "system": "published-output-checks",
+          "children": [
+            {
+              "path": "build-publishing/src/",
+              "files": 4,
+              "add": 138,
+              "del": 31,
+              "kinds": {
+                "code": 71,
+                "tests": 98
+              },
+              "system": "published-output-checks",
+              "children": [
+                {
+                  "path": "build-publishing/src/test/",
+                  "files": 2,
+                  "add": 87,
+                  "del": 11,
+                  "kinds": {
+                    "tests": 98
+                  },
+                  "system": "published-output-checks",
+                  "children": [
+                    {
+                      "path": "build-publishing/src/test/kotlin/",
+                      "files": 2,
+                      "add": 87,
+                      "del": 11,
+                      "kinds": {
+                        "tests": 98
+                      },
+                      "system": "published-output-checks"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-publishing/src/main/",
+                  "files": 2,
+                  "add": 51,
+                  "del": 20,
+                  "kinds": {
+                    "code": 71
+                  },
+                  "system": "published-output-checks",
+                  "children": [
+                    {
+                      "path": "build-publishing/src/main/kotlin/",
+                      "files": 2,
+                      "add": 51,
+                      "del": 20,
+                      "kinds": {
+                        "code": 71
+                      },
+                      "system": "published-output-checks"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/dashboard.html",
+          "add": 7436,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/23-self-hosting/dashboard.html",
+          "add": 1755,
+          "del": 689,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/23-self-hosting/plan.js",
+          "add": 1755,
+          "del": 689,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/23-self-hosting/plan.json",
+          "add": 1755,
+          "del": 689,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/plan.js",
+          "add": 1728,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/plan.json",
+          "add": 1725,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/dashboard.html",
+          "add": 1136,
+          "del": 196,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/plan.js",
+          "add": 1136,
+          "del": 196,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/plan.json",
+          "add": 1136,
+          "del": 196,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 264,
+          "del": 55,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 264,
+          "del": 55,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 264,
+          "del": 55,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/plan.md",
+          "add": 130,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/final-implementation.md",
+          "add": 106,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/JavaFloorScanDeterministicTest.kt",
+          "add": 67,
+          "del": 8,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/dashboards/published-output-checks/index.html",
+          "add": 52,
+          "del": 23,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 41,
+          "del": 20,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/published-output-checks/content.json",
+          "add": 43,
+          "del": 14,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/JavaFloorScan.kt",
+          "add": 42,
+          "del": 12,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 30,
+          "del": 9,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/JavaFloorScanComponentTest.kt",
+          "add": 20,
+          "del": 3,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/consequences.md",
+          "add": 21,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyJavaFloor.kt",
+          "add": 9,
+          "del": 8,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/dashboards/published-output-checks/state.json",
+          "add": 7,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "README.md",
+          "add": 3,
+          "del": 2,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/published-output-checks/workspace.dsl",
+          "add": 2,
+          "del": 2,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 3,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "published-output-checks",
@@ -36,10 +484,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-27T00:08:48Z",
-    "updated": "2026-12-27T00:42:38Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-27T01:00:04Z",
+    "updated": "2026-12-27T01:00:04Z",
+    "detail": "Landed in PR #88.",
     "steps": [
       "sizing",
       "plan",
@@ -52,9 +500,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -78,9 +524,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-27T00:42:38Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-27T01:00:04Z"
     },
     "history": {
       "sizing": [
@@ -265,6 +710,100 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-27T00:08:48Z",
+          "ended": "2026-12-27T00:44:29Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-27T00:42:38Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-27T00:08:48Z",
+                "finished": "2026-12-27T00:13:53Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-27T00:13:53Z",
+                "finished": "2026-12-27T00:20:46Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-27T00:20:46Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-27T00:20:46Z",
+                "finished": "2026-12-27T00:30:31Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-27T00:30:31Z",
+                "finished": "2026-12-27T00:32:21Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-27T00:33:17Z",
+                "finished": "2026-12-27T00:39:42Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-27T00:39:42Z",
+                "finished": "2026-12-27T00:42:38Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-27T00:44:29Z",
+          "ended": "2026-12-27T00:45:12Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-27T00:44:29Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-27T00:45:12Z",
+          "ended": "2026-12-27T01:00:04Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-27T00:45:12Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
+        }
       ]
     },
     "next": null,
@@ -384,6 +923,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-26",
       "ref": "plan.md",
       "note": "a versioned class is left out only where its folder is a release above the floor"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-27",
+      "ref": "PR #88",
+      "note": "merged as f72c54b"
     }
   ],
   "trail": [
@@ -472,6 +1018,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-27",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "Landed in PR #88, merge f72c54b",
+      "ref": "PR #88"
     }
   ],
   "rows": [
@@ -493,44 +1055,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#73",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/73"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/JavaFloorScan.kt"
-        ],
-        "commits": [
-          "5f201a1"
-        ],
-        "statements": [
-          {
-            "text": "The scan leaves out a class under `META-INF/versions/N/` only where `N` is a release above the floor. Every other class is held to the floor. Without the fix, the tests with a too-new class in a folder at or below the floor failed: the scan had left the class out.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#the-regression-tests-without-the-fix",
-            "excerpt": {
-              "ref": "final-implementation.md#the-regression-tests-without-the-fix",
-              "heading": "The regression tests without the fix",
-              "paragraph": "`./gradlew :build-publishing:deterministicTest --tests \"*JavaFloorScan*\" :build-publishing:componentTest --tests \"*JavaFloorScan*\" --continue`, with the new tests and the source as it was: 3 of the 12 tests of `JavaFloorScanDeterministicTest` and 1 of the 6 of `JavaFloorScanComponentTest` failed. Each scan left the versioned classes out, as section 2 says.",
-              "hash": "b6a7d0ebda17"
-            }
-          },
-          {
-            "text": "The scan of a jar and the scan of a folder ask the same test of a path, for the module's jars and the runtime classpath alike. No manifest is read.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`isCheckedClass` takes the highest major version and derives the floor's release from it. `classFiles` kept its signature, so no caller changed. The two releases are compared, not their class-file versions, and a comment there says why.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each class checked is counted, each copy of a versioned class for itself, and one left out is in no count. The jar with folders 11, 17, 18 and 2147483647 gives three classes at a floor of 17.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A finding names the entry in the words it had before, such as `lib.jar!META-INF/versions/11/a/A.class`.",
-            "state": "as-planned"
-          }
-        ]
       },
       "options": [
         {
@@ -648,6 +1172,44 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §1, §2, §3, §5",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/JavaFloorScan.kt"
+        ],
+        "commits": [
+          "5f201a1"
+        ],
+        "statements": [
+          {
+            "text": "The scan leaves out a class under `META-INF/versions/N/` only where `N` is a release above the floor. Every other class is held to the floor. Without the fix, the tests with a too-new class in a folder at or below the floor failed: the scan had left the class out.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#the-regression-tests-without-the-fix",
+            "excerpt": {
+              "ref": "final-implementation.md#the-regression-tests-without-the-fix",
+              "heading": "The regression tests without the fix",
+              "paragraph": "`./gradlew :build-publishing:deterministicTest --tests \"*JavaFloorScan*\" :build-publishing:componentTest --tests \"*JavaFloorScan*\" --continue`, with the new tests and the source as it was: 3 of the 12 tests of `JavaFloorScanDeterministicTest` and 1 of the 6 of `JavaFloorScanComponentTest` failed. Each scan left the versioned classes out, as section 2 says.",
+              "hash": "b6a7d0ebda17"
+            }
+          },
+          {
+            "text": "The scan of a jar and the scan of a folder ask the same test of a path, for the module's jars and the runtime classpath alike. No manifest is read.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`isCheckedClass` takes the highest major version and derives the floor's release from it. `classFiles` kept its signature, so no caller changed. The two releases are compared, not their class-file versions, and a comment there says why.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each class checked is counted, each copy of a versioned class for itself, and one left out is in no count. The jar with folders 11, 17, 18 and 2147483647 gives three classes at a floor of 17.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A finding names the entry in the words it had before, such as `lib.jar!META-INF/versions/11/a/A.class`.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -665,41 +1227,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#73",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/73"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "files": [
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/JavaFloorScan.kt"
-        ],
-        "commits": [
-          "5f201a1"
-        ],
-        "statements": [
-          {
-            "text": "`versionedRelease` gives a release only for a folder whose name is a number with no sign and no leading zero that fits an `Int`. It was made a private function of the file, not of the scan's object.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`versionedRelease` is a private function of the file, not of `JavaFloorScan` (section 3, which names the file and not the holder). Inside the object it would be the twelfth function, and detekt's `TooManyFunctions` allows eleven. `MULTI_RELEASE_PREFIX`, which it alone reads, stands beside it at file level. The signature and the behaviour are the plan's. · The jar of `in a jar a versioned class is held to the floor unless its folder is above it` has one entry more (section 4): `META-INF/versions/2147483647/a/A.class` at major 66, which both scans leave out, so the expected values are the …",
-              "hash": "2f913358b941"
-            }
-          },
-          {
-            "text": "A class in a folder of any other name, or straight under `META-INF/versions/`, is held to the floor. The test's five such classes give five findings.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`versionedRelease` is a private function of the file `JavaFloorScan.kt`, not of the object `JavaFloorScan`. The constant `MULTI_RELEASE_PREFIX`, which it alone reads, moved beside it. Its signature and behaviour are the plan's.",
-            "why": "The plan's section 3 names the file and not the holder. Inside the object it is the twelfth function, and the static analysis allows eleven, so the module's check failed.",
-            "when": "Implementation",
-            "ref": "5f201a1",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
       },
       "options": [
         {
@@ -774,6 +1301,41 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §1, §3, §4, §5",
         "link": "plan.md#1-requirements"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/JavaFloorScan.kt"
+        ],
+        "commits": [
+          "5f201a1"
+        ],
+        "statements": [
+          {
+            "text": "`versionedRelease` gives a release only for a folder whose name is a number with no sign and no leading zero that fits an `Int`. It was made a private function of the file, not of the scan's object.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`versionedRelease` is a private function of the file, not of `JavaFloorScan` (section 3, which names the file and not the holder). Inside the object it would be the twelfth function, and detekt's `TooManyFunctions` allows eleven. `MULTI_RELEASE_PREFIX`, which it alone reads, stands beside it at file level. The signature and the behaviour are the plan's. · The jar of `in a jar a versioned class is held to the floor unless its folder is above it` has one entry more (section 4): `META-INF/versions/2147483647/a/A.class` at major 66, which both scans leave out, so the expected values are the …",
+              "hash": "2f913358b941"
+            }
+          },
+          {
+            "text": "A class in a folder of any other name, or straight under `META-INF/versions/`, is held to the floor. The test's five such classes give five findings.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`versionedRelease` is a private function of the file `JavaFloorScan.kt`, not of the object `JavaFloorScan`. The constant `MULTI_RELEASE_PREFIX`, which it alone reads, moved beside it. Its signature and behaviour are the plan's.",
+            "why": "The plan's section 3 names the file and not the holder. Inside the object it is the twelfth function, and the static analysis allows eleven, so the module's check failed.",
+            "when": "Implementation",
+            "ref": "5f201a1",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -792,69 +1354,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#73",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/73"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "files": [
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/JavaFloorScanDeterministicTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/JavaFloorScanComponentTest.kt"
-        ],
-        "commits": [
-          "5f201a1",
-          "dd3e749"
-        ],
-        "statements": [
-          {
-            "text": "The test of a jar with folders 11, 17 and 18 was added, and its jar also has a folder 2147483647, the largest number an `Int` holds, which the scan leaves out. At a floor of 17 it gives three classes and a finding for folders 11 and 17; without the fix it gave one class and no finding.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`versionedRelease` is a private function of the file, not of `JavaFloorScan` (section 3, which names the file and not the holder). Inside the object it would be the twelfth function, and detekt's `TooManyFunctions` allows eleven. `MULTI_RELEASE_PREFIX`, which it alone reads, stands beside it at file level. The signature and the behaviour are the plan's. · The jar of `in a jar a versioned class is held to the floor unless its folder is above it` has one entry more (section 4): `META-INF/versions/2147483647/a/A.class` at major 66, which both scans leave out, so the expected values are the …",
-              "hash": "2f913358b941"
-            }
-          },
-          {
-            "text": "The same test holds the jar to a floor of 11: two classes, and the finding of folder 11 alone.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The second test, of five classes in no release folder, was added. It gives five classes and five findings; without the fix it counted none.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#the-regression-tests-without-the-fix",
-            "excerpt": {
-              "ref": "final-implementation.md#the-regression-tests-without-the-fix",
-              "heading": "The regression tests without the fix",
-              "paragraph": "`./gradlew :build-publishing:deterministicTest --tests \"*JavaFloorScan*\" :build-publishing:componentTest --tests \"*JavaFloorScan*\" --continue`, with the new tests and the source as it was: 3 of the 12 tests of `JavaFloorScanDeterministicTest` and 1 of the 6 of `JavaFloorScanComponentTest` failed. Each scan left the versioned classes out, as section 2 says.",
-              "hash": "b6a7d0ebda17"
-            }
-          },
-          {
-            "text": "The two tests with folder 22 were renamed to say that a versioned folder above the floor is left out. The one on a folder of classes gained a class in folder 11, which it reports.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The component test writes the issue's multi-release jar and gives two classes and the finding of folder 11. Without the fix it gave one class and no finding.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#the-regression-tests-without-the-fix",
-            "excerpt": {
-              "ref": "final-implementation.md#the-regression-tests-without-the-fix",
-              "heading": "The regression tests without the fix",
-              "paragraph": "`./gradlew :build-publishing:deterministicTest --tests \"*JavaFloorScan*\" :build-publishing:componentTest --tests \"*JavaFloorScan*\" --continue`, with the new tests and the source as it was: 3 of the 12 tests of `JavaFloorScanDeterministicTest` and 1 of the 6 of `JavaFloorScanComponentTest` failed. Each scan left the versioned classes out, as section 2 says.",
-              "hash": "b6a7d0ebda17"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The jar of the test on folders 11, 17 and 18 holds one entry more: a too-new class in `META-INF/versions/2147483647/`. Both of the test's scans leave it out, so the expected values are the plan's.",
-            "why": "The plan's section 3 compares releases, and not class-file versions, so that this folder does not overflow, and no test it lists holds that. Quality Review 1 asked for the case. With the class-file versions compared, the test fails with a fourth class and a finding for it.",
-            "when": "Correction of Quality Review 1",
-            "ref": "dd3e749",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
       },
       "options": [
         {
@@ -971,6 +1470,69 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §4",
         "link": "plan.md#4-regression-test"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/JavaFloorScanDeterministicTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/JavaFloorScanComponentTest.kt"
+        ],
+        "commits": [
+          "5f201a1",
+          "dd3e749"
+        ],
+        "statements": [
+          {
+            "text": "The test of a jar with folders 11, 17 and 18 was added, and its jar also has a folder 2147483647, the largest number an `Int` holds, which the scan leaves out. At a floor of 17 it gives three classes and a finding for folders 11 and 17; without the fix it gave one class and no finding.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`versionedRelease` is a private function of the file, not of `JavaFloorScan` (section 3, which names the file and not the holder). Inside the object it would be the twelfth function, and detekt's `TooManyFunctions` allows eleven. `MULTI_RELEASE_PREFIX`, which it alone reads, stands beside it at file level. The signature and the behaviour are the plan's. · The jar of `in a jar a versioned class is held to the floor unless its folder is above it` has one entry more (section 4): `META-INF/versions/2147483647/a/A.class` at major 66, which both scans leave out, so the expected values are the …",
+              "hash": "2f913358b941"
+            }
+          },
+          {
+            "text": "The same test holds the jar to a floor of 11: two classes, and the finding of folder 11 alone.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The second test, of five classes in no release folder, was added. It gives five classes and five findings; without the fix it counted none.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#the-regression-tests-without-the-fix",
+            "excerpt": {
+              "ref": "final-implementation.md#the-regression-tests-without-the-fix",
+              "heading": "The regression tests without the fix",
+              "paragraph": "`./gradlew :build-publishing:deterministicTest --tests \"*JavaFloorScan*\" :build-publishing:componentTest --tests \"*JavaFloorScan*\" --continue`, with the new tests and the source as it was: 3 of the 12 tests of `JavaFloorScanDeterministicTest` and 1 of the 6 of `JavaFloorScanComponentTest` failed. Each scan left the versioned classes out, as section 2 says.",
+              "hash": "b6a7d0ebda17"
+            }
+          },
+          {
+            "text": "The two tests with folder 22 were renamed to say that a versioned folder above the floor is left out. The one on a folder of classes gained a class in folder 11, which it reports.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The component test writes the issue's multi-release jar and gives two classes and the finding of folder 11. Without the fix it gave one class and no finding.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#the-regression-tests-without-the-fix",
+            "excerpt": {
+              "ref": "final-implementation.md#the-regression-tests-without-the-fix",
+              "heading": "The regression tests without the fix",
+              "paragraph": "`./gradlew :build-publishing:deterministicTest --tests \"*JavaFloorScan*\" :build-publishing:componentTest --tests \"*JavaFloorScan*\" --continue`, with the new tests and the source as it was: 3 of the 12 tests of `JavaFloorScanDeterministicTest` and 1 of the 6 of `JavaFloorScanComponentTest` failed. Each scan left the versioned classes out, as section 2 says.",
+              "hash": "b6a7d0ebda17"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The jar of the test on folders 11, 17 and 18 holds one entry more: a too-new class in `META-INF/versions/2147483647/`. Both of the test's scans leave it out, so the expected values are the plan's.",
+            "why": "The plan's section 3 compares releases, and not class-file versions, so that this folder does not overflow, and no test it lists holds that. Quality Review 1 asked for the case. With the class-file versions compared, the test fails with a fourth class and a finding for it.",
+            "when": "Correction of Quality Review 1",
+            "ref": "dd3e749",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -988,55 +1550,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#73",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/73"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "files": [
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/JavaFloorScan.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyJavaFloor.kt"
-        ],
-        "commits": [
-          "5f201a1",
-          "e18a61b",
-          "071003b"
-        ],
-        "statements": [
-          {
-            "text": "The KDoc of `JavaFloorScan.classFiles` says that the classes of a versions folder above the floor are left out, since only a runtime of that release or a newer one loads them, and that every other class is checked. It also gives the order of the violations and each way the scan fails.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`versionedRelease` is a private function of the file, not of `JavaFloorScan` (section 3, which names the file and not the holder). Inside the object it would be the twelfth function, and detekt's `TooManyFunctions` allows eleven. `MULTI_RELEASE_PREFIX`, which it alone reads, stands beside it at file level. The signature and the behaviour are the plan's. · The jar of `in a jar a versioned class is held to the floor unless its folder is above it` has one entry more (section 4): `META-INF/versions/2147483647/a/A.class` at major 66, which both scans leave out, so the expected values are the …",
-              "hash": "2f913358b941"
-            }
-          },
-          {
-            "text": "The KDoc of `VerifyJavaFloor` says that the classes of a versions folder above the floor are left out of the module's jars and of the runtime classpath. It also says that a run that refuses the floor leaves an earlier report in place.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "`versionedRelease` is a private function of the file, not of `JavaFloorScan` (section 3, which names the file and not the holder). Inside the object it would be the twelfth function, and detekt's `TooManyFunctions` allows eleven. `MULTI_RELEASE_PREFIX`, which it alone reads, stands beside it at file level. The signature and the behaviour are the plan's. · The jar of `in a jar a versioned class is held to the floor unless its folder is above it` has one entry more (section 4): `META-INF/versions/2147483647/a/A.class` at major 66, which both scans leave out, so the expected values are the …",
-              "hash": "2f913358b941"
-            }
-          },
-          {
-            "text": "Nothing but the KDoc changed in the task.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The comments and KDoc go further than the plan lists. The KDoc of the scan's functions gives the order of the violations and each way they fail, and that of the task no longer says that every run deletes the report first.",
-            "why": "The older wording was wrong: the task deletes its report only once the floor is accepted, so a run that refuses the floor leaves an earlier one. That is a known gap of #9's record, and #87 holds it.",
-            "when": "Document",
-            "ref": "e18a61b",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
       },
       "options": [
         {
@@ -1101,6 +1614,55 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §3",
         "link": "plan.md#3-fix"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/JavaFloorScan.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyJavaFloor.kt"
+        ],
+        "commits": [
+          "5f201a1",
+          "e18a61b",
+          "071003b"
+        ],
+        "statements": [
+          {
+            "text": "The KDoc of `JavaFloorScan.classFiles` says that the classes of a versions folder above the floor are left out, since only a runtime of that release or a newer one loads them, and that every other class is checked. It also gives the order of the violations and each way the scan fails.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`versionedRelease` is a private function of the file, not of `JavaFloorScan` (section 3, which names the file and not the holder). Inside the object it would be the twelfth function, and detekt's `TooManyFunctions` allows eleven. `MULTI_RELEASE_PREFIX`, which it alone reads, stands beside it at file level. The signature and the behaviour are the plan's. · The jar of `in a jar a versioned class is held to the floor unless its folder is above it` has one entry more (section 4): `META-INF/versions/2147483647/a/A.class` at major 66, which both scans leave out, so the expected values are the …",
+              "hash": "2f913358b941"
+            }
+          },
+          {
+            "text": "The KDoc of `VerifyJavaFloor` says that the classes of a versions folder above the floor are left out of the module's jars and of the runtime classpath. It also says that a run that refuses the floor leaves an earlier report in place.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "`versionedRelease` is a private function of the file, not of `JavaFloorScan` (section 3, which names the file and not the holder). Inside the object it would be the twelfth function, and detekt's `TooManyFunctions` allows eleven. `MULTI_RELEASE_PREFIX`, which it alone reads, stands beside it at file level. The signature and the behaviour are the plan's. · The jar of `in a jar a versioned class is held to the floor unless its folder is above it` has one entry more (section 4): `META-INF/versions/2147483647/a/A.class` at major 66, which both scans leave out, so the expected values are the …",
+              "hash": "2f913358b941"
+            }
+          },
+          {
+            "text": "Nothing but the KDoc changed in the task.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The comments and KDoc go further than the plan lists. The KDoc of the scan's functions gives the order of the violations and each way they fail, and that of the task no longer says that every run deletes the report first.",
+            "why": "The older wording was wrong: the task deletes its report only once the floor is accepted, so a run that refuses the floor leaves an earlier one. That is a known gap of #9's record, and #87 holds it.",
+            "when": "Document",
+            "ref": "e18a61b",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1200,43 +1762,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         "source": "#73",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/73"
       },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "CHANGELOG.md"
-        ],
-        "commits": [
-          "29ae80f"
-        ],
-        "statements": [
-          {
-            "text": "Under `### Fixed` of `## [1.0.1]` the changelog says that `verifyJavaFloor` also checks the classes under `META-INF/versions/`, except those in the folder of a release above the floor.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "What the check leaves out (section 3). `verifyJavaFloor` leaves out a class only in a `META-INF/versions/N/` folder with `N` above `javaFloor`. It holds every other class of the module's jars and of its runtime classpath to the floor, with or without `Multi-Release: true`: at the root, and under `META-INF/versions/` in the folder of a release at or below the floor, in a folder whose name is no release, or straight under it. A name is a release where it matches `[1-9][0-9]*` and fits an `Int`. · The scan (section 3). `versionedRelease` gives the release of an entry's folder (deviation 1), and …",
-              "hash": "91b4b83bdfe5"
-            }
-          },
-          {
-            "text": "The entry says that a library whose jar or runtime classpath holds a class there built for a Java above the floor now fails `check` where it passed.",
-            "state": "as-planned"
-          },
-          {
-            "text": "No version line moved. The fix goes out with `1.0.1`, which Maven Central does not serve yet.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#as-built",
-            "excerpt": {
-              "ref": "final-implementation.md#as-built",
-              "heading": "As built",
-              "paragraph": "What the check leaves out (section 3). `verifyJavaFloor` leaves out a class only in a `META-INF/versions/N/` folder with `N` above `javaFloor`. It holds every other class of the module's jars and of its runtime classpath to the floor, with or without `Multi-Release: true`: at the root, and under `META-INF/versions/` in the folder of a release at or below the floor, in a folder whose name is no release, or straight under it. A name is a release where it matches `[1-9][0-9]*` and fits an `Int`. · The scan (section 3). `versionedRelease` gives the release of an entry's folder (deviation 1), and …",
-              "hash": "91b4b83bdfe5"
-            }
-          }
-        ]
-      },
       "options": [
         {
           "id": "in-1-0-1",
@@ -1298,6 +1823,43 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §3, §5, §6",
         "link": "plan.md#documents"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "CHANGELOG.md"
+        ],
+        "commits": [
+          "29ae80f"
+        ],
+        "statements": [
+          {
+            "text": "Under `### Fixed` of `## [1.0.1]` the changelog says that `verifyJavaFloor` also checks the classes under `META-INF/versions/`, except those in the folder of a release above the floor.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "What the check leaves out (section 3). `verifyJavaFloor` leaves out a class only in a `META-INF/versions/N/` folder with `N` above `javaFloor`. It holds every other class of the module's jars and of its runtime classpath to the floor, with or without `Multi-Release: true`: at the root, and under `META-INF/versions/` in the folder of a release at or below the floor, in a folder whose name is no release, or straight under it. A name is a release where it matches `[1-9][0-9]*` and fits an `Int`. · The scan (section 3). `versionedRelease` gives the release of an entry's folder (deviation 1), and …",
+              "hash": "91b4b83bdfe5"
+            }
+          },
+          {
+            "text": "The entry says that a library whose jar or runtime classpath holds a class there built for a Java above the floor now fails `check` where it passed.",
+            "state": "as-planned"
+          },
+          {
+            "text": "No version line moved. The fix goes out with `1.0.1`, which Maven Central does not serve yet.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#as-built",
+            "excerpt": {
+              "ref": "final-implementation.md#as-built",
+              "heading": "As built",
+              "paragraph": "What the check leaves out (section 3). `verifyJavaFloor` leaves out a class only in a `META-INF/versions/N/` folder with `N` above `javaFloor`. It holds every other class of the module's jars and of its runtime classpath to the floor, with or without `Multi-Release: true`: at the root, and under `META-INF/versions/` in the folder of a release at or below the floor, in a folder whose name is no release, or straight under it. A name is a release where it matches `[1-9][0-9]*` and fits an `Int`. · The scan (section 3). `versionedRelease` gives the release of an entry's folder (deviation 1), and …",
+              "hash": "91b4b83bdfe5"
+            }
+          }
+        ]
       }
     },
     {
@@ -1491,12 +2053,12 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "From `1.0.1` on, a library fails `check` where its jar or its runtime classpath holds a versioned class too new for its Java floor, in a folder that is not a release above it. The check passed such a library before. No setting, task name or API changes.",
+    "basis": "as-built",
+    "summary": "From `1.0.1` on, a library fails `check` where its jar or its runtime classpath holds a versioned class too new for its Java floor, in a folder that is not a release above it. The check passed such a library before. No setting, task name or API changes. `1.0.1` is not published yet: the latest release is `1.0.0`.",
     "release": {
       "bump": "none",
       "rides": "1.0.1",
-      "note": "the version is set already and Maven Central does not serve it yet, so no version line moves"
+      "note": "the version was set on `main` with #63, so no version line moves; it is not published, and its release waits for #37"
     },
     "none": null,
     "downstream": [
@@ -1505,16 +2067,16 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "consumer",
         "system": null,
         "effect": "behaviour",
-        "summary": "`check` fails where it passed, whether the class is in the library's own jar or in a dependency's. The finding names the class file, its version and the floor.",
-        "link": "plan.md#5-risks-and-edge-cases"
+        "summary": "`check` fails where it passed, whether the class is in the library's own jar or in a dependency's, with or without `Multi-Release: true`. The finding names the class file, its version and the floor.",
+        "link": "final-implementation.md#as-built"
       },
       {
         "who": "Every other library built with the framework",
         "kind": "consumer",
         "system": null,
         "effect": "none",
-        "summary": "A jar whose versioned classes each sit in a release folder and are built for that release or an older one cannot fail by this change. The seven common libraries the plan names, kotlin-stdlib 2.5.0 among them, are such jars.",
-        "link": "plan.md#5-risks-and-edge-cases"
+        "summary": "A jar whose versioned classes each sit in a release folder and are built for that release or an older one cannot fail by this change; its versioned classes at or below the floor now count in the check's line. A class in a folder above the floor is still left out, so one built for a newer release than its folder names still passes.",
+        "link": "../consequences.md#8-known-gaps"
       }
     ],
     "adaptation": [
@@ -1535,8 +2097,152 @@ window.dashboardLive&&window.dashboardLive("plan",
     ],
     "api": [],
     "conversion": [],
-    "source": "plan.md §1, §3, §5, §6",
-    "link": "plan.md#5-risks-and-edge-cases"
+    "source": "final-implementation.md; #9's consequences.md §7, §8; plan.md §1, §3, §5, §6",
+    "link": "final-implementation.md#as-built",
+    "changes": [
+      {
+        "entry": "downstream.1",
+        "what": "Two limits of the check are recorded as known gaps: a class in a release folder above the floor is not held to that folder's own release (#86), and a run that refuses `javaFloor` leaves the report of an earlier pass (#87).",
+        "why": "The plan had the first recorded and did not name the second, which was found when the task's KDoc was corrected and is older than this fix. The record of the published-output checks (#9) now holds both.",
+        "when": "Document",
+        "ref": "324fb44",
+        "link": "../consequences.md#8-known-gaps"
+      }
+    ],
+    "dump": {
+      "computed": {
+        "base": "1972e01",
+        "merge": "f72c54b",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "acceptance-tests/api/acceptance-tests.api",
+          "module": "acceptance-tests",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": false,
+          "before": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "after": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "markers-core/api/markers-core.api",
+          "module": "markers-core",
+          "changed": false,
+          "before": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "after": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "base": "1972e019ceb0a37e3b582d6587bd07a8c3b44e57",
