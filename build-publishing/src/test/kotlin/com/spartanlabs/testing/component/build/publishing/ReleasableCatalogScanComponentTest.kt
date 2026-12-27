@@ -21,18 +21,20 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Component tests - the scan of a version catalog's file on disk: a snapshot in each table at a release version, what
- * is no snapshot asked for, an empty catalog, and files that cannot be read.
+ * Component tests - the scan of a version catalog's file on disk: a snapshot in each table at a release version, a
+ * snapshot that is allowed or only looks like one, an empty catalog, a line of an unknown form and a missing file.
  */
 class ReleasableCatalogScanComponentTest {
 
     @TempDir lateinit var directory: File
 
+    // The file's first three lines are the head every catalog has, so the lines given begin at line 4.
     private fun catalog(vararg lines: String): File =
         File(directory, "libs.versions.toml").apply {
             writeText((listOf("[metadata]", """format.version = "1.1"""", "") + lines).joinToString("") { "$it\n" })
         }
 
+    // Four versions in all, three of them snapshots.
     private val withSnapshots = arrayOf(
         "[versions]", """core = "2.0-SNAPSHOT"""", """fine = "2.0"""", "",
         "[libraries]", """lib-lit = {group = "g", name = "l", version = "1.0-SNAPSHOT" }""", "",

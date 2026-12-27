@@ -148,7 +148,7 @@ internal fun Project.evaluated(): Project = also { (it as ProjectInternal).evalu
 
 /**
  * Generates the POM of a Maven publication without dependencies, as the task that publishes it would. The plugin fills
- * it as it fills the module's own, which is not generated.
+ * it as it fills the POM of the module's own publication, which this function does not generate.
  *
  * @param publication the publication's name. The default, `sample`, is added unless the test has added it; one of
  *   another name, such as the marker of a Gradle plugin, has to be there.

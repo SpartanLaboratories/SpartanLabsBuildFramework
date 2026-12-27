@@ -35,11 +35,13 @@ private const val UNREAD_HINT =
 /**
  * The task `verifyReleasableMetadata`: fails when the module's published metadata is not fit to publish.
  *
- * It reads the module metadata a consumer receives, and fails when its `component.version` is not [publishedVersion];
- * when a pin of [strictPins] is not carried as `strictly` at its version, or no library variant depends on its module;
- * when [publishedVersion] is a release and a library variant asks for a snapshot; when [releaseTag] is given and is
- * neither the version, nor `v` and the version, nor the artifactId, `-` and the version; and when there is nothing to
- * check, no library variant in [moduleMetadata].
+ * It reads the module metadata a consumer receives, and fails when its `component.version` is not [publishedVersion],
+ * and when [releaseTag] is given and is neither the version, nor `v` and the version, nor the artifactId, `-` and the
+ * version.
+ *
+ * For a module that publishes a jar it also fails when a pin of [strictPins] is not carried as `strictly` at its
+ * version, or no library variant depends on its module; when [publishedVersion] is a release and a library variant asks
+ * for a snapshot; and when there is nothing to check, no library variant in [moduleMetadata].
  *
  * A version catalog, [publishesCatalog], has no library variant and needs none: it fails when it has no module
  * metadata. While [catalog] holds its published file, it also fails when [publishedVersion] is a release and a version,

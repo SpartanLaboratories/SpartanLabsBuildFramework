@@ -114,7 +114,7 @@ class RootScriptsEndToEndTest {
     }
 
     // A failure in the modules, after the root script ran and so after its plugins resolved, that names neither of the
-    // framework's refusals, so a later message that names the cause changes the case's row.
+    // framework's refusals. Once the framework names the cause in a message of its own, the case expects that message.
     private fun assertFailedWithoutARefusal(case: Char) {
         val output = results.getValue(case).output
         assertTrue(rootRan.getValue(case), "case $case: the root script did not run\n$output")

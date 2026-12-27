@@ -52,7 +52,7 @@ internal fun <T> Result<T>.orUnreadable(path: String, file: File, hint: String? 
  * Writes a check's report, the line that says what it checked, and makes its folder.
  *
  * @param report the report's file.
- * @param line the line.
+ * @param line what the check checked, without a line break.
  * @throws java.io.IOException when the file cannot be written.
  */
 internal fun writeReport(report: File, line: String) {

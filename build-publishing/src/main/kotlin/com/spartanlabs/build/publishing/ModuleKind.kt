@@ -36,7 +36,7 @@ internal enum class ModuleKind(val noun: String, val publication: String, val pu
     VERSION_CATALOG("version catalog", PUBLICATION, publishesJar = false),
     ;
 
-    /** The task that writes the module metadata of [publication]. */
+    /** The name Gradle gives the task that writes the module metadata of [publication]. */
     val metadataTask: String
         get() = "generateMetadataFileFor${publication.replaceFirstChar(Char::uppercaseChar)}Publication"
 }

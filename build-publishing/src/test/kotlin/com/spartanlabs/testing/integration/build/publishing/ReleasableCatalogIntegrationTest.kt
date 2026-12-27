@@ -65,6 +65,7 @@ class ReleasableCatalogIntegrationTest {
 
         workspace = ProjectWorkspace.create("rc").getOrThrow()
         workspace.write(sample).getOrThrow()
+        // With --continue the check of every catalog runs, though some fail.
         result = NestedBuild(workspace, PluginSource.Injected).buildAndFail(TASK, "--continue")
     }
 

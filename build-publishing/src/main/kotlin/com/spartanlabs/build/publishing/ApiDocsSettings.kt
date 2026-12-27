@@ -11,8 +11,8 @@ import org.gradle.api.provider.Property
 //endregion
 
 /**
- * The settings of the look of a module's API reference, which is also its javadoc jar. A version catalog has none
- * unless its script turns Dokka's publication on.
+ * The settings of the look of a module's API reference, which is also its javadoc jar. They have no effect on a version
+ * catalog, which has no API reference unless its script turns Dokka's publication on.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.
@@ -24,8 +24,8 @@ import org.gradle.api.provider.Property
 @SpartanBuildDsl
 public abstract class ApiDocsSettings internal constructor() {
     /**
-     * The style sheets added to every page, in their order. Default: the `.css` files in `docs/dokka/styles` of the
-     * settings directory, by name, and none when the folder is missing.
+     * The style sheets added to every page, in their order. Default: the `.css` files directly in
+     * `docs/dokka/styles` of the settings directory, by name, and none when the folder is missing.
      *
      * `from` adds to the default; `setFrom` and an assignment replace it.
      */
@@ -33,7 +33,7 @@ public abstract class ApiDocsSettings internal constructor() {
 
     /**
      * The files the style sheets refer to, such as the logo, copied to the pages' `images` folder. Default: the files
-     * in `docs/brand` of the settings directory, by name, and none when the folder is missing.
+     * directly in `docs/brand` of the settings directory, by name, and none when the folder is missing.
      *
      * `from` adds to the default; `setFrom` and an assignment replace it.
      */

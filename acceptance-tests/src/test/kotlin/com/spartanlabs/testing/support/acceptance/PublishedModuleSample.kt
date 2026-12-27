@@ -14,7 +14,7 @@ import com.spartanlabs.testing.support.build.ThrowawayPgpKey
  */
 internal object PublishedModuleSample {
 
-    /** The id of the sample's Gradle plugin, in the sample's group, which its marker's group is under. */
+    /** The id of the sample's Gradle plugin, in the sample's group. It is also the group of the plugin's marker. */
     internal const val PLUGIN_ID: String = "${LibrarySample.GROUP}.greeting"
 
     /** The name the declaration of the sample's Gradle plugin states. */
@@ -120,6 +120,8 @@ internal object PublishedModuleSample {
 
     /**
      * Adds a signing key made for this call, which every publication is then signed with.
+     *
+     * Security-sensitive: the key is a throwaway one, and only the sample's own Gradle properties hold it.
      *
      * @return the sample with the key in its Gradle properties.
      */

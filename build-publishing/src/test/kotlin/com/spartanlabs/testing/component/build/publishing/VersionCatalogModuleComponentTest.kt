@@ -59,7 +59,8 @@ class VersionCatalogModuleComponentTest {
     //region fixtures
     @TempDir lateinit var directory: File
 
-    // A catalog alone, and one that has Kotlin for its tests, each in both orders of the plugins.
+    // A catalog alone, and one with Kotlin for its tests, with which the tasks of the jar's checks exist too, each in
+    // both orders of the plugins.
     private val pluginSets = listOf(
         listOf("version-catalog", PluginIds.PUBLISHING),
         listOf(PluginIds.PUBLISHING, "version-catalog"),

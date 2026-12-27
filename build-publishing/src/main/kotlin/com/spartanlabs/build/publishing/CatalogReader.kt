@@ -14,9 +14,9 @@ internal data class CatalogVersion(val table: String, val alias: String, val ver
  * touches no Gradle type, keeps no state between calls and runs on the caller's thread.
  *
  * It is strict: each line has to match the one whole-line pattern of its table, `format.version = "1.1"` is required,
- * and lines end with `\n`. Empty lines and lines that begin with `#` are skipped. Gradle's writer has few forms and
- * does not escape strings, so a value with a quotation mark, a backslash or a control character is an unknown form too,
- * and none is misread.
+ * and lines end with `\n` alone: a table or an entry with a carriage return at its end is an unknown form. Empty lines
+ * and lines that begin with `#` are skipped. Gradle's writer has few forms and does not escape strings, so a value with
+ * a quotation mark, a backslash or a control character is an unknown form too, and none is misread.
  */
 internal object CatalogReader {
     //region the forms of a line

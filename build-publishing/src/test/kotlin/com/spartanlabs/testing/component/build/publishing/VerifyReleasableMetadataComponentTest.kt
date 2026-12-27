@@ -221,6 +221,7 @@ class VerifyReleasableMetadataComponentTest {
         task.verify()
         assertTrue(task.report.get().asFile.exists())
 
+        // Writes the catalog's file again, now with a snapshot in it.
         toml(*snapshot)
         failure(task)
 

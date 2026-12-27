@@ -65,8 +65,8 @@ internal object LoggingBackendScan {
      * read.
      *
      * @param root a jar, or a folder of class files.
-     * @return the entries found, sorted, each as [root] names it; none when there is none; or a failure when [root]
-     *   does not exist or cannot be read as a zip file.
+     * @return the entries found, sorted, each as its path inside [root] with `/` between its parts; none when there is
+     *   none; or a failure when [root] does not exist or cannot be read as a zip file.
      */
     fun providerEntries(root: File): Result<List<String>> = runCatching {
         val names = when {
@@ -81,7 +81,7 @@ internal object LoggingBackendScan {
     }
 
     /**
-     * Whether a module is barred, by its group and its name alone.
+     * Finds the barred module that a module is, by its group and its name alone.
      *
      * @param coordinates the module as `group:module:version`, whose version is not read; `null` for a file of no
      *   module.

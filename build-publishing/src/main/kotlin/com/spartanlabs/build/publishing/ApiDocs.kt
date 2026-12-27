@@ -21,13 +21,14 @@ internal const val API_REFERENCE_TASK = "dokkaGeneratePublicationHtml"
 /**
  * Hands the look of the API reference to Dokka, makes Dokka fail on a warning and report undocumented declarations, has
  * it read the sources at the Kotlin versions the module compiles at, and makes `check` generate the reference. What a
- * script sets on Dokka itself wins.
+ * script sets on Dokka itself wins, and what it adds there, a style sheet, an asset or a source link, stands beside the
+ * plugin's.
  *
  * In a module of a kind that publishes no jar, which has no javadoc jar either, Dokka's publications are off by default
  * and `check` does not generate the reference. A script's own `enabled` on a publication wins.
  *
- * Where a script gives no value of its own, the style sheets are the `.css` files in `docs/dokka/styles` and the assets
- * the files in `docs/brand`, both folders of the settings directory, each in name order.
+ * Where a script gives no value of its own, the style sheets are the `.css` files directly in `docs/dokka/styles` and
+ * the assets the files directly in `docs/brand`, both folders of the settings directory, each in name order.
  *
  * A task that generates pages fails with an `InvalidUserDataException` that names `apiDocs.footer` when neither that
  * setting nor Dokka's own footer has a value.

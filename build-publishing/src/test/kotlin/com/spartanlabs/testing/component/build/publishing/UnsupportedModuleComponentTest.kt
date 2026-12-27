@@ -207,6 +207,7 @@ class UnsupportedModuleComponentTest {
 
     @JUnitTest
     fun `a script among the test resources is no precompiled script plugin`() {
+        // Only a script among the main Kotlin sources is made a plugin.
         val project = moduleWithScripts("src/test/resources/sample/build.gradle.kts").evaluated()
 
         assertTrue("pluginMaven" in project.publishing.publications.names)
@@ -214,6 +215,7 @@ class UnsupportedModuleComponentTest {
 
     @JUnitTest
     fun `a script is no precompiled script plugin in a module without the plugin that makes one of it`() {
+        // The script is where a precompiled one would be, but the module has no plugin that compiles it.
         val project = inMemoryPluginModule(directory)
         project.file("src/main/kotlin/conventions.gradle.kts").writeScript()
 

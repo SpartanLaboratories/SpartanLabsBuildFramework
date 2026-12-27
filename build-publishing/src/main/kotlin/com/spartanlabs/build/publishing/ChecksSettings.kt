@@ -101,7 +101,8 @@ public abstract class LoggingBackendSettings internal constructor() {
  * when its version is not the published one, when a release depends on a snapshot, when a strict pin is missing, when
  * there is no library variant to check, and when the release tag in the Gradle property `spartanBuild.releaseTag` is
  * none of the published version, `v` and that version, and the module's artifactId, `-` and that version. A version
- * catalog needs no library variant, and fails when a release names a snapshot in an entry.
+ * catalog needs no library variant and has no strict pins; by default it fails when a release names a snapshot in an
+ * entry.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.

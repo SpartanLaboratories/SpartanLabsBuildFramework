@@ -36,11 +36,11 @@ import org.gradle.api.plugins.ExtensionAware
  * A value that a script sets on Dokka or on a publication's POM itself wins. The main publication is the plugin's, and
  * a script chooses its jars with `mavenPublishing { configure(…) }`.
  *
- * A module of any other kind, and one whose script makes a publication `maven` in another way, fails with an
- * `InvalidUserDataException` once its script has run. Beside a `build-base` of another framework version the plugin
- * fails when it is applied, with an `InvalidUserDataException` that names both versions. A build whose upload to Maven
- * Central could release the module without its own `publishAndReleaseToMavenCentral` fails with an
- * `InvalidUserDataException` before any task runs.
+ * A module of any other kind, and one whose script makes a publication `maven` other than with
+ * `mavenPublishing { configure(…) }`, fails with an `InvalidUserDataException` once its script has run. Beside a
+ * `build-base` of another framework version the plugin fails when it is applied, with an `InvalidUserDataException`
+ * that names both versions. A build whose upload to Maven Central could release the module without its own
+ * `publishAndReleaseToMavenCentral` fails with an `InvalidUserDataException` before any task runs.
  *
  * Security-sensitive: the signing key and the Maven Central credentials are Gradle properties, never committed.
  * Without a key a `-SNAPSHOT` version is published unsigned, and publishing any other version fails. A version released
@@ -76,8 +76,8 @@ internal class BuildPublishingPlugin @Inject constructor(private val features: B
             val kind = project.requireSupportedModule()
             project.addPublication(kind)
             // Gradle runs an action added here after every one the script and the plugins have added. The first two ask
-            // whether a setting has a value, and one set there counts too; the third lays its defaults after
-            // java-gradle-plugin has laid each declaration's own.
+            // whether a setting has a value, so a value that one of those actions sets counts too; the third lays its
+            // defaults after java-gradle-plugin has laid each declaration's own.
             project.afterEvaluate {
                 it.linkSources(repository)
                 it.nameOrganization(pom.organization)

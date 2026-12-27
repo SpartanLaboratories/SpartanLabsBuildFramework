@@ -74,7 +74,7 @@ class SettingsBlocksIntegrationTest {
 
     @JUnitTest
     fun `a block does not open inside another`() {
-        // Blocks inside another block, and the one of them that does not open there.
+        // Each script opens a block inside another; beside it is the name of the block that does not open there.
         val misplaced = mapOf(
             //language=kotlin
             "pom { repository { } }" to "repository",

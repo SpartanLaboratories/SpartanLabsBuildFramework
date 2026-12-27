@@ -56,8 +56,11 @@ class KotlinDslModuleEndToEndTest {
 
         scriptWorkspace = ProjectWorkspace.create("ks").getOrThrow()
         scriptWorkspace.write(
-            //language=kotlin
-            sample(SCRIPT_RAN_RECORD).withFile(PRECOMPILED_SCRIPT, "plugins { java }\n"),
+            sample(SCRIPT_RAN_RECORD).withFile(
+                PRECOMPILED_SCRIPT,
+                //language=kotlin
+                "plugins { java }\n",
+            ),
         ).getOrThrow()
         refused = NestedBuild(scriptWorkspace, injectPluginClasspath = false).buildAndFail("help")
     }
