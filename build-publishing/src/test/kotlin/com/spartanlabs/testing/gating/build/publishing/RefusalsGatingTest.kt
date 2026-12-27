@@ -5,6 +5,7 @@ package com.spartanlabs.testing.gating.build.publishing
 import com.spartanlabs.build.publishing.checkFrameworkVersion
 import com.spartanlabs.testing.support.build.inMemoryProject
 import com.spartanlabs.testing.support.publishing.PluginIds
+import com.spartanlabs.testing.support.publishing.PluginPublishStub
 import com.spartanlabs.testing.support.publishing.evaluated
 import com.spartanlabs.testing.support.publishing.generatedPom
 import com.spartanlabs.testing.support.publishing.inMemoryLibrary
@@ -31,10 +32,10 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Gating tests - the plugin's refusals, one in-memory library each and no nested build: a module of another kind, a
- * publication named `maven` that the script makes, a missing required setting, an API reference without a footer, an
- * address that is not a repository's page, and a `build-base` of another version, each refused with a message that
- * names the kind, the publication, the setting or the version.
+ * Gating tests - the plugin's refusals, one in-memory module each and no nested build: a module of another kind, one
+ * with `com.gradle.plugin-publish`, a publication named `maven` that the script makes, a missing required setting, an
+ * API reference without a footer, an address that is not a repository's page, and a `build-base` of another version,
+ * each refused with a message that names the kind, the plugin, the publication, the setting or the version.
  */
 class RefusalsGatingTest {
 
@@ -54,6 +55,15 @@ class RefusalsGatingTest {
         val failure = assertFailsWith<ProjectConfigurationException> { project.evaluated() }
 
         assertNamed("it applies java-platform", failure.causes.single().message)
+    }
+
+    @JUnitTest
+    fun `a module with the plugin of the Gradle Plugin Portal is refused by that plugin's name`() {
+        val project = inMemoryProject(directory, PluginIds.KOTLIN_JVM, PluginPublishStub.ID, PluginIds.PUBLISHING)
+
+        val failure = assertFailsWith<ProjectConfigurationException> { project.evaluated() }
+
+        assertNamed("does not publish a module with com.gradle.plugin-publish", failure.causes.single().message)
     }
 
     @JUnitTest

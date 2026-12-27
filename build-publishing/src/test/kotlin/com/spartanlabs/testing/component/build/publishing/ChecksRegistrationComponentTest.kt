@@ -18,15 +18,13 @@ import com.spartanlabs.testing.support.publishing.checksSettings
 import com.spartanlabs.testing.support.publishing.dependenciesOf
 import com.spartanlabs.testing.support.publishing.evaluated
 import com.spartanlabs.testing.support.publishing.inMemoryLibrary
+import com.spartanlabs.testing.support.publishing.skipReason
 import com.spartanlabs.testing.support.publishing.spartanBuild
 //endregion
 
 //region 2. Intended Function
 import com.vanniktech.maven.publish.MavenPublishBaseExtension
 import org.gradle.api.Project
-import org.gradle.api.Task
-import org.gradle.api.internal.TaskInternal
-import org.gradle.api.internal.tasks.execution.DescribingAndSpec
 import org.gradle.api.provider.Provider
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.tasks.CacheableTask
@@ -67,14 +65,6 @@ class ChecksRegistrationComponentTest {
     )
 
     private val umbrellaChecks = setOf(VERIFY_UMBRELLA_SOURCES_JAR, VERIFY_UMBRELLA_JAVADOC_JAR)
-
-    // The reason of the task's first onlyIf spec that is not met, read through Gradle's internal model; none when the
-    // task runs.
-    private fun Task.skipReason(): String? {
-        @Suppress("UNCHECKED_CAST")
-        val onlyIf = (this as TaskInternal).onlyIf as DescribingAndSpec<TaskInternal>
-        return onlyIf.findUnsatisfiedSpec(this)?.displayName
-    }
     //endregion
 
     //region tests

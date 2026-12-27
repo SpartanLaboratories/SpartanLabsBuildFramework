@@ -12,7 +12,7 @@ import java.nio.file.Files
 //endregion
 
 /**
- * What the sample libraries of the integration tests are made of. No sample names a plugin's version. The object also
+ * What the sample modules of the integration tests are made of. No sample names a plugin's version. The object also
  * reads the records of created tasks that a workspace's builds leave: see [createdTasks].
  */
 internal object LibrarySamples {
@@ -116,6 +116,41 @@ internal object LibrarySamples {
             |$body
             |""".trimMargin()
     }
+
+    /**
+     * A Gradle plugin module's build script. It declares no plugin: [body] does.
+     *
+     * @param body what follows the `plugins` block, with the block `gradlePlugin`.
+     * @param plugins the ids of the `plugins` block, in order; Gradle's own for plugin development, the JVM library
+     *   plugin and the publishing plugin by default.
+     * @return the script's text.
+     */
+    fun pluginScript(
+        body: String,
+        plugins: List<String> = listOf("java-gradle-plugin", PluginIds.JVM_LIBRARY, PluginIds.PUBLISHING),
+    ): String = script(body, plugins)
+
+    /** A value for each setting a version catalog requires, which leaves out the footer of the API reference. */
+    //language=kotlin
+    val CATALOG_SETTINGS: String = """
+        |spartanBuild {
+        |    repository { url = "https://github.com/SpartanLaboratories/Sample" }
+        |    pom { description = "A sample." }
+        |}
+        |""".trimMargin()
+
+    /**
+     * A version catalog's build script, without a footer for the API reference.
+     *
+     * @param body what follows the `plugins` block; [CATALOG_SETTINGS] by default.
+     * @param plugins the ids of the `plugins` block, in order; Gradle's own for a catalog and the publishing plugin by
+     *   default.
+     * @return the script's text.
+     */
+    fun catalogScript(
+        body: String = CATALOG_SETTINGS,
+        plugins: List<String> = listOf("version-catalog", PluginIds.PUBLISHING),
+    ): String = script(body, plugins)
 
     /**
      * Adds `sample.Greeter`, a documented public class with one function on its line 7.

@@ -1708,7 +1708,8 @@ hands the task `publishesCatalog = false` and no file: `catalog-rule` adds that 
 - **`check` and a setting that a value source gives:** `check` leaves out the logging-backend check and the umbrella
   checks where their setting comes from an environment variable, a system property or a `ValueSource`
   ([5.5](#55-the-checks-and-the-api-reference-by-kind)). It is a defect of the checks as they are, with an issue of
-  its own, [#91][i91]: `whenOn` gives `dependsOn` a `map`, where a `Callable`, or a `flatMap` to a provider of the tasks, keeps them.
+  its own, [#91][i91]: `whenOn` gives `dependsOn` a `map`, where a `Callable`, or a `flatMap` to a provider of the
+  tasks, keeps them.
 
 ## 14. Considerations
 

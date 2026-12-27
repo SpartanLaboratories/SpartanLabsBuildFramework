@@ -26,6 +26,12 @@ import java.net.URI
 /** The name the Maven publish plugin gives the library's publication. */
 internal const val PUBLICATION = "maven"
 
+/** The name Gradle gives the publication of a plugin module itself. */
+internal const val PLUGIN_PUBLICATION = "pluginMaven"
+
+/** What the name of a plugin marker's publication ends in, after the declaration's name. */
+internal const val MARKER_SUFFIX = "PluginMarkerMaven"
+
 /** The module's Maven publications, the ones added later included. */
 internal val Project.mavenPublications: NamedDomainObjectCollection<MavenPublication>
     get() = extensions.getByType(PublishingExtension::class.java).publications.withType(MavenPublication::class.java)
