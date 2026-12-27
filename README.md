@@ -574,10 +574,10 @@ both; a build that compiles or runs the tests makes neither.
   a plugin the root script names does not see the Kotlin plugin a module brings. The script, with the root's own API
   reference, is in [The root script of a library of several modules](#the-root-script-of-a-library-of-several-modules).
 - **What the plugin does not publish:** a Kotlin Multiplatform module, a platform, a Gradle plugin module without
-  Kotlin, one that declares no plugin, one with `com.gradle.plugin-publish`, with `automatedPublishing` set to `false`
-  or with a precompiled script plugin, a module that is a Gradle plugin and a version catalog at once, and any other
-  module without the Kotlin JVM plugin. Each fails once its script has run, with a message that says what the module is
-  and what to do.
+  Kotlin, one that declares no plugin, one with `com.gradle.plugin-publish`, with `automatedPublishing` set to `false`,
+  with a precompiled script plugin or with a publication beside Gradle's own, a module that is a Gradle plugin and a
+  version catalog at once, and any other module without the Kotlin JVM plugin. Each fails once its script has run, with
+  a message that says what the module is and what to do.
 - **One framework version.** As with the JVM library plugin, a `build-base` of another version fails the build when the
   plugin is applied.
 
