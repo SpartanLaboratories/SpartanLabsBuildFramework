@@ -50,7 +50,7 @@ internal data class FloorScan(val classes: Int, val violations: List<String>) {
  * them and keep no state between calls.
  *
  * Each scan returns a [Result]: a success holds the [FloorScan], with or without violations, and a failure the
- * exception of a file that could not be read.
+ * exception of a file that could not be read or is not of the kind the scan reads.
  */
 internal object JavaFloorScan {
     //region constants
@@ -89,7 +89,8 @@ internal object JavaFloorScan {
      * are left out where `N` is a release above the floor, the Java release of [maxMajor]: only a runtime of release
      * `N` or newer loads them. Every other class is checked, whether or not the jar is marked `Multi-Release`: one in
      * the folder of a release at or below the floor, and one under `META-INF/versions/` in no release's folder. Only
-     * the first eight bytes of a class are read.
+     * the first eight bytes of a class are read. A jar's violations come in the order of its entries; a folder's in the
+     * order the file system lists its files, which no platform guarantees.
      *
      * @param root a jar, or a folder of class files.
      * @param maxMajor the highest class-file major version allowed, such as 61 for Java 17.
@@ -105,9 +106,11 @@ internal object JavaFloorScan {
     }
 
     /**
-     * Checks the `org.gradle.jvm.version` of the library variants of a module metadata file. A library variant is one
-     * whose `org.gradle.usage` is `java-api` or `java-runtime` and whose category is not `documentation`. A variant
-     * whose attribute is missing, is not a number or is not [javaFloor] is a violation.
+     * Checks the `org.gradle.jvm.version` of the library variants of a module metadata file, the JSON document in
+     * Gradle's module metadata format that Gradle publishes with a library. A library variant is one whose
+     * `org.gradle.usage` is `java-api` or `java-runtime` and whose category is not `documentation`. A variant whose
+     * attribute is missing, is not a number or is not [javaFloor] is a violation. The violations come in the order of
+     * the file's `variants` list.
      *
      * @param file the module metadata file.
      * @param javaFloor the Java release each library variant must declare.
@@ -199,7 +202,7 @@ internal object JavaFloorScan {
  *
  * @param entryName the entry's path in its jar or folder, with `/` between its parts.
  * @return the release; `null` for an entry outside `META-INF/versions/`, straight under it, or in a folder there whose
- *   name is no release.
+ *   name is no release or is a number too large for an `Int`.
  */
 private fun versionedRelease(entryName: String): Int? =
     entryName.takeIf { it.startsWith(MULTI_RELEASE_PREFIX) }
