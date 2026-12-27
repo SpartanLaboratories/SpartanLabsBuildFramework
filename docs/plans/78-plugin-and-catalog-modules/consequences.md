@@ -178,6 +178,7 @@ What the change leaves open. What it leaves out on purpose is in the plan's non-
   module the descriptions of `verifyJavaFloor` and `verifyNoLoggingBackend` (`Checks.kt:108`, `:131`) and the failures
   of the two checks (`JavaFloorScan.kt:224`, `:228`, `VerifyJavaFloor.kt:98`, `VerifyNoLoggingBackend.kt:69-71`) say
   "library" as well. What they tell the author to do is right for each kind.
+  [#92][i92] has the texts changed.
 - **A plugin's id outside the account's namespaces is found by Maven Central alone,** which then refuses the whole
   upload. The README says which ids it takes.
 - **A default that a script lays on a marker's POM is lost.** `.convention(…)` gives way to the declaration's string or
@@ -222,5 +223,6 @@ The assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and what is kno
 [i87]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/87
 [i90]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/90
 [i91]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/91
+[i92]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/92
 [gh36]: https://github.com/SpartanLaboratories/.github/issues/36
 [gh36-gaps]: https://github.com/SpartanLaboratories/.github/blob/main/docs/plans/36-release-process/consequences.md#5-known-gaps
