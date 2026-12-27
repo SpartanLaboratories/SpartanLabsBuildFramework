@@ -213,6 +213,14 @@ class UnsupportedModuleComponentTest {
     }
 
     @JUnitTest
+    fun `a script is no precompiled script plugin in a module without the plugin that makes one of it`() {
+        val project = inMemoryPluginModule(directory)
+        project.file("src/main/kotlin/conventions.gradle.kts").writeScript()
+
+        assertTrue("pluginMaven" in project.evaluated().publishing.publications.names)
+    }
+
+    @JUnitTest
     fun `a second publication in a Gradle plugin module is rejected by its name`() {
         val project = inMemoryPluginModule(directory)
         project.publishing.publications.create("extra", MavenPublication::class.java)
