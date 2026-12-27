@@ -23,6 +23,9 @@ internal const val API_REFERENCE_TASK = "dokkaGeneratePublicationHtml"
  * it read the sources at the Kotlin versions the library compiles at, and makes `check` generate the reference. What a
  * script sets on Dokka itself wins.
  *
+ * In a module of a kind that publishes no jar, which has no javadoc jar either, Dokka's publications are off by default
+ * and `check` does not generate the reference. A script's own `enabled` on a publication wins.
+ *
  * Where a script gives no value of its own, the style sheets are the `.css` files in `docs/dokka/styles` and the assets
  * the files in `docs/brand`, both folders of the settings directory, each in name order.
  *
@@ -37,7 +40,12 @@ internal fun Project.configureApiDocs(settings: ApiDocsSettings) {
     settings.assets.convention(filesIn(root.dir("docs/brand"), "*"))
 
     val dokka = extensions.getByType(DokkaExtension::class.java)
-    dokka.dokkaPublications.configureEach { it.failOnWarning.convention(true) }
+    val publishesJar = moduleKind().map { it.publishesJar }
+    dokka.dokkaPublications.configureEach {
+        it.failOnWarning.convention(true)
+        // A kind without a jar has no javadoc jar, so its reference is off unless the script turns it on.
+        it.enabled.convention(publishesJar)
+    }
     // Dokka's tasks keep this container in the configuration cache together with this action, so the action may hold
     // the settings but not the project.
     dokka.pluginsConfiguration.withType(DokkaHtmlPluginParameters::class.java).configureEach {
@@ -56,7 +64,9 @@ internal fun Project.configureApiDocs(settings: ApiDocsSettings) {
             set.languageVersion.convention(versions.language)
             set.apiVersion.convention(versions.api)
         }
-        tasks.named("check") { check -> check.dependsOn(API_REFERENCE_TASK) }
+        tasks.named("check") { check ->
+            check.dependsOn(publishesJar.map { if (it) listOf(API_REFERENCE_TASK) else emptyList() })
+        }
     }
 }
 

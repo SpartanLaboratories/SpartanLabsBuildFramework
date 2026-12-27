@@ -67,7 +67,7 @@ internal fun Project.configurePublication(
     val source = required(repository.url, "repository.url", "'https://github.com/<owner>/<repository>'")
         .map { GitHubRepository.of(it).getOrThrow() }
     mavenPublications.configureEach { publication -> publication.pom { describe(it, settings, source) } }
-    pluginManager.withPlugin(KOTLIN_JVM_PLUGIN) {
+    pluginManager.withPlugin(LIFECYCLE_PLUGIN) {
         tasks.named("check") { check -> check.dependsOn(tasks.withType(GenerateMavenPom::class.java)) }
     }
 }

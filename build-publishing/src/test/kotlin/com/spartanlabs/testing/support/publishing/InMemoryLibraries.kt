@@ -20,6 +20,9 @@ import org.gradle.api.internal.TaskInternal
 import org.gradle.api.internal.project.ProjectInternal
 import org.gradle.api.internal.tasks.execution.DescribingAndSpec
 import org.gradle.api.plugins.ExtensionAware
+import org.gradle.api.provider.Provider
+import org.gradle.api.provider.ValueSource
+import org.gradle.api.provider.ValueSourceParameters
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.publish.maven.tasks.GenerateMavenPom
@@ -122,6 +125,18 @@ internal val Project.apiDocsSettings: ApiDocsSettings
  */
 internal fun Project.checksSettings(): ChecksSettings =
     (spartanBuild as ExtensionAware).extensions.getByType(ChecksSettings::class.java)
+
+/** A value source whose value is `true`, as a script may take a setting from outside the build. */
+internal abstract class TrueSource : ValueSource<Boolean, ValueSourceParameters.None> {
+    override fun obtain(): Boolean = true
+}
+
+/**
+ * `true`, given by a value source. Gradle treats such a value apart from one that a script sets.
+ *
+ * @return the provider of the value.
+ */
+internal fun Project.trueFromValueSource(): Provider<Boolean> = providers.of(TrueSource::class.java) {}
 
 /**
  * Evaluates the project, as Gradle does once the script has run. The one place that reaches Gradle's evaluation, an

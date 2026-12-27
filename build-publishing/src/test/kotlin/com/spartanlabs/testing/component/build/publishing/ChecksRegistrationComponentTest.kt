@@ -20,6 +20,7 @@ import com.spartanlabs.testing.support.publishing.evaluated
 import com.spartanlabs.testing.support.publishing.inMemoryLibrary
 import com.spartanlabs.testing.support.publishing.skipReason
 import com.spartanlabs.testing.support.publishing.spartanBuild
+import com.spartanlabs.testing.support.publishing.trueFromValueSource
 //endregion
 
 //region 2. Intended Function
@@ -46,10 +47,11 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Component tests - the registration of the five checks in an in-memory project: the tasks the Kotlin plugin brings,
- * their group, their types and that their results may be cached, what `check` and the publications depend on by the
- * settings, the inputs a check that is off does not build, the reason it is skipped, and the version the
- * release-metadata check reads, which no registration reads.
+ * Component tests - the registration of the five checks in an in-memory project: the release-metadata check, which the
+ * publishing plugin brings alone, and the four checks of the jar, which come with the Kotlin plugin, their group, their
+ * types and that their results may be cached, what `check` and the publications depend on by the settings, the inputs a
+ * check that is off does not build, the reason it is skipped, what a library's release-metadata check takes of a
+ * version catalog, which is nothing, and the version it reads, which no registration reads.
  */
 class ChecksRegistrationComponentTest {
 
@@ -64,14 +66,17 @@ class ChecksRegistrationComponentTest {
         VERIFY_UMBRELLA_JAVADOC_JAR,
     )
 
+    private val jarChecks = checks - VERIFY_RELEASABLE_METADATA
+
     private val umbrellaChecks = setOf(VERIFY_UMBRELLA_SOURCES_JAR, VERIFY_UMBRELLA_JAVADOC_JAR)
     //endregion
 
     //region tests
     @JUnitTest
-    fun `the five checks come with the Kotlin plugin, in the group verification`() {
+    fun `the metadata check comes with the publishing plugin and the other four with Kotlin, in verification`() {
         val project = inMemoryProject(directory, PluginIds.PUBLISHING)
-        assertTrue(checks.none { it in project.tasks.names })
+        assertEquals("verification", project.metadataCheck().group)
+        assertTrue(jarChecks.none { it in project.tasks.names })
 
         project.pluginManager.apply(PluginIds.KOTLIN_JVM)
 
@@ -79,10 +84,10 @@ class ChecksRegistrationComponentTest {
     }
 
     @JUnitTest
-    fun `a module with no Kotlin plugin has no check`() {
+    fun `a module with no Kotlin plugin has the release-metadata check and none of the jar`() {
         val project = inMemoryProject(directory, PluginIds.PUBLISHING)
 
-        assertTrue(checks.none { it in project.tasks.names }, "${project.tasks.names}")
+        assertEquals(listOf(VERIFY_RELEASABLE_METADATA), checks.filter { it in project.tasks.names })
     }
 
     @JUnitTest
@@ -151,6 +156,27 @@ class ChecksRegistrationComponentTest {
 
         assertTrue("makeDependency" in on.evaluated().dependenciesOf(VERIFY_NO_LOGGING_BACKEND))
         assertEquals(emptySet(), off.evaluated().dependenciesOf(VERIFY_NO_LOGGING_BACKEND))
+    }
+
+    @JUnitTest
+    fun `the logging check builds its inputs also where a value source switches it on`() {
+        val project = libraryWithBuiltDependency(directory)
+        project.checksSettings().loggingBackend { it.enabled.set(project.trueFromValueSource()) }
+
+        assertTrue("makeDependency" in project.evaluated().dependenciesOf(VERIFY_NO_LOGGING_BACKEND))
+    }
+
+    @JUnitTest
+    fun `a library's metadata check takes no catalog and never reads the catalog's setting`() {
+        val project = inMemoryLibrary(directory)
+        project.checksSettings().releaseMetadata { it.failOnCatalogSnapshots.set(project.unread<Boolean>()) }
+        val check = project.evaluated().metadataCheck()
+
+        assertFalse(check.publishesCatalog.get())
+        assertEquals(emptySet(), check.catalog.files)
+        // Every input, as Gradle reads them before it runs the task.
+        assertTrue("publishesCatalog" in check.inputs.properties)
+        assertEquals(listOf("module.json"), check.inputs.files.map { it.name })
     }
 
     @JUnitTest
@@ -225,6 +251,7 @@ class ChecksRegistrationComponentTest {
             loggingBackend.enabled.set(project.unread<Boolean>())
             loggingBackend.additionalBarredModules.set(project.unread<Set<String>>())
             releaseMetadata.strictPins.set(project.unread<Map<String, String>>())
+            releaseMetadata.failOnCatalogSnapshots.set(project.unread<Boolean>())
             umbrellaJars.modules.set(project.unread<Set<String>>())
         }
 

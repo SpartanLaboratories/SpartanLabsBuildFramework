@@ -37,7 +37,7 @@ import org.junit.jupiter.api.Test as JUnitTest
  * evaluates, and it has one mark of each part of the plugin, its four blocks, the publication with the POM's
  * description, Dokka's link to the source, and the API reference and the floor, release-metadata and logging-backend
  * checks among the tasks of `check`; and the five tasks of the published-output checks, by their names. A Gradle plugin
- * module and a version catalog evaluate, each with its publications.
+ * module and a version catalog evaluate, each with its publications and its checks.
  */
 class PluginAppliesGatingTest {
 
@@ -75,17 +75,22 @@ class PluginAppliesGatingTest {
     }
 
     @JUnitTest
-    fun `a Gradle plugin module with the plugin evaluates, with its own publication and a marker`() {
+    fun `a Gradle plugin module with the plugin evaluates, with its own publication, a marker and its checks`() {
         val project = inMemoryPluginModule(directory).evaluated()
 
         assertEquals(setOf("pluginMaven", "greetingPluginMarkerMaven"), project.publicationNames())
+        val check = project.dependenciesOf("check")
+        listOf("dokkaGeneratePublicationHtml", "verifyJavaFloor", "verifyReleasableMetadata", "verifyNoLoggingBackend")
+            .forEach { assertTrue(it in check, it) }
     }
 
     @JUnitTest
-    fun `a version catalog with the plugin evaluates, with its publication`() {
+    fun `a version catalog with the plugin evaluates, with its publication and its check`() {
         val project = inMemoryCatalog(directory).evaluated()
 
         assertEquals(setOf("maven"), project.publicationNames())
+        assertTrue("verifyReleasableMetadata" in project.dependenciesOf("check"))
+        assertEquals(listOf("verifyReleasableMetadata"), project.tasks.names.filter { it.startsWith("verify") })
     }
 
     private fun Project.publicationNames(): Set<String> =

@@ -2,6 +2,9 @@ package com.spartanlabs.testing.component.build.publishing
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.build.publishing.VERIFY_JAVA_FLOOR
+import com.spartanlabs.build.publishing.VERIFY_NO_LOGGING_BACKEND
+import com.spartanlabs.build.publishing.VERIFY_RELEASABLE_METADATA
 import com.spartanlabs.build.publishing.mavenPublications
 import com.spartanlabs.testing.support.build.PomFile
 import com.spartanlabs.testing.support.build.inMemoryProject
@@ -42,7 +45,7 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Component tests - an evaluated in-memory Gradle plugin module written in Kotlin: Gradle's own publications in every
  * order of the plugins, the files of the module's, the name and the description of each marker's POM, field by field,
- * the rest of that POM, and what the script sets or chooses itself.
+ * the rest of that POM, what the script sets or chooses itself, and what `check` and each publication depend on.
  */
 class GradlePluginModuleComponentTest {
 
@@ -227,6 +230,39 @@ class GradlePluginModuleComponentTest {
             assertEquals(
                 listOf("Apache-2.0", "SpaSinghOut", "https://github.com/SpartanLaboratories/Sample"),
                 pom.texts("licenses/license/name", "developers/developer/id", "scm/url"),
+            )
+        }
+    }
+    //endregion
+
+    //region the checks
+    @JUnitTest
+    fun `check generates every POM, the markers' too, and the API reference, and runs the checks`() {
+        val expected = setOf(
+            "generatePomFileForPluginMavenPublication",
+            "generatePomFileForGreetingPluginMarkerMavenPublication",
+            "dokkaGeneratePublicationHtml",
+            VERIFY_RELEASABLE_METADATA,
+            VERIFY_JAVA_FLOOR,
+            VERIFY_NO_LOGGING_BACKEND,
+        )
+
+        inEachOrder().forEach { project ->
+            val check = project.dependenciesOf("check")
+            assertTrue(check.containsAll(expected), "$check")
+        }
+    }
+
+    @JUnitTest
+    fun `the metadata check runs before the module's own publication and a marker's, on the module's metadata`() {
+        inEachOrder().forEach { project ->
+            listOf(
+                "publishPluginMavenPublicationToMavenLocal",
+                "publishGreetingPluginMarkerMavenPublicationToMavenLocal",
+            ).forEach { assertTrue(VERIFY_RELEASABLE_METADATA in project.dependenciesOf(it), it) }
+            assertEquals(
+                setOf("generateMetadataFileForPluginMavenPublication"),
+                project.dependenciesOf(VERIFY_RELEASABLE_METADATA),
             )
         }
     }

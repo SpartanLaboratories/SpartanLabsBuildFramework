@@ -11,7 +11,8 @@ import org.gradle.api.provider.Property
 //endregion
 
 /**
- * The settings of the look of a library's API reference, which is also its javadoc jar.
+ * The settings of the look of a module's API reference, which is also its javadoc jar. A version catalog has no API
+ * reference.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.

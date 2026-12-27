@@ -16,21 +16,30 @@ import org.gradle.api.plugins.ExtensionAware
 //endregion
 
 /**
- * The publishing plugin, `io.github.spartanlaboratories.build.publishing`: publishes a Kotlin/JVM library to Maven
- * Central, with its sources and its API reference. It applies the base plugin, Dokka and
+ * The publishing plugin, `io.github.spartanlaboratories.build.publishing`: publishes a Kotlin/JVM library, a module of
+ * Gradle plugins written in Kotlin or a Gradle version catalog to Maven Central. It applies the base plugin, Dokka and
  * `com.vanniktech.maven.publish.base`, adds the blocks `repository`, `pom`, `apiDocs` and `checks` to `spartanBuild`,
- * fills the POM and the API reference from them, signs every publication, and makes `check` generate the POM and the
- * API reference. It registers the published-output checks, which join `check` by the settings of `checks`, and runs
- * the release-metadata check before every publication.
+ * fills the POMs and the API reference from them, signs every publication, makes `check` generate the POMs, and runs
+ * the release-metadata check with `check` and before every publication. What a module gets beside that follows from its
+ * kind:
  *
- * It reads no setting while it is applied, and the Kotlin plugin may come before it or after it. A value that a script
- * sets on Dokka or on a publication's POM itself wins. The publication `maven` is the plugin's, and a script chooses
- * its jars with `mavenPublishing { configure(…) }`.
+ * - A library is published as `maven`, with its jar, its sources and its API reference. `check` generates the
+ *   reference and runs the checks of the published jar, by the settings of `checks`.
+ * - A module of Gradle plugins, one with `java-gradle-plugin`, has the same under Gradle's own publication
+ *   `pluginMaven`, and a marker publication for each plugin it declares. A marker's POM takes its name and its
+ *   description from the declaration, and from `pom` where the declaration gives none.
+ * - A version catalog, a module with `version-catalog`, is published as `maven`, with its TOML file alone. The
+ *   checks of the jar are off for it and, unless its script turns Dokka's publication on, so is the API reference. The
+ *   release-metadata check reads the versions of its entries by default.
  *
- * A module that is not a Kotlin/JVM library, and one whose script makes a publication `maven` in another way, fails
- * with an `InvalidUserDataException` once its script has run. Beside a `build-base` of another framework version the
- * plugin fails when it is applied, with an `InvalidUserDataException` that names both versions. A build whose upload to
- * Maven Central could release the library without its own `publishAndReleaseToMavenCentral` fails with an
+ * It reads no setting while it is applied, and the plugins that give a module its kind may come before it or after it.
+ * A value that a script sets on Dokka or on a publication's POM itself wins. The main publication is the plugin's, and
+ * a script chooses its jars with `mavenPublishing { configure(…) }`.
+ *
+ * A module of any other kind, and one whose script makes a publication `maven` in another way, fails with an
+ * `InvalidUserDataException` once its script has run. Beside a `build-base` of another framework version the plugin
+ * fails when it is applied, with an `InvalidUserDataException` that names both versions. A build whose upload to Maven
+ * Central could release the module without its own `publishAndReleaseToMavenCentral` fails with an
  * `InvalidUserDataException` before any task runs.
  *
  * Security-sensitive: the signing key and the Maven Central credentials are Gradle properties, never committed.
@@ -79,7 +88,7 @@ internal class BuildPublishingPlugin @Inject constructor(private val features: B
     }
 
     private companion object {
-        /** The ids of the plugins a library gets from this one. */
+        /** The ids of the plugins a module gets from this one. */
         val APPLIED_PLUGINS = listOf(
             "io.github.spartanlaboratories.build.base",
             "org.jetbrains.dokka",
