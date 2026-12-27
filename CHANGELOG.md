@@ -18,6 +18,8 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 
 ### Fixed
 
+- With Gradle's isolated projects, the JVM library plugin, which fails in a project that has projects below it, now says
+  why and what to do: move the library into a module of its own, or turn isolated projects off (#37).
 - The Java-floor check, `verifyJavaFloor`, also checks the classes under `META-INF/versions/`, except those in the
   folder of a release above `javaFloor`, so a library whose jar or runtime classpath holds one there built for a Java
   above `javaFloor` now fails `check` where it passed (#73).

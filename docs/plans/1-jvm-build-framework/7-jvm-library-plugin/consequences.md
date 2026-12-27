@@ -198,6 +198,7 @@ file](../6-base-plugin/consequences.md) that concern it:
 | One home for the helpers `RepositoryFiles.kt` and `inMemoryProject` | [#8][i8], whose tests need them third | The two in `test-harness`, and no copy in a plugin module |
 | Where the checks of the settings' values live | [#15][i15] | The same failures for a multiplatform library, with no second copy |
 | What a library gets when its root script names an older Kotlin plugin alone | The change that next moves the Kotlin plugin of the catalog | The case looked at again. It fails today because the older plugin lacks a method; after a move, a library could run on the older plugin with no failure |
+| The message under isolated projects and its tests taken out with the validator. Left by [#37][i37], whose fix explains the validator's failure there and leaves the limit ([`37-isolated-projects-root-library/plan.md`](37-isolated-projects-root-library/plan.md#5-risks-and-edge-cases), section 5) | [#19][i19] | With no validator there is nothing to explain: `ValidatorFailure.kt`, its handling in the plugin, the tests that hold them and the README's sentences on the limit go, and [#37][i37] closes |
 
 The other follow-ups of [`plan.md`](plan.md#follow-ups) section 13 are the two limits of the validator, which [#19][i19]
 ends (section 8), and two that this unit carries on, R-30's sentence and the plugin-test job's time (section 6).
@@ -233,6 +234,20 @@ ends (section 8), and two that this unit carries on, R-30's sentence and the plu
   does not say that the root script needs this plugin's line. Nothing in the plugin checks for it.
 - **The plugin has no page in the API reference.** What it does is in the README, and in the KDoc of the four settings
   of `build-base`.
+- **With Gradle's isolated projects the plugin cannot be applied to a project that has projects below it,** the root
+  project or any other, because the validator configures each of them. [#37][i37]'s fix changes the message alone
+  ([`37-isolated-projects-root-library/final-implementation.md`](37-isolated-projects-root-library/final-implementation.md#as-built)):
+  the issue stays open, its rest waiting for [#19][i19], which ends this limit as it ends the first two gaps above. The
+  message offers two ways out: a module of the library's own with no project below it, or isolated projects off. For two
+  library projects below one another, the second leads to the failure of the first gap above. Gradle's message stands
+  alone where Gradle defers the violations, as in its diagnostics mode, and where a script applies the validator ahead
+  of this plugin.
+
+> **Corrected 2026-12-27 (#37 as built):** the plan says that a library in the root project with a plain project below
+> it works, and that `ignoredProjects` leaves the lower project out of the check
+> ([`plan.md`](plan.md#2-current-state), section 2). Both hold only without Gradle's isolated projects: with them that
+> build fails
+> ([`37-isolated-projects-root-library/final-implementation.md`](37-isolated-projects-root-library/final-implementation.md#as-built)).
 
 ## 9. The plan's assumptions
 
@@ -277,3 +292,4 @@ in [`plan.md`](plan.md#3-assumptions) sections 3 and 13.
 [i26]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/26
 [i27]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/27
 [i29]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/29
+[i37]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/37
