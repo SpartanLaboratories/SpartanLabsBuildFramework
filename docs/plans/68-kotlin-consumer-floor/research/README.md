@@ -295,6 +295,22 @@ What the findings say of this repository's code holds at `197ce0f`.
 - The publishing plugin's run-time class path holds neither ASM nor `kotlin-metadata-jvm`, and the JVM library plugin
   asks for the Kotlin plugin 2.5.0 without `strictly`, so a root script can raise it.
 
+### In the build
+
+No claim of the findings failed in the build. These points, which the findings list as gaps, were seen when the tests
+ran:
+
+- [`published-standard-library.md`](published-standard-library.md#gaps): a `kotlin-stdlib` that a script declares with
+  `strictly` stays at its version, and the check names the script for it (`KotlinFloorCheckIntegrationTest`). On the
+  Kotlin plugin 2.5.20-Beta1 the new property takes the floor beside the framework's own tools
+  (`KotlinFloorEndToEndTest`).
+- [`consumer-compile-class-path.md`](consumer-compile-class-path.md#gaps): the recommended shape works as one plugin,
+  with the records of who asks for a version as an input of the task. The configuration cache stores and reuses it, and
+  it runs under isolated projects (`BuildFeaturesIntegrationTest`,
+  `ConfigurationCacheAndIsolatedProjectsNonFunctionalTest`).
+
+What was built and where it departs from the plan is in [`../final-implementation.md`](../final-implementation.md).
+
 ## Summary
 
 **What a floor can promise.** A compiler of one Kotlin release reads what was compiled at its own language version, and
