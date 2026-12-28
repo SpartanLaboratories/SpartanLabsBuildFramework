@@ -48,7 +48,7 @@ for language versions 2.0 and 1.9), their jars recombined where needed, compiled
 |---|---|---|
 | 2.1 | Module files: the compiler loads each direct child of `META-INF/` ending in `kotlin_module`, from every class path root, and an incompatible one is an error even if nothing of the jar is used | [`JvmPackagePartProvider.addRoots`](https://github.com/JetBrains/kotlin/blob/v2.5.0/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/JvmPackagePartProvider.kt); trial |
 | 2.2 | Classes: the annotation is judged when source code uses the declaration ("class X was compiled with an incompatible version"). A jar of 2.4 classes without a module file passed a 2.2.0 consumer that used none of them, and failed one that did | trial, consumer 2.2.0 |
-| 2.3 | Kinds read for declarations: class (1), file facade (2), multifile part (5). Synthetic (3) and multifile facade (4) give the compiler no declarations. Unknown kinds are treated as non-Kotlin | [`DeserializedDescriptorResolver`](https://github.com/JetBrains/kotlin/blob/v2.5.0/core/descriptors.jvm/src/org/jetbrains/kotlin/load/kotlin/DeserializedDescriptorResolver.kt), `Metadata` KDoc |
+| 2.3 | Kinds read for declarations: class (1), file facade (2), multifile part (5). Synthetic (3) and multifile facade (4) give the compiler no declarations. Unknown kinds are treated as non-Kotlin | [`JvmClassFileBasedSymbolProvider`](https://github.com/JetBrains/kotlin/blob/v2.5.0/compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/deserialization/JvmClassFileBasedSymbolProvider.kt) (K2), [`DeserializedDescriptorResolver`](https://github.com/JetBrains/kotlin/blob/v2.5.0/core/descriptors.jvm/src/org/jetbrains/kotlin/load/kotlin/DeserializedDescriptorResolver.kt) (the older front end), `Metadata` KDoc |
 | 2.4 | Module file head: big-endian `int32` count `n`, `n` `int32` version numbers, then `int32` flags when the version is 1.4 or newer; protobuf follows. A count below 0 or above 1024, or a file too short for the numbers, is "corrupted" and the compiler **silently** drops it | `ModuleMapping.readVersionNumber`, `loadModuleMapping` |
 | 2.5 | At language version 2.0 the classes hold 2.0.0 and the module file 1.9.9999, on purpose. Seen in `kotlin-logging-jvm` 8.0.7 and `kotlinx-html-jvm` 0.12.0 | [`ClassFileFactory`](https://github.com/JetBrains/kotlin/blob/v2.5.0/compiler/backend/src/org/jetbrains/kotlin/codegen/ClassFileFactory.kt); trial; jar files |
 | 2.6 | One jar can mix versions: `kotlin-metadata-jvm` 2.5.0 holds classes at 2.5 and 2.2; `kotlin-reflect` 2.3.0 holds module files at 2.3.0, 2.2.0 and 1.9.9999 | observed in the jars |
@@ -223,10 +223,16 @@ that uses nothing of the jar.
 10. `@CompileClasspath`. "Changes to resources and Jar manifests, including adding or removing resources." is among the
     changes it ignores.
     [Gradle 9.7.1 javadoc](https://docs.gradle.org/9.7.1/javadoc/org/gradle/api/tasks/CompileClasspath.html).
-
-11. Kinds read for declarations. `internal val KOTLIN_CLASS = setOf(KotlinClassHeader.Kind.CLASS)`, and
-    `setOf(KotlinClassHeader.Kind.FILE_FACADE, KotlinClassHeader.Kind.MULTIFILE_CLASS_PART)`.
+11. Kinds read for declarations.
+    `KotlinClassHeader.Kind.FILE_FACADE, KotlinClassHeader.Kind.MULTIFILE_CLASS_PART -> {}`, and
+    `if (kotlinClass.classHeader.kind != KotlinClassHeader.Kind.CLASS || kotlinClass.classId != classId) return null`.
+    [`JvmClassFileBasedSymbolProvider` at v2.5.0](https://github.com/JetBrains/kotlin/blob/v2.5.0/compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/deserialization/JvmClassFileBasedSymbolProvider.kt).
+    The older front end reads the same kinds:
     [`DeserializedDescriptorResolver` at v2.5.0](https://github.com/JetBrains/kotlin/blob/v2.5.0/core/descriptors.jvm/src/org/jetbrains/kotlin/load/kotlin/DeserializedDescriptorResolver.kt).
+12. Pre-release classes. `!getFlag(AnalysisFlags.skipPrereleaseCheck) && !isPreRelease() &&
+    !KotlinCompilerVersion.isPreRelease()`, and
+    `get() = reportErrorsOnPreReleaseDependencies && classHeader.isPreRelease`.
+    [`JvmClassFileBasedSymbolProvider` at v2.5.0](https://github.com/JetBrains/kotlin/blob/v2.5.0/compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/deserialization/JvmClassFileBasedSymbolProvider.kt); the same two lines stand at v2.2.0.
 
 ## Gaps
 
@@ -235,7 +241,9 @@ that uses nothing of the jar.
   was not tried. Including it in step 3 costs one bit test.
 - **Kind 4 and `.kotlin_metadata`** rest on reading the source; no trial.
 - **Multi-release jars** were tried on JDK 21 with the 2.2.0 compiler only.
-- **Older consumers.** The trials used a 2.2.0 consumer. Consumers on 1.9.24 and 2.1.20 rest on the rule in claim 1,
-  whose source was not opened at those tags.
+- **Older consumers.** The trials used a 2.2.0 consumer. Consumers on 2.1.20 and 1.9.24 rest on the rule in claim 1,
+  which stands the same in their sources
+  ([`MetadataVersion` at v2.1.20](https://github.com/JetBrains/kotlin/blob/v2.1.20/core/metadata/src/org/jetbrains/kotlin/metadata/deserialization/MetadataVersion.kt),
+  [`JvmMetadataVersion` at v1.9.24](https://github.com/JetBrains/kotlin/blob/v1.9.24/core/metadata.jvm/src/org/jetbrains/kotlin/metadata/jvm/deserialization/JvmMetadataVersion.kt)).
 - **Script and local classes** were not examined; neither is expected in a library's jar.
 - **Timings** are one machine under load and measure the reader alone, without Gradle's input fingerprinting.

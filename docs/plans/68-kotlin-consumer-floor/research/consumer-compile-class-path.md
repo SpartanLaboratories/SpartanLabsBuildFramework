@@ -20,8 +20,8 @@ projects on Gradle's public API.
   class paths, which `implementation` dependencies raise. Reading the `kotlin-stdlib*` versions of the module metadata
   file as well covers the standard library.
 - **The jars must reach the task through `flatMap` on the resolved artifacts.** A file collection switched with `map`
-  lost the tasks that build project jars when the switch came from a Gradle property, an environment variable or a
-  `ValueSource`, and the task passed over missing files.
+  lost the tasks that build project jars when the switch came from a system property, an environment variable or a
+  `ValueSource`, and the task passed over missing files. A Gradle property and a value that the script states kept them.
 - **A resolution rule applied to every configuration** (`force`, substitution) changes what the check sees and not what
   a consumer gets; it can lower a version and pass a module that should fail.
 
@@ -131,6 +131,15 @@ consumer's did.
 - A constraint appears as an edge with `isConstraint`. Gradle's own traversal sample skips those edges to follow what
   depends on what. A multiplatform module shows as root module then `-jvm` module, so the declared notation and the
   jar's module differ (`kotlin-logging`, `kotlin-logging-jvm`).
+- A file collection takes the tasks of a provider from the provider's producer. Where the producer is unknown, as for a
+  value that the script states, Gradle unpacks the value and finds the tasks of the files in it. A system property, an
+  environment variable and a `ValueSource` count as a known producer without a task, and `map` keeps the producer of
+  what it maps, so nothing is unpacked. `flatMap` has the producer of the provider it returns
+  ([`ProviderBackedFileCollection`](https://github.com/gradle/gradle/blob/v9.7.1/platforms/core-configuration/file-collections/src/main/java/org/gradle/api/internal/file/collections/ProviderBackedFileCollection.java),
+  [`ValueSupplier`](https://github.com/gradle/gradle/blob/v9.7.1/platforms/core-configuration/model-core/src/main/java/org/gradle/api/internal/provider/ValueSupplier.java),
+  [`FlatMapProvider`](https://github.com/gradle/gradle/blob/v9.7.1/platforms/core-configuration/model-core/src/main/java/org/gradle/api/internal/provider/FlatMapProvider.java)).
+  Established (source), and seen in a trial of each kind of value, with and without the configuration cache and with
+  isolated projects.
 - An edge carries the **requested** selector and the **selected** version. A request above the floor that conflict
   resolution or `strictly` brought down is harmless to the consumer's class path; the selected version is what counts.
 
@@ -180,12 +189,14 @@ component identifier type. None of the three reports which declared dependency b
 ## Pitfalls
 
 - A class path with no attributes looks right for a jar-only dependency and is the runtime one.
-- `on.map { if (it) files else none }` is the form `filesWhen` in `Checks.kt` uses. With `kotlinFloor` from a provider it
-  drops the producer tasks, and a `@Classpath` input ignores a missing file: a false pass. Its present callers either
-  switch on the module's kind or keep the tasks through a second input.
-- Keying a jar's origin by file name, as `coordinatesOf` in `Checks.kt` does, collides for two projects of one name in
-  different folders. Keying by absolute path makes the build cache entry machine-specific. Two parallel lists from the
-  one artifact set avoid both
+- `on.map { if (it) files else none }` is the form `filesWhen` in `Checks.kt` uses. With `kotlinFloor` from a system
+  property, an environment variable or a `ValueSource` it drops the producer tasks, and a `@Classpath` input ignores a
+  missing file: a false pass. Its present callers lose nothing: they switch on the module's kind, whose provider Gradle
+  unpacks, or keep the tasks through a second input.
+- Keying a jar's origin by file name, as `coordinatesOf` in `Checks.kt` does for external modules, collides for two
+  modules whose jars have one name, such as two `core` modules of different groups at one version: the later one is taken
+  for both. Two projects of one name in different folders would collide the same way. Keying by absolute path makes the
+  build cache entry machine-specific. Two parallel lists from the one artifact set avoid both
   ([Gradle's sample](https://github.com/gradle/gradle/blob/v9.7.1/platforms/documentation/docs/src/snippets/reference/dependency-management/advanced/performingResolution-artifactResolution/kotlin/build.gradle.kts)).
 - An empty class path is not a finding under "a missing standard library passes", so a wiring mistake is silent. A test
   with a real `api` dependency above the floor, in a plain Kotlin module and in a `java-library`, guards it.
@@ -271,6 +282,10 @@ the check sees.
     project in the tree of dependencies."
     [Maven dependency mechanism](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html),
     read December 2026.
+14. A switched file collection: "Producer is unknown, so unpack the value"
+    ([ProviderBackedFileCollection.java, v9.7.1](https://github.com/gradle/gradle/blob/v9.7.1/platforms/core-configuration/file-collections/src/main/java/org/gradle/api/internal/file/collections/ProviderBackedFileCollection.java))
+    and "At the moment, external values do not differ from values without the producer."
+    ([ValueSupplier.java, v9.7.1](https://github.com/gradle/gradle/blob/v9.7.1/platforms/core-configuration/model-core/src/main/java/org/gradle/api/internal/provider/ValueSupplier.java)).
 
 ## Gaps
 

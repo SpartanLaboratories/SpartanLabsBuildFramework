@@ -35,7 +35,8 @@ Tiers: **source** (read in the named release), **observed** (trial builds, Gradl
 
 1. It is a `lateinit var coreLibrariesVersion: String`, which KGP sets to its own version when it is applied. No Gradle
    property stands behind it. (source, v2.5.0:
-   [KotlinProjectExtension.kt](https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/dsl/KotlinProjectExtension.kt))
+   [KotlinProjectExtension.kt](https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/dsl/KotlinProjectExtension.kt),
+   [KotlinPluginWrapper.kt](https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/KotlinPluginWrapper.kt))
 2. Readers get a provider that calls the field again on each `get()`
    ([KotlinDependenciesManagement.kt](https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/KotlinDependenciesManagement.kt)),
    but each reader runs once, so the value is fixed when Gradle first observes a configuration's dependencies. (source)
@@ -224,7 +225,9 @@ reference identity).
 
 1. KGP 2.5.0's value is a plain field, set to the plugin version. v2.5.0,
    [KotlinProjectExtension.kt](https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/dsl/KotlinProjectExtension.kt):
-   "override lateinit var coreLibrariesVersion: String" and "coreLibrariesVersion = pluginVersion".
+   "override lateinit var coreLibrariesVersion: String", and
+   [KotlinPluginWrapper.kt](https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/KotlinPluginWrapper.kt):
+   "coreLibrariesVersion = pluginVersion".
 2. The default is added from a dependency action unless the source set declares one. v2.5.0,
    [stdlibDependencyManagement.kt](https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/stdlibDependencyManagement.kt):
    "if (isStdlibAddedByUser(configurations, stdlibModules - KOTLIN_STDLIB_COMMON_MODULE_NAME, kotlinSourceSet))" /
@@ -255,6 +258,12 @@ reference identity).
    `dependencyHandler.add("api", "org.jetbrains.kotlin:kotlin-stdlib:${version}")`.
 9. Non-JVM targets need the newer library. Same file: "Non-JVM targets do not support compatibility flags and require the
    latest version of kotlin-stdlib".
+10. The value is KGP's published setting for its core libraries, `kotlin-stdlib`, `kotlin-test`, `kotlin-dom-api-compat`
+    and `kotlin-reflect`, and a declared dependency wins. v2.5.0,
+    [kotlinTopLevelExtensionConfig.kt](https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/tools/kotlin-gradle-plugin-api/src/common/kotlin/org/jetbrains/kotlin/gradle/dsl/kotlinTopLevelExtensionConfig.kt):
+    "Specifies the version of the core Kotlin libraries that are added to the Kotlin compile classpath," / "unless there
+    is already a dependency added to this project." and "Default: The same version as the version used in the Kotlin
+    Gradle plugin".
 
 ## Gaps
 
