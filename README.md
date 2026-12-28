@@ -142,7 +142,8 @@ names the version.
 
 The framework carries the Kotlin JVM plugin, Dokka, detekt, the binary-compatibility validator and the Maven publish
 plugin. A root script that names one of them at another version gets the newer of the two for the whole build, and the
-framework is tested with its own versions alone.
+framework is tested with its own versions alone, but for one test of the published standard library on the next Kotlin
+plugin.
 
 ### The Gradle version
 
@@ -158,7 +159,7 @@ The framework follows the organization's
 
 - the ids of the three plugins;
 - the settings of `spartanBuild` and their defaults;
-- the names of the tasks: those of the seven test sets, `apiDump` and `apiCheck`, the five published-output checks and
+- the names of the tasks: those of the seven test sets, `apiDump` and `apiCheck`, the six published-output checks and
   `dokkaGeneratePublicationHtml`;
 - the place of the API dump, `api/<project>.api`, and the name of the Gradle property `spartanBuild.releaseTag`;
 - the coordinates of the artifacts and the alias names of the catalog.
@@ -168,9 +169,10 @@ last number, or adds a letter to it.
 
 **What the checks report is not part of the surface, and neither are the versions of the tools the framework carries.**
 A release that moves one of those tools can bring a library new findings in `check`, a detekt configuration that no
-longer validates, an `apiCheck` that fails until `apiDump` has run again, or a newer Kotlin standard library in what the
-library publishes. That alone does not make it a major release. [`CHANGELOG.md`](CHANGELOG.md) names each such move
-under "Changed", with the tool, both versions and what a library may see.
+longer validates, an `apiCheck` that fails until `apiDump` has run again, or, in a library without a `kotlinFloor`, a
+newer Kotlin standard library in what the library publishes. That alone does not make it a major release.
+[`CHANGELOG.md`](CHANGELOG.md) names each such move under "Changed", with the tool, both versions and what a library may
+see.
 
 What `build-base` marks with `@ExperimentalSpartanBuildApi` may change in a minor release, except
 `SpartanBuildFramework.version`, whose name and type stay until `2.0.0`. The markers have their own version line and
@@ -194,7 +196,8 @@ spartanBuild {
 |---|---|---|
 | `javaFloor` | `11` | the oldest Java release the library runs on; the publishing plugin's check refuses one below 11 and holds the library's class files and module metadata to it |
 | `javaToolchain` | `21` | the JDK release that compiles and tests the library |
-| `kotlinLanguageVersion` | `"2.5"` | the Kotlin language version the library compiles at |
+| `kotlinFloor` | none | the Kotlin release the library promises to those who compile against it, in full, such as `"2.3.0"` |
+| `kotlinLanguageVersion` | `"2.5"`, or that of `kotlinFloor` while it is set | the Kotlin language version the library compiles at |
 | `kotlinApiVersion` | none | the Kotlin API version the library compiles against; unset, it is the language version |
 | `experimentalMarker` | none | the library's own opt-in marker, by its fully qualified name |
 | `testSets.packageRoot` | `"com.spartanlabs.testing"` | the package above every test set's |
@@ -202,8 +205,9 @@ spartanBuild {
 | `staticAnalysis.configFile` | `config/detekt/detekt.yml` at the root, if it exists | the library's own detekt configuration |
 
 The settings are read when a task needs them, so their order does not matter, with one exception: `javaToolchain`,
-`testSets.packageRoot` and `testSets.packageSuffix` are final once read. A script that sets one of them after it was
-read, for example by creating a test set's task, fails.
+`kotlinFloor`, `testSets.packageRoot` and `testSets.packageSuffix` are final once read. A script that sets one of them
+after it was read, for example by creating a test set's task, fails. The JVM library plugin reads `kotlinFloor` as soon
+as the script has run, so a script sets it in its body or in its own `afterEvaluate`.
 
 - **The toolchain** setting is the default of Gradle's own: a script that sets `java { toolchain { … } }` or
   `kotlin { jvmToolchain(…) }` overrides it.
@@ -215,8 +219,8 @@ read, for example by creating a test set's task, fails.
 - **The test sets** are one task per named set, `gatingTest` to `uatTest`, each for the classes of one package. The
   plugin that brings the library's Kotlin target adds them, together with JUnit 5, `kotlin-test` and logback for the
   tests. They are not on `check`, whose `test` runs every class, and a set with no tests passes.
-- **The Java floor, the Kotlin versions and the marker** are for the plugin that compiles the library, which is
-  [the JVM library plugin](#the-jvm-library-plugin).
+- **The Java floor, the Kotlin floor and versions and the marker** are for the plugin that compiles the library, which
+  is [the JVM library plugin](#the-jvm-library-plugin). The publishing plugin's checks hold a module to both floors.
 
 ## The JVM library plugin
 
@@ -231,7 +235,7 @@ plugin or the base plugin in the root script makes the build of the modules fail
 ```kotlin
 spartanBuild {
     javaFloor = 17
-    kotlinLanguageVersion = "2.4"
+    kotlinFloor = "2.3.0"
     experimentalMarker = "sample.ExperimentalSampleApi"
 }
 ```
@@ -239,17 +243,26 @@ spartanBuild {
 | Setting | What the plugin does with it |
 |---|---|
 | `javaFloor` | Kotlin and Java compile for that Java release, and neither may use a newer Java API. Gradle publishes the release as `org.gradle.jvm.version` of the library's variants. It is a whole number from 11 to the newest release the Kotlin plugin knows |
-| `kotlinLanguageVersion` | the Kotlin compiler's language version, which is also the version of the Kotlin metadata in the library's classes |
+| `kotlinFloor` | Kotlin compiles at its language version and the library publishes `kotlin-stdlib` at that release, while the tests keep that of `kotlin-test` |
+| `kotlinLanguageVersion` | the Kotlin compiler's language version, which is also the version of the Kotlin metadata in the library's classes; until it is set, that of `kotlinFloor` while that is set |
 | `kotlinApiVersion` | the Kotlin compiler's API version; until it is set, the compiler takes the language version, also one a script sets in Kotlin's own block |
 | `experimentalMarker` | the annotation whose declarations the API check leaves out of the dump, named with its package; one nested in a class is written with `$` before its own name, such as `sample.Api\$Marker` in a Kotlin script, since with a dot it is accepted and leaves nothing out |
 
 A value that is not valid fails every build that needs it, with a message that names the setting. A build that compiles
-needs the floor and the Kotlin versions; the marker is needed only when `apiBuild` runs. A build that needs none of the
-values, such as `help`, still runs. A Kotlin version is valid when the Kotlin plugin knows it, and a marker when it is a
-name with a package. The plugin checks no more: a floor above the JDK that compiles, an API version above the language
-version and a language version the compiler no longer supports fail in the compiler's own words, and a marker that no
-annotation has leaves nothing out of the dump and fails no build.
+needs the floors and the Kotlin versions; the marker is needed only when `apiBuild` runs. A build that needs none of the
+values, such as `help`, still runs. A Kotlin floor is valid when it is a release in full, a Kotlin version when the
+Kotlin plugin knows it, and a marker when it is a name with a package. The plugin checks no more: a Java floor above the
+JDK that compiles, an API version above the language version, a language version the compiler no longer supports and a
+Kotlin floor of 2.1 or older fail in the compiler's own words, a Kotlin floor that is a release that does not exist
+fails when Gradle resolves it, and a marker that no annotation has leaves nothing out of the dump and fails no build.
 
+- **The Kotlin floor** is the Kotlin a library promises to those who compile against it, as `javaFloor` is the Java it
+  promises to those who run it, and names the release the library is built to. A consumer on that release or a newer one
+  compiles against the library. A compiler often reads one line ahead, as Kotlin 2.2.0 reads the markers, which are
+  built to 2.3.0, but Kotlin does not promise it: a library that promises Kotlin 2.2 sets `"2.2.0"`. That is the lowest
+  the carried Kotlin plugin compiles for, with a deprecation warning, which fails a build that turns warnings into
+  errors until it passes `-Xsuppress-version-warnings`. What the API exposes has to be at the floor too, so a library
+  with the marker of `markers-core` in its API sets none lower than `"2.3.0"`.
 - **Explicit API mode** is on for every library and has no setting: a declaration of the main source without a
   visibility modifier fails the compilation. A script can turn it off in Kotlin's own `kotlin { }` block.
 - **The API check** is the validator, applied to the library's own module. `./gradlew apiDump` writes the public API to
@@ -271,6 +284,11 @@ annotation has leaves nothing out of the dump and fails no build.
   applied. The limit on the Java API, the release of the Java compile tasks and the published `org.gradle.jvm.version`
   follow that `jvmTarget`, and not `javaFloor`, so a script that sets it moves them together with the class files. The
   publishing plugin's Java-floor check then fails a library whose class files are above `javaFloor`.
+
+  A `languageVersion` in `compilerOptions` and a `coreLibrariesVersion` in the `kotlin { }` block win over
+  `kotlinFloor`, and the Kotlin-floor check then fails a library where one is above it. On the Kotlin plugin 2.5.0, a
+  `coreLibrariesVersion` at the plugin's own version counts as none stated, and a script that resolves a class path
+  while it runs gets the plugin's standard library there.
 
   One source set can have a release of its own, with its own limit on the Java API, such as tests for a newer Java than
   the library's. A script sets it on both compile tasks of the source set, also when it has no Java source, because the
@@ -413,7 +431,7 @@ both, in a version catalog the POM alone; a build that compiles or runs the test
 
   spartanBuild {
       // The Kotlin of the Gradle the plugin runs in: 2.4 in Gradle 9.7.
-      kotlinLanguageVersion = "2.4"
+      kotlinFloor = "2.4.0"
       repository { url = "https://github.com/SpartanLaboratories/Sample" }
       pom { description = "What the module does, in a sentence." }
       apiDocs { footer = "&copy; 2026 Spartan Laboratories" }
@@ -482,6 +500,11 @@ both, in a version catalog the POM alone; a build that compiles or runs the test
     every library variant of its module metadata declares `javaFloor` as `org.gradle.jvm.version`. Classes under
     `META-INF/versions/` are held to `javaFloor` too, except those in the folder of a release above it, which only a
     runtime of that release or newer loads. A floor below 11 fails it.
+  - `verifyKotlinFloor`: nothing a consumer's compiler reads is above the major and minor number of `kotlinFloor`: the
+    classes and module files of the module's jar, the `kotlin-stdlib` its consumers compile against, and what its `api`
+    dependencies expose, their standard library and their own Kotlin classes. A newer patch of the floor's line passes,
+    and so does a missing standard library. `implementation` dependencies are not looked at. It names the dependency at
+    fault.
   - `verifyNoLoggingBackend`: the runtime classpath holds no logging backend, which the check knows by the framework's
     list of modules, by `additionalBarredModules` and by the files of slf4j's providers. A published module leaves the
     choice of a backend to the application, and puts the one of its tests in `testRuntimeOnly`.
@@ -494,11 +517,13 @@ both, in a version catalog the POM alone; a build that compiles or runs the test
     each. A name in `umbrellaJars.modules` that is no folder under the settings directory fails both. The module's own
     script folds them in.
 
-  `check` runs the Java-floor and release-metadata checks always, the logging-backend check while `enabled` is true, and
-  the two umbrella checks while `modules` holds a module. So `check` also builds the jar, the sources jar and the module
-  metadata, and the javadoc jar while the umbrella checks run. Every publication, to Maven Central, to Maven Local or to
-  a repository of the script, runs the release-metadata check first, and its failure stops the upload. A check that is
-  off is not part of `check`; run by its name, it is skipped and builds nothing it would read.
+  `check` runs the Java-floor, Kotlin-floor and release-metadata checks always, the logging-backend check while
+  `enabled` is true, and the two umbrella checks while `modules` holds a module. The Kotlin-floor check has no switch of
+  its own: it is part of `check` in every module that publishes a jar and is skipped while `kotlinFloor` is unset. So
+  `check` also builds the jar, the sources jar and the module metadata, and the javadoc jar while the umbrella checks
+  run. Every publication, to Maven Central, to Maven Local or to a repository of the script, runs the release-metadata
+  check first, and its failure stops the upload. Any other check that is off is not part of `check`. A check that is
+  off is skipped when it is run, and builds nothing it would read.
 
   A Gradle plugin module has the same checks as a library, on the module metadata of `pluginMaven`. In a version catalog
   `check` runs the release-metadata check alone.
@@ -526,6 +551,9 @@ both, in a version catalog the POM alone; a build that compiles or runs the test
   `kotlin("jvm")` has no version here because the script stands below
   [the root script of a library of several modules](#the-root-script-of-a-library-of-several-modules), which brings the
   Kotlin plugin; a library of one module writes `kotlin("jvm") version spartan.versions.kotlin`.
+
+  With a `kotlinFloor` set, its script sets `coreLibrariesVersion` and the `languageVersion` itself, since the setting
+  moves neither without the JVM library plugin.
 
 - **The signing key and the account** are no settings. They are the Gradle properties `signingInMemoryKey` and
   `signingInMemoryKeyPassword`, and `mavenCentralUsername` and `mavenCentralPassword`, in the user's Gradle home or as
@@ -688,12 +716,13 @@ and `nonfunctional` tests take the framework as a library does: before those two
 `build/test-repo`, and the tests read those files and build sample libraries that apply the plugins by alias from the
 published catalog; its gating tests read the module's own build files. The two sets check the plugin modules' jars, POMs
 and plugin markers and the catalog; a library that gets every convention, publishes a signed release and is resolved by
-a consumer; a Gradle plugin and a version catalog that are published, signed and taken by a consumer; a module with
-`kotlin-dsl`; the root scripts a library can and cannot have; two framework versions in one build; a library's own
-convention plugin; the configuration cache and isolated projects; and the library this README describes, with every
-Kotlin snippet it shows. A file repository proves the coordinates under the namespace, the markers' `pom` packaging, the
-catalog's files and every file's POM metadata and checksums. The signatures of the framework's own files and Maven
-Central's acceptance of them show only in a release.
+a consumer; a library with a Kotlin floor that a consumer on an older Kotlin compiles against, and its publication on
+the next Kotlin plugin; a Gradle plugin and a version catalog that are published, signed and taken by a consumer; a
+module with `kotlin-dsl`; the root scripts a library can and cannot have; two framework versions in one build; a
+library's own convention plugin; the configuration cache and isolated projects; and the library this README describes,
+with every Kotlin snippet it shows. A file repository proves the coordinates under the namespace, the markers' `pom`
+packaging, the catalog's files and every file's POM metadata and checksums. The signatures of the framework's own files
+and Maven Central's acceptance of them show only in a release.
 
 ## Continuous integration
 
