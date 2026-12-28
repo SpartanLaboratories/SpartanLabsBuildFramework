@@ -100,6 +100,32 @@ class CompilerSettingsComponentTest {
     }
 
     @JUnitTest
+    fun `the Kotlin floor gives both source sets their language version, and leaves the API version to the compiler`() {
+        val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY)
+
+        project.spartanBuild.kotlinFloor.set("2.3.0")
+
+        project.assertCompilers(KotlinVersion.KOTLIN_2_3, null, JvmTarget.JVM_11)
+    }
+
+    @JUnitTest
+    fun `a language version of the settings or of Kotlin's own block wins over the Kotlin floor`() {
+        val settings = listOf<(Project) -> Unit>(
+            { it.spartanBuild.kotlinLanguageVersion.set("2.4") },
+            { it.kotlin.compilerOptions.languageVersion.set(KotlinVersion.KOTLIN_2_4) },
+        )
+
+        settings.forEachIndexed { index, set ->
+            val project = inMemoryProject(directory.resolve("$index"), PluginIds.JVM_LIBRARY)
+            project.spartanBuild.kotlinFloor.set("2.3.0")
+
+            set(project)
+
+            project.assertCompilers(KotlinVersion.KOTLIN_2_4, null, JvmTarget.JVM_11)
+        }
+    }
+
+    @JUnitTest
     fun `the newest release the Kotlin plugin knows reaches both compilers as the floor`() {
         val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY)
         val newest = JvmTarget.entries.last()

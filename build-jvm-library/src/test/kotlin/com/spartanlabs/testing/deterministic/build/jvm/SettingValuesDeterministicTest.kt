@@ -61,10 +61,15 @@ class SettingValuesDeterministicTest {
     @ParameterizedTest
     @ValueSource(strings = ["", "2", "2.5.0", " 2.5", "2,5", "KOTLIN_2_5", "9.9"])
     fun `a version the Kotlin plugin does not know fails, and the failure names the setting it is in`(version: String) {
-        listOf("kotlinLanguageVersion", "kotlinApiVersion").forEach { setting ->
+        val endings = mapOf(
+            "kotlinLanguageVersion" to " While it is unset, it follows spartanBuild.kotlinFloor.",
+            "kotlinApiVersion" to "",
+        )
+
+        endings.forEach { (setting, ending) ->
             assertInvalid(
                 "spartanBuild.$setting is not a version the Kotlin plugin knows: '$version'. It takes " +
-                    "\"major.minor\", such as '2.5'.",
+                    "\"major.minor\", such as '2.5'.$ending",
                 kotlinVersion(setting, version),
             )
         }

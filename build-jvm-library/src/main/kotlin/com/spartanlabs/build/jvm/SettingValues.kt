@@ -12,6 +12,9 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 /** The organization's Java floor (R-134): a library may have a higher one, and none has a lower one. */
 private const val OLDEST_JAVA_FLOOR = 11
 
+/** The setting whose default the Kotlin floor gives. */
+private const val LANGUAGE_VERSION = "kotlinLanguageVersion"
+
 // One Java identifier. It may hold `$`, so the binary name of a nested class, `Api$Marker`, is one segment.
 //language=RegExp
 private const val NAME_SEGMENT = """\p{javaJavaIdentifierStart}\p{javaJavaIdentifierPart}*"""
@@ -41,12 +44,15 @@ internal fun jvmTarget(floor: Int): Result<JvmTarget> =
  * @param setting the name of the setting in `spartanBuild` that holds [version], for the failure's message.
  * @param version the setting's value.
  * @return the version as the Kotlin plugin has it, or a failure holding an [InvalidUserDataException] when the Kotlin
- *   plugin knows no such version. A version it knows may still be one its compiler no longer or not yet supports.
+ *   plugin knows no such version. For the language version its message also says that the setting follows the Kotlin
+ *   floor while it is unset, since the value may be the floor's. A version it knows may still be one its compiler no
+ *   longer or not yet supports.
  */
 internal fun kotlinVersion(setting: String, version: String): Result<KotlinVersion> =
     KotlinVersion.entries.firstOrNull { it.version == version }.orInvalid {
         "spartanBuild.$setting is not a version the Kotlin plugin knows: '$version'. It takes \"major.minor\", " +
-            "such as '2.5'."
+            "such as '2.5'." +
+            if (setting == LANGUAGE_VERSION) " While it is unset, it follows spartanBuild.kotlinFloor." else ""
     }
 
 /**

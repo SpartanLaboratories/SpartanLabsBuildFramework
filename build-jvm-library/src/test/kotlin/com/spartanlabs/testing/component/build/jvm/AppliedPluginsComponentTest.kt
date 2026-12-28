@@ -59,6 +59,7 @@ class AppliedPluginsComponentTest {
         val settings = project.spartanBuild
         with(settings) {
             javaFloor.set(project.provider { error("the floor was read") })
+            kotlinFloor.set(project.provider { error("the Kotlin floor was read") })
             kotlinLanguageVersion.set(project.provider { error("the language version was read") })
             kotlinApiVersion.set(project.provider { error("the API version was read") })
             experimentalMarker.set(project.provider { error("the marker was read") })
@@ -69,7 +70,8 @@ class AppliedPluginsComponentTest {
         project.pluginManager.apply(PluginIds.JVM_LIBRARY)
 
         assertTrue(project.pluginManager.hasPlugin(PluginIds.JVM_LIBRARY))
-        // These three are final once read, so setting them fails if the plugin has read them.
+        // These four are final once read, so setting them fails if the plugin has read them.
+        settings.kotlinFloor.set("2.3.0")
         settings.javaToolchain.set(17)
         settings.testSets.packageRoot.set("com.example.testing")
         settings.testSets.packageSuffix.set("example")
