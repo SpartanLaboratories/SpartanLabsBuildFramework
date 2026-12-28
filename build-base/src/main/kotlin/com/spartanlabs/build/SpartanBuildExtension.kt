@@ -22,10 +22,10 @@ import org.gradle.api.tasks.Nested
  * open beside the ones here, and a setting there can be required: its own documentation says so.
  *
  * The plugins read a setting when a task needs it, so neither the order of the settings in a script nor the order of
- * the plugins matters, with one exception: [javaToolchain], [TestSetsSettings.packageRoot] and
- * [TestSetsSettings.packageSuffix] are final once read. A script that sets one of them after it was read, for example
- * by creating a test set's task, fails. Setting another one late raises no error, and only what reads it afterwards
- * sees the new value.
+ * the plugins matters, with one exception: [javaToolchain], [kotlinFloor], [TestSetsSettings.packageRoot]
+ * and [TestSetsSettings.packageSuffix] are final once read. A script that sets one of them after it was read, for
+ * example by creating a test set's task, fails. A plugin may read [kotlinFloor] as soon as the script has run. Setting
+ * another one late raises no error, and only what reads it afterwards sees the new value.
  *
  * A script sets them on the thread that evaluates it, and the plugins read them on that thread or later, through
  * Gradle's providers.
@@ -54,7 +54,22 @@ public abstract class SpartanBuildExtension internal constructor() {
     public abstract val javaToolchain: Property<Int>
 
     /**
-     * The Kotlin language version the library compiles at, as `"major.minor"`. Default: `"2.5"`.
+     * The Kotlin release the library promises to those who compile against it, written in full, such as `"2.3.0"`. No
+     * default.
+     *
+     * In a module with the JVM library plugin, its major and minor number are the default of [kotlinLanguageVersion],
+     * and the release is the default of the `kotlin-stdlib` the library publishes. A language version or a standard
+     * library that a script states itself wins. In a module with the publishing plugin, `verifyKotlinFloor` holds what
+     * is published to it.
+     *
+     * A value that is no Kotlin release in full fails a build that needs it. It is final once read: a script that sets
+     * it after that fails.
+     */
+    public abstract val kotlinFloor: Property<String>
+
+    /**
+     * The Kotlin language version the library compiles at, as `"major.minor"`. Default: the major and minor number of
+     * [kotlinFloor] while that is set, and `"2.5"` otherwise.
      *
      * It is for the plugin that compiles the library; the base plugin only gives the setting its default. A version the
      * Kotlin plugin does not know fails a build that needs the value.

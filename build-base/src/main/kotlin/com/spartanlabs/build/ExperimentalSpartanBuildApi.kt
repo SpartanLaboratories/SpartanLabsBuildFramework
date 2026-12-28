@@ -2,7 +2,7 @@ package com.spartanlabs.build
 
 /**
  * Marks what a plugin built on the base plugin calls and no library's build script needs: the target seam
- * ([registerTestSetTasks] and [addTestDependencies]) and [SpartanBuildFramework].
+ * ([registerTestSetTasks] and [addTestDependencies]), [kotlinFloorRelease] and [SpartanBuildFramework].
  *
  * What carries it is Experimental: it may change in a minor release. A caller opts in with
  * `@OptIn(ExperimentalSpartanBuildApi::class)`; without it the call does not compile. The annotation itself stays when
