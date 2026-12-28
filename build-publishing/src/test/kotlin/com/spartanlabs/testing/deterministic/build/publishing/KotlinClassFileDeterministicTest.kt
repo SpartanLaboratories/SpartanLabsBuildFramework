@@ -62,6 +62,7 @@ class KotlinClassFileDeterministicTest {
 
     @JUnitTest
     fun `the second bit of xi alone marks a pre-release compiler`() {
+        // 48 has the two bits above the first four and not the second; 50 has the second beside them.
         val byExtra = listOf(null, 0, 1, 2, 48, 50).associateWith { extra ->
             stamp(KotlinFiles.classFile(extra = extra)).getOrThrow()?.preRelease
         }
@@ -71,6 +72,7 @@ class KotlinClassFileDeterministicTest {
 
     @JUnitTest
     fun `the version is read as it stands, of one number, of many, empty or absent`() {
+        // 300 does not fit in a byte, and 70 000 not in two.
         listOf(listOf(2), listOf(2, 5, 0, 7), listOf(300, 70_000, -1), emptyList()).forEach { version ->
             assertEquals(version, stamp(KotlinFiles.classFile(version = version)).getOrThrow()?.version)
         }
@@ -81,6 +83,9 @@ class KotlinClassFileDeterministicTest {
     //region the constant pool
     @JUnitTest
     fun `a long and a double take two indices, and every other known constant is passed over by its length`() {
+        // By their tags: a class, a string, a method type, a module and a package have one index; a float, a field, a
+        // method, an interface's method, a name with its type and the two dynamic constants have four bytes; a long (5)
+        // and a double (6) have eight, and a method handle (15) three.
         val oneIndex = listOf(7, 8, 16, 19, 20)
         val fourBytes = listOf(4, 9, 10, 11, 12, 17, 18)
         val lengths = oneIndex.associateWith { 2 } + fourBytes.associateWith { 4 } + mapOf(5 to 8, 6 to 8, 15 to 3)
@@ -106,6 +111,7 @@ class KotlinClassFileDeterministicTest {
 
     @JUnitTest
     fun `a constant of an unknown tag is a failure`() {
+        // A float, of tag 4 and four bytes, and then the tag 2, which the class-file format gives to no constant.
         val file = KotlinFiles.classFile(constants = listOf(byteArrayOf(4, 0, 0, 0, 0), byteArrayOf(2)))
 
         assertEquals("constant 2 has the unknown tag 2", failure(file)?.message)
@@ -147,8 +153,10 @@ class KotlinClassFileDeterministicTest {
 
     // A class file with one constant and one attribute, whose name the constant is; [content] is what follows the name.
     private fun oneAttribute(name: String, content: DataOutputStream.() -> Unit): ByteArray = bytes {
+        // The number every class file starts with, and the file's version.
         writeInt(0xCAFEBABE.toInt())
         repeat(2) { writeShort(0) }
+        // The count of the constants, one more than there are, and the tag of a UTF-8 constant.
         writeShort(2)
         writeByte(1)
         writeUTF(name)

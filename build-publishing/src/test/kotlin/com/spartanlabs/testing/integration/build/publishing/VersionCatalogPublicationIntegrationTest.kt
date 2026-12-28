@@ -102,8 +102,11 @@ class VersionCatalogPublicationIntegrationTest {
             val lines = Files.readString(published(it).getValue(".toml")).lines()
 
             listOf(
+                //language=TOML
                 """sample = "1.0"""",
+                //language=TOML
                 """sample-core = {group = "com.example", name = "core", version.ref = "sample" }""",
+                //language=TOML
                 """sample = {id = "com.example.sample", version.ref = "sample" }""",
             ).forEach { entry -> assertTrue(entry in lines, "$it: $lines") }
         }

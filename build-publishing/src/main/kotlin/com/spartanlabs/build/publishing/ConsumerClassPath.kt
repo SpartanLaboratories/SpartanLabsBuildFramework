@@ -41,8 +41,8 @@ internal fun Project.registerConsumerClassPath() {
 }
 
 /**
- * What a consumer compiles against, resolved only when a value of it is asked for. A dependency that cannot be resolved
- * fails the build in Gradle's own words.
+ * What a consumer compiles against, resolved only when a value of it is asked for, while the thread that asks waits. A
+ * dependency that cannot be resolved fails the build in Gradle's own words.
  *
  * @param configuration the configuration to resolve.
  */

@@ -30,9 +30,9 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Component tests - the Kotlin-floor scans on files on disk. Of a jar and a folder: the classes that count, one finding
- * for each version and kind with the count of its entries, the entries that are passed over, a published jar read
- * beside another reader, and what cannot be read. Of a module metadata file: the version of each entry of its API
- * variants, and the files that are none.
+ * for each version, with a pre-release compiler's apart, and the count of its entries, the entries that are passed
+ * over, a published jar read beside another reader, and what cannot be read. Of a module metadata file: the version of
+ * each entry of its API variants, and the files that are none.
  */
 class KotlinFloorScanComponentTest {
 
@@ -166,8 +166,11 @@ class KotlinFloorScanComponentTest {
         val jar = File(KotlinVersion::class.java.protectionDomain.codeSource.location.toURI())
         val expected = JarClasses.kotlinMetadataVersions(jar.toPath()).getOrThrow()
 
+        // Every version is above 0.0, so each is a finding.
         val scan = KotlinFloorScan.classes(jar, KotlinLine(0, 0)).getOrThrow()
 
+        // The other reader also has the classes whose kind no compiler judges, so the scan counts fewer. The lower
+        // bound is well below their number, and only shows that the scan read more than a few of the jar's entries.
         assertTrue(scan.classes in 500..expected.size, "${scan.classes} of ${expected.size}")
         assertEquals(
             expected.values.map { it.joinToString(".") }.toSet(),
@@ -181,6 +184,7 @@ class KotlinFloorScanComponentTest {
     fun `a module file with a count that is none, or without its numbers, fails and names the entry`() {
         val messages = listOf(
             bytes { writeInt(-1) } to "a corrupted module file, with a version of -1 numbers",
+            // One more than the numbers a compiler takes for a version.
             bytes { writeInt(1025) } to "a corrupted module file, with a version of 1025 numbers",
             bytes { writeInt(3) } to "the module file ends early",
             bytes { writeShort(0) } to "the module file ends early",
@@ -256,7 +260,13 @@ class KotlinFloorScanComponentTest {
         val missing = KotlinFloorScan.publishedStandardLibraries(File(directory, "missing.json"))
         assertTrue(missing.isFailure)
 
-        listOf("not json", "[]", """{"formatVersion": "1.1"}""").forEach {
+        listOf(
+            "not json",
+            //language=JSON
+            "[]",
+            //language=JSON
+            """{"formatVersion": "1.1"}"""
+        ).forEach {
             assertTrue(KotlinFloorScan.publishedStandardLibraries(metadata(it)).isFailure, it)
         }
     }

@@ -10,7 +10,8 @@ import org.gradle.jvm.toolchain.JavaLanguageVersion
 /**
  * The base plugin, `io.github.spartanlaboratories.build.base`: the conventions of a library that do not depend on its
  * Kotlin target. It registers the settings `spartanBuild`, makes the toolchain setting the default of Gradle's own, and
- * brings detekt to a module that applies the Kotlin JVM plugin or Kotlin Multiplatform.
+ * brings detekt to a module that applies the Kotlin JVM plugin or Kotlin Multiplatform. Among the settings, the default
+ * of the Kotlin language version follows the Kotlin floor while that is set.
  *
  * It reads no setting while it is applied, and applies neither Kotlin plugin itself. The named test sets come in
  * through [registerTestSetTasks] and [addTestDependencies], which the plugin that brings the Kotlin target calls.
@@ -24,7 +25,7 @@ internal class BuildBasePlugin : Plugin<Project> {
         target.logger.info("spartanBuild: base plugin {} applied in {}", BuildVersions.FRAMEWORK, target.path)
     }
 
-    // For the floor's release.
+    // For kotlinFloorRelease, which is Experimental.
     @OptIn(ExperimentalSpartanBuildApi::class)
     private fun Project.setDefaults(settings: SpartanBuildExtension) {
         with(settings) {

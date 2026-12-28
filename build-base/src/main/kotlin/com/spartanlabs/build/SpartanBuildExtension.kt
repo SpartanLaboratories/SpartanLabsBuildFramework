@@ -72,7 +72,8 @@ public abstract class SpartanBuildExtension internal constructor() {
      * [kotlinFloor] while that is set, and `"2.5"` otherwise.
      *
      * It is for the plugin that compiles the library; the base plugin only gives the setting its default. A version the
-     * Kotlin plugin does not know fails a build that needs the value.
+     * Kotlin plugin does not know fails a build that needs the value, and so does, while the setting is unset, a
+     * [kotlinFloor] that is no Kotlin release in full.
      */
     public abstract val kotlinLanguageVersion: Property<String>
 

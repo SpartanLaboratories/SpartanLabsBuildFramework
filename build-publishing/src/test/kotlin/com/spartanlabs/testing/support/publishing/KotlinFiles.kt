@@ -23,8 +23,10 @@ internal object KotlinFiles {
      * one a compiler judges, which stands last in the file. Its own version is newer than any Java release.
      *
      * @param version the numbers of the element `mv`; `null` for an annotation without the element.
-     * @param kind the element `k`; `null` for an annotation without it.
-     * @param extra the element `xi`; `null` for an annotation without it.
+     * @param kind the element `k`: 1 for a class, 2 for a file, 3 for a synthetic class, 4 for a multi-file class's
+     *   facade and 5 for a part of one; `null` for an annotation without it.
+     * @param extra the element `xi`, whose second bit, 2, marks a pre-release compiler; `null` for an annotation
+     *   without it.
      * @param annotation the descriptor of the last annotation.
      * @param constants what the constant pool holds before anything else: the bytes of each constant, its tag
      *   included.
@@ -57,6 +59,7 @@ internal object KotlinFiles {
             }
         }
         return bytes {
+            // The number every class file starts with, and the file's minor and major version, 999 of no Java release.
             writeInt(0xCAFEBABE.toInt())
             writeShort(0)
             writeShort(999)
@@ -115,11 +118,13 @@ internal object KotlinFiles {
         var size = 1 + first.sumOf { slots(it) }
             private set
 
+        // A UTF-8 constant, which has the tag 1.
         fun text(value: String): Int = index("text $value") {
             writeByte(1)
             writeUTF(value)
         }
 
+        // An integer constant, which has the tag 3.
         fun integer(value: Int): Int = index(value) {
             writeByte(3)
             writeInt(value)
@@ -132,6 +137,7 @@ internal object KotlinFiles {
             size++
         }
 
+        // The tags 5 and 6 are a long's and a double's.
         private fun slots(constant: ByteArray): Int = if (constant.first().toInt() in 5..6) 2 else 1
     }
 
@@ -165,7 +171,9 @@ internal object KotlinFiles {
         values.forEach { writeInteger(pool, it) }
     }
 
-    // One element of each type an annotation can hold, the names of Kotlin's own among them.
+    // One element of each type an annotation can hold. Four follow the constants: two with the names of Kotlin's own,
+    // an enum constant and a nested annotation. The values of the two are a synthetic class's kind and a version no
+    // test expects, so a reader that takes them for Kotlin's own fails.
     private fun DataOutputStream.writeEveryValue(pool: Pool) {
         val constants = "BCDFJSZsc"
         writeShort(constants.length + 4)

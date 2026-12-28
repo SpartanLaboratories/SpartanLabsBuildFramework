@@ -37,9 +37,9 @@ internal const val VERIFY_UMBRELLA_JAVADOC_JAR = "verifyUmbrellaJavadocJar"
 
 //region registration
 /**
- * Registers the published-output checks of a module: the release-metadata check in every module, and the five checks of
- * the jar once the Kotlin plugin is applied, before or after this plugin, with the configuration the Kotlin-floor check
- * resolves. It reads no setting.
+ * Registers the published-output checks of a module: the release-metadata check in every module, and, once the
+ * Kotlin plugin is applied, before or after this plugin, the configuration [KOTLIN_FLOOR_CLASSPATH] and the five checks
+ * of the jar. It reads no setting.
  *
  * @param settings the block `checks`.
  * @param javaFloor the setting `spartanBuild.javaFloor`.

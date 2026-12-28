@@ -35,8 +35,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Component tests - the version of the Kotlin standard library an in-memory library publishes, on the Kotlin plugin the
  * framework carries: the floor, set before the plugin, after it or once the script has run, the version a script states
  * itself, at once or in an `afterEvaluate`, unless it is the Kotlin plugin's own version, and the Kotlin plugin's where
- * the floor is unset or no release. And the lookup of the property that a
- * newer Kotlin plugin has for it, on a stand-in with the property and on objects without one.
+ * the floor is unset or no release. And the lookup of the property that a newer Kotlin plugin has for it, on a stand-in
+ * with the property and on objects without one.
  */
 class KotlinStandardLibraryComponentTest {
 

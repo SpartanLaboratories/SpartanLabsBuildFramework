@@ -218,6 +218,7 @@ class VerifyKotlinFloorComponentTest {
 
     @JUnitTest
     fun `a module metadata file that cannot be read fails with its path, and leaves no report`() {
+        //language=JSON
         val broken = metadata().apply { writeText("{}") }
         val task = task(metadata = broken)
 

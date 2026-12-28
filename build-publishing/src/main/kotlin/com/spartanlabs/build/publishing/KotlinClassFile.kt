@@ -65,12 +65,14 @@ internal object KotlinClassFile {
     private const val PRE_RELEASE = 2
     //endregion
 
+    //region reading a class file
     /**
      * The stamp of one class.
      *
      * @param input the class file; the caller closes it.
      * @return the stamp; `null` for a class without the annotation or of a kind a compiler does not judge; or a failure
-     *   for bytes that are no class file, a constant of an unknown tag or a file that ends early.
+     *   for bytes that are no class file, a constant of an unknown tag, an annotation's value of an unknown type, an
+     *   integer value that points at no integer constant, or a file that ends early.
      */
     fun stamp(input: InputStream): Result<KotlinStamp?> =
         runCatching { DataInputStream(input).readStamp() }
@@ -122,8 +124,10 @@ internal object KotlinClassFile {
 
     // An attribute's length is a u4, an unsigned number, which Kotlin's Int does not hold above its half.
     private fun DataInputStream.readU4(): Long = readInt().toUInt().toLong()
+    //endregion
 }
 
+//region the constant pool
 /**
  * The constants of a class file that an annotation's elements point at.
  *
@@ -188,7 +192,9 @@ private class ConstantPool(private val texts: Map<Int, String>, private val inte
         }
     }
 }
+//endregion
 
+//region the annotation's values
 // The element values of one annotation after another, read from where the stream stands.
 private class AnnotationValues(private val input: DataInputStream, private val pool: ConstantPool) {
     // The integers of each element by its name; an element that holds none has an empty list.
@@ -224,3 +230,4 @@ private class AnnotationValues(private val input: DataInputStream, private val p
         const val TWO_INDICES = 4L
     }
 }
+//endregion

@@ -33,14 +33,14 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Integration tests - what the compilers make of a library and what they refuse. Two published libraries, one that sets
- * nothing and one that sets a floor and a language version, show the Java release of their Kotlin and Java classes, the
- * Java version their published variants declare and the version of their Kotlin metadata. A third, published without a
- * Java source, shows that its variants declare the floor too, and that a language version set in Kotlin's own block
- * alone is the one the library compiles at. A fourth sets `jvmTarget` on Kotlin's target alone, and a fifth compiles
- * its tests for a newer Java than itself. A sixth sets a Kotlin floor, which its classes and the standard library of
- * its main class paths follow, and its tests do not. Three libraries that set nothing show a declaration without a
- * visibility modifier, and a Java 21 method called from Kotlin and from Java, failing the compilation. One that sets
- * `jvmTarget` on a Kotlin compile task alone fails too.
+ * nothing and one that sets a Java floor and a language version, show the Java release of their Kotlin and Java
+ * classes, the Java version their published variants declare and the version of their Kotlin metadata. A third,
+ * published without a Java source, shows that its variants declare the Java floor too, and that a language version set
+ * in Kotlin's own block alone is the one the library compiles at. A fourth sets `jvmTarget` on Kotlin's target alone,
+ * and a fifth compiles its tests for a newer Java than itself. A sixth sets a Kotlin floor, which its classes and the
+ * standard library of its main class paths follow, and its tests do not. Three libraries that set nothing show a
+ * declaration without a visibility modifier, and a Java 21 method called from Kotlin and from Java, failing the
+ * compilation. One that sets `jvmTarget` on a Kotlin compile task alone fails too.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class CompilationIntegrationTest {

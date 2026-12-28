@@ -19,7 +19,9 @@ internal const val KOTLIN_GROUP = "org.jetbrains.kotlin"
 internal const val KOTLIN_STDLIB_PREFIX = "kotlin-stdlib"
 
 // The records of a resolved graph. They are an input of a task, so Gradle writes them to its configuration cache with
-// Java's serialization.
+// Java's serialization. Each class states its serialVersionUID, since the number Java computes otherwise changes with
+// what the compiler generates. A change of a class's fields takes a new number: with the old one, Java reads an object
+// of the old form without an error and leaves the fields it does not have at null.
 
 /**
  * Who asks for one version of a standard library.
@@ -74,7 +76,8 @@ internal data class ConsumerGraph(
  * on it.
  *
  * @param root the graph's root component.
- * @return the records, whose names are Gradle's display names.
+ * @return the records. A standard library is named as `group:name`; who asks for it, and every component and dependency
+ *   of [ConsumerGraph.through], has Gradle's display name.
  */
 internal fun consumerGraph(root: ResolvedComponentResult): ConsumerGraph {
     val through = scriptDependencies(root)
@@ -105,6 +108,8 @@ private fun scriptDependencies(root: ResolvedComponentResult): Map<ResolvedCompo
             component.resolvedDependencies()
                 .filterNot { it.isConstraint }
                 .map { it.selected }
+                // Records the component as seen and is false for one that was, so that none is walked twice and a cycle
+                // ends.
                 .filter(seen::add)
                 .forEach(open::addLast)
         }

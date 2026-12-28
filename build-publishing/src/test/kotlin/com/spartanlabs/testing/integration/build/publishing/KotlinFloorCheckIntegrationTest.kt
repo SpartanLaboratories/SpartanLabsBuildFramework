@@ -88,6 +88,7 @@ class KotlinFloorCheckIntegrationTest {
     private fun modules(): Map<String, String> {
         val alone = listOf(PluginIds.KOTLIN_JVM, PluginIds.PUBLISHING)
         val floored = LibrarySamples.SETTINGS + floor("\"2.4.0\"")
+        //language=kotlin
         val newer = "project(\":$NEWER\")"
         //language=kotlin
         val declared = "\"org.jetbrains.kotlin:kotlin-stdlib:$CARRIED\""
@@ -107,7 +108,9 @@ class KotlinFloorCheckIntegrationTest {
             ),
             CHAINED to LibrarySamples.script(floored + CheckSamples.dependency("api", "project(\":$MIDDLE\")")),
             DECLARED to LibrarySamples.script(floored + CheckSamples.dependency("api", declared)),
+            //language=kotlin
             STRICT to LibrarySamples.script(floored + standardLibrary("""strictly("$CARRIED")""")),
+            //language=kotlin
             PREFERRED to LibrarySamples.script(floored + standardLibrary("""prefer("$CARRIED")""")),
             CONSTRAINED to LibrarySamples.script(floored + constraints("api", declared)),
             PLATFORM to LibrarySamples.script(constraints("api", declared, newer), listOf("java-platform")),

@@ -72,6 +72,7 @@ class KotlinFloorEndToEndTest {
             AcceptanceRepositories.source(),
             "libraries",
             "",
+            //language=kotlin
             mapOf(FLOORED to libraryScript("""kotlinFloor = "2.2.0""""), UNFLOORED to libraryScript("")),
             dependencyResolutionStatements = listOf(LibrarySample.catalogStatement()),
         ).withGreeter(FLOORED).withGreeter(UNFLOORED)
@@ -110,10 +111,13 @@ class KotlinFloorEndToEndTest {
             |}
             |""".trimMargin(),
             mapOf(
+                //language=kotlin
                 LIBRARY to libraryScript("""kotlinFloor = "2.3.0""""),
                 UNFLOORED to libraryScript(""),
                 //language=kotlin
-                STATED to libraryScript("""kotlinFloor = "2.3.0"""") + """kotlin { coreKotlinLibrariesVersion = "2.4.0" }""" + "\n",
+                STATED to libraryScript("""kotlinFloor = "2.3.0"""") +
+                    //language=kotlin
+                    """kotlin { coreKotlinLibrariesVersion = "2.4.0" }""" + "\n",
             ),
             dependencyResolutionStatements = listOf(LibrarySample.catalogStatement()),
         ).withGreeter(LIBRARY).withGreeter(UNFLOORED).withGreeter(STATED)
@@ -153,7 +157,8 @@ class KotlinFloorEndToEndTest {
     //region the library on a newer Kotlin plugin
     @JUnitTest
     fun `on a newer Kotlin plugin the POM and the module metadata ask for the floor's standard library`() {
-        val metadata = ModuleMetadata.parse(newerPlugin.resolve("$LIBRARY/build/publications/maven/module.json")).getOrThrow()
+        val metadata = ModuleMetadata.parse(newerPlugin.resolve("$LIBRARY/build/publications/maven/module.json"))
+            .getOrThrow()
 
         assertEquals(listOf("org.jetbrains.kotlin:kotlin-stdlib:2.3.0"), pomOnNewerPlugin(LIBRARY).coordinates())
         listOf("apiElements", "runtimeElements").forEach { variant ->

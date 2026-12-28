@@ -35,8 +35,7 @@ import org.junit.jupiter.api.Test as JUnitTest
  * End-to-end tests - modules with `kotlin-dsl` and the publishing plugin, without the JVM library plugin, with the
  * framework taken from its test publication and `kotlin-dsl` from the Gradle Plugin Portal: a module whose plugin is a
  * class passes `check`, with a Kotlin floor though it publishes no Kotlin standard library, and is published with its
- * marker; and one with a precompiled script fails once its script has
- * run, with the message that names the script.
+ * marker; and one with a precompiled script fails once its script has run, with the message that names the script.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class KotlinDslModuleEndToEndTest {

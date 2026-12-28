@@ -19,7 +19,7 @@ import java.util.zip.ZipFile
  * A version of a standard library that a variant of a module metadata file publishes.
  *
  * @property module the module, as `group:name`.
- * @property version the version, never a range.
+ * @property version the version as the file has it. It has a [KotlinLine], so it is no range such as `[2.0,3.0)`.
  * @property variant the variant's name.
  */
 internal data class PublishedStandardLibrary(val module: String, val version: String, val variant: String)
@@ -55,11 +55,15 @@ internal object KotlinFloorScan {
      * The classes under `META-INF/` are passed over, as a compiler passes over them. A jar's entries are taken in the
      * archive's order and a folder's files by their paths, so a finding names the same entry on every machine.
      *
+     * A module file starts with its metadata version: a count from 0 to 1024 and as many numbers, each of four bytes,
+     * big-endian. What follows them is not read.
+     *
      * @param root a jar, or a folder of classes.
      * @param floor the line nothing may be above.
      * @param origin what each finding says of where the jar comes from; empty for the module's own.
-     * @return the judged classes' count with a finding for each version and kind; or a failure when [root] does not
-     *   exist, cannot be read as a zip file, or holds a class or a module file that does not parse.
+     * @return the judged classes' count with a finding for each metadata version above [floor], and one for each
+     *   metadata version of a pre-release compiler's classes, above it or not; or a failure when [root] does not exist,
+     *   cannot be read as a zip file, or holds a class or a module file that does not parse.
      */
     fun classes(root: File, floor: KotlinLine, origin: String = ""): Result<FloorScan> = runCatching {
         val stamped = when {
@@ -82,7 +86,8 @@ internal object KotlinFloorScan {
     /**
      * Reads which standard library a module metadata file, the JSON document in Gradle's module metadata format that
      * Gradle publishes with a module, asks its consumers to compile against. A version is the entry's `strictly`, else
-     * its `requires`, else its `prefers`; a range, and an entry without a version, is passed over.
+     * its `requires`, else its `prefers`. An entry without one, and one whose version has no [KotlinLine], such as a
+     * range, is passed over.
      *
      * @param file a module metadata file.
      * @return the `kotlin-stdlib*` versions of its `java-api` variants; or a failure when [file] cannot be read, is not
@@ -136,7 +141,9 @@ internal object KotlinFloorScan {
         val count = data.readInt()
         require(count in 0..MAX_VERSION_NUMBERS) { "a corrupted module file, with a version of $count numbers" }
         KotlinStamp(List(count) { data.readInt() }, preRelease = false)
-    }.recoverCatching { throw if (it is EOFException) EOFException("the module file ends early") else it }
+    }
+        // The JDK's exception has no message of its own.
+        .recoverCatching { throw if (it is EOFException) EOFException("the module file ends early") else it }
 
     // A minor number that is missing is 0, and a version that is missing is above nothing.
     private fun KotlinStamp.isAbove(floor: KotlinLine): Boolean =

@@ -9,15 +9,21 @@ package com.spartanlabs.build.publishing
 internal data class KotlinLine(val major: Int, val minor: Int) : Comparable<KotlinLine> {
     override fun compareTo(other: KotlinLine): Int = compareValuesBy(this, other, KotlinLine::major, KotlinLine::minor)
 
-    /** The line as a Kotlin language version is written, such as `2.3`. */
+    /**
+     * The line as a Kotlin language version is written.
+     *
+     * @return the major and the minor number joined by a dot, such as `2.3`.
+     */
     override fun toString(): String = "$major.$minor"
 
     companion object {
         /**
-         * The line of a version that starts with two whole numbers, such as `2.3`, `2.3.0-RC` or `2.3.+`.
+         * The line of a version whose first two parts, as its dots divide it, are whole numbers, such as `2.3`,
+         * `2.3.0-RC` or the dynamic `2.3.+`.
          *
          * @param version the version.
-         * @return the line; `null` for any other version, a range included.
+         * @return the line; `null` for any other version, such as `2.+` or the range `[2.0,3.0)`, and for one with a
+         *   number too large for an `Int`.
          */
         fun of(version: String): KotlinLine? {
             val parts = version.split('.')

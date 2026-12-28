@@ -49,7 +49,7 @@ internal fun publishedFindings(
         .map { "$label: variant '${it.variant}' publishes ${it.module}:${it.version}, above $floor" }
 
 /**
- * What a finding says of a dependency's origin: ", of <component>, through <dependencies>".
+ * What a finding says of a dependency's origin: `, of <component>, through <dependencies>`.
  *
  * @param component the component, by Gradle's display name.
  * @return the text; it names no dependency it comes through where the script declares the component itself.
@@ -73,7 +73,7 @@ private fun describe(library: StandardLibrary, floor: KotlinLine): String {
 private fun withPath(component: String, through: List<String>): String =
     if (through.isEmpty() || component in through) component else "$component, through ${through.joinToString(", ")}"
 
-// A range and a version that does not start with two whole numbers is above no line.
+// A version without a line, such as a range, is above none.
 private fun isAbove(version: String, floor: KotlinLine): Boolean = KotlinLine.of(version)?.let { it > floor } == true
 
 /**

@@ -58,7 +58,7 @@ private fun Project.writeStandardLibrary(kotlin: KotlinJvmProjectExtension, rele
 }
 
 /**
- * The Kotlin plugin's property for the version of the core Kotlin libraries, which it has from 2.5.20 on.
+ * The Kotlin plugin's property for the version of the core Kotlin libraries, which it has from 2.5.20-Beta1 on.
  *
  * @param kotlin the module's Kotlin extension; any object, so that a stand-in serves.
  * @return the property of a public method `getCoreKotlinLibrariesVersion()` without parameters; `null` without one.
