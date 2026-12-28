@@ -502,9 +502,9 @@ both, in a version catalog the POM alone; a build that compiles or runs the test
     runtime of that release or newer loads. A floor below 11 fails it.
   - `verifyKotlinFloor`: nothing a consumer's compiler reads is above the major and minor number of `kotlinFloor`: the
     classes and module files of the module's jar, the `kotlin-stdlib` its consumers compile against, and what its `api`
-    dependencies expose, their standard library and their own Kotlin classes. A newer patch of the floor's line passes,
-    and so does a missing standard library. `implementation` dependencies are not looked at. It names the dependency at
-    fault.
+    and `compileOnlyApi` dependencies expose, their standard library and their own Kotlin classes. A newer patch of the
+    floor's line passes, and so does a missing standard library, but a class of a pre-release Kotlin compiler fails it
+    at any version. `implementation` dependencies are not looked at. It names the dependency at fault.
   - `verifyNoLoggingBackend`: the runtime classpath holds no logging backend, which the check knows by the framework's
     list of modules, by `additionalBarredModules` and by the files of slf4j's providers. A published module leaves the
     choice of a backend to the application, and puts the one of its tests in `testRuntimeOnly`.
