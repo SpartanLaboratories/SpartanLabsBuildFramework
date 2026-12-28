@@ -797,11 +797,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     ]
   },
   "figures": [
-    {"id": "source", "label": "Source", "value": "4 files", "note": "266 lines · one package"},
+    {"id": "source", "label": "Source", "value": "5 files", "note": "355 lines · one package"},
     {"id": "types", "label": "Types", "value": "0 public", "note": "1 internal"},
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
     {"id": "plugins-brought", "label": "Plugins brought", "value": "4", "note": "the base plugin, java-library, Kotlin JVM, the validator"},
-    {"id": "tests", "label": "Tests", "value": "17 classes", "note": "across 4 test sets"},
+    {"id": "tests", "label": "Tests", "value": "19 classes", "note": "across 4 test sets"},
     {"id": "open-issues", "label": "Open issues", "value": "5", "note": "5 untyped"}
   ],
   "sides": {"server": "the plugin", "client": "the value checks", "wire": "what it configures", "consumer": "a library's build script", "external": "another plugin"},
@@ -825,7 +825,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           {
             "id": "every-value-is-provider-it",
             "at": {"x": 676, "y": 330},
-            "lines": ["Every value is a provider: it is read, and", "checked, when a task needs it."]
+            "lines": ["A value is read, and checked, when a task", "needs it. The Kotlin floor is also read once", "the script has run."]
           }
         ],
         "nodes": [
@@ -858,7 +858,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "t": "BuildJvmLibraryPlugin",
             "s": "applies base, java-library, Kotlin JVM and the validator, then configures them",
             "d": {
-              "role": "Checks the framework version before anything else, because a build-base of another version may lack what the rest calls. It then applies its four plugins in order, the validator in a step of its own whose failure under Gradle's isolated projects it explains, and hands them the settings of spartanBuild as defaults, reading none of them itself.",
+              "role": "Checks the framework version before anything else, because a build-base of another version may lack what the rest calls. It then applies its four plugins in order, the validator in a step of its own whose failure under Gradle's isolated projects it explains, and hands them the settings of spartanBuild as defaults, reading none of them while it is applied.",
               "vis": "internal · Plugin<Project>",
               "files": ["src/main/kotlin/com/spartanlabs/build/jvm/BuildJvmLibraryPlugin.kt"],
               "threads": ["configuration"]
@@ -875,7 +875,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "t": "configureCompilers",
             "s": ["explicit API mode · language and API version · jvmTarget", "-Xjdk-release on each Kotlin task · release on each Java task"],
             "d": {
-              "role": "Makes javaFloor the bytecode level of the Kotlin target and lets everything else follow it: each Kotlin task limits the Java API to its own level, and each Java task's release follows the target. Gradle publishes that release as org.gradle.jvm.version of the library's variants.",
+              "role": "Makes javaFloor the bytecode level of the Kotlin target and lets everything else follow it: each Kotlin task limits the Java API to its own level, and each Java task's release follows the target. A Kotlin floor that is no release fails each Kotlin task. Gradle publishes the Java task's release as org.gradle.jvm.version of the library's variants.",
               "vis": "internal · part of the plugin",
               "files": ["src/main/kotlin/com/spartanlabs/build/jvm/BuildJvmLibraryPlugin.kt"],
               "threads": ["configuration", "task-worker"]
@@ -943,7 +943,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "t": "jvmTarget · kotlinVersion · annotationName",
             "s": ["a floor from 11 to the newest known,", "a version the Kotlin plugin knows,", "a name with its package"],
             "d": {
-              "role": "Each takes one setting's value and gives the tool's own, or a failure whose message names the setting, which the tools' own messages do not.",
+              "role": "Each takes one setting's value and gives the tool's own, or a failure whose message names the setting, which the tools' own messages do not. The message on the language version also says that the setting follows kotlinFloor while it is unset.",
               "vis": "internal · functions returning Result",
               "files": ["src/main/kotlin/com/spartanlabs/build/jvm/SettingValues.kt"],
               "threads": ["configuration", "task-worker"]
@@ -963,6 +963,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "role": "Decides what the plugin throws when applying the validator has failed. With Gradle's isolated projects on, a project below this one and a violation of isolated projects among the causes, it gives a GradleScriptException that names the project, the reason and both ways out, with Gradle's failure as its cause. Any other failure it gives back as it is.",
               "vis": "internal · function returning what to throw",
               "files": ["src/main/kotlin/com/spartanlabs/build/jvm/ValidatorFailure.kt"],
+              "threads": ["configuration"]
+            }
+          },
+          {
+            "id": "stdlib",
+            "side": "wire",
+            "vis": "int",
+            "x": 60,
+            "y": 320,
+            "w": 540,
+            "h": 56,
+            "t": "followKotlinFloor",
+            "s": ["kotlinFloor, the default of the published kotlin-stdlib", "a version the script states wins"],
+            "d": {
+              "role": "Makes the Kotlin floor the version of the standard library a library publishes, unless its script states one. On the Kotlin plugin the framework carries it writes the version once the script has run, after every other action of the script and the plugins. A newer Kotlin plugin has a property for the version, coreKotlinLibrariesVersion, which is found by its name and gets the floor as its default.",
+              "files": ["src/main/kotlin/com/spartanlabs/build/jvm/KotlinStandardLibrary.kt"],
               "threads": ["configuration"]
             }
           }
@@ -989,7 +1005,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         "values": "repo.jvm.values",
         "compilers": "repo.jvm.compilers",
         "api": "repo.jvm.api",
-        "tests": "repo.jvm.tests"
+        "tests": "repo.jvm.tests",
+        "stdlib": "repo.jvm.stdlib"
       }
     },
     {
@@ -1008,7 +1025,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "kind": "Gradle's configuration thread",
           "daemon": false,
           "created": "by Gradle, when the module is configured; not at all when the configuration cache is reused",
-          "runs": "the plugin's apply and the reactions it registers; the settings' values, where the configuration cache stores them or another script asks for them.",
+          "runs": "the plugin's apply and the reactions it registers; the published standard library's version from the Kotlin floor, once the script has run; the settings' values, where the configuration cache stores them or another script asks for them.",
           "sends": ["the configured tasks, to Gradle"],
           "note": "",
           "start": {"kind": "eager", "word": "eager"},
@@ -1170,7 +1187,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "from": "plugin",
             "to": "kotlin-java",
             "label": "apply Kotlin JVM, set defaults",
-            "n": "The settings are handed over as providers. Explicit API mode is turned on unless the build has chosen a mode."
+            "n": "The compiler settings are handed over as providers. Explicit API mode is turned on unless the build has chosen a mode."
           },
           {
             "id": "apply-validator",
@@ -1192,7 +1209,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "from": "build-script",
             "to": "base-plugin",
             "label": "spartanBuild { javaFloor = 17 }",
-            "n": "The script sets the library's values. A value it sets in Kotlin's own block wins over them."
+            "n": "The script sets the library's values. A value it sets in Kotlin's own block wins over them. Once the script has run, kotlinFloor, where it is set, becomes the version of the kotlin-stdlib the library publishes."
           },
           {"id": "gradlew-check", "from": "build-script", "to": "kotlin-java", "label": "./gradlew check", "n": "The compile tasks need the values now."},
           {
@@ -1248,6 +1265,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                 {"id": "kotlin-jvm-plugin", "text": "the Kotlin JVM plugin"},
                 {"id": "binary-compatibility-validator", "text": "the binary-compatibility validator"},
                 {"id": "compilers", "text": "compilers"},
+                {"id": "published-standard-library", "text": "the published standard library"},
                 {"id": "api-check", "text": "API check"},
                 {"id": "test-sets", "text": "test sets"}
               ]
@@ -1265,7 +1283,23 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "use": "facts",
               "columns": [{"id": "value", "text": "Value"}, {"id": "comes-from", "text": "Comes from"}, {"id": "overridden-by", "text": "Overridden by"}],
               "rows": [
-                {"id": "language-api-version", "cells": ["language and API version", "`spartanBuild`", "`compilerOptions` in Kotlin's own block"]},
+                {
+                  "id": "language-version",
+                  "cells": [
+                    "language version",
+                    "`kotlinLanguageVersion`: `kotlinFloor`'s line while it is set, else 2.5",
+                    "`kotlinLanguageVersion` in the script, or `compilerOptions` in Kotlin's own block"
+                  ]
+                },
+                {"id": "api-version", "cells": ["API version", "`kotlinApiVersion`, else the language version", "`compilerOptions` in Kotlin's own block"]},
+                {
+                  "id": "published-standard-library",
+                  "cells": [
+                    "published `kotlin-stdlib`",
+                    "`kotlinFloor`, else the Kotlin plugin's own version",
+                    "a version the script states, as a dependency or as Kotlin's `coreLibrariesVersion`"
+                  ]
+                },
                 {"id": "bytecode-level", "cells": ["bytecode level", "`javaFloor`", "`jvmTarget` there, or on a compile task"]},
                 {"id": "java-api-limit", "cells": ["Java API limit", "each Kotlin task's own `jvmTarget`", "nothing: it follows it"]},
                 {"id": "java-s-release", "cells": ["Java's `release`", "the target's `jvmTarget`", "`options.release` on the Java compile task"]},
@@ -1282,7 +1316,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             {
               "id": "value-is-checked-when-task",
               "kind": "note",
-              "text": "**A value is checked when a task needs it.** A wrong floor or version fails a build that compiles; a wrong marker only one that runs `apiBuild`; `help` still runs."
+              "text": "**A value is checked when a task needs it.** A wrong Java floor, Kotlin floor or version fails a build that compiles; a wrong marker only one that runs `apiBuild`; `help` still runs."
             },
             {
               "id": "two-releases-must-agree-kotlin",
@@ -1340,6 +1374,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "text": "A setting that is not valid fails every build that needs it, with an `InvalidUserDataException` that names the setting."
             },
             {
+              "id": "kotlin-floor-that-is-no",
+              "text": "A `kotlinFloor` that is no Kotlin release in full fails every Kotlin compile task, also where the script states the language version itself. {gap|Known gap: on the Kotlin plugin the framework carries, a `coreLibrariesVersion` at that plugin's own version counts as none stated, and the library publishes the floor's.}"
+            },
+            {
               "id": "build-base-another-framework-version",
               "text": "A `build-base` of another framework version fails when the plugin is applied, naming both versions."
             },
@@ -1350,7 +1388,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             {"id": "inside-value-checks-return-kotlin", "text": "Inside, the value checks return `kotlin.Result`; the plugin throws what they hold."},
             {
               "id": "floor-above-building-jdk-or",
-              "text": "A floor above the building JDK, or a Kotlin version the compiler dropped, fails in the compiler's own words."
+              "text": "A Java floor above the building JDK, or a Kotlin version or floor the compiler dropped, fails in the compiler's own words; a floor that is a release no repository has fails in Gradle's."
             }
           ]
         }
@@ -1383,16 +1421,16 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "17 classes",
+      "sub": "19 classes",
       "body": [
         {
           "id": "bars",
           "kind": "bars",
           "label": "Test classes per test set",
           "rows": [
+            {"id": "component", "name": "component", "count": 6, "text": "6"},
             {"id": "integration", "name": "integration", "count": 5, "text": "5"},
-            {"id": "component", "name": "component", "count": 5, "text": "5"},
-            {"id": "gating", "name": "gating", "count": 4, "text": "4"},
+            {"id": "gating", "name": "gating", "count": 5, "text": "5"},
             {"id": "deterministic", "name": "deterministic", "count": 3, "text": "3"}
           ]
         },
@@ -1417,7 +1455,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "text": "Checked on `check`: `api/build-jvm-library.api`, which is empty and has to stay so until something is made public."
             },
             {"id": "runs-on-gradle-9-with", "text": "Runs on Gradle 9 with Java 17 or newer; compiled at Kotlin 2.4."},
-            {"id": "libraries-it-makes-have-floor", "text": "The libraries it makes have a floor of Java 11 or newer."}
+            {"id": "libraries-it-makes-have-floor", "text": "The libraries it makes have a floor of Java 11 or newer."},
+            {
+              "id": "library-with-kotlin-floor-compiles",
+              "text": "A library with `kotlinFloor` set compiles at that release's language version and publishes that release of `kotlin-stdlib`, unless its script states others. {gap|Known gap: a floor lasts while the Kotlin plugin the framework carries still compiles for it; 2.5.0 has dropped 2.1 and deprecated 2.2.}"
+            }
           ]
         }
       ]
@@ -1479,7 +1521,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-27",
+      "sub": "2 items · 2026-12-28",
       "body": [
         {
           "id": "roadmap",
@@ -1549,7 +1591,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
               "chain": {
-                "landed": 6,
+                "landed": 8,
                 "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
@@ -1559,10 +1601,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "Umbrella check: a folder that does not exist", "state": "done"},
                   {"name": "Java-floor check: versioned classes", "state": "done"},
                   {"name": "The JVM library plugin under isolated projects", "state": "todo"},
-                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "current"},
+                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "done"},
                   {"name": "The framework's modules on a release", "state": "todo"},
-                  {"name": "KotlinBottools onto the framework", "state": "todo"},
-                  {"name": "The Kotlin a library promises its consumers", "state": "todo"},
+                  {"name": "KotlinBottools onto the framework", "state": "done"},
+                  {"name": "The Kotlin a library promises its consumers", "state": "current"},
                   {"name": "Test fixtures of a published module", "state": "todo"},
                   {"name": "WebTools: the JVM modules", "state": "todo"},
                   {"name": "MyGameTools onto the framework", "state": "todo"},
@@ -1628,13 +1670,21 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "A Gradle plugin module and a version catalog in the publishing plugin",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "spartanlabsbuildframework-79",
                       "issue": 79,
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The framework's own modules built and published by its latest release",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-68",
+                      "issue": 68,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The Kotlin a library promises its consumers",
                       "board": true,
                       "badges": [{"id": "open", "text": "open"}]
                     },
@@ -1649,9 +1699,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   ]
                 },
                 {
-                  "id": "32-more-its-issues-touch",
+                  "id": "31-more-its-issues-touch",
                   "kind": "text",
-                  "text": "32 more of its issues touch other systems, or are other repositories'.",
+                  "text": "31 more of its issues touch other systems, or are other repositories'.",
                   "role": "more"
                 }
               ]
@@ -1663,7 +1713,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-27",
+      "sub": "1 open · 2026-12-28",
       "body": [
         {
           "id": "issues",
@@ -1731,6 +1781,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "text": "[#78](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/78) [A Gradle plugin module and a version catalog in the publishing plugin](board:78) — the issue board that took the framework's line to `1.1.0`; [as built](file:docs/plans/78-plugin-and-catalog-modules/final-implementation.md), [its consequences and known gaps](file:docs/plans/78-plugin-and-catalog-modules/consequences.md)"
             },
             {
+              "id": "68-kotlin-library-promises-its",
+              "text": "[#68](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/68) [The Kotlin a library promises its consumers](board:68) — the issue board that made the setting `kotlinFloor` the default of the language version and of the standard library a library publishes; [as built](file:docs/plans/68-kotlin-consumer-floor/final-implementation.md), [its consequences and known gaps](file:docs/plans/68-kotlin-consumer-floor/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -1754,6 +1808,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "37": "at:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library",
       "63": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder",
       "65": "at:docs/plans/65-roadmap-after-1-0-0",
+      "68": "at:docs/plans/68-kotlin-consumer-floor",
       "78": "at:docs/plans/78-plugin-and-catalog-modules"
     }
   }
@@ -1766,12 +1821,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "jvm-library-plugin",
   "version": "1.1.0",
-  "asIs": {"ref": "feat/issue-78-plugin-and-catalog-modules", "sha": "c73a36b", "date": "2026-12-27T20:32:55Z"},
-  "lastAmended": {"issue": 78, "title": "A Gradle plugin module and a version catalog in the publishing plugin", "sha": "c73a36b"},
-  "written": {"sha": "c73a36b"},
-  "consumers": {"computed": {"sha": "c73a36b", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-27T21:59:52Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "test-harness", "element": "repo.th", "status": "built", "rel": "Is built by the latest release of"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Tests, from its published files, and is built by the latest release of"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}, {"slug": "version-catalog", "element": "repo.cat", "status": "built", "rel": "Names, at the framework's version"}, {"slug": "test-harness", "element": "repo.th", "status": "built", "rel": "Applies the latest release of"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Tests, from its published files, and applies the latest release of"}], "artifact": {"module": "build-jvm-library", "coordinates": "io.github.spartanlaboratories:build-jvm-library", "version": "1.1.0", "unreleased": false, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "8116494", "found": []}, {"repo": "KotlinBottools", "sha": "576a1bd", "found": []}, {"repo": "SpartanGraphics", "sha": "e8b11c3", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "45bca42", "found": []}, {"repo": "MagicBot", "sha": "9cdcc59", "found": []}, {"repo": "OrganizationPage", "sha": "c0cc5dc", "found": []}, {"repo": ".dashboards", "sha": "2b0dec3", "found": []}, {"repo": "MyGameTools", "sha": "85cdfcb", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}, {"repo": "MyGameClient", "sha": "02974ac", "found": []}, {"repo": "RivenFell", "sha": "b414068", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Applies"}], "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}},
-  "figures": {"computed": {"sha": "c73a36b", "from": "git"}, "source": {"files": 4, "lines": 266}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 17, "tests": 67}},
-  "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}}, {"sha": "c338af2", "date": "2026-12-23T18:48:40Z", "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}}, {"sha": "a264202", "date": "2026-12-26T04:17:06Z", "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}}, {"sha": "99fd868", "date": "2026-12-26T18:53:55Z", "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}}, {"sha": "4e4994a", "date": "2026-12-27T06:25:21Z", "source": {"files": 4, "lines": 261}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 17, "tests": 67}}, {"sha": "c73a36b", "date": "2026-12-27T20:32:55Z", "source": {"files": 4, "lines": 266}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 17, "tests": 67}}]
+  "asIs": {"ref": "feat/issue-68-kotlin-consumer-floor", "sha": "5270ce3", "date": "2026-12-28T04:39:05Z"},
+  "lastAmended": {"issue": 68, "title": "The Kotlin a library promises its consumers", "sha": "5270ce3"},
+  "written": {"sha": "5270ce3"},
+  "consumers": {"computed": {"sha": "5270ce3", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-28T06:11:21Z", "inside": [{"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "test-harness", "element": "repo.th", "status": "built", "rel": "Is built by the latest release of"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Tests, from its published files, and is built by the latest release of"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}, {"slug": "version-catalog", "element": "repo.cat", "status": "built", "rel": "Names, at the framework's version"}, {"slug": "test-harness", "element": "repo.th", "status": "built", "rel": "Applies the latest release of"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Tests, from its published files, and applies the latest release of"}], "artifact": {"module": "build-jvm-library", "coordinates": "io.github.spartanlaboratories:build-jvm-library", "version": "1.1.0", "unreleased": false, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "8116494", "found": []}, {"repo": "KotlinBottools", "sha": "265db47", "found": []}, {"repo": "SpartanGraphics", "sha": "e8b11c3", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "45bca42", "found": []}, {"repo": "MagicBot", "sha": "9cdcc59", "found": []}, {"repo": "OrganizationPage", "sha": "c0cc5dc", "found": []}, {"repo": ".dashboards", "sha": "8e89d93", "found": []}, {"repo": "MyGameTools", "sha": "85cdfcb", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}, {"repo": "MyGameClient", "sha": "02974ac", "found": []}, {"repo": "RivenFell", "sha": "b414068", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Applies"}], "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}},
+  "figures": {"computed": {"sha": "5270ce3", "from": "git"}, "source": {"files": 5, "lines": 355}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 19, "tests": 79}},
+  "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}}, {"sha": "c338af2", "date": "2026-12-23T18:48:40Z", "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}}, {"sha": "a264202", "date": "2026-12-26T04:17:06Z", "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}}, {"sha": "99fd868", "date": "2026-12-26T18:53:55Z", "source": {"files": 3, "lines": 206}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 14, "tests": 55}}, {"sha": "4e4994a", "date": "2026-12-27T06:25:21Z", "source": {"files": 4, "lines": 261}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 17, "tests": 67}}, {"sha": "c73a36b", "date": "2026-12-27T20:32:55Z", "source": {"files": 4, "lines": 266}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 17, "tests": 67}}, {"sha": "5270ce3", "date": "2026-12-28T04:39:05Z", "source": {"files": 5, "lines": 355}, "types": {"public": 0, "internal": 1}, "seams": 0, "dump": {"lines": 0, "classes": 0, "members": 0}, "tests": {"classes": 19, "tests": 79}}]
 }
 </script>
 
@@ -1779,7 +1834,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // jvm-library-plugin — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-78-plugin-and-catalog-modules c73a36b (2026-12-27). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-68-kotlin-consumer-floor 5270ce3 (2026-12-28). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -1796,7 +1851,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 version = component "Framework version check" "Fails when the build-base beside this module is of another framework version, naming both." "internal function" "Internal"
                 values = component "Setting values" "Turns the Java floor, the Kotlin versions and the marker's name into the tools' own values, or a failure that names the setting." "internal functions" "Internal"
                 // ---- what it configures ----
-                compilers = component "Compiler configuration" "Explicit API mode, the Kotlin versions, the bytecode level and the Java API limit of each compile task." "part of the plugin" "Internal"
+                compilers = component "Compiler configuration" "Explicit API mode, the Kotlin versions, the bytecode level and the Java API limit of each compile task, which fails on a Kotlin floor that is no release." "part of the plugin" "Internal"
+                stdlib = component "Published standard library" "Makes the Kotlin floor the version of the standard library the library publishes, unless the script states one." "internal functions" "Internal"
                 api = component "API check configuration" "Leaves what carries the library's opt-in marker out of the API dump." "part of the plugin" "Internal"
                 tests = component "Test set wiring" "Gives the base plugin's target seam the test source set and its configurations." "part of the plugin" "Internal"
             }
@@ -1815,11 +1871,13 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.jvm.plugin -> repo.jvm.explain "Explains the validator's failure with"
         repo.jvm.plugin -> repo.base "Depends on (api) and applies"
         repo.jvm.plugin -> repo.jvm.compilers "Sets up"
+        repo.jvm.plugin -> repo.jvm.stdlib "Sets up"
         repo.jvm.plugin -> repo.jvm.api "Sets up"
         repo.jvm.plugin -> repo.jvm.tests "Sets up"
         repo.jvm.version -> repo.base "Reads the framework version of"
         repo.jvm.compilers -> repo.jvm.values "Checks the floor and the versions with"
         repo.jvm.compilers -> repo.base "Reads the settings of"
+        repo.jvm.stdlib -> repo.base "Reads the Kotlin floor of"
         repo.jvm.api -> repo.jvm.values "Checks the marker's name with"
         repo.jvm.tests -> repo.base "Calls the target seam of"
         repo.jvm -> repo.th "Tests use"

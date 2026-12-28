@@ -19,12 +19,12 @@
     ]
   },
   "figures": [
-    {"id": "source", "label": "Source", "value": "12 files", "note": "591 lines · one package"},
+    {"id": "source", "label": "Source", "value": "13 files", "note": "654 lines · one package"},
     {"id": "types", "label": "Types", "value": "6 public", "note": "4 internal"},
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
-    {"id": "settings", "label": "Settings", "value": "8", "note": "6 with a default, 2 optional"},
-    {"id": "tests", "label": "Tests", "value": "19 classes", "note": "across 4 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "9", "note": "9 untyped"}
+    {"id": "settings", "label": "Settings", "value": "9", "note": "6 with a default, 3 optional"},
+    {"id": "tests", "label": "Tests", "value": "21 classes", "note": "across 4 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "8", "note": "8 untyped"}
   ],
   "sides": {"server": "the settings", "client": "the target seam", "wire": "what the plugin does", "consumer": "a library's build script", "external": "another plugin"},
   "words": {"sends": "Hands on"},
@@ -36,7 +36,7 @@
       "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
       "alt": "Component map of base-plugin",
       "map": {
-        "h": 470,
+        "h": 500,
         "lanes": [
           {"id": "what-build-script-sets", "text": "WHAT A BUILD SCRIPT SETS", "at": {"x": 40, "y": 34}, "align": "start"},
           {"id": "what-plugin-does", "text": "WHAT THE PLUGIN DOES", "at": {"x": 40, "y": 234}, "align": "start"},
@@ -45,8 +45,8 @@
         "notes": [
           {
             "id": "seam-version-are-experimental-they",
-            "at": {"x": 556, "y": 396},
-            "lines": ["The seam and the version are experimental: they may change in a", "minor release, and the API dump leaves them out."]
+            "at": {"x": 556, "y": 466},
+            "lines": ["The seam, the version and the floor's reading are experimental: they", "may change in a minor release, and the API dump leaves them out."]
           }
         ],
         "nodes": [
@@ -60,9 +60,9 @@
             "w": 460,
             "h": 160,
             "t": "SpartanBuildExtension",
-            "s": "spartanBuild { … } · the library in eight settings",
+            "s": "spartanBuild { … } · the library in nine settings",
             "d": {
-              "role": "The settings that describe a library to every plugin of the framework: javaFloor, javaToolchain, kotlinLanguageVersion, kotlinApiVersion and experimentalMarker, and the two blocks below. The other plugins read it, and the publishing plugin adds four blocks of its own to it.",
+              "role": "The settings that describe a library to every plugin of the framework: javaFloor, javaToolchain, kotlinFloor, the Kotlin release a library promises to those who compile against it, kotlinLanguageVersion, kotlinApiVersion and experimentalMarker, and the two blocks below. The other plugins read it, and the publishing plugin adds four blocks of its own to it.",
               "vis": "public · abstract class, created by Gradle",
               "files": ["SpartanBuildExtension.kt"],
               "threads": ["configuration", "task-worker"]
@@ -246,11 +246,27 @@
             "w": 420,
             "h": 50,
             "t": "ExperimentalSpartanBuildApi",
-            "s": ["opt-in marker: a call without @OptIn does not compile"],
+            "s": ["opt-in marker: a use without @OptIn does not compile"],
             "d": {
               "role": "Marks what a plugin built on this one calls and no library's script needs. The annotation stays when nothing carries it any more, so an opt-in keeps compiling.",
               "vis": "public · annotation",
               "files": ["ExperimentalSpartanBuildApi.kt"]
+            }
+          },
+          {
+            "id": "kotlinFloor",
+            "side": "client",
+            "vis": "pub",
+            "x": 540,
+            "y": 386,
+            "w": 420,
+            "h": 50,
+            "t": "kotlinFloorRelease",
+            "s": ["the release spartanBuild.kotlinFloor names, or a failure that names it"],
+            "d": {
+              "role": "Reads the setting kotlinFloor, a Kotlin release in full: three numbers from 0 to 255 joined by dots, with no sign, leading zero or suffix. This plugin takes the language version's default from it, the JVM library plugin the standard library a library publishes, and the Kotlin-floor check the release it holds a module to.",
+              "files": ["KotlinFloor.kt"],
+              "threads": ["configuration", "task-worker"]
             }
           }
         ]
@@ -280,7 +296,8 @@
         "plugin": "repo.base.plugin",
         "detekt": "repo.base.detekt",
         "writer": "repo.base.writer",
-        "compilations": "repo.base.compilations"
+        "compilations": "repo.base.compilations",
+        "kotlinFloor": "repo.base.kotlinFloor"
       }
     },
     {
@@ -550,7 +567,8 @@
               "rows": [
                 {"id": "javafloor", "cells": ["`javaFloor`", "11"]},
                 {"id": "javatoolchain", "cells": ["`javaToolchain`", "21"]},
-                {"id": "kotlinlanguageversion", "cells": ["`kotlinLanguageVersion`", "2.5"]},
+                {"id": "kotlinfloor", "cells": ["`kotlinFloor`", "none: no release is promised"]},
+                {"id": "kotlinlanguageversion", "cells": ["`kotlinLanguageVersion`", "`kotlinFloor`'s major and minor number while it is set, else 2.5"]},
                 {"id": "kotlinapiversion", "cells": ["`kotlinApiVersion`", "none: the language version"]},
                 {"id": "experimentalmarker", "cells": ["`experimentalMarker`", "none"]},
                 {"id": "testsets-packageroot", "cells": ["`testSets.packageRoot`", "`com.spartanlabs.testing`"]},
@@ -568,7 +586,12 @@
             {
               "id": "three-settings-are-final-once",
               "kind": "note",
-              "text": "**Three settings are final once read:** `javaToolchain`, `packageRoot` and `packageSuffix`. Setting one later fails the build; any other setting raises no error, and only what reads it afterwards sees the new value."
+              "text": "**Four settings are final once read:** `javaToolchain`, `kotlinFloor`, `packageRoot` and `packageSuffix`. Setting one later fails the build; any other setting raises no error, and only what reads it afterwards sees the new value."
+            },
+            {
+              "id": "floor-gives-language-version",
+              "kind": "note",
+              "text": "**The Kotlin floor gives the language version its default.** A language version the script sets itself wins. While it is unset, a floor that is no Kotlin release in full fails whatever reads it."
             },
             {
               "id": "later-detekt-file-wins-rule",
@@ -617,6 +640,10 @@
               "text": "A wrong setting fails the build that needs it, with an `InvalidUserDataException` that names the setting."
             },
             {
+              "id": "kotlin-floor-that-is-no",
+              "text": "A `kotlinFloor` that is no Kotlin release in full fails whatever reads the language version while that is unset: `kotlinFloorRelease` gives a failure holding an `InvalidUserDataException`."
+            },
+            {
               "id": "thrown-by-seam-unknowndomainobjectexception-without",
               "text": "Thrown by the seam: `UnknownDomainObjectException` without the base plugin or the configuration, `InvalidUserDataException` on a second call."
             },
@@ -639,6 +666,10 @@
               "text": "`registerTestSetTasks`, `addTestDependencies`: for a plugin that brings a Kotlin target {badge|Experimental · @ExperimentalSpartanBuildApi}"
             },
             {
+              "id": "kotlinfloorrelease-for-plugin-that-reads",
+              "text": "`kotlinFloorRelease`: for a plugin that reads the setting `kotlinFloor`; pure, and safe from any thread {badge|Experimental · @ExperimentalSpartanBuildApi}"
+            },
+            {
               "id": "spartanbuildframework-version-its-name-type",
               "text": "`SpartanBuildFramework.version`: its name and type stay until 2.0.0 {badge|Experimental · @ExperimentalSpartanBuildApi}"
             },
@@ -658,7 +689,7 @@
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "19 classes",
+      "sub": "21 classes",
       "body": [
         {
           "id": "bars",
@@ -667,14 +698,14 @@
           "rows": [
             {"id": "integration", "name": "integration", "count": 7, "text": "7"},
             {"id": "component", "name": "component", "count": 6, "text": "6"},
-            {"id": "gating", "name": "gating", "count": 5, "text": "5"},
-            {"id": "deterministic", "name": "deterministic", "count": 1, "text": "1"}
+            {"id": "gating", "name": "gating", "count": 6, "text": "6"},
+            {"id": "deterministic", "name": "deterministic", "count": 2, "text": "2"}
           ]
         },
         {
           "id": "packages-com-spartanlabs-testing-set",
           "kind": "text",
-          "text": "Packages `com.spartanlabs.testing.<set>.build`; run one set with `./gradlew :build-base:gatingTest`. The integration set runs nested builds and is not on `check`. Report: `build/reports/tests/index.html`. The Tests figure above counts the classes with a plain test; one here has only parameterized ones."
+          "text": "Packages `com.spartanlabs.testing.<set>.build`; run one set with `./gradlew :build-base:gatingTest`. The integration set runs nested builds and is not on `check`. Report: `build/reports/tests/index.html`. The Tests figure above counts the classes with a plain test; two here have only parameterized ones."
         }
       ]
     },
@@ -752,7 +783,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-27",
+      "sub": "2 items · 2026-12-28",
       "body": [
         {
           "id": "roadmap",
@@ -830,7 +861,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
               "chain": {
-                "landed": 6,
+                "landed": 8,
                 "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
@@ -840,10 +871,10 @@
                   {"name": "Umbrella check: a folder that does not exist", "state": "done"},
                   {"name": "Java-floor check: versioned classes", "state": "done"},
                   {"name": "The JVM library plugin under isolated projects", "state": "todo"},
-                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "current"},
+                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "done"},
                   {"name": "The framework's modules on a release", "state": "todo"},
-                  {"name": "KotlinBottools onto the framework", "state": "todo"},
-                  {"name": "The Kotlin a library promises its consumers", "state": "todo"},
+                  {"name": "KotlinBottools onto the framework", "state": "done"},
+                  {"name": "The Kotlin a library promises its consumers", "state": "current"},
                   {"name": "Test fixtures of a published module", "state": "todo"},
                   {"name": "WebTools: the JVM modules", "state": "todo"},
                   {"name": "MyGameTools onto the framework", "state": "todo"},
@@ -901,7 +932,7 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "A Gradle plugin module and a version catalog in the publishing plugin",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "spartanlabsbuildframework-79",
@@ -976,7 +1007,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-27",
+      "sub": "1 open · 2026-12-28",
       "body": [
         {
           "id": "issues",
@@ -1040,6 +1071,10 @@
               "text": "[#78](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/78) [A Gradle plugin module and a version catalog in the publishing plugin](board:78) — the issue board that took the framework's line to `1.1.0`; [as built](file:docs/plans/78-plugin-and-catalog-modules/final-implementation.md), [its consequences and known gaps](file:docs/plans/78-plugin-and-catalog-modules/consequences.md)"
             },
             {
+              "id": "68-kotlin-library-promises-its",
+              "text": "[#68](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/68) [The Kotlin a library promises its consumers](board:68) — the issue board that added the setting `kotlinFloor`, the language version's default from it and `kotlinFloorRelease`; [as built](file:docs/plans/68-kotlin-consumer-floor/final-implementation.md), [its consequences and known gaps](file:docs/plans/68-kotlin-consumer-floor/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -1062,6 +1097,7 @@
       "23": "at:docs/plans/23-self-hosting",
       "63": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder",
       "65": "at:docs/plans/65-roadmap-after-1-0-0",
+      "68": "at:docs/plans/68-kotlin-consumer-floor",
       "78": "at:docs/plans/78-plugin-and-catalog-modules"
     }
   }
