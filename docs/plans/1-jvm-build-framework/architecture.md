@@ -472,6 +472,11 @@ target.
     target it has: the Java floor, the toolchain, the Kotlin language and API version, the opt-in marker, the test sets
     (the package root and an optional suffix) and the static analysis (the library's configuration file). The base plugin
     registers it; the publishing plugin attaches further blocks to it (section 6.5).
+    > **Corrected 2026-12-28 (#68 as built):** from `1.1.0` the root also holds `kotlinFloor`, the Kotlin release a
+    > library promises to those who compile against it. It is a release in full, such as `"2.3.0"`, where the other
+    > Kotlin settings are `"major.minor"`, and it has no default. While it is set, it is the default of the Kotlin
+    > language version and of the standard library the JVM library plugin publishes. See
+    > [`68-kotlin-consumer-floor/final-implementation.md`](../68-kotlin-consumer-floor/final-implementation.md).
   - **The toolchain.** Where Gradle or Kotlin already holds the value, the base plugin sets a convention there, so the
     native DSL still overrides it.
   - **detekt.** It applies detekt and supplies the baseline: a file shipped in the module, written by a cacheable task to
@@ -583,6 +588,12 @@ target.
   | Logging backend: no backend on the runtime classpath (R-30) | `verifyNoLoggingBackend` | on | off; further barred modules |
   | Release metadata: the metadata is fit to publish at its version, and that version is the release tag's when a release passes one | `verifyReleasableMetadata` | on | the strict pins |
   | Umbrella jars: an umbrella's sources and javadoc jars hold its modules' | `verifyUmbrellaSourcesJar`, `verifyUmbrellaJavadocJar` | off | the modules |
+
+  > **Corrected 2026-12-28 (#68 as built):** from `1.1.0` there is a fifth check, `verifyKotlinFloor`, and its name
+  > joins the task names of section 9. It holds to `spartanBuild.kotlinFloor` what a consumer's compiler reads: the
+  > Kotlin classes and module files of the module's jar, the standard library its consumers compile against, and the
+  > Kotlin classes of its `api` dependencies. It is part of `check` and is skipped while the setting is unset. See
+  > [`68-kotlin-consumer-floor/final-implementation.md`](../68-kotlin-consumer-floor/final-implementation.md).
 
 - **Wiring.** Every enabled check, and the module's Dokka task, are joined to `check`. The release-metadata check runs
   before every publication to any repository.

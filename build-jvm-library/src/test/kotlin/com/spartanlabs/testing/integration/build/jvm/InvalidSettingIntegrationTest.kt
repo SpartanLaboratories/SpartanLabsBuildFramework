@@ -23,8 +23,9 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Integration tests - libraries with a setting whose value is not valid, one library for each setting the plugin
- * checks: a build that needs the value fails and shows the message that names the setting, and a build that needs none
- * of them passes with the plugin applied in every library.
+ * checks, and one with a Kotlin floor that is not valid beside its own language version: a build that needs the value
+ * fails and shows the message that names the setting, and a build that needs none of them passes with the plugin
+ * applied in every library.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class InvalidSettingIntegrationTest {
@@ -32,6 +33,7 @@ class InvalidSettingIntegrationTest {
     // Each setting's value as a script writes it. Each library is named after its setting.
     private val values = mapOf(
         "javaFloor" to "8",
+        "kotlinFloor" to """"2.3"""",
         "kotlinLanguageVersion" to "\"2.5.0\"",
         "kotlinApiVersion" to "\"2\"",
         "experimentalMarker" to "\"ExperimentalSampleApi\"",
@@ -45,7 +47,7 @@ class InvalidSettingIntegrationTest {
         val modules = values.mapValues { (setting, value) ->
             //language=kotlin
             LibrarySamples.script("spartanBuild { $setting = $value }")
-        }
+        } + (STATED to LibrarySamples.script(FLOOR_AND_LANGUAGE))
         val libraries = SampleProject.multiProject(PluginSource.Injected, "sample", "", modules)
 
         workspace = ProjectWorkspace.create("is").getOrThrow()
@@ -62,7 +64,7 @@ class InvalidSettingIntegrationTest {
     fun `a build that needs none of the values passes, and says at info level where the plugin is applied`() {
         val output = build.build("help", "--info").output
 
-        values.keys.forEach { library ->
+        (values.keys + STATED).forEach { library ->
             //language=RegExp
             val event = Regex("""spartanBuild: JVM library plugin \S+ applied in :$library\b""")
             assertTrue(event.containsMatchIn(output), output)
@@ -70,10 +72,27 @@ class InvalidSettingIntegrationTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = ["javaFloor", "kotlinLanguageVersion", "kotlinApiVersion", "experimentalMarker"])
+    @ValueSource(
+        strings = ["javaFloor", "kotlinFloor", "kotlinLanguageVersion", "kotlinApiVersion", "experimentalMarker"],
+    )
     fun `a build that needs the value fails, and its output names the setting`(setting: String) {
         val output = build.buildAndFail(":$setting:apiBuild").output
 
         assertTrue("> spartanBuild.$setting is not " in output, output)
+    }
+
+    @JUnitTest
+    fun `a Kotlin floor that is no release fails a compilation too where the script states the language version`() {
+        val output = build.buildAndFail(":$STATED:compileKotlin").output
+
+        assertTrue("> spartanBuild.kotlinFloor is not a Kotlin release: '2.3'" in output, output)
+    }
+
+    private companion object {
+        /** The library that states its language version beside the floor. */
+        const val STATED = "stated"
+
+        //language=kotlin
+        const val FLOOR_AND_LANGUAGE = """spartanBuild { kotlinFloor = "2.3"; kotlinLanguageVersion = "2.4" }"""
     }
 }

@@ -19,6 +19,9 @@ internal const val RELEASE_TAG_PROPERTY = "spartanBuild.releaseTag"
 /** The task of the Java-floor check. */
 internal const val VERIFY_JAVA_FLOOR = "verifyJavaFloor"
 
+/** The task of the Kotlin-floor check. */
+internal const val VERIFY_KOTLIN_FLOOR = "verifyKotlinFloor"
+
 /** The task of the logging-backend check. */
 internal const val VERIFY_NO_LOGGING_BACKEND = "verifyNoLoggingBackend"
 
@@ -34,65 +37,82 @@ internal const val VERIFY_UMBRELLA_JAVADOC_JAR = "verifyUmbrellaJavadocJar"
 
 //region registration
 /**
- * Registers the published-output checks of a module: the release-metadata check in every module, and the four checks of
- * the jar once the Kotlin plugin is applied, before or after this plugin. It reads no setting.
+ * Registers the published-output checks of a module: the release-metadata check in every module, and, once the
+ * Kotlin plugin is applied, before or after this plugin, the configuration [KOTLIN_FLOOR_CLASSPATH] and the five checks
+ * of the jar. It reads no setting.
  *
  * @param settings the block `checks`.
- * @param floor the setting `spartanBuild.javaFloor`.
+ * @param javaFloor the setting `spartanBuild.javaFloor`.
+ * @param kotlinFloor the setting `spartanBuild.kotlinFloor`.
  */
-internal fun Project.configureChecks(settings: ChecksSettings, floor: Property<Int>) {
+internal fun Project.configureChecks(
+    settings: ChecksSettings,
+    javaFloor: Property<Int>,
+    kotlinFloor: Property<String>,
+) {
     val kind = moduleKind()
     val metadata = publishedMetadata(kind)
     registerMetadataCheck(settings.releaseMetadata, kind, metadata)
     pluginManager.withPlugin(KOTLIN_JVM_PLUGIN) {
-        registerJarChecks(settings, floor, kotlinJvmOutputs(metadata), kind.map { module -> module.publishesJar })
+        registerConsumerClassPath()
+        val publishesJar = kind.map { module -> module.publishesJar }
+        registerJarChecks(settings, javaFloor, kotlinFloor, kotlinJvmOutputs(metadata), publishesJar)
     }
 }
 
 /**
- * Registers the four checks of the published jar on a module's outputs and joins them to `check`. In a module that
- * publishes a jar the Java-floor check always joins `check`; the logging-backend check joins it while
- * `loggingBackend.enabled` is true, and the two umbrella-jar checks while `umbrellaJars.modules` holds a module. In a
- * module that publishes none, all four are off. A check that is off is skipped when it is run by name, and builds none
- * of its inputs. No setting is read here: each is read through a provider when the task graph is built.
+ * Registers the five checks of the published jar on a module's outputs and joins them to `check`. In a module that
+ * publishes a jar the Java-floor and the Kotlin-floor check always join `check`, and the latter is off while
+ * `spartanBuild.kotlinFloor` is unset; the logging-backend check joins it while `loggingBackend.enabled` is true, and
+ * the two umbrella-jar checks while `umbrellaJars.modules` holds a module. In a module that publishes none, all five
+ * are off. A check that is off is skipped when it is run, and builds none of its inputs. No setting is read here: each
+ * is read through a provider when the task graph is built.
  *
  * @param settings the block `checks`.
- * @param floor the setting `spartanBuild.javaFloor`.
+ * @param javaFloor the setting `spartanBuild.javaFloor`.
+ * @param kotlinFloor the setting `spartanBuild.kotlinFloor`.
  * @param outputs the module's published outputs.
  * @param publishesJar whether the module's kind publishes a jar.
  */
 internal fun Project.registerJarChecks(
     settings: ChecksSettings,
-    floor: Property<Int>,
+    javaFloor: Property<Int>,
+    kotlinFloor: Property<String>,
     outputs: PublishedOutputs,
     publishesJar: Provider<Boolean>,
 ) {
     val loggingOn = publishesJar.zip(settings.loggingBackend.enabled) { jar, on -> jar && on }
     val umbrellaOn = publishesJar.zip(settings.umbrellaJars.modules) { jar, modules -> jar && modules.isNotEmpty() }
-    val javaFloor = registerJavaFloor(floor, outputs, publishesJar)
+    val java = registerJavaFloor(javaFloor, outputs, publishesJar)
+    val kotlin = registerKotlinFloor(kotlinFloor, outputs, publishesJar)
     val logging = registerNoLoggingBackend(settings.loggingBackend, loggingOn, outputs, publishesJar)
     val sources = registerUmbrellaSourcesJar(settings.umbrellaJars, umbrellaOn, outputs, publishesJar)
     val javadoc = registerUmbrellaJavadocJar(settings.umbrellaJars, umbrellaOn, outputs, publishesJar)
 
     tasks.named(LifecycleBasePlugin.CHECK_TASK_NAME) {
-        it.dependsOn(whenOn(publishesJar, javaFloor), whenOn(loggingOn, logging), whenOn(umbrellaOn, sources, javadoc))
+        it.dependsOn(
+            whenOn(publishesJar, java, kotlin),
+            whenOn(loggingOn, logging),
+            whenOn(umbrellaOn, sources, javadoc),
+        )
     }
     logger.info(
-        "spartanBuild: registered {} checks of the published jar in {}; {} joins check, and the others join it by " +
-            "their settings",
+        "spartanBuild: registered {} checks of the published jar in {}; {} and {} join check, and the others join " +
+            "it by their settings",
         CHECKS,
         path,
         VERIFY_JAVA_FLOOR,
+        VERIFY_KOTLIN_FLOOR,
     )
 }
 //endregion
 
-//region the four checks of the jar
+//region the five checks of the jar
 /** How many checks of the published jar [registerJarChecks] registers. */
-private const val CHECKS = 4
+private const val CHECKS = 5
 
 /** Why a check of the jar is skipped in a module of a kind that publishes none. */
-private const val PUBLISHES_A_JAR = "the module publishes a jar"
+internal const val PUBLISHES_A_JAR = "the module publishes a jar"
 
 private fun Project.registerJavaFloor(
     floor: Property<Int>,

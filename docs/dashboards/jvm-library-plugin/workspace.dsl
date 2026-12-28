@@ -1,5 +1,5 @@
 // jvm-library-plugin — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-78-plugin-and-catalog-modules c73a36b (2026-12-27). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-68-kotlin-consumer-floor 5270ce3 (2026-12-28). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -16,7 +16,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 version = component "Framework version check" "Fails when the build-base beside this module is of another framework version, naming both." "internal function" "Internal"
                 values = component "Setting values" "Turns the Java floor, the Kotlin versions and the marker's name into the tools' own values, or a failure that names the setting." "internal functions" "Internal"
                 // ---- what it configures ----
-                compilers = component "Compiler configuration" "Explicit API mode, the Kotlin versions, the bytecode level and the Java API limit of each compile task." "part of the plugin" "Internal"
+                compilers = component "Compiler configuration" "Explicit API mode, the Kotlin versions, the bytecode level and the Java API limit of each compile task, which fails on a Kotlin floor that is no release." "part of the plugin" "Internal"
+                stdlib = component "Published standard library" "Makes the Kotlin floor the version of the standard library the library publishes, unless the script states one." "internal functions" "Internal"
                 api = component "API check configuration" "Leaves what carries the library's opt-in marker out of the API dump." "part of the plugin" "Internal"
                 tests = component "Test set wiring" "Gives the base plugin's target seam the test source set and its configurations." "part of the plugin" "Internal"
             }
@@ -35,11 +36,13 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.jvm.plugin -> repo.jvm.explain "Explains the validator's failure with"
         repo.jvm.plugin -> repo.base "Depends on (api) and applies"
         repo.jvm.plugin -> repo.jvm.compilers "Sets up"
+        repo.jvm.plugin -> repo.jvm.stdlib "Sets up"
         repo.jvm.plugin -> repo.jvm.api "Sets up"
         repo.jvm.plugin -> repo.jvm.tests "Sets up"
         repo.jvm.version -> repo.base "Reads the framework version of"
         repo.jvm.compilers -> repo.jvm.values "Checks the floor and the versions with"
         repo.jvm.compilers -> repo.base "Reads the settings of"
+        repo.jvm.stdlib -> repo.base "Reads the Kotlin floor of"
         repo.jvm.api -> repo.jvm.values "Checks the marker's name with"
         repo.jvm.tests -> repo.base "Calls the target seam of"
         repo.jvm -> repo.th "Tests use"

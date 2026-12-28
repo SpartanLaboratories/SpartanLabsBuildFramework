@@ -3,6 +3,7 @@ package com.spartanlabs.testing.component.build.publishing
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.build.publishing.VERIFY_JAVA_FLOOR
+import com.spartanlabs.build.publishing.VERIFY_KOTLIN_FLOOR
 import com.spartanlabs.build.publishing.VERIFY_NO_LOGGING_BACKEND
 import com.spartanlabs.build.publishing.VERIFY_RELEASABLE_METADATA
 import com.spartanlabs.build.publishing.VERIFY_UMBRELLA_JAVADOC_JAR
@@ -18,6 +19,7 @@ import com.spartanlabs.testing.support.publishing.generatedPom
 import com.spartanlabs.testing.support.publishing.inMemoryCatalog
 import com.spartanlabs.testing.support.publishing.pomSettings
 import com.spartanlabs.testing.support.publishing.skipReason
+import com.spartanlabs.testing.support.publishing.spartanBuild
 import com.spartanlabs.testing.support.publishing.trueFromValueSource
 //endregion
 
@@ -70,6 +72,7 @@ class VersionCatalogModuleComponentTest {
 
     private val jarChecks = setOf(
         VERIFY_JAVA_FLOOR,
+        VERIFY_KOTLIN_FLOOR,
         VERIFY_NO_LOGGING_BACKEND,
         VERIFY_UMBRELLA_SOURCES_JAR,
         VERIFY_UMBRELLA_JAVADOC_JAR,
@@ -191,9 +194,12 @@ class VersionCatalogModuleComponentTest {
     @JUnitTest
     fun `with Kotlin the checks of the jar are out of check, skipped for want of a jar, and build no input`() {
         // Each check's own setting is on, so the kind alone switches it off.
-        val umbrella: Project.() -> Unit = { checksSettings().umbrellaJars { it.modules.add("core") } }
+        val switchedOn: Project.() -> Unit = {
+            checksSettings().umbrellaJars { it.modules.add("core") }
+            spartanBuild.kotlinFloor.set("2.3.0")
+        }
 
-        forEachPluginSet(umbrella) { project, plugins ->
+        forEachPluginSet(switchedOn) { project, plugins ->
             project.evaluated()
 
             val present = jarChecks.filter { it in project.tasks.names }.toSet()

@@ -23,11 +23,13 @@ private const val MULTI_RELEASE_PREFIX = "META-INF/versions/"
 private val RELEASE_FOLDER = Regex("[1-9][0-9]*")
 
 /**
- * What one scan of the Java-floor check looked at and what it found. Immutable: [plus] returns a new scan.
+ * What one scan of the Java-floor or the Kotlin-floor check looked at and what it found. Immutable: [plus] returns a
+ * new scan.
  *
  * @property classes how many things the scan examined: the class files of [JavaFloorScan.classFiles], the library
- *   variants of [JavaFloorScan.moduleMetadata].
- * @property violations one line for each thing that breaks the floor; empty when everything holds to it.
+ *   variants of [JavaFloorScan.moduleMetadata], the Kotlin classes of [KotlinFloorScan.classes].
+ * @property violations one line for each thing that breaks the floor, Java's or Kotlin's; empty when everything holds
+ *   to it.
  */
 internal data class FloorScan(val classes: Int, val violations: List<String>) {
     /**

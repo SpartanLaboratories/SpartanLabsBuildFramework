@@ -57,6 +57,12 @@ internal object CheckSamples {
         |""".trimMargin()
     //endregion
 
+    //region Kotlin floor
+    /** The Kotlin floor of 2.4.0, one line below the Kotlin plugin the framework carries. */
+    //language=kotlin
+    const val KOTLIN_FLOOR: String = """spartanBuild { kotlinFloor = "2.4.0" }""" + "\n"
+    //endregion
+
     //region logging backend
     /** The logging check off. */
     //language=kotlin

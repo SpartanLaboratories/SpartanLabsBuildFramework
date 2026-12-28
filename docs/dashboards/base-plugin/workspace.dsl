@@ -1,5 +1,5 @@
 // base-plugin — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-78-plugin-and-catalog-modules c73a36b (2026-12-27). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-68-kotlin-consumer-floor 5270ce3 (2026-12-28). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -9,14 +9,15 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
             base = container "Base plugin" "The conventions of a library that do not depend on its Kotlin target, and the settings every plugin of the framework reads." "Gradle plugin · framework line" {
                 // ---- the settings ----
-                ext = component "SpartanBuildExtension" "The extension spartanBuild: the Java floor and toolchain, the Kotlin versions, the opt-in marker, and the blocks testSets and staticAnalysis." "abstract class · Gradle extension" "Public"
+                ext = component "SpartanBuildExtension" "The extension spartanBuild: the Java floor and toolchain, the Kotlin release a library promises, the Kotlin versions it compiles at, the opt-in marker, and the blocks testSets and staticAnalysis." "abstract class · Gradle extension" "Public"
                 sets = component "TestSetsSettings" "The block testSets: the package above every test set's, and the package between a set's and the library's own." "abstract class" "Public"
                 analysis = component "StaticAnalysisSettings" "The block staticAnalysis: the library's own detekt configuration file." "abstract class" "Public"
                 marker = component "SpartanBuildDsl" "The DSL marker of the settings blocks: a nested block cannot name a setting of an outer one by accident." "annotation" "Public"
                 // ---- the target seam ----
                 seam = component "Target seam" "registerTestSetTasks and addTestDependencies: what a plugin that brings a Kotlin target calls for the seven set tasks and the test dependencies." "extension functions · experimental" "Public"
                 framework = component "SpartanBuildFramework" "The framework version of this build-base, which the other plugins compare with their own." "object · experimental" "Public"
-                optin = component "ExperimentalSpartanBuildApi" "The opt-in marker of the seam: a call without it does not compile." "annotation" "Public"
+                kotlinFloor = component "kotlinFloorRelease" "The Kotlin release the setting kotlinFloor names, or a failure that names the setting." "function · experimental" "Public"
+                optin = component "ExperimentalSpartanBuildApi" "The opt-in marker of what the other plugins call: a use without it does not compile." "annotation" "Public"
                 testset = component "TestSet" "The seven named test sets, their task names and the package pattern each selects." "internal enum" "Internal"
                 // ---- what the plugin does ----
                 plugin = component "BuildBasePlugin" "The plugin's entry: creates the extension, sets the defaults, and reacts to the Java and Kotlin plugins." "internal class · Plugin of Project" "Internal"
@@ -38,6 +39,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.pub -> repo.base.plugin "Applies"
         repo.pub -> repo.base.ext "Adds four blocks to"
         repo.pub -> repo.base.framework "Compares its version with"
+        repo.jvm -> repo.base.kotlinFloor "Reads the floor with"
+        repo.pub -> repo.base.kotlinFloor "Reads the floor its checks hold a module to with"
         repo.rb -> repo.base "Configures"
         repo.base.plugin -> repo.base.ext "Creates, with its defaults"
         repo.base.plugin -> repo.base.detekt "Applies, once a Kotlin plugin is there"
@@ -51,6 +54,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.base.seam -> repo.base.sets "Reads the packages of"
         repo.base.seam -> repo.base.optin "Is marked with"
         repo.base.framework -> repo.base.optin "Is marked with"
+        repo.base.kotlinFloor -> repo.base.optin "Is marked with"
+        repo.base.plugin -> repo.base.kotlinFloor "Takes the language version's default from the floor with"
         repo.base -> repo.cat "Takes its generated version constants from the catalog file"
         repo.base -> repo.th "Tests use"
     }

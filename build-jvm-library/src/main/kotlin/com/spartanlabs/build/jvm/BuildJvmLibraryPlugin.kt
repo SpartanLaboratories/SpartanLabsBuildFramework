@@ -6,6 +6,7 @@ import com.spartanlabs.build.ExperimentalSpartanBuildApi
 import com.spartanlabs.build.SpartanBuildExtension
 import com.spartanlabs.build.SpartanBuildFramework
 import com.spartanlabs.build.addTestDependencies
+import com.spartanlabs.build.kotlinFloorRelease
 import com.spartanlabs.build.registerTestSetTasks
 //endregion
 
@@ -35,10 +36,14 @@ import java.util.concurrent.Callable
  * validator, hands the settings of `spartanBuild` to the compilers and the validator, turns explicit API mode on where
  * the build has chosen no mode, and gives the `test` source set the named test sets and the test dependencies.
  *
+ * While `spartanBuild.kotlinFloor` is set, it is the default of the Kotlin language version and of the `kotlin-stdlib`
+ * the library publishes. A value that is no Kotlin release fails every Kotlin compilation.
+ *
  * It reads no setting of `spartanBuild` while it is applied. What a script sets itself wins, also when it is set before
- * this plugin is applied: the explicit API mode, and in Kotlin's own block or on a compile task the Kotlin versions and
- * the `jvmTarget`. A `jvmTarget` on a Kotlin compile task needs the same `release` on the Java compile task of its
- * source set: the Kotlin plugin fails a build where the two differ.
+ * this plugin is applied: the explicit API mode, in Kotlin's own block or on a compile task the Kotlin versions and the
+ * `jvmTarget`, and the standard library, as a dependency or as Kotlin's `coreLibrariesVersion`. A `jvmTarget` on a
+ * Kotlin compile task needs the same `release` on the Java compile task of its source set: the Kotlin plugin fails a
+ * build where the two differ.
  *
  * Beside a `build-base` of another framework version it fails when it is applied, with an `InvalidUserDataException`
  * that names both versions.
@@ -52,7 +57,7 @@ import java.util.concurrent.Callable
  * @param features Gradle's build features; the plugin reads whether isolated projects are on when applying the
  *   validator has failed.
  */
-// For the version of build-base, and for the base plugin's target seam that addTestSets calls.
+// For the version of build-base, for the base plugin's target seam that addTestSets calls, and for the floor's release.
 @OptIn(ExperimentalSpartanBuildApi::class)
 internal class BuildJvmLibraryPlugin @Inject constructor(private val features: BuildFeatures) : Plugin<Project> {
     override fun apply(target: Project) {
@@ -63,6 +68,10 @@ internal class BuildJvmLibraryPlugin @Inject constructor(private val features: B
         target.applyValidator()
         val settings = target.extensions.getByType(SpartanBuildExtension::class.java)
         target.configureCompilers(settings)
+        target.followKotlinFloor(
+            target.extensions.getByType(KotlinJvmProjectExtension::class.java),
+            settings.kotlinFloor,
+        )
         target.excludeMarkedApi(settings)
         target.addTestSets()
         target.logger.info("spartanBuild: JVM library plugin {} applied in {}", BuildVersions.FRAMEWORK, target.path)
@@ -83,6 +92,7 @@ internal class BuildJvmLibraryPlugin @Inject constructor(private val features: B
         // Absent until a library sets it. While it is absent, the compiler takes the language version it compiles at,
         // which may be one the script sets in Kotlin's own block.
         val api = settings.kotlinApiVersion.map { kotlinVersion("kotlinApiVersion", it).getOrThrow() }
+        val kotlinRelease = settings.kotlinFloor.map { kotlinFloorRelease(it).getOrThrow().toString() }
         val kotlin = extensions.getByType(KotlinJvmProjectExtension::class.java)
         // Conventions, and explicit API mode only where no mode is chosen: a build may have set its own values already,
         // for example in reaction to the Kotlin plugin, which is applied just above.
@@ -97,6 +107,8 @@ internal class BuildJvmLibraryPlugin @Inject constructor(private val features: B
         tasks.withType(KotlinJvmCompile::class.java).configureEach { task ->
             val options = task.compilerOptions
             options.freeCompilerArgs.add(options.jvmTarget.map { "-Xjdk-release=${it.target}" })
+            // Also fails the compilation on an invalid floor where the script states the language version itself.
+            task.inputs.property("spartanBuild.kotlinFloor", kotlinRelease).optional(true)
         }
         // The task's option and not `java { targetCompatibility }`, which takes no provider. Gradle publishes it as the
         // library's org.gradle.jvm.version, also when the library has no Java source. It follows the jvmTarget of

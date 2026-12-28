@@ -78,7 +78,7 @@
             "t": "Base plugin",
             "s": "built · framework line · released",
             "d": {
-              "role": "build-base, the plugin io.github.spartanlaboratories.build.base: registers the settings spartanBuild (Java floor and toolchain, the Kotlin language and API versions, the library's opt-in marker, the test sets' packages and the static analysis' file), makes the toolchain setting the default of Gradle's own, and brings detekt with the framework's configuration to a module that applies the Kotlin JVM or Multiplatform plugin, each JVM compilation's analysis on check. The target seam, registerTestSetTasks and addTestDependencies, behind @ExperimentalSpartanBuildApi, gives the plugin that brings a Kotlin target the seven named test sets and the test dependencies. Its version constants are generated from the catalog file, and its DSL marker, SpartanBuildDsl, targets types as well as classes, so a plugin built on it can mark a type of Gradle's own, as the publishing plugin's pom.customize marks the POM, and keep the settings' blocks out of it. Configured by build-logic's plugin-module, test-sets, nested-build-tests and publication conventions; built, and last released at 1.0.1 on 2026-12-27.",
+              "role": "build-base, the plugin io.github.spartanlaboratories.build.base: registers the settings spartanBuild (Java floor and toolchain, the Kotlin floor, which gives the Kotlin language version its default, the Kotlin language and API versions, the library's opt-in marker, the test sets' packages and the static analysis' file), makes the toolchain setting the default of Gradle's own, and brings detekt with the framework's configuration to a module that applies the Kotlin JVM or Multiplatform plugin, each JVM compilation's analysis on check. The target seam, registerTestSetTasks and addTestDependencies, behind @ExperimentalSpartanBuildApi, gives the plugin that brings a Kotlin target the seven named test sets and the test dependencies, and kotlinFloorRelease, behind the same marker, reads the Kotlin floor for them. Its version constants are generated from the catalog file, and its DSL marker, SpartanBuildDsl, targets types as well as classes, so a plugin built on it can mark a type of Gradle's own, as the publishing plugin's pom.customize marks the POM, and keep the settings' blocks out of it. Configured by build-logic's plugin-module, test-sets, nested-build-tests and publication conventions; built, and last released at 1.0.1 on 2026-12-27.",
               "issues": "Built; the architecture, §6.3."
             }
           },
@@ -92,7 +92,7 @@
             "t": "JVM library plugin",
             "s": "built · framework line · released",
             "d": {
-              "role": "build-jvm-library, the plugin io.github.spartanlaboratories.build.jvm-library: checks first that the build-base beside it is of its own framework version, then applies the base plugin, java-library, the Kotlin JVM plugin and the binary-compatibility validator. When the validator fails because Gradle's isolated projects are on and the project has projects below it, it says so and names both ways out. It hands spartanBuild to them as conventions: javaFloor to Kotlin's jvmTarget, which each Kotlin compile task's -Xjdk-release and each Java compile task's release follow; the Kotlin language version, and the API version only when one is set; the library's opt-in marker to the validator's task, beside the validator's own. Explicit API mode is on unless the build chose a mode before it. It calls the base plugin's target seam once, with the test source set. Its classes are internal, so its API dump is empty. It publishes build-base in compile scope, so a convention plugin of a library's own compiles spartanBuild { } with this plugin's marker alone. Configured by build-logic's plugin-module, test-sets, nested-build-tests and publication conventions; built, and last released at 1.0.1 on 2026-12-27.",
+              "role": "build-jvm-library, the plugin io.github.spartanlaboratories.build.jvm-library: checks first that the build-base beside it is of its own framework version, then applies the base plugin, java-library, the Kotlin JVM plugin and the binary-compatibility validator. When the validator fails because Gradle's isolated projects are on and the project has projects below it, it says so and names both ways out. It hands spartanBuild to them as conventions: javaFloor to Kotlin's jvmTarget, which each Kotlin compile task's -Xjdk-release and each Java compile task's release follow; the Kotlin language version, which follows kotlinFloor while the script sets none, and the API version only when one is set; the library's opt-in marker to the validator's task, beside the validator's own. Where kotlinFloor is set, that release is also the default version of the kotlin-stdlib the library publishes. Explicit API mode is on unless the build chose a mode before it. It calls the base plugin's target seam once, with the test source set. Its classes are internal, so its API dump is empty. It publishes build-base in compile scope, so a convention plugin of a library's own compiles spartanBuild { } with this plugin's marker alone. Configured by build-logic's plugin-module, test-sets, nested-build-tests and publication conventions; built, and last released at 1.0.1 on 2026-12-27.",
               "issues": "Built; the architecture, §6.4."
             }
           },
@@ -120,7 +120,7 @@
             "t": "Published-output checks",
             "s": "built · framework line · released",
             "d": {
-              "role": "Fails a build whose published output breaks an organization rule, in build-publishing: scans with no Gradle type, and a task around each. verifyJavaFloor holds the jar's classes, the module metadata's org.gradle.jvm.version and the runtime classpath to spartanBuild.javaFloor, and leaves out only the classes in a META-INF/versions/ folder of a release above it; verifyNoLoggingBackend finds an slf4j provider or binder, or one of 16 barred modules and those a library adds, on the runtime classpath; verifyReleasableMetadata checks the module metadata's version, its snapshot dependencies at a release, the strict pins and the release tag, and in a version catalog that no entry asks for a snapshot at a release, unless a setting allows it; verifyUmbrellaSourcesJar and verifyUmbrellaJavadocJar check that each module an umbrella lists has a folder and that its jars hold the modules' sources and pages. The publishing plugin registers the release-metadata check in every module it publishes and the four checks of the jar once the Kotlin JVM plugin is applied; in a version catalog, which has no jar, those four are off. In a module with a jar check runs the floor and release-metadata checks always, the logging check while it is enabled and the umbrella checks while a module is named, and every publication waits on the release-metadata check. A passing check writes one line under build/reports/; its result can come from the build cache. Built, and last released at 1.0.1 on 2026-12-27.",
+              "role": "Fails a build whose published output breaks an organization rule, in build-publishing: scans with no Gradle type, and a task around each. verifyJavaFloor holds the jar's classes, the module metadata's org.gradle.jvm.version and the runtime classpath to spartanBuild.javaFloor, and leaves out only the classes in a META-INF/versions/ folder of a release above it; verifyKotlinFloor, while a Kotlin floor is set, holds the metadata of the module's Kotlin classes and of those a consumer compiles against, and each kotlin-stdlib a consumer gets or the module metadata names, to the floor's major and minor number; verifyNoLoggingBackend finds an slf4j provider or binder, or one of 16 barred modules and those a library adds, on the runtime classpath; verifyReleasableMetadata checks the module metadata's version, its snapshot dependencies at a release, the strict pins and the release tag, and in a version catalog that no entry asks for a snapshot at a release, unless a setting allows it; verifyUmbrellaSourcesJar and verifyUmbrellaJavadocJar check that each module an umbrella lists has a folder and that its jars hold the modules' sources and pages. The publishing plugin registers the release-metadata check in every module it publishes and the five checks of the jar once the Kotlin JVM plugin is applied; in a version catalog, which has no jar, those five are off. In a module with a jar check runs the Java-floor and release-metadata checks always, the Kotlin-floor check while a floor is set, the logging check while it is enabled and the umbrella checks while a module is named, and every publication waits on the release-metadata check. A passing check writes one line under build/reports/; its result can come from the build cache. Built, and last released at 1.0.1 on 2026-12-27.",
               "issues": "Built; the architecture, §6.6."
             }
           },
@@ -162,7 +162,7 @@
             "t": "Acceptance tests",
             "s": "built · unpublished",
             "d": {
-              "role": "Proves the framework as a library, a Gradle plugin and a version catalog of the organization use it, from published files alone. Its nested-build sets first publish the three plugin modules and the catalog to their test repositories. Sample libraries then import the catalog and apply the plugins by alias from those files, with Maven Central for the rest: every convention with the library's own settings, a signed release a consumer resolves, thirteen root scripts, a convention plugin of the library's own on either plugin's marker alone, two framework versions in one build, the configuration cache and isolated projects. Three classes publish the plugin module's two forms and a catalog: a Gradle plugin and a version catalog, unsigned and signed, each used by a consumer's build, and a module with kotlin-dsl, refused where its plugin is a precompiled script. One class builds the Kotlin the README shows: the library it describes, that library's other form, and each other block as a module's script. Three classes read the published files themselves. Unpublished; built by the framework's latest release through its JVM library plugin, with build-logic's nested-build-tests convention.",
+              "role": "Proves the framework as a library, a Gradle plugin and a version catalog of the organization use it, from published files alone. Its nested-build sets first publish the three plugin modules and the catalog to their test repositories. Sample libraries then import the catalog and apply the plugins by alias from those files, with Maven Central for the rest: every convention with the library's own settings, a signed release a consumer resolves, thirteen root scripts, a convention plugin of the library's own on either plugin's marker alone, two framework versions in one build, a library that promises Kotlin 2.2.0 read by a consumer on it, the configuration cache and isolated projects. Three classes publish the plugin module's two forms and a catalog: a Gradle plugin and a version catalog, unsigned and signed, each used by a consumer's build, and a module with kotlin-dsl, refused where its plugin is a precompiled script. One class builds the Kotlin the README shows: the library it describes, that library's other form, and each other block as a module's script. Three classes read the published files themselves. Unpublished; built by the framework's latest release through its JVM library plugin, with build-logic's nested-build-tests convention.",
               "issues": "Built; the architecture, §6.9."
             }
           },
@@ -440,7 +440,7 @@
             "from": "publishing-plugin",
             "to": "published-output-checks",
             "label": "register",
-            "n": "The publishing plugin registers the release-metadata check as it is applied and the four checks of the jar once the Kotlin JVM plugin is, and joins them to check by the settings of its block checks (§6.6)."
+            "n": "The publishing plugin registers the release-metadata check as it is applied and the five checks of the jar once the Kotlin JVM plugin is, and joins them to check by the settings of its block checks (§6.6)."
           },
           {
             "id": "release-metadata-before",
@@ -674,7 +674,7 @@
               "part": "sys:base-plugin",
               "cells": [
                 {"text": "Base plugin", "head": true},
-                "A wrong setting fails the build: a test package setting that is no package name fails the creation of a set's task (a GradleException whose cause is an InvalidUserDataException naming the setting), and javaToolchain or a package setting set after it was read fails. A second registerTestSetTasks fails on a task name already taken, and one on a project without the base plugin throws UnknownDomainObjectException. Nothing is retried. {gap|Known gaps: a root script that applies the base plugin without a Kotlin plugin fails with detekt's message, which does not name the cause; a detekt that renames its tasks takes the analysis off check without a word; a well-formed package root no test is in selects nothing, and the empty set passes.}"
+                "A wrong setting fails the build: a test package setting that is no package name fails the creation of a set's task (a GradleException whose cause is an InvalidUserDataException naming the setting), and javaToolchain, kotlinFloor or a package setting set after it was read fails. A kotlinFloor that is no Kotlin release in full fails whatever reads the language version while that is unset, with an InvalidUserDataException. A second registerTestSetTasks fails on a task name already taken, and one on a project without the base plugin throws UnknownDomainObjectException. Nothing is retried. {gap|Known gaps: a root script that applies the base plugin without a Kotlin plugin fails with detekt's message, which does not name the cause; a detekt that renames its tasks takes the analysis off check without a word; a well-formed package root no test is in selects nothing, and the empty set passes.}"
               ]
             },
             {
@@ -683,7 +683,7 @@
               "part": "sys:jvm-library-plugin",
               "cells": [
                 {"text": "JVM library plugin", "head": true},
-                "A wrong setting fails a build that needs its value with an InvalidUserDataException naming the setting: a javaFloor below 11 or above the newest release the Kotlin plugin knows, a Kotlin version it does not know, an experimentalMarker without its package. Beside a build-base of another framework version it fails as it is applied, with a message naming both versions. With isolated projects it fails as it is applied in a project that has projects below it, with a GradleScriptException naming the project, the reason and both ways out. Nothing is retried. {gap|Known gaps: that limit under isolated projects, which is the validator's, stays; library projects below one another fail with the validator's message; a floor above 22 needs a line of the library's own or apiBuild fails; a qualified marker no annotation has leaves nothing out without a word; a release set on one compile task of a source set fails with the Kotlin plugin's message; freeCompilerArgs.set on a Kotlin compile task drops the limit on the Java API.}"
+                "A wrong setting fails a build that needs its value with an InvalidUserDataException naming the setting: a javaFloor below 11 or above the newest release the Kotlin plugin knows, a Kotlin version it does not know, a kotlinFloor that is no Kotlin release in full, an experimentalMarker without its package. Beside a build-base of another framework version it fails as it is applied, with a message naming both versions. With isolated projects it fails as it is applied in a project that has projects below it, with a GradleScriptException naming the project, the reason and both ways out. Nothing is retried. {gap|Known gaps: that limit under isolated projects, which is the validator's, stays; library projects below one another fail with the validator's message; a Java floor above 22 needs a line of the library's own or apiBuild fails; a qualified marker no annotation has leaves nothing out without a word; a release set on one compile task of a source set fails with the Kotlin plugin's message; freeCompilerArgs.set on a Kotlin compile task drops the limit on the Java API; a kotlin-stdlib version stated as Kotlin's coreLibrariesVersion at the carried plugin's own version counts as none stated, so the library publishes the Kotlin floor's.}"
               ]
             },
             {
@@ -701,7 +701,7 @@
               "part": "sys:published-output-checks",
               "cells": [
                 {"text": "Published-output checks", "head": true},
-                "A finding fails the check with a VerificationException that lists the findings, twenty at most and how many more; a file it cannot read fails it with a GradleException naming the task and the file, and so does a line of a version catalog in a form the check does not know, whose failure names the setting that turns the rule off. verifyJavaFloor fails on an unset floor or one below 11, and an umbrella check on a module with no such jar, with an InvalidUserDataException. A check deletes its report before it scans anything and writes one line to build/reports/<check>/<task>.txt when it passes, so a check with findings leaves none. Nothing is retried. {gap|Known gaps: the logging-backend check keys a module's coordinates by its file name, so two artifacts of one file name from different groups can hide a barred module by its coordinates (the scan of each file for slf4j's provider files still applies); no test uploads to Maven Central with the check before it; for a module listed by a name such as ./core, a change in its sources alone does not run the umbrella checks again, so the last passing result stands; a class in a META-INF/versions/N/ folder above the floor, built for a release newer than N, is not found; a run that refuses the floor fails before it deletes the report, so the line of an earlier pass stands; where the setting of the logging-backend or the umbrella checks comes from an environment variable, a system property or a value source, check leaves them out; a catalog whose script chooses a library's jars gets no check of them.}"
+                "A finding fails the check with a VerificationException that lists the findings, twenty at most and how many more; a file it cannot read fails it with a GradleException naming the task and the file, and so does a line of a version catalog in a form the check does not know, whose failure names the setting that turns the rule off. verifyJavaFloor fails on an unset floor or one below 11, verifyKotlinFloor on a floor that is no Kotlin release in full, and an umbrella check on a module with no such jar, with an InvalidUserDataException. verifyKotlinFloor resolves what a consumer compiles against, so a dependency that cannot be resolved fails the build in Gradle's own words. A check deletes its report before it scans anything and writes one line to build/reports/<check>/<task>.txt when it passes, so a check with findings leaves none. Nothing is retried. {gap|Known gaps: the logging-backend check keys a module's coordinates by its file name, so two artifacts of one file name from different groups can hide a barred module by its coordinates (the scan of each file for slf4j's provider files still applies); no test uploads to Maven Central with the check before it; for a module listed by a name such as ./core, a change in its sources alone does not run the umbrella checks again, so the last passing result stands; a class in a META-INF/versions/N/ folder above the floor, built for a release newer than N, is not found; a run that refuses the Java floor fails before it deletes the report, so the line of an earlier pass stands; where the setting of the logging-backend or the umbrella checks comes from an environment variable, a system property or a value source, check leaves them out; the Kotlin-floor check does not find what a force or a rule on every configuration hides, an api library that versionMapping raises, the classes of a further variant, an inline function that calls a newer standard library, or a class without a stable ABI; a catalog whose script chooses a library's jars gets no check of them.}"
               ]
             },
             {
@@ -786,7 +786,7 @@
               "part": "sys:base-plugin",
               "cells": [
                 {"text": "Base plugin", "head": true},
-                "The settings spartanBuild, for a library's script: three abstract classes with an internal constructor, created by Gradle, not for subclassing; no tier is marked on them. A library's own detekt file (config/detekt/detekt.yml, or staticAnalysis.configFile) is layered over the framework's. The target seam, registerTestSetTasks and addTestDependencies, and SpartanBuildFramework.version are for the plugins built on the base plugin, behind @ExperimentalSpartanBuildApi, an opt-in at error level: Experimental, and left out of the API dump."
+                "The settings spartanBuild, for a library's script: three abstract classes with an internal constructor, created by Gradle, not for subclassing; no tier is marked on them. A library's own detekt file (config/detekt/detekt.yml, or staticAnalysis.configFile) is layered over the framework's. The target seam, registerTestSetTasks and addTestDependencies, kotlinFloorRelease, which reads the Kotlin floor, and SpartanBuildFramework.version are for the plugins built on the base plugin, behind @ExperimentalSpartanBuildApi, an opt-in at error level: Experimental, and left out of the API dump."
               ]
             },
             {
@@ -795,7 +795,7 @@
               "part": "sys:jvm-library-plugin",
               "cells": [
                 {"text": "JVM library plugin", "head": true},
-                "None in code: its classes are internal and its API dump is empty. A library steers it through spartanBuild, in a module's script or in a convention plugin of its own build logic; what a script sets in Kotlin's own block or on a compile task (the Kotlin versions, jvmTarget, a Java release) wins over the settings, explicit API mode stays as a build chose it before the plugin and can be turned off after, and markers set in apiValidation \\{ nonPublicMarkers \\} are kept beside the library's. No tier is marked."
+                "None in code: its classes are internal and its API dump is empty. A library steers it through spartanBuild, in a module's script or in a convention plugin of its own build logic; what a script sets in Kotlin's own block or on a compile task (the Kotlin versions, jvmTarget, a Java release) wins over the settings, a kotlin-stdlib version the script states wins over the Kotlin floor, explicit API mode stays as a build chose it before the plugin and can be turned off after, and markers set in apiValidation \\{ nonPublicMarkers \\} are kept beside the library's. No tier is marked."
               ]
             },
             {
@@ -813,7 +813,7 @@
               "part": "sys:published-output-checks",
               "cells": [
                 {"text": "Published-output checks", "head": true},
-                "The block checks of spartanBuild, for a library's script: loggingBackend (enabled, additionalBarredModules), releaseMetadata (strictPins, and failOnCatalogSnapshots for a version catalog) and umbrellaJars (modules), each with its Action method; four abstract classes with an internal constructor, created by Gradle, not for subclassing, all in build-publishing's API dump. A release passes its tag in the Gradle property spartanBuild.releaseTag. The five tasks, the scans and the two interfaces that give the checks their inputs, PublishedMetadata and PublishedOutputs, are internal. No tier is marked."
+                "The block checks of spartanBuild, for a library's script: loggingBackend (enabled, additionalBarredModules), releaseMetadata (strictPins, and failOnCatalogSnapshots for a version catalog) and umbrellaJars (modules), each with its Action method; four abstract classes with an internal constructor, created by Gradle, not for subclassing, all in build-publishing's API dump. A release passes its tag in the Gradle property spartanBuild.releaseTag. The six tasks, the scans and the two interfaces that give the checks their inputs, PublishedMetadata and PublishedOutputs, are internal. No tier is marked."
               ]
             },
             {
@@ -868,7 +868,7 @@
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "194 classes · 1245 tests",
+      "sub": "221 classes · 1547 tests",
       "body": [
         {
           "id": "table",
@@ -881,7 +881,7 @@
               "part": "sys:repository-build",
               "cells": [
                 {"text": "Repository build", "head": true},
-                "build-logic: gating 11 classes, 92 tests · component 13, 115 · deterministic 6, 29 under check; integration 2, 7 · nonfunctional 2, 12 on their own tasks, which the root's tasks of those names run; three integration tests each start one offline nested build. The workflow folder, the Dependabot file, the init script of CI's mirror, website/ and markers-core-commoncheck's script are inputs of gatingTest and test. One gating class, ReleaseDocumentsGatingTest, holds the README's coordinates and the two changelogs to the versions in gradle.properties. Report: build-logic/build/reports/tests/test/index.html, from `./gradlew :build-logic:test`. Its conventions' nested-build tests are the test harness's. {gap|Known gap: no test compares the organization's entries in a plugin marker's POM.}"
+                "build-logic: gating 11 classes, 92 tests · component 13, 115 · deterministic 6, 38 under check; integration 2, 7 · nonfunctional 2, 12 on their own tasks, which the root's tasks of those names run; three integration tests each start one offline nested build. The workflow folder, the Dependabot file, the init script of CI's mirror, website/ and markers-core-commoncheck's script are inputs of gatingTest and test. One gating class, ReleaseDocumentsGatingTest, holds the README's coordinates and the two changelogs to the versions in gradle.properties. Report: build-logic/build/reports/tests/test/index.html, from `./gradlew :build-logic:test`. Its conventions' nested-build tests are the test harness's. {gap|Known gap: no test compares the organization's entries in a plugin marker's POM.}"
               ]
             },
             {
@@ -899,7 +899,7 @@
               "part": "sys:base-plugin",
               "cells": [
                 {"text": "Base plugin", "head": true},
-                "build-base: gating 5 classes, 9 tests · component 6, 36 · deterministic 1, 11 under check; integration 7, 21 on its own task, which starts nested builds through the test harness and is not on check, the seeded detekt violation among them. Reports: build-base/build/reports/tests/<task>/index.html."
+                "build-base: gating 6 classes, 11 tests · component 6, 40 · deterministic 2, 36 under check; integration 7, 21 on its own task, which starts nested builds through the test harness and is not on check, the seeded detekt violation among them. Reports: build-base/build/reports/tests/<task>/index.html."
               ]
             },
             {
@@ -908,7 +908,7 @@
               "part": "sys:jvm-library-plugin",
               "cells": [
                 {"text": "JVM library plugin", "head": true},
-                "build-jvm-library: gating 4 classes, 7 tests · component 5, 31 · deterministic 3, 40 under check; integration 5, 24 on its own task, which starts nested builds through the test harness and is not on check. Reports: build-jvm-library/build/reports/tests/<task>/index.html."
+                "build-jvm-library: gating 5 classes, 8 tests · component 6, 40 · deterministic 3, 40 under check; integration 5, 27 on its own task, which starts nested builds through the test harness and is not on check. Reports: build-jvm-library/build/reports/tests/<task>/index.html."
               ]
             },
             {
@@ -917,7 +917,7 @@
               "part": "sys:publishing-plugin",
               "cells": [
                 {"text": "Publishing plugin", "head": true},
-                "build-publishing: gating 8 classes, 22 tests · component 8, 99 · deterministic 6, 61 under check; integration 11, 46 on its own task, which starts nested builds through the test harness and is not on check; the tests that check which tasks a build creates read the files the sample libraries' scripts write when Gradle creates the tasks they watch, not a printed line. Reports: build-publishing/build/reports/tests/<task>/index.html. Two acceptance tests run the plugin in a build that has no Kotlin Gradle plugin, one of them in a version catalog."
+                "build-publishing: gating 8 classes, 22 tests · component 8, 100 · deterministic 6, 61 under check; integration 11, 47 on its own task, which starts nested builds through the test harness and is not on check; the tests that check which tasks a build creates read the files the sample libraries' scripts write when Gradle creates the tasks they watch, not a printed line. Reports: build-publishing/build/reports/tests/<task>/index.html. Two acceptance tests run the plugin in a build that has no Kotlin Gradle plugin, one of them in a version catalog."
               ]
             },
             {
@@ -926,7 +926,7 @@
               "part": "sys:published-output-checks",
               "cells": [
                 {"text": "Published-output checks", "head": true},
-                "In build-publishing's sets: gating 2 classes, 3 tests · component 12, 74 · deterministic 6, 68 under check; integration 8, 35 on the module's own task, which starts nested builds through the test harness and is not on check. Reports: build-publishing/build/reports/tests/<task>/index.html."
+                "In build-publishing's sets: gating 3 classes, 4 tests · component 14, 100 · deterministic 9, 120 under check; integration 9, 54 on the module's own task, which starts nested builds through the test harness and is not on check. Reports: build-publishing/build/reports/tests/<task>/index.html."
               ]
             },
             {
@@ -953,7 +953,7 @@
               "part": "sys:acceptance-tests",
               "cells": [
                 {"text": "Acceptance tests", "head": true},
-                "acceptance-tests: gating 3 classes, 11 tests under check; e2e 14, 85 · nonfunctional 1, 3 on their own tasks, which publish the four modules of the framework line to their test repositories first, and are not on check. They start 47 nested builds through the test harness, each framework plugin and the catalog taken from those files; the three classes that read the published files start none. One class builds every Kotlin block of the README, the library its account describes among them. Reports: acceptance-tests/build/reports/tests/<task>/index.html. {gap|No test holds the README's prose, tables and shell commands.}"
+                "acceptance-tests: gating 3 classes, 11 tests under check; e2e 15, 94 · nonfunctional 1, 4 on their own tasks, which publish the four modules of the framework line to their test repositories first, and are not on check. They start 50 nested builds through the test harness, each framework plugin and the catalog taken from those files; the three classes that read the published files start none. One class builds every Kotlin block of the README, the library its account describes among them. Reports: acceptance-tests/build/reports/tests/<task>/index.html. {gap|No test holds the README's prose, tables and shell commands.}"
               ]
             },
             {
@@ -962,7 +962,7 @@
               "part": "sys:continuous-integration",
               "cells": [
                 {"text": "Continuous integration", "head": true},
-                "no tests of its own: build-logic's gating WorkflowsGatingTest (16 tests) checks ci.yml's job names, triggers, conditions, commands, JDK, the limit of a set's job, the job that sums up the sets, its permission, its concurrency and the pin of every action of every workflow, but the release workflow's call of the organization's shared one, and holds the step and the statements of the init script of the mirror of Maven Central; its integration MavenCentralMirrorIntegrationTest (3 tests) applies the script in offline nested builds and reads the order of the repositories. markers-core's gating MarkersConsumersGatingTest (1 test) holds the markers' sample to the mirror. {gap|No test compares the job names with the ruleset.}"
+                "no tests of its own: build-logic's gating WorkflowsGatingTest (16 tests) checks ci.yml's job names, triggers, conditions, commands, JDK, the limit of a set's job, the job that sums up the sets, its permission, its concurrency and the pin of every action of every workflow, but the calls of the organization's two shared ones, and holds the step and the statements of the init script of the mirror of Maven Central; its integration MavenCentralMirrorIntegrationTest (3 tests) applies the script in offline nested builds and reads the order of the repositories. markers-core's gating MarkersConsumersGatingTest (1 test) holds the markers' sample to the mirror. {gap|No test compares the job names with the ruleset.}"
               ]
             },
             {
@@ -1011,7 +1011,7 @@
               "part": "sys:base-plugin",
               "cells": [
                 {"text": "Base plugin", "head": true},
-                "The framework line's 1.1.0, last released at 1.0.1 on 2026-12-27; the plugin id io.github.spartanlaboratories.build.base. Compiled for Java 17. Its ABI dump, build-base/api/build-base.api, holds the settings and the two annotations; apiCheck and validatePlugins run on check. Defaults: Java floor 11, toolchain 21, Kotlin language 2.5 and no Kotlin API version, so the compiler takes the language version it compiles at, test package root com.spartanlabs.testing. SpartanBuildFramework.version keeps its name and type until 2.0.0."
+                "The framework line's 1.1.0, last released at 1.0.1 on 2026-12-27; the plugin id io.github.spartanlaboratories.build.base. Compiled for Java 17. Its ABI dump, build-base/api/build-base.api, holds the settings and the two annotations; apiCheck and validatePlugins run on check. Defaults: Java floor 11, toolchain 21, no Kotlin floor, Kotlin language 2.5, or the floor's line once one is set, and no Kotlin API version, so the compiler takes the language version it compiles at, test package root com.spartanlabs.testing. SpartanBuildFramework.version keeps its name and type until 2.0.0."
               ]
             },
             {
@@ -1020,7 +1020,7 @@
               "part": "sys:jvm-library-plugin",
               "cells": [
                 {"text": "JVM library plugin", "head": true},
-                "The framework line's 1.1.0, last released at 1.0.1 on 2026-12-27; the plugin id io.github.spartanlaboratories.build.jvm-library. Compiled for Java 17. Its ABI dump, build-jvm-library/api/build-jvm-library.api, is empty; apiCheck and validatePlugins run on check. It runs only beside a build-base of its own framework version. A library compiles with explicit API mode, its Kotlin jvmTarget, -Xjdk-release and Java release from javaFloor and its Kotlin language version from spartanBuild; the API version is passed on only when kotlinApiVersion is set."
+                "The framework line's 1.1.0, last released at 1.0.1 on 2026-12-27; the plugin id io.github.spartanlaboratories.build.jvm-library. Compiled for Java 17. Its ABI dump, build-jvm-library/api/build-jvm-library.api, is empty; apiCheck and validatePlugins run on check. It runs only beside a build-base of its own framework version. A library compiles with explicit API mode, its Kotlin jvmTarget, -Xjdk-release and Java release from javaFloor and its Kotlin language version from spartanBuild; the API version is passed on only when kotlinApiVersion is set. With kotlinFloor set it compiles at that release's language version and publishes that release of kotlin-stdlib, unless its script states others; 1.0.1 has no such setting. {gap|Known gap: a Kotlin floor lasts while the carried Kotlin plugin still compiles for it; 2.5.0 has dropped 2.1 and deprecated 2.2.}"
               ]
             },
             {
@@ -1038,7 +1038,7 @@
               "part": "sys:published-output-checks",
               "cells": [
                 {"text": "Published-output checks", "head": true},
-                "Part of build-publishing at the framework line's 1.1.0, last released at 1.0.1 on 2026-12-27, with the plugin io.github.spartanlaboratories.build.publishing; its four settings types are in that module's ABI dump, which apiCheck checks. Defaults: the floor spartanBuild.javaFloor; the logging-backend check on, barring slf4j providers and binders and 16 modules; no strict pins; no snapshot in a released catalog; no umbrella module, so the umbrella checks are off. The release tag is accepted as the version, the version with a leading v, or the module metadata's component.module, a hyphen and the version. A check's result can come from Gradle's build cache."
+                "Part of build-publishing at the framework line's 1.1.0, last released at 1.0.1 on 2026-12-27, with the plugin io.github.spartanlaboratories.build.publishing; its four settings types are in that module's ABI dump, which apiCheck checks. Defaults: the Java floor spartanBuild.javaFloor; no Kotlin floor, so the Kotlin-floor check is skipped; the logging-backend check on, barring slf4j providers and binders and 16 modules; no strict pins; no snapshot in a released catalog; no umbrella module, so the umbrella checks are off. The release tag is accepted as the version, the version with a leading v, or the module metadata's component.module, a hyphen and the version. A check's result can come from Gradle's build cache."
               ]
             },
             {
@@ -1129,7 +1129,7 @@
               "part": "sys:jvm-library-plugin",
               "cells": [
                 {"text": "JVM library plugin", "head": true},
-                "Runs while Gradle configures a project, on the thread Gradle gives it, and starts none. It reads no setting of spartanBuild while it is applied: the settings reach the compilers and the validator's task as providers."
+                "Runs while Gradle configures a project, on the thread Gradle gives it, and starts none. It reads no setting of spartanBuild while it is applied: the settings reach the compilers and the validator's task as providers, and the Kotlin floor is also read once the module's script has run, for the standard library the library publishes."
               ]
             },
             {
@@ -1402,7 +1402,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 50 issues · 2026-12-27",
+      "sub": "2 items · 50 issues · 2026-12-28",
       "body": [
         {
           "id": "roadmap",
@@ -1582,7 +1582,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue · 38 issues, 11 of them in other repositories}",
               "chain": {
-                "landed": 6,
+                "landed": 8,
                 "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
@@ -1592,10 +1592,10 @@
                   {"name": "Umbrella check: a folder that does not exist", "state": "done"},
                   {"name": "Java-floor check: versioned classes", "state": "done"},
                   {"name": "The JVM library plugin under isolated projects", "state": "todo"},
-                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "current"},
+                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "done"},
                   {"name": "The framework's modules on a release", "state": "todo"},
-                  {"name": "KotlinBottools onto the framework", "state": "todo"},
-                  {"name": "The Kotlin a library promises its consumers", "state": "todo"},
+                  {"name": "KotlinBottools onto the framework", "state": "done"},
+                  {"name": "The Kotlin a library promises its consumers", "state": "current"},
                   {"name": "Test fixtures of a published module", "state": "todo"},
                   {"name": "WebTools: the JVM modules", "state": "todo"},
                   {"name": "MyGameTools onto the framework", "state": "todo"},
@@ -1730,7 +1730,7 @@
                         {"id": "published-output-checks", "text": "Published-output checks", "system": "published-output-checks"},
                         {"id": "acceptance-tests", "text": "Acceptance tests", "system": "acceptance-tests"},
                         {"id": "project-site", "text": "Project site", "system": "project-site"},
-                        {"id": "open", "text": "open"}
+                        {"id": "closed", "text": "closed"}
                       ]
                     },
                     {
@@ -1753,7 +1753,7 @@
                       "issue": 89,
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
-                      "badges": [{"id": "repository", "text": "SpartanLaboratories/KotlinBottools"}, {"id": "open", "text": "open"}]
+                      "badges": [{"id": "repository", "text": "SpartanLaboratories/KotlinBottools"}, {"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "spartanlabsbuildframework-68",
@@ -1761,7 +1761,14 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The Kotlin a library promises its consumers",
                       "board": true,
-                      "badges": [{"id": "base-plugin", "text": "Base plugin", "system": "base-plugin"}, {"id": "open", "text": "open"}]
+                      "badges": [
+                        {"id": "base-plugin", "text": "Base plugin", "system": "base-plugin"},
+                        {"id": "jvm-library-plugin", "text": "JVM library plugin", "system": "jvm-library-plugin"},
+                        {"id": "publishing-plugin", "text": "Publishing plugin", "system": "publishing-plugin"},
+                        {"id": "published-output-checks", "text": "Published-output checks", "system": "published-output-checks"},
+                        {"id": "acceptance-tests", "text": "Acceptance tests", "system": "acceptance-tests"},
+                        {"id": "open", "text": "open"}
+                      ]
                     },
                     {
                       "id": "spartanlabsbuildframework-69",
@@ -2000,7 +2007,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "9 open · 2026-12-27",
+      "sub": "11 open · 2026-12-28",
       "body": [
         {
           "id": "issues",
@@ -2081,6 +2088,22 @@
                 {"id": "published-output-checks", "text": "Published-output checks", "system": "published-output-checks"},
                 {"id": "open", "text": "open"}
               ]
+            },
+            {
+              "id": "spartanlabsbuildframework-95",
+              "issue": 95,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "`verifyNoLoggingBackend` passes a barred module when another module's jar has the same file name",
+              "board": true,
+              "badges": [{"id": "published-output-checks", "text": "Published-output checks", "system": "published-output-checks"}, {"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-96",
+              "issue": 96,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "Record what KotlinBottools' move answers in the roadmap's consequences",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
             }
           ]
         }
@@ -2201,6 +2224,10 @@
               "text": "[#78](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/78) [A Gradle plugin module and a version catalog in the publishing plugin](board:78) — the issue board that made the publishing plugin publish a Gradle plugin module and a version catalog beside a library, and gave the release-metadata check a rule for a catalog's entries; [as built](file:docs/plans/78-plugin-and-catalog-modules/final-implementation.md), [its consequences and known gaps](file:docs/plans/78-plugin-and-catalog-modules/consequences.md)"
             },
             {
+              "id": "68-kotlin-library-promises-its",
+              "text": "[#68](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/68) [The Kotlin a library promises its consumers](board:68) — the issue board that added the setting `kotlinFloor`, the check that holds a published library to it, and the defaults that follow it; [as built](file:docs/plans/68-kotlin-consumer-floor/final-implementation.md), [its consequences and known gaps](file:docs/plans/68-kotlin-consumer-floor/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -2237,6 +2264,7 @@
       "57": "at:docs/plans/1-jvm-build-framework/3-repository-build/57-own-release-guard",
       "63": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder",
       "65": "at:docs/plans/65-roadmap-after-1-0-0",
+      "68": "at:docs/plans/68-kotlin-consumer-floor",
       "73": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes",
       "78": "at:docs/plans/78-plugin-and-catalog-modules"
     }

@@ -8,6 +8,7 @@ import com.spartanlabs.testing.support.build.inMemoryProject
 //endregion
 
 //region 2. Intended Function
+import org.gradle.api.InvalidUserDataException
 import org.gradle.api.Project
 import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.jvm.toolchain.JavaLanguageVersion
@@ -32,8 +33,9 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Component tests - the settings and the toolchain convention on an in-memory project: the extension's name, each
- * default, the settings that have none, the API version that the language version leaves absent, the nested blocks, and
- * the toolchain that follows its setting, in a multiplatform module too, until a script sets Gradle's or Kotlin's own.
+ * default, the settings that have none, the language version that follows the Kotlin floor, the API version that the
+ * language version leaves absent, the nested blocks, and the toolchain that follows its setting, in a multiplatform
+ * module too, until a script sets Gradle's or Kotlin's own.
  */
 class SpartanBuildExtensionComponentTest {
 
@@ -57,10 +59,57 @@ class SpartanBuildExtensionComponentTest {
         assertEquals(21, settings.javaToolchain.get())
         assertEquals("2.5", settings.kotlinLanguageVersion.get())
         assertEquals("com.spartanlabs.testing", settings.testSets.packageRoot.get())
+        assertNull(settings.kotlinFloor.orNull)
         assertNull(settings.kotlinApiVersion.orNull)
         assertNull(settings.experimentalMarker.orNull)
         assertNull(settings.testSets.packageSuffix.orNull)
         assertNull(settings.staticAnalysis.configFile.orNull)
+    }
+
+    @JUnitTest
+    fun `the language version follows the Kotlin floor, by its major and minor number`() {
+        val settings = inMemoryProject(directory, PluginIds.BASE).spartanBuild
+
+        settings.kotlinFloor.set("2.3.21")
+
+        assertEquals("2.3", settings.kotlinLanguageVersion.get())
+        assertNull(settings.kotlinApiVersion.orNull)
+    }
+
+    @JUnitTest
+    fun `a language version that is set wins over the Kotlin floor, set before it or after it`() {
+        val before = inMemoryProject(directory.resolve("a"), PluginIds.BASE).spartanBuild
+        before.kotlinLanguageVersion.set("2.4")
+        before.kotlinFloor.set("2.3.0")
+        val after = inMemoryProject(directory.resolve("b"), PluginIds.BASE).spartanBuild
+        after.kotlinFloor.set("2.3.0")
+        after.kotlinLanguageVersion.set("2.4")
+
+        listOf(before, after).forEach { assertEquals("2.4", it.kotlinLanguageVersion.get()) }
+    }
+
+    @JUnitTest
+    fun `the Kotlin floor fails when it is set after the language version was read`() {
+        val settings = inMemoryProject(directory, PluginIds.BASE).spartanBuild
+        settings.kotlinFloor.set("2.3.0")
+        settings.kotlinLanguageVersion.get()
+
+        val failure = assertFailsWith<IllegalStateException> { settings.kotlinFloor.set("2.4.0") }
+
+        assertTrue("property 'kotlinFloor' is final" in failure.message.orEmpty(), failure.message)
+    }
+
+    @JUnitTest
+    fun `a Kotlin floor that is no release fails only what reads the language version, and the failure names it`() {
+        val settings = inMemoryProject(directory, PluginIds.BASE).spartanBuild
+
+        settings.kotlinFloor.set("2.3")
+
+        assertEquals("2.3", settings.kotlinFloor.get())
+        val failure = assertFailsWith<Exception> { settings.kotlinLanguageVersion.get() }
+        // Gradle may wrap the failure in one of its own.
+        val cause = generateSequence<Throwable>(failure) { it.cause }.firstOrNull { it is InvalidUserDataException }
+        assertTrue(cause?.message.orEmpty().startsWith("spartanBuild.kotlinFloor is not "), "$failure")
     }
 
     @JUnitTest

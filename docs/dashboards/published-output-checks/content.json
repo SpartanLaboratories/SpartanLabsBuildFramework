@@ -5,7 +5,7 @@
   "header": {
     "trail": "[SpartanLabsBuildFramework](at:docs/dashboards) › published-output-checks",
     "name": "Published-output checks",
-    "function": "Fails a build whose published output breaks an organization rule: the Java floor, no logging backend, releasable metadata, a version catalog's entries among it, and complete umbrella jars, each a scan of the files a consumer would receive.",
+    "function": "Fails a build whose published output breaks an organization rule: the Java floor, the Kotlin floor, no logging backend, releasable metadata, a version catalog's entries among it, and complete umbrella jars, each a scan of the files a consumer would receive.",
     "chips": [
       {"from": "version"},
       {"id": "platform", "label": "platform", "value": "**Gradle tasks · Java 17**"},
@@ -19,12 +19,17 @@
     ]
   },
   "figures": [
-    {"id": "source", "label": "Source", "value": "15 files", "note": "2,008 lines · in the publishing plugin's package"},
-    {"id": "types", "label": "Types", "value": "4 public", "note": "21 internal"},
+    {"id": "source", "label": "Source", "value": "23 files", "note": "2,980 lines · in the publishing plugin's package"},
+    {"id": "types", "label": "Types", "value": "4 public", "note": "34 internal"},
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "each check on its task's thread"},
-    {"id": "checks", "label": "Checks", "value": "5 tasks", "note": "1 on every module · 1 on every jar · 1 by default · 2 for an umbrella"},
-    {"id": "tests", "label": "Tests", "value": "28 classes", "note": "across 4 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "7", "note": "7 untyped"}
+    {
+      "id": "checks",
+      "label": "Checks",
+      "value": "6 tasks",
+      "note": "1 on every module · 1 on every jar · 1 with a Kotlin floor · 1 by default · 2 for an umbrella"
+    },
+    {"id": "tests", "label": "Tests", "value": "35 classes", "note": "across 4 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "8", "note": "8 untyped"}
   ],
   "sides": {"server": "the settings", "client": "the tasks", "wire": "the scans", "consumer": "a library's build", "external": "the module's published files"},
   "words": {"sends": "Hands on"},
@@ -36,11 +41,11 @@
       "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
       "alt": "Component map of published-output-checks",
       "map": {
-        "h": 618,
+        "h": 692,
         "lanes": [
           {"id": "what-build-script-sets", "text": "WHAT A BUILD SCRIPT SETS", "at": {"x": 40, "y": 34}, "align": "start"},
           {"id": "one-task-for-each-check", "text": "ONE TASK FOR EACH CHECK", "at": {"x": 40, "y": 204}, "align": "start"},
-          {"id": "one-scan-behind-each-task", "text": "THE SCANS BEHIND THE TASKS · NO GRADLE TYPE", "at": {"x": 40, "y": 358}, "align": "start"}
+          {"id": "one-scan-behind-each-task", "text": "THE SCANS BEHIND THE TASKS · NO GRADLE TYPE", "at": {"x": 40, "y": 432}, "align": "start"}
         ],
         "notes": [],
         "nodes": [
@@ -59,7 +64,7 @@
               "umbrellaJars { modules }"
             ],
             "d": {
-              "role": "The fourth block the publishing plugin adds to spartanBuild. The Java floor has no setting here: it is spartanBuild's own javaFloor. failOnCatalogSnapshots reaches a version catalog alone, and strictPins every other module.",
+              "role": "The fourth block the publishing plugin adds to spartanBuild. The two floors have no setting here: they are spartanBuild's own javaFloor and kotlinFloor. failOnCatalogSnapshots reaches a version catalog alone, and strictPins every other module.",
               "vis": "public · abstract class, with LoggingBackendSettings, ReleaseMetadataSettings and UmbrellaJarsSettings",
               "files": ["ChecksSettings.kt"],
               "threads": ["configuration", "task-worker"]
@@ -74,9 +79,9 @@
             "w": 440,
             "h": 62,
             "t": "configureChecks",
-            "s": ["the metadata check in a module of any kind, before every publication;", "four checks of the jar once the Kotlin JVM plugin is applied"],
+            "s": ["the metadata check in a module of any kind, before every publication;", "five checks of the jar once the Kotlin JVM plugin is applied"],
             "d": {
-              "role": "Registers the tasks and wires their inputs lazily, so a check that is off builds nothing, and joins them to check. The logging check and the two umbrella checks join it by their settings; in a version catalog, which has no jar, the four checks of the jar are off.",
+              "role": "Registers the tasks and wires their inputs lazily, so a check that is off builds nothing, and joins them to check. The logging check and the two umbrella checks join it by their settings, and the Kotlin-floor check is skipped while no floor is set; in a version catalog, which has no jar, the five checks of the jar are off.",
               "vis": "internal · functions",
               "files": ["Checks.kt", "MetadataCheck.kt"],
               "threads": ["configuration"]
@@ -168,11 +173,43 @@
             }
           },
           {
+            "id": "kotlinTask",
+            "side": "client",
+            "vis": "int",
+            "x": 40,
+            "y": 304,
+            "w": 450,
+            "h": 62,
+            "t": "verifyKotlinFloor",
+            "s": ["the jar, its metadata and what a consumer compiles against;", "skipped while kotlinFloor is unset"],
+            "d": {
+              "role": "Fails when a compiler of the floor's line need not read what the module publishes: the module's own classes, those of its api dependencies, or the Kotlin standard library a consumer gets. A finding on a dependency names what asks for it and through which dependency of the script.",
+              "files": ["VerifyKotlinFloor.kt", "KotlinFloorCheck.kt", "KotlinFloorFindings.kt"],
+              "threads": ["configuration", "task-worker"]
+            }
+          },
+          {
+            "id": "consumer",
+            "side": "client",
+            "vis": "int",
+            "x": 510,
+            "y": 304,
+            "w": 450,
+            "h": 62,
+            "t": "kotlinFloorClasspath · ConsumerGraph",
+            "s": ["what a consumer compiles against: api and compileOnlyApi,", "as jars, and who asks for each Kotlin standard library"],
+            "d": {
+              "role": "A configuration of its own, resolved as the module's compile class path is and only while the check is on. The graph keeps plain records of it, so the task holds nothing of Gradle's resolution. A dependency that cannot be resolved fails in Gradle's own words.",
+              "files": ["ConsumerClassPath.kt", "ConsumerGraph.kt"],
+              "threads": ["configuration", "task-worker"]
+            }
+          },
+          {
             "id": "floorScan",
             "side": "wire",
             "vis": "int",
             "x": 40,
-            "y": 370,
+            "y": 444,
             "w": 215,
             "h": 62,
             "t": "JavaFloorScan",
@@ -189,7 +226,7 @@
             "side": "wire",
             "vis": "int",
             "x": 275,
-            "y": 370,
+            "y": 444,
             "w": 215,
             "h": 62,
             "t": "LoggingBackendScan",
@@ -206,7 +243,7 @@
             "side": "wire",
             "vis": "int",
             "x": 510,
-            "y": 370,
+            "y": 444,
             "w": 215,
             "h": 62,
             "t": "ReleasableMetadataScan",
@@ -223,7 +260,7 @@
             "side": "wire",
             "vis": "int",
             "x": 510,
-            "y": 446,
+            "y": 520,
             "w": 215,
             "h": 62,
             "t": "ReleasableCatalogScan",
@@ -240,7 +277,7 @@
             "side": "wire",
             "vis": "int",
             "x": 745,
-            "y": 446,
+            "y": 520,
             "w": 215,
             "h": 62,
             "t": "CatalogReader",
@@ -253,11 +290,43 @@
             }
           },
           {
+            "id": "kotlinScan",
+            "side": "wire",
+            "vis": "int",
+            "x": 40,
+            "y": 520,
+            "w": 215,
+            "h": 62,
+            "t": "KotlinFloorScan",
+            "s": ["metadata version ≤ floor's line;", "kotlin-stdlib in API variants"],
+            "d": {
+              "role": "Reads the metadata version of each class and each module file, and the kotlin-stdlib versions the module metadata publishes. The classes under META-INF/ are passed over, as a compiler passes over them.",
+              "files": ["KotlinFloorScan.kt"],
+              "threads": ["task-worker"]
+            }
+          },
+          {
+            "id": "classFile",
+            "side": "wire",
+            "vis": "int",
+            "x": 275,
+            "y": 520,
+            "w": 215,
+            "h": 62,
+            "t": "KotlinClassFile · KotlinLine",
+            "s": ["the stamp a compiler leaves in", "a class · the line, major.minor"],
+            "d": {
+              "role": "Reads a class's annotation kotlin.Metadata from its bytes: the metadata version, and whether a pre-release compiler made it. Two versions are compared by their major and minor number, so a newer patch of the floor's line passes.",
+              "files": ["KotlinClassFile.kt", "KotlinLine.kt"],
+              "threads": ["task-worker"]
+            }
+          },
+          {
             "id": "jarScan",
             "side": "wire",
             "vis": "int",
             "x": 745,
-            "y": 370,
+            "y": 444,
             "w": 215,
             "h": 62,
             "t": "UmbrellaJarScan",
@@ -274,7 +343,7 @@
             "side": "client",
             "vis": "int",
             "x": 40,
-            "y": 536,
+            "y": 610,
             "w": 920,
             "h": 50,
             "t": "Check results",
@@ -314,7 +383,11 @@
         "metaScan": "repo.chk.metaScan",
         "catScan": "repo.chk.catScan",
         "catReader": "repo.chk.catReader",
-        "jarScan": "repo.chk.jarScan"
+        "jarScan": "repo.chk.jarScan",
+        "kotlinTask": "repo.chk.kotlinTask",
+        "consumer": "repo.chk.consumer",
+        "kotlinScan": "repo.chk.kotlinScan",
+        "classFile": "repo.chk.classFile"
       }
     },
     {
@@ -333,7 +406,7 @@
           "kind": "Gradle's configuration thread",
           "daemon": false,
           "created": "by Gradle, when the module is configured; not at all when the configuration cache is reused",
-          "runs": "the registration of the five tasks, their place on check and before the publish tasks. A version catalog without the Kotlin JVM plugin gets the release-metadata check alone.",
+          "runs": "the registration of the six tasks and of the configuration kotlinFloorClasspath, their place on check and before the publish tasks. A version catalog without the Kotlin JVM plugin gets the release-metadata check alone.",
           "sends": ["the registered tasks, to Gradle"],
           "note": "The version is read when the task graph is ready, because a script may set it late.",
           "start": {"kind": "eager", "word": "eager"},
@@ -367,7 +440,7 @@
       "id": "datagrams",
       "label": "Decision path",
       "title": "Which checks run, and what one makes of a finding",
-      "lede": "Three variants: whether a check runs, and how release metadata is judged in a module with a jar and in a version catalog.",
+      "lede": "Four variants: whether a check runs, release metadata with a jar and in a catalog, and the Kotlin floor.",
       "alt": "Decision path",
       "flows": [
         {
@@ -375,19 +448,25 @@
           "label": "does it run",
           "kicker": "DECISION PATH",
           "runsOn": "configuration",
-          "foot": "decided from the module's kind and the settings of the block checks",
+          "foot": "decided from the module's kind, the settings of the block checks and, for the Kotlin floor, spartanBuild.kotlinFloor",
           "controls": [
             {"id": "mod", "label": "The module", "def": "jar", "options": [["jar", "has a jar"], ["cat", "is a version catalog"]]},
             {
               "id": "check",
               "label": "Check",
               "def": "log",
-              "options": [["floor", "Java floor"], ["meta", "release metadata"], ["log", "logging backend"], ["jar", "umbrella jars"]]
+              "options": [["floor", "Java floor"], ["kotlin", "Kotlin floor"], ["meta", "release metadata"], ["log", "logging backend"], ["jar", "umbrella jars"]]
             },
             {"id": "set", "label": "Its setting", "def": "on", "options": [["on", "as by default"], ["changed", "changed"]]},
             {"id": "build", "label": "The build runs", "def": "check", "options": [["check", "check"], ["publish", "a publish task"]]}
           ],
-          "names": {"floor": "the Java-floor check", "meta": "the release-metadata check", "log": "the logging-backend check", "jar": "the umbrella checks"},
+          "names": {
+            "floor": "the Java-floor check",
+            "meta": "the release-metadata check",
+            "log": "the logging-backend check",
+            "jar": "the umbrella checks",
+            "kotlin": "the Kotlin-floor check"
+          },
           "nodes": {
             "IN": {"c": 0, "r": 0, "k": "p", "t": ["a build of a", "module starts"]},
             "P": {"c": 1, "r": 0, "k": "d", "t": ["does it only", "publish?"]},
@@ -395,7 +474,7 @@
             "NO": {"c": 3, "r": 2, "k": "t", "status": "neutral", "t": ["not part of", "this build"]},
             "S": {"c": 3, "r": 0, "k": "d", "t": ["can a setting", "turn it off?"]},
             "E": {"c": 4, "r": 0, "k": "d", "t": ["is it on?", ""]},
-            "OFF": {"c": 5, "r": 1, "k": "t", "status": "neutral", "t": ["not on check;", "skipped by name"]},
+            "OFF": {"c": 5, "r": 1, "k": "t", "status": "neutral", "t": ["off: it builds", "and scans nothing"]},
             "RUN": {"c": 5, "r": 0, "k": "t", "status": "good", "t": ["runs, or comes", "from the cache"]},
             "ALW": {"c": 4, "r": 1, "k": "t", "status": "good", "t": ["always runs", ""]},
             "J": {"c": 2, "r": 0, "k": "d", "t": ["the metadata, or a", "jar it has?"]}
@@ -429,15 +508,29 @@
               "irrelevant": ["set"]
             },
             {
+              "id": "kotlin-on-check",
+              "when": {"check": "kotlin", "set": "on", "build": "check", "mod": "jar"},
+              "path": ["IN", "P", "J", "S", "E", "OFF"],
+              "outcome": "Off by default: with no spartanBuild.kotlinFloor the task is on check and is skipped.",
+              "irrelevant": []
+            },
+            {
+              "id": "kotlin-changed-check",
+              "when": {"check": "kotlin", "set": "changed", "build": "check", "mod": "jar"},
+              "path": ["IN", "P", "J", "S", "E", "RUN"],
+              "outcome": "On, because spartanBuild.kotlinFloor names the release the module promises.",
+              "irrelevant": []
+            },
+            {
               "id": "cat-check",
-              "when": {"check": ["floor", "log", "jar"], "mod": "cat", "build": "check"},
+              "when": {"check": ["floor", "log", "jar", "kotlin"], "mod": "cat", "build": "check"},
               "path": ["IN", "P", "J", "OFF"],
-              "outcome": "A version catalog has no jar, so the four checks of one are off, also where Kotlin is applied for its tests.",
+              "outcome": "A version catalog has no jar, so the five checks of one are off, also where Kotlin is applied for its tests.",
               "irrelevant": ["set"]
             },
             {
               "id": "floor-log-jar-publish",
-              "when": {"check": ["floor", "log", "jar"], "build": "publish"},
+              "when": {"check": ["floor", "log", "jar", "kotlin"], "build": "publish"},
               "path": ["IN", "P", "M", "NO"],
               "outcome": "Only the release-metadata check stands before a publication; the others are on check.",
               "irrelevant": ["mod", "set"]
@@ -460,14 +553,14 @@
               "id": "log-changed-check",
               "when": {"check": "log", "set": "changed", "build": "check", "mod": "jar"},
               "path": ["IN", "P", "J", "S", "E", "OFF"],
-              "outcome": "With enabled = false the check is off.",
+              "outcome": "With enabled = false the check is off: it is not on check, and is skipped when it is run by its name.",
               "irrelevant": []
             },
             {
               "id": "jar-on-check",
               "when": {"check": "jar", "set": "on", "build": "check", "mod": "jar"},
               "path": ["IN", "P", "J", "S", "E", "OFF"],
-              "outcome": "Off by default: umbrellaJars.modules names no module.",
+              "outcome": "Off by default: umbrellaJars.modules names no module, so neither is on check.",
               "irrelevant": []
             },
             {
@@ -639,6 +732,84 @@
               "irrelevant": []
             }
           ]
+        },
+        {
+          "id": "kotlin",
+          "label": "Kotlin floor",
+          "kicker": "DECISION PATH",
+          "runsOn": "task-worker",
+          "foot": "the floor's line is its major and minor number; all findings are collected before the task fails; the path shows the first",
+          "controls": [
+            {
+              "id": "own",
+              "label": "The module's classes",
+              "def": "held",
+              "options": [["held", "up to the floor's line"], ["above", "above it"], ["pre", "by a pre-release compiler"]]
+            },
+            {
+              "id": "lib",
+              "label": "kotlin-stdlib a consumer gets",
+              "def": "line",
+              "options": [["line", "up to the floor's line"], ["none", "none"], ["over", "above it"]]
+            },
+            {"id": "dep", "label": "An api dependency's classes", "def": "fits", "options": [["fits", "up to the floor's line"], ["newer", "above it"]]}
+          ],
+          "names": {"held": "a module compiled for its floor", "above": "a module compiled above its floor", "pre": "a module of a pre-release compiler"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["what a consumer", "compiles against"]},
+            "C": {"c": 1, "r": 0, "k": "d", "t": ["the module's own", "classes hold?"]},
+            "FC": {"c": 2, "r": 1, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["names the entry", "and its metadata"]},
+            "L": {"c": 2, "r": 0, "k": "d", "t": ["a kotlin-stdlib", "above the line?"]},
+            "FL": {"c": 3, "r": 1, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["names the version", "and who asks for it"]},
+            "K": {"c": 3, "r": 0, "k": "d", "t": ["the classes of the", "dependencies hold?"]},
+            "FK": {"c": 4, "r": 1, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["names the jar and", "where it comes from"]},
+            "OK": {"c": 4, "r": 0, "k": "t", "status": "good", "t": ["one report line,", "the floor holds"]}
+          },
+          "edges": [["IN", "C"], ["C", "FC", "no"], ["C", "L", "yes"], ["L", "FL", "yes"], ["L", "K", "no"], ["K", "FK", "no"], ["K", "OK", "yes"]],
+          "paths": [
+            {
+              "id": "own-above",
+              "when": {"own": "above"},
+              "path": ["IN", "C", "FC"],
+              "outcome": "A compiler of the floor's line need not read such a class, so the check fails, also where the newer compiler would read one line ahead.",
+              "irrelevant": ["lib", "dep"]
+            },
+            {
+              "id": "own-pre",
+              "when": {"own": "pre"},
+              "path": ["IN", "C", "FC"],
+              "outcome": "Every release compiler refuses a pre-release compiler's classes, whatever their version.",
+              "irrelevant": ["lib", "dep"]
+            },
+            {
+              "id": "lib-over",
+              "when": {"own": "held", "lib": "over"},
+              "path": ["IN", "C", "L", "FL"],
+              "outcome": "The version Gradle selects for a consumer, or the one the metadata publishes, is above the line: the finding names what asks for it.",
+              "irrelevant": ["dep"]
+            },
+            {
+              "id": "dep-newer",
+              "when": {"own": "held", "lib": ["line", "none"], "dep": "newer"},
+              "path": ["IN", "C", "L", "K", "FK"],
+              "outcome": "A consumer's compiler reads the dependency's classes too, so one above the line fails the check, with the dependency of the script that brings it.",
+              "irrelevant": []
+            },
+            {
+              "id": "holds",
+              "when": {"own": "held", "lib": "line", "dep": "fits"},
+              "path": ["IN", "C", "L", "K", "OK"],
+              "outcome": "A consumer on the floor's Kotlin can compile against the module. A newer patch of the floor's line passes.",
+              "irrelevant": []
+            },
+            {
+              "id": "holds-without-library",
+              "when": {"own": "held", "lib": "none", "dep": "fits"},
+              "path": ["IN", "C", "L", "K", "OK"],
+              "outcome": "A module that publishes no standard library passes as long as its classes hold.",
+              "irrelevant": []
+            }
+          ]
         }
       ]
     },
@@ -664,7 +835,7 @@
             "from": "library-build",
             "to": "registration",
             "label": "Kotlin JVM applied",
-            "n": "The publishing plugin registers the four checks of the jar once the module has the Kotlin JVM plugin; the release-metadata check is there from the start."
+            "n": "The publishing plugin registers the five checks of the jar once the module has the Kotlin JVM plugin; the release-metadata check is there from the start."
           },
           {
             "id": "register-on-check",
@@ -755,6 +926,7 @@
               ],
               "rows": [
                 {"id": "verifyjavafloor", "cells": ["`verifyJavaFloor`", "always", "no", "off"]},
+                {"id": "verifykotlinfloor", "cells": ["`verifyKotlinFloor`", "always, and skipped while `spartanBuild.kotlinFloor` is unset", "no", "off"]},
                 {"id": "verifyreleasablemetadata", "cells": ["`verifyReleasableMetadata`", "always", "always, to any repository", "the same"]},
                 {"id": "verifynologgingbackend", "cells": ["`verifyNoLoggingBackend`", "while `loggingBackend.enabled`, the default", "no", "off"]},
                 {
@@ -786,6 +958,13 @@
                   "cells": [
                     "Java floor",
                     "a class above the floor in the jar or on the runtime class path, the classes under `META-INF/versions/` among them, except in the folder of a release above the floor; a library variant that declares another release; nothing to check"
+                  ]
+                },
+                {
+                  "id": "kotlin-floor",
+                  "cells": [
+                    "Kotlin floor",
+                    "a class or a module file with Kotlin metadata above the floor's line, in the jar or in what a consumer compiles against; a class of a pre-release compiler; a `kotlin-stdlib` above that line, there or in the published metadata"
                   ]
                 },
                 {
@@ -822,7 +1001,16 @@
               "kind": "note",
               "text": "**An unchanged module is not scanned again.** Each result can come from Gradle's build cache."
             },
-            {"id": "nothing-to-check-is-finding", "kind": "note", "text": "**Nothing to check is a finding**, so an empty input never reads as a pass."},
+            {
+              "id": "nothing-to-check-is-finding",
+              "kind": "note",
+              "text": "**Nothing to check is a finding**, so an empty input never reads as a pass. The Kotlin-floor check alone passes a module with no Kotlin class."
+            },
+            {
+              "id": "kotlin-floor-is-line",
+              "kind": "note",
+              "text": "**The Kotlin floor is a line.** The check compares the major and minor number, so a newer patch passes. That a compiler often reads one line ahead does not count: Kotlin does not promise it."
+            },
             {
               "id": "catalog-line-not-skipped",
               "kind": "note",
@@ -867,18 +1055,22 @@
             },
             {
               "id": "file-that-cannot-be-read",
-              "text": "A file that cannot be read, a catalog with a line of an unknown form among them, is a `GradleException`; a floor that is missing or below 11 an `InvalidUserDataException`."
+              "text": "A file that cannot be read, a catalog with a line of an unknown form among them, is a `GradleException`, and so is a standard library of a version that cannot be compared; a Java floor that is missing or below 11, or a `kotlinFloor` that is no Kotlin release in full, an `InvalidUserDataException`."
             },
             {"id": "scans-return-kotlin-result-never", "text": "The scans return `kotlin.Result` and never throw; the tasks turn a failure into the exception."},
             {"id": "nothing-is-retried", "text": "Nothing is retried."},
             {"id": "umbrella-check-names-each-listed", "text": "An umbrella check names each listed module that has no folder, before its other findings."},
+            {
+              "id": "kotlin-floor-check-resolves-dependencies",
+              "text": "The Kotlin-floor check resolves what a consumer compiles against: a dependency that cannot be resolved fails the build in Gradle's own words."
+            },
             {
               "id": "gap-versioned-class-newer-than-folder",
               "text": "{gap|Gap: a class in a `META-INF/versions/N/` folder above the floor, built for a release newer than `N`, is not found.}"
             },
             {
               "id": "gap-refused-floor-leaves-report",
-              "text": "{gap|Gap: a run that refuses the floor, missing or below 11, fails before it deletes the report, so the line of an earlier pass stands.}"
+              "text": "{gap|Gap: a run that refuses the Java floor, missing or below 11, fails before it deletes the report, so the line of an earlier pass stands. The Kotlin-floor check deletes its report first.}"
             },
             {"id": "gap-wrong-module-name-of", "text": "{gap|Gap: a wrong module name that is the name of a folder with no Kotlin source is not found.}"},
             {
@@ -897,7 +1089,15 @@
               "id": "gap-catalog-forms",
               "text": "{gap|Gap: the catalog rule knows the lines Gradle 9.7.1 writes; another Gradle may write one it does not know, and the check then fails.}"
             },
-            {"id": "gap-catalog-with-jars", "text": "{gap|Gap: a version catalog whose script chooses a library's jars gets no check of them.}"}
+            {"id": "gap-catalog-with-jars", "text": "{gap|Gap: a version catalog whose script chooses a library's jars gets no check of them.}"},
+            {
+              "id": "gap-kotlin-faults-hidden",
+              "text": "{gap|Gap: the Kotlin-floor check does not find what a `force` or a rule on every configuration hides, an `api` library that `versionMapping` raises, the classes of a further variant, an inline function that calls a newer standard library, or a class without a stable ABI.}"
+            },
+            {
+              "id": "gap-one-file-name-twice",
+              "text": "{gap|Gap: the logging-backend check knows a jar's module by its file name, so a barred module passes where another module's jar has the same name.}"
+            }
           ]
         }
       ]
@@ -930,17 +1130,17 @@
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "28 classes",
+      "sub": "35 classes",
       "body": [
         {
           "id": "bars",
           "kind": "bars",
           "label": "Test classes per test set",
           "rows": [
-            {"id": "component", "name": "component", "count": 12, "text": "12"},
-            {"id": "integration", "name": "integration", "count": 8, "text": "8"},
-            {"id": "deterministic", "name": "deterministic", "count": 6, "text": "6"},
-            {"id": "gating", "name": "gating", "count": 2, "text": "2"}
+            {"id": "component", "name": "component", "count": 14, "text": "14"},
+            {"id": "integration", "name": "integration", "count": 9, "text": "9"},
+            {"id": "deterministic", "name": "deterministic", "count": 9, "text": "9"},
+            {"id": "gating", "name": "gating", "count": 3, "text": "3"}
           ]
         },
         {
@@ -960,12 +1160,12 @@
           "items": [
             {
               "id": "version-1-0-0-framework",
-              "text": "Version `1.1.0`, the framework's line, with the publishing plugin's module. The last release is `1.0.1`, of 2026-12-27; it has no check of a version catalog and no `failOnCatalogSnapshots`."
+              "text": "Version `1.1.0`, the framework's line, with the publishing plugin's module. The last release is `1.0.1`, of 2026-12-27; it has no Kotlin-floor check, no check of a version catalog and no `failOnCatalogSnapshots`."
             },
             {"id": "checked-on-check-settings-types", "text": "Checked on `check`: the settings types, in the module's API dump `api/build-publishing.api`."},
             {
               "id": "five-task-names-property-spartanbuild",
-              "text": "The five task names and the property `spartanBuild.releaseTag` are the framework's surface: a release that breaks one is a major release. What a check reports is not."
+              "text": "The six task names and the property `spartanBuild.releaseTag` are the framework's surface: a release that breaks one is a major release. What a check reports is not."
             }
           ]
         }
@@ -1019,7 +1219,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-27",
+      "sub": "2 items · 2026-12-28",
       "body": [
         {
           "id": "roadmap",
@@ -1081,7 +1281,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
               "chain": {
-                "landed": 6,
+                "landed": 8,
                 "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
@@ -1091,10 +1291,10 @@
                   {"name": "Umbrella check: a folder that does not exist", "state": "done"},
                   {"name": "Java-floor check: versioned classes", "state": "done"},
                   {"name": "The JVM library plugin under isolated projects", "state": "todo"},
-                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "current"},
+                  {"name": "Plugin modules and catalogs in the publishing plugin", "state": "done"},
                   {"name": "The framework's modules on a release", "state": "todo"},
-                  {"name": "KotlinBottools onto the framework", "state": "todo"},
-                  {"name": "The Kotlin a library promises its consumers", "state": "todo"},
+                  {"name": "KotlinBottools onto the framework", "state": "done"},
+                  {"name": "The Kotlin a library promises its consumers", "state": "current"},
                   {"name": "Test fixtures of a published module", "state": "todo"},
                   {"name": "WebTools: the JVM modules", "state": "todo"},
                   {"name": "MyGameTools onto the framework", "state": "todo"},
@@ -1152,6 +1352,14 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "A Gradle plugin module and a version catalog in the publishing plugin",
                       "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-68",
+                      "issue": 68,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The Kotlin a library promises its consumers",
+                      "board": true,
                       "badges": [{"id": "open", "text": "open"}]
                     },
                     {
@@ -1165,9 +1373,9 @@
                   ]
                 },
                 {
-                  "id": "34-more-its-issues-touch",
+                  "id": "33-more-its-issues-touch",
                   "kind": "text",
-                  "text": "34 more of its issues touch other systems, or are other repositories'.",
+                  "text": "33 more of its issues touch other systems, or are other repositories'.",
                   "role": "more"
                 }
               ]
@@ -1179,7 +1387,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "5 open · 2026-12-27",
+      "sub": "6 open · 2026-12-28",
       "body": [
         {
           "id": "issues",
@@ -1222,6 +1430,14 @@
               "issue": 92,
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "The publishing plugin's messages say \"library\" in a Gradle plugin module and in a version catalog",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-95",
+              "issue": 95,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "`verifyNoLoggingBackend` passes a barred module when another module's jar has the same file name",
               "board": true,
               "badges": [{"id": "open", "text": "open"}]
             }
@@ -1267,6 +1483,10 @@
               "text": "[#78](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/78) [A Gradle plugin module and a version catalog in the publishing plugin](board:78) — the issue board that registered the release-metadata check in a module of any kind and gave it the rule for a version catalog's entries; [as built](file:docs/plans/78-plugin-and-catalog-modules/final-implementation.md), [its consequences and known gaps](file:docs/plans/78-plugin-and-catalog-modules/consequences.md)"
             },
             {
+              "id": "68-kotlin-library-promises-its",
+              "text": "[#68](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/68) [The Kotlin a library promises its consumers](board:68) — the issue board that added the Kotlin-floor check, `verifyKotlinFloor`; [as built](file:docs/plans/68-kotlin-consumer-floor/final-implementation.md), [its consequences and known gaps](file:docs/plans/68-kotlin-consumer-floor/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -1286,6 +1506,7 @@
       "14": "at:docs/plans/1-jvm-build-framework/14-first-release",
       "63": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder",
       "65": "at:docs/plans/65-roadmap-after-1-0-0",
+      "68": "at:docs/plans/68-kotlin-consumer-floor",
       "73": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes",
       "78": "at:docs/plans/78-plugin-and-catalog-modules"
     }

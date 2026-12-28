@@ -2,10 +2,12 @@ package com.spartanlabs.testing.integration.build.publishing
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.testing.support.build.ModuleMetadata
 import com.spartanlabs.testing.support.build.NestedBuild
 import com.spartanlabs.testing.support.build.PluginSource
 import com.spartanlabs.testing.support.build.ProjectWorkspace
 import com.spartanlabs.testing.support.build.SampleProject
+import com.spartanlabs.testing.support.build.catalogVersion
 import com.spartanlabs.testing.support.publishing.CheckSamples
 import com.spartanlabs.testing.support.publishing.LibrarySamples
 import com.spartanlabs.testing.support.publishing.LibrarySamples.withGreeter
@@ -33,8 +35,10 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Integration tests - how the checks join a build of two libraries and a module that publishes nothing: `a` with the
  * checks as they come, and `b` with the logging check off, the umbrella checks over `a`, and `c` on its runtime
  * classpath. `check` runs the checks that are on; every publication, to Maven Local, to a repository of the script and
- * to Maven Central, comes after the release-metadata check; with isolated projects both libraries' checks run; and a
- * check run by name from the root skips the library that switched it off, without building its dependency.
+ * to Maven Central, comes after the release-metadata check; with isolated projects both libraries' checks run, but for
+ * the Kotlin-floor check, which is skipped without a floor and leaves the published standard library the Kotlin
+ * plugin's; and a check run by name from the root skips the library that switched it off, without building its
+ * dependency.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class ChecksWiringIntegrationTest {
@@ -68,7 +72,7 @@ class ChecksWiringIntegrationTest {
         // Before the build with isolated projects, which runs the same check.
         logging = build.build("verifyNoLoggingBackend")
         isolated = build.build(
-            "verifyJavaFloor", "verifyReleasableMetadata", "verifyNoLoggingBackend",
+            "verifyJavaFloor", "verifyKotlinFloor", "verifyReleasableMetadata", "verifyNoLoggingBackend",
             // Switches Gradle's isolated projects on; Gradle names the property `unsafe` because it is incubating.
             "-Dorg.gradle.unsafe.isolated-projects=true",
         )
@@ -87,7 +91,7 @@ class ChecksWiringIntegrationTest {
     fun `check runs the checks that are on, and none that is off`() {
         val listed = check.listed()
 
-        listOf("verifyJavaFloor", "verifyReleasableMetadata", "verifyNoLoggingBackend").forEach {
+        listOf("verifyJavaFloor", "verifyKotlinFloor", "verifyReleasableMetadata", "verifyNoLoggingBackend").forEach {
             assertTrue(":a:$it" in listed, check.output)
         }
         listOf("verifyUmbrellaSourcesJar", "verifyUmbrellaJavadocJar").forEach {
@@ -115,6 +119,21 @@ class ChecksWiringIntegrationTest {
         assertTrue("Isolated Projects is an incubating feature." in isolated.output, isolated.output)
         listOf(":a:verifyJavaFloor", ":b:verifyJavaFloor", ":a:verifyReleasableMetadata", ":b:verifyReleasableMetadata")
             .forEach { assertEquals(TaskOutcome.SUCCESS, isolated.task(it)?.outcome, isolated.output) }
+    }
+
+    @JUnitTest
+    fun `without a Kotlin floor its check is skipped, and the published standard library is the Kotlin plugin's`() {
+        listOf("a", "b").forEach { library ->
+            assertEquals(TaskOutcome.SKIPPED, isolated.task(":$library:verifyKotlinFloor")?.outcome, isolated.output)
+            val metadata = ModuleMetadata.parse(workspace.resolve("$library/build/publications/maven/module.json"))
+            val published = metadata.getOrThrow().variant("apiElements").getOrThrow().dependencies
+
+            assertEquals(
+                listOf("org.jetbrains.kotlin:kotlin-stdlib:${catalogVersion("kotlin")}"),
+                published.map { "$it" },
+                library,
+            )
+        }
     }
 
     @JUnitTest

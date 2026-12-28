@@ -7,6 +7,7 @@ import com.spartanlabs.testing.support.build.ModuleMetadata
 import com.spartanlabs.testing.support.build.NestedBuild
 import com.spartanlabs.testing.support.build.PluginSource
 import com.spartanlabs.testing.support.build.ProjectWorkspace
+import com.spartanlabs.testing.support.build.ResolutionReport
 import com.spartanlabs.testing.support.build.SampleProject
 import com.spartanlabs.testing.support.jvm.LibrarySamples
 import com.spartanlabs.testing.support.jvm.LibrarySamples.withGreeter
@@ -32,13 +33,14 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Integration tests - what the compilers make of a library and what they refuse. Two published libraries, one that sets
- * nothing and one that sets a floor and a language version, show the Java release of their Kotlin and Java classes, the
- * Java version their published variants declare and the version of their Kotlin metadata. A third, published without a
- * Java source, shows that its variants declare the floor too, and that a language version set in Kotlin's own block
- * alone is the one the library compiles at. A fourth sets `jvmTarget` on Kotlin's target alone, and a fifth compiles
- * its tests for a newer Java than itself. Three libraries that set nothing show a declaration without a visibility
- * modifier, and a Java 21 method called from Kotlin and from Java, failing the compilation. One that sets `jvmTarget`
- * on a Kotlin compile task alone fails too.
+ * nothing and one that sets a Java floor and a language version, show the Java release of their Kotlin and Java
+ * classes, the Java version their published variants declare and the version of their Kotlin metadata. A third,
+ * published without a Java source, shows that its variants declare the Java floor too, and that a language version set
+ * in Kotlin's own block alone is the one the library compiles at. A fourth sets `jvmTarget` on Kotlin's target alone,
+ * and a fifth compiles its tests for a newer Java than itself. A sixth sets a Kotlin floor, which its classes and the
+ * standard library of its main class paths follow, and its tests do not. Three libraries that set nothing show a
+ * declaration without a visibility modifier, and a Java 21 method called from Kotlin and from Java, failing the
+ * compilation. One that sets `jvmTarget` on a Kotlin compile task alone fails too.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class CompilationIntegrationTest {
@@ -56,7 +58,7 @@ class CompilationIntegrationTest {
     fun compile() {
         published = workspace("cp", publishedLibraries())
         compiled = NestedBuild(published, PluginSource.Injected)
-            .build("jar", "testClasses", "generateMetadataFileForMavenPublication")
+            .build("jar", "testClasses", "generateMetadataFileForMavenPublication", "resolutionReport")
 
         refused = NestedBuild(workspace("cr", refusedLibraries()), PluginSource.Injected)
             .buildAndFail("compileKotlin", "compileJava", "--continue")
@@ -94,12 +96,15 @@ class CompilationIntegrationTest {
             |}
             |tasks.compileTestJava { options.release = 21 }
             |""".trimMargin()
+        //language=kotlin
+        val kotlinFloor = """spartanBuild { kotlinFloor = "2.4.0" }"""
         val modules = mapOf(
             "plain" to LibrarySamples.script(publication, listOf("maven-publish")),
             "raised" to LibrarySamples.script(settings + publication, listOf("maven-publish")),
             "lowered" to LibrarySamples.script(kotlinBlock + publication, listOf("maven-publish")),
             "moved" to LibrarySamples.script(kotlinTarget + publication, listOf("maven-publish")),
             "newer-tests" to LibrarySamples.script(testTasks),
+            "floored" to LibrarySamples.script(kotlinFloor),
         )
         //language=JAVA
         val counter = """
@@ -113,6 +118,8 @@ class CompilationIntegrationTest {
             .withGreeter("lowered")
             .withGreeter("moved")
             .withGreeter("newer-tests")
+            .withGreeter("floored")
+            .withResolutionReport(MAIN_CLASS_PATHS + TEST_CLASS_PATHS, "floored/build.gradle.kts")
             .withFile("plain/src/main/java/sample/Counter.java", counter)
             .withFile("raised/src/main/java/sample/Counter.java", counter)
             .withFile("moved/src/main/java/sample/Counter.java", counter)
@@ -151,6 +158,13 @@ class CompilationIntegrationTest {
         URLClassLoader(arrayOf(jar(module).toUri().toURL()), javaClass.classLoader).use { loader ->
             loader.loadClass("sample.Greeter").getAnnotation(Metadata::class.java).metadataVersion.toList()
         }
+
+    // The versions of the standard library on a class path of the library with a floor.
+    private fun standardLibraries(classPath: String): List<String> =
+        ResolutionReport.read(published, "floored", classPath).getOrThrow().variants
+            .map { it.module }
+            .filter { it.startsWith(STDLIB) }
+            .map { it.removePrefix(STDLIB) }
 
     private fun jvmVersions(module: String): List<Int> {
         val file = published.resolve("$module/build/publications/maven/module.json")
@@ -207,6 +221,13 @@ class CompilationIntegrationTest {
     fun `a language version set in Kotlin's own block alone is the one the library compiles at`() {
         assertEquals(listOf(2, 4, 0), metadataVersion("lowered"))
     }
+
+    @JUnitTest
+    fun `the Kotlin floor gives the language version and the main standard library, and the tests keep their own`() {
+        assertEquals(listOf(2, 4, 0), metadataVersion("floored"))
+        MAIN_CLASS_PATHS.forEach { assertEquals(listOf("2.4.0"), standardLibraries(it), it) }
+        TEST_CLASS_PATHS.forEach { assertEquals(listOf("2.5.0"), standardLibraries(it), it) }
+    }
     //endregion
 
     //region libraries that are refused
@@ -234,6 +255,11 @@ class CompilationIntegrationTest {
     //endregion
 
     private companion object {
+        val MAIN_CLASS_PATHS = listOf("compileClasspath", "runtimeClasspath")
+        val TEST_CLASS_PATHS = listOf("testCompileClasspath", "testRuntimeClasspath")
+
+        const val STDLIB = "org.jetbrains.kotlin:kotlin-stdlib:"
+
         /** A Kotlin source that calls a Java 21 method. */
         //language=kotlin
         val KOTLIN_CALL = """

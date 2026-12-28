@@ -7,6 +7,7 @@ import com.spartanlabs.testing.support.acceptance.FrameworkFilesFixture
 import com.spartanlabs.testing.support.acceptance.LibrarySample
 import com.spartanlabs.testing.support.acceptance.PublishedModuleSample
 import com.spartanlabs.testing.support.build.JarClasses
+import com.spartanlabs.testing.support.build.ModuleMetadata
 import com.spartanlabs.testing.support.build.NestedBuild
 import com.spartanlabs.testing.support.build.PomFile
 import com.spartanlabs.testing.support.build.ProjectWorkspace
@@ -33,8 +34,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * End-to-end tests - modules with `kotlin-dsl` and the publishing plugin, without the JVM library plugin, with the
  * framework taken from its test publication and `kotlin-dsl` from the Gradle Plugin Portal: a module whose plugin is a
- * class passes `check` and is published with its marker; and one with a precompiled script fails once its script has
- * run, with the message that names the script.
+ * class passes `check`, with a Kotlin floor though it publishes no Kotlin standard library, and is published with its
+ * marker; and one with a precompiled script fails once its script has run, with the message that names the script.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class KotlinDslModuleEndToEndTest {
@@ -93,6 +94,17 @@ class KotlinDslModuleEndToEndTest {
     }
 
     @JUnitTest
+    fun `the Kotlin-floor check passes in a module that publishes no standard library`() {
+        val metadata = ModuleMetadata.parse(files(LibrarySample.GROUP, NAME).file("module")).getOrThrow()
+
+        assertEquals(TaskOutcome.SUCCESS, published.task(":verifyKotlinFloor")?.outcome, published.output)
+        assertEquals(
+            emptyList(),
+            metadata.variants.flatMap { it.dependencies }.filter { it.module.startsWith("kotlin-stdlib") },
+        )
+    }
+
+    @JUnitTest
     fun `the plugin's marker is published, with its own name and the module's description`() {
         val id = PublishedModuleSample.PLUGIN_ID
         val marker = files(id, "$id.gradle.plugin")
@@ -143,7 +155,10 @@ class KotlinDslModuleEndToEndTest {
                 |}
                 |
                 |${PublishedModuleSample.PUBLISHING}
-                |spartanBuild { javaFloor = 17 }
+                |spartanBuild {
+                |    javaFloor = 17
+                |    kotlinFloor = "2.4.0"
+                |}
                 |kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
                 |tasks.withType<JavaCompile>().configureEach { options.release = 17 }
                 |

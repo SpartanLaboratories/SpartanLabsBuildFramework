@@ -36,6 +36,7 @@ class BuildScriptIntegrationTest {
             |spartanBuild {
             |    javaFloor = 17
             |    javaToolchain = 21
+            |    kotlinFloor = "2.4.0"
             |    kotlinLanguageVersion = "2.4"
             |    kotlinApiVersion = "2.4"
             |    experimentalMarker = "com.example.ExperimentalExampleApi"

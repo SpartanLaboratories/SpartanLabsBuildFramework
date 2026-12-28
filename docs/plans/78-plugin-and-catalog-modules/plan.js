@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Plugin and catalog modules",
   "issueTitle": "A Gradle plugin module and a version catalog in the publishing plugin",
   "function": "The publishing plugin signs and publishes a Kotlin/JVM library, writes its POM and its API reference, and checks what goes out. It refuses every other kind of module. This repository publishes three Gradle plugin modules and a version catalog, so its own releases go out through `build-logic`'s convention, without those checks. This work teaches the plugin both kinds: a Gradle plugin module that has Kotlin, and a version catalog, also one that applies Kotlin for its tests. The POM of each plugin marker takes its name and description from the settings, unless the plugin's declaration states its own. Each check and the API reference apply by kind, and the release-metadata check gets a rule for a catalog: at a release version it fails when an entry names a `-SNAPSHOT` version, unless a new setting, for catalogs only, allows it. A library that publishes today sees no change, and no plugin id or task name is added. It is a unit of the roadmap after 1.0.0 (#65); #79, the framework's own modules on the plugin, waits for its release.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-27T07:26:13Z",
   "parent": null,
   "fixOf": null,
@@ -20,7 +20,851 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "e2f198c1e4cb5940e23ef3bd3553536debf6b497",
     "date": "2026-12-27"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "197ce0f22cb4a20ef0da094ea7947fc6f3bdcb0f",
+    "merge": "197ce0f22cb4a20ef0da094ea7947fc6f3bdcb0f",
+    "pr": 93,
+    "date": "2026-12-27",
+    "at": "2026-12-27T22:21:09Z",
+    "commits": [
+      {
+        "sha": "7aa3ee9",
+        "at": "2026-12-27T15:16:11Z",
+        "step": "research"
+      },
+      {
+        "sha": "447fd81",
+        "at": "2026-12-27T15:26:43Z",
+        "step": "research"
+      },
+      {
+        "sha": "a0f9203",
+        "at": "2026-12-27T15:27:15Z",
+        "step": "research"
+      },
+      {
+        "sha": "a3311f6",
+        "at": "2026-12-27T15:31:48Z",
+        "step": "research"
+      },
+      {
+        "sha": "6996b11",
+        "at": "2026-12-27T17:57:35Z",
+        "step": "research"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "e2f198c",
+        "merge": "197ce0f",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 114,
+        "add": 32713,
+        "del": 2741,
+        "byKind": {
+          "code": {
+            "files": 21,
+            "add": 803,
+            "del": 225
+          },
+          "tests": {
+            "files": 29,
+            "add": 2904,
+            "del": 90
+          },
+          "dump": {
+            "files": 1,
+            "add": 1,
+            "del": 0
+          },
+          "build": {
+            "files": 2,
+            "add": 6,
+            "del": 4
+          },
+          "documents": {
+            "files": 12,
+            "add": 3512,
+            "del": 44
+          },
+          "boards": {
+            "files": 49,
+            "add": 25487,
+            "del": 2378
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 58,
+          "add": 28836,
+          "del": 2382,
+          "kinds": {
+            "documents": 3353,
+            "boards": 27865
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 18,
+              "add": 25296,
+              "del": 1028,
+              "kinds": {
+                "documents": 3353,
+                "boards": 22971
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/78-plugin-and-catalog-modules/",
+                  "files": 10,
+                  "add": 21501,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 3341,
+                    "boards": 18160
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/78-plugin-and-catalog-modules/research/",
+                      "files": 4,
+                      "add": 1235,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 1235
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 4,
+                  "add": 3009,
+                  "del": 912,
+                  "kinds": {
+                    "documents": 3,
+                    "boards": 3918
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/",
+                      "files": 3,
+                      "add": 3006,
+                      "del": 912,
+                      "kinds": {
+                        "boards": 3918
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "docs/plans/65-roadmap-after-1-0-0/",
+                  "files": 1,
+                  "add": 5,
+                  "del": 4,
+                  "kinds": {
+                    "documents": 9
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 40,
+              "add": 3540,
+              "del": 1354,
+              "kinds": {
+                "boards": 4894
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/published-output-checks/",
+                  "files": 4,
+                  "add": 681,
+                  "del": 235,
+                  "kinds": {
+                    "boards": 916
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/publishing-plugin/",
+                  "files": 4,
+                  "add": 633,
+                  "del": 219,
+                  "kinds": {
+                    "boards": 852
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/acceptance-tests/",
+                  "files": 4,
+                  "add": 335,
+                  "del": 115,
+                  "kinds": {
+                    "boards": 450
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/project-site/",
+                  "files": 4,
+                  "add": 315,
+                  "del": 71,
+                  "kinds": {
+                    "boards": 386
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/base-plugin/",
+                  "files": 4,
+                  "add": 221,
+                  "del": 95,
+                  "kinds": {
+                    "boards": 316
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/version-catalog/",
+                  "files": 4,
+                  "add": 187,
+                  "del": 91,
+                  "kinds": {
+                    "boards": 278
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/jvm-library-plugin/",
+                  "files": 4,
+                  "add": 181,
+                  "del": 85,
+                  "kinds": {
+                    "boards": 266
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/repository-build/",
+                  "files": 4,
+                  "add": 177,
+                  "del": 81,
+                  "kinds": {
+                    "boards": 258
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/continuous-integration/",
+                  "files": 1,
+                  "add": 121,
+                  "del": 51,
+                  "kinds": {
+                    "boards": 172
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/markers/",
+                  "files": 1,
+                  "add": 121,
+                  "del": 51,
+                  "kinds": {
+                    "boards": 172
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/test-harness/",
+                  "files": 1,
+                  "add": 121,
+                  "del": 51,
+                  "kinds": {
+                    "boards": 172
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-publishing/",
+          "files": 47,
+          "add": 3066,
+          "del": 309,
+          "kinds": {
+            "code": 1028,
+            "tests": 2338,
+            "dump": 1,
+            "build": 8
+          },
+          "system": null,
+          "systems": 2,
+          "children": [
+            {
+              "path": "build-publishing/src/",
+              "files": 45,
+              "add": 3060,
+              "del": 306,
+              "kinds": {
+                "code": 1028,
+                "tests": 2338
+              },
+              "system": null,
+              "systems": 2,
+              "children": [
+                {
+                  "path": "build-publishing/src/test/",
+                  "files": 24,
+                  "add": 2257,
+                  "del": 81,
+                  "kinds": {
+                    "tests": 2338
+                  },
+                  "system": null,
+                  "systems": 2,
+                  "children": [
+                    {
+                      "path": "build-publishing/src/test/kotlin/",
+                      "files": 22,
+                      "add": 2255,
+                      "del": 81,
+                      "kinds": {
+                        "tests": 2336
+                      },
+                      "system": null,
+                      "systems": 2
+                    },
+                    {
+                      "path": "build-publishing/src/test/resources/",
+                      "files": 2,
+                      "add": 2,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 2
+                      },
+                      "system": "publishing-plugin"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-publishing/src/main/",
+                  "files": 21,
+                  "add": 803,
+                  "del": 225,
+                  "kinds": {
+                    "code": 1028
+                  },
+                  "system": null,
+                  "systems": 2,
+                  "children": [
+                    {
+                      "path": "build-publishing/src/main/kotlin/",
+                      "files": 21,
+                      "add": 803,
+                      "del": 225,
+                      "kinds": {
+                        "code": 1028
+                      },
+                      "system": null,
+                      "systems": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "build-publishing/api/",
+              "files": 1,
+              "add": 1,
+              "del": 0,
+              "kinds": {
+                "dump": 1
+              },
+              "system": "publishing-plugin"
+            }
+          ]
+        },
+        {
+          "path": "acceptance-tests/",
+          "files": 5,
+          "add": 647,
+          "del": 9,
+          "kinds": {
+            "tests": 656
+          },
+          "system": "acceptance-tests",
+          "children": [
+            {
+              "path": "acceptance-tests/src/",
+              "files": 5,
+              "add": 647,
+              "del": 9,
+              "kinds": {
+                "tests": 656
+              },
+              "system": "acceptance-tests",
+              "children": [
+                {
+                  "path": "acceptance-tests/src/test/",
+                  "files": 5,
+                  "add": 647,
+                  "del": 9,
+                  "kinds": {
+                    "tests": 656
+                  },
+                  "system": "acceptance-tests",
+                  "children": [
+                    {
+                      "path": "acceptance-tests/src/test/kotlin/",
+                      "files": 5,
+                      "add": 647,
+                      "del": 9,
+                      "kinds": {
+                        "tests": 656
+                      },
+                      "system": "acceptance-tests"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "website/",
+          "files": 1,
+          "add": 1,
+          "del": 1,
+          "kinds": {
+            "documents": 2
+          },
+          "system": "project-site"
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/78-plugin-and-catalog-modules/dashboard.html",
+          "add": 9867,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/78-plugin-and-catalog-modules/plan.js",
+          "add": 4148,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/78-plugin-and-catalog-modules/plan.json",
+          "add": 4145,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/78-plugin-and-catalog-modules/plan.md",
+          "add": 1738,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library/dashboard.html",
+          "add": 1002,
+          "del": 304,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library/plan.js",
+          "add": 1002,
+          "del": 304,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library/plan.json",
+          "add": 1002,
+          "del": 304,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/published-output-checks/index.html",
+          "add": 401,
+          "del": 143,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/publishing-plugin/index.html",
+          "add": 377,
+          "del": 135,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 284,
+          "del": 130,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/78-plugin-and-catalog-modules/research/catalog-version-forms.md",
+          "add": 351,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/published-output-checks/content.json",
+          "add": 263,
+          "del": 79,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/GradlePluginModuleComponentTest.kt",
+          "add": 316,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "docs/plans/78-plugin-and-catalog-modules/research/marker-pom-defaults.md",
+          "add": 312,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/acceptance-tests/index.html",
+          "add": 228,
+          "del": 83,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 261,
+          "del": 38,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 260,
+          "del": 37,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 260,
+          "del": 37,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/publishing-plugin/content.json",
+          "add": 229,
+          "del": 61,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/78-plugin-and-catalog-modules/research/README.md",
+          "add": 290,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/78-plugin-and-catalog-modules/research/kotlin-dsl-module.md",
+          "add": 282,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/project-site/index.html",
+          "add": 218,
+          "del": 61,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/CatalogReaderDeterministicTest.kt",
+          "add": 255,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VersionCatalogModuleComponentTest.kt",
+          "add": 253,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "docs/dashboards/base-plugin/index.html",
+          "add": 171,
+          "del": 73,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/78-plugin-and-catalog-modules/consequences.md",
+          "add": 228,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/version-catalog/index.html",
+          "add": 154,
+          "del": 71,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/index.html",
+          "add": 151,
+          "del": 68,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-build/index.html",
+          "add": 149,
+          "del": 66,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UnsupportedModuleComponentTest.kt",
+          "add": 184,
+          "del": 23,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/VersionCatalogReleaseEndToEndTest.kt",
+          "add": 188,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "README.md",
+          "add": 144,
+          "del": 39,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/VersionCatalogPublicationIntegrationTest.kt",
+          "add": 175,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/GradlePluginPublicationIntegrationTest.kt",
+          "add": 174,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "docs/dashboards/continuous-integration/index.html",
+          "add": 121,
+          "del": 51,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/markers/index.html",
+          "add": 121,
+          "del": 51,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/test-harness/index.html",
+          "add": 121,
+          "del": 51,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 122,
+          "del": 44,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/KotlinDslModuleEndToEndTest.kt",
+          "add": 162,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/GradlePluginReleaseEndToEndTest.kt",
+          "add": 150,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ReleasableCatalogIntegrationTest.kt",
+          "add": 143,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/plans/78-plugin-and-catalog-modules/final-implementation.md",
+          "add": 140,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/support/acceptance/PublishedModuleSample.kt",
+          "add": 135,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Checks.kt",
+          "add": 78,
+          "del": 55,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/SupportedModule.kt",
+          "add": 107,
+          "del": 25,
+          "bin": false,
+          "kind": "code",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/CatalogReader.kt",
+          "add": 124,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/InMemoryLibraries.kt",
+          "add": 105,
+          "del": 11,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "docs/dashboards/acceptance-tests/content.json",
+          "add": 90,
+          "del": 25,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyReleasableMetadataComponentTest.kt",
+          "add": 112,
+          "del": 1,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ModuleKindComponentTest.kt",
+          "add": 109,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        }
+      ],
+      "rest": {
+        "files": 64,
+        "add": 1311,
+        "del": 371
+      }
+    }
+  },
   "systems": [
     {
       "slug": "publishing-plugin",
@@ -40,10 +884,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-27T20:34:00Z",
-    "updated": "2026-12-27T22:06:45Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-27T22:37:30Z",
+    "updated": "2026-12-27T22:37:30Z",
+    "detail": "Landed in PR #93.",
     "steps": [
       "sizing",
       "interview",
@@ -58,9 +902,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -437,9 +1279,8 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     ],
     "event": {
-      "name": "document",
-      "at": "2026-12-27T22:06:45Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-27T22:37:30Z"
     },
     "history": {
       "sizing": [
@@ -1110,6 +1951,100 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-27T20:34:00Z",
+          "ended": "2026-12-27T22:08:39Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-27T22:06:45Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-27T20:34:00Z",
+                "finished": "2026-12-27T20:50:06Z",
+                "report": "The review read every changed source and test and found 38 points, all but a few in the wording of comments and descriptions."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-27T20:50:06Z",
+                "finished": "2026-12-27T21:15:25Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-27T21:15:25Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-27T21:15:25Z",
+                "finished": "2026-12-27T21:43:00Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-27T21:43:00Z",
+                "finished": "2026-12-27T21:45:00Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-27T21:45:00Z",
+                "finished": "2026-12-27T22:03:33Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-27T22:03:33Z",
+                "finished": "2026-12-27T22:06:45Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-27T22:08:39Z",
+          "ended": "2026-12-27T22:09:17Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-27T22:08:39Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-27T22:09:17Z",
+          "ended": "2026-12-27T22:37:30Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-27T22:31:13Z"
+          },
+          "detail": "Landed in PR #93."
+        }
       ]
     },
     "next": null,
@@ -1239,6 +2174,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-27",
       "ref": "plan.md",
       "note": "The publishing plugin takes three kinds of module. A catalog that names a snapshot fails its release check unless one setting turns that off, and that setting is the one thing added beyond the issue's words."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-27",
+      "ref": "PR #93",
+      "note": "merged as 197ce0f"
     }
   ],
   "trail": [
@@ -1446,6 +2388,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-27",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "Landed in PR #93, merge 197ce0f",
+      "ref": "PR #93"
     }
   ],
   "rows": [
@@ -1467,37 +2425,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "the roadmap's findings §2",
         "link": "../65-roadmap-after-1-0-0/research/publishing-a-plugin-and-a-catalog.md#2-what-the-frameworks-publishing-plugin-has-to-add"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`ModuleKind` names the three kinds: a library, a Gradle plugin and a version catalog. Each holds what a message calls it, the name of its main publication and whether it publishes a jar."
-          },
-          {
-            "state": "as-planned",
-            "text": "`moduleKind()` read the kind from the plugins applied when it was asked for, so their order made no difference and a plugin applied later still counted."
-          },
-          {
-            "state": "as-planned",
-            "text": "`version-catalog` was asked for first, so a catalog that has Kotlin for its tests counted as a catalog."
-          },
-          {
-            "state": "as-planned",
-            "text": "`ModuleKind` was made an internal enum, so a library cannot add a kind to it."
-          }
-        ],
-        "files": [
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ModuleKind.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/SupportedModule.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Publication.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UnsupportedModuleComponentTest.kt"
-        ],
-        "commits": [
-          "c846ce2",
-          "b084912"
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -1610,7 +2537,38 @@ window.dashboardLive&&window.dashboardLive("plan",
           "source": "plan.md §5.1",
           "link": "plan.md#51-the-kinds-of-module"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`ModuleKind` names the three kinds: a library, a Gradle plugin and a version catalog. Each holds what a message calls it, the name of its main publication and whether it publishes a jar."
+          },
+          {
+            "state": "as-planned",
+            "text": "`moduleKind()` read the kind from the plugins applied when it was asked for, so their order made no difference and a plugin applied later still counted."
+          },
+          {
+            "state": "as-planned",
+            "text": "`version-catalog` was asked for first, so a catalog that has Kotlin for its tests counted as a catalog."
+          },
+          {
+            "state": "as-planned",
+            "text": "`ModuleKind` was made an internal enum, so a library cannot add a kind to it."
+          }
+        ],
+        "files": [
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ModuleKind.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/SupportedModule.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Publication.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UnsupportedModuleComponentTest.kt"
+        ],
+        "commits": [
+          "c846ce2",
+          "b084912"
+        ]
+      }
     },
     {
       "id": "kotlin-dsl-module",
@@ -1631,34 +2589,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "`kotlin-dsl-module.md` §3",
         "link": "research/kotlin-dsl-module.md#3-findings"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/SupportedModule.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UnsupportedModuleComponentTest.kt",
-          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/KotlinDslModuleEndToEndTest.kt"
-        ],
-        "commits": [
-          "c846ce2",
-          "640f719",
-          "b084912"
-        ],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "A module with `kotlin-dsl` whose plugin is a class was published with nothing added for it. In a real build it passed `check`, its API reference included, and left its jar, sources, reference and marker in the repository."
-          },
-          {
-            "state": "as-planned",
-            "text": "A module with a precompiled script among its main Kotlin sources was refused once its own script had run. The message names the script, or the first of several and how many more; a script among the test resources is let through, and so is a `.gradle.kts` file in the main sources of a plugin module without `kotlin-dsl`."
-          },
-          {
-            "state": "as-planned",
-            "text": "The JVM library plugin beside `kotlin-dsl` was left out: the real builds apply the publishing plugin beside `kotlin-dsl` alone."
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -1763,7 +2693,35 @@ window.dashboardLive&&window.dashboardLive("plan",
           "source": "plan.md §5.2",
           "link": "plan.md#52-a-module-with-kotlin-dsl"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/SupportedModule.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UnsupportedModuleComponentTest.kt",
+          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/KotlinDslModuleEndToEndTest.kt"
+        ],
+        "commits": [
+          "c846ce2",
+          "640f719",
+          "b084912"
+        ],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "A module with `kotlin-dsl` whose plugin is a class was published with nothing added for it. In a real build it passed `check`, its API reference included, and left its jar, sources, reference and marker in the repository."
+          },
+          {
+            "state": "as-planned",
+            "text": "A module with a precompiled script among its main Kotlin sources was refused once its own script had run. The message names the script, or the first of several and how many more; a script among the test resources is let through, and so is a `.gradle.kts` file in the main sources of a plugin module without `kotlin-dsl`."
+          },
+          {
+            "state": "as-planned",
+            "text": "The JVM library plugin beside `kotlin-dsl` was left out: the real builds apply the publishing plugin beside `kotlin-dsl` alone."
+          }
+        ]
+      }
     },
     {
       "id": "publication-form",
@@ -1784,30 +2742,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "the research's facts beside the findings",
         "link": "research/README.md#facts-beside-the-findings"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "A library and a Gradle plugin module got their publications from the Maven publish plugin's detection. A plugin module has `pluginMaven` with its jar, sources and API reference, and one marker for each declared plugin, in either order of the plugins."
-          },
-          {
-            "state": "as-planned",
-            "text": "The plugin stated a version catalog's form itself, so a catalog publishes its TOML file alone, with Kotlin and without. A publication named `maven` that the script makes is refused with a message that names a version catalog."
-          },
-          {
-            "state": "as-planned",
-            "text": "A form the script had chosen stayed: the jars it picks for a plugin module, and its own `configure(VersionCatalog())` in a catalog."
-          }
-        ],
-        "files": [
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Publication.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/BuildPublishingPlugin.kt"
-        ],
-        "commits": [
-          "4a11c85"
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -1904,7 +2838,31 @@ window.dashboardLive&&window.dashboardLive("plan",
           "source": "plan.md §5.3",
           "link": "plan.md#53-the-publications"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "A library and a Gradle plugin module got their publications from the Maven publish plugin's detection. A plugin module has `pluginMaven` with its jar, sources and API reference, and one marker for each declared plugin, in either order of the plugins."
+          },
+          {
+            "state": "as-planned",
+            "text": "The plugin stated a version catalog's form itself, so a catalog publishes its TOML file alone, with Kotlin and without. A publication named `maven` that the script makes is refused with a message that names a version catalog."
+          },
+          {
+            "state": "as-planned",
+            "text": "A form the script had chosen stayed: the jars it picks for a plugin module, and its own `configure(VersionCatalog())` in a catalog."
+          }
+        ],
+        "files": [
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Publication.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/BuildPublishingPlugin.kt"
+        ],
+        "commits": [
+          "4a11c85"
+        ]
+      }
     },
     {
       "id": "marker-poms",
@@ -1924,31 +2882,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "`marker-pom-defaults.md` §3.2",
         "link": "research/marker-pom-defaults.md#32-the-poms-the-trial-builds-generated"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "A marker's name was taken from its plugin's declaration, and from `pom.name` where the declaration states none or a blank one."
-          },
-          {
-            "state": "as-planned",
-            "text": "A marker's description was taken the same way, with `pom.description` behind it. With neither, the POM is not generated and the failure names `spartanBuild.pom.description`."
-          },
-          {
-            "state": "as-planned",
-            "text": "A value the script set won over both, on one marker's POM or on every POM, and the other field kept its own source."
-          }
-        ],
-        "files": [
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Publication.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/BuildPublishingPlugin.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PomSettings.kt"
-        ],
-        "commits": [
-          "4a11c85"
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -2045,7 +2978,32 @@ window.dashboardLive&&window.dashboardLive("plan",
           "source": "plan.md §5.4",
           "link": "plan.md#54-the-pom-of-a-plugin-marker"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "A marker's name was taken from its plugin's declaration, and from `pom.name` where the declaration states none or a blank one."
+          },
+          {
+            "state": "as-planned",
+            "text": "A marker's description was taken the same way, with `pom.description` behind it. With neither, the POM is not generated and the failure names `spartanBuild.pom.description`."
+          },
+          {
+            "state": "as-planned",
+            "text": "A value the script set won over both, on one marker's POM or on every POM, and the other field kept its own source."
+          }
+        ],
+        "files": [
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Publication.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/BuildPublishingPlugin.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PomSettings.kt"
+        ],
+        "commits": [
+          "4a11c85"
+        ]
+      }
     },
     {
       "id": "release-metadata",
@@ -2069,59 +3027,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "`catalog-version-forms.md` §3",
         "link": "research/catalog-version-forms.md#3-findings"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "files": [
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/CatalogReader.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ReleasableCatalogScan.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ReleasableMetadataScan.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyReleasableMetadata.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/CheckResults.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/BuildPublishingPlugin.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Checks.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/MetadataCheck.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PublishedOutputs.kt",
-          "build-publishing/api/build-publishing.api"
-        ],
-        "commits": [
-          "79cef3a",
-          "c0ed894",
-          "4193e86"
-        ],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "A catalog's check was given the TOML file its consumers receive. At a release version a `-SNAPSHOT` version in any of its tables fails the check, and the message names the setting that lets the catalog out."
-          },
-          {
-            "state": "as-planned",
-            "text": "`failOnCatalogSnapshots` was added, `true` by default. At `false` the check takes no file of the catalog, and still holds it to its version and its release tag."
-          },
-          {
-            "state": "as-planned",
-            "text": "The setting is asked for in a version catalog alone. The check of every other module takes no catalog's file and never reads the setting."
-          },
-          {
-            "state": "as-planned",
-            "text": "No pin of `strictPins` reaches a catalog's check. Every other module is held to its pins as before."
-          },
-          {
-            "state": "amended",
-            "text": "A line of a form the reader does not know fails the check at any version while the setting is on, and the message names the setting. The reader's patterns differ from the plan's in one point, so that a bundle or a `reject` list of thousands of entries is read too."
-          }
-        ],
-        "changes": [
-          {
-            "what": "The repeated groups in the patterns of `CatalogReader` are possessive, `*+`, where the plan has `*`.",
-            "why": "Java matches the plan's form by recursion, so a bundle or a `reject` list of thousands of entries ended in a stack overflow. The lines that match are the same.",
-            "when": "The fixes after Quality Review 1",
-            "ref": "4193e86",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -2298,7 +3203,60 @@ window.dashboardLive&&window.dashboardLive("plan",
           "source": "plan.md §5.7",
           "link": "plan.md#57-the-setting"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "files": [
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/CatalogReader.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ReleasableCatalogScan.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ReleasableMetadataScan.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyReleasableMetadata.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/CheckResults.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/BuildPublishingPlugin.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Checks.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/MetadataCheck.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PublishedOutputs.kt",
+          "build-publishing/api/build-publishing.api"
+        ],
+        "commits": [
+          "79cef3a",
+          "c0ed894",
+          "4193e86"
+        ],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "A catalog's check was given the TOML file its consumers receive. At a release version a `-SNAPSHOT` version in any of its tables fails the check, and the message names the setting that lets the catalog out."
+          },
+          {
+            "state": "as-planned",
+            "text": "`failOnCatalogSnapshots` was added, `true` by default. At `false` the check takes no file of the catalog, and still holds it to its version and its release tag."
+          },
+          {
+            "state": "as-planned",
+            "text": "The setting is asked for in a version catalog alone. The check of every other module takes no catalog's file and never reads the setting."
+          },
+          {
+            "state": "as-planned",
+            "text": "No pin of `strictPins` reaches a catalog's check. Every other module is held to its pins as before."
+          },
+          {
+            "state": "amended",
+            "text": "A line of a form the reader does not know fails the check at any version while the setting is on, and the message names the setting. The reader's patterns differ from the plan's in one point, so that a bundle or a `reject` list of thousands of entries is read too."
+          }
+        ],
+        "changes": [
+          {
+            "what": "The repeated groups in the patterns of `CatalogReader` are possessive, `*+`, where the plan has `*`.",
+            "why": "Java matches the plan's form by recursion, so a bundle or a `reject` list of thousands of entries ended in a stack overflow. The lines that match are the same.",
+            "when": "The fixes after Quality Review 1",
+            "ref": "4193e86",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
+      }
     },
     {
       "id": "checks-by-kind",
@@ -2318,37 +3276,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "the roadmap's findings §2",
         "link": "../65-roadmap-after-1-0-0/research/publishing-a-plugin-and-a-catalog.md#2-what-the-frameworks-publishing-plugin-has-to-add"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`verifyReleasableMetadata` was registered as soon as the publishing plugin is applied, with Kotlin and without. It is part of `check` and runs before every publication, a marker's included. `check` generates the POMs in every module too."
-          },
-          {
-            "state": "as-planned",
-            "text": "The four checks of the jar still come with the Kotlin plugin, and the kind switches them. A Gradle plugin module has them as a library does. In a catalog with Kotlin they are out of `check`, are skipped when run by name and build nothing, and a catalog without Kotlin has none of them."
-          },
-          {
-            "state": "as-planned",
-            "text": "Dokka's publication was turned off by default in a catalog and the reference left out of `check`, so a catalog needs no footer. A script that sets `enabled` to `true` on that publication wins."
-          },
-          {
-            "state": "as-planned",
-            "text": "A library kept its five tasks, their group and their part in `check`, in either order of the plugins."
-          }
-        ],
-        "files": [
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/MetadataCheck.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Checks.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PublishedOutputs.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Publication.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ApiDocs.kt"
-        ],
-        "commits": [
-          "c0ed894"
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -2474,7 +3401,38 @@ window.dashboardLive&&window.dashboardLive("plan",
           "source": "plan.md §5.5",
           "link": "plan.md#55-the-checks-and-the-api-reference-by-kind"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`verifyReleasableMetadata` was registered as soon as the publishing plugin is applied, with Kotlin and without. It is part of `check` and runs before every publication, a marker's included. `check` generates the POMs in every module too."
+          },
+          {
+            "state": "as-planned",
+            "text": "The four checks of the jar still come with the Kotlin plugin, and the kind switches them. A Gradle plugin module has them as a library does. In a catalog with Kotlin they are out of `check`, are skipped when run by name and build nothing, and a catalog without Kotlin has none of them."
+          },
+          {
+            "state": "as-planned",
+            "text": "Dokka's publication was turned off by default in a catalog and the reference left out of `check`, so a catalog needs no footer. A script that sets `enabled` to `true` on that publication wins."
+          },
+          {
+            "state": "as-planned",
+            "text": "A library kept its five tasks, their group and their part in `check`, in either order of the plugins."
+          }
+        ],
+        "files": [
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/MetadataCheck.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Checks.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PublishedOutputs.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Publication.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ApiDocs.kt"
+        ],
+        "commits": [
+          "c0ed894"
+        ]
+      }
     },
     {
       "id": "kind-tests",
@@ -2493,115 +3451,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#78",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/78"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "files": [
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ModuleKindComponentTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/GradlePluginModuleComponentTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VersionCatalogModuleComponentTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UnsupportedModuleComponentTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ChecksRegistrationComponentTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/RefusalsGatingTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/PluginAppliesGatingTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/InMemoryLibraries.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/LibrarySamples.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/StubPlugins.kt",
-          "build-publishing/src/test/resources/META-INF/gradle-plugins/",
-          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/RootScriptsEndToEndTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/CatalogReaderDeterministicTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ReleasableCatalogScanComponentTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyReleasableMetadataComponentTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/CheckResultsDeterministicTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/AppliedPluginsComponentTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ChecksSettingsComponentTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/GradlePluginPublicationIntegrationTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/VersionCatalogPublicationIntegrationTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ReleasableCatalogIntegrationTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/BuildFeaturesIntegrationTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/SettingsBlocksIntegrationTest.kt",
-          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/GradlePluginReleaseEndToEndTest.kt",
-          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/VersionCatalogReleaseEndToEndTest.kt",
-          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/KotlinDslModuleEndToEndTest.kt",
-          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/support/acceptance/PublishedModuleSample.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/PublishedPluginGatingTest.kt"
-        ],
-        "commits": [
-          "c846ce2",
-          "4a11c85",
-          "79cef3a",
-          "c0ed894",
-          "2c6376d",
-          "640f719",
-          "acdf41a",
-          "975f5d9",
-          "4193e86",
-          "61e4409",
-          "b084912"
-        ],
-        "changes": [
-          {
-            "what": "The test support has a value source the plan does not list: `TrueSource` and `trueFromValueSource` in `InMemoryLibraries.kt`.",
-            "why": "Two component classes give a setting by a value source, which Gradle treats apart from a value that a script sets.",
-            "when": "The checks and the API reference by kind stage",
-            "ref": "c0ed894",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`UnsupportedModuleComponentTest` has two cases more than the plan lists: a precompiled script outside the module's directory, which the message names by its file name, and a script in a module without the plugin that makes plugins of scripts, which is accepted.",
-            "why": "The plan fixes that wording and says what is refused, and none of the cases it lists held either.",
-            "when": "The kinds and the refusals stage",
-            "ref": "c846ce2",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`CatalogReaderDeterministicTest`, `GradlePluginModuleComponentTest`, `RefusalsGatingTest` and `PluginAppliesGatingTest` hold cases the plan does not list: more lines the reader refuses and lists of 5,000 entries, a plugin module's stated coordinates and its metadata check, a refused catalog, and the description in a marker's POM.",
-            "why": "Each case holds something the design says and the listed cases leave untested.",
-            "when": "Implementation and the two remediations",
-            "ref": "final-implementation.md#deviations",
-            "link": "final-implementation.md#deviations"
-          }
-        ],
-        "statements": [
-          {
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "text": "The component tests held the publications, the checks and the refusals of each kind, with deterministic and gating tests beside them. Five test classes hold cases the plan does not list, and the test support holds one value source more; no class was added that the plan does not name. Some of the cases came after the two Quality Reviews: a plugin module's metadata check and stated coordinates, a refused catalog, lists of thousands of entries, and a plugin module with a `.gradle.kts` file in its main sources and without `kotlin-dsl`, which is accepted. A library's assertions stayed as they were.",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "Five test classes hold cases the plan does not list (sections 9.1 to 9.3). Each case holds something the design says and the listed cases leave untested. There is no test class that the plan does not name. · `CatalogReaderDeterministicTest`. The reader refuses every line it does not know (section 6.8), so the class has more such lines than the plan: a tab in a value, single quotation marks, a trailing comma, an empty `reject`, a comment after a value, an entry without its spaces or with one before it, an alias with a dot, an entry under no table, and a line that ends in a carriage return. It …",
-              "hash": "5462b166245f"
-            }
-          },
-          {
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "text": "The nested builds published both kinds to a directory, held six catalogs to the snapshot rule at `1.0.0`, and reused the configuration cache with isolated projects. The integration set passed with 81 tests in 2 min 16 s, against 64 in 2 min 15 s before. The documented time of a first run, about half an hour, stayed, and no first run was measured.",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "On 2026-12-27, at version `1.1.0`, each command with `--max-workers=2` on Linux, with the nested builds' downloads already in place:",
-              "hash": "23e20a1f01a8"
-            }
-          },
-          {
-            "state": "as-planned",
-            "ref": "final-implementation.md#verification",
-            "text": "A consumer's build applied a signed plugin by its id, and another imported a signed catalog in its settings. The e2e and nonfunctional sets passed with 85 and 3 tests in 4 min 3 s, against 72 and 3 in 4 min 5 s before.",
-            "excerpt": {
-              "ref": "final-implementation.md#verification",
-              "heading": "Verification",
-              "paragraph": "On 2026-12-27, at version `1.1.0`, each command with `--max-workers=2` on Linux, with the nested builds' downloads already in place:",
-              "hash": "23e20a1f01a8"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "A module with `kotlin-dsl` whose plugin is a class passed `check` and was published with its marker. One with a precompiled script was refused, with a message that names the script."
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -2732,7 +3581,116 @@ window.dashboardLive&&window.dashboardLive("plan",
           "source": "plan.md §9.5",
           "link": "plan.md#95-end-to-end"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "files": [
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ModuleKindComponentTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/GradlePluginModuleComponentTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VersionCatalogModuleComponentTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UnsupportedModuleComponentTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ChecksRegistrationComponentTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/RefusalsGatingTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/PluginAppliesGatingTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/InMemoryLibraries.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/LibrarySamples.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/StubPlugins.kt",
+          "build-publishing/src/test/resources/META-INF/gradle-plugins/",
+          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/RootScriptsEndToEndTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/CatalogReaderDeterministicTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ReleasableCatalogScanComponentTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyReleasableMetadataComponentTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/CheckResultsDeterministicTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/AppliedPluginsComponentTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ChecksSettingsComponentTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/GradlePluginPublicationIntegrationTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/VersionCatalogPublicationIntegrationTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ReleasableCatalogIntegrationTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/BuildFeaturesIntegrationTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/SettingsBlocksIntegrationTest.kt",
+          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/GradlePluginReleaseEndToEndTest.kt",
+          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/VersionCatalogReleaseEndToEndTest.kt",
+          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/KotlinDslModuleEndToEndTest.kt",
+          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/support/acceptance/PublishedModuleSample.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/PublishedPluginGatingTest.kt"
+        ],
+        "commits": [
+          "c846ce2",
+          "4a11c85",
+          "79cef3a",
+          "c0ed894",
+          "2c6376d",
+          "640f719",
+          "acdf41a",
+          "975f5d9",
+          "4193e86",
+          "61e4409",
+          "b084912"
+        ],
+        "changes": [
+          {
+            "what": "The test support has a value source the plan does not list: `TrueSource` and `trueFromValueSource` in `InMemoryLibraries.kt`.",
+            "why": "Two component classes give a setting by a value source, which Gradle treats apart from a value that a script sets.",
+            "when": "The checks and the API reference by kind stage",
+            "ref": "c0ed894",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`UnsupportedModuleComponentTest` has two cases more than the plan lists: a precompiled script outside the module's directory, which the message names by its file name, and a script in a module without the plugin that makes plugins of scripts, which is accepted.",
+            "why": "The plan fixes that wording and says what is refused, and none of the cases it lists held either.",
+            "when": "The kinds and the refusals stage",
+            "ref": "c846ce2",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`CatalogReaderDeterministicTest`, `GradlePluginModuleComponentTest`, `RefusalsGatingTest` and `PluginAppliesGatingTest` hold cases the plan does not list: more lines the reader refuses and lists of 5,000 entries, a plugin module's stated coordinates and its metadata check, a refused catalog, and the description in a marker's POM.",
+            "why": "Each case holds something the design says and the listed cases leave untested.",
+            "when": "Implementation and the two remediations",
+            "ref": "final-implementation.md#deviations",
+            "link": "final-implementation.md#deviations"
+          }
+        ],
+        "statements": [
+          {
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "text": "The component tests held the publications, the checks and the refusals of each kind, with deterministic and gating tests beside them. Five test classes hold cases the plan does not list, and the test support holds one value source more; no class was added that the plan does not name. Some of the cases came after the two Quality Reviews: a plugin module's metadata check and stated coordinates, a refused catalog, lists of thousands of entries, and a plugin module with a `.gradle.kts` file in its main sources and without `kotlin-dsl`, which is accepted. A library's assertions stayed as they were.",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "Five test classes hold cases the plan does not list (sections 9.1 to 9.3). Each case holds something the design says and the listed cases leave untested. There is no test class that the plan does not name. · `CatalogReaderDeterministicTest`. The reader refuses every line it does not know (section 6.8), so the class has more such lines than the plan: a tab in a value, single quotation marks, a trailing comma, an empty `reject`, a comment after a value, an entry without its spaces or with one before it, an alias with a dot, an entry under no table, and a line that ends in a carriage return. It …",
+              "hash": "5462b166245f"
+            }
+          },
+          {
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "text": "The nested builds published both kinds to a directory, held six catalogs to the snapshot rule at `1.0.0`, and reused the configuration cache with isolated projects. The integration set passed with 81 tests in 2 min 16 s, against 64 in 2 min 15 s before. The documented time of a first run, about half an hour, stayed, and no first run was measured.",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "On 2026-12-27, at version `1.1.0`, each command with `--max-workers=2` on Linux, with the nested builds' downloads already in place:",
+              "hash": "23e20a1f01a8"
+            }
+          },
+          {
+            "state": "as-planned",
+            "ref": "final-implementation.md#verification",
+            "text": "A consumer's build applied a signed plugin by its id, and another imported a signed catalog in its settings. The e2e and nonfunctional sets passed with 85 and 3 tests in 4 min 3 s, against 72 and 3 in 4 min 5 s before.",
+            "excerpt": {
+              "ref": "final-implementation.md#verification",
+              "heading": "Verification",
+              "paragraph": "On 2026-12-27, at version `1.1.0`, each command with `--max-workers=2` on Linux, with the nested builds' downloads already in place:",
+              "hash": "23e20a1f01a8"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "A module with `kotlin-dsl` whose plugin is a class passed `check` and was published with its marker. One with a precompiled script was refused, with a message that names the script."
+          }
+        ]
+      }
     },
     {
       "id": "documents",
@@ -2750,72 +3708,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#78",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/78"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "files": [
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/BuildPublishingPlugin.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PomSettings.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ApiDocsSettings.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/RepositorySettings.kt",
-          "README.md",
-          "CHANGELOG.md",
-          "website/index.html",
-          "build-publishing/build.gradle.kts",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/PublishedPluginGatingTest.kt"
-        ],
-        "commits": [
-          "4a11c85",
-          "79cef3a",
-          "c0ed894",
-          "acdf41a",
-          "975f5d9",
-          "e1b8704",
-          "c73a36b"
-        ],
-        "statements": [
-          {
-            "text": "The README got a section on a Gradle plugin module with its script. It says what is published, where a marker's name and description come from, and when a module with `kotlin-dsl` is published as it is.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The README got a section on a version catalog with its script, and the one line that sets `failOnCatalogSnapshots` to `false`. The settings table has a row for that setting.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The README's list of what the plugin does not publish was rewritten. It names each kind of module that is refused, a plugin module with `com.gradle.plugin-publish` or a precompiled script plugin, and a module that is a plugin and a catalog at once. It also names three that the plan's text left out: a plugin module that declares no plugin, one with `automatedPublishing` set to `false`, and one with a publication beside Gradle's own. It says that each refusal names what the module is and, where there is a way out, what to do.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "Five test classes hold cases the plan does not list (sections 9.1 to 9.3). Each case holds something the design says and the listed cases leave untested. There is no test class that the plan does not name. · `CatalogReaderDeterministicTest`. The reader refuses every line it does not know (section 6.8), so the class has more such lines than the plan: a tab in a value, single quotation marks, a trailing comma, an empty `reject`, a comment after a value, an entry without its spaces or with one before it, an alias with a dot, an entry under no table, and a line that ends in a carriage return. It …",
-              "hash": "5462b166245f"
-            }
-          },
-          {
-            "text": "The project site's line on the plugin names a library, a Gradle plugin and a version catalog, and says which of them go with their sources and API reference. The POM's description of `build-publishing` names the three as well.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The README's list of refused modules has three cases more than the plan's text: a plugin module with `automatedPublishing` set to `false`, one that declares no plugin, and one with a publication beside Gradle's own.",
-            "why": "A reader would else take these modules for published.",
-            "when": "Implementation and remediation",
-            "ref": "975f5d9",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The KDoc of the Java-floor and logging-backend checks, their scans, `LoggingBackendSettings`, the POM's licence, developer and organization blocks and `ApiDocsSettings` says \"module\" where the plan leaves \"library\".",
-            "why": "These contracts hold for a Gradle plugin module too, and those of the POM for a version catalog as well.",
-            "when": "The Document step",
-            "ref": "e4af66b",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -2920,7 +3812,73 @@ window.dashboardLive&&window.dashboardLive("plan",
           "source": "plan.md §8.1",
           "link": "plan.md#81-the-documents-that-move"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "files": [
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/BuildPublishingPlugin.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PomSettings.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ApiDocsSettings.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/RepositorySettings.kt",
+          "README.md",
+          "CHANGELOG.md",
+          "website/index.html",
+          "build-publishing/build.gradle.kts",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/PublishedPluginGatingTest.kt"
+        ],
+        "commits": [
+          "4a11c85",
+          "79cef3a",
+          "c0ed894",
+          "acdf41a",
+          "975f5d9",
+          "e1b8704",
+          "c73a36b"
+        ],
+        "statements": [
+          {
+            "text": "The README got a section on a Gradle plugin module with its script. It says what is published, where a marker's name and description come from, and when a module with `kotlin-dsl` is published as it is.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The README got a section on a version catalog with its script, and the one line that sets `failOnCatalogSnapshots` to `false`. The settings table has a row for that setting.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The README's list of what the plugin does not publish was rewritten. It names each kind of module that is refused, a plugin module with `com.gradle.plugin-publish` or a precompiled script plugin, and a module that is a plugin and a catalog at once. It also names three that the plan's text left out: a plugin module that declares no plugin, one with `automatedPublishing` set to `false`, and one with a publication beside Gradle's own. It says that each refusal names what the module is and, where there is a way out, what to do.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "Five test classes hold cases the plan does not list (sections 9.1 to 9.3). Each case holds something the design says and the listed cases leave untested. There is no test class that the plan does not name. · `CatalogReaderDeterministicTest`. The reader refuses every line it does not know (section 6.8), so the class has more such lines than the plan: a tab in a value, single quotation marks, a trailing comma, an empty `reject`, a comment after a value, an entry without its spaces or with one before it, an alias with a dot, an entry under no table, and a line that ends in a carriage return. It …",
+              "hash": "5462b166245f"
+            }
+          },
+          {
+            "text": "The project site's line on the plugin names a library, a Gradle plugin and a version catalog, and says which of them go with their sources and API reference. The POM's description of `build-publishing` names the three as well.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The README's list of refused modules has three cases more than the plan's text: a plugin module with `automatedPublishing` set to `false`, one that declares no plugin, and one with a publication beside Gradle's own.",
+            "why": "A reader would else take these modules for published.",
+            "when": "Implementation and remediation",
+            "ref": "975f5d9",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The KDoc of the Java-floor and logging-backend checks, their scans, `LoggingBackendSettings`, the POM's licence, developer and organization blocks and `ApiDocsSettings` says \"module\" where the plan leaves \"library\".",
+            "why": "These contracts hold for a Gradle plugin module too, and those of the POM for a version catalog as well.",
+            "when": "The Document step",
+            "ref": "e4af66b",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
+      }
     },
     {
       "id": "landed-record",
@@ -2936,30 +3894,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#8's consequences §3",
         "link": "../1-jvm-build-framework/8-publishing-plugin/consequences.md#3-adoption"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "The roadmap's table of surfaces and its list of units say that no plugin id and no task name is added, and that one setting is. The unit's row links to #78.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The roadmap's non-goal says that a module with `com.gradle.plugin-publish` is refused, as one without Kotlin is, each with an error that says why.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The framework's design got a note dated 2026-12-27 under its supported modules: from `1.1.0` the plugin also publishes a Gradle plugin module written in Kotlin and a version catalog.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "docs/plans/65-roadmap-after-1-0-0/architecture.md",
-          "docs/plans/1-jvm-build-framework/architecture.md"
-        ],
-        "commits": [
-          "acdf41a"
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -3031,7 +3965,31 @@ window.dashboardLive&&window.dashboardLive("plan",
           "source": "plan.md §8.2",
           "link": "plan.md#82-the-landed-documents"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The roadmap's table of surfaces and its list of units say that no plugin id and no task name is added, and that one setting is. The unit's row links to #78.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The roadmap's non-goal says that a module with `com.gradle.plugin-publish` is refused, as one without Kotlin is, each with an error that says why.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The framework's design got a note dated 2026-12-27 under its supported modules: from `1.1.0` the plugin also publishes a Gradle plugin module written in Kotlin and a version catalog.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "docs/plans/65-roadmap-after-1-0-0/architecture.md",
+          "docs/plans/1-jvm-build-framework/architecture.md"
+        ],
+        "commits": [
+          "acdf41a"
+        ]
+      }
     },
     {
       "id": "version",
@@ -3050,31 +4008,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "the roadmap §10.2",
         "link": "../65-roadmap-after-1-0-0/architecture.md#102-the-releases-the-order-implies"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "The framework's version was moved from `1.0.1` to `1.1.0` in `gradle.properties`, together with the catalog's coordinate in the README and a changelog section for `1.1.0`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`markersVersion` stayed at `1.0.0`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The change released nothing. The release of `1.1.0` is still to be made, as a step of its own.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "gradle.properties",
-          "README.md",
-          "CHANGELOG.md"
-        ],
-        "commits": [
-          "acdf41a"
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -3151,7 +4084,32 @@ window.dashboardLive&&window.dashboardLive("plan",
           "source": "plan.md §8.3",
           "link": "plan.md#83-the-version"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The framework's version was moved from `1.0.1` to `1.1.0` in `gradle.properties`, together with the catalog's coordinate in the README and a changelog section for `1.1.0`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`markersVersion` stayed at `1.0.0`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The change released nothing. The release of `1.1.0` is still to be made, as a step of its own.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "gradle.properties",
+          "README.md",
+          "CHANGELOG.md"
+        ],
+        "commits": [
+          "acdf41a"
+        ]
+      }
     },
     {
       "id": "other-forms",
@@ -3170,44 +4128,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "the roadmap's findings §5",
         "link": "../65-roadmap-after-1-0-0/research/publishing-a-plugin-and-a-catalog.md#5-gaps"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "A module that applies `com.gradle.plugin-publish` was refused with an error that names that plugin and says to leave it out, with Kotlin and without."
-          },
-          {
-            "state": "as-planned",
-            "text": "A module that applies `version-catalog` and `java-gradle-plugin` was refused as two kinds, and told to put the catalog in a module of its own."
-          },
-          {
-            "state": "as-planned",
-            "text": "A Gradle plugin module without Kotlin stayed refused, and the error now says that Kotlin is what it lacks."
-          },
-          {
-            "state": "as-planned",
-            "text": "A Gradle plugin module that declares no plugin once its script has run was refused, and told how to declare one or to publish as a library."
-          },
-          {
-            "state": "as-planned",
-            "text": "A Kotlin Multiplatform module stayed refused, by that plugin's id."
-          },
-          {
-            "state": "as-planned",
-            "text": "A platform stayed refused, by the id `java-platform`."
-          }
-        ],
-        "files": [
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/SupportedModule.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UnsupportedModuleComponentTest.kt",
-          "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/RefusalsGatingTest.kt",
-          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/RootScriptsEndToEndTest.kt"
-        ],
-        "commits": [
-          "c846ce2"
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -3334,7 +4254,45 @@ window.dashboardLive&&window.dashboardLive("plan",
           "source": "plan.md §5.8",
           "link": "plan.md#58-what-is-refused"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "A module that applies `com.gradle.plugin-publish` was refused with an error that names that plugin and says to leave it out, with Kotlin and without."
+          },
+          {
+            "state": "as-planned",
+            "text": "A module that applies `version-catalog` and `java-gradle-plugin` was refused as two kinds, and told to put the catalog in a module of its own."
+          },
+          {
+            "state": "as-planned",
+            "text": "A Gradle plugin module without Kotlin stayed refused, and the error now says that Kotlin is what it lacks."
+          },
+          {
+            "state": "as-planned",
+            "text": "A Gradle plugin module that declares no plugin once its script has run was refused, and told how to declare one or to publish as a library."
+          },
+          {
+            "state": "as-planned",
+            "text": "A Kotlin Multiplatform module stayed refused, by that plugin's id."
+          },
+          {
+            "state": "as-planned",
+            "text": "A platform stayed refused, by the id `java-platform`."
+          }
+        ],
+        "files": [
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/SupportedModule.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UnsupportedModuleComponentTest.kt",
+          "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/RefusalsGatingTest.kt",
+          "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/RootScriptsEndToEndTest.kt"
+        ],
+        "commits": [
+          "c846ce2"
+        ]
+      }
     },
     {
       "id": "own-modules",
@@ -3351,9 +4309,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "the roadmap §7.1",
         "link": "../65-roadmap-after-1-0-0/architecture.md#71-this-repositorys-own-build"
-      },
-      "asBuilt": {
-        "state": "pending"
       },
       "verdict": {
         "kind": "leave",
@@ -3405,11 +4360,27 @@ window.dashboardLive&&window.dashboardLive("plan",
           "source": "plan.md §4",
           "link": "plan.md#4-non-goals"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "This repository's own modules stayed on `build-logic`'s publication, which did not change, and it builds `1.1.0` as it built `1.0.0`. Their move onto the plugin stays with #79, which is open and waits for `1.1.0` on Maven Central.",
+            "ref": "consequences.md#3-adoption",
+            "excerpt": {
+              "ref": "consequences.md#3-adoption",
+              "heading": "3. Adoption",
+              "paragraph": "Nothing moves onto the two kinds with this change. The builds of the organization that have a Gradle plugin module, a version catalog or a platform, as the roadmap's findings name them, each with its verdict:",
+              "hash": "e7a228afb369"
+            }
+          }
+        ]
+      }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "The publishing plugin publishes two more kinds of module, a Gradle plugin written in Kotlin and a version catalog, and one setting is added. A library that publishes today sees no change and has nothing to set. The change itself publishes nothing: it reaches a build with the framework's `1.1.0`, a release of its own, which #79 waits for.",
     "release": {
       "bump": "feat",
@@ -3423,7 +4394,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "artifact",
         "system": "publishing-plugin",
         "effect": "additive",
-        "summary": "One public setting more, and none removed or renamed. Its POM keeps its three dependencies and gets a new description, and the pages of five settings types change in its API reference.",
+        "summary": "One public setting more, and none removed or renamed. Its POM keeps its three dependencies and gets a new description. In its API reference the pages of nine of its ten public types change: one gains the setting, and the rest is wording.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -3447,7 +4418,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "consumer",
         "system": "publishing-plugin",
         "effect": "additive",
-        "summary": "The module publishes where the build failed before: its jar, sources jar, API reference, POM and module metadata, and a marker for each plugin it declares. It gets every check of a library.",
+        "summary": "The module publishes where the build failed before: its jar, sources jar, API reference, POM and module metadata, and a marker for each plugin it declares. It gets every check of a library. Some messages still call it a library, which #92 is to change; what they say to do is right.",
         "link": "plan.md#53-the-publications"
       },
       {
@@ -3463,7 +4434,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "consumer",
         "system": "publishing-plugin",
         "effect": "none",
-        "summary": "It is refused as before, with another text, which is no part of the framework's surface. MyGameServer's one module and SpartanGraphics' `graphics-bom` are among them.",
+        "summary": "It is refused as before, with another text, which is no part of the framework's surface. MyGameServer's one module and SpartanGraphics' `graphics-bom` are among them. A Kotlin module whose plugins are `.gradle` scripts is not published either, and no message names the script.",
         "link": "consequences.md#3-adoption"
       },
       {
@@ -3471,7 +4442,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "operator",
         "system": null,
         "effect": "additive",
-        "summary": "The integration set and the e2e set run three classes more each, so both take longer, and one more e2e class needs the Gradle Plugin Portal. No module of this repository applies the plugin, so its own publications do not change.",
+        "summary": "The integration set and the e2e set run three classes more each, in about the time they took before, and one more e2e class needs the Gradle Plugin Portal. No module of this repository applies the plugin, so its own publications do not change.",
         "link": "consequences.md#2-blast-radius-in-this-repository"
       },
       {
@@ -3550,8 +4521,179 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     ],
     "conversion": [],
-    "source": "consequences.md §1 to §4; plan.md §5.3, §5.7, §5.11, §8.3",
-    "link": "consequences.md#1-published-artifacts"
+    "source": "consequences.md §1 to §4, §7, §8; final-implementation.md; plan.md §5.3, §5.7, §5.11, §8.3",
+    "link": "consequences.md#1-published-artifacts",
+    "dump": {
+      "computed": {
+        "base": "e2f198c",
+        "merge": "197ce0f",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "acceptance-tests/api/acceptance-tests.api",
+          "module": "acceptance-tests",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": true,
+          "before": {
+            "lines": 62,
+            "classes": 10,
+            "members": 32
+          },
+          "after": {
+            "lines": 63,
+            "classes": 10,
+            "members": 33
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 1,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "markers-core/api/markers-core.api",
+          "module": "markers-core",
+          "changed": false,
+          "before": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "after": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    },
+    "changes": [
+      {
+        "entry": "downstream.0",
+        "system": "publishing-plugin",
+        "what": "The pages of nine of the ten public types change in the API reference, all but that of `UmbrellaJarsSettings`. The plan named five.",
+        "why": "The KDoc says \"module\" wherever a contract holds for more than a library. The plan had left \"library\" in some of those types.",
+        "when": "Document",
+        "ref": "e4af66b",
+        "link": "consequences.md#1-published-artifacts"
+      },
+      {
+        "entry": "downstream.6",
+        "what": "The sets that start nested builds take about as long as before, where the plan expected them to take longer. The README and `CONTRIBUTING.md` keep the time they give for a first run, which was not measured.",
+        "why": "Measured with the downloads in place: the integration set took 2 min 16 s against 2 min 15 s, and the e2e and nonfunctional sets 4 min 3 s against 4 min 5 s.",
+        "when": "Document",
+        "ref": "final-implementation.md#verification",
+        "link": "consequences.md#8-known-gaps"
+      },
+      {
+        "entry": "downstream.5",
+        "system": "publishing-plugin",
+        "what": "One limit more is recorded as a known gap: a precompiled Groovy script plugin is not refused by name.",
+        "why": "The plugin looks for `.gradle.kts` scripts alone, in a module with the plugin that `kotlin-dsl` brings.",
+        "when": "Document",
+        "ref": "fc51f57",
+        "link": "consequences.md#8-known-gaps"
+      },
+      {
+        "entry": "downstream.3",
+        "system": "publishing-plugin",
+        "what": "Some messages say \"library\" in a Gradle plugin module, and one of them in a version catalog too. It is recorded as a known gap and filed as #92.",
+        "why": "The task descriptions and the failure texts stayed as the plan has them, while the KDoc was brought to \"module\".",
+        "when": "Document",
+        "ref": "4ca4fac",
+        "link": "consequences.md#8-known-gaps"
+      }
+    ]
   },
   "tests": {
     "updated": "2026-12-27T20:50:06Z",
@@ -4056,7 +5198,34 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   },
   "roadmap": null,
-  "followUps": [],
+  "followUps": [
+    {
+      "name": "The release of `1.1.0`",
+      "note": "A step of its own, still to be made. #79 waits for it on Maven Central, and this repository's settings move to it afterwards (consequences.md §7)."
+    },
+    {
+      "issue": 91,
+      "title": "`check` leaves out the logging-backend and umbrella-jar checks when their setting comes from an environment variable, a system property or a value source",
+      "note": "A check that is switched on is to run on `check`, whatever its switch comes from. The defect is in `1.0.0` and `1.0.1`, and this change left it as it is (consequences.md §7)."
+    },
+    {
+      "issue": 92,
+      "title": "The publishing plugin's messages say \"library\" in a Gradle plugin module and in a version catalog",
+      "note": "The texts are to fit each kind of module. What they tell the author to do is right already (consequences.md §8)."
+    },
+    {
+      "name": "The first release of either kind by this plugin",
+      "note": "The first release of the framework line after #79. It shows whether Maven Central takes both kinds from the plugin (consequences.md §7, §9)."
+    },
+    {
+      "name": "A precompiled script plugin, published",
+      "note": "When a library of the organization has to publish one (consequences.md §7)."
+    },
+    {
+      "name": "The JVM library plugin beside `kotlin-dsl`",
+      "note": "When a module wants both (consequences.md §7)."
+    }
+  ],
   "documents": [
     {
       "label": "Research: the questions, their verification and the summary",
@@ -4142,7 +5311,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "issueBoards": {
     "8": "../1-jvm-build-framework/8-publishing-plugin/dashboard.html",
     "57": "../1-jvm-build-framework/3-repository-build/57-own-release-guard/dashboard.html",
-    "65": "../65-roadmap-after-1-0-0/dashboard.html"
+    "65": "../65-roadmap-after-1-0-0/dashboard.html",
+    "68": "../68-kotlin-consumer-floor/dashboard.html"
   }
 }
 );

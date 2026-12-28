@@ -37,6 +37,9 @@ internal interface PublishedOutputs : PublishedMetadata {
     /** The incoming artifacts of the module's runtime classpath, which is never the tests' runtime classpath. */
     val runtimeArtifacts: ArtifactCollection
 
+    /** What a consumer compiles against through the module. */
+    val consumerClasspath: ConsumerClassPath
+
     /** The Kotlin files of the module's main sources. */
     val sources: FileCollection
 
@@ -79,6 +82,7 @@ internal class PublicationMetadata(
  * @param metadata the published metadata of the module.
  * @param runtimeArtifacts the incoming artifacts of the module's runtime classpath.
  * @param sources the Kotlin files of the module's main sources.
+ * @param consumerClasspath what a consumer compiles against through the module.
  */
 // Takes the containers and not the project, for the same reason as the class above.
 internal class KotlinJvmOutputs(
@@ -87,6 +91,7 @@ internal class KotlinJvmOutputs(
     metadata: PublishedMetadata,
     override val runtimeArtifacts: ArtifactCollection,
     override val sources: FileCollection,
+    override val consumerClasspath: ConsumerClassPath,
 ) : PublishedOutputs {
     override val jar: Provider<RegularFile> = tasks.named(JAR_TASK, Jar::class.java).flatMap { it.archiveFile }
 
@@ -126,10 +131,12 @@ internal fun Project.publishedMetadata(kind: Provider<ModuleKind> = moduleKind()
     PublicationMetadata(tasks, providers, mavenPublications, kind)
 
 /**
- * The published outputs of this module as a Kotlin/JVM module. It is for a module with the Kotlin JVM plugin.
+ * The published outputs of this module as a Kotlin/JVM module. It is for a module with the Kotlin JVM plugin and the
+ * configuration [KOTLIN_FLOOR_CLASSPATH], which [configureChecks] registers before it calls this function.
  *
  * @param metadata the published metadata of the module.
  * @return the outputs.
+ * @throws org.gradle.api.UnknownDomainObjectException when the module does not have the configuration.
  */
 internal fun Project.kotlinJvmOutputs(metadata: PublishedMetadata = publishedMetadata()): PublishedOutputs {
     val main = extensions.getByType(JavaPluginExtension::class.java).sourceSets.getByName("main")
@@ -140,5 +147,6 @@ internal fun Project.kotlinJvmOutputs(metadata: PublishedMetadata = publishedMet
         runtimeArtifacts = configurations.getByName("runtimeClasspath").incoming.artifacts,
         // The Kotlin plugin adds its source folders to the source set's, so Gradle's own model holds the Kotlin files.
         sources = files(providers.provider { main.allSource.matching { it.include("**/*.kt") } }),
+        consumerClasspath = ConsumerClassPath(configurations.named(KOTLIN_FLOOR_CLASSPATH)),
     )
 }

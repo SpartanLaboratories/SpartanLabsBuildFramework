@@ -10,7 +10,8 @@ import org.gradle.jvm.toolchain.JavaLanguageVersion
 /**
  * The base plugin, `io.github.spartanlaboratories.build.base`: the conventions of a library that do not depend on its
  * Kotlin target. It registers the settings `spartanBuild`, makes the toolchain setting the default of Gradle's own, and
- * brings detekt to a module that applies the Kotlin JVM plugin or Kotlin Multiplatform.
+ * brings detekt to a module that applies the Kotlin JVM plugin or Kotlin Multiplatform. Among the settings, the default
+ * of the Kotlin language version follows the Kotlin floor while that is set.
  *
  * It reads no setting while it is applied, and applies neither Kotlin plugin itself. The named test sets come in
  * through [registerTestSetTasks] and [addTestDependencies], which the plugin that brings the Kotlin target calls.
@@ -24,16 +25,23 @@ internal class BuildBasePlugin : Plugin<Project> {
         target.logger.info("spartanBuild: base plugin {} applied in {}", BuildVersions.FRAMEWORK, target.path)
     }
 
+    // For kotlinFloorRelease, which is Experimental.
+    @OptIn(ExperimentalSpartanBuildApi::class)
     private fun Project.setDefaults(settings: SpartanBuildExtension) {
         with(settings) {
             javaFloor.convention(DEFAULT_JAVA_FLOOR)
             javaToolchain.convention(DEFAULT_JAVA_TOOLCHAIN)
-            kotlinLanguageVersion.convention(DEFAULT_KOTLIN_VERSION)
+            // An invalid floor fails whatever reads the language version, and the failure names the floor.
+            kotlinLanguageVersion.convention(
+                kotlinFloor.map { floor -> kotlinFloorRelease(floor).getOrThrow().let { "${it.major}.${it.minor}" } }
+                    .orElse(DEFAULT_KOTLIN_VERSION),
+            )
             // kotlinApiVersion has no default: unset, it is the language version the library compiles at, also one a
             // script sets in Kotlin's own block.
             testSets.packageRoot.convention(DEFAULT_TEST_PACKAGE_ROOT)
             // A value set after the base plugin's conventions have used the old one would change nothing, so it fails.
-            listOf(javaToolchain, testSets.packageRoot, testSets.packageSuffix).forEach { it.finalizeValueOnRead() }
+            listOf(javaToolchain, kotlinFloor, testSets.packageRoot, testSets.packageSuffix)
+                .forEach { it.finalizeValueOnRead() }
         }
         val rootConfig = layout.settingsDirectory.file(ROOT_DETEKT_CONFIG)
         // Looks for the file each time the setting is read, not when the plugin is applied.

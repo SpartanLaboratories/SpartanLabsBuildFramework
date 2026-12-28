@@ -3,6 +3,7 @@ package com.spartanlabs.testing.component.build.publishing
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.build.publishing.VERIFY_JAVA_FLOOR
+import com.spartanlabs.build.publishing.VERIFY_KOTLIN_FLOOR
 import com.spartanlabs.build.publishing.VERIFY_NO_LOGGING_BACKEND
 import com.spartanlabs.build.publishing.VERIFY_RELEASABLE_METADATA
 import com.spartanlabs.build.publishing.VerifyReleasableMetadata
@@ -270,6 +271,7 @@ class GradlePluginModuleComponentTest {
             "dokkaGeneratePublicationHtml",
             VERIFY_RELEASABLE_METADATA,
             VERIFY_JAVA_FLOOR,
+            VERIFY_KOTLIN_FLOOR,
             VERIFY_NO_LOGGING_BACKEND,
         )
 

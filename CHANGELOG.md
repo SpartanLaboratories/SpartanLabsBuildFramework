@@ -18,6 +18,12 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 - `spartanBuild.checks.releaseMetadata.failOnCatalogSnapshots`, `true` by default: at a release version,
   `verifyReleasableMetadata` fails a version catalog with a `-SNAPSHOT` version in an entry. `false` turns that rule
   off. It reaches version catalogs only. (#78)
+- `spartanBuild.kotlinFloor`, the Kotlin release a library promises to those who compile against it, written in full,
+  such as `"2.3.0"`, with no default. With the JVM library plugin it is, while set, the default of the Kotlin language
+  version and of the `kotlin-stdlib` the library publishes. (#68)
+- `verifyKotlinFloor`, a published-output check of the publishing plugin: it holds a module's classes, the standard
+  library its consumers compile against and what its `api` dependencies expose to `kotlinFloor`. It is part of `check`
+  in a module that publishes a jar, and skipped while the setting is unset. (#68)
 
 ### Changed
 

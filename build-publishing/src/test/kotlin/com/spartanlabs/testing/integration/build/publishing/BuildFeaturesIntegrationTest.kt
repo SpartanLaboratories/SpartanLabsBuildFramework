@@ -6,6 +6,7 @@ import com.spartanlabs.testing.support.build.NestedBuild
 import com.spartanlabs.testing.support.build.PluginSource
 import com.spartanlabs.testing.support.build.ProjectWorkspace
 import com.spartanlabs.testing.support.build.SampleProject
+import com.spartanlabs.testing.support.publishing.CheckSamples
 import com.spartanlabs.testing.support.publishing.LibrarySamples
 import com.spartanlabs.testing.support.publishing.LibrarySamples.withGreeter
 import com.spartanlabs.testing.support.publishing.LibrarySamples.withPluginClass
@@ -36,9 +37,10 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Integration tests - Gradle's configuration cache and isolated projects, in a build that publishes two libraries with
  * a theme to a directory. The first build stores the cache with no problem, and creates neither of the Maven publish
  * plugin's tasks for an upload to Maven Central. The second reuses it and does not generate the API references again.
- * The third has one more style sheet, which reaches the pages. The release-metadata check runs in the first and is up
- * to date in the second. A Gradle plugin module, and a version catalog, which has no footer, stand beside the libraries
- * in all three: both are published in the second as well, and the catalog's API reference is skipped.
+ * The third has one more style sheet, which reaches the pages. The release-metadata check and the Kotlin-floor check of
+ * the libraries, which have a floor, run in the first and are up to date in the second. A Gradle plugin module, and a
+ * version catalog, which has no footer, stand beside the libraries in all three: both are published in the second as
+ * well, and the catalog's API reference is skipped.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class BuildFeaturesIntegrationTest {
@@ -53,7 +55,7 @@ class BuildFeaturesIntegrationTest {
     fun buildThreeTimes() {
         // At a snapshot version and without a key nothing is signed.
         val body = LibrarySamples.published("1.0-SNAPSHOT") + LibrarySamples.CREATED
-        val modules = MODULES.associateWith { LibrarySamples.script(body) } + mapOf(
+        val modules = MODULES.associateWith { LibrarySamples.script(body + CheckSamples.KOTLIN_FLOOR) } + mapOf(
             PLUGIN to LibrarySamples.pluginScript(
                 LibrarySamples.published("1.0-SNAPSHOT") + LibrarySamples.twoPlugins("com.example"),
             ),
@@ -132,6 +134,14 @@ class BuildFeaturesIntegrationTest {
     }
 
     @JUnitTest
+    fun `the Kotlin-floor check runs in the first build and is up to date in the second`() {
+        MODULES.map { ":$it:verifyKotlinFloor" }.forEach {
+            assertEquals(TaskOutcome.SUCCESS, first.task(it)?.outcome, first.output)
+            assertEquals(TaskOutcome.UP_TO_DATE, second.task(it)?.outcome, second.output)
+        }
+    }
+
+    @JUnitTest
     fun `a style sheet added between two builds reaches the pages`() {
         assertEquals(MODULES.map { TaskOutcome.SUCCESS }, third.references(), third.output)
         MODULES.forEach {
@@ -177,7 +187,7 @@ class BuildFeaturesIntegrationTest {
         const val CATALOG = "catalog"
         val MODULES = listOf("a", "b")
         val ARGUMENTS = arrayOf(
-            "publishAllPublicationsToLocalRepository", "dokkaGeneratePublicationHtml",
+            "publishAllPublicationsToLocalRepository", "dokkaGeneratePublicationHtml", "verifyKotlinFloor",
             // Switches Gradle's isolated projects on for the nested build. Gradle names the property `unsafe` because
             // the feature is incubating.
             "-Dorg.gradle.unsafe.isolated-projects=true",

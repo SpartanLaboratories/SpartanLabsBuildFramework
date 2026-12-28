@@ -1,6 +1,6 @@
 {
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "systems": [
     {
       "slug": "spartanlabsbuildframework",
@@ -13,8 +13,8 @@
         "."
       ],
       "version": null,
-      "asIs": {"ref": "feat/issue-78-plugin-and-catalog-modules", "sha": "c73a36b", "date": "2026-12-27T20:32:55Z"},
-      "lastAmended": {"issue": 78, "sha": "c73a36b"},
+      "asIs": {"ref": "feat/issue-68-kotlin-consumer-floor", "sha": "5270ce3", "date": "2026-12-28T04:39:05Z"},
+      "lastAmended": {"issue": 68, "sha": "5270ce3"},
       "board": "index.html",
       "dsl": "workspace.dsl",
       "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/",
@@ -96,7 +96,7 @@
       "c4": {
         "workspace.dsl": "repo.base",
         "base-plugin/workspace.dsl": "repo.base"
-      }, "asIs": {"ref": "feat/issue-78-plugin-and-catalog-modules", "sha": "c73a36b", "date": "2026-12-27T20:32:55Z"}, "lastAmended": {"issue": 78, "sha": "c73a36b"}, "version": "1.1.0"
+      }, "asIs": {"ref": "feat/issue-68-kotlin-consumer-floor", "sha": "5270ce3", "date": "2026-12-28T04:39:05Z"}, "lastAmended": {"issue": 68, "sha": "5270ce3"}, "version": "1.1.0"
     },
     {
       "slug": "jvm-library-plugin",
@@ -105,7 +105,7 @@
       "parent": null,
       "status": "built",
       "visibility": "internal-org",
-      "function": "Makes a module a Kotlin/JVM library of the organization: applies the base plugin, Kotlin/JVM and the binary-compatibility check, hands the settings of spartanBuild to the compilers and the check, turns explicit API mode on and gives the test source set the named test sets.",
+      "function": "Makes a module a Kotlin/JVM library of the organization: applies the base plugin, Kotlin/JVM and the binary-compatibility check, hands the settings of spartanBuild to the compilers and the check, makes the Kotlin floor, where one is set, the version of the standard library a library publishes, turns explicit API mode on and gives the test source set the named test sets.",
       "paths": [
         "build-jvm-library/"
       ],
@@ -119,7 +119,7 @@
       "c4": {
         "workspace.dsl": "repo.jvm",
         "jvm-library-plugin/workspace.dsl": "repo.jvm"
-      }, "asIs": {"ref": "feat/issue-78-plugin-and-catalog-modules", "sha": "c73a36b", "date": "2026-12-27T20:32:55Z"}, "lastAmended": {"issue": 78, "sha": "c73a36b"}, "version": "1.1.0"
+      }, "asIs": {"ref": "feat/issue-68-kotlin-consumer-floor", "sha": "5270ce3", "date": "2026-12-28T04:39:05Z"}, "lastAmended": {"issue": 68, "sha": "5270ce3"}, "version": "1.1.0"
     },
     {
       "slug": "publishing-plugin",
@@ -142,7 +142,7 @@
       "c4": {
         "workspace.dsl": "repo.pub",
         "publishing-plugin/workspace.dsl": "repo.pub"
-      }, "asIs": {"ref": "feat/issue-78-plugin-and-catalog-modules", "sha": "c73a36b", "date": "2026-12-27T20:32:55Z"}, "lastAmended": {"issue": 78, "sha": "c73a36b"}, "version": "1.1.0"
+      }, "asIs": {"ref": "feat/issue-68-kotlin-consumer-floor", "sha": "5270ce3", "date": "2026-12-28T04:39:05Z"}, "lastAmended": {"issue": 68, "sha": "5270ce3"}, "version": "1.1.0"
     },
     {
       "slug": "published-output-checks",
@@ -151,13 +151,20 @@
       "parent": null,
       "status": "built",
       "visibility": "internal-org",
-      "function": "Fails a build whose published output breaks an organization rule: four checks, each a scan with no Gradle type and a task around it (the Java floor, no logging backend, releasable metadata, and the umbrella jars, off by default), set in the block checks and joined to check; the release-metadata check also runs before every publication and, in a version catalog, finds an entry that asks for a snapshot at a release. Registered by the publishing plugin in its module; a version catalog, which has no jar, gets the release-metadata check alone.",
+      "function": "Fails a build whose published output breaks an organization rule: five checks, each a scan with no Gradle type and a task around it (the Java floor, the Kotlin floor while the module sets one, no logging backend, releasable metadata, and the umbrella jars, off by default), set in the block checks and joined to check; the release-metadata check also runs before every publication and, in a version catalog, finds an entry that asks for a snapshot at a release. Registered by the publishing plugin in its module; a version catalog, which has no jar, gets the release-metadata check alone.",
       "paths": [
         "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/CatalogReader.kt",
         "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/CheckResults.kt",
         "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Checks.kt",
         "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ConsumerClassPath.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ConsumerGraph.kt",
         "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/JavaFloorScan.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinClassFile.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinFloorCheck.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinFloorFindings.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinFloorScan.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinLine.kt",
         "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/LoggingBackendScan.kt",
         "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/MetadataCheck.kt",
         "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PublishedOutputs.kt",
@@ -165,38 +172,47 @@
         "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ReleasableMetadataScan.kt",
         "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/UmbrellaJarScan.kt",
         "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyJavaFloor.kt",
+        "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyKotlinFloor.kt",
         "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyNoLoggingBackend.kt",
         "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyReleasableMetadata.kt",
         "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyUmbrellaJars.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ChecksRegistrationComponentTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ChecksSettingsComponentTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/JavaFloorScanComponentTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/KotlinFloorScanComponentTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/LoggingBackendScanComponentTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/PublishedOutputsComponentTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ReleasableCatalogScanComponentTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ReleasableMetadataScanComponentTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/UmbrellaJarScanComponentTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyJavaFloorComponentTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyKotlinFloorComponentTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyNoLoggingBackendComponentTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyReleasableMetadataComponentTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyUmbrellaJarsComponentTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/CatalogReaderDeterministicTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/CheckResultsDeterministicTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/JavaFloorScanDeterministicTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/KotlinClassFileDeterministicTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/KotlinFloorFindingsDeterministicTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/KotlinLineDeterministicTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/LoggingBackendScanDeterministicTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/ReleasableMetadataScanDeterministicTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/UmbrellaJarScanDeterministicTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/ChecksNamesGatingTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/KotlinFloorGatingTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/UmbrellaModuleFolderGatingTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ChecksWiringIntegrationTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ConfigurationCacheReuseIntegrationTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/JavaFloorCheckIntegrationTest.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/KotlinFloorCheckIntegrationTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/LoggingBackendCheckIntegrationTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/LoggingBackendRegistrationIntegrationTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ReleasableCatalogIntegrationTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ReleasableMetadataIntegrationTest.kt",
         "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/UmbrellaJarsIntegrationTest.kt",
-        "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/CheckSamples.kt"
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/CheckSamples.kt",
+        "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/KotlinFiles.kt"
       ],
       "published": "1.0.1",
       "plannedBy": {
@@ -208,7 +224,7 @@
       "c4": {
         "workspace.dsl": "repo.chk",
         "published-output-checks/workspace.dsl": "repo.chk"
-      }, "asIs": {"ref": "feat/issue-78-plugin-and-catalog-modules", "sha": "c73a36b", "date": "2026-12-27T20:32:55Z"}, "lastAmended": {"issue": 78, "sha": "c73a36b"}, "version": "1.1.0"
+      }, "asIs": {"ref": "feat/issue-68-kotlin-consumer-floor", "sha": "5270ce3", "date": "2026-12-28T04:39:05Z"}, "lastAmended": {"issue": 68, "sha": "5270ce3"}, "version": "1.1.0"
     },
     {
       "slug": "markers",
@@ -276,7 +292,7 @@
       "c4": {
         "workspace.dsl": "repo.at",
         "acceptance-tests/workspace.dsl": "repo.at"
-      }, "asIs": {"ref": "feat/issue-78-plugin-and-catalog-modules", "sha": "c73a36b", "date": "2026-12-27T20:32:55Z"}, "lastAmended": {"issue": 78, "sha": "c73a36b"}
+      }, "asIs": {"ref": "feat/issue-68-kotlin-consumer-floor", "sha": "5270ce3", "date": "2026-12-28T04:39:05Z"}, "lastAmended": {"issue": 68, "sha": "5270ce3"}
     },
     {
       "slug": "continuous-integration",

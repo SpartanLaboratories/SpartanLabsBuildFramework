@@ -1,5 +1,5 @@
 // acceptance-tests — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-78-plugin-and-catalog-modules c73a36b (2026-12-27). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-68-kotlin-consumer-floor 5270ce3 (2026-12-28). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -22,7 +22,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 roots = component "Root-script tests" "Which root build scripts a library of several modules can have, the base plugin alone, and two framework versions in one build." "end-to-end tests" "Internal"
                 kinds = component "Module-kind tests" "Publish a Gradle plugin and a version catalog, unsigned and signed, and have a consumer take each; and publish a module with kotlin-dsl, or have it refused for a precompiled script plugin." "end-to-end tests" "Internal"
                 kindSample = component "PublishedModuleSample" "What the samples of a Gradle plugin module and of a version catalog share: the publishing settings, a repository of the build's own, the sample's Gradle plugin and the signing key of a release." "internal object" "Internal"
-                cache = component "Cache and isolation tests" "The configuration cache stored and reused, and a publication under isolated projects." "nonfunctional tests" "Internal"
+                kotlinFloor = component "Kotlin-floor tests" "Publish a library that promises Kotlin 2.2.0 and have a consumer on it compile, and have the same consumer refused by a library without a floor; and publish libraries on a newer Kotlin plugin." "end-to-end tests" "Internal"
+                cache = component "Cache and isolation tests" "The configuration cache stored and reused, and a publication under isolated projects, each with the Kotlin-floor check." "nonfunctional tests" "Internal"
                 readme = component "README tests" "Build the library the README describes, its other form, and every other Kotlin block as a module's script, under the README's own settings." "end-to-end tests" "Internal"
             }
             rb = container "Repository build" "Gives nested-build tasks their lock, directories and timeout, and names the release that builds the module." "Included build"
@@ -61,6 +62,12 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.at.kinds -> repo.jvm "Apply, as published"
         repo.at.kinds -> repo.pub "Apply, as published"
         repo.at.kindSample -> repo.at.sample "Takes the group, the version and the address of"
+        repo.at.kotlinFloor -> repo.at.repos "Take the framework from"
+        repo.at.kotlinFloor -> repo.at.sample "Take the group, the version and the settings' values of"
+        repo.at.kotlinFloor -> repo.th "Run nested builds with"
+        repo.at.kotlinFloor -> repo.cat "Import, as published"
+        repo.at.kotlinFloor -> repo.jvm "Apply, as published"
+        repo.at.kotlinFloor -> repo.pub "Apply, as published"
         repo.at.cache -> repo.at.repos "Take the framework from"
         repo.at.cache -> repo.th "Run nested builds with"
         repo.at.readme -> repo.at.repos "Take the framework from"

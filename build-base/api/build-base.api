@@ -9,6 +9,7 @@ public abstract class com/spartanlabs/build/SpartanBuildExtension {
 	public abstract fun getJavaFloor ()Lorg/gradle/api/provider/Property;
 	public abstract fun getJavaToolchain ()Lorg/gradle/api/provider/Property;
 	public abstract fun getKotlinApiVersion ()Lorg/gradle/api/provider/Property;
+	public abstract fun getKotlinFloor ()Lorg/gradle/api/provider/Property;
 	public abstract fun getKotlinLanguageVersion ()Lorg/gradle/api/provider/Property;
 	public abstract fun getStaticAnalysis ()Lcom/spartanlabs/build/StaticAnalysisSettings;
 	public abstract fun getTestSets ()Lcom/spartanlabs/build/TestSetsSettings;

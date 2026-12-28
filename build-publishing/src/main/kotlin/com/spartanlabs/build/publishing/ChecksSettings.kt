@@ -15,10 +15,11 @@ import org.gradle.api.tasks.Nested
 
 /**
  * The settings of the checks of a module's published output. The Java-floor check, the release-metadata check and the
- * logging-backend check run by default; the two umbrella-jar checks run once [umbrellaJars] names a module. A script
- * switches the logging-backend check off, bars more modules, states the strict pins and names an umbrella's modules
- * here. The Java floor the checks hold the module to is `spartanBuild.javaFloor`. A version catalog has the
- * release-metadata check alone.
+ * logging-backend check run by default; the Kotlin-floor check runs while `spartanBuild.kotlinFloor` is set, and the
+ * two umbrella-jar checks run once [umbrellaJars] names a module. A script switches the logging-backend check off,
+ * bars more modules, states the strict pins and names an umbrella's modules here. The floors the checks hold the module
+ * to are `spartanBuild.javaFloor` and `spartanBuild.kotlinFloor`. A version catalog has the release-metadata check
+ * alone.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.

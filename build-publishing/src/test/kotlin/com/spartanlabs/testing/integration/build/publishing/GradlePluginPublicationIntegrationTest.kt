@@ -8,6 +8,7 @@ import com.spartanlabs.testing.support.build.PluginSource
 import com.spartanlabs.testing.support.build.PomFile
 import com.spartanlabs.testing.support.build.ProjectWorkspace
 import com.spartanlabs.testing.support.build.SampleProject
+import com.spartanlabs.testing.support.build.catalogVersion
 import com.spartanlabs.testing.support.build.fileNames
 import com.spartanlabs.testing.support.build.moduleDirectory
 import com.spartanlabs.testing.support.build.withoutChecksums
@@ -56,10 +57,13 @@ class GradlePluginPublicationIntegrationTest {
             "a" to listOf(PluginIds.KOTLIN_JVM, "java-gradle-plugin", PluginIds.PUBLISHING),
             "b" to listOf(PluginIds.PUBLISHING, "java-gradle-plugin", PluginIds.KOTLIN_JVM),
         )
+        // The version of the Kotlin plugin itself, which a module that applies it alone is compiled at.
+        //language=kotlin
+        val floor = """spartanBuild { kotlinFloor = "${catalogVersion("kotlin")}" }""" + "\n"
         val modules = orders.mapValues { (module, plugins) ->
             val declared = LibrarySamples.twoPlugins("com.example.$module")
             LibrarySamples.pluginScript(
-                LibrarySamples.published("1.0-SNAPSHOT") + CheckSamples.TARGET_11 + declared,
+                LibrarySamples.published("1.0-SNAPSHOT") + CheckSamples.TARGET_11 + floor + declared,
                 plugins,
             )
         }
@@ -157,7 +161,9 @@ class GradlePluginPublicationIntegrationTest {
     fun `the checks run, and the metadata check before the module's first publication`() {
         val paths = result.tasks.map { it.path }
         MODULES.forEach { module ->
-            listOf("verifyReleasableMetadata", "verifyJavaFloor", "verifyNoLoggingBackend").forEach {
+            val checks =
+                listOf("verifyReleasableMetadata", "verifyJavaFloor", "verifyKotlinFloor", "verifyNoLoggingBackend")
+            checks.forEach {
                 assertEquals(TaskOutcome.SUCCESS, result.task(":$module:$it")?.outcome, result.output)
             }
             val publications = paths.filter { it.startsWith(":$module:publish") && it.endsWith("ToLocalRepository") }
