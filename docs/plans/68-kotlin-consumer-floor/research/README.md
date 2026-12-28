@@ -267,6 +267,23 @@ folder:
 - **A module with the Kotlin plugin alone** failed at `2.3.0` for its own classes and for the standard library, both of
   2.5.0, and passed once its script set the language version and `coreLibrariesVersion` itself.
 
+**In seven more modules,** for what the check reads beside jars and versions that a dependency asks for:
+
+- **`versionMapping` shows in the module metadata alone.** A library at `2.3.0`, with an `implementation` dependency on
+  a 2.5.0 project and its API variant mapped to the run-time class path, published `kotlin-stdlib` 2.5.0 in that
+  variant, while the class path of its consumers held 2.3.0. The check failed it for the file, and passed the same
+  library without the mapping.
+- **A version that no dependency asks for** was found, from a `force` and from a resolution rule to 2.5.0. Gradle's
+  reasons for it were "requested, forced", and "requested" with the rule's own text.
+- **A class of a pre-release compiler** was found by its flag. A module compiled at language version 2.6, which is
+  experimental in the Kotlin plugin 2.5.0, failed at `2.6.0` for that flag alone. So did a module that has it as an
+  `api` dependency, and the failure named the project. That one compiled only with `-Xskip-prerelease-check`.
+- **Gradle's plugin validation** passed the form of the task without a warning.
+
+**Under the detekt rules this repository's modules have,** 2.0.0-alpha.7 with its default configuration: a
+`Serializable` record needs a `serialVersionUID` of its own, a file that begins with its only class has to bear that
+class's name, and a number of the class-file format needs a named constant, for which a line comment does not stand in.
+
 ### Claims about this repository
 
 What the findings say of this repository's code holds at `197ce0f`.
