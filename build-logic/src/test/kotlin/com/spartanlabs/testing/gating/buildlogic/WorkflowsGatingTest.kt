@@ -28,7 +28,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  * `Plugin tests (TestKit)` passes only when all of them did. Each job that runs Gradle installs the toolchain's JDK, the
  * job of a set may last twice as long as one nested-build task, and `contents: read` is the only permission. In every
  * workflow file each action is pinned to a commit, with its release beside it, and `setup-gradle` is at a v5 release.
- * The one exception is the organization's shared release workflow, which every library calls from its `main`.
+ * The two exceptions are the organization's shared workflows, the release and the footer cleanup, which its repositories
+ * call from their `main`.
  *
  * The Gradle commands of `ci.yml` are three, and `--stacktrace` and `--continue` are their only options. The step
  * directly before each installs the init script that makes the job's builds and their nested builds ask a mirror of
@@ -183,16 +184,19 @@ class WorkflowsGatingTest {
     }
 
     @JUnitTest
-    fun `every action but the shared release workflow is pinned to a commit with its release beside it`() {
+    fun `every action but the two shared workflows is pinned to a commit with its release beside it`() {
         // The owner, the repository and a path inside it, then the commit's 40 hexadecimal digits and the release.
         //language=RegExp
         val pinned = Regex("""uses: [\w.-]+/[\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+""")
 
-        // The organization's own workflow is called from main, so that a change to it reaches every library at once.
-        val shared = "uses: SpartanLaboratories/.github/.github/workflows/library-release.yml@main"
+        // The organization's own workflows are called from main, so that a change to one reaches every caller at once.
+        // Each is named whole, so any other workflow of the organization still needs a pin.
+        val shared = listOf("library-release.yml", "post-footer-cleanup.yml")
+            .map { "uses: SpartanLaboratories/.github/.github/workflows/$it@main" }
 
         assertTrue(uses.isNotEmpty())
-        assertEquals(listOf(shared), uses.filterNot { pinned.matches(it) })
+        // The files are listed in no fixed order, so the entries are sorted, as the names above are.
+        assertEquals(shared, uses.filterNot { pinned.matches(it) }.sorted())
     }
 
     @JUnitTest
