@@ -43,16 +43,20 @@ import org.junit.jupiter.api.Test as JUnitTest
  * and the pages of the API reference, where the setting is unset, keeps the fixtures out, also set late, or publishes
  * them, also under another artifact id; and the outcome of the test-fixtures check, which passes where the publication
  * does what the setting says, and fails for a variant the script adds and for fixtures there are none of. Published
- * fixtures without KDoc fail the reference and those without a modifier do not compile. A second build shows that a
- * script that publishes them without the opt-in does not compile.
+ * fixtures without KDoc fail the reference and those without a modifier do not compile. Another module of the build
+ * compiles its tests against fixtures that are kept out, and against those published under another artifact id. Other
+ * builds show that a script that publishes the fixtures without the opt-in does not compile, and what the plugin says
+ * at info level of a module that publishes them on purpose.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class TestFixturesPublicationIntegrationTest {
 
-    //region the two builds
+    //region the builds
     private lateinit var workspace: ProjectWorkspace
     private lateinit var result: BuildResult
+    private lateinit var ofUsers: Map<String, BuildResult>
     private lateinit var withoutOptIn: BuildResult
+    private lateinit var atInfoLevel: BuildResult
 
     @BeforeAll
     fun runTheBuilds() {
@@ -62,17 +66,21 @@ class TestFixturesPublicationIntegrationTest {
                 KEPT_WITHOUT to LibrarySamples.script(PUBLISHED_AS + LibrarySamples.FIXTURES_KEPT_OUT),
                 PUBLISHED_WITHOUT to LibrarySamples.script(PUBLISHED_AS + LibrarySamples.FIXTURES_PUBLISHED),
                 BROUGHT to LibrarySamples.script(PUBLISHED_AS),
-            )
+            ) + USERS.entries.associate { (user, library) -> user to userScript(library) }
         val modules = SampleProject.multiProject(PluginSource.Injected, "sample", "", scripts)
-        val sample = (scripts.keys - PLUGIN_MODULES.keys).fold(modules) { build, module -> build.withGreeter(module) }
+        val libraries = scripts.keys - PLUGIN_MODULES.keys - USERS.keys
+        val sample = libraries.fold(modules) { build, module -> build.withGreeter(module) }
         val plugins = PLUGIN_MODULES.keys.fold(sample) { build, module -> build.withPluginClass(module) }
         // Where the fixtures are not published on purpose, neither KDoc nor a modifier is asked of them.
         val fixtures = (LIBRARIES + PLUGIN_MODULES).keys.fold(plugins) { build, module ->
             if (module in PLAIN) build.withFixture(module, "class Fixture\n") else build.withFixture(module)
         }
+        val users = USERS.keys.fold(fixtures) { build, module ->
+            build.withFile("$module/src/test/kotlin/sample/user/FixtureUse.kt", FIXTURE_USE)
+        }
         workspace = ProjectWorkspace.create("tf").getOrThrow()
         workspace.write(
-            fixtures.withFixture(UNDOCUMENTED, "public class Fixture\n")
+            users.withFixture(UNDOCUMENTED, "public class Fixture\n")
                 .withFixture(IMPLICIT, "/** A fixture. */\nclass Fixture\n"),
         ).getOrThrow()
 
@@ -85,6 +93,10 @@ class TestFixturesPublicationIntegrationTest {
             ":$UNDOCUMENTED:$REFERENCE",
             "--continue",
         )
+        // Each in a build of its own: fixtures that are not found fail a whole build, before it runs a task.
+        ofUsers = USERS.keys.associateWith {
+            NestedBuild(workspace, PluginSource.Injected).run(":$it:$TEST_COMPILATION")
+        }
 
         val script = LibrarySamples.script(
             LibrarySamples.SETTINGS + LibrarySamples.FIXTURES_PUBLISHED.lines().drop(1).joinToString("\n"),
@@ -93,6 +105,16 @@ class TestFixturesPublicationIntegrationTest {
         withoutOptIn = ProjectWorkspace.create("to").getOrThrow().use { other ->
             other.write(SampleProject.singleProject(PluginSource.Injected, "sample", script)).getOrThrow()
             NestedBuild(other, PluginSource.Injected).buildAndFail("help")
+        }
+
+        val told = mapOf(
+            PUBLISHED to library(LibrarySamples.FIXTURES_PUBLISHED),
+            PUBLISHED_WITHOUT to scripts.getValue(PUBLISHED_WITHOUT),
+            BROUGHT to scripts.getValue(BROUGHT),
+        )
+        atInfoLevel = ProjectWorkspace.create("ti").getOrThrow().use { other ->
+            other.write(SampleProject.multiProject(PluginSource.Injected, "sample", "", told)).getOrThrow()
+            NestedBuild(other, PluginSource.Injected).build("help", "--info")
         }
     }
 
@@ -103,6 +125,13 @@ class TestFixturesPublicationIntegrationTest {
 
     private fun library(body: String): String =
         LibrarySamples.script(PUBLISHED_AS + FIXTURES_API + body, LibrarySamples.WITH_TEST_FIXTURES)
+
+    /** The script of a module that publishes nothing and takes the test fixtures of [library] in its tests. */
+    private fun userScript(library: String): String =
+        LibrarySamples.script(
+            CheckSamples.dependency("testImplementation", "testFixtures(project(\":$library\"))"),
+            listOf(PluginIds.JVM_LIBRARY),
+        )
 
     private fun pluginModule(body: String): String =
         LibrarySamples.pluginScript(
@@ -137,6 +166,11 @@ class TestFixturesPublicationIntegrationTest {
         Files.walk(workspace.resolve("$module/build/dokka/html")).use { files ->
             files.map { it.toString().replace('\\', '/') }.filter { it.endsWith(".html") }.toList()
         }
+
+    private fun assertCompiles(user: String) {
+        val build = ofUsers.getValue(user)
+        assertEquals(TaskOutcome.SUCCESS, build.task(":$user:$TEST_COMPILATION")?.outcome, build.output)
+    }
 
     private fun assertInOutput(text: String) = assertTrue(text in result.output, "$text\nis not in\n${result.output}")
     //endregion
@@ -190,6 +224,28 @@ class TestFixturesPublicationIntegrationTest {
         listOf(PUBLISHED_PLUGIN, KEPT_PLUGIN).forEach {
             assertFalse("Declares capability com.example:$it-test-fixtures" in result.output, result.output)
         }
+    }
+    //endregion
+
+    //region inside the build
+    @JUnitTest
+    fun `another module of the build compiles its tests against fixtures that are kept out`() {
+        assertCompiles(USER_OF_KEPT)
+    }
+
+    @JUnitTest
+    fun `another module of the build finds fixtures published under another artifact id by their project`() {
+        assertCompiles(USER_OF_RENAMED)
+    }
+
+    @JUnitTest
+    fun `the plugin says at info level which module publishes its fixtures on purpose, and of none without fixtures`() {
+        val output = atInfoLevel.output
+        val told = output.lines().filter { it.endsWith(" publishes its test fixtures on purpose") }
+
+        assertEquals(listOf("spartanBuild: :$PUBLISHED publishes its test fixtures on purpose"), told, output)
+        // The module without fixtures was configured too.
+        assertTrue(output.lines().any { it.endsWith(" applied in :$PUBLISHED_WITHOUT") }, output)
     }
     //endregion
 
@@ -256,6 +312,7 @@ class TestFixturesPublicationIntegrationTest {
     private companion object {
         const val TASK = "verifyTestFixturesPublication"
         const val FIXTURES_COMPILATION = "compileTestFixturesKotlin"
+        const val TEST_COMPILATION = "compileTestKotlin"
         const val REFERENCE = "dokkaGeneratePublicationHtml"
 
         const val UNSET = "unset"
@@ -271,6 +328,22 @@ class TestFixturesPublicationIntegrationTest {
         const val PUBLISHED_PLUGIN = "published-plugin"
         const val KEPT_WITHOUT = "kept-without"
         const val PUBLISHED_WITHOUT = "published-without"
+
+        const val USER_OF_KEPT = "user-of-kept"
+        const val USER_OF_RENAMED = "user-of-renamed"
+
+        /** The modules whose tests use the test fixtures of another module of the build, each with that module. */
+        val USERS = mapOf(USER_OF_KEPT to KEPT, USER_OF_RENAMED to RENAMED)
+
+        /** A test source that uses the test fixtures of another module. */
+        //language=kotlin
+        val FIXTURE_USE = """
+            |package sample.user
+            |
+            |class FixtureUse {
+            |    val fixture: Any = sample.Fixture()
+            |}
+            |""".trimMargin()
 
         /** The module whose library the test fixtures of the others bring. */
         const val BROUGHT = "brought"

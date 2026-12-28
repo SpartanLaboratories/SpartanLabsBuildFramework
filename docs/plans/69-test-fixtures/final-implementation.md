@@ -32,7 +32,8 @@ reports and the log lines are the ones the plan gives.
 
 ## Deviations
 
-1. **There are test cases the plan does not list** (section [9.2](plan.md#92-build-publishing-in-memory)). Each holds
+1. **There are test cases the plan does not list** (sections
+   [9.2](plan.md#92-build-publishing-in-memory) and [9.3](plan.md#93-build-publishing-nested-builds)). Each holds
    something the design says that no listed case would notice if it broke.
    - `VersionCatalogModuleComponentTest`: a catalog with Kotlin in which the setting is unset as well. The check then has
      two reasons to be skipped (section [5.5](plan.md#55-the-check)), and the listed case, with the setting on, does not
@@ -43,6 +44,18 @@ reports and the log lines are the ones the plan gives.
    - `TestFixturesPublicationComponentTest`: other coordinates while the fixtures are kept out or the setting is unset.
      No capability is added there, since unset nothing moves (section [1](plan.md#1-requirements)), and the listed cases
      look at published fixtures alone.
+   - `VersionCatalogModuleComponentTest`: a catalog with Kotlin and test fixtures whose setting is `PUBLISHED`. It
+     publishes its TOML file alone, and the test-fixtures check is out of `check` and skipped because the module
+     publishes no jar. No check builds the jar of the fixtures. The listed case has the setting at `KEPT_OUT`, with
+     which the fixtures are not read in any kind of module.
+   - `TestFixturesPublicationIntegrationTest`: another module of the same build compiles a test against fixtures that are
+     kept out, and one against fixtures published under another artifact id, asked for by the project. Both settings
+     leave the use inside the build as it is (sections [5.2](plan.md#52-kept-out) and
+     [5.4](plan.md#54-the-coordinates-a-consumer-asks-for)). Each has a nested build of its own, since fixtures that are
+     not found fail a whole build.
+   - `TestFixturesPublicationIntegrationTest`: the line at info level (section
+     [5.3](plan.md#53-published-on-purpose)) is there for a module that publishes its fixtures on purpose, and not for
+     one with the same setting and no `java-test-fixtures`.
 
 ## Verification
 
@@ -61,6 +74,10 @@ place. `--rerun` makes a task run again whose result is up to date; a time is th
 | `./gradlew dokkaGeneratePublicationHtml` | passed; `build/dokka/html` has pages for `TestFixturesSettings` and `TestFixturesPublication` | 38 s |
 
 - **No test failed or was skipped** in these runs.
+- **Four test cases came after these runs:** one in `VersionCatalogModuleComponentTest` and three in
+  `TestFixturesPublicationIntegrationTest`. With them `./gradlew :build-publishing:check` passed with 479 tests in
+  `test`, and `TestFixturesPublicationIntegrationTest`, run by itself, with 14. The other integration classes were not
+  run again.
 - **The times are single runs.** The acceptance sets were not timed on the code before this work.
 - **The README and `CONTRIBUTING.md` keep the time they give for a first run,** about half an hour, which was not
   measured.

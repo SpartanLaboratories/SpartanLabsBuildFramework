@@ -2,6 +2,7 @@ package com.spartanlabs.testing.component.build.publishing
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.build.ExperimentalSpartanBuildApi
 import com.spartanlabs.build.publishing.TestFixturesPublication
 import com.spartanlabs.build.publishing.VERIFY_JAVA_FLOOR
 import com.spartanlabs.build.publishing.VERIFY_KOTLIN_FLOOR
@@ -228,6 +229,28 @@ class VersionCatalogModuleComponentTest {
             "the module publishes a jar",
             project.evaluated().tasks.getByName(VERIFY_TEST_FIXTURES_PUBLICATION).skipReason(),
         )
+    }
+
+    @OptIn(ExperimentalSpartanBuildApi::class)
+    @JUnitTest
+    fun `with test fixtures published on purpose, the files are the same and the checks are still off`() {
+        listOf(
+            listOf(PluginIds.KOTLIN_JVM, "java-test-fixtures", "version-catalog", PluginIds.PUBLISHING),
+            listOf(PluginIds.PUBLISHING, "version-catalog", "java-test-fixtures", PluginIds.KOTLIN_JVM),
+        ).forEachIndexed { index, plugins ->
+            val project = inMemoryCatalog(directory.resolve("$index"), *plugins.toTypedArray())
+            // The Kotlin floor's check has inputs only with a floor.
+            project.spartanBuild.kotlinFloor.set("2.3.0")
+            project.testFixturesSettings.publication.set(TestFixturesPublication.PUBLISHED)
+
+            val files = project.evaluated().publishedFiles()
+            assertEquals(listOf<Pair<String?, String>>(null to "toml"), files, "$plugins")
+            assertFalse(VERIFY_TEST_FIXTURES_PUBLICATION in project.dependenciesOf("check"), "$plugins")
+            val skipReason = project.tasks.getByName(VERIFY_TEST_FIXTURES_PUBLICATION).skipReason()
+            assertEquals("the module publishes a jar", skipReason, "$plugins")
+            // No check asks for the fixtures' jar or their libraries either.
+            kotlinChecks.forEach { assertEquals(emptySet(), project.dependenciesOf(it), "$plugins: $it") }
+        }
     }
 
     @JUnitTest
