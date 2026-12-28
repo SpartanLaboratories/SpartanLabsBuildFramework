@@ -24,7 +24,7 @@ import org.gradle.api.plugins.ExtensionAware
  * kind:
  *
  * - A library is published as `maven`, with its jar, its sources and its API reference. `check` generates the
- *   reference and runs the checks of the published jar, by the settings of `checks`.
+ *   reference and runs the checks of the published jar, by the settings of `checks` and of `spartanBuild`.
  * - A module of Gradle plugins, one with `java-gradle-plugin`, has the same under Gradle's own publication
  *   `pluginMaven`, and a marker publication for each plugin it declares. A marker's POM takes its name and its
  *   description from the declaration, and from `pom` where the declaration gives none.
@@ -69,7 +69,7 @@ internal class BuildPublishingPlugin @Inject constructor(private val features: B
 
         target.configurePublication(pom, repository, features.isolatedProjects.active)
         target.configureApiDocs(apiDocs)
-        target.configureChecks(checks, settings.javaFloor)
+        target.configureChecks(checks, settings.javaFloor, settings.kotlinFloor)
         // One action, whose first step stops the others: Gradle runs each action even when an earlier one has failed,
         // and a module of another kind is to fail with one error.
         target.afterEvaluate { project ->

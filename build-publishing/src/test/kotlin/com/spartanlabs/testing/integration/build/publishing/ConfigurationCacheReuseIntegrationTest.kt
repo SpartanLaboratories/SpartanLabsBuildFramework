@@ -6,6 +6,7 @@ import com.spartanlabs.testing.support.build.NestedBuild
 import com.spartanlabs.testing.support.build.PluginSource
 import com.spartanlabs.testing.support.build.ProjectWorkspace
 import com.spartanlabs.testing.support.build.SampleProject
+import com.spartanlabs.testing.support.publishing.CheckSamples
 import com.spartanlabs.testing.support.publishing.LibrarySamples
 import com.spartanlabs.testing.support.publishing.LibrarySamples.withGreeter
 //endregion
@@ -32,10 +33,10 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Integration tests - the configuration cache in builds of a library with the checks: `check` stores the cache with no
- * problem and the next `check` reuses it; so does a publication to Maven Local, a folder of the workspace; and a build
- * with another release tag reuses the cache too, and its release-metadata check sees the new tag, which passes or fails
- * as the tag says.
+ * Integration tests - the configuration cache in builds of a library with the checks and a Kotlin floor: `check` stores
+ * the cache with no problem and the next `check` reuses it; so does a publication to Maven Local, a folder of the
+ * workspace; and a build with another release tag reuses the cache too, and its release-metadata check sees the new
+ * tag, which passes or fails as the tag says.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class ConfigurationCacheReuseIntegrationTest {
@@ -50,7 +51,7 @@ class ConfigurationCacheReuseIntegrationTest {
         val library = SampleProject.singleProject(
             PluginSource.Injected,
             "sample",
-            LibrarySamples.script(LibrarySamples.published(VERSION)),
+            LibrarySamples.script(LibrarySamples.published(VERSION) + CheckSamples.KOTLIN_FLOOR),
         )
         workspace = ProjectWorkspace.create("cc").getOrThrow()
         workspace.write(library.withGreeter()).getOrThrow()
@@ -79,6 +80,15 @@ class ConfigurationCacheReuseIntegrationTest {
         assertFalse("problem" in checks[0].output, checks[0].output)
         assertTrue(checks[1].reused(), checks[1].output)
         checks.forEach { assertEquals(TaskOutcome.SUCCESS, it.task(":check")?.outcome, it.output) }
+    }
+
+    @JUnitTest
+    fun `the Kotlin-floor check runs in the first check and is up to date in the next`() {
+        assertEquals(
+            listOf(TaskOutcome.SUCCESS, TaskOutcome.UP_TO_DATE),
+            checks.map { it.task(":verifyKotlinFloor")?.outcome },
+            checks[1].output,
+        )
     }
 
     @JUnitTest

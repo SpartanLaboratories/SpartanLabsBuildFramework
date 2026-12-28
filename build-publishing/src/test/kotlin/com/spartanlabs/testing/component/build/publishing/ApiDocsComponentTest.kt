@@ -142,6 +142,14 @@ class ApiDocsComponentTest {
     }
 
     @JUnitTest
+    fun `the Kotlin floor's language version reaches Dokka through the JVM library plugin`() {
+        val project = inMemoryProject(directory, PluginIds.PUBLISHING, PluginIds.JVM_LIBRARY)
+        project.spartanBuild.kotlinFloor.set("2.3.0")
+
+        assertEquals("2.3", project.main.languageVersion.get())
+    }
+
+    @JUnitTest
     fun `a version the script gives Kotlin itself reaches Dokka`() {
         val project = inMemoryProject(directory, PluginIds.JVM_LIBRARY, PluginIds.PUBLISHING)
         project.extensions.getByType(KotlinJvmProjectExtension::class.java).target.compilerOptions {

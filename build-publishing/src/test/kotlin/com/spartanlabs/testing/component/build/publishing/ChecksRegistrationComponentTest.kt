@@ -2,12 +2,15 @@ package com.spartanlabs.testing.component.build.publishing
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.build.publishing.KOTLIN_FLOOR_CLASSPATH
 import com.spartanlabs.build.publishing.VERIFY_JAVA_FLOOR
+import com.spartanlabs.build.publishing.VERIFY_KOTLIN_FLOOR
 import com.spartanlabs.build.publishing.VERIFY_NO_LOGGING_BACKEND
 import com.spartanlabs.build.publishing.VERIFY_RELEASABLE_METADATA
 import com.spartanlabs.build.publishing.VERIFY_UMBRELLA_JAVADOC_JAR
 import com.spartanlabs.build.publishing.VERIFY_UMBRELLA_SOURCES_JAR
 import com.spartanlabs.build.publishing.VerifyJavaFloor
+import com.spartanlabs.build.publishing.VerifyKotlinFloor
 import com.spartanlabs.build.publishing.VerifyNoLoggingBackend
 import com.spartanlabs.build.publishing.VerifyReleasableMetadata
 import com.spartanlabs.build.publishing.VerifyUmbrellaJavadocJar
@@ -26,6 +29,8 @@ import com.spartanlabs.testing.support.publishing.trueFromValueSource
 //region 2. Intended Function
 import com.vanniktech.maven.publish.MavenPublishBaseExtension
 import org.gradle.api.Project
+import org.gradle.api.attributes.LibraryElements
+import org.gradle.api.attributes.Usage
 import org.gradle.api.provider.Provider
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.tasks.CacheableTask
@@ -47,11 +52,12 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Component tests - the registration of the five checks in an in-memory project: the release-metadata check, which the
- * publishing plugin brings alone, and the four checks of the jar, which come with the Kotlin plugin, their group, their
+ * Component tests - the registration of the six checks in an in-memory project: the release-metadata check, which the
+ * publishing plugin brings alone, and the five checks of the jar, which come with the Kotlin plugin, their group, their
  * types and that their results may be cached, what `check` and the publications depend on by the settings, the inputs a
- * check that is off does not build, the reason it is skipped, what a library's release-metadata check takes of a
- * version catalog, which is nothing, and the version it reads, which no registration reads.
+ * check that is off does not build, the reason it is skipped, the configuration the Kotlin-floor check resolves, what a
+ * library's release-metadata check takes of a version catalog, which is nothing, and the version it reads, which no
+ * registration reads.
  */
 class ChecksRegistrationComponentTest {
 
@@ -60,6 +66,7 @@ class ChecksRegistrationComponentTest {
 
     private val checks = listOf(
         VERIFY_JAVA_FLOOR,
+        VERIFY_KOTLIN_FLOOR,
         VERIFY_NO_LOGGING_BACKEND,
         VERIFY_RELEASABLE_METADATA,
         VERIFY_UMBRELLA_SOURCES_JAR,
@@ -73,7 +80,7 @@ class ChecksRegistrationComponentTest {
 
     //region tests
     @JUnitTest
-    fun `the metadata check comes with the publishing plugin and the other four with Kotlin, in verification`() {
+    fun `the metadata check comes with the publishing plugin and the other five with Kotlin, in verification`() {
         val project = inMemoryProject(directory, PluginIds.PUBLISHING)
         assertEquals("verification", project.metadataCheck().group)
         assertTrue(jarChecks.none { it in project.tasks.names })
@@ -95,6 +102,7 @@ class ChecksRegistrationComponentTest {
         val tasks = inMemoryLibrary(directory).tasks
 
         assertIs<VerifyJavaFloor>(tasks.getByName(VERIFY_JAVA_FLOOR))
+        assertIs<VerifyKotlinFloor>(tasks.getByName(VERIFY_KOTLIN_FLOOR))
         assertIs<VerifyNoLoggingBackend>(tasks.getByName(VERIFY_NO_LOGGING_BACKEND))
         assertIs<VerifyReleasableMetadata>(tasks.getByName(VERIFY_RELEASABLE_METADATA))
         assertIs<VerifyUmbrellaSourcesJar>(tasks.getByName(VERIFY_UMBRELLA_SOURCES_JAR))
@@ -105,6 +113,7 @@ class ChecksRegistrationComponentTest {
     fun `each check's result may be cached`() {
         listOf(
             VerifyJavaFloor::class,
+            VerifyKotlinFloor::class,
             VerifyNoLoggingBackend::class,
             VerifyReleasableMetadata::class,
             VerifyUmbrellaSourcesJar::class,
@@ -113,10 +122,12 @@ class ChecksRegistrationComponentTest {
     }
 
     @JUnitTest
-    fun `by default check runs the floor, release-metadata and logging checks, and no umbrella check`() {
+    fun `by default check runs the floors', release-metadata and logging checks, and no umbrella check`() {
         val check = inMemoryLibrary(directory).evaluated().dependenciesOf("check")
 
-        assertTrue(check.containsAll(setOf(VERIFY_JAVA_FLOOR, VERIFY_RELEASABLE_METADATA, VERIFY_NO_LOGGING_BACKEND)))
+        val expected =
+            setOf(VERIFY_JAVA_FLOOR, VERIFY_KOTLIN_FLOOR, VERIFY_RELEASABLE_METADATA, VERIFY_NO_LOGGING_BACKEND)
+        assertTrue(check.containsAll(expected), "$check")
         assertTrue(umbrellaChecks.none { it in check }, "$check")
     }
 
@@ -164,6 +175,50 @@ class ChecksRegistrationComponentTest {
         project.checksSettings().loggingBackend { it.enabled.set(project.trueFromValueSource()) }
 
         assertTrue("makeDependency" in project.evaluated().dependenciesOf(VERIFY_NO_LOGGING_BACKEND))
+    }
+
+    @JUnitTest
+    fun `the Kotlin-floor check is on check and builds its inputs, with a constant and a value source`() {
+        val constant = inMemoryLibrary(directory.resolve("constant"))
+        constant.spartanBuild.kotlinFloor.set("2.3.0")
+        val source = inMemoryLibrary(directory.resolve("source"))
+        source.spartanBuild.kotlinFloor.set(source.trueFromValueSource().map { "2.3.0" })
+
+        listOf(constant, source).forEach { project ->
+            assertTrue(VERIFY_KOTLIN_FLOOR in project.evaluated().dependenciesOf("check"))
+            val inputs = project.dependenciesOf(VERIFY_KOTLIN_FLOOR)
+            assertTrue(inputs.containsAll(setOf("jar", "generateMetadataFileForMavenPublication")), "$inputs")
+        }
+    }
+
+    @JUnitTest
+    fun `without a floor the Kotlin-floor check is on check and builds no input`() {
+        val project = inMemoryLibrary(directory).evaluated()
+
+        assertTrue(VERIFY_KOTLIN_FLOOR in project.dependenciesOf("check"))
+        assertEquals(emptySet(), project.dependenciesOf(VERIFY_KOTLIN_FLOOR))
+    }
+
+    @JUnitTest
+    fun `the Kotlin-floor check resolves the api dependencies, with the compile class path's attributes, to jars`() {
+        val project = inMemoryProject(directory, PluginIds.PUBLISHING, PluginIds.KOTLIN_JVM)
+        val classPath = project.configurations.getByName(KOTLIN_FLOOR_CLASSPATH)
+
+        assertEquals(setOf("api"), classPath.extendsFrom.map { it.name }.toSet())
+        assertTrue(classPath.isCanBeResolved)
+        assertFalse(classPath.isCanBeConsumed)
+        project.pluginManager.apply("java-library")
+        assertEquals(setOf("api", "compileOnlyApi"), classPath.extendsFrom.map { it.name }.toSet())
+
+        val attributes = project.evaluated().configurations.getByName(KOTLIN_FLOOR_CLASSPATH).attributes
+        val compile = project.configurations.getByName("compileClasspath").attributes
+        assertEquals(compile.keySet() + LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, attributes.keySet())
+        assertEquals(Usage.JAVA_API, attributes.getAttribute(Usage.USAGE_ATTRIBUTE)?.name)
+        val elements = attributes.getAttribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE)
+        assertEquals(LibraryElements.JAR, elements?.name)
+        (compile.keySet() - LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE).forEach {
+            assertEquals(compile.getAttribute(it), attributes.getAttribute(it), it.name)
+        }
     }
 
     @JUnitTest
@@ -222,7 +277,16 @@ class ChecksRegistrationComponentTest {
             val reason = tasks.getByName(it).skipReason()
             assertEquals("spartanBuild.checks.umbrellaJars.modules holds a module", reason, it)
         }
+        assertEquals("spartanBuild.kotlinFloor is set", tasks.getByName(VERIFY_KOTLIN_FLOOR).skipReason())
         assertEquals(null, tasks.getByName(VERIFY_JAVA_FLOOR).skipReason())
+    }
+
+    @JUnitTest
+    fun `the Kotlin-floor check runs once the floor is set, also to a value that is no release`() {
+        val project = inMemoryLibrary(directory)
+        project.spartanBuild.kotlinFloor.set("2.3")
+
+        assertEquals(null, project.evaluated().tasks.getByName(VERIFY_KOTLIN_FLOOR).skipReason())
     }
 
     @JUnitTest
@@ -246,6 +310,7 @@ class ChecksRegistrationComponentTest {
     fun `registering the checks reads no setting and no version`() {
         val project = inMemoryProject(directory, PluginIds.PUBLISHING)
         project.spartanBuild.javaFloor.set(project.unread<Int>())
+        project.spartanBuild.kotlinFloor.set(project.unread<String>())
         with(project.checksSettings()) {
             loggingBackend.enabled.set(project.unread<Boolean>())
             loggingBackend.additionalBarredModules.set(project.unread<Set<String>>())
