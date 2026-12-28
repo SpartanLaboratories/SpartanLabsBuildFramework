@@ -38,8 +38,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Java 17; it compiles at language and API version 2.4 in explicit API mode; its API dump leaves out what carries its
  * opt-in marker; detekt reads its own configuration over the framework's, and without it fails on the violation the
  * framework's refuses; its gating set runs its package and no other; its POM and API reference carry its own values and
- * style sheet; and the published-output checks run, three of them in `check` and the two umbrella checks skipped until
- * the library names a folder, when both fail on the folder no project owns. The library's own barred module fails the
+ * style sheet; and the published-output checks run, three of them in `check`, with the Kotlin-floor check skipped, since
+ * the library has no such floor, and the two umbrella checks skipped until the library names a folder, when both fail on the folder no project owns. The library's own barred module fails the
  * logging-backend check, and a pin at another version fails the release-metadata check.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
@@ -188,6 +188,11 @@ class LibraryConventionsEndToEndTest {
         listOf(":verifyUmbrellaSourcesJar", ":verifyUmbrellaJavadocJar").forEach { task ->
             assertEquals(TaskOutcome.SKIPPED, checked.task(task)?.outcome, task)
         }
+    }
+
+    @JUnitTest
+    fun `without a Kotlin floor its check is skipped in check`() {
+        assertEquals(TaskOutcome.SKIPPED, checked.task(":verifyKotlinFloor")?.outcome, checked.output)
     }
 
     @JUnitTest
