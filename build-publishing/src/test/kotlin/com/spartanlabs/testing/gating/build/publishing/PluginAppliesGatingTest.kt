@@ -35,11 +35,11 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Gating tests - one in-memory module of each kind with the plugin, and no nested build. A Kotlin/JVM library
- * evaluates, and it has one mark of each part of the plugin, its four blocks, the publication with the POM's
- * description, Dokka's link to the source, and the API reference and the floors', release-metadata and logging-backend
- * checks among the tasks of `check`; and the six tasks of the published-output checks, by their names. A Gradle plugin
- * module and a version catalog evaluate, each with its publications and its checks, and the module's marker has the
- * settings' description.
+ * evaluates, and it has one mark of each part of the plugin, its five blocks, the publication with the POM's
+ * description, Dokka's link to the source, and the API reference and the floors', release-metadata, logging-backend and
+ * test-fixtures checks among the tasks of `check`; and the seven tasks of the published-output checks, by their names.
+ * A Gradle plugin module and a version catalog evaluate, each with its publications and its checks, and the module's
+ * marker has the settings' description.
  */
 class PluginAppliesGatingTest {
 
@@ -50,7 +50,8 @@ class PluginAppliesGatingTest {
         val project = inMemoryLibrary(directory).evaluated()
 
         val blocks = (project.spartanBuild as ExtensionAware).extensions
-        listOf("repository", "pom", "apiDocs", "checks").forEach { assertNotNull(blocks.findByName(it), it) }
+        listOf("repository", "pom", "apiDocs", "checks", "testFixtures")
+            .forEach { assertNotNull(blocks.findByName(it), it) }
         val publications = project.extensions.getByType(PublishingExtension::class.java).publications
         assertEquals("A sample.", (publications.getByName("maven") as MavenPublication).pom.description.get())
         val main = project.extensions.getByType(DokkaExtension::class.java).dokkaSourceSets.getByName("main")
@@ -65,17 +66,19 @@ class PluginAppliesGatingTest {
             "verifyKotlinFloor",
             "verifyReleasableMetadata",
             "verifyNoLoggingBackend",
+            "verifyTestFixturesPublication",
         ).forEach { assertTrue(it in check, it) }
     }
 
     @JUnitTest
-    fun `a Kotlin JVM library with the plugin has the six checks`() {
+    fun `a Kotlin JVM library with the plugin has the seven checks`() {
         val tasks = inMemoryLibrary(directory).tasks.names
 
         listOf(
             "verifyJavaFloor",
             "verifyKotlinFloor",
             "verifyNoLoggingBackend",
+            "verifyTestFixturesPublication",
             "verifyReleasableMetadata",
             "verifyUmbrellaSourcesJar",
             "verifyUmbrellaJavadocJar",
@@ -95,6 +98,7 @@ class PluginAppliesGatingTest {
             "verifyKotlinFloor",
             "verifyReleasableMetadata",
             "verifyNoLoggingBackend",
+            "verifyTestFixturesPublication",
         ).forEach { assertTrue(it in check, it) }
     }
 

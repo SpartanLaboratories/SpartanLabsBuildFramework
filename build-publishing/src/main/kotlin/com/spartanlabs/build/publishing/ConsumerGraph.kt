@@ -96,10 +96,11 @@ internal fun consumerGraph(root: ResolvedComponentResult): ConsumerGraph {
 }
 
 // The dependencies of the root by which each component is reached, breadth first. A constraint brings no component in,
-// so its edge is passed over.
+// so its edge is passed over, and so is the edge from the root to itself: test fixtures depend on their own module.
 private fun scriptDependencies(root: ResolvedComponentResult): Map<ResolvedComponentResult, Set<String>> {
     val through = linkedMapOf<ResolvedComponentResult, LinkedHashSet<String>>()
-    root.resolvedDependencies().filterNot { it.isConstraint }.map { it.selected }.distinct().forEach { declared ->
+    val direct = root.resolvedDependencies().filterNot { it.isConstraint || it.selected == root }.map { it.selected }
+    direct.distinct().forEach { declared ->
         val open = ArrayDeque(listOf(declared))
         val seen = hashSetOf(root, declared)
         while (open.isNotEmpty()) {

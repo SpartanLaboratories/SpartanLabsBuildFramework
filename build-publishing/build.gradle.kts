@@ -41,7 +41,8 @@ dependencies {
     // plugin's base id as well, com.vanniktech.maven.publish.base, which is the one this plugin applies.
     implementation(libs.plugins.dokka.marker())
     implementation(libs.plugins.vanniktech.maven.publish.marker())
-    // Not carried: the plugin that brings the Kotlin target brings this one. KotlinVersions alone names its types.
+    // Not carried: the plugin that brings the Kotlin target brings this one. KotlinVersions and the file
+    // TestFixturesExplicitApi alone name its types.
     compileOnly(libs.plugins.kotlin.jvm.marker())
 }
 //endregion

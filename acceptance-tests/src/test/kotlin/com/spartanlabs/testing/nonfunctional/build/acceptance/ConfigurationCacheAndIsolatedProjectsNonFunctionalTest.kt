@@ -32,10 +32,10 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Nonfunctional tests - the configuration cache and isolated projects over a library of two modules, `a` and `b`, that
  * applies the framework's plugins by alias from its test publication, with both plugins named at the root beside Dokka
- * for one API reference. Both have a Kotlin floor, and `a` is an `api` dependency of `b`. A build of the POMs, the API
- * reference and the Kotlin-floor check stores a configuration cache entry with no problem, the same build reuses it,
- * and a publication of both modules to their own repositories, with the check, succeeds under isolated projects, with
- * no problem.
+ * for one API reference. Both have a Kotlin floor, and `a`, which publishes its test fixtures on purpose, is an `api`
+ * dependency of `b`. A build of the POMs, the API reference, the Kotlin-floor check and the test-fixtures check stores a
+ * configuration cache entry with no problem, the same build reuses it, and a publication of both modules to their own
+ * repositories, with the two checks, succeeds under isolated projects, with no problem.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class ConfigurationCacheAndIsolatedProjectsNonFunctionalTest {
@@ -53,22 +53,23 @@ class ConfigurationCacheAndIsolatedProjectsNonFunctionalTest {
                 AcceptanceRepositories.source(),
                 "cache",
                 ROOT_SCRIPT,
-                mapOf("a" to MODULE_SCRIPT, "b" to MODULE_SCRIPT + API_OF_B),
+                mapOf("a" to MODULE_SCRIPT + FIXTURES_OF_A, "b" to MODULE_SCRIPT + API_OF_B),
                 gradleProperties = SampleProject.GRADLE_PROPERTIES + "group=${LibrarySample.GROUP}\nversion=$VERSION\n",
                 dependencyResolutionStatements = listOf(LibrarySample.catalogStatement()),
             )
                 .withFile("a/src/main/kotlin/sample/a/A.kt", declaration("a"))
+                .withFile("a/src/testFixtures/kotlin/sample/a/FixtureA.kt", FIXTURE)
                 .withFile("b/src/main/kotlin/sample/b/B.kt", declaration("b")),
         ).getOrThrow()
         val build = NestedBuild(workspace, injectPluginClasspath = false)
 
         stored = build.build(*TASKS)
         reused = build.build(*TASKS)
-        // --rerun runs the check again, which the first build has already passed.
+        // --rerun, an option of the task before it, runs a check again that the first build has already passed.
         isolated = build.build(
             "publishAllPublicationsToOwnRepository",
-            FLOOR_CHECK,
-            "--rerun",
+            FLOOR_CHECK, "--rerun",
+            FIXTURES_CHECK, "--rerun",
             "-Dorg.gradle.unsafe.isolated-projects=true",
         )
     }
@@ -106,19 +107,49 @@ class ConfigurationCacheAndIsolatedProjectsNonFunctionalTest {
             val outcomes = listOf(stored, reused, isolated).map { it.task(":$module:$FLOOR_CHECK")?.outcome }
             assertEquals(listOf(TaskOutcome.SUCCESS, TaskOutcome.UP_TO_DATE, TaskOutcome.SUCCESS), outcomes, module)
         }
-        // The jar of a, kotlin-stdlib and the annotations it depends on.
+        // Without its test fixtures: the jar of a, kotlin-stdlib and the annotations it depends on.
         val report = Files.readString(workspace.resolve("b/build/reports/kotlin-floor/$FLOOR_CHECK.txt"))
         assertTrue(report.trim().endsWith(" in 3 dependency jars"), report)
+    }
+
+    @JUnitTest
+    fun `the check of a module's published test fixtures does the same, and their jar is published`() {
+        val outcomes = listOf(stored, reused, isolated).map { it.task(":a:$FIXTURES_CHECK")?.outcome }
+        assertEquals(listOf(TaskOutcome.SUCCESS, TaskOutcome.UP_TO_DATE, TaskOutcome.SUCCESS), outcomes)
+        val files = workspace.resolve("a/build/own-repo").moduleDirectory(LibrarySample.GROUP, "a", VERSION).fileNames()
+        assertTrue(files.any { it.endsWith("-test-fixtures.jar") }, "$files")
     }
 
     private companion object {
         const val VERSION = "1.0.0-SNAPSHOT"
         const val FLOOR_CHECK = "verifyKotlinFloor"
-        val TASKS = arrayOf("generatePomFileForMavenPublication", "dokkaGeneratePublicationHtml", FLOOR_CHECK)
+        const val FIXTURES_CHECK = "verifyTestFixturesPublication"
+        val TASKS =
+            arrayOf("generatePomFileForMavenPublication", "dokkaGeneratePublicationHtml", FLOOR_CHECK, FIXTURES_CHECK)
 
         /** What the script of `b` has after [MODULE_SCRIPT]. */
         //language=kotlin
         const val API_OF_B: String = """dependencies { api(project(":a")) }""" + "\n"
+
+        /** What the script of `a` has after [MODULE_SCRIPT]: test fixtures that are published on purpose. */
+        //language=kotlin
+        val FIXTURES_OF_A: String = """
+            |apply(plugin = "java-test-fixtures")
+            |
+            |@OptIn(com.spartanlabs.build.ExperimentalSpartanBuildApi::class)
+            |spartanBuild {
+            |    testFixtures { publication = com.spartanlabs.build.publishing.TestFixturesPublication.PUBLISHED }
+            |}
+            |""".trimMargin()
+
+        /** The test fixture of `a`. */
+        //language=kotlin
+        val FIXTURE: String = """
+            |package sample.a
+            |
+            |/** The name of the module, in a test. */
+            |public val fixtureOfA: String = namea()
+            |""".trimMargin()
 
         //language=kotlin
         val ROOT_SCRIPT: String = """

@@ -34,7 +34,7 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Component tests - the action of `verifyJavaFloor`, on a task of an in-memory project whose inputs are files the test
  * writes: a pass and its report, one failure for a class of the jar, a variant and a class of a dependency, a file
  * that cannot be read, a floor with no value and one below 11, a module with no sources and one with sources and no
- * class, and the report a failure removes.
+ * class, the report a failure removes, and what it says of test fixtures and of the libraries they bring.
  */
 class VerifyJavaFloorComponentTest {
 
@@ -182,6 +182,83 @@ class VerifyJavaFloorComponentTest {
         assertFailsWith<VerificationException> { task.verify() }
 
         assertFalse(report.exists())
+    }
+    //endregion
+
+    //region test fixtures
+    /** The task with test fixtures of its module: their [jar] and their runtime class path. */
+    private fun VerifyJavaFloor.withFixtures(jar: File, vararg classpath: File): VerifyJavaFloor = also {
+        it.testFixturesJars.from(jar)
+        it.testFixturesRuntimeClasspath.from(*classpath)
+    }
+
+    @JUnitTest
+    fun `test fixtures at the floor pass, and the report counts them apart`() {
+        val shared = jar("dep.jar", "d/D.class" to 55)
+        val task = task(classpath = listOf(shared))
+            .withFixtures(jar("own-test-fixtures.jar", "a/F.class" to 61), shared, jar("more.jar", "m/M.class" to 61))
+
+        task.verify()
+
+        assertEquals(
+            "java floor 17 (class-file major <= 61): 1 class in 1 jar, 1 library variant in 1 metadata file, 1 class " +
+                "on the runtime classpath; test fixtures: 1 class in 1 jar, 1 class more on their runtime classpath\n",
+            task.report.get().asFile.readText(),
+        )
+    }
+
+    @JUnitTest
+    fun `a class of the test fixtures and one of a library they bring fail, after the module's own`() {
+        val task = task(jars = listOf(jar("own.jar", "a/A.class" to 65)))
+            .withFixtures(jar("own-test-fixtures.jar", "a/F.class" to 65), jar("more.jar", "m/M.class" to 66))
+
+        assertEquals(
+            """
+            |:verifyJavaFloor: the library breaks its Java 17 floor (class-file major 61, org.gradle.jvm.version 17):
+            |  - own.jar!a/A.class: class-file major 65 (Java 21), above 61 (Java 17)
+            |  - own-test-fixtures.jar!a/F.class: class-file major 65 (Java 21), above 61 (Java 17)
+            |  - more.jar!m/M.class: class-file major 66 (Java 22), above 61 (Java 17), on the test fixtures' runtime classpath
+            """.trimMargin(),
+            assertFailsWith<VerificationException> { task.verify() }.message,
+        )
+    }
+
+    @JUnitTest
+    fun `a file on both class paths is reported once, as the module's`() {
+        val shared = jar("dep.jar", "d/D.class" to 66)
+        val task = task(classpath = listOf(shared))
+            .withFixtures(jar("own-test-fixtures.jar", "a/F.class" to 61), shared)
+
+        val message = assertFailsWith<VerificationException> { task.verify() }.message.orEmpty()
+
+        assertEquals(
+            listOf("  - dep.jar!d/D.class: class-file major 66 (Java 22), above 61 (Java 17)"),
+            message.lines().filter { it.startsWith("  - ") },
+        )
+    }
+
+    private fun assertCannotRead(broken: File, task: VerifyJavaFloor) {
+        broken.writeText("not a jar")
+        val report = task.report.get().asFile.apply { parentFile.mkdirs() }.apply { writeText("an earlier pass\n") }
+
+        val message = assertFailsWith<GradleException> { task.verify() }.message.orEmpty()
+
+        assertTrue(message.startsWith(":verifyJavaFloor: cannot read $broken: "), message)
+        assertFalse(report.exists())
+    }
+
+    @JUnitTest
+    fun `a jar of the test fixtures that cannot be read fails with its path, and leaves no report`() {
+        val broken = File(directory, "broken.jar")
+
+        assertCannotRead(broken, task().withFixtures(broken))
+    }
+
+    @JUnitTest
+    fun `a library of the test fixtures that cannot be read fails with its path, and leaves no report`() {
+        val broken = File(directory, "broken.jar")
+
+        assertCannotRead(broken, task().withFixtures(jar("own-test-fixtures.jar", "a/F.class" to 61), broken))
     }
     //endregion
 }

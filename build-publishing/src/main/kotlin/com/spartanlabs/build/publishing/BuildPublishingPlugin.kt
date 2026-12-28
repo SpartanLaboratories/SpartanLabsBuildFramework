@@ -18,10 +18,10 @@ import org.gradle.api.plugins.ExtensionAware
 /**
  * The publishing plugin, `io.github.spartanlaboratories.build.publishing`: publishes a Kotlin/JVM library, a module of
  * Gradle plugins written in Kotlin or a Gradle version catalog to Maven Central. It applies the base plugin, Dokka and
- * `com.vanniktech.maven.publish.base`, adds the blocks `repository`, `pom`, `apiDocs` and `checks` to `spartanBuild`,
- * fills the POMs and the API reference from them, signs every publication, makes `check` generate the POMs, and runs
- * the release-metadata check with `check` and before every publication. What a module gets beside that follows from its
- * kind:
+ * `com.vanniktech.maven.publish.base`, adds the blocks `repository`, `pom`, `apiDocs`, `checks` and `testFixtures` to
+ * `spartanBuild`, fills the POMs and the API reference from them, signs every publication, makes `check` generate the
+ * POMs, and runs the release-metadata check with `check` and before every publication. What a module gets beside that
+ * follows from its kind:
  *
  * - A library is published as `maven`, with its jar, its sources and its API reference. `check` generates the
  *   reference and runs the checks of the published jar, by the settings of `checks` and of `spartanBuild`.
@@ -31,6 +31,10 @@ import org.gradle.api.plugins.ExtensionAware
  * - A version catalog, a module with `version-catalog`, is published as `maven`, with its TOML file alone. The
  *   checks of the jar are off for it and, unless its script turns Dokka's publication on, so is the API reference. The
  *   release-metadata check reads the versions of its entries by default.
+ *
+ * The test fixtures of a library or a Gradle plugin are published as Gradle publishes them, unless the block
+ * `testFixtures` keeps them out or publishes them on purpose; the test-fixtures check then holds the publication to it,
+ * with `check` and before every publication.
  *
  * It reads no setting while it is applied, and the plugins that give a module its kind may come before it or after it.
  * A value that a script sets on Dokka or on a publication's POM itself wins. The main publication is the plugin's, and
@@ -63,25 +67,31 @@ internal class BuildPublishingPlugin @Inject constructor(private val features: B
         val pom = blocks.create("pom", PomSettings::class.java, target.mavenPublications)
         val apiDocs = blocks.create("apiDocs", ApiDocsSettings::class.java)
         val checks = blocks.create("checks", ChecksSettings::class.java)
+        val testFixtures = blocks.create("testFixtures", TestFixturesSettings::class.java)
         repository.sourceRef.convention(DEFAULT_SOURCE_REF)
         checks.loggingBackend.enabled.convention(true)
         checks.releaseMetadata.failOnCatalogSnapshots.convention(true)
+        // A value set after the plugin has read it would reach some of what follows from it and not the rest.
+        testFixtures.publication.finalizeValueOnRead()
 
         target.configurePublication(pom, repository, features.isolatedProjects.active)
         target.configureApiDocs(apiDocs)
-        target.configureChecks(checks, settings.javaFloor, settings.kotlinFloor)
+        target.configureChecks(checks, settings.javaFloor, settings.kotlinFloor, testFixtures.publication)
+        target.configureTestFixtures(testFixtures.publication)
         // One action, whose first step stops the others: Gradle runs each action even when an earlier one has failed,
         // and a module of another kind is to fail with one error.
         target.afterEvaluate { project ->
             val kind = project.requireSupportedModule()
             project.addPublication(kind)
-            // Gradle runs an action added here after every one the script and the plugins have added. The first two ask
-            // whether a setting has a value, so a value that one of those actions sets counts too; the third lays its
-            // defaults after java-gradle-plugin has laid each declaration's own.
+            project.keepOutTestFixtures(kind, testFixtures.publication)
+            // Gradle runs an action added here after every one the script and the plugins have added. The first two and
+            // the last ask what a setting says, so a value that one of those actions sets counts too; the third lays
+            // its defaults after java-gradle-plugin has laid each declaration's own.
             project.afterEvaluate {
                 it.linkSources(repository)
                 it.nameOrganization(pom.organization)
                 it.describeMarkers(pom)
+                it.publishTestFixtures(kind, testFixtures.publication)
             }
         }
         target.logger.info("spartanBuild: publishing plugin {} applied in {}", BuildVersions.FRAMEWORK, target.path)

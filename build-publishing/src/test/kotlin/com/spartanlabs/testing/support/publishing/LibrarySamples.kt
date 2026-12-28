@@ -157,6 +157,26 @@ internal object LibrarySamples {
         |}
         |""".trimMargin()
 
+    /** The plugins of a library with test fixtures. */
+    val WITH_TEST_FIXTURES: List<String> = listOf(PluginIds.JVM_LIBRARY, "java-test-fixtures", PluginIds.PUBLISHING)
+
+    /** The setting that publishes a module's test fixtures on purpose, with the opt-in its value asks for. */
+    //language=kotlin
+    val FIXTURES_PUBLISHED: String = """
+        |@OptIn(com.spartanlabs.build.ExperimentalSpartanBuildApi::class)
+        |spartanBuild {
+        |    testFixtures { publication = com.spartanlabs.build.publishing.TestFixturesPublication.PUBLISHED }
+        |}
+        |""".trimMargin()
+
+    /** The setting that keeps a module's test fixtures out of its publication. */
+    //language=kotlin
+    val FIXTURES_KEPT_OUT: String = """
+        |spartanBuild {
+        |    testFixtures { publication = com.spartanlabs.build.publishing.TestFixturesPublication.KEPT_OUT }
+        |}
+        |""".trimMargin()
+
     /** A value for each setting a version catalog requires, which leaves out the footer of the API reference. */
     //language=kotlin
     val CATALOG_SETTINGS: String = """
@@ -202,6 +222,29 @@ internal object LibrarySamples {
             |}
             |""".trimMargin(),
         )
+
+    /**
+     * Adds a file of test fixtures in the package `sample`, `Fixture.kt`.
+     *
+     * @param module the directory of the module the file is in; the root project's by default.
+     * @param declarations what the file declares; the documented public class `sample.Fixture` by default.
+     * @return the sample with the file.
+     */
+    fun SampleProject.withFixture(module: String = ".", declarations: String = FIXTURE): SampleProject =
+        withFile(
+            "$module/src/testFixtures/kotlin/sample/Fixture.kt".removePrefix("./"),
+            "package sample\n\n$declarations",
+        )
+
+    // A public class with KDoc and its modifiers, as the API reference and the explicit API mode ask.
+    //language=kotlin
+    private val FIXTURE = """
+        |/** A greeter's name in a test. */
+        |public class Fixture {
+        |    /** The name. */
+        |    public val name: String = "fixture"
+        |}
+        |""".trimMargin()
 
     /**
      * Adds `sample.Greeter`, a documented public class with one function on its line 7.

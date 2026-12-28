@@ -42,8 +42,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Integration tests - two version catalogs checked and published to a directory by one build that also asks for the API
  * reference, `plain` without Kotlin and `mixed` with Kotlin and a source file of its own, both with a Kotlin floor and
- * neither with a footer: the files of each, which are the TOML file, the POM and the module metadata, what is in them,
- * the reference, which is skipped, and the checks that run.
+ * kept-out test fixtures and neither with a footer: the files of each, which are the TOML file, the POM and the module
+ * metadata, what is in them, the reference, which is skipped, and the checks that run.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class VersionCatalogPublicationIntegrationTest {
@@ -54,7 +54,7 @@ class VersionCatalogPublicationIntegrationTest {
 
     @BeforeAll
     fun checkAndPublishTheCatalogs() {
-        val settings = LibrarySamples.CATALOG_SETTINGS + CheckSamples.KOTLIN_FLOOR
+        val settings = LibrarySamples.CATALOG_SETTINGS + CheckSamples.KOTLIN_FLOOR + LibrarySamples.FIXTURES_KEPT_OUT
         val body = LibrarySamples.published("1.0-SNAPSHOT", settings) + ENTRIES
         val modules = mapOf(
             "plain" to LibrarySamples.catalogScript(body),
@@ -151,14 +151,16 @@ class VersionCatalogPublicationIntegrationTest {
     }
 
     @JUnitTest
-    fun `check runs the metadata check, before the publication, and none of the jar`() {
+    fun `check runs the metadata check, before the publication, and none of the jar or of test fixtures`() {
         val paths = result.tasks.map { it.path }
         CATALOGS.forEach { catalog ->
             val check = ":$catalog:verifyReleasableMetadata"
             assertEquals(TaskOutcome.SUCCESS, result.task(check)?.outcome, result.output)
             val publication = paths.indexOf(":$catalog:publishMavenPublicationToLocalRepository")
             assertTrue(paths.indexOf(check) < publication, "$paths")
-            listOf("verifyJavaFloor", "verifyKotlinFloor", "verifyNoLoggingBackend").forEach {
+            listOf(
+                "verifyJavaFloor", "verifyKotlinFloor", "verifyNoLoggingBackend", "verifyTestFixturesPublication",
+            ).forEach {
                 assertNull(result.task(":$catalog:$it"))
             }
         }

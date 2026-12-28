@@ -18,8 +18,9 @@ import org.gradle.api.tasks.Nested
  * logging-backend check run by default; the Kotlin-floor check runs while `spartanBuild.kotlinFloor` is set, and the
  * two umbrella-jar checks run once [umbrellaJars] names a module. A script switches the logging-backend check off,
  * bars more modules, states the strict pins and names an umbrella's modules here. The floors the checks hold the module
- * to are `spartanBuild.javaFloor` and `spartanBuild.kotlinFloor`. A version catalog has the release-metadata check
- * alone.
+ * to are `spartanBuild.javaFloor` and `spartanBuild.kotlinFloor`. The check of the module's test fixtures follows
+ * `spartanBuild.testFixtures.publication`; where that publishes them, the two floors' checks read the fixtures too, and
+ * the logging-backend check reads their runtime classpath. A version catalog has the release-metadata check alone.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.
@@ -73,7 +74,8 @@ public abstract class ChecksSettings internal constructor() {
 //region the blocks inside checks
 /**
  * The settings of the logging-backend check, which fails when the module's runtime classpath holds a logging backend.
- * A published module ships none: the application chooses one.
+ * A published module ships none: the application chooses one. The check reads the runtime classpath of the module's
+ * test fixtures too where the module publishes them on purpose, and each setting here holds for both.
  *
  * A script sets them on the thread that evaluates it, and the plugin reads them on that thread or later, through
  * Gradle's providers.

@@ -96,7 +96,7 @@ class BuildScriptIntegrationTest {
 
         val result = withScript(script) { it.buildAndFail("help") }
 
-        assertOutput("Only plugins built on the base plugin call this. It is experimental", result)
+        assertOutput("This is experimental: it may change in a minor release of the build framework", result)
     }
 
     @JUnitTest

@@ -49,10 +49,16 @@ internal fun Project.registerKotlinFloor(
     }
 }
 
-// The files, or none while the check is off. flatMap, and the elements of a collection on both sides: with map a floor
-// from a value source would lose the tasks that build the files, and an empty file property on the side that is off
-// would fail the build.
-private fun Project.elementsWhen(on: Provider<Boolean>, files: Any): Provider<Set<FileSystemLocation>> {
+/**
+ * What an input of a check holds while a switch is on.
+ *
+ * @param on the switch; it is read when the input is.
+ * @param files the files, in any form [Project.files] takes.
+ * @return a provider of the files, or of none while [on] holds false. It keeps the tasks that build them.
+ */
+// flatMap, and the elements of a collection on both sides: with map a switch from a value source would lose the tasks
+// that build the files, and an empty file property on the side that is off would fail the build.
+internal fun Project.elementsWhen(on: Provider<Boolean>, files: Any): Provider<Set<FileSystemLocation>> {
     val all = objects.fileCollection().from(files)
     val none = objects.fileCollection()
     return on.flatMap { if (it) all.elements else none.elements }

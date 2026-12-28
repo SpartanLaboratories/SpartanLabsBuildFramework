@@ -34,6 +34,9 @@ import java.io.File
  * [moduleMetadata]. Where [sources] holds no file, a jar with no class passes with a count of zero classes; the module
  * metadata still needs a library variant.
  *
+ * Where the module publishes its test fixtures on purpose, the classes of [testFixturesJars] and of
+ * [testFixturesRuntimeClasspath] are held to the floor as the module's are.
+ *
  * Once [javaFloor] is accepted, it deletes [report] before it checks anything, so a check that fails leaves none, and
  * it writes a line to it when it passes. A run that refuses [javaFloor] leaves an earlier report in place. Its result
  * is cacheable: an unchanged module is not scanned again, in this build or from Gradle's build cache.
@@ -64,6 +67,17 @@ internal abstract class VerifyJavaFloor : DefaultTask() {
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val sources: ConfigurableFileCollection
 
+    /** The jar of the test fixtures; empty unless the module publishes them on purpose. */
+    @get:Classpath
+    abstract val testFixturesJars: ConfigurableFileCollection
+
+    /**
+     * What a consumer's tests load with those fixtures, the module's own jar left out: the jars and folders of their
+     * runtime class path. A file [runtimeClasspath] holds too is checked once, as the module's.
+     */
+    @get:Classpath
+    abstract val testFixturesRuntimeClasspath: ConfigurableFileCollection
+
     /** The line written when the module holds to the floor. */
     @get:OutputFile
     abstract val report: RegularFileProperty
@@ -85,14 +99,19 @@ internal abstract class VerifyJavaFloor : DefaultTask() {
         val own = checkJars(maxMajor)
         val variants = checkMetadata(floor)
         val dependencies = checkRuntime(maxMajor)
+        val fixtures = scanAll(testFixturesJars.files) { JavaFloorScan.classFiles(it, maxMajor) }
+        val loaded = checkTestFixturesRuntime(maxMajor)
+        val ofFixtures = testFixturesPart(fixtures, loaded)
         logger.debug(
-            "spartanBuild: {} scanned {}, {} and {} on the runtime classpath",
+            "spartanBuild: {} scanned {}, {} and {} on the runtime classpath{}",
             path,
             counted(own.classes, "class"),
             counted(variants.classes, "library variant"),
             counted(dependencies.classes, "class"),
+            ofFixtures,
         )
-        val findings = own.violations + variants.violations + dependencies.violations + checkEmpty(own, variants)
+        val findings = own.violations + variants.violations + dependencies.violations + checkEmpty(own, variants) +
+            fixtures.violations + loaded.violations
         if (findings.isNotEmpty()) {
             throw verificationFailure(
                 "$path: the library breaks its Java $floor floor (class-file major $maxMajor, " +
@@ -104,7 +123,7 @@ internal abstract class VerifyJavaFloor : DefaultTask() {
         val line = "java floor $floor (class-file major <= $maxMajor): ${counted(own.classes, "class")} in " +
             "${counted(jars.files.size, "jar")}, ${counted(variants.classes, "library variant")} in " +
             "${counted(moduleMetadata.files.size, "metadata file")}, ${counted(dependencies.classes, "class")} on " +
-            "the runtime classpath"
+            "the runtime classpath$ofFixtures"
         writeReport(reportFile, line)
         logger.debug("spartanBuild: {} wrote {}", path, reportName(reportFile))
         logger.info("spartanBuild: {} passed: {}", path, line)
@@ -117,6 +136,21 @@ internal abstract class VerifyJavaFloor : DefaultTask() {
 
     private fun checkRuntime(maxMajor: Int): FloorScan =
         scanAll(runtimeClasspath.files) { JavaFloorScan.classFiles(it, maxMajor) }
+
+    private fun checkTestFixturesRuntime(maxMajor: Int): FloorScan =
+        scanAll(testFixturesRuntimeClasspath.files - runtimeClasspath.files) {
+            JavaFloorScan.classFiles(it, maxMajor, ", on the test fixtures' runtime classpath")
+        }
+
+    // What the report's line says of the test fixtures; empty where the check reads none.
+    private fun testFixturesPart(fixtures: FloorScan, loaded: FloorScan): String =
+        if (testFixturesJars.isEmpty) {
+            ""
+        } else {
+            "; test fixtures: ${counted(fixtures.classes, "class")} in " +
+                "${counted(testFixturesJars.files.size, "jar")}, ${counted(loaded.classes, "class")} more on their " +
+                "runtime classpath"
+        }
 
     private fun checkEmpty(own: FloorScan, variants: FloorScan): List<String> = listOfNotNull(
         "no class to check in the module's jars: ${jars.files.map(File::getName)}"

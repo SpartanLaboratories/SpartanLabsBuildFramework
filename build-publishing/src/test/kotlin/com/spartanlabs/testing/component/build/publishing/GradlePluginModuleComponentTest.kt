@@ -2,10 +2,12 @@ package com.spartanlabs.testing.component.build.publishing
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.build.publishing.TestFixturesPublication
 import com.spartanlabs.build.publishing.VERIFY_JAVA_FLOOR
 import com.spartanlabs.build.publishing.VERIFY_KOTLIN_FLOOR
 import com.spartanlabs.build.publishing.VERIFY_NO_LOGGING_BACKEND
 import com.spartanlabs.build.publishing.VERIFY_RELEASABLE_METADATA
+import com.spartanlabs.build.publishing.VERIFY_TEST_FIXTURES_PUBLICATION
 import com.spartanlabs.build.publishing.VerifyReleasableMetadata
 import com.spartanlabs.build.publishing.mavenPublications
 import com.spartanlabs.testing.support.build.PomFile
@@ -19,6 +21,7 @@ import com.spartanlabs.testing.support.publishing.generatedPom
 import com.spartanlabs.testing.support.publishing.inMemoryPluginModule
 import com.spartanlabs.testing.support.publishing.pomSettings
 import com.spartanlabs.testing.support.publishing.repositorySettings
+import com.spartanlabs.testing.support.publishing.testFixturesSettings
 //endregion
 
 //region 2. Intended Function
@@ -50,7 +53,7 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Component tests - an evaluated in-memory Gradle plugin module written in Kotlin: Gradle's own publications in every
  * order of the plugins, the files of the module's, the name and the description of each marker's POM, field by field,
  * the rest of that POM, what the script sets or chooses itself, its coordinates among it, what `check` and each
- * publication depend on, and what the release-metadata check takes.
+ * publication depend on, and what the release-metadata and the test-fixtures check take.
  */
 class GradlePluginModuleComponentTest {
 
@@ -273,6 +276,7 @@ class GradlePluginModuleComponentTest {
             VERIFY_JAVA_FLOOR,
             VERIFY_KOTLIN_FLOOR,
             VERIFY_NO_LOGGING_BACKEND,
+            VERIFY_TEST_FIXTURES_PUBLICATION,
         )
 
         inEachOrder().forEach { project ->
@@ -291,6 +295,20 @@ class GradlePluginModuleComponentTest {
             assertEquals(
                 setOf("generateMetadataFileForPluginMavenPublication"),
                 project.dependenciesOf(VERIFY_RELEASABLE_METADATA),
+            )
+        }
+    }
+
+    @JUnitTest
+    fun `the test-fixtures check runs before the module's own publication and a marker's, on the module's metadata`() {
+        inEachOrder { testFixturesSettings.publication.set(TestFixturesPublication.KEPT_OUT) }.forEach { project ->
+            listOf(
+                "publishPluginMavenPublicationToMavenLocal",
+                "publishGreetingPluginMarkerMavenPublicationToMavenLocal",
+            ).forEach { assertTrue(VERIFY_TEST_FIXTURES_PUBLICATION in project.dependenciesOf(it), it) }
+            assertEquals(
+                setOf("generateMetadataFileForPluginMavenPublication"),
+                project.dependenciesOf(VERIFY_TEST_FIXTURES_PUBLICATION),
             )
         }
     }

@@ -41,8 +41,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Integration tests - two Gradle plugin modules checked and published to a directory by one build, `a` with the
  * publishing plugin last and `b` with it first, each with two declared plugins: the files of each module and of each
- * marker, what is in the jars, the markers' POMs, and the checks, of which the release-metadata check runs before the
- * module's first publication.
+ * marker, what is in the jars, the markers' POMs, and the checks, of which those of the release metadata and of the
+ * test fixtures run before the module's first publication.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class GradlePluginPublicationIntegrationTest {
@@ -63,7 +63,8 @@ class GradlePluginPublicationIntegrationTest {
         val modules = orders.mapValues { (module, plugins) ->
             val declared = LibrarySamples.twoPlugins("com.example.$module")
             LibrarySamples.pluginScript(
-                LibrarySamples.published("1.0-SNAPSHOT") + CheckSamples.TARGET_11 + floor + declared,
+                LibrarySamples.published("1.0-SNAPSHOT") + CheckSamples.TARGET_11 + floor +
+                    LibrarySamples.FIXTURES_KEPT_OUT + declared,
                 plugins,
             )
         }
@@ -158,18 +159,17 @@ class GradlePluginPublicationIntegrationTest {
     }
 
     @JUnitTest
-    fun `the checks run, and the metadata check before the module's first publication`() {
+    fun `the checks run, and those of the metadata and the test fixtures before the module's first publication`() {
         val paths = result.tasks.map { it.path }
         MODULES.forEach { module ->
-            val checks =
-                listOf("verifyReleasableMetadata", "verifyJavaFloor", "verifyKotlinFloor", "verifyNoLoggingBackend")
-            checks.forEach {
+            val first = listOf("verifyReleasableMetadata", "verifyTestFixturesPublication")
+            (first + listOf("verifyJavaFloor", "verifyKotlinFloor", "verifyNoLoggingBackend")).forEach {
                 assertEquals(TaskOutcome.SUCCESS, result.task(":$module:$it")?.outcome, result.output)
             }
             val publications = paths.filter { it.startsWith(":$module:publish") && it.endsWith("ToLocalRepository") }
             assertTrue(":$module:publishPluginMavenPublicationToLocalRepository" in publications, "$paths")
-            val first = publications.minOf(paths::indexOf)
-            assertTrue(paths.indexOf(":$module:verifyReleasableMetadata") < first, "$paths")
+            val publication = publications.minOf(paths::indexOf)
+            first.forEach { assertTrue(paths.indexOf(":$module:$it") < publication, "$it: $paths") }
         }
     }
     //endregion

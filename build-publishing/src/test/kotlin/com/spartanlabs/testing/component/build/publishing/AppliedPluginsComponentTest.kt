@@ -8,6 +8,8 @@ import com.spartanlabs.build.publishing.LoggingBackendSettings
 import com.spartanlabs.build.publishing.PomSettings
 import com.spartanlabs.build.publishing.ReleaseMetadataSettings
 import com.spartanlabs.build.publishing.RepositorySettings
+import com.spartanlabs.build.publishing.TestFixturesPublication
+import com.spartanlabs.build.publishing.TestFixturesSettings
 import com.spartanlabs.build.publishing.UmbrellaJarsSettings
 import com.spartanlabs.testing.support.build.inMemoryProject
 import com.spartanlabs.testing.support.publishing.PluginIds
@@ -16,6 +18,7 @@ import com.spartanlabs.testing.support.publishing.checksSettings
 import com.spartanlabs.testing.support.publishing.pomSettings
 import com.spartanlabs.testing.support.publishing.repositorySettings
 import com.spartanlabs.testing.support.publishing.spartanBuild
+import com.spartanlabs.testing.support.publishing.testFixturesSettings
 //endregion
 
 //region 2. Intended Function
@@ -36,14 +39,15 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import org.junit.jupiter.api.io.TempDir
 import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
  * Component tests - what applying the plugin does to an in-memory project: the plugins it brings and the Kotlin plugin
- * it leaves out, its four blocks of settings with the three blocks inside `checks`, and the settings nothing reads
- * before the script has run.
+ * it leaves out, its five blocks of settings with the three blocks inside `checks`, the setting of the test fixtures,
+ * which has no default, and the settings nothing reads before the script has run.
  */
 class AppliedPluginsComponentTest {
 
@@ -61,7 +65,7 @@ class AppliedPluginsComponentTest {
     }
 
     @JUnitTest
-    fun `the settings get the four blocks`() {
+    fun `the settings get the five blocks`() {
         val blocks = (inMemoryProject(directory, PluginIds.PUBLISHING).spartanBuild as ExtensionAware).extensions
 
         assertIs<RepositorySettings>(blocks.getByName("repository"))
@@ -71,6 +75,8 @@ class AppliedPluginsComponentTest {
         assertIs<LoggingBackendSettings>(checks.loggingBackend)
         assertIs<ReleaseMetadataSettings>(checks.releaseMetadata)
         assertIs<UmbrellaJarsSettings>(checks.umbrellaJars)
+        val testFixtures = assertIs<TestFixturesSettings>(blocks.getByName("testFixtures"))
+        assertNull(testFixtures.publication.orNull)
     }
 
     @JUnitTest
@@ -98,6 +104,8 @@ class AppliedPluginsComponentTest {
             releaseMetadata.failOnCatalogSnapshots.set(project.provider<Boolean> { error("a setting was read") })
             umbrellaJars.modules.set(project.provider<Set<String>> { error("a setting was read") })
         }
+        project.testFixturesSettings.publication
+            .set(project.provider<TestFixturesPublication> { error("a setting was read") })
 
         project.pluginManager.apply(PluginIds.KOTLIN_JVM)
 

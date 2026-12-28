@@ -60,8 +60,10 @@ class SettingsBlocksIntegrationTest {
             |        releaseMetadata { strictPins.put("org.example:core", "1.0.0"); failOnCatalogSnapshots = false }
             |        umbrellaJars { modules.add("core") }
             |    }
+            |    testFixtures { publication = com.spartanlabs.build.publishing.TestFixturesPublication.KEPT_OUT }
             |}
             |println("the licence is " + spartanBuild.pom.license.name.get())
+            |println("the test fixtures are " + spartanBuild.testFixtures.publication.get())
             |""".trimMargin()
 
         val output = ProjectWorkspace.create("sb").getOrThrow().use { workspace ->
@@ -70,6 +72,7 @@ class SettingsBlocksIntegrationTest {
         }
 
         assertTrue("the licence is MIT" in output, output)
+        assertTrue("the test fixtures are KEPT_OUT" in output, output)
     }
 
     @JUnitTest
@@ -98,6 +101,10 @@ class SettingsBlocksIntegrationTest {
             "checks { loggingBackend { releaseMetadata { } } }" to "releaseMetadata",
             //language=kotlin
             "checks { umbrellaJars { loggingBackend { } } }" to "loggingBackend",
+            //language=kotlin
+            "checks { testFixtures { } }" to "testFixtures",
+            //language=kotlin
+            "testFixtures { checks { } }" to "checks",
         )
         val script = misplaced.keys.joinToString("\n") { "spartanBuild { $it }" }
 
