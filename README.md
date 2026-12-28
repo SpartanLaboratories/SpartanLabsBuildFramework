@@ -159,7 +159,7 @@ The framework follows the organization's
 
 - the ids of the three plugins;
 - the settings of `spartanBuild` and their defaults;
-- the names of the tasks: those of the seven test sets, `apiDump` and `apiCheck`, the six published-output checks and
+- the names of the tasks: those of the seven test sets, `apiDump` and `apiCheck`, the seven published-output checks and
   `dokkaGeneratePublicationHtml`;
 - the place of the API dump, `api/<project>.api`, and the name of the Gradle property `spartanBuild.releaseTag`;
 - the coordinates of the artifacts and the alias names of the catalog.
@@ -174,9 +174,11 @@ newer Kotlin standard library in what the library publishes. That alone does not
 [`CHANGELOG.md`](CHANGELOG.md) names each such move under "Changed", with the tool, both versions and what a library may
 see.
 
-What `build-base` marks with `@ExperimentalSpartanBuildApi` may change in a minor release, except
-`SpartanBuildFramework.version`, whose name and type stay until `2.0.0`. The markers have their own version line and
-their own promises ([The markers](#the-markers)).
+What carries `@ExperimentalSpartanBuildApi` may change in a minor release, except `SpartanBuildFramework.version`, whose
+name and type stay until `2.0.0`. Most of it is for plugins built on the base plugin. A library's script meets it in one
+value, `TestFixturesPublication.PUBLISHED` of [the publishing plugin](#the-publishing-plugin), and what the framework
+does with test fixtures published on purpose may change with it. The markers have their own version line and their own
+promises ([The markers](#the-markers)).
 
 ## The base plugin
 
@@ -333,7 +335,7 @@ fails when Gradle resolves it, and a marker that no annotation has leaves nothin
 `build-publishing` publishes a module to Maven Central, signed: `io.github.spartanlaboratories.build.publishing`. The
 module is a Kotlin/JVM library, a Gradle plugin written in Kotlin, or a Gradle version catalog; the first two go with
 their sources and their API reference. The plugin applies the base plugin, Dokka and
-`com.vanniktech.maven.publish.base`, in that order, and adds four blocks to `spartanBuild`. It brings no Kotlin plugin,
+`com.vanniktech.maven.publish.base`, in that order, and adds five blocks to `spartanBuild`. It brings no Kotlin plugin,
 so a library applies it beside the JVM library plugin, in either order:
 
 ```kotlin
@@ -370,6 +372,7 @@ optional:
 | `checks.releaseMetadata.strictPins` | none | each dependency, as `group:module`, that the module pins with `strictly`, to the version it pins; a value may be a provider; no effect on a version catalog |
 | `checks.releaseMetadata.failOnCatalogSnapshots` | `true` | for a version catalog, whether the release-metadata check fails a release with a `-SNAPSHOT` version in an entry; the release of a library or a Gradle plugin always fails on a snapshot dependency |
 | `checks.umbrellaJars.modules` | none | for an umbrella module, the folders under the settings directory of the modules its jars fold in |
+| `testFixtures.publication` | none | what the publication does with the module's test fixtures: `KEPT_OUT` leaves them out, and `PUBLISHED`, which is experimental, publishes them on purpose; unset, they are published as Gradle publishes them; no effect on a version catalog |
 
 On `apiDocs.styleSheets` and `apiDocs.assets`, `from(…)` adds to the default, and `setFrom(…)` and `=` replace it. The
 fourth block, `checks`, holds the settings of the published-output checks:
@@ -493,6 +496,65 @@ both, in a version catalog the POM alone; a build that compiles or runs the test
   spartanBuild { checks { releaseMetadata { failOnCatalogSnapshots = false } } }
   ```
 
+- **Test fixtures.** Where a library or a Gradle plugin module applies Gradle's plugin `java-test-fixtures`, Gradle
+  publishes the source set `testFixtures` with the module, as variants of its own that a POM cannot hold.
+  `testFixtures.publication` says what the module means to do with them. `KEPT_OUT` leaves them out of the publication:
+
+  ```kotlin
+  import com.spartanlabs.build.publishing.TestFixturesPublication
+
+  plugins {
+      alias(spartan.plugins.build.jvm.library)
+      alias(spartan.plugins.build.publishing)
+      `java-test-fixtures`
+  }
+
+  spartanBuild { testFixtures { publication = TestFixturesPublication.KEPT_OUT } }
+  ```
+
+  The other modules of the build can still use them, with `testFixtures(project(":core"))`. The published test fixtures
+  of another module cannot: whoever takes those would be asked for fixtures that nobody publishes, and no check sees it.
+
+  `PUBLISHED` publishes them on purpose, for the tests of a consumer, who asks for them by the coordinates the module is
+  published under: `testImplementation(testFixtures("com.example:sample:1.0.0"))`. It is experimental, so a script that
+  names it opts in:
+
+  ```kotlin
+  import com.spartanlabs.build.ExperimentalSpartanBuildApi
+  import com.spartanlabs.build.publishing.TestFixturesPublication
+
+  plugins {
+      alias(spartan.plugins.build.jvm.library)
+      alias(spartan.plugins.build.publishing)
+      `java-test-fixtures`
+  }
+
+  @OptIn(ExperimentalSpartanBuildApi::class)
+  spartanBuild { testFixtures { publication = TestFixturesPublication.PUBLISHED } }
+  ```
+
+  Fixtures published on purpose are part of what the module offers others. They are in the API reference, so each public
+  declaration needs KDoc, and they compile in the explicit API mode of the main source. The two floors' checks read
+  their classes and the libraries they bring a consumer's tests, and the logging-backend check reads their runtime
+  classpath. The API dump leaves them out, so `apiCheck` does not see a change in them. A script leaves the reference or
+  the explicit API mode out in the tools' own settings:
+
+  ```kotlin
+  import org.jetbrains.kotlin.gradle.dsl.ExplicitApiMode
+  import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+
+  plugins {
+      alias(spartan.plugins.build.jvm.library)
+      alias(spartan.plugins.build.publishing)
+      `java-test-fixtures`
+  }
+
+  dokka { dokkaSourceSets.named("testFixtures") { suppress = true } }
+  tasks.named<KotlinCompile>("compileTestFixturesKotlin") { explicitApiMode = ExplicitApiMode.Disabled }
+  ```
+
+  Unset, Gradle publishes the fixtures as it always does, and the framework adds nothing to them. The setting is final
+  once the plugin has read it, after the script and its `afterEvaluate` actions have run.
 - **The published-output checks** look at what the module publishes. Each fails with a message that names what it
   found, and writes a line under `build/reports/` when it passes. A check whose inputs have not changed does not run
   again, and its result can come from Gradle's build cache:
@@ -512,18 +574,27 @@ both, in a version catalog the POM alone; a build that compiles or runs the test
     release version, carries each pin of `strictPins` as `strictly`, and matches the release tag when there is one. Of
     a version catalog it asks for the version and the tag, and, while `failOnCatalogSnapshots` is true, that no entry of
     the published file asks for a `-SNAPSHOT` version at a release version.
+  - `verifyTestFixturesPublication`: the publication does with the module's test fixtures what
+    `testFixtures.publication` says. With `KEPT_OUT` the module metadata has no variant of test fixtures, whoever added
+    it, and with `PUBLISHED` it has at least one that a consumer's tests can use.
   - `verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar`, for a module that folds others into one artifact: its
     sources jar holds every Kotlin file of the modules of `umbrellaJars.modules`, and its javadoc jar the pages of
     each. A name in `umbrellaJars.modules` that is no folder under the settings directory fails both. The module's own
     script folds them in.
 
-  `check` runs the Java-floor, Kotlin-floor and release-metadata checks always, the logging-backend check while
-  `enabled` is true, and the two umbrella checks while `modules` holds a module. The Kotlin-floor check has no switch of
-  its own: it is part of `check` in every module that publishes a jar and is skipped while `kotlinFloor` is unset. So
-  `check` also builds the jar, the sources jar and the module metadata, and the javadoc jar while the umbrella checks
-  run. Every publication, to Maven Central, to Maven Local or to a repository of the script, runs the release-metadata
-  check first, and its failure stops the upload. Any other check that is off is not part of `check`. A check that is
-  off is skipped when it is run, and builds nothing it would read.
+  `check` runs the Java-floor, Kotlin-floor, release-metadata and test-fixtures checks always, the logging-backend check
+  while `enabled` is true, and the two umbrella checks while `modules` holds a module. The Kotlin-floor and the
+  test-fixtures check have no switch of their own: each is part of `check` in every module that publishes a jar, and is
+  skipped while its setting, `kotlinFloor` or `testFixtures.publication`, is unset. So `check` also builds the jar, the
+  sources jar and the module metadata, and the javadoc jar while the umbrella checks run. Every publication, to Maven
+  Central, to Maven Local or to a repository of the script, runs the release-metadata check and, in a module that
+  publishes a jar, the test-fixtures check first, and a failure of either stops the upload. Any other check that is off
+  is not part of `check`. A check that is off is skipped when it is run, and builds nothing it would read.
+
+  Where a module publishes its test fixtures on purpose, the Java-floor and Kotlin-floor checks read them and their
+  libraries too, and the logging-backend check reads their runtime classpath. A finding says when it is on a class path
+  of the test fixtures. `checks.loggingBackend.enabled` and `additionalBarredModules` hold for the module and its
+  fixtures alike.
 
   A Gradle plugin module has the same checks as a library, on the module metadata of `pluginMaven`. In a version catalog
   `check` runs the release-metadata check alone.
@@ -565,8 +636,9 @@ both, in a version catalog the POM alone; a build that compiles or runs the test
   JDK that runs Gradle, not from the toolchain, and reports a type that JDK does not have as unresolved: a module that
   uses the API of Java 21 needs Gradle on a JDK 21 or newer. Each declaration links to its source on GitHub, except in a
   module whose sources are outside the settings directory, which has no links. A link to a branch shows the branch as it
-  is when the reader follows it, where the line may have moved since the release. In a version catalog the task is
-  skipped, unless the script sets `enabled = true` on Dokka's publication.
+  is when the reader follows it, where the line may have moved since the release. The test fixtures of a module are in
+  its reference only where the module publishes them on purpose. In a version catalog the task is skipped, unless the
+  script sets `enabled = true` on Dokka's publication.
 - **What a script can still set.** A value that a script sets in Dokka's `dokka { }`, or on a POM in Gradle's
   `publishing { }` or in `mavenPublishing { pom { } }`, wins over the setting. What a script adds there,
   a licence, a developer, a style sheet, an asset or a source link, comes beside that of the settings, not in its place.
@@ -596,7 +668,7 @@ both, in a version catalog the POM alone; a build that compiles or runs the test
   while the plugins are applied, with the same message; its `POM_*` properties set the POM over the settings.
 - **A convention of the library's own,** in its build logic, can state what its modules share, such as the address and
   the footer. With this plugin's marker, `<id>:<id>.gradle.plugin:<version>`, as a dependency it compiles
-  `spartanBuild { }` and the four blocks. One that also uses `dokka { }` or `mavenPublishing { }` needs the marker of
+  `spartanBuild { }` and the five blocks. One that also uses `dokka { }` or `mavenPublishing { }` needs the marker of
   `org.jetbrains.dokka` or of `com.vanniktech.maven.publish` as well, at the version this plugin brings.
 - **A library of several modules.** When the root script names this plugin, or Dokka for one API reference over the
   modules, it names both plugins above, with `apply false`. Without those lines the build of the modules fails, because
@@ -717,12 +789,13 @@ and `nonfunctional` tests take the framework as a library does: before those two
 published catalog; its gating tests read the module's own build files. The two sets check the plugin modules' jars, POMs
 and plugin markers and the catalog; a library that gets every convention, publishes a signed release and is resolved by
 a consumer; a library with a Kotlin floor that a consumer on an older Kotlin compiles against, and its publication on
-the next Kotlin plugin; a Gradle plugin and a version catalog that are published, signed and taken by a consumer; a
-module with `kotlin-dsl`; the root scripts a library can and cannot have; two framework versions in one build; a
-library's own convention plugin; the configuration cache and isolated projects; and the library this README describes,
-with every Kotlin snippet it shows. A file repository proves the coordinates under the namespace, the markers' `pom`
-packaging, the catalog's files and every file's POM metadata and checksums. The signatures of the framework's own files
-and Maven Central's acceptance of them show only in a release.
+the next Kotlin plugin; a library whose test fixtures the tests of a consumer use, and one that keeps them out; a Gradle
+plugin and a version catalog that are published, signed and taken by a consumer; a module with `kotlin-dsl`; the root
+scripts a library can and cannot have; two framework versions in one build; a library's own convention plugin; the
+configuration cache and isolated projects; and the library this README describes, with every Kotlin snippet it shows. A
+file repository proves the coordinates under the namespace, the markers' `pom` packaging, the catalog's files and every
+file's POM metadata and checksums. The signatures of the framework's own files and Maven Central's acceptance of them
+show only in a release.
 
 ## Continuous integration
 

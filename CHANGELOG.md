@@ -24,6 +24,15 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 - `verifyKotlinFloor`, a published-output check of the publishing plugin: it holds a module's classes, the standard
   library its consumers compile against and what its `api` dependencies expose to `kotlinFloor`. It is part of `check`
   in a module that publishes a jar, and skipped while the setting is unset. (#68)
+- `spartanBuild.testFixtures.publication` says what a module's publication does with its test fixtures, which Gradle's
+  plugin `java-test-fixtures` adds. `KEPT_OUT` leaves them out. `PUBLISHED`, which is experimental and takes an opt-in,
+  publishes them on purpose: they are in the API reference, compile in the explicit API mode of the module's own code
+  and are found by the coordinates the module is published under. `verifyJavaFloor` and `verifyKotlinFloor` then read
+  them and the libraries they bring a consumer, and `verifyNoLoggingBackend` reads those libraries. Unset, they are
+  published as before. (#69)
+- `verifyTestFixturesPublication`, a published-output check of the publishing plugin: it holds a module's publication to
+  that setting. It is part of `check` in a module that publishes a jar, runs before every publication, and is skipped
+  while the setting is unset. (#69)
 
 ### Changed
 

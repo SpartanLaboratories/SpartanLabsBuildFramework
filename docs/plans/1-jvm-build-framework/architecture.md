@@ -562,6 +562,13 @@ target.
     > the POM's description and the footer of the API reference. A missing one fails only the tasks that need it, with a
     > message that names the setting. See
     > [`8-publishing-plugin/plan.md`](8-publishing-plugin/plan.md#56-the-required-settings), section 5.6.
+
+    > **Corrected 2026-12-28 (#69 as built):** from `1.1.0` there is a fifth block, `testFixtures`. Its one setting,
+    > `publication`, keeps a module's test fixtures out of its publication or publishes them on purpose. It has no
+    > default: unset, they are published as Gradle publishes them. Published on purpose, they are in the API reference,
+    > compile in the explicit API mode of the module's own code and are found by the coordinates the module is published
+    > under. See
+    > [`69-test-fixtures/final-implementation.md`](../69-test-fixtures/final-implementation.md).
   - Failing with one clear error on a module it does not support.
 - **Does not own.** Applying a Kotlin plugin. The root Dokka aggregate. A library's credentials and signing key, which
   stay Gradle properties of the library's environment.
@@ -594,6 +601,15 @@ target.
   > Kotlin classes and module files of the module's jar, the standard library its consumers compile against, and the
   > Kotlin classes of its `api` dependencies. It is part of `check` and is skipped while the setting is unset. See
   > [`68-kotlin-consumer-floor/final-implementation.md`](../68-kotlin-consumer-floor/final-implementation.md).
+
+  > **Corrected 2026-12-28 (#69 as built):** from `1.1.0` there is a sixth check, `verifyTestFixturesPublication`, and
+  > its name joins the task names of section 9. It holds the module metadata a consumer receives to
+  > `spartanBuild.testFixtures.publication`: no variant of test fixtures where the setting keeps them out, and one a
+  > consumer's tests can use where it publishes them. It is part of `check`, runs before every publication as the
+  > release-metadata check does, and is skipped while the setting is unset. Where a module publishes its test fixtures
+  > on purpose, the Java-floor and Kotlin-floor checks read them and their libraries too, and the logging-backend check
+  > reads their runtime classpath. See
+  > [`69-test-fixtures/final-implementation.md`](../69-test-fixtures/final-implementation.md).
 
 - **Wiring.** Every enabled check, and the module's Dokka task, are joined to `check`. The release-metadata check runs
   before every publication to any repository.
@@ -1003,6 +1019,12 @@ every value a library might reasonably disagree with is a setting whose default 
   overload, never a new parameter. The plugin modules' own binary-compatibility check covers the settings types, and a
   test compiles each script snippet the README documents.
 - **The framework's own opt-in marker** lives in `build-base`, as a library's does in the library.
+  > **Corrected 2026-12-28 (#69 as built):** from `1.1.0` the marker is also on one value of a setting,
+  > `TestFixturesPublication.PUBLISHED`. So "the settings are Stable Core" above holds for every setting except this
+  > value and what follows from it alone. Those are Experimental, since one library's hand-built variant was all the
+  > evidence for them, and graduate once a consumer has built against them. The rest of the block `testFixtures` and the
+  > name of its check's task are Stable Core. See
+  > [`69-test-fixtures/final-implementation.md`](../69-test-fixtures/final-implementation.md).
 - **Versioning.** A release of the framework line is versioned under R-25 by what it does to the framework's own surface:
   the plugin ids, the settings and their defaults, the task names and the catalog's alias names. A release that breaks any of
   it is a major release, one that adds to it a feature release, and one that changes none of it a fix release (R-25's

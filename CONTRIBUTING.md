@@ -217,7 +217,8 @@ the name and the description of its POM. `build-base/build.gradle.kts`, `build-j
 - **A plugin that signs or publishes** keeps the machine's key out of its tests: `build-publishing` removes every
   `ORG_GRADLE_PROJECT_…` variable from its test JVMs. A test that needs a key makes one with the harness's
   `ThrowawayPgpKey`.
-- **What only the framework's other plugins call** carries `@ExperimentalSpartanBuildApi`.
+- **What only the framework's other plugins call** carries `@ExperimentalSpartanBuildApi`, and so does what a library's
+  script may use before its shape is proven, such as `TestFixturesPublication.PUBLISHED`.
 - **It logs** through Gradle's logger, at info level, and carries no logging library.
 - **A change to its public API** comes with a new dump, which `./gradlew apiDump` writes to the module's `api/`
   directory. The dump of `build-jvm-library` is empty, because its classes are internal, and it is committed all the
@@ -356,7 +357,8 @@ as they arrive.
   always moves it, since the published artifacts change, and is no major release for what the tool newly reports. Its
   CHANGELOG entry stands under "Changed" and names the tool, both versions and what a library may see.
 - A breaking change to what carries `@ExperimentalSpartanBuildApi` is no major release, except to
-  `SpartanBuildFramework.version`, whose name and type stay until `2.0.0`.
+  `SpartanBuildFramework.version`, whose name and type stay until `2.0.0`. The same holds for what follows from
+  `TestFixturesPublication.PUBLISHED` alone, such as what the checks read of published test fixtures.
 - Raising either of the markers' floors, the Java 11 classes or their reading by a Kotlin 2.2.0 compiler, is a major
   release of the markers line.
 - A `build:` or `ci:` change moves no version.
