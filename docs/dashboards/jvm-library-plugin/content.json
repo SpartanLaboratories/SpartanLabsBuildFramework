@@ -11,7 +11,7 @@
       {"id": "platform", "label": "platform", "value": "**Gradle plugin · Java 17**"},
       {"id": "plugin-id", "label": "plugin id", "value": "**io.github.spartanlaboratories.build.jvm-library**"},
       {"id": "module", "label": "module", "value": "**build-jvm-library**"},
-      {"id": "release", "label": "release", "value": "**1.1.0 · 2026-12-29**"},
+      {"id": "release", "label": "release", "value": "**1.2.0 · 2026-12-29**"},
       {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
@@ -24,7 +24,7 @@
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
     {"id": "plugins-brought", "label": "Plugins brought", "value": "4", "note": "the base plugin, java-library, Kotlin JVM, the validator"},
     {"id": "tests", "label": "Tests", "value": "19 classes", "note": "across 4 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "5", "note": "5 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "4", "note": "4 untyped"}
   ],
   "sides": {"server": "the plugin", "client": "the value checks", "wire": "what it configures", "consumer": "a library's build script", "external": "another plugin"},
   "words": {"sends": "Hands on"},
@@ -671,7 +671,7 @@
           "id": "list",
           "kind": "list",
           "items": [
-            {"id": "version-1-0-0-framework", "text": "Version `1.2.0`, the framework's line. The last release is `1.1.0`, of 2026-12-29."},
+            {"id": "version-1-0-0-framework", "text": "Version `1.2.0`, the framework's line. The last release is `1.2.0`, of 2026-12-29."},
             {
               "id": "checked-on-check-api-build",
               "text": "Checked on `check`: `api/build-jvm-library.api`, which is empty and has to stay so until something is made public."
@@ -732,7 +732,7 @@
             },
             {
               "id": "consumed-by-libraries-this-organization",
-              "text": "Consumed by libraries of this organization, and by this repository's own build, whose two test modules apply the release `1.0.0`; both resolve it from Maven Central."
+              "text": "Consumed by libraries of this organization, and by this repository's own build, six of whose eight modules, this one among them, apply the latest release, `1.2.0`; both resolve it from Maven Central."
             }
           ]
         }
@@ -813,7 +813,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
               "chain": {
-                "landed": 9,
+                "landed": 10,
                 "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
@@ -824,10 +824,10 @@
                   {"name": "Java-floor check: versioned classes", "state": "done"},
                   {"name": "The JVM library plugin under isolated projects", "state": "todo"},
                   {"name": "Plugin modules and catalogs in the publishing plugin", "state": "done"},
-                  {"name": "The framework's modules on a release", "state": "todo"},
+                  {"name": "The framework's modules on a release", "state": "current"},
                   {"name": "KotlinBottools onto the framework", "state": "done"},
                   {"name": "The Kotlin a library promises its consumers", "state": "done"},
-                  {"name": "Test fixtures of a published module", "state": "current"},
+                  {"name": "Test fixtures of a published module", "state": "done"},
                   {"name": "WebTools: the JVM modules", "state": "todo"},
                   {"name": "MyGameTools onto the framework", "state": "todo"},
                   {"name": "The Gradle the framework is tested on", "state": "todo"},
@@ -916,7 +916,7 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "Test fixtures of a published module",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "spartanlabsbuildframework-35",
@@ -1019,6 +1019,10 @@
               "text": "[#69](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/69) [Test fixtures of a published module](board:69) — the issue board that took the framework's line to `1.2.0`; [as built](file:docs/plans/69-test-fixtures/final-implementation.md), [its consequences and known gaps](file:docs/plans/69-test-fixtures/consequences.md)"
             },
             {
+              "id": "79-framework-s-own-modules",
+              "text": "[#79](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/79) [The framework's own modules built and published by its latest release](board:79) — the issue board that gave the module to the framework's latest release, which builds, checks and publishes it; [as built](file:docs/plans/79-self-publication/final-implementation.md), [its consequences and known gaps](file:docs/plans/79-self-publication/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -1044,7 +1048,8 @@
       "65": "at:docs/plans/65-roadmap-after-1-0-0",
       "68": "at:docs/plans/68-kotlin-consumer-floor",
       "69": "at:docs/plans/69-test-fixtures",
-      "78": "at:docs/plans/78-plugin-and-catalog-modules"
+      "78": "at:docs/plans/78-plugin-and-catalog-modules",
+      "79": "at:docs/plans/79-self-publication"
     }
   }
 }

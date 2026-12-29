@@ -56,7 +56,7 @@
             "t": "Build script",
             "s": ["e2eTest · nonfunctionalTest · gatingTest", "publishes the four modules first", "hands the tests the version and", "the repository's directory"],
             "d": {
-              "role": "Makes each nested-build set depend on the four modules' publication to their test repositories, by the task's path, and take each repository as an input; the end-to-end set takes the README too. The framework's release 1.0.0 builds the module through its JVM library plugin: the script sets Java 17, turns detekt off, names the three sets and leaves the plugin's logging provider out of the tests' class path. It applies no publication convention.",
+              "role": "Makes each nested-build set depend on the four modules' publication to their test repositories, by the task's path, and take each repository as an input; the end-to-end set takes the README too. The framework's latest release, 1.2.0, builds the module through its JVM library plugin: the script sets Java 17, turns detekt off, names the three sets with build-logic's declareTestSets and leaves the plugin's logging provider out of the tests' class path. It applies no publication convention.",
               "vis": "public · Gradle script",
               "files": ["build.gradle.kts"],
               "threads": ["outer-build"]
@@ -925,7 +925,7 @@
             {"id": "none-nothing-depends-on-module", "text": "None: nothing depends on the module {badge|no tier: unpublished}"},
             {
               "id": "new-module-framework-s-line",
-              "text": "A new module of the framework's line joins two lists of four names: the build script's and `AcceptanceRepositories.MODULES`."
+              "text": "A new module of the framework's line joins two lists of four names here, the build script's and `AcceptanceRepositories.MODULES`, and the lists of two tests elsewhere: the test harness's `RepositoryReleaseIntegrationTest` and `build-logic`'s `PublishedModuleScriptsGatingTest`."
             }
           ]
         }
@@ -966,12 +966,12 @@
             {"id": "readme-has-to-name-framework", "text": "The README has to name the framework at that version, or its test fails."},
             {
               "id": "framework-s-latest-release-builds",
-              "text": "The framework's release `1.0.0` builds the module itself; the version it tests is the build's."
+              "text": "The framework's latest release, `1.2.0`, builds the module itself, and the four modules it tests; the version it tests is the build's."
             },
             {"id": "compiled-for-java-17-at", "text": "Compiled for Java 17 at Kotlin API version 2.4, as the harness is."},
             {
               "id": "gap-files-do-not-show",
-              "text": "{gap|Gap: the files the tests read do not show the framework's own signatures or that Maven Central accepts it; the release of `1.1.0` on 2026-12-29 showed both for that version. The sample plugin and the sample catalog go to a file repository alone, so no test shows that Maven Central takes either kind from the publishing plugin.}"
+              "text": "{gap|Gap: the files the tests read do not show the framework's own signatures or that Maven Central accepts it; the release of `1.2.0` on 2026-12-29 showed both for that version, whose files `build-logic` made. The sample plugin and the sample catalog go to a file repository alone, so no test shows that Maven Central takes either kind from the publishing plugin.}"
             }
           ]
         }
@@ -1097,7 +1097,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
               "chain": {
-                "landed": 9,
+                "landed": 10,
                 "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
@@ -1108,10 +1108,10 @@
                   {"name": "Java-floor check: versioned classes", "state": "done"},
                   {"name": "The JVM library plugin under isolated projects", "state": "todo"},
                   {"name": "Plugin modules and catalogs in the publishing plugin", "state": "done"},
-                  {"name": "The framework's modules on a release", "state": "todo"},
+                  {"name": "The framework's modules on a release", "state": "current"},
                   {"name": "KotlinBottools onto the framework", "state": "done"},
                   {"name": "The Kotlin a library promises its consumers", "state": "done"},
-                  {"name": "Test fixtures of a published module", "state": "current"},
+                  {"name": "Test fixtures of a published module", "state": "done"},
                   {"name": "WebTools: the JVM modules", "state": "todo"},
                   {"name": "MyGameTools onto the framework", "state": "todo"},
                   {"name": "The Gradle the framework is tested on", "state": "todo"},
@@ -1163,6 +1163,14 @@
                       "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
+                      "id": "spartanlabsbuildframework-79",
+                      "issue": 79,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The framework's own modules built and published by its latest release",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
                       "id": "spartanlabsbuildframework-68",
                       "issue": 68,
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
@@ -1176,7 +1184,7 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "Test fixtures of a published module",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "spartanlabsbuildframework-82",
@@ -1191,7 +1199,7 @@
                 {
                   "id": "34-more-its-issues-touch",
                   "kind": "text",
-                  "text": "33 more of its issues touch other systems, or are other repositories'.",
+                  "text": "32 more of its issues touch other systems, or are other repositories'.",
                   "role": "more"
                 }
               ]
@@ -1256,6 +1264,10 @@
               "text": "[#69](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/69) [Test fixtures of a published module](board:69) — the issue board that added the test of published and kept-out test fixtures in another build; [as built](file:docs/plans/69-test-fixtures/final-implementation.md), [its consequences and known gaps](file:docs/plans/69-test-fixtures/consequences.md)"
             },
             {
+              "id": "79-framework-s-own-modules",
+              "text": "[#79](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/79) [The framework's own modules built and published by its latest release](board:79) — the issue board that has the publishing plugin of the latest release make the files these tests read; [as built](file:docs/plans/79-self-publication/final-implementation.md), [its consequences and known gaps](file:docs/plans/79-self-publication/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -1278,7 +1290,8 @@
       "65": "at:docs/plans/65-roadmap-after-1-0-0",
       "68": "at:docs/plans/68-kotlin-consumer-floor",
       "69": "at:docs/plans/69-test-fixtures",
-      "78": "at:docs/plans/78-plugin-and-catalog-modules"
+      "78": "at:docs/plans/78-plugin-and-catalog-modules",
+      "79": "at:docs/plans/79-self-publication"
     }
   }
 }

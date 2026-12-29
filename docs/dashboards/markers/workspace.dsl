@@ -1,5 +1,5 @@
 // markers — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework fix/issue-46-testkit-maven-central-429 00c77a6 (2026-12-25). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-79-self-publication 27f9e06 (2026-12-29). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -20,7 +20,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 consumers = component "Consumer proof" "Two Kotlin 2.2.0 modules in one nested build compile against the published files, one by the metadata and one by the POMs alone; on CI they ask the workflow's mirror of Maven Central first." "end-to-end test" "Internal"
                 files = component "Published-file test" "Reads the files both publications wrote, their checksums, sources, API pages and POM entries; it starts no build." "end-to-end test" "Internal"
             }
-            rb = container "Repository build" "Configures both modules: the version line, the floors, the publications." "Included build"
+            rb = container "Repository build" "Configures both modules, the only ones no release of the framework builds: the version line, the floors, the publications and the test repository." "Included build"
             th = container "Test harness" "Runs the consumer proof and reads what it resolved." "Kotlin/JVM test module"
         }
         user -> repo.mk.annotation "Annotates its seams with"

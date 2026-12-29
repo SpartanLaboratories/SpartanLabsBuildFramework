@@ -1,5 +1,5 @@
 // publishing-plugin — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-69-test-fixtures 9deefea (2026-12-29). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-79-self-publication 27f9e06 (2026-12-29). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -29,7 +29,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             base = container "Base plugin" "The settings spartanBuild, which this plugin adds its blocks to." "Gradle plugin"
             jvm = container "JVM library plugin" "Makes the library this plugin publishes, and may make a Gradle plugin module; applied beside it, in either order." "Gradle plugin"
             chk = container "Published-output checks" "Check what the module publishes; in the same module of the framework." "Checks in build-publishing"
-            rb = container "Repository build" "Builds, tests and publishes this module." "Included build"
+            rb = container "Repository build" "Builds, checks and publishes this module with the framework's latest release, and adds what no release gives it." "Included build"
             cat = container "Version catalog" "Names the plugin under the alias build-publishing." "Gradle version catalog"
             th = container "Test harness" "Runs this module's nested-build tests." "Kotlin/JVM test module"
         }
@@ -40,6 +40,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         user -> repo.pub.testFixtures "Sets"
         repo.cat -> repo.pub.id "Names, at the framework's version"
         repo.rb -> repo.pub "Configures"
+        repo.rb -> repo.pub.id "Applies the latest release of, to the framework's four published modules"
         repo.pub.id -> repo.pub.plugin "Is implemented by"
         repo.pub.plugin -> repo.base "Applies, and adds its blocks to the settings of"
         repo.pub.plugin -> repo.chk "Registers, with the settings of the blocks checks and testFixtures"

@@ -1,5 +1,5 @@
 // version-catalog — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-69-test-fixtures 9deefea (2026-12-29). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-79-self-publication 27f9e06 (2026-12-29). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -18,7 +18,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 // ---- the module ----
                 guard = component "Alias and entry tests" "Compare the generated catalog, its POM and its metadata with the file and the plugin modules, and pin every alias name." "gating tests" "Internal"
             }
-            rb = container "Repository build" "Reads the file as libs, configures the module and imports a release of the catalog as spartan." "Included build"
+            rb = container "Repository build" "Reads the file as libs, imports the framework's latest release as spartan and publishes the module with it." "Included build"
             base = container "Base plugin" "Generates its version constants from the file; published under the alias build-base." "Gradle plugin"
             jvm = container "JVM library plugin" "Published under the alias build-jvm-library." "Gradle plugin"
             pub = container "Publishing plugin" "Published under the alias build-publishing." "Gradle plugin"
@@ -27,8 +27,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         }
         user -> repo.cat.published "Pins the framework's version through"
         repo.rb -> repo.cat.file "Reads the catalog file as libs"
-        repo.rb -> repo.cat.module "Configures"
-        repo.rb -> repo.cat.published "Imports a release of, as spartan"
+        repo.rb -> repo.cat.module "Checks and publishes, with the framework's latest release,"
+        repo.rb -> repo.cat.published "Imports the latest release of, as spartan"
         repo.base -> repo.cat.file "Takes its generated version constants from the catalog file"
         repo.cat.module -> repo.cat.file "Imports"
         repo.cat.module -> repo.cat.published "Generates and publishes"
