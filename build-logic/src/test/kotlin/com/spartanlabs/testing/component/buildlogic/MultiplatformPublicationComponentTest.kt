@@ -45,8 +45,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  * publication; the organization's entries in both generated POMs; Dokka's theme, failing a publication on a warning,
  * reporting undocumented declarations, and with one source link each from the module's `src` directory to its folder on
  * GitHub, and its source sets at language and API version 2.3; in a subproject, the theme's files under the root
- * project directory and the source links from the module's; and the test repository's signing condition on every `Sign`
- * task, satisfied with no task graph.
+ * project directory, its footer and the source links from the module's; and the test repository's signing condition on
+ * every `Sign` task, satisfied with no task graph.
  */
 class MultiplatformPublicationComponentTest {
 
@@ -231,6 +231,7 @@ class MultiplatformPublicationComponentTest {
 
             assertEquals(setOf(rootDir.resolve("docs/dokka/styles/dokka-styles.css")), html.customStyleSheets.files, "$order")
             assertEquals(setOf(rootDir.resolve("docs/brand/spartan-laboratories-logo.png")), html.customAssets.files, "$order")
+            assertEquals("&copy; 2026 Spartan Laboratories", html.footerMessage.get(), "$order")
             assertTrue(dokka.dokkaSourceSets.isNotEmpty(), "$order")
             dokka.dokkaSourceSets.forEach { sourceSet ->
                 assertEquals(

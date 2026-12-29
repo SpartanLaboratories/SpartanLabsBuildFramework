@@ -4,6 +4,7 @@ package com.spartanlabs.testing.gating.buildlogic
 // 1.1 Spartan Laboratories
 import com.spartanlabs.buildlogic.TestSet
 import com.spartanlabs.buildlogic.TestSetsExtension
+import com.spartanlabs.buildlogic.declareTestSets
 import com.spartanlabs.testing.support.buildlogic.applying
 import com.spartanlabs.testing.support.buildlogic.conventionProject
 import com.spartanlabs.testing.support.buildlogic.evaluated
@@ -36,8 +37,9 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Gating tests - the conventions applied together, in each module shape they serve: a Gradle plugin module, whose other
  * plugins the framework's latest release applies in this repository and this test applies itself, a multiplatform
  * library module and its JavaScript check module each apply their conventions and evaluate without failure, with one
- * mark of each convention present. The test's Gradle user home gives `markersVersion` and switches the warning for a
- * JavaScript target with no environment off, as the repository's `gradle.properties` does.
+ * mark of each convention present, and the plugin module's one named test set fails without a test. The test's Gradle
+ * user home gives `markersVersion` and switches the warning for a JavaScript target with no environment off, as the
+ * repository's `gradle.properties` does.
  */
 class ConventionsApplyGatingTest {
 
@@ -69,12 +71,13 @@ class ConventionsApplyGatingTest {
     @JUnitTest
     fun `a Gradle plugin module applies its conventions and evaluates`() {
         // The plugins that a release of the framework applies in the repository's modules, from build-logic's own class
-        // path, and a stand-in for the set task that the release registers.
+        // path, and a stand-in for the set task that the release registers, which lets a run without a test pass.
         val project = project().applying(
             "java-gradle-plugin", "org.jetbrains.kotlin.jvm", "com.vanniktech.maven.publish.base",
             "buildframework.plugin-module", "buildframework.nested-build-tests", "buildframework.test-repository",
         )
-        project.tasks.register("integrationTest", Test::class.java)
+        val integrationTest = project.tasks.register("integrationTest", Test::class.java) { filter.isFailOnNoMatchingTests = false }
+        project.declareTestSets(TestSet.INTEGRATION)
 
         project.evaluated()
 
@@ -82,6 +85,7 @@ class ConventionsApplyGatingTest {
             project.configurations.getByName("compileOnly").dependencies.any { it.name == "kotlin-stdlib" },
             project.configurations.getByName("compileOnly").dependencies.toString(),
         )
+        assertTrue(integrationTest.get().filter.isFailOnNoMatchingTests, "the named set passes without a test")
         project.assertNestedBuildProperty()
         project.assertTestRepository()
     }

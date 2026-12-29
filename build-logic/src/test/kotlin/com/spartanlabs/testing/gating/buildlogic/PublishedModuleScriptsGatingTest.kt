@@ -15,10 +15,10 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Gating tests - the scripts of the four modules that the framework's latest release builds and publishes, read as text:
- * the `plugins` block of each, line by line; the values each gives `spartanBuild`; logback left out of each one's
- * test class path; and what the constants those values name stand for. A script that loses one of these lines can still
- * build and pass every other test on `check`.
+ * Gating tests - the scripts of the four modules that the framework's latest release builds and publishes, read as
+ * text: the `plugins` block of each, line by line; the values each gives `spartanBuild`; the standard library that the
+ * catalog module declares; logback left out of each one's test class path; and what the constants those values name
+ * stand for. A script that loses one of these lines can still build and pass every other test on `check`.
  */
 class PublishedModuleScriptsGatingTest {
 
@@ -109,8 +109,18 @@ class PublishedModuleScriptsGatingTest {
         assertEquals("https://github.com/SpartanLaboratories/SpartanLabsBuildFramework", RepositoryBuild.REPOSITORY_URL)
         assertEquals("main", RepositoryBuild.SOURCE_BRANCH)
         assertEquals("2026", RepositoryBuild.INCEPTION_YEAR)
+        assertEquals("&copy; 2026 Spartan Laboratories", RepositoryBuild.DOKKA_FOOTER)
     }
     //endregion
+
+    @JUnitTest
+    fun `the catalog module declares the standard library`() {
+        // A whole line, so a statement that is commented out is no match. The library also reaches the class path
+        // through the module's other libraries, so its loss does not show in what is built.
+        val lines = readRepositoryFile(catalogModule).lines().map(String::trim)
+
+        assertTrue("""implementation(kotlin("stdlib"))""" in lines, catalogModule)
+    }
 
     @JUnitTest
     fun `each script leaves logback off the test class path`() {
