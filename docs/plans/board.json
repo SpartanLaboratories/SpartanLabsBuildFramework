@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-29T15:26:29Z",
+  "generated": "2026-12-29T22:27:03Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "47f1d32"
+    "sha": "0debb56"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -5079,6 +5079,12 @@
       ],
       "blocks": [
         {
+          "issue": 131,
+          "repo": "SpartanLaboratories/OrganizationPage",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 80,
           "state": "OPEN",
           "hold": "blocks"
@@ -7447,6 +7453,18 @@
       "waitsOn": [],
       "blocks": [
         {
+          "issue": 33,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 28,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 94,
           "repo": "SpartanLaboratories/KotlinBottools",
           "state": "OPEN",
@@ -8868,6 +8886,94 @@
       "run": null,
       "group": "other",
       "order": 44
+    },
+    {
+      "issue": 107,
+      "title": "Conventions for a program that runs in a browser",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 24,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 101,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 131,
+          "repo": "SpartanLaboratories/OrganizationPage",
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "base-plugin",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Base plugin",
+      "run": null,
+      "group": "other",
+      "order": 45
+    },
+    {
+      "issue": 108,
+      "title": "Conventions for a Compose Multiplatform module",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 24,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 131,
+          "repo": "SpartanLaboratories/OrganizationPage",
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "base-plugin",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Base plugin",
+      "run": null,
+      "group": "other",
+      "order": 46
     }
   ],
   "roadmap": [
@@ -9095,6 +9201,27 @@
   ],
   "unscheduled": [
     {
+      "issue": 108,
+      "title": "Conventions for a Compose Multiplatform module",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "base-plugin"
+    },
+    {
+      "issue": 107,
+      "title": "Conventions for a program that runs in a browser",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "base-plugin"
+    },
+    {
+      "issue": 106,
+      "title": "The API reference links Java's own types to the toolchain's documentation, not the Java floor's",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "publishing-plugin"
+    },
+    {
       "issue": 104,
       "title": "Four dependency alerts on the default branch come from the Kotlin plugin and from Gradle's Kotlin DSL",
       "labels": [],
@@ -9186,6 +9313,412 @@
       "created": "2026-12-07",
       "system": null,
       "unassigned": true
+    }
+  ],
+  "issues": [
+    {
+      "issue": 1,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-24"
+    },
+    {
+      "issue": 3,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-07"
+    },
+    {
+      "issue": 4,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-13"
+    },
+    {
+      "issue": 5,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-13"
+    },
+    {
+      "issue": 6,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-13"
+    },
+    {
+      "issue": 7,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-14"
+    },
+    {
+      "issue": 8,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-15"
+    },
+    {
+      "issue": 9,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-21"
+    },
+    {
+      "issue": 10,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-21"
+    },
+    {
+      "issue": 11,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-22"
+    },
+    {
+      "issue": 12,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-23"
+    },
+    {
+      "issue": 13,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-23"
+    },
+    {
+      "issue": 14,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-24"
+    },
+    {
+      "issue": 15,
+      "state": "OPEN",
+      "created": "2026-12-07"
+    },
+    {
+      "issue": 16,
+      "state": "OPEN",
+      "created": "2026-12-07"
+    },
+    {
+      "issue": 17,
+      "state": "OPEN",
+      "created": "2026-12-07"
+    },
+    {
+      "issue": 18,
+      "state": "OPEN",
+      "created": "2026-12-07"
+    },
+    {
+      "issue": 19,
+      "state": "OPEN",
+      "created": "2026-12-07"
+    },
+    {
+      "issue": 20,
+      "state": "OPEN",
+      "created": "2026-12-07"
+    },
+    {
+      "issue": 21,
+      "state": "OPEN",
+      "created": "2026-12-07"
+    },
+    {
+      "issue": 22,
+      "state": "OPEN",
+      "created": "2026-12-07"
+    },
+    {
+      "issue": 23,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-07",
+      "closedAt": "2026-12-26"
+    },
+    {
+      "issue": 26,
+      "state": "OPEN",
+      "created": "2026-12-13"
+    },
+    {
+      "issue": 27,
+      "state": "OPEN",
+      "created": "2026-12-13"
+    },
+    {
+      "issue": 29,
+      "state": "OPEN",
+      "created": "2026-12-13"
+    },
+    {
+      "issue": 32,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-14",
+      "closedAt": "2026-12-22",
+      "title": "A test publication is signed with the machine's own signing key"
+    },
+    {
+      "issue": 33,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-14",
+      "closedAt": "2026-12-23"
+    },
+    {
+      "issue": 34,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-14",
+      "closedAt": "2026-12-23"
+    },
+    {
+      "issue": 35,
+      "state": "OPEN",
+      "created": "2026-12-15"
+    },
+    {
+      "issue": 36,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-15",
+      "closedAt": "2026-12-23"
+    },
+    {
+      "issue": 37,
+      "state": "OPEN",
+      "created": "2026-12-15"
+    },
+    {
+      "issue": 38,
+      "state": "OPEN",
+      "created": "2026-12-15"
+    },
+    {
+      "issue": 39,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-15",
+      "closedAt": "2026-12-26",
+      "title": "The publication convention's Kotlin/JVM branch does not name its Javadoc jar"
+    },
+    {
+      "issue": 40,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-15",
+      "closedAt": "2026-12-20"
+    },
+    {
+      "issue": 42,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-15",
+      "closedAt": "2026-12-20"
+    },
+    {
+      "issue": 46,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-20",
+      "closedAt": "2026-12-25"
+    },
+    {
+      "issue": 56,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-23",
+      "closedAt": "2026-12-29",
+      "title": "The publication convention gives a Gradle plugin module without Kotlin a javadoc jar of a Dokka task it never registers"
+    },
+    {
+      "issue": 57,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-23",
+      "closedAt": "2026-12-26"
+    },
+    {
+      "issue": 60,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-24",
+      "closedAt": "2026-12-24",
+      "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers"
+    },
+    {
+      "issue": 61,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-24",
+      "closedAt": "2026-12-24",
+      "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens"
+    },
+    {
+      "issue": 63,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-24",
+      "closedAt": "2026-12-26"
+    },
+    {
+      "issue": 65,
+      "state": "OPEN",
+      "created": "2026-12-24"
+    },
+    {
+      "issue": 67,
+      "state": "OPEN",
+      "created": "2026-12-25"
+    },
+    {
+      "issue": 68,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-25",
+      "closedAt": "2026-12-28"
+    },
+    {
+      "issue": 69,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-25",
+      "closedAt": "2026-12-29"
+    },
+    {
+      "issue": 70,
+      "state": "OPEN",
+      "created": "2026-12-25"
+    },
+    {
+      "issue": 71,
+      "state": "OPEN",
+      "created": "2026-12-25"
+    },
+    {
+      "issue": 73,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-25",
+      "closedAt": "2026-12-27"
+    },
+    {
+      "issue": 74,
+      "state": "OPEN",
+      "created": "2026-12-25"
+    },
+    {
+      "issue": 78,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-26",
+      "closedAt": "2026-12-27"
+    },
+    {
+      "issue": 79,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-26",
+      "closedAt": "2026-12-29"
+    },
+    {
+      "issue": 80,
+      "state": "OPEN",
+      "created": "2026-12-26"
+    },
+    {
+      "issue": 82,
+      "state": "OPEN",
+      "created": "2026-12-26"
+    },
+    {
+      "issue": 84,
+      "state": "OPEN",
+      "created": "2026-12-26"
+    },
+    {
+      "issue": 86,
+      "state": "OPEN",
+      "created": "2026-12-26"
+    },
+    {
+      "issue": 87,
+      "state": "OPEN",
+      "created": "2026-12-27"
+    },
+    {
+      "issue": 90,
+      "state": "OPEN",
+      "created": "2026-12-27"
+    },
+    {
+      "issue": 91,
+      "state": "OPEN",
+      "created": "2026-12-27"
+    },
+    {
+      "issue": 92,
+      "state": "OPEN",
+      "created": "2026-12-27"
+    },
+    {
+      "issue": 95,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 96,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 98,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 101,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 104,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 106,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 107,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 108,
+      "state": "OPEN",
+      "created": "2026-12-29"
     }
   ]
 }
