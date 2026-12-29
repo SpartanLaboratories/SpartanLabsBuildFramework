@@ -24,10 +24,11 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Non-functional tests - the configuration cache over `build-logic`'s conventions in nested builds: of the unpublished
  * Kotlin module, whose first run of `integrationTest` stores an entry and whose second reuses it and finds the work up
- * to date, neither reporting a problem; and of the multiplatform library, whose first publication to its `test`
- * repository stores an entry with the root POM's rewrite in place and whose second reuses it, neither reporting a
- * problem; and of the multiplatform library with its check module, whose first `check` of the check module stores an
- * entry with the shared-sources guard in place and whose second reuses it, neither reporting a problem.
+ * to date, neither reporting a problem; and of the multiplatform library, whose first run, which publishes to its
+ * `test` repository and runs `test` and `componentTest`, stores an entry with the root POM's rewrite and the test sets
+ * in place and whose second reuses it, neither reporting a problem; and of the multiplatform library with its check
+ * module, whose first `check` of the check module stores an entry with the shared-sources guard in place and whose
+ * second reuses it, neither reporting a problem.
  *
  * Each sample reaches the conventions through an included copy of `build-logic`, in a workspace of its own, and the
  * Kotlin module takes the framework's JVM library plugin from the release this build runs on. All six runs happen before
@@ -62,8 +63,8 @@ class ConfigurationCacheNonFunctionalTest {
         multiplatformWorkspace.write(ConventionSamples.multiplatformLibrary()).getOrThrow()
         val multiplatformBuild = NestedBuild(multiplatformWorkspace, injectPluginClasspath = false)
 
-        multiplatformFirst = multiplatformBuild.build("publishAllPublicationsToTestRepository")
-        multiplatformSecond = multiplatformBuild.build("publishAllPublicationsToTestRepository")
+        multiplatformFirst = multiplatformBuild.build("publishAllPublicationsToTestRepository", "test", "componentTest")
+        multiplatformSecond = multiplatformBuild.build("publishAllPublicationsToTestRepository", "test", "componentTest")
 
         commonCheckWorkspace = ProjectWorkspace.create("cj").getOrThrow()
         BuildLogicSource.copyInto(commonCheckWorkspace).getOrThrow()
@@ -103,7 +104,7 @@ class ConfigurationCacheNonFunctionalTest {
     }
 
     @JUnitTest
-    fun `the multiplatform library's first publication stores the configuration cache and the second reuses it`() {
+    fun `the multiplatform library's first run stores the configuration cache and the second reuses it`() {
         assertTrue("Configuration cache entry stored." in multiplatformFirst.output, multiplatformFirst.output)
         assertTrue("Configuration cache entry reused." in multiplatformSecond.output, multiplatformSecond.output)
         listOf(multiplatformFirst, multiplatformSecond).forEach { result ->

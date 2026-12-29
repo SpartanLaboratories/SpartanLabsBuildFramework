@@ -58,6 +58,8 @@ class ConventionSamplesDeterministicTest {
                 "gradle.properties",
                 "build.gradle.kts",
                 "src/commonMain/kotlin/sample/conventions/Greeter.kt",
+                "src/jvmTest/kotlin/com/spartanlabs/testing/component/sample/GreeterComponentTest.kt",
+                "src/jvmTest/kotlin/com/spartanlabs/testing/gating/sample/GreeterGatingTest.kt",
                 "docs/dokka/styles/dokka-styles.css",
                 "docs/brand/spartan-laboratories-logo.png",
             ),

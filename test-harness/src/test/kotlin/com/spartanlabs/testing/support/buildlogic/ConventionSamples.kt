@@ -117,10 +117,11 @@ internal object ConventionSamples {
      * Sample three, a Kotlin Multiplatform library named `sample-library` in the group `sample.conventions`, with the
      * framework line at `1.0.0-SNAPSHOT` and the markers line at `2.0.0-SNAPSHOT`, which differ so that a publication
      * at the wrong one shows: it applies `buildframework.markers-line`, `buildframework.multiplatform-library`,
-     * `buildframework.publication` and `buildframework.test-repository`, in that order, and sets its POM's name and
-     * description. It holds one documented interface in its shared sources, `sample.conventions.Greeter`, and the two
-     * files the publication's Dokka theme copies from the root project directory, as placeholders. It has no JavaScript
-     * target, so its Gradle properties need no switch for one.
+     * `buildframework.test-sets`, `buildframework.publication` and `buildframework.test-repository`, in that order,
+     * sets its POM's name and description, and declares the component set. It holds one documented interface in its
+     * shared sources, `sample.conventions.Greeter`; a test class in the package of the component set and one in that of
+     * the gating set, which it does not declare; and the two files the publication's Dokka theme copies from the root
+     * project directory, as placeholders. It has no JavaScript target, so its Gradle properties need no switch for one.
      *
      * @return the sample.
      */
@@ -135,6 +136,14 @@ internal object ConventionSamples {
             )
             .withFile(SampleProject.BUILD_SCRIPT_FILE, MULTIPLATFORM_LIBRARY_SCRIPT)
             .withFile("src/commonMain/kotlin/sample/conventions/Greeter.kt", GREETER_API)
+            .withFile(
+                "src/jvmTest/kotlin/com/spartanlabs/testing/component/sample/GreeterComponentTest.kt",
+                greeterApiTest("component", "GreeterComponentTest"),
+            )
+            .withFile(
+                "src/jvmTest/kotlin/com/spartanlabs/testing/gating/sample/GreeterGatingTest.kt",
+                greeterApiTest("gating", "GreeterGatingTest"),
+            )
             // Dokka copies both theme files without reading them, so a text placeholder is enough.
             .withFile("docs/dokka/styles/dokka-styles.css", "/* placeholder */\n")
             .withFile("docs/brand/spartan-laboratories-logo.png", "placeholder\n")
@@ -326,9 +335,12 @@ internal object ConventionSamples {
 
     //language=kotlin
     private val MULTIPLATFORM_LIBRARY_SCRIPT: String = """
+        import com.spartanlabs.buildlogic.TestSet
+
         plugins {
             id("buildframework.markers-line")
             id("buildframework.multiplatform-library")
+            id("buildframework.test-sets")
             id("buildframework.publication")
             id("buildframework.test-repository")
         }
@@ -339,6 +351,8 @@ internal object ConventionSamples {
                 description.set("The multiplatform library of the conventions' integration test.")
             }
         }
+
+        testSets { declare(TestSet.COMPONENT) }
         """.trimIndent() + "\n"
 
     // A module of the publishing-modules sample, with its POM's name and description.
@@ -396,6 +410,28 @@ internal object ConventionSamples {
         public interface Greeter {
             /** Returns a greeting for [name]. */
             public fun greet(name: String): String
+        }
+        """.trimIndent() + "\n"
+
+    // A test class with the one method `greets`, which implements the shared API, in the package of the set given.
+    private fun greeterApiTest(set: String, className: String): String =
+        //language=kotlin
+        """
+        package com.spartanlabs.testing.$set.sample
+
+        import kotlin.test.Test
+        import kotlin.test.assertEquals
+        import sample.conventions.Greeter
+
+        class $className {
+            private val greeter = object : Greeter {
+                override fun greet(name: String): String = "Hello, " + name
+            }
+
+            @Test
+            fun greets() {
+                assertEquals("Hello, $set", greeter.greet("$set"))
+            }
         }
         """.trimIndent() + "\n"
     //endregion

@@ -18,7 +18,7 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Gating tests - the scripts of the four modules that the framework's latest release builds and publishes, read as
  * text: the `plugins` block of each, line by line; the values each gives `spartanBuild`; the standard library that the
  * catalog module declares; logback left out of each one's test class path; and what the constants those values name
- * stand for. A script that loses one of these lines can still build and pass every other test on `check`.
+ * stand for. A script can lose several of these lines and still build and pass every other test on `check`.
  */
 class PublishedModuleScriptsGatingTest {
 
