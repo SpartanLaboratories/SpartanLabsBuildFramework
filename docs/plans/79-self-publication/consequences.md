@@ -96,8 +96,9 @@ section 12. What this change means for them besides:
 
 - **[#80][i80], `markers-on-a-release`.** It comes after this unit, and still waits for [#20][i20] and for a release
   that holds [#15][i15]. `buildframework.publication`, with its upload guard, and `buildframework.test-sets` go whole
-  with it, since the `test` repository is a convention of its own now. `RepositoryReleaseIntegrationTest` then shows the
-  publishing plugin's guard for all five modules.
+  with it, since the `test` repository is a convention of its own now. The harness's multiplatform samples apply them
+  as `markers-core` does, so the samples and the tests that build them change in the same step.
+  `RepositoryReleaseIntegrationTest` then shows the publishing plugin's guard for all five modules.
 - **[#70][i70], `gradle-version`.** The wrapper moves only to a Gradle that the release in the settings runs on, and
   that release now builds the published modules too. The Kotlin floor of the plugin modules is a constant, so it stays
   where it is when a new wrapper embeds a newer Kotlin, and a change moves it on purpose. The standard library they
@@ -145,7 +146,7 @@ What this change does with the rows of the landed documents that concern it. The
 | #6, [section 3](../1-jvm-build-framework/6-base-plugin/consequences.md#3-adoption), #7, [section 3](../1-jvm-build-framework/7-jvm-library-plugin/consequences.md#3-adoption), and #8, [section 3](../1-jvm-build-framework/8-publishing-plugin/consequences.md#3-adoption): `build-logic` does the plugins' work for this repository's own modules | Met for the four modules of the framework line. For `markers-core` it goes on until [#80][i80] |
 | #9, sections [4](../1-jvm-build-framework/9-published-output-checks/consequences.md#4-sibling-units) and [8](../1-jvm-build-framework/9-published-output-checks/consequences.md#8-known-gaps), and #14, [section 6](../1-jvm-build-framework/14-first-release/consequences.md#6-the-landed-units-follow-ups-and-known-gaps): the framework's own release runs none of the checks of published output | From the next release of the framework line on it runs them. The markers' runs none until [#80][i80] |
 | #11, [section 1](../1-jvm-build-framework/11-markers/consequences.md#1-published-artifacts): the rule that leaves a test publication unsigned is the publication convention's | It is `buildframework.test-repository`'s, and holds for the same five modules |
-| #11, [section 8](../1-jvm-build-framework/11-markers/consequences.md#8-known-gaps): two conventions have no automated case with isolated projects | Stays, and holds for `declareTestSets` too (section 8) |
+| #11, [section 8](../1-jvm-build-framework/11-markers/consequences.md#8-known-gaps): two conventions have no automated case with isolated projects | For `buildframework.test-sets` met in part: the multiplatform library sample applies it and is built with isolated projects, and no set task runs there. For `buildframework.nested-build-tests` it stays, and holds for `declareTestSets` too (section 8) |
 | #12, [section 8](../1-jvm-build-framework/12-acceptance-tests/consequences.md#8-known-gaps): the plugin modules' module metadata names no javadoc variant | Stays. The publishing plugin, too, publishes the jar as a file of the publication and no variant |
 | #23, sections [3](../23-self-hosting/consequences.md#3-adoption) and [4](../23-self-hosting/consequences.md#4-sibling-units): the four modules, and what this unit waits for | Met |
 | #23, [section 7](../23-self-hosting/consequences.md#7-follow-ups-this-unit-leaves): the version in the settings, and the change that Dependabot opens for it | The version is moved by hand, to `1.2.0`. What Dependabot opens is still to be seen (section 7) |
@@ -190,9 +191,21 @@ What the change leaves open. What it leaves out on purpose is in the plan's non-
   own modules.
 - **Two upload guards stand in two places with the same text,** the publishing plugin's and `build-logic`'s, until
   [#80][i80]. A change to one has to be made to the other, and no test compares them. That each refuses is held
-  ([`plan.md`](plan.md#58-two-version-lines-in-one-build) section 5.8).
+  ([`plan.md`](plan.md#58-two-version-lines-in-one-build) section 5.8). They differ already in what they let pass at a
+  snapshot version, which no module of this build meets ([`plan.md`](plan.md#22-what-the-release-gives-a-module) section
+  2.2).
+- **`./gradlew build` does not notice when `buildframework.publication` loses its upload guard.** `build-logic`'s own
+  tests hold what the guard decides and which tasks it looks up, and not that the convention calls it. Two classes of
+  the integration set of `test-harness` alone hold that, `RepositoryReleaseIntegrationTest` and
+  `MultiModulePublicationReleaseIntegrationTest`. CI runs that set on every pull request. The convention and its guard
+  go with [#80][i80].
 - **The `java` branch of `buildframework.test-sets` has no user** until the convention goes with [#80][i80]. The tests
-  of `build-logic` still hold it.
+  of `build-logic` still hold it. Of the branch that `markers-core` uses, they hold two claims that no nested build
+  shows ([`plan.md`](plan.md#91-the-tests) section 9.1).
+- **Most component tests of `test-harness` work on real files.** Twelve of the fifteen classes of that set, among them
+  `RepositoryBuildFilesComponentTest`, which this change adds, use temporary folders, where R-12 (Testing — Named Test
+  Sets) has a component test mock every external call. Whether the tests of such support classes belong in the
+  integration set is a question about all twelve, so this change moves none of them.
 - **The nested builds of the harness's samples ask a repository less often than this repository's build does.** Two
   samples and the copy of this repository's build now take the release from Maven Central or its mirror. The samples
   lack the five tries that `gradle.properties` sets, so where the mirror lacks a fresh release and Maven Central answers
@@ -200,8 +213,9 @@ What the change leaves open. What it leaves out on purpose is in the plan's non-
 - **`declareTestSets` has no automated case with isolated projects.** It was run with them by hand, in `build-base` and
   `build-catalog` ([`plan.md`](plan.md#23-what-the-tests-hold-today) section 2.3).
 - **The scripts of the four modules are read as text.** `PublishedModuleScriptsGatingTest` holds that each value, the
-  `buildframework.plugin-module` line and the logback line stand there. What the two floors do to the files is held off
-  `check`, by the end-to-end set of `acceptance-tests`. What the others do to them was compared once, by hand.
+  `buildframework.plugin-module` line, the catalog module's standard library and the logback line stand there. What the
+  two floors do to the files is held off `check`, by the end-to-end set of `acceptance-tests`. What the others do to
+  them was compared once, by hand.
 
 ## 9. The plan's assumptions
 

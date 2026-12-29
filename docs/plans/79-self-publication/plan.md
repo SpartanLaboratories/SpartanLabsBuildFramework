@@ -8,10 +8,12 @@
   in [section 10.1](../65-roadmap-after-1-0-0/architecture.md#101-the-units-in-order) and assumptions A10 and A11. It
   builds on [`../23-self-hosting/plan.md`](../23-self-hosting/plan.md) and on the two kinds of module of
   [`../78-plugin-and-catalog-modules/plan.md`](../78-plugin-and-catalog-modules/plan.md#12-interfaces-with-sibling-units).
-- **Branch:** `feat/issue-79-self-publication`, cut from `main` at `48a134c`. The plan is committed with the work.
+- **Branch:** `feat/issue-79-self-publication`, cut from `main` at `48a134c`. The plan is committed with the work. The
+  branch holds most of the work at `df00001`; [section 13](#from-the-code-at-df00001) lists what this plan asks beyond
+  that.
 - **What this plans:** the move of this repository's build to release 1.2.0, one function for a module's test sets, a
   convention for the `test` repository, the four modules of the framework line on the release's plugins, a test of the
-  two version lines, and the documents.
+  two version lines, nested builds of the test-set convention that `markers-core` keeps, and the documents.
 - **Status:** planning only. No version moves.
 
 ## 1. Requirements
@@ -113,8 +115,11 @@ From the sources of release 1.2.0; paths are under
   to the compilers and gives explicit API mode, `-Xjdk-release`, the validator, all seven set tasks with
   `isFailOnNoMatchingTests = false`, and logback at the tests' run time.
 - The publishing plugin's upload guard (`Publication.kt:117-205`) covers the modules that apply it; `build-logic`'s
-  (`PublicationDefaults.kt:235-330`) covers the modules on the convention. Their failure texts are identical. A guard
-  belongs to the module that is merely uploaded and acts when the task graph is ready, so a dry run suffices:
+  (`PublicationDefaults.kt:235-330`) covers the modules on the convention. Their failure texts are identical. Their
+  conditions differ for an upload at a `-SNAPSHOT` version: `build-logic`'s lets every one pass (`:313`), the released
+  one only where the repository is no folder on this machine (`Publication.kt:186`). `markers-core`, the one module left
+  on the convention, has its version before its repository is chosen, so for it the two agree. A guard belongs to the
+  module that is merely uploaded and acts when the task graph is ready, so a dry run suffices:
 
   ```
   Project ':b' would be released to Maven Central: the build uploads its modules as one deployment, and task
@@ -149,6 +154,8 @@ From the sources of release 1.2.0; paths are under
 | `build-base`'s and `build-catalog`'s publications to their `test` repositories with isolated projects, dry run | passes |
 | The three dry runs of [5.8](#58-two-version-lines-in-one-build), as `RepositoryReleaseIntegrationTest` | 3 tests, 0 failed, 32 s |
 | `:build-catalog:check`, `:test-harness:check`, `:acceptance-tests:check` and the three plugin modules' `gatingTest`, each with its test edits of [section 6](#6-file-by-file-changes) | pass |
+| `MultiplatformLibraryConventionsIntegrationTest` with `buildframework.test-sets` in its sample ([`declared-sets`](#declared-sets)) | 11 tests, 0 failed, about 1 min; its run of `test` and `componentTest` takes 3 s |
+| `ConfigurationCacheNonFunctionalTest` and `IsolatedProjectsNonFunctionalTest` with that sample | 11 tests, 0 failed, 2 to 3.5 min |
 
 ## 3. Assumptions
 
@@ -380,6 +387,8 @@ above them, whose content is now the KDoc. The alternatives, and why each is wor
   would still run them.
 
 `buildframework.test-sets` stays whole for `markers-core`. Its `java` branch has no user then and goes with [#80][i80].
+Nested builds run the convention until then: the harness's multiplatform library sample applies it as `markers-core`
+does ([`declared-sets`](#declared-sets)).
 
 ### 5.8 Two version lines in one build
 
@@ -533,6 +542,38 @@ has no `e2e` class and no resolution report. `KotlinModuleConventionsIntegration
 `ConfigurationCacheNonFunctionalTest`, `IsolatedProjectsNonFunctionalTest` (as far as they use this sample) and
 `ConventionSamplesDeterministicTest` follow. Their KDoc, and `ConventionSamples`', say that the Kotlin sample takes the
 framework from the release.
+
+**`ConventionSamples.multiplatformLibrary()`** applies `buildframework.test-sets`, which the Kotlin sample leaves and
+`markers-core` keeps. It has test classes for two sets and declares one of them. Beside the entries of its POM the
+script holds the following, to which the next unit adds the line of the `test` repository:
+
+```kotlin
+import com.spartanlabs.buildlogic.TestSet
+
+plugins {
+    id("buildframework.markers-line")
+    id("buildframework.multiplatform-library")
+    id("buildframework.test-sets")
+    id("buildframework.publication")
+}
+
+testSets { declare(TestSet.COMPONENT) }
+```
+
+`GreeterComponentTest` and `GreeterGatingTest` stand under `src/jvmTest/kotlin`, each in its set's package. The one
+method of each implements the sample's shared interface and uses `kotlin.test`, so it compiles and runs only where the
+convention gives the JVM target's tests their dependencies. No line of the script adds one.
+
+| Test | What it gains |
+|---|---|
+| `ConventionSamplesDeterministicTest` | The two test classes among the sample's files |
+| `MultiplatformLibraryConventionsIntegrationTest` | A run of `test` and `componentTest` after the two publications, and two methods on it. `test runs the declared component set alone, through jvmTest`: `jvmTest` succeeds and its reports name `GreeterComponentTest` alone. `componentTest runs its own package alone`: the same of `componentTest` |
+| `ConfigurationCacheNonFunctionalTest` | Both runs of the multiplatform library take `test` and `componentTest` beside the publication, so the entry that is stored and reused holds the convention's tasks. The method is renamed `the multiplatform library's first run stores the configuration cache and the second reuses it` |
+| `IsolatedProjectsNonFunctionalTest` | No line. Its multiplatform library now configures the convention with isolated projects; it runs no set task |
+
+These lines go with the convention, with [#80][i80]. So they stand in a sample and in classes that exist: the run they
+add takes about 3 s, where one in a workspace of its own takes 13 s or more. The diff, on top of those of the units, is
+in [section 13](#from-the-code-at-df00001).
 
 ### `test-repository`
 
@@ -1163,7 +1204,7 @@ For the four modules.
 | Explicit API mode | `plugin-module` | The release; the catalog module gets it too and has no main source |
 | `-Xsam-conversions=class` | `plugin-module` | `plugin-module` |
 | Standard library of a plugin module | `compileOnly`, embedded version | Unchanged |
-| Standard library of the catalog module | `kotlin-jvm` | `implementation(kotlin("stdlib"))` in the script. `kotlin-test-junit5` brings it too, so no check fails without the line |
+| Standard library of the catalog module | `kotlin-jvm` | `implementation(kotlin("stdlib"))` in the script. `kotlin-test-junit5` brings it too, so the module builds without the line, and `PublishedModuleScriptsGatingTest` holds it |
 | API check and the opt-in marker | `plugin-module` | The release, with `experimentalMarker`; the catalog module gets an empty dump |
 | detekt's configuration | The file `build-base/src/main/resources/META-INF/spartanlabs/detekt-baseline.yml` of the tree | The one the release ships. A change to the file reaches these modules with the release that holds it |
 | detekt per compilation on `check` | `plugin-module` | The release; the catalog module's tests are analysed now |
@@ -1452,7 +1493,7 @@ A10 and A11 stay open.
 | `14-first-release/consequences.md:185` (row) | `Since [#79][i79] the framework's releases of its own line run the checks` |
 | `12-acceptance-tests/consequences.md:209-215` (callout) | `> **Corrected <date> (#79 as built):** the framework's publishing plugin configures the javadoc jar now. The gap stays: it is a file of the publication, and no variant.` |
 | `11-markers/consequences.md:36-41` (callout) | `` > **Corrected <date> (#79 as built):** the rule is `buildframework.test-repository`'s, which all five modules apply. `` |
-| `11-markers/consequences.md:265-268` (callout) | `` > **Corrected <date> (#79 as built):** `markers-core` alone applies `buildframework.test-sets`. The Kotlin module sample applies `buildframework.nested-build-tests` and names its sets with `declareTestSets`, which has no automated isolated-projects case either. `` |
+| `11-markers/consequences.md:265-268` (callout) | `` > **Corrected <date> (#79 as built):** the multiplatform library sample applies `buildframework.test-sets` and declares a set, so `IsolatedProjectsNonFunctionalTest` configures the convention with isolated projects; it runs no set task. The Kotlin module sample applies `buildframework.nested-build-tests` and names its sets with `declareTestSets`; neither has an automated isolated-projects case. `` |
 | `8-publishing-plugin/consequences.md:115` (callout) | `` > **Corrected <date> (#79 as built):** the latest release publishes the four modules of the framework line. The convention publishes `markers-core` alone. `` |
 | `7-jvm-library-plugin/consequences.md:91` (callout) | `` > **Corrected <date> (#79 as built):** the latest release's JVM library plugin compiles the plugin modules. `buildframework.plugin-module` adds the `compileOnly` standard library and `-Xsam-conversions=class` alone. `` |
 | `6-base-plugin/consequences.md:74` (callout) | `` > **Corrected <date> (#79 as built):** the plugin modules and the catalog take their set tasks from the release and name them with `declareTestSets`. `buildframework.test-sets` serves `markers-core` alone. `` |
@@ -1507,14 +1548,15 @@ Paths: `BL` is `build-logic/src/test/kotlin/com/spartanlabs/testing/`, `TH` is
 |---|---|---|
 | component | `DeclaredTestSetsComponentTest`, `BL/component/buildlogic/` | On `Test` tasks the test registers as stand-ins, in a project with `java`: a named set's task fails without a test; an unnamed one is untouched; `test` selects the named sets that start no nested build and is skipped where there is none; a set named twice counts once; a missing task is an `UnknownTaskException` |
 | component | `TestRepositoryConventionComponentTest`, `BL/component/buildlogic/` | The repository in `build/test-repo`; `deleteTestRepository` before every publish task to it and before no other; the condition on every `Sign` task, also one registered later; satisfied without a task graph; the convention fails without the `publishing` extension |
-| gating | `PublishedModuleScriptsGatingTest`, `BL/gating/buildlogic/` | The `plugins` block of each of the four scripts, line by line ([5.3](#53-the-three-plugin-modules), [5.4](#54-the-catalog-module)); the whole lines of their `spartanBuild` values; the logback line in each; the constants' literal values (Java 17, `2.4.0`, `main`, `2026`, the marker, the address) |
+| gating | `PublishedModuleScriptsGatingTest`, `BL/gating/buildlogic/` | The `plugins` block of each of the four scripts, line by line ([5.3](#53-the-three-plugin-modules), [5.4](#54-the-catalog-module)); the whole lines of their `spartanBuild` values; the catalog script's line `implementation(kotlin("stdlib"))`; the logback line in each; the constants' literal values (Java 17, `2.4.0`, `main`, `2026`, the marker, the address, the footer) |
 | component | `PluginModuleConventionComponentTest`, `BL/component/buildlogic/`, rewritten | With `java-gradle-plugin` and the Kotlin JVM plugin applied: the standard library is `compileOnly` at the embedded version and nowhere else; the option is on every Kotlin compilation; the convention applies no plugin |
 | component | `RepositoryBuildFilesComponentTest`, `TH/component/buildlogic/` | Modelled on `BuildLogicSourceComponentTest`: exactly these files, with the properties in that order; a second call replaces them; no repository directory, a missing root file and a missing `build-logic` each give their exception; the log events, of which a failure in `BuildLogicSource`'s part gives two, one of each object |
 | integration | `RepositoryReleaseIntegrationTest`, `TH/integration/buildlogic/` | The three runs of [5.8](#58-two-version-lines-in-one-build), and that a refused build runs no task |
 
-The scripts have a standing test because `sourceRef`, `inceptionYear`, the `buildframework.plugin-module` line and the
-logback line can be lost without a failure in any set, and the two floors without a failure of `check`: only the
-end-to-end set of `acceptance-tests`, off `check`, then fails. Its helper `pluginLines` moves from
+The scripts have a standing test because `sourceRef`, `inceptionYear`, the `buildframework.plugin-module` line, the
+catalog module's standard library and the logback line can be lost without a failure in any other class. A plugin
+module's own `check` also passes without its `kotlinFloor`, and with a higher `javaFloor`: the end-to-end set of
+`acceptance-tests`, off `check`, then fails. The test's helper `pluginLines` moves from
 `RootBuildFilesGatingTest.kt:56` to `BL/support/buildlogic/RepositoryFiles.kt` as
 `internal fun pluginLines(path: String): List<String>`.
 
@@ -1523,9 +1565,9 @@ end-to-end set of `acceptance-tests`, off `check`, then fails. Its helper `plugi
 | Class | Tests | What becomes of it |
 |---|---|---|
 | `gating/…/ConventionIdsGatingTest` | 1 | Eight ids: `kotlin-jvm` out, `test-repository` in |
-| `gating/…/ConventionsApplyGatingTest` | 3 | The plugin-module shape is rebuilt on plugins `build-logic` carries: `java-gradle-plugin`, the Kotlin JVM plugin and the Maven publish base plugin, then `plugin-module`, `nested-build-tests` and `test-repository`, with one mark of each (the `compileOnly` standard library, a TestKit property on an `integrationTest` the test registers, `publishAllPublicationsToTestRepository`). The shapes of an unpublished Kotlin module and of a catalog go; KDoc `:38-44` |
+| `gating/…/ConventionsApplyGatingTest` | 3 | The plugin-module shape is rebuilt on plugins `build-logic` carries: `java-gradle-plugin`, the Kotlin JVM plugin and the Maven publish base plugin, then `plugin-module`, `nested-build-tests` and `test-repository`, with one mark of each (the `compileOnly` standard library, a TestKit property on an `integrationTest` the test registers, `publishAllPublicationsToTestRepository`). That `integrationTest` lets a run without a test pass until `declareTestSets(TestSet.INTEGRATION)` names it, and then fails without one. The shapes of an unpublished Kotlin module and of a catalog go; KDoc `:38-44` |
 | `component/…/KotlinJvmConventionComponentTest` | 4 | Goes with the convention |
-| `component/…/MultiplatformPublicationComponentTest` | 2 | Gets the new convention |
+| `component/…/MultiplatformPublicationComponentTest` | 2 | Gets the new convention. Its test of Dokka's theme in a subproject also reads the footer, `&copy; 2026 Spartan Laboratories` |
 | `component/…/PluginModuleConventionComponentTest` | 11 | Rewritten as above |
 | `component/…/PublicationConventionComponentTest` | 20 | The regions on the catalog (`:110-184`), the plugin kind (`:220-255`) and Dokka (`:257-402`) go. Those on the release (`:186-218`) and on signing at a snapshot and at a release version (`:121-132`) move to a multiplatform module: `buildframework.multiplatform-library`, then `buildframework.publication`, evaluated where a `Sign` task is read, with the publish task `publishKotlinMultiplatformPublicationToMavenCentralRepository`. `a Kotlin module with neither kind plugin …` (`:395`) stays. New: `a Gradle plugin module gets no Dokka and no javadoc jar, with Kotlin or without`, which is [#56][i56]'s end. Gradle itself still makes the publications `pluginMaven` and the marker's in such a module, so the test does not claim that it has none. The class KDoc is rewritten |
 | `gating/…/RootBuildFilesGatingTest` | 1 | `:226` pins the new block; renamed `the root script loads the release's two plugins with the tools they carry and applies none of them`; class KDoc |
@@ -1538,27 +1580,51 @@ end-to-end set of `acceptance-tests`, off `check`, then fails. Its helper `plugi
 | gating | `HarnessModuleGatingTest`, `AcceptanceModuleGatingTest` | Bar `buildframework.test-repository` |
 | gating | `markers-core`'s `MarkersPublicationGatingTest` (`src/jvmTest/`) | Lists the new convention |
 | gating | `CatalogAliasesGatingTest`, `CatalogPublicationGatingTest` | Lines wrapped |
-| deterministic | `TH/…/ConventionSamplesDeterministicTest` | The samples' files: the Kotlin sample without the resolution report, the plugin sample without placeholders, the two multiplatform modules; `settings` imports `spartan` only when given a version |
+| deterministic | `TH/…/ConventionSamplesDeterministicTest` | The samples' files: the Kotlin sample without the resolution report, the plugin sample without placeholders, the two multiplatform modules, the multiplatform library with its two test classes; `settings` imports `spartan` only when given a version |
 | deterministic | `BL/…/SigningDecisionDeterministicTest` | KDoc |
 | integration | `TH/…/KotlinModuleConventionsIntegrationTest` | On the release. The two classpath-report methods go. New: a second build runs `e2eTest` through `run` and it fails with "No tests found for given includes: [com.spartanlabs.testing.e2e.*]". KDoc |
-| integration | `TH/…/PluginModuleConventionsIntegrationTest`, `MultiModulePublicationSigningIntegrationTest`, `MultiplatformLibraryConventionsIntegrationTest` | As [section 6](#6-file-by-file-changes) says; the last one's sample gets the convention, and its KDoc names it |
-| nonfunctional | `TH/…/ConfigurationCacheNonFunctionalTest`, `IsolatedProjectsNonFunctionalTest` | The new samples, task names and KDoc |
+| integration | `TH/…/PluginModuleConventionsIntegrationTest`, `MultiModulePublicationSigningIntegrationTest` | As [section 6](#6-file-by-file-changes) says |
+| integration | `TH/…/MultiplatformLibraryConventionsIntegrationTest` | Its sample gets `buildframework.test-repository` and `buildframework.test-sets`. New, on a run of `test` and `componentTest`: `test runs the declared component set alone, through jvmTest` and `componentTest runs its own package alone` ([`declared-sets`](#declared-sets)). KDoc |
+| nonfunctional | `TH/…/ConfigurationCacheNonFunctionalTest`, `IsolatedProjectsNonFunctionalTest` | The new samples, task names and KDoc. In the first, both runs of the multiplatform library also run `test` and `componentTest` |
 | e2e | `PluginModuleFilesEndToEndTest` | KDoc |
 
-**No check is lost.**
+**Where each claim of the tests that go is held.** What the release does for the four modules is held by the tests of
+its plugins, whose sources are in this repository, and by those that read the four modules' files:
 
 | Claim | Where it is held |
 |---|---|
 | A plugin module's files, markers and POM | `GradlePluginPublicationIntegrationTest` (`:108`, `:115`, `:131`, `:162`), `GradlePluginModuleComponentTest` (`:94-317`; the markers' POM entries `:164`, `:244`), `ModuleKindComponentTest` (`:61`, `:102`), each module's `PublishedPluginGatingTest` |
 | The four modules' own published files, read from their `test` repositories | `acceptance-tests`: `PluginModuleFilesEndToEndTest`, `MarkerArtifactsEndToEndTest`, `PublishedCatalogEndToEndTest`; also `GradlePluginReleaseEndToEndTest`, `VersionCatalogReleaseEndToEndTest` |
-| The catalog | `ModuleKindComponentTest` (`:67`), `VersionCatalogModuleComponentTest` (`:105-286`), `VersionCatalogPublicationIntegrationTest` (`:95-154`), `CatalogPublicationGatingTest` |
-| Dokka, POM, signing, guard | `ApiDocsComponentTest`, `ApiDocsIntegrationTest`; `PomComponentTest`; `PublicationComponentTest`, `SigningIntegrationTest`; `ReleaseIntegrationTest` and both classes on uploads without a release |
+| The catalog | `ModuleKindComponentTest` (`:67`), `VersionCatalogModuleComponentTest` (`:105-286`), `VersionCatalogPublicationIntegrationTest` (`:95-154`), `CatalogPublicationGatingTest`; the standard library its script declares: `PublishedModuleScriptsGatingTest` |
+| Dokka with its theme and footer, POM, signing and guard, as the publishing plugin makes them | `ApiDocsComponentTest`, `ApiDocsIntegrationTest`; `PomComponentTest`; `PublicationComponentTest`, `SigningIntegrationTest`; `ReleaseIntegrationTest` and both classes on uploads without a release |
 | Compiler, explicit API, validation, standard library, test dependencies | `CompilerSettingsComponentTest`, `ApiValidationComponentTest`, `KotlinStandardLibraryComponentTest`, `TestSourceSetComponentTest` of `build-jvm-library` |
 | Toolchain, detekt, set tasks | `TargetSeamComponentTest`, `DetektConventionComponentTest` of `build-base` |
 
-The samples keep these claims: the emptied repository, unsigned to `test`, signed elsewhere and in both, each set its
-own package alone, `test` skipped, the TestKit properties, the configuration cache, isolated projects. That a named set
-without a test fails is new as a test.
+What stays in `build-logic` is code of its own, which no test of the plugins runs. Its tests, and nested builds of the
+harness's samples, hold it:
+
+| Claim | In memory | In a nested build |
+|---|---|---|
+| The API reference of `markers-core`: style sheet, logo and footer, a warning fails a publication, an undocumented declaration is reported, the source links, language and API version | `MultiplatformPublicationComponentTest`; the footer's text also `PublishedModuleScriptsGatingTest` | `MultiplatformLibraryConventionsIntegrationTest`: both javadoc jars hold Dokka's pages |
+| The POMs of `markers-core`; a signature is required at a release version and not at a snapshot; an upload releases nothing | `MultiplatformPublicationComponentTest`, `PublicationConventionComponentTest` | `MultiplatformLibraryConventionsIntegrationTest`: the dependencies in both POMs |
+| The upload guard | The decision: `UploadWithoutReleaseGatingTest`, `UploadWithoutReleaseDeterministicTest`. The tasks it looks up: `PublicationConventionComponentTest` | That the convention calls it: `RepositoryReleaseIntegrationTest`, `MultiModulePublicationReleaseIntegrationTest` |
+| The `test` repository: emptied before each publication, unsigned when published to alone, signed elsewhere and in both | `TestRepositoryConventionComponentTest`, `SigningDecisionDeterministicTest` | `PluginModuleConventionsIntegrationTest`, `MultiModulePublicationSigningIntegrationTest`, `MultiplatformLibraryConventionsIntegrationTest`, `IsolatedProjectsNonFunctionalTest` |
+| `declareTestSets`: each set runs its own package alone, a named set fails without a test (new as a test), `test` is skipped where every named set starts nested builds, the configuration cache | `DeclaredTestSetsComponentTest`, `ConventionsApplyGatingTest` | `KotlinModuleConventionsIntegrationTest`, `ConfigurationCacheNonFunctionalTest` |
+| `buildframework.test-sets`: a set's task runs its own package alone, `test` runs the declared sets that start no nested build, JUnit and `kotlin.test` reach the tests, the configuration cache | `TestSetsConventionComponentTest`, `TestSetsMultiplatformConventionComponentTest` | `MultiplatformLibraryConventionsIntegrationTest`, `ConfigurationCacheNonFunctionalTest` |
+| The TestKit properties of `buildframework.nested-build-tests` | `NestedBuildTestsConventionComponentTest`, `ConventionsApplyGatingTest` | `KotlinModuleConventionsIntegrationTest`, in the sample's own tests |
+| A build that never runs `check` needs no detekt baseline file | | `MultiplatformLibraryConventionsIntegrationTest`, whose sample has none |
+
+Two claims about `buildframework.test-sets` are held in memory alone:
+
+- **`jvmTest` is skipped where every declared set starts nested builds.** `markers-core` declares two sets that start
+  none, so it never meets the case. `KotlinModuleConventionsIntegrationTest` shows the same condition in
+  `declareTestSets`.
+- **Each of the four JUnit dependencies is added, at its version.** The nested build runs JUnit tests, and would run
+  them without the platform's, Jupiter's or the launcher's line too: `kotlin-test-junit5` brings JUnit 5.10.1 by
+  itself.
+
+One claim goes: that Dokka takes the language version and the API version each from its own compiler option. The one
+module on `themeDokka()` gets both options from one constant, so a mix-up cannot show there.
 
 ### 9.2 Runs
 
@@ -1569,13 +1635,15 @@ The tests that exercise the change (R-1025):
 ./gradlew dokkaGeneratePublicationHtml
 ./gradlew :test-harness:integrationTest :test-harness:nonfunctionalTest --continue
 ./gradlew :acceptance-tests:e2eTest :acceptance-tests:nonfunctionalTest :markers-core:e2eTest --continue
+./gradlew :build-logic:integrationTest --tests "*.PagesAssemblyIntegrationTest"
 ./gradlew :build-base:integrationTest --tests "*BuildScriptIntegrationTest" \
   :build-jvm-library:integrationTest \
   :build-publishing:integrationTest --tests "*.ReleaseIntegrationTest" --continue
 ```
 
 The last command exercises the scripts' test wiring. The other nested-build tests of the plugin modules exercise
-unchanged sources; CI runs them all.
+unchanged sources. Of `build-logic`'s own two sets off `check`, `PagesAssemblyIntegrationTest` reads the root script;
+the other three classes read the mirror's init script and `website/`, which do not change. CI runs them all.
 
 ### 9.3 The published files and the API reference, compared
 
@@ -1610,9 +1678,25 @@ One at a time, and undone.
 | `buildframework.plugin-module`, `sourceRef`, `inceptionYear` or the logback line left out | The gating test alone; for the first three also the comparison of 9.3 |
 | `buildframework.test-repository` left out | The gating test; `:acceptance-tests:e2eTest` does not find `publishAllPublicationsToTestRepository` in that module |
 | `build-catalog` without its dump | `:build-catalog:apiCheck` |
-| `refuseReleasingUpload()` taken out of `buildframework.publication` | `RepositoryReleaseIntegrationTest` |
+| `refuseReleasingUpload()` taken out of `buildframework.publication` | `RepositoryReleaseIntegrationTest` and `MultiModulePublicationReleaseIntegrationTest`, both in the integration set of `test-harness`; `./gradlew build` passes |
+| `implementation(kotlin("stdlib"))` left out of `build-catalog` | `PublishedModuleScriptsGatingTest` alone |
+| Another text in `RepositoryBuild.DOKKA_FOOTER` | `PublishedModuleScriptsGatingTest`, `MultiplatformPublicationComponentTest` |
+| The footer left out of `themeDokka()` | `MultiplatformPublicationComponentTest` alone |
+| `declareTestSets` setting `isFailOnNoMatchingTests` to `false` | `DeclaredTestSetsComponentTest`, `ConventionsApplyGatingTest`; in a nested build `KotlinModuleConventionsIntegrationTest`, `a named set without a test fails` |
 | A new `apply false` line taken out of the root | `RootBuildFilesGatingTest` |
 | A logging backend in a module's run-time dependencies | `verifyNoLoggingBackend` |
+
+**In `buildframework.test-sets`**, for the nested builds of [`declared-sets`](#declared-sets). `M` is
+`MultiplatformLibraryConventionsIntegrationTest`, and a line without a file is one of the convention's script:
+
+| Fault | In a nested build | In memory |
+|---|---|---|
+| A set's task without its package filter (`TestSetsExtension.kt:87`) | `M`, `componentTest runs its own package alone` | Both `TestSets…` component classes |
+| The declared sets not selected on `jvmTest` (`TestSetsExtension.kt:98`) | `M`, `test runs the declared component set alone, through jvmTest` | Both |
+| `test` without its dependency on `jvmTest` (`:55`) | The same method of `M` | `TestSetsMultiplatformConventionComponentTest` |
+| `kotlin-test-junit5` not added (`:42`) | `M` as a whole: the sample's test classes do not compile | Both |
+| The condition on `jvmTest` reading a value of the script, such as `testSources` (`:35`) | `M` and `ConfigurationCacheNonFunctionalTest` as a whole: a build that runs `test` cannot store the configuration cache | None |
+| The JUnit platform, Jupiter or the launcher not added (`:40`, `:41`, `:43`) | None | Both |
 
 ### 9.5 What only a run on GitHub shows
 
@@ -1626,6 +1710,7 @@ One at a time, and undone.
 |---|---|
 | The mirror lacks a fresh release, Maven Central answers 429, and Gradle says "Plugin [id: …] was not found". | The job is run once more (`CONTRIBUTING.md:86-89`). The harness's nested builds lack the repository's five tries (`gradle.properties`); that stays so, except in the copy of `RepositoryReleaseIntegrationTest`, which carries the repository's properties. |
 | A setting of a script is lost without a failure. | `PublishedModuleScriptsGatingTest`. |
+| `buildframework.test-sets`, left to `markers-core` alone, breaks in a real build while its in-memory tests pass. | The harness's multiplatform library sample runs its tasks, with the configuration cache on ([`declared-sets`](#declared-sets)). |
 | A release in use turns out faulty. | [5.10](#510-when-a-release-is-at-fault). |
 | The signing rule is security-sensitive. | Only a build whose publish tasks of a module all end in the test repository leaves signing off; its decision code does not change. |
 | Two slf4j providers on a test class path. | logback is left out of `testRuntimeClasspath` in the four scripts, and the gating test holds the line. |
@@ -1644,7 +1729,8 @@ The branch is `feat/issue-79-self-publication`. The units and their conventional
 | `version` | `build`, a commit of its own ahead of the rest, on which the contributors' guide rests |
 | `declared-sets`, `test-repository`, `four-modules` | `build` |
 | `two-lines` | `test` |
-| `prose`, and this plan | `docs` |
+| The nested builds of `buildframework.test-sets` ([section 13](#from-the-code-at-df00001)) | `test` |
+| `prose`, and this plan with the version it replaces in `superseded/` | `docs` |
 
 `four-modules` lands whole, since its revert is the way back. One pull request of type `build` closes [#79][i79] and
 [#56][i56]. No version moves (`CONTRIBUTING.md:364`). Kept out: the boards' changes of [8.4](#84-the-boards),
@@ -1689,12 +1775,202 @@ What of [section 6](#6-file-by-file-changes) each stage covers, step by step:
 | Stage | Steps |
 |---|---|
 | `version` | `settings.gradle.kts:23` |
-| `declared-sets` | `function`: the function, its component test and the component set's description. `modules`: the two scripts and their `TestSetsGatingTest`. `sample`: `ConventionSamples.settings` and `kotlinModule`, and the tests that use them |
+| `declared-sets` | `function`: the function, its component test and the component set's description. `modules`: the two scripts and their `TestSetsGatingTest`. `sample`: `ConventionSamples.settings`, `kotlinModule` and the test sets of `multiplatformLibrary`, and the tests that use them |
 | `test-repository` | `convention`: the convention, the publication convention's region, the KDoc, the component tests and the deterministic set's description. `modules`: the five scripts, `MarkersPublicationGatingTest` and the other gating and deterministic tests named there. `samples`: the three samples and their tests |
 | `four-modules` | `root`: the root script and the comments. `conventions`: `plugin-module`, `kotlin-jvm`, `publication`, `RepositoryBuild`, `PublicationDefaults`, `build-logic`'s script. `scripts`: the four scripts, the dump, the wrapped lines. `tests`: the `TestSetsGatingTest` classes, `build-logic`'s tests, the KDoc in `acceptance-tests`. `sample`: `pluginModule` and its tests |
 | `two-lines` | `copier`: `RepositoryBuildFiles` and its component test. `test`: `RepositoryReleaseIntegrationTest` and the integration task's inputs |
 | `prose` | `guide`, `changelog`, `marks` |
 | `verification` | `sets`: [9.2](#92-runs). `files` and `rehearsal`: [9.3](#93-the-published-files-and-the-api-reference-compared). `faults`: [9.4](#94-faults-put-in-on-purpose) |
+
+### From the code at `df00001`
+
+The branch has the design of this plan at `df00001`, except for what follows: the nested builds of
+`buildframework.test-sets` ([`declared-sets`](#declared-sets)) and one mark. The four Kotlin files change together,
+since the deterministic test names the sample's files. Their paths are under
+`test-harness/src/test/kotlin/com/spartanlabs/testing/`, and the numbers in the diffs are lines of `df00001`.
+
+- `support/buildlogic/ConventionSamples.kt`: the sample.
+
+  ```diff
+  @@ -119,6 +119,7 @@
+        * at the wrong one shows: it applies `buildframework.markers-line`, `buildframework.multiplatform-library`,
+  -     * `buildframework.publication` and `buildframework.test-repository`, in that order, and sets its POM's name and
+  -     * description. It holds one documented interface in its shared sources, `sample.conventions.Greeter`, and the two
+  -     * files the publication's Dokka theme copies from the root project directory, as placeholders. It has no JavaScript
+  -     * target, so its Gradle properties need no switch for one.
+  +     * `buildframework.test-sets`, `buildframework.publication` and `buildframework.test-repository`, in that order,
+  +     * sets its POM's name and description, and declares the component set. It holds one documented interface in its
+  +     * shared sources, `sample.conventions.Greeter`; a test class in the package of the component set and one in that of
+  +     * the gating set, which it does not declare; and the two files the publication's Dokka theme copies from the root
+  +     * project directory, as placeholders. It has no JavaScript target, so its Gradle properties need no switch for one.
+        *
+  @@ -137,2 +138,10 @@
+               .withFile("src/commonMain/kotlin/sample/conventions/Greeter.kt", GREETER_API)
+  +            .withFile(
+  +                "src/jvmTest/kotlin/com/spartanlabs/testing/component/sample/GreeterComponentTest.kt",
+  +                greeterApiTest("component", "GreeterComponentTest"),
+  +            )
+  +            .withFile(
+  +                "src/jvmTest/kotlin/com/spartanlabs/testing/gating/sample/GreeterGatingTest.kt",
+  +                greeterApiTest("gating", "GreeterGatingTest"),
+  +            )
+               // Dokka copies both theme files without reading them, so a text placeholder is enough.
+  @@ -328,2 +337,4 @@
+       private val MULTIPLATFORM_LIBRARY_SCRIPT: String = """
+  +        import com.spartanlabs.buildlogic.TestSet
+  +
+           plugins {
+  @@ -331,2 +342,3 @@
+               id("buildframework.multiplatform-library")
+  +            id("buildframework.test-sets")
+               id("buildframework.publication")
+  @@ -341,2 +353,4 @@
+           }
+  +
+  +        testSets { declare(TestSet.COMPONENT) }
+           """.trimIndent() + "\n"
+  @@ -399,2 +413,24 @@
+           }
+  +        """.trimIndent() + "\n"
+  +
+  +    // A test class with the one method `greets`, which implements the shared API, in the package of the set given.
+  +    private fun greeterApiTest(set: String, className: String): String =
+  +        //language=kotlin
+  +        """
+  +        package com.spartanlabs.testing.$set.sample
+  +
+  +        import kotlin.test.Test
+  +        import kotlin.test.assertEquals
+  +        import sample.conventions.Greeter
+  +
+  +        class $className {
+  +            private val greeter = object : Greeter {
+  +                override fun greet(name: String): String = "Hello, " + name
+  +            }
+  +
+  +            @Test
+  +            fun greets() {
+  +                assertEquals("Hello, $set", greeter.greet("$set"))
+  +            }
+  +        }
+           """.trimIndent() + "\n"
+  ```
+
+- `deterministic/buildlogic/ConventionSamplesDeterministicTest.kt`: its files.
+
+  ```diff
+  @@ -60,2 +60,4 @@
+                   "src/commonMain/kotlin/sample/conventions/Greeter.kt",
+  +                "src/jvmTest/kotlin/com/spartanlabs/testing/component/sample/GreeterComponentTest.kt",
+  +                "src/jvmTest/kotlin/com/spartanlabs/testing/gating/sample/GreeterGatingTest.kt",
+                   "docs/dokka/styles/dokka-styles.css",
+  ```
+
+- `integration/buildlogic/MultiplatformLibraryConventionsIntegrationTest.kt`: the run and its two methods.
+
+  ```diff
+  @@ -9,2 +9,3 @@
+   import com.spartanlabs.testing.support.build.ProjectWorkspace
+  +import com.spartanlabs.testing.support.build.TestReports
+   import com.spartanlabs.testing.support.build.ThrowawayPgpKey
+  @@ -37,12 +38,15 @@
+    * Integration tests - `buildframework.markers-line`, `buildframework.multiplatform-library`,
+  - * `buildframework.publication` and `buildframework.test-repository` in a nested build of a Kotlin Multiplatform library
+  - * that holds a signing key, published twice to its `test` repository: the root module and the JVM module at the markers
+  - * line's version with their files, Dokka's pages in both javadoc jars and the shared sources in the JVM module's
+  - * sources jar; the root POM's one dependency, on the JVM artifact, and the JVM POM's on the standard library 2.3.0;
+  - * Java 11 on the JVM module's variants and its classes; and no signature, although the key is there. Then the same
+  - * library with no signing key, published at the release version `2.0.0` to its `test` repository: the build succeeds
+  - * and signs nothing, where the publishing plugin alone requires a signature.
+  + * `buildframework.test-sets`, `buildframework.publication` and `buildframework.test-repository` in a nested build of a
+  + * Kotlin Multiplatform library that holds a signing key, published twice to its `test` repository: the root module and
+  + * the JVM module at the markers line's version with their files, Dokka's pages in both javadoc jars and the shared
+  + * sources in the JVM module's sources jar; the root POM's one dependency, on the JVM artifact, and the JVM POM's on the
+  + * standard library 2.3.0; Java 11 on the JVM module's variants and its classes; and no signature, although the key is
+  + * there. Then `test` and `componentTest` of the same library: each runs the class of the component set, which the
+  + * library declares, and not the class of the gating set, which it does not. Then the library with no signing key,
+  + * published at the release version `2.0.0` to its `test` repository: the build succeeds and signs nothing, where the
+  + * publishing plugin alone requires a signature.
+    *
+  - * The sample reaches the conventions through an included copy of `build-logic`. All three publications run before the
+  - * methods, the release in a workspace of its own, so every method that reads the snapshot reads the files of the second.
+  + * The sample reaches the conventions through an included copy of `build-logic`. All four builds run before the methods,
+  + * the release in a workspace of its own, so every method that reads the snapshot reads the files of the second
+  + * publication.
+    */
+  @@ -55,2 +59,3 @@
+       private lateinit var second: BuildResult
+  +    private lateinit var tests: BuildResult
+       private lateinit var keylessWorkspace: ProjectWorkspace
+  @@ -74,2 +79,3 @@
+           second = build.build("publishAllPublicationsToTestRepository")
+  +        tests = build.build("test", "componentTest")
+   
+  @@ -177,2 +183,16 @@
+   
+  +    //region the test sets
+  +    @JUnitTest
+  +    fun `test runs the declared component set alone, through jvmTest`() {
+  +        assertEquals(TaskOutcome.SUCCESS, tests.task(":jvmTest")?.outcome)
+  +        assertEquals(setOf(COMPONENT_TEST), TestReports.resultClasses(workspace, "jvmTest").getOrThrow())
+  +    }
+  +
+  +    @JUnitTest
+  +    fun `componentTest runs its own package alone`() {
+  +        assertEquals(TaskOutcome.SUCCESS, tests.task(":componentTest")?.outcome)
+  +        assertEquals(setOf(COMPONENT_TEST), TestReports.resultClasses(workspace, "componentTest").getOrThrow())
+  +    }
+  +    //endregion
+  +
+       //region signing
+  @@ -217,2 +237,5 @@
+   
+  +        // The test class of the one set the sample declares; its class of the gating set must not run.
+  +        const val COMPONENT_TEST = "com.spartanlabs.testing.component.sample.GreeterComponentTest"
+  +
+           // A release version: the publishing plugin requires a signature here, so only the signing rule leaves one out.
+  ```
+
+- `nonfunctional/buildlogic/ConfigurationCacheNonFunctionalTest.kt`: the two runs and the method's name.
+
+  ```diff
+  @@ -26,6 +26,7 @@
+    * Kotlin module, whose first run of `integrationTest` stores an entry and whose second reuses it and finds the work up
+  - * to date, neither reporting a problem; and of the multiplatform library, whose first publication to its `test`
+  - * repository stores an entry with the root POM's rewrite in place and whose second reuses it, neither reporting a
+  - * problem; and of the multiplatform library with its check module, whose first `check` of the check module stores an
+  - * entry with the shared-sources guard in place and whose second reuses it, neither reporting a problem.
+  + * to date, neither reporting a problem; and of the multiplatform library, whose first run, which publishes to its
+  + * `test` repository and runs `test` and `componentTest`, stores an entry with the root POM's rewrite and the test sets
+  + * in place and whose second reuses it, neither reporting a problem; and of the multiplatform library with its check
+  + * module, whose first `check` of the check module stores an entry with the shared-sources guard in place and whose
+  + * second reuses it, neither reporting a problem.
+    *
+  @@ -64,4 +65,4 @@
+   
+  -        multiplatformFirst = multiplatformBuild.build("publishAllPublicationsToTestRepository")
+  -        multiplatformSecond = multiplatformBuild.build("publishAllPublicationsToTestRepository")
+  +        multiplatformFirst = multiplatformBuild.build("publishAllPublicationsToTestRepository", "test", "componentTest")
+  +        multiplatformSecond = multiplatformBuild.build("publishAllPublicationsToTestRepository", "test", "componentTest")
+   
+  @@ -105,3 +106,3 @@
+       @JUnitTest
+  -    fun `the multiplatform library's first publication stores the configuration cache and the second reuses it`() {
+  +    fun `the multiplatform library's first run stores the configuration cache and the second reuses it`() {
+           assertTrue("Configuration cache entry stored." in multiplatformFirst.output, multiplatformFirst.output)
+  ```
+
+- `docs/plans/1-jvm-build-framework/11-markers/consequences.md:271-273`: the callout takes the text of
+  [8.3](#83-marks-on-the-older-documents), row `11-markers/consequences.md:265-268`.
+
+What shows it, with the faults in `buildframework.test-sets` of [9.4](#94-faults-put-in-on-purpose):
+
+```bash
+./gradlew :test-harness:test
+./gradlew :test-harness:integrationTest --tests "*.MultiplatformLibraryConventionsIntegrationTest" \
+  :test-harness:nonfunctionalTest --tests "*.ConfigurationCacheNonFunctionalTest" \
+  --tests "*.IsolatedProjectsNonFunctionalTest" --continue
+```
 
 ### Follow-ups
 
