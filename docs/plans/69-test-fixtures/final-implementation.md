@@ -32,7 +32,8 @@ reports and the log lines are the ones the plan gives.
     while the module is still being configured.
 - **The check** (section [5.5](plan.md#55-the-check)) reads the module metadata a consumer receives. It is on `check` and
   before every publication of a module that publishes a jar, and is skipped while the setting is unset. A capability
-  that names the published module itself is none of test fixtures, whatever the module is called.
+  that names the published module itself is none of test fixtures, whatever the module is called; the module is known
+  by the name it is published under.
 - **The other checks** (section [5.6](plan.md#56-what-the-other-checks-read)) read the fixtures and the libraries they
   bring only while the fixtures are published on purpose. They leave out the module's own jar, and a file that belongs
   to no module, such as Gradle's own API, since no consumer gets it.
@@ -57,6 +58,8 @@ None from the plan as it stands. It was revised after the first review; what dif
 | More test cases: a catalog in which the setting is unset, and the coordinates that decide the capability (section [9.2](plan.md#92-build-publishing-in-memory)). | Nothing listed would have noticed a fault there. | `b101adb` |
 | More test cases: a catalog that asks to publish fixtures, fixtures used by another module of the build, and the line at info level (sections [9.2](plan.md#92-build-publishing-in-memory) and [9.3](plan.md#93-build-publishing-nested-builds)). | The first review found them missing. | `78cd8bb` |
 | A build that asks for fixtures that are kept out must fail on the library's coordinates and `test-fixtures` (section [9.4](plan.md#94-acceptance-tests-end-to-end)). | Gradle prints no name of a capability, so the first form proved too little. | `2df79a0` |
+| Two more limits are named: the mode of the fixtures' compile task is final once something has read it (section [5.3](plan.md#53-published-on-purpose)), and the check knows a module by its published name alone (section [5.5](plan.md#55-the-check)). | A build or a check fails there, and the plan did not say so. | `572e271` |
+| More test cases: two outcomes of the explicit API mode, coordinates that differ in the group alone, and Gradle's refusals after an early reading, with their words (section [9.2](plan.md#92-build-publishing-in-memory)). | Only trials had shown them, or a test took any failure for the right one. | `572e271` |
 | The version is `1.2.0`, and not `1.1.0` (section [8.3](plan.md#83-the-version)). | `1.1.0` was released without this work. | `562e0ad` |
 
 ## Verification
@@ -66,25 +69,21 @@ in place. A time is that of the whole command.
 
 | Command | Result | Time |
 |---|---|---|
-| `./gradlew :build-publishing:check` | passed, 484 tests in `test`, with detekt and `apiCheck` | 1 min 59 s |
-| `./gradlew :build-publishing:integrationTest` | passed, 124 tests | 4 min 12 s; before this work, 101 tests in 4 min 8 s |
-| `./gradlew :build-logic:test --tests '*ReleaseDocumentsGatingTest'` | passed, 3 tests | 3 s |
-| `./gradlew :acceptance-tests:e2eTest --tests '*TestFixturesEndToEndTest' --tests '*ReadmeSnippetsEndToEndTest'` | passed, 4 and 9 tests | 2 min 8 s |
+| `./gradlew :build-publishing:check` | passed, 489 tests in `test`, with detekt and `apiCheck` | 1 min 24 s |
+| `./gradlew :build-base:test --rerun :build-base:integrationTest --rerun :build-publishing:test --rerun :build-publishing:integrationTest --rerun :acceptance-tests:test --rerun :acceptance-tests:e2eTest --rerun :acceptance-tests:nonfunctionalTest --rerun --continue` | passed, 836 tests: 87, 21, 489, 124, 11, 99 and 5 | 11 min 35 s |
+| `./gradlew :build-logic:test --tests '*ReleaseDocumentsGatingTest' --rerun` | passed, 3 tests | 4 s |
 
-These ran on 2026-12-28, at version `1.1.0`, and not again on the finished code. Since then the publishing plugin has
-changed in what sections [5.1](plan.md#51-the-setting) to [5.6](plan.md#56-what-the-other-checks-read) say of the final
-value, a refused skip, the explicit API mode, the module's own capability and the files of no module:
+These ran on 2026-12-28, at version `1.1.0`, and not again since:
 
 | Command | Result | Time |
 |---|---|---|
 | `./gradlew assemble` | passed | 3 s, 33 of 45 tasks up to date |
-| `./gradlew :build-base:test --rerun :acceptance-tests:test --rerun`, with `:build-publishing:test` | passed, 87 and 11 tests | 1 min 5 s |
-| `./gradlew :build-base:integrationTest --rerun` | passed, 21 tests | 51 s; before this work, 21 tests in 1 min 47 s |
-| `./gradlew :acceptance-tests:e2eTest --rerun :acceptance-tests:nonfunctionalTest --rerun` | passed, 99 and 5 tests | 9 min 23 s; [#68's record](../68-kotlin-consumer-floor/final-implementation.md#verification) has 94 and 4 tests in 6 min 9 s |
 | `./gradlew dokkaGeneratePublicationHtml` | passed; `build/dokka/html` has pages for `TestFixturesSettings` and `TestFixturesPublication` | 38 s |
 
 - **No test failed or was skipped** in these runs.
-- **The times are single runs.** The acceptance sets were not timed on the code before this work.
+- **What the sets had before this work:** 101 tests in `:build-publishing:integrationTest`, and 94 and 4 in the two
+  acceptance sets ([#68's record](../68-kotlin-consumer-floor/final-implementation.md#verification)). The times are
+  single runs.
 - **The README and `CONTRIBUTING.md` keep the time they give for a first run,** about half an hour, which was not
   measured.
 - **Not shown by these runs:** what section [9.5](plan.md#95-what-is-not-proved) lists.

@@ -192,6 +192,11 @@ What the change leaves open. What it leaves out on purpose is in the plan's non-
 - **Under `PUBLISHED` an explicit API mode that a script chose for the fixtures can give way to the module's own:** one
   chosen before the publishing plugin came, and some that are chosen after it. It does not come back where a later value
   takes `PUBLISHED` back ([`plan.md`](plan.md#53-published-on-purpose) section 5.3).
+- **A script that reads the explicit API mode of the fixtures' compile task and says `PUBLISHED` after that fails,**
+  since the reading makes the mode final. It works with `PUBLISHED` said first (the same section).
+- **A module whose project is called `…-test-fixtures` and that is published under another name can fail the check**
+  while it keeps its fixtures out: its main variant is taken for test fixtures where its script declares the project's
+  name as a capability itself ([`plan.md`](plan.md#55-the-check) section 5.5).
 - **Two modules whose projects share a group and a name cannot both be used for their fixtures by one consumer,** where
   they are published under other coordinates. Gradle refuses the two on one class path
   ([`plan.md`](plan.md#54-the-coordinates-a-consumer-asks-for) section 5.4).
@@ -213,7 +218,7 @@ The assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and what is kno
 
 | Assumption | Outcome |
 |---|---|
-| 1: the code of the plan's section 6 compiles in the module and passes detekt | Holds for what the branch has at `78cd8bb`. The rest did on a copy of that commit ([`plan.md`](plan.md#22-the-facts-this-work-rests-on) section 2.2) and is open until the build |
+| 1: the code of the plan's section 6 compiles in the module and passes detekt | Holds: the module compiles and passes detekt with all of it since `2df79a0` |
 | 2: no other work moves the version before this one lands | Open until the landing. `main` was at `52c27b7`, the commit of `1.1.0`, after that release |
 | 3: Gradle keeps the names of the two variants, the capability's suffix and the configurations | Holds on 9.7.1. Open again with each Gradle the framework is tested on, first with [#70][i70] |
 | 4: the Maven publish plugin keeps the name `testFixturesSourcesElements` | Holds in 0.37.0. Open again when it moves |

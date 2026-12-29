@@ -354,6 +354,10 @@ without `java-test-fixtures` gets none of it, the log line included; the check s
   replaced as well, since to publish the fixtures on purpose is to ask for the module's own. Nor can it be told apart
   from the value of the Kotlin plugin: to read the property makes it final, and nothing says who set it. A mode that the
   plugin has replaced does not come back where a later value takes `PUBLISHED` back: the task then has `Disabled`.
+- **A mode that something has read is final,** as the Kotlin plugin has it. Where a script reads the mode of this task
+  and says `PUBLISHED` only after that, Gradle fails the build ("The value for task '…' property 'explicitApiMode' is
+  final and cannot be changed any further."). Said before the reading, `PUBLISHED` works, and unset or kept out the
+  reading does no harm.
 - **The POM warnings** of a Gradle plugin module are silenced for the two library variants. In a library the Maven
   publish plugin already does it for all three.
 - **One info line** says that the module publishes its fixtures on purpose.
@@ -400,7 +404,9 @@ does not find the fixtures although no build has failed.
 - **The scan.** `TestFixturesScan` reads one module metadata file and touches no Gradle type. A variant is one of test
   fixtures when it carries a capability whose name ends in `-test-fixtures`, or when its own name starts with
   `testFixtures`; both are case-sensitive. A capability that names the published module itself, which the file gives as
-  its `component`, does not count, since the module may be called `http-test-fixtures`. Variants of every category are
+  its `component`, does not count, since the module may be called `http-test-fixtures`. That is the name it is published
+  under. The project's own name still counts where the two differ, and a published file then holds it only where a script
+  declares it as a capability itself. Variants of every category are
   read, since the sources of the fixtures are published too. `isLibrary` is false for a variant of category
   `documentation`. It returns `Result`: a file that is missing, is not JSON, is no object or has no `variants` list is a
   failure.
@@ -548,7 +554,7 @@ Each new or changed function, by how it fails; "none" means it has no failure of
 | `skipTestFixtures` | a `GradleException`: Gradle's refusal once something has read the artifacts ([5.2](#52-kept-out)), or its own error when the `java` component is missing | its one caller, `keepOutTestFixtures`, decides |
 | `keepOutTestFixtures` | the same exception after every action, in a module that keeps its fixtures out; in any other it is passed over | the order of the script's actions, or a fault of the plugin; thrown |
 | `publishTestFixtures` | Gradle's refusal of the capability for a configuration in use ([5.4](#54-the-coordinates-a-consumer-asks-for)), and its own exception when the main publication is missing | the order of the script's actions, or a fault of the plugin; thrown |
-| `followExplicitApiMode` | `UnknownTaskException` without test fixtures | a fault of the caller; thrown |
+| `followExplicitApiMode` | `UnknownTaskException` without test fixtures; and Gradle's final-value error, while the project is configured, for a compile task whose mode was read before the setting said `PUBLISHED` ([5.3](#53-published-on-purpose)) | a fault of the caller, or the order of the script's actions; thrown |
 | `TestFixturesScan.scan` | `Result.failure` | expected; `VerifyTestFixturesPublication.verify` unwraps it with `orUnreadable` into a `GradleException` |
 | `VerifyTestFixturesPublication.verify` | `VerificationException`, `GradleException` | findings; a file that cannot be read |
 | `registerTestFixturesCheck`, `checkTestFixtures` | Gradle's own exception when a task exists or is missing | a fault of the plugin; thrown |
@@ -885,7 +891,8 @@ private const val COMPILE_TEST_FIXTURES = "compileTestFixturesKotlin"
  *
  * The mode is set as Gradle makes the compile task, and one that is set on the task after that wins. A task that is
  * made before the setting publishes the fixtures gets the mode once the module's script has run, or after every
- * `afterEvaluate` action where one of those sets the value.
+ * `afterEvaluate` action where one of those sets the value. Where something has read the mode of such an early task
+ * before the setting publishes the fixtures, the mode is final and Gradle fails the build.
  *
  * @param published whether the module publishes its test fixtures on purpose.
  * @throws org.gradle.api.UnknownTaskException when the module has no test fixtures.
@@ -946,8 +953,9 @@ internal data class FixturesScan(val variants: Int, val fixtures: List<FixturesV
  *
  * A variant is one of test fixtures when it carries a capability whose name ends in `-test-fixtures`, by which a
  * consumer asks for a module's fixtures, or when its own name starts with `testFixtures`, as Gradle names them. A
- * capability that names the published module itself does not count: the module may be called `http-test-fixtures`.
- * Variants of every category are read, since the sources of the fixtures are published too.
+ * capability that names the published module itself does not count: the module may be called `http-test-fixtures`. The
+ * module is known by its published coordinates, so a capability of the project's own name still counts where the two
+ * differ. Variants of every category are read, since the sources of the fixtures are published too.
  */
 internal object TestFixturesScan {
     //region constants
@@ -2366,7 +2374,7 @@ assertions, as the classes beside them.
 | deterministic | `deterministic/build/publishing/TestFixturesScanDeterministicTest`, new; pattern `ReleasableMetadataScanDeterministicTest` | the capability's suffix under any variant name; the name's prefix without a capability; several capabilities; the sources variant is no library; another feature's capability is no fixtures, and neither is one that names the published module, whatever that is called; upper and lower case count; the count of variants; no `capabilities` and no `attributes` |
 | component | `component/build/publishing/TestFixturesScanComponentTest`, new; pattern `ReleasableMetadataScanComponentTest` | a missing file, text that is no JSON, JSON that is no object, no `variants` list: each a failed result |
 | component | `component/build/publishing/VerifyTestFixturesPublicationComponentTest`, new; pattern `VerifyReleasableMetadataComponentTest` | pass and the report's line for each value; each failure with its whole text; no variant at all; an unreadable file; the old report gone on a finding and on an unreadable file |
-| component | `component/build/publishing/TestFixturesPublicationComponentTest`, new | unset, kept out and published, in a library and a Gradle plugin module and in every order of the plugins: the variants of the publication; `java-test-fixtures` applied in an `afterEvaluate` of the script, before the plugin's own and after it, in both kinds: kept out, and published on purpose with the reference, the explicit API mode and the capability of other coordinates; `PUBLISHED` without test fixtures changes nothing in the publication, and the setting is final there too; a value set in the script's own `afterEvaluate`, also where a later one reads the artifacts; a value set after that reading, or after every action, is refused; artifacts read before the plugin's turn: unset and published go on, and kept out fails; the reference's source set, with the script's opt-out; the explicit API mode: the module's own in every order, also on a task made before the setting is given; one chosen before the plugin came stands while unset and while kept out, also on a task made early; the script's own wins, also from an `afterEvaluate` on a task made early; the coordinates: other ones in both kinds, stated in the script and in its `afterEvaluate`, the capability added once, and not at all where they are the project's or while the fixtures are not published on purpose |
+| component | `component/build/publishing/TestFixturesPublicationComponentTest`, new | unset, kept out and published, in a library and a Gradle plugin module and in every order of the plugins: the variants of the publication; `java-test-fixtures` applied in an `afterEvaluate` of the script, before the plugin's own and after it, in both kinds: kept out, and published on purpose with the reference, the explicit API mode and the capability of other coordinates; `PUBLISHED` without test fixtures changes nothing in the publication, and the setting is final there too; a value set in the script's own `afterEvaluate`, also where a later one reads the artifacts; a value set after that reading, or after every action, is refused in Gradle's words; artifacts read before the plugin's turn: unset and published go on, and kept out fails with Gradle's refusal, also where a later action says it; the reference's source set, with the script's opt-out; the explicit API mode: the module's own in every order, also on a task made before the setting is given; one chosen before the plugin came stands while unset and while kept out, also on a task made early, and is replaced when published; none where a later value takes `PUBLISHED` back; the script's own wins, also from an `afterEvaluate` on a task made early; the coordinates: other ones in both kinds, stated in the script and in its `afterEvaluate`, also where the group alone differs; refused by Gradle where the artifacts were read before; the capability added once, and not at all where they are the project's or while the fixtures are not published on purpose |
 | component | `component/build/publishing/TestFixturesChecksComponentTest`, new | what the three checks take of published fixtures: the tasks that build their inputs with a constant and with a value source, and none while unset, while kept out, and while the check's own switch is off; the new configuration's parents and attributes |
 | gating | `gating/build/publishing/ChecksNamesGatingTest` (`:27`) | "the six tasks keep their names" becomes seven, with the seventh name |
 | gating | `gating/build/publishing/PluginAppliesGatingTest` (`:49`, `:72`, `:86`) | five blocks, and the check among the tasks of `check`; "has the six checks" becomes seven; the plugin module. The catalog's test (`:102`) stays true as it is, since a catalog without Kotlin has no such task |
@@ -2414,7 +2422,8 @@ opt-in and has one fixture file, and that assertion stands.
 ### 9.5 What is not proved
 
 An IDE import, Gradle releases after 9.7.1, consumers that build with Maven (which cannot ask for a variant), and a
-multiplatform module. An aggregated reference and a build that includes the library's own were tried
+multiplatform module. A consumer of two modules whose projects share a group and a name
+([5.4](#54-the-coordinates-a-consumer-asks-for)) was tried and has no test, since the refusal is Gradle's own rule. An aggregated reference and a build that includes the library's own were tried
 ([2.2](#22-the-facts-this-work-rests-on)) and have no test: the first is Dokka's work and the second Gradle's.
 
 ### 9.6 Runs and time
@@ -2447,12 +2456,20 @@ multiplatform module. An aggregated reference and a build that includes the libr
 - A logging backend inside the fixtures' own jar.
 - A publication a script adds beside the framework's own.
 
+**What the check takes for test fixtures and is none**
+
+- The main variant of a module whose project is called `…-test-fixtures`, that is published under another name, and
+  whose script declares the project's name as a capability itself ([5.5](#55-the-check)). Such a module fails while it
+  keeps its fixtures out, and passes at `PUBLISHED` without any.
+
 **What a library's build meets**
 
 - A value set once the setting is final fails the build.
 - A library that keeps its fixtures out fails where an action before the plugin's chooses its jars and reads its
   artifacts ([5.2](#52-kept-out)).
 - Under `PUBLISHED`, an explicit API mode of the script's own can be replaced by the module's
+  ([5.3](#53-published-on-purpose)).
+- A script that reads the explicit API mode of the fixtures' compile task and says `PUBLISHED` after that fails
   ([5.3](#53-published-on-purpose)).
 - Where the published coordinates are not the project's, Gradle refuses a consumer of two modules whose projects share a
   group and a name, and a module that resolves a class path of its fixtures while it is being configured
