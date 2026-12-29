@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-29T14:25:29Z",
+  "generated": "2026-12-29T14:42:21Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "48a134c"
+    "sha": "c1accca"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -394,9 +394,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "9 of 37 units landed; #79 up next.",
+      "detail": "10 of 37 units landed; SpartanLaboratories/WebTools#128 up next.",
       "since": "2026-12-25T16:52:29Z",
-      "updated": "2026-12-28T06:37:26Z",
+      "updated": "2026-12-29T04:37:24Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -404,13 +404,13 @@ window.dashboardLive&&window.dashboardLive("board",
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 9,
+        "landed": 10,
         "total": 37
       },
       "active": false,
       "chain": {
         "total": 37,
-        "landed": 9,
+        "landed": 10,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -418,8 +418,9 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [],
         "next": {
-          "issue": 79,
-          "slug": "self-publication",
+          "issue": 128,
+          "repo": "SpartanLaboratories/WebTools",
+          "slug": "move-webtools-jvm",
           "blockedBy": []
         },
         "units": [
@@ -476,7 +477,7 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 9,
             "issue": 79,
             "name": "The framework's modules on a release",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 10,
@@ -495,7 +496,7 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 12,
             "issue": 69,
             "name": "Test fixtures of a published module",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 13,
@@ -7761,12 +7762,12 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "board": "69-test-fixtures/dashboard.html",
       "folder": "69-test-fixtures/",
-      "branch": "feat/issue-69-test-fixtures",
+      "branch": null,
       "system": "publishing-plugin",
-      "step": "document",
-      "detail": "Document: 7 of 7 stages done; every stage done.",
-      "since": "2026-12-29T01:47:25Z",
-      "updated": "2026-12-29T03:32:15Z",
+      "step": "landed",
+      "detail": "Landed in PR #99.",
+      "since": "2026-12-29T04:37:09Z",
+      "updated": "2026-12-29T04:37:09Z",
       "qa": [
         {
           "pass": 1,
@@ -7797,15 +7798,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 99,
+        "merge": "d630027f2321777993868cf422b4df7992ac7037",
+        "version": null,
+        "date": "2026-12-29"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Publishing plugin",
       "run": {
         "visits": [
@@ -7898,14 +7904,41 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-29T01:28:53Z",
             "to": "2026-12-29T01:47:25Z",
             "ms": 1112000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-29T01:47:25Z",
+            "to": "2026-12-29T03:34:03Z",
+            "ms": 6398000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-29T03:34:03Z",
+            "to": "2026-12-29T03:34:37Z",
+            "ms": 34000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-29T03:34:37Z",
+            "to": "2026-12-29T03:47:33Z",
+            "ms": 776000
           }
         ],
-        "activeMs": 32319000,
+        "activeMs": 39527000,
         "untimed": 1,
         "rows": 9,
         "asBuilt": {
           "amended": 7,
-          "pending": 2
+          "as-planned": 2
         },
         "qa": [
           {
@@ -7927,7 +7960,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-28T06:52:18Z",
-        "merged": null
+        "merged": "2026-12-29T03:47:33Z"
       },
       "group": "other",
       "order": 36
@@ -8498,7 +8531,7 @@ window.dashboardLive&&window.dashboardLive("board",
           "state": "CLOSED",
           "stateReason": "COMPLETED",
           "closedAt": "2026-12-27T22:21:10Z",
-          "build": "clear",
+          "build": "pre-built",
           "locality": "local-repository"
         },
         {
@@ -8526,23 +8559,212 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
+      "board": "79-self-publication/dashboard.html",
+      "folder": "79-self-publication/",
       "branch": "feat/issue-79-self-publication",
       "system": "repository-build",
-      "step": null,
-      "detail": "",
-      "qa": [],
-      "status": "in-progress",
-      "tracker": {
-        "branch": "feat/issue-79-self-publication",
-        "pr": null
-      },
-      "active": false,
+      "step": "document",
+      "detail": "The documentation, the plan documents, the changelog and the state boards say what was built. The boards show the framework's modules on release 1.2.0.",
+      "since": "2026-12-29T12:38:22Z",
+      "updated": "2026-12-29T14:15:40Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-29",
+          "at": "2026-12-29T10:37:12Z",
+          "findings": {
+            "test": 6,
+            "code": 0
+          },
+          "severity": {
+            "minor": 4,
+            "other": 2
+          },
+          "route": "re-plan-then-remediation",
+          "report": "build/reports/tests/index.html",
+          "note": "Changes requested on six findings: all on the tests, none on the code. Four are minor, each a missing check: the footer that `themeDokka()` gives the API reference, the text of `RepositoryBuild.DOKKA_FOOTER`, the line that gives the catalog module its standard library, and a call of `declareTestSets` in the gating set. The fifth is that no nested build applies `buildframework.test-sets`, the convention `markers-core` still uses, so the plan's claim that no check is lost does not hold. These five touch four Rows: the catalog module, the publication convention, the test sets and the tests that hold the conventions. The sixth is that `RepositoryBuildFilesComponentTest` of `test-harness`, the test of a support class, works on real files. The run declines it, because the test follows this repository's pattern: twelve of the fifteen component test classes of `test-harness` do the same. The run reports that all 1497 tests of the change pass, with none skipped. The plan is corrected and the fixes are made side by side, then comes Quality Review 2."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-29",
+          "at": "2026-12-29T12:26:23Z",
+          "findings": {
+            "test": 0,
+            "code": 1
+          },
+          "severity": {
+            "minor": 0,
+            "other": 1
+          },
+          "route": "re-plan-then-remediation",
+          "report": "build/reports/tests/index.html",
+          "note": "Changes requested on one finding, on the plan's text and not on the code. The code is right, and the check of the test sets finds nothing. The plan says that the change of the four modules can be taken back alone when a release publishes one of them wrongly. That no longer applies cleanly, since the fixes after Quality Review 1 changed two of the tests that came with it. The plan is to say what goes with it. The two Rows named, the three plugin modules and the version catalog module, stay built as they are. The run reports that all 1519 tests of the change pass, with none skipped. The plan alone is corrected, with no stage of fixes, then comes Quality Review 3."
+        },
+        {
+          "pass": 3,
+          "verdict": "approved",
+          "date": "2026-12-29",
+          "at": "2026-12-29T12:38:22Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "report": "build/reports/tests/index.html",
+          "note": "Approved, with no finding left. The way back that the plan now gives holds against the commits: when a release publishes one of the four modules wrongly, their change is reverted and two gating tests go back with it. The Row on the release in use holds that statement and stays as planned. Nothing but the plan changed since Quality Review 2, so its test results stand, and the Tests Tab keeps them under that review. The run reports that all 1519 tests of the change pass, with none skipped, and that the whole build passes at this head."
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Repository build",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-29T05:14:10Z",
+            "to": "2026-12-29T07:09:54Z",
+            "ms": 6944000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-29T07:09:54Z",
+            "to": "2026-12-29T07:09:54Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-29T07:09:54Z",
+            "to": "2026-12-29T08:07:52Z",
+            "ms": 3478000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-29T08:07:52Z",
+            "to": "2026-12-29T08:10:22Z",
+            "ms": 150000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-29T08:10:22Z",
+            "to": "2026-12-29T10:13:06Z",
+            "ms": 7364000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T10:13:06Z",
+            "to": "2026-12-29T10:37:12Z",
+            "ms": 1446000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-29T10:37:12Z",
+            "to": "2026-12-29T12:06:18Z",
+            "ms": 5346000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T12:06:18Z",
+            "to": "2026-12-29T12:26:23Z",
+            "ms": 1205000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-29T12:26:23Z",
+            "to": "2026-12-29T12:35:57Z",
+            "ms": 574000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T12:35:57Z",
+            "to": "2026-12-29T12:38:22Z",
+            "ms": 145000
+          }
+        ],
+        "activeMs": 26652000,
+        "untimed": 1,
+        "rows": 12,
+        "asBuilt": {
+          "as-planned": 10,
+          "amended": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-29T10:37:12Z",
+            "findings": {
+              "test": 6,
+              "code": 0
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-29T12:26:23Z",
+            "findings": {
+              "test": 0,
+              "code": 1
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "approved",
+            "at": "2026-12-29T12:38:22Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-29T05:14:10Z",
+        "merged": null
+      },
       "group": "other",
       "order": 42
     },
