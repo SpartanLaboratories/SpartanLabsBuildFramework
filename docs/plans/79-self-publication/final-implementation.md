@@ -13,7 +13,7 @@ The framework's latest release, `1.2.0` as Maven Central serves it, builds, chec
 `build-jvm-library`, `build-publishing` and `build-catalog`. `build-logic` gives them what no release does, and builds
 `markers-core` and `markers-core-commoncheck`. Every statement and every test is the one the plan gives in sections
 [6](plan.md#6-file-by-file-changes) and [9.1](plan.md#91-the-tests). What differs from the plan is in comments and in
-one passage of the contributors' guide: the [deviations](#deviations) below. Which files are new, which change and which
+two places of the contributors' guide: the [deviations](#deviations) below. Which files are new, which change and which
 are gone is in [`consequences.md`](consequences.md#2-blast-radius-in-this-repository) section 2.
 
 - **The release in use** (section [5.1](plan.md#51-what-names-the-release)). The version of the catalog `spartan` in
@@ -105,6 +105,11 @@ The points of the table in [section 1](plan.md#how-the-points-of-the-issue-are-m
      as security-sensitive, and that of `organizationDefaults()` names the constant `INCEPTION_YEAR` in place of the
      year. `readsRepositoryFiles()` in the script of `test-harness` has a KDoc. The `TestSetsGatingTest` of
      `markers-core` explains the pattern it finds the sets with, as those of the six modules on the release do.
+5. **The guide's row on `./gradlew dokkaGeneratePublicationHtml` says what `check` renders** (`CONTRIBUTING.md`, the table
+   of commands; section [8.2](plan.md#82-the-contributors-guide), which leaves that row alone). The reference that is
+   aggregated at the root is still not part of `check`, but `check` now renders the own reference of each of the three
+   plugin modules, since the release's publishing plugin puts that task there. That it does is in section 1 of the
+   [plugin's `consequences.md`](../1-jvm-build-framework/8-publishing-plugin/consequences.md).
 
 ## Verification
 
