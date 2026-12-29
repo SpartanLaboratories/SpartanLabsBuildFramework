@@ -248,10 +248,10 @@ at `78cd8bb`:
 - **A separate switch for the fixtures in a check.**
 - **Fixtures of the modules an umbrella folds in.**
 - **The open defects of the other checks:** an earlier report left in place ([#87][i87]), a setting from a value source
-  that leaves a check out of `check` ([#91][i91]), texts that say library ([#92][i92]) and two jars of one name
-  ([#95][i95]). One more has no issue yet: on a module's own runtime class path `verifyJavaFloor` and
-  `verifyNoLoggingBackend` read files that no consumer gets, so a Gradle plugin module with
-  `implementation(gradleTestKit())` fails both. The new code has none of the five.
+  that leaves a check out of `check` ([#91][i91]), texts that say library ([#92][i92]), two jars of one name
+  ([#95][i95]), and files on a module's own runtime class path that no consumer gets, which `verifyJavaFloor` and
+  `verifyNoLoggingBackend` read, so that a Gradle plugin module with `implementation(gradleTestKit())` fails both
+  ([#98][i98]). The new code has none of the five.
 - **The moves of KotlinBottools and WebTools onto the setting,** each its own work.
 
 ## 5. Design
@@ -3107,7 +3107,7 @@ looks for the two names in the output of `A/e2e/build/acceptance/TestFixturesEnd
 - `PUBLISHED` and what follows from it graduates once a consumer has built against it, with the promotion named in the
   CHANGELOG.
 - The binary-compatibility dump of published fixtures, if a consumer ever needs one.
-- The files of no module on a module's own class path ([section 4](#4-non-goals)), in an issue of its own.
+- The files of no module on a module's own class path ([section 4](#4-non-goals)), which is [#98][i98].
   `ConsumerClassPath` leaves such files out already.
 
 ## 14. Considerations
@@ -3130,6 +3130,7 @@ None.
 [i91]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/91
 [i92]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/92
 [i95]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/95
+[i98]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/98
 [kb17]: https://github.com/SpartanLaboratories/KotlinBottools/issues/17
 [kb89]: https://github.com/SpartanLaboratories/KotlinBottools/issues/89
 [wt129]: https://github.com/SpartanLaboratories/WebTools/issues/129

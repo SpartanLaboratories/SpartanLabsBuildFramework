@@ -124,8 +124,8 @@ section 12. What this change means for them besides:
   of them ([`plan.md`](plan.md#4-non-goals) section 4), and none is closed here. What the checks read of the fixtures is
   free of [#91][i91] and [#95][i95] too: its switches go through `flatMap`, and the fixtures' files and their
   coordinates are two lists, the form [#95][i95] proposes for the module's own class path, which keeps its map.
-- **A fifth defect has no issue yet:** two of those checks read files on a module's own class path that no consumer gets
-  (section 7). On the fixtures' class paths they pass such files over.
+- **[#98][i98]**, open: a fifth defect. Two of those checks read files on a module's own class path that no consumer
+  gets (section 7). On the fixtures' class paths they pass such files over.
 - **[#86][i86]**, open: a versioned class built for a newer release than its folder names. It now holds for the jar of
   published fixtures too, which `verifyJavaFloor` reads with the same scan.
 - **[#84][i84]**, open: the inputs of the umbrella checks. Nothing here touches it.
@@ -168,7 +168,7 @@ The follow-ups of [`plan.md`](plan.md#follow-ups) section 13, and what else is s
 | `PUBLISHED`, and what follows from it alone, out of Experimental | A release after a consumer has built against fixtures published with the setting. For KotlinBottools' fixtures that consumer is to be MagicBot ([C1][kb-c1]) | Both values of the setting as Stable Core, with the promotion named in the CHANGELOG |
 | The binary-compatibility dump of published fixtures | When a consumer needs one | `apiCheck` holds what a consumer's tests compile against (section 8) |
 | The skip and the variants that two libraries write by hand | The work section 3 names for each | One way to say what happens to a module's fixtures, and one check of it |
-| Files of no module on a module's own runtime class path, such as Gradle's API and test kit | An issue of its own, which is still to be filed | `verifyJavaFloor` and `verifyNoLoggingBackend` pass a module that has them. Today both fail a Gradle plugin module with `implementation(gradleTestKit())`, although no consumer gets those files. `ConsumerClassPath` leaves them out of what is read of the fixtures already |
+| Files of no module on a module's own runtime class path, such as Gradle's API and test kit | [#98][i98] | `verifyJavaFloor` and `verifyNoLoggingBackend` pass a module that has them. Today both fail a Gradle plugin module with `implementation(gradleTestKit())`, although no consumer gets those files. `ConsumerClassPath` leaves them out of what is read of the fixtures already |
 
 The boards have an owner of their own and are not edited with this change ([`plan.md`](plan.md#84-the-boards) section
 8.4).
@@ -237,6 +237,7 @@ The assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and what is kno
 [i92]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/92
 [i95]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/95
 [i96]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/96
+[i98]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/98
 [kb17]: https://github.com/SpartanLaboratories/KotlinBottools/issues/17
 [kb76]: https://github.com/SpartanLaboratories/KotlinBottools/issues/76
 [kb89-cons]: https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/89-library-on-the-framework/consequences.md#23-documents-and-boards
