@@ -81,6 +81,7 @@ class ConventionsApplyGatingTest {
 
         project.evaluated()
 
+        // The mark of `buildframework.plugin-module`: it alone declares the standard library here.
         assertTrue(
             project.configurations.getByName("compileOnly").dependencies.any { it.name == "kotlin-stdlib" },
             project.configurations.getByName("compileOnly").dependencies.toString(),

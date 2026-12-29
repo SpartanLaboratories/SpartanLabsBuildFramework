@@ -83,6 +83,8 @@ class TestRepositoryConventionComponentTest {
         val repository = publishedModule().publishing().repositories.getByName("test") as MavenArtifactRepository
 
         assertEquals("file", repository.url.scheme)
+        // Gradle resolves the symbolic links in a project's directory, and the temporary directory's path can go
+        // through one, as on macOS. The canonical form makes the two paths comparable.
         assertEquals(projectDir.resolve("build/test-repo").canonicalFile, File(repository.url).canonicalFile)
     }
 

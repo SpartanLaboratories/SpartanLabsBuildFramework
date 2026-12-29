@@ -82,6 +82,12 @@ declareTestSets(TestSet.GATING, TestSet.COMPONENT, TestSet.DETERMINISTIC, TestSe
 // from a release is given the release this build runs on.
 val repositoryDir: String = isolated.rootProject.projectDirectory.asFile.absolutePath
 
+/**
+ * Prepares this task to run the integration or nonfunctional tests: gives it the repository root as the system property
+ * `buildframework.repository.dir` and the version of the framework's release this build runs on as
+ * `buildframework.release.version`, and declares `build-logic`'s scripts and sources and the two catalog files as its
+ * inputs, so a change to one reruns it.
+ */
 fun Test.readsRepositoryFiles() {
     systemProperty("buildframework.repository.dir", repositoryDir)
     systemProperty("buildframework.release.version", spartan.plugins.build.jvm.library.get().version.toString())

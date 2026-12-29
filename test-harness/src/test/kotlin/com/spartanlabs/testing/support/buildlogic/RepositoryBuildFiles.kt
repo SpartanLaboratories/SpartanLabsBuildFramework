@@ -40,6 +40,9 @@ internal object RepositoryBuildFiles {
      * Copies the files into [workspace] on the calling thread, each at its path relative to the repository, replacing a
      * file already there.
      *
+     * @param workspace the workspace whose directory becomes the root of the copy.
+     * @param repositoryDirectory the path of the repository's root directory; by default the value of the system
+     *   property [REPOSITORY_PROPERTY], `null` when it is not set.
      * @return success, or a failure: an [IllegalStateException] when [repositoryDirectory] is `null`, or the
      *   [java.io.IOException] of the copy, a [java.nio.file.NoSuchFileException] for a missing file.
      * @throws java.nio.file.InvalidPathException if [repositoryDirectory] is a path the file system refuses.
@@ -71,6 +74,7 @@ internal object RepositoryBuildFiles {
         }
         val properties = Files.readString(repository.resolve(PROPERTIES))
         Files.writeString(target.resolve(PROPERTIES), properties + "\n" + SampleProject.GRADLE_PROPERTIES)
+        // The one beside the scripts is gradle.properties.
         return scripts.size + 1
     }
 }

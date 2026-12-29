@@ -34,8 +34,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Component tests - [declareTestSets] on an in-memory project with `java`, whose set tasks the test registers as
  * stand-ins for those of the framework's JVM library plugin, each letting a run without a test pass: a named set's task
  * fails without a test and an unnamed one is untouched; `test` selects the named sets that start no nested build and is
- * skipped where there is none; a set named twice counts once; and a set whose task is missing fails with Gradle's
- * exception.
+ * skipped when every named set starts nested builds; a set named twice counts once; and a set whose task is missing
+ * fails with Gradle's exception.
  */
 class DeclaredTestSetsComponentTest {
 

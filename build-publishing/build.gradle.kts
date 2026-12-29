@@ -36,7 +36,7 @@ spartanBuild {
     apiDocs { footer = RepositoryBuild.DOKKA_FOOTER }
 }
 
-//region the plugin and its publication
+//region the plugin
 gradlePlugin {
     plugins.register("buildPublishing") {
         id = "io.github.spartanlaboratories.build.publishing"

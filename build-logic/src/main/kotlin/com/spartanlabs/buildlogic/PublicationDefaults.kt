@@ -27,8 +27,9 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
 //region the organization's POM entries
 /**
- * Sets the organization's POM entries on this POM: the repository's URL, the inception year 2026, the Apache 2.0
- * licence, the developer `SpaSinghOut` and the SCM entries. Each module sets its own `name` and `description`.
+ * Sets the organization's POM entries on this POM: the repository's URL, the inception year
+ * [RepositoryBuild.INCEPTION_YEAR], the Apache 2.0 licence, the developer `SpaSinghOut` and the SCM entries. Each
+ * module sets its own `name` and `description`.
  *
  * The licence is named by its SPDX identifier, `Apache-2.0`, with the distribution `repo`. Both SCM connections have
  * Maven's form `scm:git:<address>`: `connection` reads over `https` without an account, and `developerConnection`
