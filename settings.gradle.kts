@@ -20,7 +20,7 @@ dependencyResolutionManagement {
     // moves Dependabot makes and which are made by hand.
     versionCatalogs {
         create("buildLibs") { from(files("gradle/build.versions.toml")) }
-        create("spartan") { from("io.github.spartanlaboratories:build-catalog:1.0.0") }
+        create("spartan") { from("io.github.spartanlaboratories:build-catalog:1.2.0") }
     }
 }
 
