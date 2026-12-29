@@ -93,6 +93,15 @@ fun Test.readsRepositoryFiles() {
 }
 
 listOf("integrationTest", "nonfunctionalTest").forEach { name -> tasks.named<Test>(name) { readsRepositoryFiles() } }
+
+// RepositoryReleaseIntegrationTest builds a copy of this repository's own build files, so a change to one, or a new
+// module's script, reruns the set.
+tasks.named<Test>("integrationTest") {
+    inputs.files(
+        "../settings.gradle.kts", "../build.gradle.kts", "../gradle.properties",
+        fileTree("..") { include("*/build.gradle.kts") },
+    ).withPropertyName("repositoryBuildFiles").withPathSensitivity(PathSensitivity.RELATIVE).ignoreEmptyDirectories()
+}
 //endregion
 
 //region the repository files the gating tests read
