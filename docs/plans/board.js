@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-29T14:42:21Z",
+  "generated": "2026-12-29T15:26:29Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "c1accca"
+    "sha": "47f1d32"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -159,8 +159,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 79,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-29T15:02:26Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -5399,7 +5401,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 79,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-29T15:02:26Z",
           "hold": "enables"
         },
         {
@@ -8300,7 +8304,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 79,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-29T15:02:26Z",
           "hold": "enables"
         }
       ],
@@ -8522,7 +8528,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 79,
       "title": "The framework's own modules built and published by its latest release",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-26",
       "parent": null,
       "waitsOn": [
@@ -8556,7 +8563,7 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 65,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "79-self-publication/dashboard.html",
@@ -8564,9 +8571,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": "feat/issue-79-self-publication",
       "system": "repository-build",
       "step": "document",
-      "detail": "The documentation, the plan documents, the changelog and the state boards say what was built. The boards show the framework's modules on release 1.2.0.",
+      "detail": "Document: 7 of 7 stages done; every stage done.",
       "since": "2026-12-29T12:38:22Z",
-      "updated": "2026-12-29T14:15:40Z",
+      "updated": "2026-12-29T14:46:50Z",
       "qa": [
         {
           "pass": 1,
@@ -8902,7 +8909,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 79,
           "title": "The framework's own modules built and published by its latest release",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 78,
@@ -9089,6 +9097,13 @@ window.dashboardLive&&window.dashboardLive("board",
   ],
   "unscheduled": [
     {
+      "issue": 104,
+      "title": "Four dependency alerts on the default branch come from the Kotlin plugin and from Gradle's Kotlin DSL",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "repository-build"
+    },
+    {
       "issue": 101,
       "title": "test-harness: most component test classes work on real files",
       "labels": [],
@@ -9158,13 +9173,6 @@ window.dashboardLive&&window.dashboardLive("board",
       "labels": [],
       "created": "2026-12-26",
       "system": "published-output-checks"
-    },
-    {
-      "issue": 56,
-      "title": "The publication convention gives a Gradle plugin module without Kotlin a javadoc jar of a Dokka task it never registers",
-      "labels": [],
-      "created": "2026-12-23",
-      "system": "repository-build"
     },
     {
       "issue": 19,
