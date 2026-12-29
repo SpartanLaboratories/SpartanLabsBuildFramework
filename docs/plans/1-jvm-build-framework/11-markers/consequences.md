@@ -39,6 +39,8 @@ the markers line's one module, `io.github.spartanlaboratories:markers-core`, wit
   when both are in one build. Each module decides from its own publish tasks
   ([`plan.md`](plan.md#54-the-signing-rule) section 5.4). The rule is the publication convention's, so it holds for
   `build-base`, `build-jvm-library`, `build-publishing`, `build-catalog` and `markers-core` alike.
+  > **Corrected 2026-12-29 (#79 as built):** the rule is `buildframework.test-repository`'s, which all five modules
+  > apply.
 
 `markers-core-commoncheck` is not published. The parent's [section 1](../consequences.md#1-published-artifacts) gives the
 markers' row among the framework's modules.
@@ -266,6 +268,10 @@ What the build leaves open. What the design leaves out on purpose is in the plan
   four samples of `IsolatedProjectsNonFunctionalTest` apply neither convention. The Kotlin module sample, which applies
   both, runs in `ConfigurationCacheNonFunctionalTest` with the configuration cache alone, and `markers-core`, which
   applies both, runs with isolated projects in no test.
+  > **Corrected 2026-12-29 (#79 as built):** the multiplatform library sample applies `buildframework.test-sets` and
+  > declares a set, so `IsolatedProjectsNonFunctionalTest` configures the convention with isolated projects; it runs
+  > no set task. The Kotlin module sample applies `buildframework.nested-build-tests` and names its sets with
+  > `declareTestSets`; neither has an automated isolated-projects case.
 
 ## 9. The plan's assumptions
 

@@ -31,8 +31,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Integration tests - the signing rule of `buildframework.publication` in a nested build of two publishing modules,
- * `:a` and `:b`, that holds a signing key: each module decides from its own publish tasks alone. A build that
+ * Integration tests - the signing rule of `buildframework.test-repository` in a nested build of two publishing
+ * modules, `:a` and `:b`, that holds a signing key: each module decides from its own publish tasks alone. A build that
  * publishes `:a` to its `test` repository alone signs nothing of `:a`; one build that publishes `:a` to its `test`
  * repository and `:b` to Maven local signs nothing of `:a` and every file of `:b`.
  *
@@ -79,21 +79,22 @@ class MultiModulePublicationSigningIntegrationTest {
 
     private fun mavenLocal(): Path = workspace.resolve("m2")
 
-    // A module's implementation and plugin-marker directories at the release, in the repository given.
+    // The directories of a module's two publications, the root module and the JVM module, at the release, in the
+    // repository given.
     private fun Path.publicationDirectories(module: String): List<Path> = listOf(
         moduleDirectory("sample.conventions", module, RELEASE),
-        moduleDirectory("sample.conventions.$module", "sample.conventions.$module.gradle.plugin", RELEASE),
+        moduleDirectory("sample.conventions", "$module-jvm", RELEASE),
     )
 
     private fun aDirectories(): List<Path> = workspace.resolve("a/build/test-repo").publicationDirectories("a")
 
-    // One signing task for each of the module's publications, the implementation and the plugin marker, each with the
-    // outcome given.
+    // One signing task for each of the module's publications, the root module and the JVM module, each with the outcome
+    // given.
     private fun assertSigningOutcomes(expected: TaskOutcome, result: BuildResult, module: String) {
         assertEquals(
             mapOf(
-                ":$module:signPluginMavenPublication" to expected,
-                ":$module:sign${module.uppercase()}PluginMarkerMavenPublication" to expected,
+                ":$module:signKotlinMultiplatformPublication" to expected,
+                ":$module:signJvmPublication" to expected,
             ),
             result.tasks.filter { it.path.startsWith(":$module:sign") }.associate { it.path to it.outcome },
         )

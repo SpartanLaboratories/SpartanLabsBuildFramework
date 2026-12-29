@@ -1,7 +1,9 @@
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.buildlogic.GenerateBuildVersions
+import com.spartanlabs.buildlogic.RepositoryBuild
 import com.spartanlabs.buildlogic.TestSet
+import com.spartanlabs.buildlogic.declareTestSets
 import com.spartanlabs.buildlogic.marker
 import com.spartanlabs.buildlogic.notation
 //endregion
@@ -9,25 +11,35 @@ import com.spartanlabs.buildlogic.notation
 // The base plugin: the settings that describe a library, and the conventions that do not depend on its Kotlin target.
 
 plugins {
+    `java-gradle-plugin`
+    alias(spartan.plugins.build.jvm.library)
+    alias(spartan.plugins.build.publishing)
     id("buildframework.plugin-module")
-    id("buildframework.test-sets")
     id("buildframework.nested-build-tests")
-    id("buildframework.publication")
+    id("buildframework.test-repository")
 }
 
-//region the plugin and its publication
+spartanBuild {
+    javaFloor = RepositoryBuild.PLUGIN_MODULE_JAVA_FLOOR
+    kotlinFloor = RepositoryBuild.PLUGIN_MODULE_KOTLIN_FLOOR
+    experimentalMarker = RepositoryBuild.EXPERIMENTAL_MARKER
+    repository {
+        url = RepositoryBuild.REPOSITORY_URL
+        sourceRef = RepositoryBuild.SOURCE_BRANCH
+    }
+    pom {
+        description = "The base plugin of the Spartan Laboratories build framework: a library's settings, its " +
+            "toolchain, detekt with the organization's configuration, and the named test sets."
+        inceptionYear = RepositoryBuild.INCEPTION_YEAR
+    }
+    apiDocs { footer = RepositoryBuild.DOKKA_FOOTER }
+}
+
+//region the plugin
 gradlePlugin {
     plugins.register("buildBase") {
         id = "io.github.spartanlaboratories.build.base"
         implementationClass = "com.spartanlabs.build.BuildBasePlugin"
-    }
-}
-
-mavenPublishing {
-    pom {
-        name = "build-base"
-        description = "The base plugin of the Spartan Laboratories build framework: a library's settings, its " +
-            "toolchain, detekt with the organization's configuration, and the named test sets."
     }
 }
 //endregion
@@ -62,7 +74,7 @@ kotlin {
 //endregion
 
 //region tests
-testSets { declare(TestSet.GATING, TestSet.COMPONENT, TestSet.DETERMINISTIC, TestSet.INTEGRATION) }
+declareTestSets(TestSet.GATING, TestSet.COMPONENT, TestSet.DETERMINISTIC, TestSet.INTEGRATION)
 
 // The Kotlin Gradle plugin for the tests. The module compiles against it without bringing it: a library's build gets it
 // from the plugin that brings the Kotlin target. The component tests apply it in memory. The sample builds of the
@@ -79,6 +91,10 @@ dependencies {
     "samplePlugins"(libs.plugins.kotlin.jvm.marker())
     testImplementation(project(":test-harness"))
 }
+
+// The release adds logback at run time. The harness brings Gradle's own slf4j provider, the one these tests log
+// through, and beside logback slf4j would find two.
+configurations.testRuntimeClasspath { exclude(group = "ch.qos.logback") }
 //endregion
 
 //region the files the gating tests read

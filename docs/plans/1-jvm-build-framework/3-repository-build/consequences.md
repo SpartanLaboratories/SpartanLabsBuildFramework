@@ -127,7 +127,7 @@ named as its project, where [the parent's layout](../architecture.md#5-the-repos
 | The first walkthrough of `CONTRIBUTING.md`'s test-set instructions: a module's `testSets { declare(...) }` and `./gradlew <set>Test` | [#6][i6], with `build-base`, the first module that declares a set ([`plan.md`](plan.md#9-test-plan) section 9) | The instructions followed as written on a real module |
 | The root aggregate's first member: its rendered index, which shows no module version (assumption U7, section 7), and the README's **Building** sentence "No module is in the build yet, so it writes no page for now.", which stops being true then ([`final-implementation.md`](final-implementation.md#deviations), deviation 8) | [#6][i6], when `build-base` joins the aggregate | U7 seen on the page, and a README that says what `dokkaGeneratePublicationHtml` writes once a module is in the build; if a version shows, [#13][i13] settles how the aggregate names the two version lines |
 | The `git://` SCM connection in the publishing conventions of four libraries, the fault that [#33][i33] corrects in this repository ([`33-pom-scm-and-licence/final-implementation.md`](33-pom-scm-and-licence/final-implementation.md)) | [KotlinBottools#79][kb79], [WebTools#122][wt122], [MyGameTools#157][mgt157] and [GeneralTools#40][gt40] | Published POMs of those libraries that name a source anyone can read |
-| The javadoc jar of a Gradle plugin module without the Kotlin JVM plugin, a [known gap of #10](../10-published-version-catalog/consequences.md#8-known-gaps) that [#36][i36]'s change leaves as it is; no module here is of that kind | [#56][i56] | A publication of such a module that builds, or a clear refusal of the module |
+| The javadoc jar of a Gradle plugin module without the Kotlin JVM plugin, a [known gap of #10](../10-published-version-catalog/consequences.md#8-known-gaps) that [#36][i36]'s change leaves as it is; no module here is of that kind | [#56][i56] | A publication of such a module that builds, or a clear refusal of the module. **Closed** by [#79][i79]: the publishing plugin refuses such a module |
 | R-104's requirement of a Dokka javadoc jar for every library, which names no exception for a version catalog, a publication with no code to document: `build-catalog` publishes none ([`plan.md`](plan.md#12-interfaces-with-sibling-units) section 12), which [#36][i36]'s change leaves as it is | The organization's rules | The catalog excepted by the rule, or given a jar |
 
 ## 7. The plan's assumptions
@@ -174,6 +174,8 @@ Every assumption of [`plan.md`](plan.md#3-assumptions) section 3 holds. Two hold
   acceptance tests ask that the entries Maven Central asks for are there and not blank. One `pom { }` action covers every
   publication, so a marker's entries come to differ only if that changes, and no test would then fail. Comparing the
   POM of the sample's `samplePluginMarkerMaven` in `PublicationConventionComponentTest` would close it.
+  > **Closed 2026-12-29 (#79 as built):** the publishing plugin publishes the plugin modules, and
+  > `GradlePluginModuleComponentTest` compares a marker's POM entries.
 - **A release takes every upload of its build** ([#36][i36]). The Maven publish plugin sends what one build uploads as
   one deployment, which is released if the build releases any module of it: beside
   `publishAndReleaseToMavenCentral` of one module, `publishToMavenCentral` of another releases that one too.
@@ -218,6 +220,7 @@ Every assumption of [`plan.md`](plan.md#3-assumptions) section 3 holds. Two hold
 [i36]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/36
 [i56]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/56
 [i57]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/57
+[i79]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/79
 [kb79]: https://github.com/SpartanLaboratories/KotlinBottools/issues/79
 [wt122]: https://github.com/SpartanLaboratories/WebTools/issues/122
 [mgt157]: https://github.com/SpartanLabsGaming/MyGameTools/issues/157

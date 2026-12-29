@@ -78,7 +78,7 @@ line ahead, which Kotlin does not promise. A library with the marker of `markers
 | GeneralTools | [GeneralTools#41][gt41], once [#15][i15] is released | Its branch holds 2.2.0 by hand. With the marker in the API of `3.0.0`, `"2.3.0"` |
 | SpartanGraphics | [SpartanGraphics#20][sg20], once [#15][i15] is released | It holds 2.2.0 by hand. It can keep `"2.2.0"` until its API carries the marker or, with [SpartanGraphics#4][sg4], GeneralTools' types |
 | KotlinBottools | None | It has no release, nothing compiles against it yet, and the framework's default is the Kotlin line it is on |
-| `build-base`, `build-jvm-library` and `build-publishing` here | [#79][i79], or the first change after it whose release has the setting | `"2.4.0"`, the Kotlin of the Gradle they run in. They publish no standard library, which is no finding |
+| `build-base`, `build-jvm-library` and `build-publishing` here | [#79][i79], or the first change after it whose release has the setting | `"2.4.0"`, the Kotlin of the Gradle they run in. They publish no standard library, which is no finding. **Met** by [#79][i79] |
 | `markers-core` here | [#80][i80] | `"2.3.0"`, which its line promises |
 | `test-harness` and `acceptance-tests` here | None | Neither is published |
 | MyGameServer, MyGameClient and OrganizationPage | None | Applications, and no build of the organization compiles against one |
@@ -147,7 +147,7 @@ The follow-up of [`plan.md`](plan.md#follow-ups) section 13, and what else is st
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
 | CI's first run with this change | The pull request, before the merge | Assumption 5 shown (section 9), and what the longer sets take in CI's jobs |
-| The release that holds the setting | A step of its own ([Releases](../../../CONTRIBUTING.md#releases)), then the change that moves this repository's settings to it ([The modules the latest release builds](../../../CONTRIBUTING.md#the-modules-the-latest-release-builds)) | The setting and the check on Maven Central, which the moves wait for |
+| The release that holds the setting | A step of its own ([Releases](../../../CONTRIBUTING.md#releases)), then the change that moves this repository's settings to it ([The modules the latest release builds](../../../CONTRIBUTING.md#the-modules-the-latest-release-builds)) | The setting and the check on Maven Central, which the moves wait for. **Closed** by [#79][i79], which moves the settings to `1.2.0` |
 | The final Kotlin plugin 2.5.20 in the end-to-end test, in place of its beta | When it is released, planned for March 2027, where the framework is not on it by then | Assumption 2 shown on the release |
 | One way in place of two to give the published standard library its version | The change that moves the framework's own Kotlin plugin to 2.5.20 or later | The property alone, without the lookup by its name and without the end-to-end build on the newer plugin |
 | The floors that are held by hand | The work section 3 names for each | One way to state a floor, and one check of it |

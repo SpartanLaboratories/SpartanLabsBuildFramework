@@ -156,6 +156,8 @@ fun Test.readsRepositoryFiles() {
         "../gradle/libs.versions.toml", "../gradle/build.versions.toml", "../gradle.properties",
         "../settings.gradle.kts", "../build.gradle.kts", "settings.gradle.kts", "build.gradle.kts",
         "../markers-core-commoncheck/build.gradle.kts",
+        "../build-base/build.gradle.kts", "../build-catalog/build.gradle.kts",
+        "../build-jvm-library/build.gradle.kts", "../build-publishing/build.gradle.kts",
         "../gradle/wrapper/gradle-wrapper.properties", "../.gitignore", "../.gitattributes",
         "../README.md", "../CHANGELOG.md", "../markers-core/CHANGELOG.md",
         fileTree("src/main/kotlin") { include("*.gradle.kts") },
@@ -198,12 +200,13 @@ registerBuildLogicTestSetTask(
     "gating",
     "Gating - build-logic's pre-commit checks of the catalogs, the root files, the versions the README and the " +
         "changelogs name, the workflows, the project site's links, the convention ids, the branding, the test JVMs' " +
-        "environment, the conventions applied together and the publication convention's upload decision.",
+        "environment, the conventions applied together, the published modules' scripts and the publication " +
+        "convention's upload decision.",
 ).configure { readsRepositoryFiles() }
 registerBuildLogicTestSetTask(
     "component",
-    "Component - each convention applied by id to an in-memory project, the task that generates a plugin module's " +
-        "versions, and the test JVM's environment.",
+    "Component - each convention applied by id to an in-memory project, the function that names a module's test " +
+        "sets, the task that generates a plugin module's versions, and the test JVM's environment.",
 )
 registerBuildLogicTestSetTask(
     "integration",
@@ -213,8 +216,9 @@ registerBuildLogicTestSetTask(
 ).configure { readsRepositoryFiles() }
 registerBuildLogicTestSetTask(
     "deterministic",
-    "Deterministic - pure checks of the test sets, their selection, the catalog helpers, the publication " +
-        "convention's signing and upload decisions and the readers and link rules of the project site's tests.",
+    "Deterministic - pure checks of the test sets, their selection, the catalog helpers, the test repository's " +
+        "signing decision, the publication convention's upload decision and the readers and link rules of the " +
+        "project site's tests.",
 )
 registerBuildLogicTestSetTask(
     "nonfunctional",

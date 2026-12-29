@@ -24,10 +24,11 @@ class TestSetsGatingTest {
             .filter { it.isDirectory && it.name != "support" }
             .map { it.name }
             .sorted()
-        // The text up to the first closing brace, so the block must not nest another.
+        // The text up to the first closing parenthesis, so the list must not nest another.
         val declarations = module.resolve("build.gradle.kts").readText()
-            .substringAfter("testSets {")
-            .substringBefore("}")
+            .substringAfter("declareTestSets(")
+            .substringBefore(")")
+        // Each set by its constant, TestSet.<NAME>; the group is the name, in capitals and, as in E2E, digits.
         //language=RegExp
         val declared = Regex("""TestSet\.([A-Z0-9]+)""").findAll(declarations)
             .map { it.groupValues[1].lowercase() }

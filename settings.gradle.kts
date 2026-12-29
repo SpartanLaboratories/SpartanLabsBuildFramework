@@ -1,8 +1,8 @@
-// The root build: every published and test module of the framework is a project of this build. test-harness and
-// acceptance-tests take their JVM library conventions from the framework's latest release and their nested-build
-// convention from the included build-logic; every other module's conventions come from build-logic. This build's own
-// plugins and dependencies resolve from Maven Central alone; build-logic's settings declare the repositories of its own
-// build.
+// The root build: every published and test module of the framework is a project of this build. The framework's latest
+// release builds six of them, the four modules of the framework line and the two test modules, and the included
+// build-logic gives them what no release does; markers-core and markers-core-commoncheck take their conventions from
+// build-logic. This build's own plugins and dependencies resolve from Maven Central alone; build-logic's settings
+// declare the repositories of its own build.
 
 pluginManagement {
     includeBuild("build-logic")
@@ -20,7 +20,7 @@ dependencyResolutionManagement {
     // moves Dependabot makes and which are made by hand.
     versionCatalogs {
         create("buildLibs") { from(files("gradle/build.versions.toml")) }
-        create("spartan") { from("io.github.spartanlaboratories:build-catalog:1.0.0") }
+        create("spartan") { from("io.github.spartanlaboratories:build-catalog:1.2.0") }
     }
 }
 

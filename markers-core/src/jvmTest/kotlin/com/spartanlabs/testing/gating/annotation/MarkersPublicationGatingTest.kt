@@ -125,6 +125,7 @@ class MarkersPublicationGatingTest {
                 "buildframework.test-sets",
                 "buildframework.nested-build-tests",
                 "buildframework.publication",
+                "buildframework.test-repository",
             ).map { """id("$it")""" },
             PublishedMarkers.appliedPlugins(),
         )

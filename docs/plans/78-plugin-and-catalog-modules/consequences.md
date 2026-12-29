@@ -71,7 +71,7 @@ each with its verdict:
 
 | Module or build | Verdict | Why |
 |---|---|---|
-| `build-base`, `build-jvm-library`, `build-publishing` and `build-catalog` here | With [#79][i79] | A release that holds this change has to publish them. Until then `build-logic` does, as before |
+| `build-base`, `build-jvm-library`, `build-publishing` and `build-catalog` here | With [#79][i79] | A release that holds this change has to publish them. Until then `build-logic` does, as before. **Met** by [#79][i79] |
 | `build-logic` here | None | It is published nowhere, and has to build whatever a release does |
 | The `build-logic` of KotlinBottools, WebTools, MyGameTools, GeneralTools, SpartanGraphics and OrganizationPage | None | Each is on `kotlin-dsl` and is published nowhere |
 | MyGameServer's one module, an application with `kotlin-dsl` | Stays as it is | `kotlin-dsl` makes it a Gradle plugin module, and one that declares no plugin is refused (case 7 of [`plan.md`](plan.md#58-what-is-refused) section 5.8). The [roadmap](../65-roadmap-after-1-0-0/architecture.md#77-the-applications) has it drop `kotlin-dsl` before it applies the plugin in either case |
@@ -86,6 +86,7 @@ What each of the roadmap's later units takes from here is in
 
 - **[#79][i79], `self-publication`.** It needs three things, and two have landed: [#23][i23] and the release process
   ([SpartanLaboratories/.github#36][gh36]). It now waits for `1.1.0` on Maven Central alone.
+  > **Met 2026-12-29 (#79 as built):** release `1.2.0` builds, checks and publishes the four modules.
 - **[#15][i15], `multiplatform-library-plugin`.** The published-output checks left it a second kind of module to add,
   through one registration
   ([#9, section 4](../1-jvm-build-framework/9-published-output-checks/consequences.md#4-sibling-units)). The kinds are a
@@ -104,6 +105,8 @@ What each of the roadmap's later units takes from here is in
   it adds to a catalog's file may not show there (section 8).
 - **The release process** has a [known gap][gh36-gaps]: it has checked no plugin module and no catalog that this plugin
   publishes. The first are this repository's, once [#79][i79] has landed.
+  > **Met 2026-12-29 (#79 as built):** the publishing plugin publishes this repository's three plugin modules and its
+  > catalog, and the release process's file check accepts their files.
 
 ## 5. Neighbouring issues
 
@@ -113,6 +116,7 @@ What each of the roadmap's later units takes from here is in
   `kotlin-dsl` meets it ([`plan.md`](plan.md#52-a-module-with-kotlin-dsl) section 5.2).
 - **[#56][i56]**, open: a Gradle plugin module without Kotlin in `build-logic`'s publication convention, which does not
   change here. The publishing plugin refuses such a module, and the issue ends with [#79][i79].
+  > **Closed 2026-12-29 (#79 as built):** [#56][i56] ends with the convention's plugin-module branch.
 - **[#82][i82]**, open: detekt is switched off in `acceptance-tests`, so it does not see the three new classes and
   their support file there. That issue takes them up with the others.
 - **[#35][i35]**, open: the gating sets of `build-base` and `build-jvm-library`. Nothing here touches them.
@@ -131,7 +135,7 @@ What this change does with the rows of the landed documents that concern it.
 | #8, [section 7](../1-jvm-build-framework/8-publishing-plugin/consequences.md#7-follow-ups-this-unit-leaves): the first real upload to Maven Central by this plugin | Stays, for a library and for both new kinds |
 | #9, [section 7](../1-jvm-build-framework/9-published-output-checks/consequences.md#7-follow-ups-this-unit-leaves): a second kind of the module-kind seam, for a multiplatform module | Stays with [#15][i15] (section 4) |
 | The same section: the rows of [#84][i84], [#86][i86] and [#87][i87] | Stay (section 5) |
-| #10, [section 8](../1-jvm-build-framework/10-published-version-catalog/consequences.md#8-known-gaps): the javadoc jar of a Gradle plugin module without Kotlin | Stays with [#56][i56] (section 5) |
+| #10, [section 8](../1-jvm-build-framework/10-published-version-catalog/consequences.md#8-known-gaps): the javadoc jar of a Gradle plugin module without Kotlin | Stays with [#56][i56] (section 5). **Closed** by [#79][i79] |
 | #3, [section 6](../1-jvm-build-framework/3-repository-build/consequences.md#6-follow-ups-this-unit-leaves): the rule of a Dokka javadoc jar for every library names no exception for a version catalog | Stays with the organization's rules, now R-1018 (The javadoc jar). The plugin publishes a catalog without one, as this repository does |
 | #12, [section 8](../1-jvm-build-framework/12-acceptance-tests/consequences.md#8-known-gaps): the module metadata of the plugin modules names no javadoc variant | Stays. In a plugin module published by this plugin the javadoc jar is a file of the publication too, and no variant |
 
@@ -142,7 +146,7 @@ The follow-ups of [`plan.md`](plan.md#follow-ups) section 13, and what else is s
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
 | The first runs on GitHub with this change: CI, and the rehearsal of the release (section 2) | The pull request, before the merge | The plan's assumption 3 shown for the new `e2e` class, CI's part of assumption 4 (section 9), and the files of `1.1.0` checked. The runs are later than this file, so it does not say how they came out |
-| The release of `1.1.0` | A step of its own ([Releases](../../../CONTRIBUTING.md#releases)), then the change that moves this repository's settings to it ([The modules the latest release builds](../../../CONTRIBUTING.md#the-modules-the-latest-release-builds)) | Both kinds on Maven Central, which [#79][i79] waits for |
+| The release of `1.1.0` | A step of its own ([Releases](../../../CONTRIBUTING.md#releases)), then the change that moves this repository's settings to it ([The modules the latest release builds](../../../CONTRIBUTING.md#the-modules-the-latest-release-builds)) | Both kinds on Maven Central, which [#79][i79] waits for. **Closed** by [#79][i79], which moves the settings to `1.2.0` |
 | The first release of either kind by this plugin | The first release of the framework line after [#79][i79] | Maven Central's answer to both (section 9) |
 | `check` and a setting that a value source gives: `check` leaves out the logging-backend check and the umbrella checks where an environment variable, a system property or a `ValueSource` gives their setting | [#91][i91] | A check that is switched on runs on `check`, whatever its switch comes from. The defect is in `1.0.0` and `1.0.1`, and this change leaves it as it is |
 | A precompiled script plugin, published | When a library of the organization has to publish one | A module whose plugins are scripts publishes as one whose plugins are classes does |

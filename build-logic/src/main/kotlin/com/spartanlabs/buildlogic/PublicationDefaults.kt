@@ -27,8 +27,9 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
 //region the organization's POM entries
 /**
- * Sets the organization's POM entries on this POM: the repository's URL, the inception year 2026, the Apache 2.0
- * licence, the developer `SpaSinghOut` and the SCM entries. Each module sets its own `name` and `description`.
+ * Sets the organization's POM entries on this POM: the repository's URL, the inception year
+ * [RepositoryBuild.INCEPTION_YEAR], the Apache 2.0 licence, the developer `SpaSinghOut` and the SCM entries. Each
+ * module sets its own `name` and `description`.
  *
  * The licence is named by its SPDX identifier, `Apache-2.0`, with the distribution `repo`. Both SCM connections have
  * Maven's form `scm:git:<address>`: `connection` reads over `https` without an account, and `developerConnection`
@@ -36,7 +37,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
  */
 fun MavenPom.organizationDefaults() {
     url.set(RepositoryBuild.REPOSITORY_URL)
-    inceptionYear.set("2026")
+    inceptionYear.set(RepositoryBuild.INCEPTION_YEAR)
     licenses {
         license {
             name.set("Apache-2.0")
@@ -196,7 +197,8 @@ fun Project.addTestRepository() {
  * Security-sensitive: this decides whether an artifact is signed. Only a build that publishes the
  * module to the test repository alone leaves signing off; every other case falls to signing.
  *
- * Applied after the module's signing is configured and its test repository added ([addTestRepository]).
+ * Applied after the module's test repository is added ([addTestRepository]). The module's signing may be configured
+ * before or after this call: the condition is set on every `Sign` task, also one registered later.
  */
 fun Project.leaveTestPublicationsUnsigned() {
     val signs = objects.property<Boolean>().convention(true)
@@ -256,6 +258,9 @@ internal interface InjectedBuildFeatures {
  * not upload this module or that runs the module's own release. Otherwise an upload at a snapshot version passes, and
  * any other fails beside another module's release and, with isolated projects, wherever the build has other projects,
  * whose tasks the module cannot see. Safe for the configuration cache and for isolated projects.
+ *
+ * Security-sensitive: this decides whether an upload that a release could make permanent goes ahead. Where that cannot be
+ * ruled out, the build fails.
  *
  * Requires the Maven publish plugin's base, with Maven Central configured.
  *

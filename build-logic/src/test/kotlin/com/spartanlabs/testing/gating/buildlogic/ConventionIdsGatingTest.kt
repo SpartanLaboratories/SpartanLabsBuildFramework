@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Gating tests - build-logic's convention ids: its script plugins are exactly the eight `buildframework.*` ids, none
+ * Gating tests - build-logic's convention ids: its script plugins are exactly the `buildframework.*` ids listed here, none
  * carries the framework's own id prefix, build-logic sets no group, every test set folder has its task, and `test`
  * selects each but the integration and nonfunctional sets, which are off `check`, and no script reads a version catalog,
  * which an in-memory project does not have.
@@ -34,16 +34,16 @@ class ConventionIdsGatingTest {
     private fun File.pluginId(): String = name.removeSuffix(".gradle.kts")
 
     @JUnitTest
-    fun `the script plugins are exactly the eight conventions`() {
+    fun `the script plugins are exactly these conventions`() {
         assertEquals(
             listOf(
                 "buildframework.common-check",
-                "buildframework.kotlin-jvm",
                 "buildframework.markers-line",
                 "buildframework.multiplatform-library",
                 "buildframework.nested-build-tests",
                 "buildframework.plugin-module",
                 "buildframework.publication",
+                "buildframework.test-repository",
                 "buildframework.test-sets",
             ),
             scripts().map { it.pluginId() },
@@ -80,6 +80,7 @@ class ConventionIdsGatingTest {
 
         assertEquals(listOf("component", "deterministic", "gating", "integration", "nonfunctional"), sets)
         sets.forEach { set ->
+            // The call that registers the set's task: the script may break the line before the set's name.
             //language=RegExp
             assertTrue(Regex("""registerBuildLogicTestSetTask\(\s*"$set",""").containsMatchIn(script), "no task for $set")
             // The integration and nonfunctional sets are off `check`, as in every module: `test` does not run them.

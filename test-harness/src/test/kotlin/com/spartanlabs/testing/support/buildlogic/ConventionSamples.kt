@@ -6,22 +6,40 @@ import com.spartanlabs.testing.support.build.SampleProject
 //endregion
 
 /**
- * The five sample builds that put `build-logic`'s conventions under nested-build test, each the smallest module that has
- * the behaviour it shows. A sample is written beside a copy of `build-logic` ([BuildLogicSource]) and includes it, as
- * the repository's own settings do; it holds every file it needs and nothing of the JDK.
+ * The five sample builds that put `build-logic`'s conventions under nested-build test, each the smallest module that
+ * has the behaviour it shows. A sample is written beside a copy of `build-logic` ([BuildLogicSource]) and includes it,
+ * as the repository's own settings do; it holds every file it needs and nothing of the JDK. The Kotlin module and the
+ * Gradle plugin module take the framework's plugins from a release, as this repository's modules do, and `build-logic`
+ * gives them only what no release does.
  */
 internal object ConventionSamples {
+
+    //region the release
+    /** The system property that names the release this build runs on; `integrationTest` and `nonfunctionalTest` set it. */
+    internal const val RELEASE_VERSION_PROPERTY: String = "buildframework.release.version"
+
+    /**
+     * The release of the framework this build runs on, for a sample that takes the framework from a release.
+     *
+     * @throws IllegalStateException if [RELEASE_VERSION_PROPERTY] is not set.
+     */
+    internal val releaseVersion: String
+        get() = checkNotNull(System.getProperty(RELEASE_VERSION_PROPERTY)) {
+            "System property $RELEASE_VERSION_PROPERTY is not set; run the test through integrationTest or nonfunctionalTest"
+        }
+    //endregion
 
     //region settings
     /**
      * The settings of a sample: the repository's root settings in small, with the copy of `build-logic` included, Maven
-     * Central alone for plugins and dependencies, a build that fails on a project repository, and the catalog
-     * `buildLibs`.
+     * Central alone for plugins and dependencies, a build that fails on a project repository, the catalog `buildLibs`
+     * and, for a sample that takes the framework from a release, that release's catalog as `spartan`.
      *
      * @param rootProjectName the root project's name, written into the text as it is given.
+     * @param releaseVersion the release whose catalog the settings import, `null` for none.
      * @return the settings text.
      */
-    fun settings(rootProjectName: String): String =
+    fun settings(rootProjectName: String, releaseVersion: String? = null): String =
         //language=kotlin
         """
         pluginManagement {
@@ -33,30 +51,36 @@ internal object ConventionSamples {
             repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
             repositories { mavenCentral() }
             versionCatalogs {
-                create("buildLibs") { from(files("gradle/build.versions.toml")) }
+                create("buildLibs") { from(files("gradle/build.versions.toml")) }${spartanImport(releaseVersion)}
             }
         }
 
         rootProject.name = "$rootProjectName"
         """.trimIndent() + "\n"
+
+    // The line that imports the release's catalog, at the indentation of the settings text above; empty without a release.
+    private fun spartanImport(releaseVersion: String?): String =
+        releaseVersion
+            ?.let { "\n" + " ".repeat(16) + "create(\"spartan\") { from(\"io.github.spartanlaboratories:build-catalog:$it\") }" }
+            .orEmpty()
     //endregion
 
     //region samples
     /**
-     * Sample one, an unpublished Kotlin module named `kotlin-module`: it applies `buildframework.kotlin-jvm`,
-     * `buildframework.test-sets` and `buildframework.nested-build-tests` and declares the integration and nonfunctional
-     * sets. It holds one main class, `sample.Greeter`, a test class in each declared set's package and one in the
-     * package of the component set, which it does not declare, and it reports what `runtimeClasspath` and
-     * `testRuntimeClasspath` resolve to.
+     * Sample one, an unpublished Kotlin module named `kotlin-module`: it applies the JVM library plugin of the
+     * framework's release [releaseVersion] and then `buildframework.nested-build-tests`, and names the integration,
+     * nonfunctional and end-to-end sets with `declareTestSets`. It holds one documented main class, `sample.Greeter`, a
+     * test class in the packages of the integration and nonfunctional sets, none in that of the end-to-end set, so its
+     * task has no test to select, and one in the package of the component set, which it does not name.
      *
+     * @param releaseVersion the release of the framework the sample takes the plugin from.
      * @return the sample.
      */
-    fun kotlinModule(): SampleProject =
+    fun kotlinModule(releaseVersion: String): SampleProject =
         SampleProject.EMPTY
-            .withFile(SampleProject.SETTINGS_FILE, settings("kotlin-module"))
+            .withFile(SampleProject.SETTINGS_FILE, settings("kotlin-module", releaseVersion))
             .withFile(SampleProject.GRADLE_PROPERTIES_FILE, GRADLE_PROPERTIES)
             .withFile(SampleProject.BUILD_SCRIPT_FILE, KOTLIN_MODULE_SCRIPT)
-            .withResolutionReport(listOf("runtimeClasspath", "testRuntimeClasspath"))
             .withFile("src/main/kotlin/sample/Greeter.kt", GREETER)
             .withFile(
                 "src/test/kotlin/com/spartanlabs/testing/integration/sample/GreeterIntegrationTest.kt",
@@ -72,34 +96,32 @@ internal object ConventionSamples {
             )
 
     /**
-     * Sample two, a Gradle plugin module named `sample-plugin` in the group `sample.conventions` at `1.0.0-SNAPSHOT`: it
-     * applies `buildframework.plugin-module` and `buildframework.publication` and registers one plugin,
-     * `sample.conventions.greeter`. It holds the plugin's documented class and the two files the publication's Dokka
-     * theme copies from the root project directory, as placeholders. It holds no detekt baseline: no build of the sample
-     * runs detekt.
+     * Sample two, a Gradle plugin module named `sample-plugin` in the group `sample.conventions` at `1.0.0-SNAPSHOT`:
+     * it applies `java-gradle-plugin`, the JVM library and publishing plugins of the framework's release
+     * [releaseVersion], and then `buildframework.plugin-module` and `buildframework.test-repository`, as the
+     * framework's own plugin modules do, and registers one plugin, `sample.conventions.greeter`. Beside its build files
+     * it holds the plugin's documented class alone.
      *
+     * @param releaseVersion the release of the framework the sample takes the two plugins from.
      * @return the sample.
      */
-    fun pluginModule(): SampleProject =
+    fun pluginModule(releaseVersion: String): SampleProject =
         SampleProject.EMPTY
-            .withFile(SampleProject.SETTINGS_FILE, settings("sample-plugin"))
-            // The publication convention reads the group and the version once, when it is applied.
+            .withFile(SampleProject.SETTINGS_FILE, settings("sample-plugin", releaseVersion))
             //language=Properties
             .withFile(SampleProject.GRADLE_PROPERTIES_FILE, GRADLE_PROPERTIES + "group=sample.conventions\nversion=1.0.0-SNAPSHOT\n")
             .withFile(SampleProject.BUILD_SCRIPT_FILE, PLUGIN_MODULE_SCRIPT)
             .withFile("src/main/kotlin/sample/conventions/GreeterPlugin.kt", GREETER_PLUGIN)
-            // Dokka copies both theme files without reading them, so a text placeholder is enough.
-            .withFile("docs/dokka/styles/dokka-styles.css", "/* placeholder */\n")
-            .withFile("docs/brand/spartan-laboratories-logo.png", "placeholder\n")
 
     /**
      * Sample three, a Kotlin Multiplatform library named `sample-library` in the group `sample.conventions`, with the
-     * framework line at `1.0.0-SNAPSHOT` and the markers line at `2.0.0-SNAPSHOT`, which differ so that a publication at
-     * the wrong one shows: it applies `buildframework.markers-line`, `buildframework.multiplatform-library` and
-     * `buildframework.publication`, in that order, and sets its POM's name and description. It holds one documented
-     * interface in its shared sources, `sample.conventions.Greeter`, and the two files the publication's Dokka theme
-     * copies from the root project directory, as placeholders. It has no JavaScript target, so its Gradle properties
-     * need no switch for one.
+     * framework line at `1.0.0-SNAPSHOT` and the markers line at `2.0.0-SNAPSHOT`, which differ so that a publication
+     * at the wrong one shows: it applies `buildframework.markers-line`, `buildframework.multiplatform-library`,
+     * `buildframework.test-sets`, `buildframework.publication` and `buildframework.test-repository`, in that order,
+     * sets its POM's name and description, and declares the component set. It holds one documented interface in its
+     * shared sources, `sample.conventions.Greeter`; a test class in the package of the component set and one in that of
+     * the gating set, which it does not declare; and the two files the publication's Dokka theme copies from the root
+     * project directory, as placeholders. It has no JavaScript target, so its Gradle properties need no switch for one.
      *
      * @return the sample.
      */
@@ -114,17 +136,26 @@ internal object ConventionSamples {
             )
             .withFile(SampleProject.BUILD_SCRIPT_FILE, MULTIPLATFORM_LIBRARY_SCRIPT)
             .withFile("src/commonMain/kotlin/sample/conventions/Greeter.kt", GREETER_API)
+            .withFile(
+                "src/jvmTest/kotlin/com/spartanlabs/testing/component/sample/GreeterComponentTest.kt",
+                greeterApiTest("component", "GreeterComponentTest"),
+            )
+            .withFile(
+                "src/jvmTest/kotlin/com/spartanlabs/testing/gating/sample/GreeterGatingTest.kt",
+                greeterApiTest("gating", "GreeterGatingTest"),
+            )
             // Dokka copies both theme files without reading them, so a text placeholder is enough.
             .withFile("docs/dokka/styles/dokka-styles.css", "/* placeholder */\n")
             .withFile("docs/brand/spartan-laboratories-logo.png", "placeholder\n")
 
     /**
-     * Sample four, two Gradle plugin modules `a` and `b` under a root project `sample-modules`, in the group
-     * `sample.conventions` at `1.0.0-SNAPSHOT`: each applies `buildframework.plugin-module` and
-     * `buildframework.publication` and registers one plugin, `sample.conventions.a` and `sample.conventions.b`, so that
-     * one build can publish each module to a repository of its own. The root project applies no plugin. It holds each
-     * plugin's documented class and, at the root, the two files the publication's Dokka theme copies from the root
-     * project directory, as placeholders.
+     * Sample four, two Kotlin Multiplatform libraries `a` and `b` under a root project `sample-modules`, in the group
+     * `sample.conventions` at `1.0.0-SNAPSHOT`: each applies `buildframework.multiplatform-library`,
+     * `buildframework.publication` and `buildframework.test-repository`, so that one build can publish each module to a
+     * repository of its own. Neither applies `buildframework.markers-line`, so the build's `version` is theirs and
+     * `-Pversion` sets it. The root project applies no plugin. It holds one documented interface in each module's shared
+     * sources, `sample.conventions.a.Greeter` and `sample.conventions.b.Greeter`, and, at the root, the two files the
+     * publication's Dokka theme copies from the root project directory, as placeholders.
      *
      * @return the sample.
      */
@@ -142,7 +173,7 @@ internal object ConventionSamples {
         ) { sample, module ->
             sample
                 .withFile("$module/${SampleProject.BUILD_SCRIPT_FILE}", publishingModuleScript(module))
-                .withFile("$module/src/main/kotlin/sample/conventions/$module/Plugin${module.uppercase()}.kt", modulePlugin(module))
+                .withFile("$module/src/commonMain/kotlin/sample/conventions/$module/Greeter.kt", moduleGreeter(module))
         }
 
     /**
@@ -186,21 +217,28 @@ internal object ConventionSamples {
     //language=kotlin
     private val KOTLIN_MODULE_SCRIPT: String = """
         import com.spartanlabs.buildlogic.TestSet
+        import com.spartanlabs.buildlogic.declareTestSets
 
         plugins {
-            id("buildframework.kotlin-jvm")
-            id("buildframework.test-sets")
+            alias(spartan.plugins.build.jvm.library)
             id("buildframework.nested-build-tests")
         }
 
-        testSets { declare(TestSet.INTEGRATION, TestSet.NONFUNCTIONAL) }
+        dependencies { implementation(kotlin("stdlib")) }
+
+        declareTestSets(TestSet.INTEGRATION, TestSet.NONFUNCTIONAL, TestSet.E2E)
         """.trimIndent() + "\n"
 
+    // The release's plugin turns explicit API mode on.
     //language=kotlin
     private val GREETER: String = """
         package sample
 
-        class Greeter { fun greet(name: String): String = "Hello, " + name }
+        /** Greets by name. */
+        public class Greeter {
+            /** Returns a greeting for [name]. */
+            public fun greet(name: String): String = "Hello, " + name
+        }
         """.trimIndent() + "\n"
 
     // A test class of a set whose task starts nested builds: the method `greets`, and the method
@@ -254,8 +292,19 @@ internal object ConventionSamples {
     //language=kotlin
     private val PLUGIN_MODULE_SCRIPT: String = """
         plugins {
+            `java-gradle-plugin`
+            alias(spartan.plugins.build.jvm.library)
+            alias(spartan.plugins.build.publishing)
             id("buildframework.plugin-module")
-            id("buildframework.publication")
+            id("buildframework.test-repository")
+        }
+
+        spartanBuild {
+            javaFloor = 17
+            kotlinFloor = "2.4.0"
+            repository { url = "https://github.com/example/sample" }
+            pom { description = "The Gradle plugin module of the conventions' integration test." }
+            apiDocs { footer = "Sample" }
         }
 
         gradlePlugin {
@@ -264,13 +313,6 @@ internal object ConventionSamples {
                     id = "sample.conventions.greeter"
                     implementationClass = "sample.conventions.GreeterPlugin"
                 }
-            }
-        }
-
-        mavenPublishing {
-            pom {
-                name.set("Sample plugin")
-                description.set("The Gradle plugin module of the conventions' integration test.")
             }
         }
         """.trimIndent() + "\n"
@@ -293,10 +335,14 @@ internal object ConventionSamples {
 
     //language=kotlin
     private val MULTIPLATFORM_LIBRARY_SCRIPT: String = """
+        import com.spartanlabs.buildlogic.TestSet
+
         plugins {
             id("buildframework.markers-line")
             id("buildframework.multiplatform-library")
+            id("buildframework.test-sets")
             id("buildframework.publication")
+            id("buildframework.test-repository")
         }
 
         mavenPublishing {
@@ -305,24 +351,18 @@ internal object ConventionSamples {
                 description.set("The multiplatform library of the conventions' integration test.")
             }
         }
+
+        testSets { declare(TestSet.COMPONENT) }
         """.trimIndent() + "\n"
 
-    // A module of the publishing-modules sample: its one plugin, `sample.conventions.<module>`, and its POM.
+    // A module of the publishing-modules sample, with its POM's name and description.
     private fun publishingModuleScript(module: String): String =
         //language=kotlin
         """
         plugins {
-            id("buildframework.plugin-module")
+            id("buildframework.multiplatform-library")
             id("buildframework.publication")
-        }
-
-        gradlePlugin {
-            plugins {
-                register("$module") {
-                    id = "sample.conventions.$module"
-                    implementationClass = "sample.conventions.$module.Plugin${module.uppercase()}"
-                }
-            }
+            id("buildframework.test-repository")
         }
 
         mavenPublishing {
@@ -333,20 +373,16 @@ internal object ConventionSamples {
         }
         """.trimIndent() + "\n"
 
-    // The plugin class of a module of the publishing-modules sample; applying it does nothing.
-    private fun modulePlugin(module: String): String =
+    // The shared API of a module of the publishing-modules sample.
+    private fun moduleGreeter(module: String): String =
         //language=kotlin
         """
         package sample.conventions.$module
 
-        import org.gradle.api.Plugin
-        import org.gradle.api.Project
-
-        /** A plugin of the publishing-modules sample; applying it does nothing. */
-        public class Plugin${module.uppercase()} : Plugin<Project> {
-            /** Does nothing. */
-            override fun apply(target: Project) {
-            }
+        /** Greets by name: the shared API of a module of the publishing-modules sample. */
+        public interface Greeter {
+            /** Returns a greeting for [name]. */
+            public fun greet(name: String): String
         }
         """.trimIndent() + "\n"
 
@@ -374,6 +410,28 @@ internal object ConventionSamples {
         public interface Greeter {
             /** Returns a greeting for [name]. */
             public fun greet(name: String): String
+        }
+        """.trimIndent() + "\n"
+
+    // A test class with the one method `greets`, which implements the shared API, in the package of the set given.
+    private fun greeterApiTest(set: String, className: String): String =
+        //language=kotlin
+        """
+        package com.spartanlabs.testing.$set.sample
+
+        import kotlin.test.Test
+        import kotlin.test.assertEquals
+        import sample.conventions.Greeter
+
+        class $className {
+            private val greeter = object : Greeter {
+                override fun greet(name: String): String = "Hello, " + name
+            }
+
+            @Test
+            fun greets() {
+                assertEquals("Hello, $set", greeter.greet("$set"))
+            }
         }
         """.trimIndent() + "\n"
     //endregion

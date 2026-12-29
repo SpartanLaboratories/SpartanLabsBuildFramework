@@ -13,15 +13,13 @@ import java.io.File
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
  * Gating tests - the module's test sets: the folders of its test sources under `com/spartanlabs/testing`, `support`
  * aside, are the three sets, exactly the sets its build script names, so no test sits in a set the script does not
- * know; and the script makes the task of each of them fail when it selects no test, and `test` run those of them that
- * start no nested build.
+ * know.
  */
 class TestSetsGatingTest {
 
@@ -36,7 +34,8 @@ class TestSetsGatingTest {
             .map { it.name }
             .sorted()
         // The text up to the first closing parenthesis, so the list must not nest another.
-        val names = script.substringAfter("val testSets = setOf(").substringBefore(")")
+        val names = script.substringAfter("declareTestSets(").substringBefore(")")
+        // Each set by its constant, TestSet.<NAME>; the group is the name, in capitals and, as in E2E, digits.
         //language=RegExp
         val named = Regex("""TestSet\.([A-Z0-9]+)""").findAll(names)
             .map { it.groupValues[1].lowercase() }
@@ -45,15 +44,5 @@ class TestSetsGatingTest {
 
         assertEquals(listOf("e2e", "gating", "nonfunctional"), folders)
         assertEquals(folders, named)
-    }
-
-    @JUnitTest
-    fun `a named set fails without a test, and test runs the named sets that start no nested build`() {
-        val lines = script.lines()
-
-        listOf(
-            "testSets.forEach { set -> tasks.named<Test>(set.taskName) { filter.isFailOnNoMatchingTests = true } }",
-            "tasks.test { filter { selectedByTest(testSets).forEach(::includeTestsMatching) } }",
-        ).forEach { assertTrue(it in lines, it) }
     }
 }

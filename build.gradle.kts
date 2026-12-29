@@ -9,12 +9,15 @@ plugins {
     // there, the aggregate renders every module empty.
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.dokka)
-    // The framework's latest release, which builds test-harness and acceptance-tests, brings detekt and the validator
-    // into that classloader, and every module gets the copy loaded there, whatever version build-logic asks for. Both
-    // are named here from this build's own catalog too, and Gradle loads the newer of the two versions.
+    // The framework's latest release, which builds every module but markers-core and markers-core-commoncheck, brings
+    // detekt, the validator, Dokka and the Maven publish plugin into that classloader, and every module gets the copy
+    // loaded there, whatever version build-logic asks for. Each is named here from this build's own catalog too, and
+    // Gradle loads the newer of the two versions.
     alias(spartan.plugins.build.jvm.library) apply false
+    alias(spartan.plugins.build.publishing) apply false
     alias(libs.plugins.detekt) apply false
     alias(libs.plugins.binary.compatibility.validator) apply false
+    alias(libs.plugins.vanniktech.maven.publish) apply false
 }
 
 //region API reference

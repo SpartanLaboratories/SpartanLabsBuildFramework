@@ -7,6 +7,7 @@ import com.spartanlabs.testing.support.build.ModuleMetadata
 import com.spartanlabs.testing.support.build.NestedBuild
 import com.spartanlabs.testing.support.build.PomFile
 import com.spartanlabs.testing.support.build.ProjectWorkspace
+import com.spartanlabs.testing.support.build.TestReports
 import com.spartanlabs.testing.support.build.ThrowawayPgpKey
 import com.spartanlabs.testing.support.build.fileNames
 import com.spartanlabs.testing.support.build.moduleDirectory
@@ -34,17 +35,20 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Integration tests - `buildframework.markers-line`, `buildframework.multiplatform-library` and
- * `buildframework.publication` in a nested build of a Kotlin Multiplatform library that holds a signing key, published
- * twice to its `test` repository: the root module and the JVM module at the markers line's version with their files,
- * Dokka's pages in both javadoc jars and the shared sources in the JVM module's sources jar; the root POM's one
- * dependency, on the JVM artifact, and the JVM POM's on the standard library 2.3.0; Java 11 on the JVM module's
- * variants and its classes; and no signature, although the key is there. Then the same library with no signing key,
+ * Integration tests - `buildframework.markers-line`, `buildframework.multiplatform-library`,
+ * `buildframework.test-sets`, `buildframework.publication` and `buildframework.test-repository` in a nested build of a
+ * Kotlin Multiplatform library that holds a signing key, published twice to its `test` repository: the root module and
+ * the JVM module at the markers line's version with their files, Dokka's pages in both javadoc jars and the shared
+ * sources in the JVM module's sources jar; the root POM's one dependency, on the JVM artifact, and the JVM POM's on the
+ * standard library 2.3.0; Java 11 on the JVM module's variants and its classes; and no signature, although the key is
+ * there. Then `test` and `componentTest` of the same library: each runs the class of the component set, which the
+ * library declares, and not the class of the gating set, which it does not. Then the library with no signing key,
  * published at the release version `2.0.0` to its `test` repository: the build succeeds and signs nothing, where the
  * publishing plugin alone requires a signature.
  *
- * The sample reaches the conventions through an included copy of `build-logic`. All three publications run before the
- * methods, the release in a workspace of its own, so every method that reads the snapshot reads the files of the second.
+ * The sample reaches the conventions through an included copy of `build-logic`. All four builds run before the methods,
+ * the release in a workspace of its own, so every method that reads the snapshot reads the files of the second
+ * publication.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class MultiplatformLibraryConventionsIntegrationTest {
@@ -53,6 +57,7 @@ class MultiplatformLibraryConventionsIntegrationTest {
     private lateinit var workspace: ProjectWorkspace
     private lateinit var first: BuildResult
     private lateinit var second: BuildResult
+    private lateinit var tests: BuildResult
     private lateinit var keylessWorkspace: ProjectWorkspace
     private lateinit var keylessRelease: BuildResult
 
@@ -72,6 +77,7 @@ class MultiplatformLibraryConventionsIntegrationTest {
 
         first = build.build("publishAllPublicationsToTestRepository")
         second = build.build("publishAllPublicationsToTestRepository")
+        tests = build.build("test", "componentTest")
 
         keylessWorkspace = ProjectWorkspace.create("mr").getOrThrow()
         BuildLogicSource.copyInto(keylessWorkspace).getOrThrow()
@@ -175,6 +181,20 @@ class MultiplatformLibraryConventionsIntegrationTest {
     }
     //endregion
 
+    //region the test sets
+    @JUnitTest
+    fun `test runs the declared component set alone, through jvmTest`() {
+        assertEquals(TaskOutcome.SUCCESS, tests.task(":jvmTest")?.outcome)
+        assertEquals(setOf(COMPONENT_TEST), TestReports.resultClasses(workspace, "jvmTest").getOrThrow())
+    }
+
+    @JUnitTest
+    fun `componentTest runs its own package alone`() {
+        assertEquals(TaskOutcome.SUCCESS, tests.task(":componentTest")?.outcome)
+        assertEquals(setOf(COMPONENT_TEST), TestReports.resultClasses(workspace, "componentTest").getOrThrow())
+    }
+    //endregion
+
     //region signing
     // One signing task for each publication, kotlinMultiplatform and jvm, both skipped.
     private fun assertNothingSigned(result: BuildResult) {
@@ -214,6 +234,9 @@ class MultiplatformLibraryConventionsIntegrationTest {
 
     private companion object {
         const val PASSPHRASE = "throwaway"
+
+        // The test class of the one set the sample declares; its class of the gating set must not run.
+        const val COMPONENT_TEST = "com.spartanlabs.testing.component.sample.GreeterComponentTest"
 
         // A release version: the publishing plugin requires a signature here, so only the signing rule leaves one out.
         const val RELEASE = "2.0.0"

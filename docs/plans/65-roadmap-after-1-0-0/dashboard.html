@@ -1874,8 +1874,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "wip": {
     "step": "implementation",
     "since": "2026-12-25T16:52:29Z",
-    "updated": "2026-12-28T06:37:26Z",
-    "detail": "9 of 37 units landed; #79 up next.",
+    "updated": "2026-12-29T04:37:24Z",
+    "detail": "10 of 37 units landed; SpartanLaboratories/WebTools#128 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -1898,7 +1898,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "open": [],
     "event": null,
     "history": {},
-    "next": "self-publication",
+    "next": "move-webtools-jvm",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -1999,6 +1999,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-28",
       "column": "built",
       "label": "#68 landed"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "#69 landed"
     }
   ],
   "rows": [
@@ -2934,7 +2939,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "landed": null
         },
         "reading": {
-          "status": "not-started",
+          "status": "building",
+          "step": "document",
           "board": null,
           "asOf": "2026-12-29",
           "created": "2026-12-26"
@@ -3013,7 +3019,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "38afa790cab5"
+              "hash": "a716901f98f0"
             }
           },
           {
@@ -3023,7 +3029,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "38afa790cab5"
+              "hash": "a716901f98f0"
             }
           },
           {
@@ -3033,7 +3039,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#71-this-repositorys-own-build",
               "heading": "7.1 This repository's own build",
               "paragraph": "The framework uses itself as far as a release can build it. A build uses only what is already published, so each step follows the release that first holds what it needs, and `build-logic` keeps what no release gives. The steps are unit 2; `self-publication` (5b), on the release that holds `plugin-and-catalog-modules` (5a); `markers-on-a-release` (13a); and this repository's part of unit 20. What was tried, with its measurements, is in the findings: [this build on a release][f-own], [the two kinds of module in the publishing plugin][f-pub] and [their index][f-index], which also says what stays …",
-              "hash": "01b01ffbe24f"
+              "hash": "db16e9a85148"
             }
           },
           {
@@ -3043,7 +3049,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#71-this-repositorys-own-build",
               "heading": "7.1 This repository's own build",
               "paragraph": "The framework uses itself as far as a release can build it. A build uses only what is already published, so each step follows the release that first holds what it needs, and `build-logic` keeps what no release gives. The steps are unit 2; `self-publication` (5b), on the release that holds `plugin-and-catalog-modules` (5a); `markers-on-a-release` (13a); and this repository's part of unit 20. What was tried, with its measurements, is in the findings: [this build on a release][f-own], [the two kinds of module in the publishing plugin][f-pub] and [their index][f-index], which also says what stays …",
-              "hash": "01b01ffbe24f"
+              "hash": "db16e9a85148"
             }
           },
           {
@@ -3053,7 +3059,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "38afa790cab5"
+              "hash": "a716901f98f0"
             }
           },
           {
@@ -3073,7 +3079,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#103-what-waits-and-for-what",
               "heading": "10.3 What waits, and for what",
               "paragraph": "Three recorded gaps have no issue and no unit here, since no move needs them: the workflows' action pins, which a later change to the Dependabot file of unit 2 can take over (`5-ci/consequences.md:148-150`); a CI job on Windows (`5-ci/consequences.md:153`); and the repository settings that are set by hand.",
-              "hash": "3f6300bdd037"
+              "hash": "1cb798cc669c"
             }
           }
         ],
@@ -3082,8 +3088,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "link": "architecture.md#101-the-units-in-order"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #79; its run has not started. It starts next."
+        "state": "complete",
+        "summary": "Built on #79's branch and through its last Quality Review; not merged yet. The framework's `1.2.0`, as Maven Central serves it, builds, checks and publishes `build-base`, `build-jvm-library`, `build-publishing` and `build-catalog` through its JVM library and publishing plugins, with the checks every library's release passes. `build-logic` keeps the markers' conventions and what no release gives: two statements for a Gradle plugin module, the test repository, the nested-build tests and the names of a module's test sets. The five published modules give the same 41 files as before but for one comment in the style sheet of the API references. No version moves, so nothing has been uploaded to Maven Central this way yet; the next release of the framework line is the first.",
+        "changes": [
+          {
+            "what": "The test repository, with the rule that leaves a publication to it unsigned, leaves `buildframework.publication` too and is a convention of its own, `buildframework.test-repository`. The Verdict takes only the two kinds of module out of it.",
+            "why": "All five published modules need the two, and four of them no longer apply the publication convention.",
+            "when": "#79",
+            "ref": "../79-self-publication/plan.md#56-the-publication-convention-and-the-test-repository"
+          },
+          {
+            "what": "A module on the release names its test sets with one call, `declareTestSets`, a function of `build-logic` that the roadmap has no unit for.",
+            "why": "The scripts of the two test modules repeated the same statements, and four more modules would have too.",
+            "when": "#79",
+            "ref": "../79-self-publication/plan.md#57-the-test-sets"
+          }
+        ]
       }
     },
     {
@@ -3387,17 +3407,21 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "versions": "a feature release of the framework",
         "dates": {
           "created": "2026-12-25",
-          "landed": null
+          "landed": "2026-12-29"
         },
         "after": [
           "SpartanLaboratories/KotlinBottools#89"
         ],
         "reading": {
-          "status": "building",
-          "step": "document",
-          "board": null,
+          "status": "landed",
+          "board": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/docs/plans/69-test-fixtures/dashboard.html",
           "asOf": "2026-12-29",
-          "created": "2026-12-25"
+          "created": "2026-12-25",
+          "landed": {
+            "pr": 99,
+            "merge": "d630027f2321777993868cf422b4df7992ac7037",
+            "date": "2026-12-29"
+          }
         }
       },
       "gap": {
@@ -3481,13 +3505,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "link": "architecture.md#101-the-units-in-order"
       },
       "asBuilt": {
-        "state": "complete",
-        "summary": "Built on #69's branch, with the findings of its two Quality Reviews fixed; not merged yet. `spartanBuild.testFixtures.publication` says what a library's or a Gradle plugin module's publication does with its test fixtures, with no default. `KEPT_OUT` leaves out every variant of them, the one with their sources included. `PUBLISHED`, behind `@ExperimentalSpartanBuildApi`, publishes them on purpose: a consumer finds them by the module's published coordinates, and they join its API reference and its explicit API mode. `verifyTestFixturesPublication`, the seventh published-output check, holds the publication to the setting. A module that sets nothing publishes what it did before. The version is `1.2.0`, which is not released.",
+        "state": "landed",
+        "summary": "#69 landed through PR #99 as d630027. `spartanBuild.testFixtures.publication` says what a library's or a Gradle plugin module's publication does with its test fixtures, with no default. `KEPT_OUT` leaves out every variant of them, the one with their sources included. `PUBLISHED`, behind `@ExperimentalSpartanBuildApi`, publishes them on purpose: a consumer finds them by the module's published coordinates, and they join its API reference and its explicit API mode. `verifyTestFixturesPublication`, the seventh published-output check, holds the publication to the setting. A module that sets nothing publishes what it did before. It is out in `1.2.0`, released on 2026-12-29, and no library has taken the setting.",
+        "merge": "d630027f2321777993868cf422b4df7992ac7037",
+        "pr": 99,
         "changes": [
           {
             "what": "The new check holds fixtures that are published on purpose too, and `verifyJavaFloor`, `verifyKotlinFloor` and `verifyNoLoggingBackend` then read the fixtures as well. The Verdict has a check for keeping them out alone.",
             "why": "Fixtures that are published reach a consumer's tests, and whether they are held to the Kotlin floor was left to this unit's design by #68.",
-            "when": "#69",
+            "when": "#69 landing",
             "ref": "../69-test-fixtures/plan.md#56-what-the-other-checks-read"
           }
         ]
@@ -3609,7 +3635,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as SpartanLaboratories/WebTools#128; its run has not started. No other unit blocks it."
+        "summary": "Filed as SpartanLaboratories/WebTools#128; its run has not started. It starts next."
       }
     },
     {
@@ -4598,7 +4624,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "needs": [
           {
             "from": 69,
-            "artifact": "io.github.spartanlaboratories:build-publishing"
+            "artifact": "io.github.spartanlaboratories:build-publishing",
+            "version": "1.2.0",
+            "out": true
           },
           {
             "from": 15,
@@ -6376,15 +6404,91 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       {
         "unit": "test-fixtures",
-        "basis": "plan",
-        "summary": "The change itself publishes nothing: it reaches a build with the framework's next feature release, `1.2.0`. A library or a Gradle plugin module can then say whether its publication leaves its test fixtures out or publishes them on purpose, held by a check. One that says nothing publishes the same files as before. A library that keeps out fixtures an earlier release of it had makes a breaking change of its own. KotlinBottools (KotlinBottools#17) and WebTools (WebTools#129, which needs #15 released as well) can each give up what they hold by hand.",
+        "basis": "as-built",
+        "summary": "The change itself publishes nothing: it reaches a build with `1.2.0`, a release of its own, made on 2026-12-29. A library or a Gradle plugin module can then say whether its publication leaves its test fixtures out or publishes them on purpose, held by a check. One that says nothing publishes the same files as before. A library that keeps out fixtures an earlier release of it had makes a breaking change of its own. KotlinBottools (KotlinBottools#17) and WebTools (WebTools#129, which needs #15 released as well) can each give up what they hold by hand.",
         "release": {
           "bump": "feat",
           "version": "1.2.0",
-          "note": "not released yet; the markers line stays at `1.0.0`"
+          "note": "released on 2026-12-29; `1.1.0` was released the same day without this change, and the markers line stays at `1.0.0`"
         },
-        "source": "../69-test-fixtures/consequences.md §1 to §4, §7, §8",
-        "link": "../69-test-fixtures/consequences.md#1-published-artifacts"
+        "source": "../69-test-fixtures/consequences.md §1 to §4, §7, §8; ../69-test-fixtures/final-implementation.md",
+        "link": "../69-test-fixtures/consequences.md#1-published-artifacts",
+        "changes": [
+          {
+            "what": "The change goes out with `1.2.0`, and not with `1.1.0`.",
+            "why": "`1.1.0` was released on 2026-12-29 without it.",
+            "when": "#69 landing",
+            "ref": "../69-test-fixtures/plan.md#83-the-version"
+          },
+          {
+            "what": "The setting is final later than planned: once the script and its `afterEvaluate` actions have run, or once one of them has read what the module publishes.",
+            "why": "The compile task of the fixtures asks for the setting, which may be before the script has set it.",
+            "when": "#69 landing",
+            "system": "publishing-plugin",
+            "ref": "../69-test-fixtures/plan.md#51-the-setting"
+          },
+          {
+            "what": "Two limits of Gradle's own are named for published fixtures of a module whose coordinates are not the group and the name of its project.",
+            "why": "Gradle refuses both cases, and the first plan did not say so.",
+            "when": "#69 landing",
+            "system": "published-output-checks",
+            "ref": "../69-test-fixtures/plan.md#54-the-coordinates-a-consumer-asks-for"
+          },
+          {
+            "what": "A script has to say `PUBLISHED` before anything reads the explicit API mode of the fixtures' compile task.",
+            "why": "The reading makes the mode final and Gradle then fails the build, which the plan did not say.",
+            "when": "#69 landing",
+            "system": "published-output-checks",
+            "ref": "../69-test-fixtures/plan.md#53-published-on-purpose"
+          },
+          {
+            "what": "An explicit API mode that a script chose for the fixtures can give way to the module's own, only where the module publishes its fixtures on purpose.",
+            "why": "The plugin writes the mode in such a module alone, and it cannot tell a mode that a script chose earlier from the Kotlin plugin's own value.",
+            "when": "#69 landing",
+            "system": "published-output-checks",
+            "ref": "../69-test-fixtures/consequences.md#8-known-gaps"
+          },
+          {
+            "what": "The check can take the main variant of a module whose project is called `…-test-fixtures` for test fixtures, where the module is published under another name and its script declares the project's name as a capability itself.",
+            "why": "The check knows a module by its published name alone, which the plan did not say.",
+            "when": "#69 landing",
+            "system": "publishing-plugin",
+            "ref": "../69-test-fixtures/plan.md#55-the-check"
+          },
+          {
+            "what": "A module that keeps its fixtures out fails to build where something reads the artifacts of its publication before the plugin's turn.",
+            "why": "Gradle takes no change of a publication after that, which the first plan did not say.",
+            "when": "#69 landing",
+            "system": "publishing-plugin",
+            "ref": "../69-test-fixtures/plan.md#52-kept-out"
+          },
+          {
+            "what": "Two more things are recorded for later units. A value that modules share has to reach a module while its `afterEvaluate` actions still run (#21), and a Gradle that words one of three refusals anew fails the tests here (#70).",
+            "why": "The setting is final after those actions, and the tests now hold the words of Gradle's refusals.",
+            "when": "#69 landing",
+            "ref": "../69-test-fixtures/consequences.md#4-sibling-units"
+          },
+          {
+            "what": "The runs do not show that the integration set of `build-publishing` takes longer, as the plan expected.",
+            "why": "Each time is a single run with most of the downloads in place; the time of a first run was not measured.",
+            "when": "#69 landing",
+            "system": "published-output-checks",
+            "ref": "../69-test-fixtures/final-implementation.md#verification"
+          }
+        ]
+      },
+      {
+        "unit": "self-publication",
+        "basis": "plan",
+        "summary": "Nothing is published and no version moves, and no library's build sees the change. What changes is who makes the framework's files: from the next release of the framework line on, the release before it does, and holds them to its checks; `build-logic` goes on making those of `markers-core`. This repository's build needs the release's publishing plugin too, and `./gradlew check` runs 206 tasks in place of 166. A change to the framework reaches six modules, in place of two, only with the release that holds it. #56 closes with it.",
+        "release": {
+          "bump": "none",
+          "nothingPublished": null,
+          "version": null,
+          "note": "neither version line moves: the published files change in a comment alone"
+        },
+        "source": "../79-self-publication/consequences.md §1 to §3, §5, §8",
+        "link": "../79-self-publication/consequences.md#2-blast-radius-in-this-repository"
       }
     ],
     "changes": [
@@ -6461,6 +6565,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "what": "The setting by which a library keeps the Kotlin its consumers need is built. The roadmap had it still to come.",
         "why": "The unit landed. The release that holds it, `1.1.0`, came out on 2026-12-29, so the moves no longer wait for it.",
         "ref": "../68-kotlin-consumer-floor/consequences.md#3-adoption"
+      },
+      {
+        "unit": "test-fixtures",
+        "when": "#69 landing",
+        "none": true,
+        "why": "No library takes the setting with this landing: KotlinBottools and WebTools each take it in work of their own, from `1.2.0` on, which came out on 2026-12-29. The consumers and the rules the roadmap's impact names stay as they were.",
+        "ref": "../69-test-fixtures/consequences.md#3-adoption"
       }
     ],
     "source": "consequences.md",
@@ -6613,7 +6724,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "68": "../68-kotlin-consumer-floor/dashboard.html",
     "69": "../69-test-fixtures/dashboard.html",
     "73": "../1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/dashboard.html",
-    "78": "../78-plugin-and-catalog-modules/dashboard.html"
+    "78": "../78-plugin-and-catalog-modules/dashboard.html",
+    "79": "../79-self-publication/dashboard.html"
   }
 }
 </script>
@@ -6982,7 +7094,11 @@ function stmtsHtml(r,col){ const x=col==="verdict"?r.verdict:r.asBuilt, all=stmt
   if(!all.some(stmtOk)) return "";
   const items=all.map((s,i)=>stmtOk(s)?`<li>${col==="built"&&STATES[s.state]?pill(STATES[s.state]):""}${col==="built"&&num?`<span class="n">${i+1}.</span>`:""}<span>${rich(s.text)}${stmtRef(s,r.id,col,i)}</span></li>`:"").join("");
   return col==="built"?`<ol class="stmts marked${num?" num":""}">${items}</ol>`:num?`<ol class="stmts">${items}</ol>`:`<ul class="stmts">${items}</ul>`; }
-const storedState=r=>{ const st=(r.asBuilt&&STATES[r.asBuilt.state])?r.asBuilt.state:"pending"; return ["dropped","deferred","complete","landed"].includes(st)?st:statementOutcome(r)||st; };
+/* The recorded state: the outcome the statements derive, else the stored one; dropped, deferred, complete and landed as stored. A row a later
+   stage reopened after its outcome (partially-built stored beside its statements, with its summary) is partially built until its outcome is
+   written again; a landed board, which has no row before its outcome, reads its statements. lib.js reopenedRow() and recordedState(). */
+const storedState=r=>{ const b=r.asBuilt||{}, st=STATES[b.state]?b.state:"pending", o=statementOutcome(r);
+  if(["dropped","deferred","complete","landed"].includes(st)||(o&&!LANDED&&st==="partially-built"&&typeof b.summary==="string"&&b.summary.trim())) return st; return o||st; };
 function stagedState(r){ if(LANDED||STOPPED) return null; const st=storedState(r); if(["dropped","deferred","complete","landed"].includes(st)) return null;
   if(TRACKING) return r.unit&&st==="pending"&&rowActive(r)?"in-progress":null;
   const sg=(Array.isArray(WIP.stages)?WIP.stages:[]).filter(x=>x&&Array.isArray(x.rows)&&x.rows.includes(r.id)); if(!sg.length) return null;
@@ -6997,7 +7113,7 @@ const verdictOf=r=>{ const v=r.verdict||{}; return stmtsOf(v).length||(typeof v.
    (pending, as planned or amended: left alone, perhaps pinned harder) is not built, so the tile and the chain leave it out of both
    figures and name it beside them. One that column 4 records built after all (deviated; a unit complete or landed) counts as built
    again; a dropped or deferred one keeps its own state. plan/scripts/lib.js leftForLater() is the same rule for the scripts. */
-const leftForLater=r=>verdictOf(r)==="leave"&&!["deviated","dropped","deferred","complete","landed"].includes(stateOf(r));
+const leftForLater=r=>verdictOf(r)==="leave"&&statementOutcome(r)!=="deviated"&&!["deviated","dropped","deferred","complete","landed"].includes(stateOf(r));
 const pill=(def,extra,word)=>`<span class="verdict-pill ${def.cls}${def.dash?" dashed":""}${def.hollow?" hollow":""}"><i aria-hidden="true">${def.g}</i>${esc(word||def.label)}${extra||""}</span>`;
 const badge=(st,extra)=>pill(STATES[st]||STATES.pending,extra);
 /* An option's effective verdict: a deferred option settled by an as-built change takes the settlement's colour. */

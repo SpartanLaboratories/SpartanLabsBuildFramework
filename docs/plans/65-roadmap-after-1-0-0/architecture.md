@@ -148,7 +148,7 @@ namespace, the framework's among them.
 | [#37][i37] | With isolated projects, the JVM library plugin fails in a root project that has a project below it | A limit of a published plugin | [#19][i19] ends it; until then the limit is stated, or the plugin fails early with a clear message |
 | [#38][i38] | The in-memory project helper is tested in `build-base`, because the harness's test JVMs bind logback | Tests | — |
 | [#39][i39] | Whether this build's publication convention gives a plain Kotlin/JVM module a publication | This build; a design question | A module of that kind, which this build does not have |
-| [#56][i56] | The publication convention gives a plugin module without Kotlin a javadoc jar from a task it never registers | This build; latent | A module of that kind, which this build does not have |
+| [#56][i56] | The publication convention gives a plugin module without Kotlin a javadoc jar from a task it never registers | This build; latent | A module of that kind, which this build does not have. **Closed** by [#79][i79] |
 | [#57][i57] | This build does not refuse a release of one module beside an upload of another | This build | — |
 | [#63][i63] | The umbrella-jar check passes a module name that matches no folder | A fix to a published check | — |
 | [#67][i67] | A plugin for a JVM application: the base plugin, Kotlin/JVM, the test sets and the Java floor, without explicit API mode or the API dump | A new published plugin | Nothing; it lands before MagicBot's first code |
@@ -549,6 +549,15 @@ in all, with each convention's helper classes counted in ([findings][f-own], sec
 | `buildframework.common-check`, 102 lines, with the module `markers-core-commoncheck` | `markers-core-commoncheck` | It is not taken over | — | — | — | Goes with unit 13: the JavaScript target of `markers-core` compiles the shared sources itself |
 | `buildframework.nested-build-tests`, 125 lines | Each module with a set that starts nested builds | No: no release holds it | A published harness, which section 10.3 leaves to a rule | — | — | Stays. It registers no task and applies no plugin: it gives the three nested-build sets, whichever plugin registers them, the one lock on the shared TestKit home, two system properties and a time limit (`buildframework.nested-build-tests.gradle.kts:6-9`) |
 
+> **Corrected 2026-12-29 (#79 as built):** `buildframework.kotlin-jvm` is gone, `buildframework.plugin-module` holds the
+> two statements of its row, and `buildframework.publication` holds the multiplatform kind, Maven Central, signing, the
+> POM and the guard. The `test` repository and its signing rule are a convention of their own,
+> `buildframework.test-repository`, and a module on the release names its test sets with `declareTestSets`. The
+> published files differ from the convention's in one way, a comment in the style sheet that the API references carry.
+> See
+> [`../79-self-publication/plan.md`](../79-self-publication/plan.md#93-the-published-files-and-the-api-reference-compared),
+> section 9.3.
+
 **The rest of the build.**
 
 | Part | Where | Verdict |
@@ -607,6 +616,10 @@ bring new findings, an API dump to write again or a detekt configuration to vali
 > or from `1.0.0a` to `1.0.1`: those are made by hand
 > ([section 5.1](../23-self-hosting/plan.md#51-what-names-the-release) there).
 
+> **Corrected 2026-12-29 (#79 as built):** a later move of the version is a change of its own, or, where a change needs
+> what the release holds, a commit of its own ahead of the rest of that change
+> ([`../79-self-publication/plan.md`](../79-self-publication/plan.md#51-what-names-the-release), section 5.1).
+
 **The first release that can take each step.**
 
 | Step | The first release that can take it |
@@ -637,6 +650,9 @@ release of the framework line is therefore refused by the convention's guard alo
 build's tasks as the plugin's does. 5b shows by test that a release of either line beside a mere upload of the other
 is refused. From 13a the released plugin's guard covers every module, and unit 3's goes with the convention.
 
+> **Corrected 2026-12-29 (#79 as built):** the test is `RepositoryReleaseIntegrationTest`, in the integration set of
+> `test-harness`: three dry runs on a copy of this repository's build files.
+
 **When the release that builds this repository is at fault.** Maven Central changes and withdraws no published
 version, and publishes nothing of an upload whose validation fails
 (`14-first-release/research/central-upload-and-its-outcomes.md`, section 2), so every way back ends in a new
@@ -651,6 +667,10 @@ version, and none needs a release that cannot be made ([index][f-index], summary
 | A tool the release carries is at fault | The root script names a newer version of the tool, which the whole build then takes, as a library's can (`README.md:143-145`) |
 | Maven Central refuses an upload | Nothing was published, and the version is free. The module's script sets what is missing, or one of the ways above applies |
 | The fault is in files already published | They cannot be changed. The fix is a new version, by one of the ways above |
+
+> **Corrected 2026-12-29 (#79 as built):** 5b's change has several parts, and the one to revert is `four-modules`, which
+> holds the scripts and the convention's two kinds. What goes back with it, and what stays, is in
+> [`../79-self-publication/plan.md`](../79-self-publication/plan.md#510-when-a-release-is-at-fault), section 5.10.
 
 **How each step is shown done.** R-12's rule for a build file moved onto shared build logic governs 5b and 13a as it
 governs a library's move (section 7): the files each module publishes, and the API reference over the modules, are
@@ -1009,7 +1029,7 @@ landed unit is built and closed.
 | 4 | `release-process` | `SpartanLaboratories/.github` | [.github#36][gh36], amended | The release process recognises every module the publishing plugin publishes: a library's module, a Gradle plugin module with its plugin markers, and a version catalog | — | — |
 | 5 | `first-fixes` | This repository | [#63][i63], [#73][i73], [#37][i37] | The umbrella check reports a module folder that does not exist; the Java floor's check holds a versioned class to the floor where a runtime of the floor's release loads it; the JVM library plugin's limit under isolated projects is stated, or fails early. Released as the first fix release | — | 3 |
 | 5a | `plugin-and-catalog-modules` | This repository | [#78][i78] | The publishing plugin publishes a Gradle plugin module that has Kotlin, and a version catalog: the POMs of the plugin markers filled, each check and the API reference applied by kind, and a rule of the release-metadata check for a catalog. No plugin id and no task name is added, and one setting is, which turns that rule off | — | 3 |
-| 5b | `self-publication` | This repository | New | `build-base`, `build-jvm-library`, `build-publishing` and `build-catalog` built, checked and published by the latest release, with any plugin module that has landed by then; `buildframework.plugin-module` shrinks to two lines, and the two kinds leave `buildframework.publication`. It moves no version | 2 (L); 4 (L); 5a (P `io.github.spartanlaboratories:build-publishing`) | — |
+| 5b | `self-publication` | This repository | [#79][i79], landed | `build-base`, `build-jvm-library`, `build-publishing` and `build-catalog` built, checked and published by the latest release, with any plugin module that has landed by then; `buildframework.plugin-module` shrinks to two lines, and the two kinds leave `buildframework.publication`. It moves no version | 2 (L); 4 (L); 5a (P `io.github.spartanlaboratories:build-publishing`) | — |
 | | **Stage 2: the first library** | | | | | |
 | 6 | `move-kotlinbottools` | KotlinBottools | [KotlinBottools#89][kb89] | Its six modules on the JVM library and publishing plugins; `markers-core` for its marker; a smaller build of its own for what section 7.2 lists | 4 (L) | 2, 5 |
 | | **Stage 3: the consumer contract** | | | | | |
@@ -1090,7 +1110,7 @@ plugin is released before MagicBot's first code (section 6).
 | [#16][i16] | The design of unit 19 | Closed when that design confirms that the settings plugin gives a library every plugin from one line; built otherwise |
 | `published-test-harness` | Units 6 and 9, which show how many tests that start nested builds stay with a library | A new unit if KotlinBottools and WebTools both keep such tests: the framework publishes its harness, Experimental at first, as a Kotlin/JVM library that the released plugins build and publish. Otherwise each library keeps its copy |
 | [#39][i39] | Nothing | Closed, with the reason. `build-logic`'s publication convention gives a module that is neither a Gradle plugin module, a version catalog nor a multiplatform library no publication at all (`build-logic/src/main/kotlin/buildframework.publication.gradle.kts:51-69`). A plain Kotlin/JVM module that this repository comes to publish, a published harness among them, takes the released publishing plugin, which has published that kind with its API reference as the javadoc jar since `1.0.0` (`README.md:370-371`, `:410-426`) |
-| [#56][i56] | `self-publication` (5b) | Closed by it: the branch for a Gradle plugin module leaves the convention, and the publishing plugin refuses such a module without Kotlin with an error that says why (`plugin-and-catalog-modules`, 5a) |
+| [#56][i56] | `self-publication` (5b) | Closed by it: the branch for a Gradle plugin module leaves the convention, and the publishing plugin refuses such a module without Kotlin with an error that says why (`plugin-and-catalog-modules`, 5a). **Closed** by [#79][i79] |
 | `test-modules-conventions` | Unit 2, which shows what `test-harness` and `acceptance-tests` meet as they are | A new unit beside the stages for each convention of the JVM library plugin that unit 2 switches off in the two modules: explicit API mode and the API dump of `test-harness`, detekt in both. Where unit 2 meets them all, there is none. `acceptance-tests` takes what [#71][i71] decides for a module that holds only tests with the release that holds it |
 | `platform-modules` | A second library with a platform (BOM) module | A new unit: the publishing plugin learns one kind more, with a coverage check. It is a smaller step once 5a or unit 12 has given the plugin its notion of a kind. Until then `graphics-bom` stays SpartanGraphics' own |
 | A plugin of the framework for Gradle plugin modules, with an id and a catalog alias | A second repository that publishes a Gradle plugin | A new unit: `java-gradle-plugin` and the two lines `buildframework.plugin-module` keeps, behind a plugin id. Until then they stay this repository's own (section 7.1) |
@@ -1252,6 +1272,7 @@ changed default is a major release, and that design states its own route.
 [i73]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/73
 [i74]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/74
 [i78]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/78
+[i79]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/79
 [gh36]: https://github.com/SpartanLaboratories/.github/issues/36
 [gh37]: https://github.com/SpartanLaboratories/.github/issues/37
 [kb6]: https://github.com/SpartanLaboratories/KotlinBottools/issues/6

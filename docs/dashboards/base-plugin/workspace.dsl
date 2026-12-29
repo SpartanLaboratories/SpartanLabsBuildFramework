@@ -1,5 +1,5 @@
 // base-plugin — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-69-test-fixtures 9deefea (2026-12-29). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-79-self-publication 27f9e06 (2026-12-29). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -27,7 +27,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             }
             jvm = container "JVM library plugin" "Brings the Kotlin JVM target and compiles the library by the settings." "Gradle plugin"
             pub = container "Publishing plugin" "Adds its blocks to spartanBuild and publishes the library." "Gradle plugin"
-            rb = container "Repository build" "Builds, tests and publishes this module." "Included build"
+            rb = container "Repository build" "Builds, checks and publishes this module with the framework's latest release, and adds what no release gives it." "Included build"
             cat = container "Version catalog" "Holds the versions this module's constants are generated from." "Gradle version catalog"
             th = container "Test harness" "Runs this module's nested-build tests." "Kotlin/JVM test module"
         }
@@ -41,7 +41,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.pub -> repo.base.framework "Compares its version with"
         repo.jvm -> repo.base.kotlinFloor "Reads the floor with"
         repo.pub -> repo.base.kotlinFloor "Reads the floor its checks hold a module to with"
-        repo.rb -> repo.base "Configures"
+        repo.rb -> repo.base "Configures, and applies the latest release of"
         repo.base.plugin -> repo.base.ext "Creates, with its defaults"
         repo.base.plugin -> repo.base.detekt "Applies, once a Kotlin plugin is there"
         repo.base.plugin -> repo.base.compilations "Joins the analyses to check with"

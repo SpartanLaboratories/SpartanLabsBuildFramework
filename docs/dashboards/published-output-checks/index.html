@@ -789,7 +789,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       {"id": "platform", "label": "platform", "value": "**Gradle tasks · Java 17**"},
       {"id": "module", "label": "module", "value": "**build-publishing**"},
       {"id": "registered-by", "label": "registered by", "value": "**the publishing plugin**"},
-      {"id": "release", "label": "release", "value": "**1.1.0 · 2026-12-29**"},
+      {"id": "release", "label": "release", "value": "**1.2.0 · 2026-12-29**"},
       {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
@@ -2136,7 +2136,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "items": [
             {
               "id": "version-1-0-0-framework",
-              "text": "Version `1.2.0`, the framework's line, with the publishing plugin's module. The last release is `1.1.0`, of 2026-12-29; it has no test-fixtures check."
+              "text": "Version `1.2.0`, the framework's line, with the publishing plugin's module. The last release is `1.2.0`, of 2026-12-29."
             },
             {"id": "checked-on-check-settings-types", "text": "Checked on `check`: the settings types, in the module's API dump `api/build-publishing.api`."},
             {
@@ -2184,7 +2184,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             {"id": "in-library-they-add-no", "text": "In a library they add no dependency: they only read what it publishes."},
             {
               "id": "consumed-by-libraries-this-organization",
-              "text": "Consumed by libraries of this organization only; they can resolve its module from Maven Central."
+              "text": "Consumed by libraries of this organization, and by this repository's own build, where the checks of the latest release, `1.2.0`, hold the four modules of the framework's line; both resolve its module from Maven Central."
             }
           ]
         }
@@ -2257,7 +2257,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
               "chain": {
-                "landed": 9,
+                "landed": 10,
                 "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
@@ -2268,10 +2268,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "Java-floor check: versioned classes", "state": "done"},
                   {"name": "The JVM library plugin under isolated projects", "state": "todo"},
                   {"name": "Plugin modules and catalogs in the publishing plugin", "state": "done"},
-                  {"name": "The framework's modules on a release", "state": "todo"},
+                  {"name": "The framework's modules on a release", "state": "current"},
                   {"name": "KotlinBottools onto the framework", "state": "done"},
                   {"name": "The Kotlin a library promises its consumers", "state": "done"},
-                  {"name": "Test fixtures of a published module", "state": "current"},
+                  {"name": "Test fixtures of a published module", "state": "done"},
                   {"name": "WebTools: the JVM modules", "state": "todo"},
                   {"name": "MyGameTools onto the framework", "state": "todo"},
                   {"name": "The Gradle the framework is tested on", "state": "todo"},
@@ -2331,6 +2331,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
+                      "id": "spartanlabsbuildframework-79",
+                      "issue": 79,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The framework's own modules built and published by its latest release",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
                       "id": "spartanlabsbuildframework-68",
                       "issue": 68,
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
@@ -2344,7 +2352,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "Test fixtures of a published module",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "spartanlabsbuildframework-71",
@@ -2359,7 +2367,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                 {
                   "id": "33-more-its-issues-touch",
                   "kind": "text",
-                  "text": "32 more of its issues touch other systems, or are other repositories'.",
+                  "text": "31 more of its issues touch other systems, or are other repositories'.",
                   "role": "more"
                 }
               ]
@@ -2483,6 +2491,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "text": "[#69](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/69) [Test fixtures of a published module](board:69) — the issue board that added the test-fixtures check, `verifyTestFixturesPublication`, and made three of the checks read fixtures published on purpose; [as built](file:docs/plans/69-test-fixtures/final-implementation.md), [its consequences and known gaps](file:docs/plans/69-test-fixtures/consequences.md)"
             },
             {
+              "id": "79-framework-s-own-modules",
+              "text": "[#79](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/79) [The framework's own modules built and published by its latest release](board:79) — the issue board that put the framework's own published modules under these checks, those of its latest release; [as built](file:docs/plans/79-self-publication/final-implementation.md), [its consequences and known gaps](file:docs/plans/79-self-publication/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -2505,7 +2517,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "68": "at:docs/plans/68-kotlin-consumer-floor",
       "69": "at:docs/plans/69-test-fixtures",
       "73": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes",
-      "78": "at:docs/plans/78-plugin-and-catalog-modules"
+      "78": "at:docs/plans/78-plugin-and-catalog-modules",
+      "79": "at:docs/plans/79-self-publication"
     }
   }
 }
@@ -2517,13 +2530,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "published-output-checks",
   "version": "1.2.0",
-  "asIs": {"ref": "feat/issue-69-test-fixtures", "sha": "9deefea", "date": "2026-12-29T01:46:25Z"},
-  "lastAmended": {"issue": 69, "title": "Test fixtures of a published module", "sha": "9deefea"},
-  "written": {"sha": "9deefea"},
-  "surface": {"computed": {"sha": "9deefea", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/", "modules": [{"module": "build-publishing", "explicitApi": true, "version": null, "dump": {"path": "build-publishing/api/build-publishing.api", "lines": 74, "classes": 12, "members": 38}}], "types": [{"name": "ChecksSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 33, "ref": "build-publishing/com.spartanlabs.build.publishing/-checks-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 6, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "loggingBackend", "how": "abstract", "kind": "val", "protected": false, "line": 36}, {"name": "releaseMetadata", "how": "abstract", "kind": "val", "protected": false, "line": 49}, {"name": "umbrellaJars", "how": "abstract", "kind": "val", "protected": false, "line": 62}]}, {"name": "LoggingBackendSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 88, "ref": "build-publishing/com.spartanlabs.build.publishing/-logging-backend-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getLoggingBackend", "system": "published-output-checks"}], "hooks": [{"name": "enabled", "how": "abstract", "kind": "val", "protected": false, "line": 93}, {"name": "additionalBarredModules", "how": "abstract", "kind": "val", "protected": false, "line": 99}]}, {"name": "ReleaseMetadataSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 118, "ref": "build-publishing/com.spartanlabs.build.publishing/-release-metadata-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getReleaseMetadata", "system": "published-output-checks"}], "hooks": [{"name": "strictPins", "how": "abstract", "kind": "val", "protected": false, "line": 125}, {"name": "failOnCatalogSnapshots", "how": "abstract", "kind": "val", "protected": false, "line": 133}]}, {"name": "UmbrellaJarsSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 149, "ref": "build-publishing/com.spartanlabs.build.publishing/-umbrella-jars-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getUmbrellaJars", "system": "published-output-checks"}], "hooks": [{"name": "modules", "how": "abstract", "kind": "val", "protected": false, "line": 155}]}], "functions": [], "taken": []},
-  "consumers": {"computed": {"sha": "9deefea", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-29T03:23:13Z", "inside": [{"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Registers, with the settings of its blocks checks and testFixtures"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Tests in a library's build"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build and the nested-build test sets of"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Holds as the block checks"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Builds and tests"}], "artifact": {"module": "build-publishing", "coordinates": "io.github.spartanlaboratories:build-publishing", "version": "1.2.0", "unreleased": false, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "8116494", "found": []}, {"repo": "KotlinBottools", "sha": "f60d01d", "found": []}, {"repo": "SpartanGraphics", "sha": "e8b11c3", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "45bca42", "found": []}, {"repo": "MagicBot", "sha": "9cdcc59", "found": []}, {"repo": "OrganizationPage", "sha": "c0cc5dc", "found": []}, {"repo": ".dashboards", "sha": "8e89d93", "found": []}, {"repo": "MyGameTools", "sha": "85cdfcb", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}, {"repo": "MyGameClient", "sha": "02974ac", "found": []}, {"repo": "RivenFell", "sha": "b414068", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Sets"}], "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}},
-  "figures": {"computed": {"sha": "9deefea", "from": "git"}, "source": {"files": 27, "lines": 3593}, "types": {"public": 4, "internal": 39}, "seams": 4, "dump": {"lines": 74, "classes": 12, "members": 38}, "tests": {"classes": 40, "tests": 299}},
-  "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 12, "lines": 1601}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 24, "tests": 124}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 12, "lines": 1601}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 24, "tests": 124}}, {"sha": "99fd868", "date": "2026-12-26T18:53:55Z", "source": {"files": 12, "lines": 1622}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 25, "tests": 130}}, {"sha": "186bcab", "date": "2026-12-27T00:07:34Z", "source": {"files": 12, "lines": 1651}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 25, "tests": 133}}, {"sha": "c73a36b", "date": "2026-12-27T20:32:55Z", "source": {"files": 15, "lines": 2008}, "types": {"public": 4, "internal": 21}, "seams": 4, "dump": {"lines": 63, "classes": 10, "members": 33}, "tests": {"classes": 28, "tests": 169}}, {"sha": "5270ce3", "date": "2026-12-28T04:39:05Z", "source": {"files": 23, "lines": 2980}, "types": {"public": 4, "internal": 34}, "seams": 4, "dump": {"lines": 63, "classes": 10, "members": 33}, "tests": {"classes": 35, "tests": 241}}, {"sha": "9deefea", "date": "2026-12-29T01:46:25Z", "source": {"files": 27, "lines": 3593}, "types": {"public": 4, "internal": 39}, "seams": 4, "dump": {"lines": 74, "classes": 12, "members": 38}, "tests": {"classes": 40, "tests": 299}}]
+  "asIs": {"ref": "feat/issue-79-self-publication", "sha": "27f9e06", "date": "2026-12-29T12:35:46Z"},
+  "lastAmended": {"issue": 79, "title": "The framework's own modules built and published by its latest release", "sha": "27f9e06"},
+  "written": {"sha": "27f9e06"},
+  "surface": {"computed": {"sha": "27f9e06", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/", "modules": [{"module": "build-publishing", "explicitApi": false, "version": null, "dump": {"path": "build-publishing/api/build-publishing.api", "lines": 74, "classes": 12, "members": 38}}], "types": [{"name": "ChecksSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 33, "ref": "build-publishing/com.spartanlabs.build.publishing/-checks-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 6, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "loggingBackend", "how": "abstract", "kind": "val", "protected": false, "line": 36}, {"name": "releaseMetadata", "how": "abstract", "kind": "val", "protected": false, "line": 49}, {"name": "umbrellaJars", "how": "abstract", "kind": "val", "protected": false, "line": 62}]}, {"name": "LoggingBackendSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 88, "ref": "build-publishing/com.spartanlabs.build.publishing/-logging-backend-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getLoggingBackend", "system": "published-output-checks"}], "hooks": [{"name": "enabled", "how": "abstract", "kind": "val", "protected": false, "line": 93}, {"name": "additionalBarredModules", "how": "abstract", "kind": "val", "protected": false, "line": 99}]}, {"name": "ReleaseMetadataSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 118, "ref": "build-publishing/com.spartanlabs.build.publishing/-release-metadata-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getReleaseMetadata", "system": "published-output-checks"}], "hooks": [{"name": "strictPins", "how": "abstract", "kind": "val", "protected": false, "line": 125}, {"name": "failOnCatalogSnapshots", "how": "abstract", "kind": "val", "protected": false, "line": 133}]}, {"name": "UmbrellaJarsSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 149, "ref": "build-publishing/com.spartanlabs.build.publishing/-umbrella-jars-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getUmbrellaJars", "system": "published-output-checks"}], "hooks": [{"name": "modules", "how": "abstract", "kind": "val", "protected": false, "line": 155}]}], "functions": [], "taken": []},
+  "consumers": {"computed": {"sha": "27f9e06", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-29T14:12:36Z", "inside": [{"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Registers, with the settings of its blocks checks and testFixtures"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Tests in a library's build"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build and the nested-build test sets of"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Holds as the block checks"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Builds and tests, and runs the latest release of"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "8116494", "found": []}, {"repo": "KotlinBottools", "sha": "5ba6990", "found": []}, {"repo": "SpartanGraphics", "sha": "e8b11c3", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "45bca42", "found": []}, {"repo": "MagicBot", "sha": "9cdcc59", "found": []}, {"repo": "OrganizationPage", "sha": "a475c3a", "found": []}, {"repo": ".dashboards", "sha": "ea616cf", "found": []}, {"repo": "MyGameTools", "sha": "85cdfcb", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}, {"repo": "MyGameClient", "sha": "02974ac", "found": []}, {"repo": "RivenFell", "sha": "b414068", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Sets"}], "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}},
+  "figures": {"computed": {"sha": "27f9e06", "from": "git"}, "source": {"files": 27, "lines": 3603}, "types": {"public": 4, "internal": 39}, "seams": 4, "dump": {"lines": 74, "classes": 12, "members": 38}, "tests": {"classes": 40, "tests": 299}},
+  "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 12, "lines": 1601}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 24, "tests": 124}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 12, "lines": 1601}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 24, "tests": 124}}, {"sha": "99fd868", "date": "2026-12-26T18:53:55Z", "source": {"files": 12, "lines": 1622}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 25, "tests": 130}}, {"sha": "186bcab", "date": "2026-12-27T00:07:34Z", "source": {"files": 12, "lines": 1651}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 25, "tests": 133}}, {"sha": "c73a36b", "date": "2026-12-27T20:32:55Z", "source": {"files": 15, "lines": 2008}, "types": {"public": 4, "internal": 21}, "seams": 4, "dump": {"lines": 63, "classes": 10, "members": 33}, "tests": {"classes": 28, "tests": 169}}, {"sha": "5270ce3", "date": "2026-12-28T04:39:05Z", "source": {"files": 23, "lines": 2980}, "types": {"public": 4, "internal": 34}, "seams": 4, "dump": {"lines": 63, "classes": 10, "members": 33}, "tests": {"classes": 35, "tests": 241}}, {"sha": "9deefea", "date": "2026-12-29T01:46:25Z", "source": {"files": 27, "lines": 3593}, "types": {"public": 4, "internal": 39}, "seams": 4, "dump": {"lines": 74, "classes": 12, "members": 38}, "tests": {"classes": 40, "tests": 299}}, {"sha": "27f9e06", "date": "2026-12-29T12:35:46Z", "source": {"files": 27, "lines": 3603}, "types": {"public": 4, "internal": 39}, "seams": 4, "dump": {"lines": 74, "classes": 12, "members": 38}, "tests": {"classes": 40, "tests": 299}}]
 }
 </script>
 
@@ -2531,7 +2544,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // published-output-checks — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-69-test-fixtures 9deefea (2026-12-29). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-79-self-publication 27f9e06 (2026-12-29). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -2567,13 +2580,13 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             }
             pub = container "Publishing plugin" "Adds the blocks checks and testFixtures to spartanBuild and registers these checks." "Gradle plugin"
             base = container "Base plugin" "Holds the Java floor and the Kotlin floor two of the checks read." "Gradle plugin"
-            rb = container "Repository build" "Builds, tests and publishes the module these are in." "Included build"
+            rb = container "Repository build" "Builds and tests the module these are in, and puts the framework's published modules under its latest release's checks." "Included build"
             th = container "Test harness" "Runs these checks in nested builds, in their tests." "Kotlin/JVM test module"
         }
         user -> repo.chk.settings "Sets"
         repo.pub -> repo.chk.register "Registers, with the settings of its blocks checks and testFixtures"
         repo.pub -> repo.chk.settings "Holds as the block checks"
-        repo.rb -> repo.chk "Builds and tests"
+        repo.rb -> repo.chk "Builds and tests, and runs the latest release of"
         repo.chk.register -> repo.chk.settings "Reads what is on from"
         repo.chk.register -> repo.chk.outputs "Gives the tasks their inputs from"
         repo.chk.register -> repo.chk.floorTask "Registers"

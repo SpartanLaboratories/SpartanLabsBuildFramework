@@ -1,5 +1,5 @@
 // test-harness — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework fix/issue-57-own-release-guard 49884e5 (2026-12-26). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-79-self-publication 27f9e06 (2026-12-29). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -24,7 +24,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 script = component "Resolution report script" "The Gradle script a sample applies to write down what it resolved." "Gradle Kotlin DSL resource" "Internal"
                 repofiles = component "Repository files" "The repository's root directory and a version of its catalog, for a test that compares with them." "functions and constant" "Public"
             }
-            rb = container "Repository build" "Gives nested-build tasks their lock, directories and timeout, and names the release that builds the module." "Included build"
+            rb = container "Repository build" "Gives nested-build tasks their lock, directories and timeout, names the test sets, and names the release that builds the module." "Included build"
             cat = container "Version catalog" "Its tests read the repository's files." "Gradle version catalog"
             plugins = container "Plugin modules" "The base plugin, the JVM library plugin, the publishing plugin and the published-output checks." "Gradle plugins"
             mk = container "Markers" "Its consumer proof is a nested build." "Kotlin Multiplatform library"

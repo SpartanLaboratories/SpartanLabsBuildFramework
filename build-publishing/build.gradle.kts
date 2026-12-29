@@ -1,7 +1,9 @@
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.buildlogic.GenerateBuildVersions
+import com.spartanlabs.buildlogic.RepositoryBuild
 import com.spartanlabs.buildlogic.TestSet
+import com.spartanlabs.buildlogic.declareTestSets
 import com.spartanlabs.buildlogic.marker
 //endregion
 
@@ -9,26 +11,36 @@ import com.spartanlabs.buildlogic.marker
 // API reference, on the base plugin.
 
 plugins {
+    `java-gradle-plugin`
+    alias(spartan.plugins.build.jvm.library)
+    alias(spartan.plugins.build.publishing)
     id("buildframework.plugin-module")
-    id("buildframework.test-sets")
     id("buildframework.nested-build-tests")
-    id("buildframework.publication")
+    id("buildframework.test-repository")
 }
 
-//region the plugin and its publication
+spartanBuild {
+    javaFloor = RepositoryBuild.PLUGIN_MODULE_JAVA_FLOOR
+    kotlinFloor = RepositoryBuild.PLUGIN_MODULE_KOTLIN_FLOOR
+    experimentalMarker = RepositoryBuild.EXPERIMENTAL_MARKER
+    repository {
+        url = RepositoryBuild.REPOSITORY_URL
+        sourceRef = RepositoryBuild.SOURCE_BRANCH
+    }
+    pom {
+        description = "The publishing plugin of the Spartan Laboratories build framework: the signed publication of " +
+            "a Kotlin/JVM library, a Gradle plugin or a version catalog to Maven Central, with its POM, its sources " +
+            "and its API reference."
+        inceptionYear = RepositoryBuild.INCEPTION_YEAR
+    }
+    apiDocs { footer = RepositoryBuild.DOKKA_FOOTER }
+}
+
+//region the plugin
 gradlePlugin {
     plugins.register("buildPublishing") {
         id = "io.github.spartanlaboratories.build.publishing"
         implementationClass = "com.spartanlabs.build.publishing.BuildPublishingPlugin"
-    }
-}
-
-mavenPublishing {
-    pom {
-        name = "build-publishing"
-        description = "The publishing plugin of the Spartan Laboratories build framework: the signed publication of " +
-            "a Kotlin/JVM library, a Gradle plugin or a version catalog to Maven Central, with its POM, its sources " +
-            "and its API reference."
     }
 }
 //endregion
@@ -62,7 +74,7 @@ kotlin {
 //endregion
 
 //region tests
-testSets { declare(TestSet.GATING, TestSet.COMPONENT, TestSet.DETERMINISTIC, TestSet.INTEGRATION) }
+declareTestSets(TestSet.GATING, TestSet.COMPONENT, TestSet.DETERMINISTIC, TestSet.INTEGRATION)
 
 // The two plugins that make a module a Kotlin/JVM library, for the tests. The module does not bring them: a library
 // applies one of them itself. The component tests apply them in memory. The sample builds of the integration tests take
@@ -82,6 +94,10 @@ dependencies {
     // Dokka's plugin calls Gradle's Kotlin DSL. Every build has it on its class path; a component test's JVM does not.
     testRuntimeOnly(gradleKotlinDsl())
 }
+
+// The release adds logback at run time. The harness brings Gradle's own slf4j provider, the one these tests log
+// through, and beside logback slf4j would find two.
+configurations.testRuntimeClasspath { exclude(group = "ch.qos.logback") }
 //endregion
 
 //region the test JVM's environment

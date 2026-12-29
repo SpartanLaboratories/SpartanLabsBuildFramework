@@ -1,5 +1,5 @@
 // published-output-checks — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-69-test-fixtures 9deefea (2026-12-29). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-79-self-publication 27f9e06 (2026-12-29). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -35,13 +35,13 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             }
             pub = container "Publishing plugin" "Adds the blocks checks and testFixtures to spartanBuild and registers these checks." "Gradle plugin"
             base = container "Base plugin" "Holds the Java floor and the Kotlin floor two of the checks read." "Gradle plugin"
-            rb = container "Repository build" "Builds, tests and publishes the module these are in." "Included build"
+            rb = container "Repository build" "Builds and tests the module these are in, and puts the framework's published modules under its latest release's checks." "Included build"
             th = container "Test harness" "Runs these checks in nested builds, in their tests." "Kotlin/JVM test module"
         }
         user -> repo.chk.settings "Sets"
         repo.pub -> repo.chk.register "Registers, with the settings of its blocks checks and testFixtures"
         repo.pub -> repo.chk.settings "Holds as the block checks"
-        repo.rb -> repo.chk "Builds and tests"
+        repo.rb -> repo.chk "Builds and tests, and runs the latest release of"
         repo.chk.register -> repo.chk.settings "Reads what is on from"
         repo.chk.register -> repo.chk.outputs "Gives the tasks their inputs from"
         repo.chk.register -> repo.chk.floorTask "Registers"

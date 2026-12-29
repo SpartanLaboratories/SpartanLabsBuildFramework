@@ -126,6 +126,8 @@ one:
   checks.
 - **[#14][i14] `first-release`:** the names this unit adds freeze there, and the block `checks` is looked at once more
   before they do (section 7). The framework's own release runs none of the checks.
+  > **Corrected 2026-12-29 (#79 as built):** the latest release checks and publishes the framework line's four
+  > modules, so the framework's own releases of that line run the checks.
 - **[#15][i15] `multiplatform-library-plugin`:** a second kind of the module-kind seam, in `build-publishing`, that calls the
   same registration from its own `withPlugin(…)`. Nothing in the registration names a Kotlin/JVM type. The umbrella
   checks read each folded module's `src/main/kotlin`, the Kotlin/JVM layout, in the registration and in
@@ -222,6 +224,9 @@ What the build leaves open. What the design leaves out on purpose is in the plan
   ([`plan.md`](plan.md#94-integration-set-integrationbuildpublishing-nested-builds) section 9.4).
   > **Corrected 2026-12-23 (#14 as built):** the framework's own release runs none of the checks (section 4), so the
   > first upload with the check before it is that of the first library that moves onto the framework.
+  >
+  > **Corrected 2026-12-29 (#79 as built):** the latest release checks and publishes the framework line's four
+  > modules, so the framework's own releases of that line run the checks.
 - **A wrong module name that names a folder with no Kotlin source passes the umbrella checks.** Since the fix of
   [#63][i63], a name in `checks.umbrellaJars.modules` that is no folder under the settings directory fails both checks,
   but a folder with no Kotlin source asks nothing of either jar. So, beside a listed module that has sources, a wrong

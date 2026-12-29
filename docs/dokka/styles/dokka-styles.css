@@ -1,7 +1,8 @@
 /*
  * Spartan Laboratories theme for the SpartanLabsBuildFramework Dokka API reference.
  *
- * Loaded by the root build.gradle.kts and by buildframework.publication via
+ * Loaded by the root build.gradle.kts, by the framework's publishing plugin in the modules the latest
+ * release builds, and by buildframework.publication in markers-core, each via
  * `pluginsConfiguration.html.customStyleSheets`, which Dokka links AFTER its own style.css /
  * main.css / ui-kit.min.css - so a same-specificity rule here wins. Almost everything in Dokka 2.x
  * is driven by CSS custom properties, so the theme is mostly token overrides; the handful of element

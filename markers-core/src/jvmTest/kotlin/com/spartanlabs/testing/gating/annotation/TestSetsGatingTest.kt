@@ -28,6 +28,7 @@ class TestSetsGatingTest {
         val declarations = module.resolve("build.gradle.kts").readText()
             .substringAfter("testSets {")
             .substringBefore("}")
+        // Each set by its constant, TestSet.<NAME>; the group is the name, in capitals and, as in E2E, digits.
         //language=RegExp
         val declared = Regex("""TestSet\.([A-Z0-9]+)""").findAll(declarations)
             .map { it.groupValues[1].lowercase() }

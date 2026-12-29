@@ -8,6 +8,13 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 
 ## [Unreleased]
 
+### Changed
+
+- The framework's latest release now builds, checks and publishes the framework's own modules `build-base`,
+  `build-jvm-library`, `build-publishing` and `build-catalog`, as it already builds `test-harness` and
+  `acceptance-tests`. `build-logic` keeps `markers-core` and what no release gives a Gradle plugin module. The published
+  files stay the same but for a comment in the style sheet of their API references (#79, #56).
+
 ## [1.2.0] - 2026-12-29
 
 ### Added

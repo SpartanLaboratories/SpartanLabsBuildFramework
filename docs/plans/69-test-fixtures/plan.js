@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Test fixtures of a published module",
   "issueTitle": "Test fixtures of a published module",
   "function": "Test fixtures are helpers for tests: a module's own tests use them and, where a library publishes them, its consumers' tests can too. The framework says nothing about them, so each library has a way of its own. KotlinBottools keeps them out of its publication, with a check, and WebTools' `webtools-http` builds and publishes them as a variant by hand. This work adds one setting for both, `publication` in a `testFixtures` block: a module's fixtures are kept out of the publication, or they are published as a variant on purpose. A published-output check holds either choice, and three of the checks there are today read fixtures that are published on purpose. Unset, they are published as Gradle publishes them today. It is a unit of the roadmap after 1.0.0 (#65). It follows the move of KotlinBottools onto the framework, for what that move showed, and WebTools' multiplatform move needs its published half.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-28T06:52:18Z",
   "parent": null,
   "fixOf": null,
@@ -20,7 +20,831 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "52c27b7578a42215368c74d25e75f6a48434932c",
     "date": "2026-12-28"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "d630027f2321777993868cf422b4df7992ac7037",
+    "merge": "d630027f2321777993868cf422b4df7992ac7037",
+    "pr": 99,
+    "date": "2026-12-29",
+    "at": "2026-12-29T03:47:33Z",
+    "footprint": {
+      "computed": {
+        "base": "52c27b7",
+        "merge": "d630027",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 105,
+        "add": 35469,
+        "del": 3518,
+        "byKind": {
+          "code": {
+            "files": 18,
+            "add": 929,
+            "del": 75
+          },
+          "tests": {
+            "files": 31,
+            "add": 2814,
+            "del": 114
+          },
+          "dump": {
+            "files": 1,
+            "add": 11,
+            "del": 0
+          },
+          "build": {
+            "files": 2,
+            "add": 3,
+            "del": 2
+          },
+          "documents": {
+            "files": 8,
+            "add": 5608,
+            "del": 24
+          },
+          "boards": {
+            "files": 45,
+            "add": 26104,
+            "del": 3303
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 50,
+          "add": 31583,
+          "del": 3303,
+          "kinds": {
+            "documents": 5479,
+            "boards": 29407
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 17,
+              "add": 30011,
+              "del": 2623,
+              "kinds": {
+                "documents": 5479,
+                "boards": 27155
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/69-test-fixtures/",
+                  "files": 7,
+                  "add": 21868,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 5457,
+                    "boards": 16411
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/69-test-fixtures/superseded/",
+                      "files": 1,
+                      "add": 2421,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 2421
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "docs/plans/68-kotlin-consumer-floor/",
+                  "files": 3,
+                  "add": 5016,
+                  "del": 1458,
+                  "kinds": {
+                    "boards": 6474
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/plans/65-roadmap-after-1-0-0/",
+                  "files": 3,
+                  "add": 2358,
+                  "del": 994,
+                  "kinds": {
+                    "boards": 3352
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 1,
+                  "add": 22,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 22
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 33,
+              "add": 1572,
+              "del": 680,
+              "kinds": {
+                "boards": 2252
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/published-output-checks/",
+                  "files": 4,
+                  "add": 618,
+                  "del": 152,
+                  "kinds": {
+                    "boards": 770
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/publishing-plugin/",
+                  "files": 4,
+                  "add": 254,
+                  "del": 90,
+                  "kinds": {
+                    "boards": 344
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/acceptance-tests/",
+                  "files": 4,
+                  "add": 184,
+                  "del": 96,
+                  "kinds": {
+                    "boards": 280
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/repository-build/",
+                  "files": 4,
+                  "add": 74,
+                  "del": 48,
+                  "kinds": {
+                    "boards": 122
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/version-catalog/",
+                  "files": 4,
+                  "add": 74,
+                  "del": 48,
+                  "kinds": {
+                    "boards": 122
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/base-plugin/",
+                  "files": 4,
+                  "add": 72,
+                  "del": 46,
+                  "kinds": {
+                    "boards": 118
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/jvm-library-plugin/",
+                  "files": 4,
+                  "add": 68,
+                  "del": 42,
+                  "kinds": {
+                    "boards": 110
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-publishing/",
+          "files": 46,
+          "add": 3447,
+          "del": 164,
+          "kinds": {
+            "code": 991,
+            "tests": 2606,
+            "dump": 11,
+            "build": 3
+          },
+          "system": null,
+          "systems": 2,
+          "children": [
+            {
+              "path": "build-publishing/src/",
+              "files": 44,
+              "add": 3434,
+              "del": 163,
+              "kinds": {
+                "code": 991,
+                "tests": 2606
+              },
+              "system": null,
+              "systems": 2,
+              "children": [
+                {
+                  "path": "build-publishing/src/test/",
+                  "files": 27,
+                  "add": 2513,
+                  "del": 93,
+                  "kinds": {
+                    "tests": 2606
+                  },
+                  "system": null,
+                  "systems": 2,
+                  "children": [
+                    {
+                      "path": "build-publishing/src/test/kotlin/",
+                      "files": 27,
+                      "add": 2513,
+                      "del": 93,
+                      "kinds": {
+                        "tests": 2606
+                      },
+                      "system": null,
+                      "systems": 2
+                    }
+                  ]
+                },
+                {
+                  "path": "build-publishing/src/main/",
+                  "files": 17,
+                  "add": 921,
+                  "del": 70,
+                  "kinds": {
+                    "code": 991
+                  },
+                  "system": null,
+                  "systems": 2,
+                  "children": [
+                    {
+                      "path": "build-publishing/src/main/kotlin/",
+                      "files": 17,
+                      "add": 921,
+                      "del": 70,
+                      "kinds": {
+                        "code": 991
+                      },
+                      "system": null,
+                      "systems": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "build-publishing/api/",
+              "files": 1,
+              "add": 11,
+              "del": 0,
+              "kinds": {
+                "dump": 11
+              },
+              "system": "publishing-plugin"
+            }
+          ]
+        },
+        {
+          "path": "acceptance-tests/",
+          "files": 3,
+          "add": 300,
+          "del": 20,
+          "kinds": {
+            "tests": 320
+          },
+          "system": "acceptance-tests",
+          "children": [
+            {
+              "path": "acceptance-tests/src/",
+              "files": 3,
+              "add": 300,
+              "del": 20,
+              "kinds": {
+                "tests": 320
+              },
+              "system": "acceptance-tests",
+              "children": [
+                {
+                  "path": "acceptance-tests/src/test/",
+                  "files": 3,
+                  "add": 300,
+                  "del": 20,
+                  "kinds": {
+                    "tests": 320
+                  },
+                  "system": "acceptance-tests",
+                  "children": [
+                    {
+                      "path": "acceptance-tests/src/test/kotlin/",
+                      "files": 3,
+                      "add": 300,
+                      "del": 20,
+                      "kinds": {
+                        "tests": 320
+                      },
+                      "system": "acceptance-tests"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-base/",
+          "files": 2,
+          "add": 9,
+          "del": 6,
+          "kinds": {
+            "code": 13,
+            "tests": 2
+          },
+          "system": "base-plugin",
+          "children": [
+            {
+              "path": "build-base/src/",
+              "files": 2,
+              "add": 9,
+              "del": 6,
+              "kinds": {
+                "code": 13,
+                "tests": 2
+              },
+              "system": "base-plugin",
+              "children": [
+                {
+                  "path": "build-base/src/main/",
+                  "files": 1,
+                  "add": 8,
+                  "del": 5,
+                  "kinds": {
+                    "code": 13
+                  },
+                  "system": "base-plugin",
+                  "children": [
+                    {
+                      "path": "build-base/src/main/kotlin/",
+                      "files": 1,
+                      "add": 8,
+                      "del": 5,
+                      "kinds": {
+                        "code": 13
+                      },
+                      "system": "base-plugin"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-base/src/test/",
+                  "files": 1,
+                  "add": 1,
+                  "del": 1,
+                  "kinds": {
+                    "tests": 2
+                  },
+                  "system": "base-plugin",
+                  "children": [
+                    {
+                      "path": "build-base/src/test/kotlin/",
+                      "files": 1,
+                      "add": 1,
+                      "del": 1,
+                      "kinds": {
+                        "tests": 2
+                      },
+                      "system": "base-plugin"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/69-test-fixtures/dashboard.html",
+          "add": 9284,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/69-test-fixtures/plan.js",
+          "add": 3565,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/69-test-fixtures/plan.json",
+          "add": 3562,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/69-test-fixtures/plan.md",
+          "add": 2622,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/69-test-fixtures/superseded/plan-2026-12-29.md",
+          "add": 2421,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/68-kotlin-consumer-floor/dashboard.html",
+          "add": 1672,
+          "del": 486,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/68-kotlin-consumer-floor/plan.js",
+          "add": 1672,
+          "del": 486,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/68-kotlin-consumer-floor/plan.json",
+          "add": 1672,
+          "del": 486,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/65-roadmap-after-1-0-0/dashboard.html",
+          "add": 800,
+          "del": 338,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/65-roadmap-after-1-0-0/plan.js",
+          "add": 779,
+          "del": 328,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/65-roadmap-after-1-0-0/plan.json",
+          "add": 779,
+          "del": 328,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/TestFixturesPublicationComponentTest.kt",
+          "add": 525,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/TestFixturesPublicationIntegrationTest.kt",
+          "add": 401,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "docs/dashboards/published-output-checks/index.html",
+          "add": 309,
+          "del": 76,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/published-output-checks/content.json",
+          "add": 282,
+          "del": 63,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 249,
+          "del": 57,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 249,
+          "del": 57,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 249,
+          "del": 57,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/69-test-fixtures/consequences.md",
+          "add": 265,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/TestFixturesEndToEndTest.kt",
+          "add": 244,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/TestFixturesChecksIntegrationTest.kt",
+          "add": 239,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyTestFixturesPublicationComponentTest.kt",
+          "add": 209,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 114,
+          "del": 79,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/TestFixturesChecksComponentTest.kt",
+          "add": 182,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/dashboards/publishing-plugin/index.html",
+          "add": 127,
+          "del": 45,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/69-test-fixtures/final-implementation.md",
+          "add": 149,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/publishing-plugin/content.json",
+          "add": 108,
+          "del": 34,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/acceptance-tests/index.html",
+          "add": 92,
+          "del": 48,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/TestFixturesScanDeterministicTest.kt",
+          "add": 136,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "README.md",
+          "add": 111,
+          "del": 22,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/TestFixtures.kt",
+          "add": 133,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyTestFixturesPublication.kt",
+          "add": 133,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyKotlinFloorComponentTest.kt",
+          "add": 130,
+          "del": 2,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyNoLoggingBackendComponentTest.kt",
+          "add": 127,
+          "del": 2,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/TestFixturesOutputs.kt",
+          "add": 113,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/dashboards/acceptance-tests/content.json",
+          "add": 75,
+          "del": 38,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyKotlinFloor.kt",
+          "add": 93,
+          "del": 19,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 68,
+          "del": 42,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/gating/build/publishing/TestFixturesGatingTest.kt",
+          "add": 81,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ChecksRegistrationComponentTest.kt",
+          "add": 64,
+          "del": 16,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyJavaFloorComponentTest.kt",
+          "add": 78,
+          "del": 1,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/TestFixturesScan.kt",
+          "add": 78,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyNoLoggingBackend.kt",
+          "add": 69,
+          "del": 9,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/dashboards/repository-build/index.html",
+          "add": 37,
+          "del": 24,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/version-catalog/index.html",
+          "add": 37,
+          "del": 24,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/TestFixturesScanComponentTest.kt",
+          "add": 60,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/TestFixturesSettings.kt",
+          "add": 59,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "publishing-plugin"
+        },
+        {
+          "path": "docs/dashboards/base-plugin/index.html",
+          "add": 36,
+          "del": 23,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ConsumerClassPath.kt",
+          "add": 43,
+          "del": 15,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VersionCatalogModuleComponentTest.kt",
+          "add": 48,
+          "del": 7,
+          "bin": false,
+          "kind": "tests",
+          "system": "publishing-plugin"
+        }
+      ],
+      "rest": {
+        "files": 55,
+        "add": 839,
+        "del": 306
+      }
+    }
+  },
   "systems": [
     {
       "slug": "publishing-plugin",
@@ -48,10 +872,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-29T01:47:25Z",
-    "updated": "2026-12-29T03:32:15Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-29T04:37:09Z",
+    "updated": "2026-12-29T04:37:09Z",
+    "detail": "Landed in PR #99.",
     "steps": [
       "sizing",
       "interview",
@@ -66,9 +890,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -392,9 +1214,8 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     ],
     "event": {
-      "name": "document",
-      "at": "2026-12-29T03:32:15Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-29T04:37:09Z"
     },
     "history": {
       "sizing": [
@@ -965,6 +1786,103 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-29T01:47:25Z",
+          "ended": "2026-12-29T03:34:03Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-29T03:32:15Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-29T01:47:25Z",
+                "finished": "2026-12-29T02:03:05Z",
+                "report": "The review found seven points of wording in the documentation the code carries, and none in the setup of the API reference. One did not hold when checked against Gradle; the other six are reworded or commented now."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-29T02:03:05Z",
+                "finished": "2026-12-29T02:27:02Z",
+                "report": "The second review left four points of wording, now applied. The API reference is generated anew without a warning, with pages for the two new types, and the publishing plugin's 489 tests in memory pass."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-29T02:27:02Z",
+                "report": "The second review left four points of wording, now applied. The API reference is generated anew without a warning, with pages for the two new types, and the publishing plugin's 489 tests in memory pass."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-29T02:27:02Z",
+                "finished": "2026-12-29T03:08:21Z",
+                "report": "The plan's documents describe the finished build and no open point is left: six follow-ups and the known gaps are in consequences.md. The README says when nothing may read the explicit API mode of published fixtures, and by what the check knows them."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-29T03:08:21Z",
+                "report": "The plan's documents describe the finished build and no open point is left: six follow-ups and the known gaps are in consequences.md. The README says when nothing may read the explicit API mode of published fixtures, and by what the check knows them."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-29T03:10:47Z",
+                "finished": "2026-12-29T03:27:21Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-29T03:27:21Z",
+                "finished": "2026-12-29T03:32:15Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-29T03:34:03Z",
+          "ended": "2026-12-29T03:34:37Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-29T03:34:03Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-29T03:34:37Z",
+          "ended": "2026-12-29T04:37:09Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-29T04:32:18Z"
+          },
+          "detail": "Landed in PR #99."
+        }
       ]
     },
     "next": null,
@@ -1090,6 +2008,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-28",
       "ref": "plan.md",
       "note": "One setting with two values, a seventh published-output check, and three checks that read what is published on purpose. Publishing on purpose alone is experimental."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-29",
+      "ref": "PR #99",
+      "note": "merged as d630027"
     }
   ],
   "trail": [
@@ -1277,6 +2202,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-29",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "Landed in PR #99, merge d630027",
+      "ref": "PR #99"
     }
   ],
   "rows": [
@@ -1361,40 +2302,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#52-kept-out"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The setting was built as `publication`, in the block `spartanBuild.testFixtures` of its own. Its value is final once the script and its `afterEvaluate` actions have run, or once one of those actions has read what the module publishes.",
-            "state": "amended"
-          },
-          {
-            "text": "A module that does not set it publishes its test fixtures as before, also where something has read the artifacts of its publication early.",
-            "state": "amended"
-          },
-          {
-            "text": "`KEPT_OUT` was made to leave every variant of the test fixtures out of what a library or a Gradle plugin module publishes, in every order of the plugins. That also holds where the script applies the fixtures or sets the value in an `afterEvaluate`. Where the artifacts were read before the plugin's turn, Gradle takes no change any more, and such a module fails with Gradle's refusal.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The setting is final once the script and its `afterEvaluate` actions have run, or once one of them has read what the module publishes. The first plan made it final at the plugin's first reading.",
-            "why": "The compile task of the fixtures now asks for the setting, which may be before the script has set it.",
-            "when": "Quality Review 1 · Resolution",
-            "ref": "2df79a0",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "A module that does not keep its fixtures out goes on where its artifacts were read before the plugin's turn.",
-            "why": "Gradle's refusal failed a module that had set nothing.",
-            "when": "Quality Review 1 · Resolution",
-            "ref": "2df79a0",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1466,6 +2373,40 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.1, §5.2, §6.2 to §6.4, §10",
         "link": "plan.md#52-kept-out"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The setting was built as `publication`, in the block `spartanBuild.testFixtures` of its own. Its value is final once the script and its `afterEvaluate` actions have run, or once one of those actions has read what the module publishes.",
+            "state": "amended"
+          },
+          {
+            "text": "A module that does not set it publishes its test fixtures as before, also where something has read the artifacts of its publication early.",
+            "state": "amended"
+          },
+          {
+            "text": "`KEPT_OUT` was made to leave every variant of the test fixtures out of what a library or a Gradle plugin module publishes, in every order of the plugins. That also holds where the script applies the fixtures or sets the value in an `afterEvaluate`. Where the artifacts were read before the plugin's turn, Gradle takes no change any more, and such a module fails with Gradle's refusal.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The setting is final once the script and its `afterEvaluate` actions have run, or once one of them has read what the module publishes. The first plan made it final at the plugin's first reading.",
+            "why": "The compile task of the fixtures now asks for the setting, which may be before the script has set it.",
+            "when": "Quality Review 1 · Resolution",
+            "ref": "2df79a0",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "A module that does not keep its fixtures out goes on where its artifacts were read before the plugin's turn.",
+            "why": "Gradle's refusal failed a module that had set nothing.",
+            "when": "Quality Review 1 · Resolution",
+            "ref": "2df79a0",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1532,51 +2473,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#54-the-coordinates-a-consumer-asks-for"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`PUBLISHED` was built as an experimental value, the only one a build script opts in to.",
-            "state": "as-planned"
-          },
-          {
-            "text": "With it, the test fixtures of a library or a Gradle plugin module went into the module's API reference, unless the script itself says otherwise.",
-            "state": "as-planned"
-          },
-          {
-            "text": "They were made to compile in the explicit API mode of the module's own code. In a module that does not publish its fixtures on purpose, the mode that its script or another plugin chose for them stands. Where a script reads the mode of the fixtures' compile task and says `PUBLISHED` only after that, Gradle fails the build.",
-            "state": "amended"
-          },
-          {
-            "text": "The plugin was made to give them the capability of the coordinates the module is published under, beside the project's own where the two differ. Gradle sets two limits there, which the README names.",
-            "state": "amended"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The explicit API mode of the fixtures is written only in a module that publishes them on purpose.",
-            "why": "It was written in every module, and one a script had chosen was lost.",
-            "when": "Quality Review 1 · Resolution",
-            "ref": "2df79a0",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "Two limits are named for a module whose coordinates are not the group and the name of its project. Gradle refuses a consumer that uses the fixtures of two modules whose projects share a group and a name. It also refuses a module where something resolves a class path that holds the fixtures, or reads the artifacts of the publication, while the module is still being configured.",
-            "why": "Gradle refuses both cases in its own words, and the first plan did not say so. The code stays as it was.",
-            "when": "Quality Review 1 · Resolution",
-            "ref": "5a0a524",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "A limit is named: the explicit API mode of the fixtures' compile task is final once something has read it, so a script that says `PUBLISHED` only after that fails. Said before the reading, it works.",
-            "why": "A build fails there, and the plan did not say so. The code stays as it was, and its KDoc names the limit.",
-            "when": "Quality Review 2 · Correction",
-            "ref": "572e271",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1597,7 +2493,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#53-published-on-purpose",
               "heading": "5.3 Published on purpose",
               "paragraph": "Everything here is switched by one condition: the module's kind publishes a jar and the setting is `PUBLISHED`. A module without `java-test-fixtures` gets none of it, the log line included; the check says what is missing there.",
-              "hash": "7ec4c05fdfbd"
+              "hash": "771cb34ad2f7"
             }
           },
           {
@@ -1607,7 +2503,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#53-published-on-purpose",
               "heading": "5.3 Published on purpose",
               "paragraph": "Everything here is switched by one condition: the module's kind publishes a jar and the setting is `PUBLISHED`. A module without `java-test-fixtures` gets none of it, the log line included; the check says what is missing there.",
-              "hash": "7ec4c05fdfbd"
+              "hash": "771cb34ad2f7"
             }
           },
           {
@@ -1665,6 +2561,51 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.1, §5.3, §5.4, §5.9, §6.1, §6.4, §6.5, §10",
         "link": "plan.md#53-published-on-purpose"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`PUBLISHED` was built as an experimental value, the only one a build script opts in to.",
+            "state": "as-planned"
+          },
+          {
+            "text": "With it, the test fixtures of a library or a Gradle plugin module went into the module's API reference, unless the script itself says otherwise.",
+            "state": "as-planned"
+          },
+          {
+            "text": "They were made to compile in the explicit API mode of the module's own code. In a module that does not publish its fixtures on purpose, the mode that its script or another plugin chose for them stands. Where a script reads the mode of the fixtures' compile task and says `PUBLISHED` only after that, Gradle fails the build.",
+            "state": "amended"
+          },
+          {
+            "text": "The plugin was made to give them the capability of the coordinates the module is published under, beside the project's own where the two differ. Gradle sets two limits there, which the README names.",
+            "state": "amended"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The explicit API mode of the fixtures is written only in a module that publishes them on purpose.",
+            "why": "It was written in every module, and one a script had chosen was lost.",
+            "when": "Quality Review 1 · Resolution",
+            "ref": "2df79a0",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "Two limits are named for a module whose coordinates are not the group and the name of its project. Gradle refuses a consumer that uses the fixtures of two modules whose projects share a group and a name. It also refuses a module where something resolves a class path that holds the fixtures, or reads the artifacts of the publication, while the module is still being configured.",
+            "why": "Gradle refuses both cases in its own words, and the first plan did not say so. The code stays as it was.",
+            "when": "Quality Review 1 · Resolution",
+            "ref": "5a0a524",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "A limit is named: the explicit API mode of the fixtures' compile task is final once something has read it, so a script that says `PUBLISHED` only after that fails. Said before the reading, it works.",
+            "why": "A build fails there, and the plan did not say so. The code stays as it was, and its KDoc names the limit.",
+            "when": "Quality Review 2 · Correction",
+            "ref": "572e271",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1741,44 +2682,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#55-the-check"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`verifyTestFixturesPublication` was built as the seventh published-output check.",
-            "state": "as-planned"
-          },
-          {
-            "text": "It was made to read the module metadata that is published, and to fail where that does not do with the test fixtures what the setting says. A capability that names the published module itself counts as none of test fixtures, whatever the module is called. The check knows the module by the name it is published under.",
-            "state": "amended"
-          },
-          {
-            "text": "It joined `check`, and it was put before every publication of a library and a Gradle plugin module.",
-            "state": "as-planned"
-          },
-          {
-            "text": "It is skipped while the setting is unset, and in a module that publishes no jar.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "A capability that names the published module itself is none of test fixtures.",
-            "why": "A module called `http-test-fixtures` failed the check.",
-            "when": "Quality Review 1 · Resolution",
-            "ref": "2df79a0",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "A limit is named: the check knows a module by its published name alone. A module whose project is called `…-test-fixtures`, that is published under another name and whose script declares the project's name as a capability itself, fails the check while it keeps its fixtures out.",
-            "why": "The check fails there, and the plan did not say so. The code stays as it was, and its KDoc names the limit.",
-            "when": "Quality Review 2 · Correction",
-            "ref": "572e271",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1789,7 +2692,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#55-the-check",
               "heading": "5.5 The check",
               "paragraph": "The scan. `TestFixturesScan` reads one module metadata file and touches no Gradle type. A variant is one of test fixtures when it carries a capability whose name ends in `-test-fixtures`, or when its own name starts with `testFixtures`; both are case-sensitive. A capability that names the published module itself, which the file gives as its `component`, does not count, since the module may be called `http-test-fixtures`. That is the name it is published under. The project's own name still counts where the two differ, and a published file then holds it only where a script declares it as a …",
-              "hash": "25820896ab65"
+              "hash": "63bbf181a396"
             }
           },
           {
@@ -1799,7 +2702,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#55-the-check",
               "heading": "5.5 The check",
               "paragraph": "The scan. `TestFixturesScan` reads one module metadata file and touches no Gradle type. A variant is one of test fixtures when it carries a capability whose name ends in `-test-fixtures`, or when its own name starts with `testFixtures`; both are case-sensitive. A capability that names the published module itself, which the file gives as its `component`, does not count, since the module may be called `http-test-fixtures`. That is the name it is published under. The project's own name still counts where the two differ, and a published file then holds it only where a script declares it as a …",
-              "hash": "25820896ab65"
+              "hash": "63bbf181a396"
             }
           },
           {
@@ -1809,7 +2712,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#55-the-check",
               "heading": "5.5 The check",
               "paragraph": "The scan. `TestFixturesScan` reads one module metadata file and touches no Gradle type. A variant is one of test fixtures when it carries a capability whose name ends in `-test-fixtures`, or when its own name starts with `testFixtures`; both are case-sensitive. A capability that names the published module itself, which the file gives as its `component`, does not count, since the module may be called `http-test-fixtures`. That is the name it is published under. The project's own name still counts where the two differ, and a published file then holds it only where a script declares it as a …",
-              "hash": "25820896ab65"
+              "hash": "63bbf181a396"
             }
           },
           {
@@ -1819,7 +2722,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#55-the-check",
               "heading": "5.5 The check",
               "paragraph": "The scan. `TestFixturesScan` reads one module metadata file and touches no Gradle type. A variant is one of test fixtures when it carries a capability whose name ends in `-test-fixtures`, or when its own name starts with `testFixtures`; both are case-sensitive. A capability that names the published module itself, which the file gives as its `component`, does not count, since the module may be called `http-test-fixtures`. That is the name it is published under. The project's own name still counts where the two differ, and a published file then holds it only where a script declares it as a …",
-              "hash": "25820896ab65"
+              "hash": "63bbf181a396"
             }
           }
         ],
@@ -1867,6 +2770,44 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.5, §5.7, §6.6 to §6.8, §6.12, §6.13, §10",
         "link": "plan.md#55-the-check"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`verifyTestFixturesPublication` was built as the seventh published-output check.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It was made to read the module metadata that is published, and to fail where that does not do with the test fixtures what the setting says. A capability that names the published module itself counts as none of test fixtures, whatever the module is called. The check knows the module by the name it is published under.",
+            "state": "amended"
+          },
+          {
+            "text": "It joined `check`, and it was put before every publication of a library and a Gradle plugin module.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It is skipped while the setting is unset, and in a module that publishes no jar.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "A capability that names the published module itself is none of test fixtures.",
+            "why": "A module called `http-test-fixtures` failed the check.",
+            "when": "Quality Review 1 · Resolution",
+            "ref": "2df79a0",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "A limit is named: the check knows a module by its published name alone. A module whose project is called `…-test-fixtures`, that is published under another name and whose script declares the project's name as a capability itself, fails the check while it keeps its fixtures out.",
+            "why": "The check fails there, and the plan did not say so. The code stays as it was, and its KDoc names the limit.",
+            "when": "Quality Review 2 · Correction",
+            "ref": "572e271",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1888,37 +2829,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#68, the consequences",
         "link": "../68-kotlin-consumer-floor/consequences.md"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "While a module publishes its test fixtures on purpose, `verifyJavaFloor` and `verifyKotlinFloor` were made to read the fixtures' jar and the libraries they bring as well. A file that belongs to no module, such as Gradle's own API, is left out.",
-            "state": "amended"
-          },
-          {
-            "text": "`verifyNoLoggingBackend` was made to read the libraries the published fixtures bring. For a module that keeps them out or does not set the setting, none of the three checks builds or reads anything of the fixtures. It leaves out a file of no module too.",
-            "state": "amended"
-          },
-          {
-            "text": "The two settings of the logging-backend check were kept as one pair, for the module and its test fixtures alike.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A finding that comes from the fixtures says so, and what is on both class paths is reported once, as the module's own.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`verifyJavaFloor` and `verifyNoLoggingBackend` leave out files of no module on the fixtures' class path.",
-            "why": "No consumer gets them, and `gradleTestKit()` in the fixtures failed both checks. The same fault on a module's own class path is not part of this work: it is #98.",
-            "when": "Quality Review 1 · Resolution",
-            "ref": "2df79a0",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
       },
       "options": [
         {
@@ -2061,6 +2971,37 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.6, §5.7, §6.9 to §6.17, §10",
         "link": "plan.md#56-what-the-other-checks-read"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "While a module publishes its test fixtures on purpose, `verifyJavaFloor` and `verifyKotlinFloor` were made to read the fixtures' jar and the libraries they bring as well. A file that belongs to no module, such as Gradle's own API, is left out.",
+            "state": "amended"
+          },
+          {
+            "text": "`verifyNoLoggingBackend` was made to read the libraries the published fixtures bring. For a module that keeps them out or does not set the setting, none of the three checks builds or reads anything of the fixtures. It leaves out a file of no module too.",
+            "state": "amended"
+          },
+          {
+            "text": "The two settings of the logging-backend check were kept as one pair, for the module and its test fixtures alike.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A finding that comes from the fixtures says so, and what is on both class paths is reported once, as the module's own.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`verifyJavaFloor` and `verifyNoLoggingBackend` leave out files of no module on the fixtures' class path.",
+            "why": "No consumer gets them, and `gradleTestKit()` in the fixtures failed both checks. The same fault on a module's own class path is not part of this work: it is #98.",
+            "when": "Quality Review 1 · Resolution",
+            "ref": "2df79a0",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -2081,96 +3022,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#69",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/69"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Tests in memory were written for the rules of the setting, the scan and the wiring of the checks, with fourteen cases more than the first plan lists.",
-            "state": "amended"
-          },
-          {
-            "text": "Nested builds were made to run the setting and the checks on real files, in libraries and Gradle plugin modules, and the setting under the configuration cache and isolated projects as well. They have three cases more than the first plan lists, and one holds that the checks read neither the module's own jar with the fixtures nor a file of no module.",
-            "state": "amended"
-          },
-          {
-            "text": "The tests of another build compiled and ran against published test fixtures, also under another artifact id. That build did not find the ones a library keeps out, and failed on the library's coordinates and `test-fixtures`.",
-            "state": "amended"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`TestFixturesPublicationComponentTest` has two cases the first plan does not list: coordinates stated in an `afterEvaluate`, and other coordinates while the fixtures are kept out or the setting is unset.",
-            "why": "Each covers something the design says that no listed case would notice if it broke.",
-            "when": "Published on purpose",
-            "ref": "b101adb",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`VersionCatalogModuleComponentTest` has one case the first plan does not list: which reason a catalog with Kotlin gives while the setting is unset.",
-            "why": "It covers something the design says that no listed case would notice if it broke.",
-            "when": "The check",
-            "ref": "b101adb",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`VersionCatalogModuleComponentTest` has one case more: a catalog with Kotlin and test fixtures whose setting is `PUBLISHED` publishes its TOML file alone, and no check builds the jar of the fixtures.",
-            "why": "The listed case keeps the fixtures out, and then they are not read in any kind of module.",
-            "when": "Quality Review 1 · Resolution",
-            "ref": "78cd8bb",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`TestFixturesPublicationIntegrationTest` has three cases more: another module of the build compiles its tests against fixtures that are kept out, and against ones published under another artifact id, and the line at info level stands only for a module that publishes its fixtures on purpose.",
-            "why": "Both values leave the use inside the build as it is, and nothing would have failed had that broken or the line gone missing.",
-            "when": "Quality Review 1 · Resolution",
-            "ref": "78cd8bb",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`TestFixturesPublicationComponentTest` has four cases more: a value set after something has read the artifacts is refused; a module whose artifacts are read before the plugin's turn goes on, or fails where it keeps its fixtures out; an explicit API mode chosen before the plugin came stands where the fixtures are not published on purpose; and a compile task made before the setting is given follows the module's mode too.",
-            "why": "They hold what the fixes changed in the setting and in the explicit API mode.",
-            "when": "Quality Review 1 · Resolution",
-            "ref": "2df79a0",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`TestFixturesScanDeterministicTest` has one case more: a capability that names the published module is none of test fixtures, whatever the module is called.",
-            "why": "It holds what the fixes changed in the check.",
-            "when": "Quality Review 1 · Resolution",
-            "ref": "2df79a0",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`TestFixturesChecksIntegrationTest` holds the fixtures' part of each report whole, with Gradle's test kit and a plain jar above the Java floor among the fixtures' dependencies.",
-            "why": "It shows that the checks read neither the module's own jar with the fixtures nor a file of no module.",
-            "when": "Quality Review 1 · Resolution",
-            "ref": "2df79a0",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "In `TestFixturesEndToEndTest`, a build that asks for fixtures that are kept out must fail on the library's coordinates and `test-fixtures`.",
-            "why": "Gradle prints no name of a capability, so the first form of the test proved too little.",
-            "when": "Quality Review 1 · Resolution",
-            "ref": "2df79a0",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`TestFixturesPublicationComponentTest` has five cases more: fixtures that a later action keeps out are refused where the artifacts were read before the plugin's turn; an explicit API mode chosen before the plugin came is replaced where the fixtures are published; fixtures that a later value keeps out after all compile in no explicit API mode; coordinates that differ in the group alone count as other coordinates; and Gradle refuses other coordinates where the artifacts were read before.",
-            "why": "Only trials had shown them.",
-            "when": "Quality Review 2 · Correction",
-            "ref": "572e271",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "In `TestFixturesPublicationComponentTest`, two cases of a refusal hold the words Gradle refuses with.",
-            "why": "They took any failure for the right one.",
-            "when": "Quality Review 2 · Correction",
-            "ref": "572e271",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -2290,7 +3141,97 @@ window.dashboardLive&&window.dashboardLive("plan",
           "source": "plan.md §9",
           "summary": "Every case runs as a Gradle build on real files."
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Tests in memory were written for the rules of the setting, the scan and the wiring of the checks, with fourteen cases more than the first plan lists.",
+            "state": "amended"
+          },
+          {
+            "text": "Nested builds were made to run the setting and the checks on real files, in libraries and Gradle plugin modules, and the setting under the configuration cache and isolated projects as well. They have three cases more than the first plan lists, and one holds that the checks read neither the module's own jar with the fixtures nor a file of no module.",
+            "state": "amended"
+          },
+          {
+            "text": "The tests of another build compiled and ran against published test fixtures, also under another artifact id. That build did not find the ones a library keeps out, and failed on the library's coordinates and `test-fixtures`.",
+            "state": "amended"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`TestFixturesPublicationComponentTest` has two cases the first plan does not list: coordinates stated in an `afterEvaluate`, and other coordinates while the fixtures are kept out or the setting is unset.",
+            "why": "Each covers something the design says that no listed case would notice if it broke.",
+            "when": "Published on purpose",
+            "ref": "b101adb",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`VersionCatalogModuleComponentTest` has one case the first plan does not list: which reason a catalog with Kotlin gives while the setting is unset.",
+            "why": "It covers something the design says that no listed case would notice if it broke.",
+            "when": "The check",
+            "ref": "b101adb",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`VersionCatalogModuleComponentTest` has one case more: a catalog with Kotlin and test fixtures whose setting is `PUBLISHED` publishes its TOML file alone, and no check builds the jar of the fixtures.",
+            "why": "The listed case keeps the fixtures out, and then they are not read in any kind of module.",
+            "when": "Quality Review 1 · Resolution",
+            "ref": "78cd8bb",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`TestFixturesPublicationIntegrationTest` has three cases more: another module of the build compiles its tests against fixtures that are kept out, and against ones published under another artifact id, and the line at info level stands only for a module that publishes its fixtures on purpose.",
+            "why": "Both values leave the use inside the build as it is, and nothing would have failed had that broken or the line gone missing.",
+            "when": "Quality Review 1 · Resolution",
+            "ref": "78cd8bb",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`TestFixturesPublicationComponentTest` has four cases more: a value set after something has read the artifacts is refused; a module whose artifacts are read before the plugin's turn goes on, or fails where it keeps its fixtures out; an explicit API mode chosen before the plugin came stands where the fixtures are not published on purpose; and a compile task made before the setting is given follows the module's mode too.",
+            "why": "They hold what the fixes changed in the setting and in the explicit API mode.",
+            "when": "Quality Review 1 · Resolution",
+            "ref": "2df79a0",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`TestFixturesScanDeterministicTest` has one case more: a capability that names the published module is none of test fixtures, whatever the module is called.",
+            "why": "It holds what the fixes changed in the check.",
+            "when": "Quality Review 1 · Resolution",
+            "ref": "2df79a0",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`TestFixturesChecksIntegrationTest` holds the fixtures' part of each report whole, with Gradle's test kit and a plain jar above the Java floor among the fixtures' dependencies.",
+            "why": "It shows that the checks read neither the module's own jar with the fixtures nor a file of no module.",
+            "when": "Quality Review 1 · Resolution",
+            "ref": "2df79a0",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "In `TestFixturesEndToEndTest`, a build that asks for fixtures that are kept out must fail on the library's coordinates and `test-fixtures`.",
+            "why": "Gradle prints no name of a capability, so the first form of the test proved too little.",
+            "when": "Quality Review 1 · Resolution",
+            "ref": "2df79a0",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`TestFixturesPublicationComponentTest` has five cases more: fixtures that a later action keeps out are refused where the artifacts were read before the plugin's turn; an explicit API mode chosen before the plugin came is replaced where the fixtures are published; fixtures that a later value keeps out after all compile in no explicit API mode; coordinates that differ in the group alone count as other coordinates; and Gradle refuses other coordinates where the artifacts were read before.",
+            "why": "Only trials had shown them.",
+            "when": "Quality Review 2 · Correction",
+            "ref": "572e271",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "In `TestFixturesPublicationComponentTest`, two cases of a refusal hold the words Gradle refuses with.",
+            "why": "They took any failure for the right one.",
+            "when": "Quality Review 2 · Correction",
+            "ref": "572e271",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
+      }
     },
     {
       "id": "documents",
@@ -2310,48 +3251,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "#69",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/69"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The README was made to describe the new block, its two values and the check, with samples whose Kotlin a test compiles. It also says when the setting is final, how a script keeps an explicit API mode of its own, which two uses Gradle refuses, and which files the other checks pass over.",
-            "state": "amended"
-          },
-          {
-            "text": "The KDoc was written on the opt-in marker, the block with its property, the two values, the task of the new check and the checks' settings, and the API reference has pages for the new setting. The KDoc inside the plugin also names two limits: a mode that was read early, and a module that the check knows by its published name alone.",
-            "state": "amended"
-          },
-          {
-            "text": "The two additions, the setting and the check, were put into the CHANGELOG, where they stand in the section of `1.2.0`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`CONTRIBUTING.md` was made to say that a library's script may now meet the experimental marker.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Three dated notes were put into the framework's design. They name `1.2.0` as the first version with the setting.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The README says more than the first plan asked for: when the setting is final, when an explicit API mode of the script's own wins, the two limits of fixtures published under other coordinates, and that the checks pass over a file of no module.",
-            "why": "The design changed after Quality Review 1, and the first plan did not name what Gradle refuses.",
-            "when": "Quality Review 1 · Resolution",
-            "ref": "5a0a524",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The KDoc of the explicit API mode's wiring and of the check's scan names a limit each.",
-            "why": "A build or a check fails there, and nothing said so.",
-            "when": "Quality Review 2 · Correction",
-            "ref": "572e271",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -2484,7 +3383,49 @@ window.dashboardLive&&window.dashboardLive("plan",
           "source": "plan.md §8.2",
           "summary": "The passages on the blocks and the checks would say what holds now."
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The README was made to describe the new block, its two values and the check, with samples whose Kotlin a test compiles. It also says when the setting is final, how a script keeps an explicit API mode of its own, which two uses Gradle refuses, and which files the other checks pass over.",
+            "state": "amended"
+          },
+          {
+            "text": "The KDoc was written on the opt-in marker, the block with its property, the two values, the task of the new check and the checks' settings, and the API reference has pages for the new setting. The KDoc inside the plugin also names two limits: a mode that was read early, and a module that the check knows by its published name alone.",
+            "state": "amended"
+          },
+          {
+            "text": "The two additions, the setting and the check, were put into the CHANGELOG, where they stand in the section of `1.2.0`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`CONTRIBUTING.md` was made to say that a library's script may now meet the experimental marker.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Three dated notes were put into the framework's design. They name `1.2.0` as the first version with the setting.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The README says more than the first plan asked for: when the setting is final, when an explicit API mode of the script's own wins, the two limits of fixtures published under other coordinates, and that the checks pass over a file of no module.",
+            "why": "The design changed after Quality Review 1, and the first plan did not name what Gradle refuses.",
+            "when": "Quality Review 1 · Resolution",
+            "ref": "5a0a524",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The KDoc of the explicit API mode's wiring and of the check's scan names a limit each.",
+            "why": "A build or a check fails there, and nothing said so.",
+            "when": "Quality Review 2 · Correction",
+            "ref": "572e271",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
+      }
     },
     {
       "id": "version",
@@ -2515,33 +3456,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../65-roadmap-after-1-0-0/architecture.md#102-the-releases-the-order-implies"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The change was given a feature version of the framework line.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The two entries were put under `1.1.0` on 2026-12-28. `1.1.0` was released on 2026-12-29 without this change, so they left its section again.",
-            "state": "amended"
-          },
-          {
-            "text": "The framework line was moved to `1.2.0`: in `gradle.properties`, in the README's coordinate of the catalog, with a section of its own in the CHANGELOG, and in the three dated notes of the framework's design.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The version is `1.2.0`, and not `1.1.0`.",
-            "why": "`1.1.0` was released without this work.",
-            "when": "Quality Review 1 · Resolution",
-            "ref": "562e0ad",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2561,8 +3475,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan.md#83-the-version",
               "heading": "8.3 The version",
-              "paragraph": "A feature release (R-150 (Versioning)): a setting and a check are added, and nothing a library publishes today changes.",
-              "hash": "1c1c8b93599d"
+              "paragraph": "A feature release (R-150 (Versioning)): a setting and a check are added, and nothing a library publishes today changes. It is `1.2.0`: `1.1.0` was released on 2026-12-29 from `main` at `52c27b7`, without this work. The places that name it:",
+              "hash": "2bcf43dcd5ab"
             }
           },
           {
@@ -2598,6 +3512,33 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §8.3; consequences.md §1, §7",
         "link": "plan.md#83-the-version"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The change was given a feature version of the framework line.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The two entries were put under `1.1.0` on 2026-12-28. `1.1.0` was released on 2026-12-29 without this change, so they left its section again.",
+            "state": "amended"
+          },
+          {
+            "text": "The framework line was moved to `1.2.0`: in `gradle.properties`, in the README's coordinate of the catalog, with a section of its own in the CHANGELOG, and in the three dated notes of the framework's design. It was released on 2026-12-29.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The version is `1.2.0`, and not `1.1.0`.",
+            "why": "`1.1.0` was released without this work.",
+            "when": "Quality Review 1 · Resolution",
+            "ref": "562e0ad",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -2628,9 +3569,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../65-roadmap-after-1-0-0/architecture.md#101-the-units-in-order"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2653,6 +3591,22 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §3, §4, §12; consequences.md §4",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The test fixtures of a multiplatform module were left to #15, which is open. The publishing plugin still refuses such a module, and the names of the setting and of the check say nothing of the JVM, so #15 can take both. No multiplatform module was tried.",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "What each of the roadmap's later units takes from here is in `plan.md` section 12. What this change means for them besides:",
+              "hash": "47ff7a8a2913"
+            }
+          }
+        ]
       }
     },
     {
@@ -2682,9 +3636,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../65-roadmap-after-1-0-0/architecture.md#72-kotlinbottools-first-and-now"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2707,16 +3658,32 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §2.4, §4; consequences.md §3",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "Nothing was changed in KotlinBottools by this work. Its convention still holds the skip and `verifyNoPublishedTestFixtures`, which are left to KotlinBottools#17. That issue is open. `1.2.0`, released on 2026-12-29, is the first release that holds the setting, so it can be taken from there.",
+            "ref": "consequences.md#3-adoption",
+            "excerpt": {
+              "ref": "consequences.md#3-adoption",
+              "heading": "3. Adoption",
+              "paragraph": "No module takes the setting with this change, and none has to: unset, a module publishes what it publishes today. Two of the organization's libraries hold by hand what the setting does (the roadmap, section 2.5). Each takes it in work of its own, once a release holds it.",
+              "hash": "3a1dcd00556b"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "A library or a Gradle plugin module can say what its publication does with its test fixtures: leave them out, or publish them on purpose, in the reference and held by the checks. A module that says nothing publishes the same files as before. The change publishes nothing itself: it reaches a build with the framework's next feature release. KotlinBottools and WebTools, which hold this by hand, each take it in work of their own.",
+    "basis": "as-built",
+    "summary": "A library or a Gradle plugin module can say what its publication does with its test fixtures: leave them out, or publish them on purpose, in the reference and held by the checks. A module that says nothing publishes the same files as before. The change itself publishes nothing: it reaches a build with `1.2.0`, a release of its own, made on 2026-12-29. KotlinBottools and WebTools, which hold this by hand, each take it in work of their own.",
     "release": {
       "bump": "feat",
       "rides": null,
-      "note": "`1.1.0`, which this change was to be part of while it was unreleased, was released on 2026-12-29 without it. The markers' version does not move.",
+      "note": "`1.1.0`, which this change was to be part of while it was unreleased, was released on 2026-12-29 without it. `1.2.0` was released the same day with it. The markers' version does not move.",
       "version": "1.2.0"
     },
     "none": null,
@@ -2759,7 +3726,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "system": "publishing-plugin",
         "effect": "additive",
         "compat": "notable",
-        "summary": "It publishes no variant and no jar of them, and its POM does not name their libraries. Where an earlier release of the library had them, that is a breaking change of the library for whoever uses them. The check fails one whose project is called `…-test-fixtures`, that is published under another name and whose script declares the project's name as a capability itself.",
+        "summary": "It publishes no variant and no jar of them, and its POM does not name their libraries. Where an earlier release of the library had them, that is a breaking change of the library for whoever uses them. Where something reads the artifacts of its publication before the plugin's turn, the build fails with Gradle's refusal. The check fails one whose project is called `…-test-fixtures`, that is published under another name and whose script declares the project's name as a capability itself.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -2768,7 +3735,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "system": "published-output-checks",
         "effect": "additive",
         "compat": "notable",
-        "summary": "Its reference holds the fixtures' pages. Its `check` builds and reads more, and fails on a fixture without KDoc or a visibility modifier, on one above a floor, and on a library they bring that is above a floor or a logging backend. Where its coordinates are not its project's group and name, Gradle refuses a consumer that uses the fixtures of two modules whose projects share both, and any use of the fixtures while the module is still being configured. A script that says `PUBLISHED` only after something has read the explicit API mode of the fixtures' compile task fails.",
+        "summary": "Its reference holds the fixtures' pages. Its `check` builds and reads more, and fails on a fixture without KDoc or a visibility modifier, on one above a floor, and on a library they bring that is above a floor or a logging backend. Where its coordinates are not its project's group and name, Gradle refuses a consumer that uses the fixtures of two modules whose projects share both, and any use of the fixtures while the module is still being configured. An explicit API mode that a script chose for the fixtures can give way to the module's own. A script that says `PUBLISHED` only after something has read the explicit API mode of the fixtures' compile task fails.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -2776,7 +3743,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "repository",
         "system": null,
         "effect": "additive",
-        "summary": "Each can give up what it holds by hand, once a release has the setting: KotlinBottools' `bottools-core` with KotlinBottools#17, and `webtools-http` with WebTools#129, which needs #15 released as well.",
+        "summary": "Each can give up what it holds by hand, from `1.2.0` on, which holds the setting and was released on 2026-12-29: KotlinBottools' `bottools-core` with KotlinBottools#17, and `webtools-http` with WebTools#129, which needs #15 released as well.",
         "link": "consequences.md#3-adoption"
       },
       {
@@ -2784,7 +3751,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "system",
         "system": null,
         "effect": "additive",
-        "summary": "The multiplatform plugin (#15) says how such a module gets its fixtures' variants, under the same setting and the same check. A Gradle that renames a variant fails the tests here when #70 moves it. Sharing the setting between modules (#21) works for keeping fixtures out, not for publishing them. The others have nothing to do for it.",
+        "summary": "The multiplatform plugin (#15) says how such a module gets its fixtures' variants, under the same setting and the same check. A Gradle that renames a variant, or words one of three refusals anew, fails the tests here when #70 moves it. Sharing the setting between modules (#21) works for keeping fixtures out, not for publishing them, and the shared value has to reach a module while its `afterEvaluate` actions still run. The others have nothing to do for it.",
         "link": "consequences.md#4-sibling-units"
       },
       {
@@ -2792,7 +3759,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "operator",
         "system": null,
         "effect": "additive",
-        "summary": "The integration set of `build-publishing` runs two classes more, and the e2e set one class and three samples of the README more, so both take longer. How long a first run takes is not measured again.",
+        "summary": "The integration set of `build-publishing` runs two classes more, and the e2e set one class and three samples of the README more. The nonfunctional set has a module with published fixtures in its builds. How long a first run takes is not measured again.",
         "link": "consequences.md#2-blast-radius-in-this-repository"
       }
     ],
@@ -2906,10 +3873,191 @@ window.dashboardLive&&window.dashboardLive("plan",
         "when": "Quality Review 2 · Correction",
         "ref": "572e271",
         "entry": "downstream.4"
+      },
+      {
+        "entry": "downstream.4",
+        "what": "A limit is named for a module that keeps its fixtures out: where something reads the artifacts of its publication before the plugin's turn, the build fails.",
+        "why": "Gradle takes no change of a publication after that, which the first plan did not say.",
+        "when": "Quality Review 1 · Resolution",
+        "ref": "5309f19",
+        "link": "consequences.md#8-known-gaps"
+      },
+      {
+        "entry": "downstream.5",
+        "what": "An explicit API mode that a script chose for the fixtures can give way to the module's own, only where the module publishes its fixtures on purpose.",
+        "why": "The plugin now writes the mode in such a module alone, and it cannot tell a mode that a script chose earlier from the Kotlin plugin's own value.",
+        "when": "Quality Review 1 · Resolution",
+        "ref": "5309f19",
+        "link": "consequences.md#8-known-gaps"
+      },
+      {
+        "entry": "downstream.7",
+        "what": "Two more things are recorded for later units. A value that modules share has to reach a module while its `afterEvaluate` actions still run (#21), and a Gradle that words one of three refusals anew fails the tests here (#70).",
+        "why": "The setting is final after those actions, and the tests now hold the words of Gradle's refusals.",
+        "when": "Document",
+        "ref": "7745306",
+        "link": "consequences.md#4-sibling-units"
+      },
+      {
+        "entry": "downstream.8",
+        "what": "The plan expected the integration set of `build-publishing` and the e2e set to take longer. The runs do not show it for the first, which took 4 min 12 s against 4 min 8 s before. The e2e and nonfunctional sets together took 9 min 23 s, against 6 min 9 s in #68's record, which was run with two workers at most.",
+        "why": "Each time is a single run with most of the downloads in place. How long a first run takes was not measured.",
+        "when": "Document",
+        "ref": "final-implementation.md#verification",
+        "link": "consequences.md#2-blast-radius-in-this-repository"
       }
     ],
-    "source": "consequences.md §1 to §4, §7, §8; plan.md §5.3, §5.5, §5.9, §8.3",
-    "link": "consequences.md#1-published-artifacts"
+    "source": "consequences.md §1 to §4, §7, §8; final-implementation.md; plan.md §5.2, §5.3, §5.5, §5.9, §8.3",
+    "link": "consequences.md#1-published-artifacts",
+    "dump": {
+      "computed": {
+        "base": "52c27b7",
+        "merge": "d630027",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "acceptance-tests/api/acceptance-tests.api",
+          "module": "acceptance-tests",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": false,
+          "before": {
+            "lines": 28,
+            "classes": 5,
+            "members": 13
+          },
+          "after": {
+            "lines": 28,
+            "classes": 5,
+            "members": 13
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": true,
+          "before": {
+            "lines": 63,
+            "classes": 10,
+            "members": 33
+          },
+          "after": {
+            "lines": 74,
+            "classes": 12,
+            "members": 38
+          },
+          "classes": {
+            "added": [
+              "TestFixturesPublication",
+              "TestFixturesSettings"
+            ],
+            "removed": []
+          },
+          "members": {
+            "added": 5,
+            "removed": []
+          },
+          "addedKinds": {
+            "final": 1,
+            "abstract": 1
+          },
+          "seams": [
+            {
+              "name": "TestFixturesSettings",
+              "kind": "abstract",
+              "members": 1,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": []
+            }
+          ]
+        },
+        {
+          "path": "markers-core/api/markers-core.api",
+          "module": "markers-core",
+          "changed": false,
+          "before": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "after": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-29T03:08:21Z",
@@ -3461,12 +4609,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "roadmap": null,
   "followUps": [
     {
-      "name": "CI's first run with this change",
-      "note": "On the pull request, before the merge: what the longer test sets take in CI's jobs (consequences.md §7)."
-    },
-    {
       "name": "The release of `1.2.0`, which holds the setting",
-      "note": "A step of its own, after which this repository's settings move to it. KotlinBottools#17 and WebTools#129 wait for it (consequences.md §7)."
+      "note": "Done: `1.2.0` was released on 2026-12-29, as a step of its own, so KotlinBottools#17 and WebTools#129 no longer wait for it; WebTools#129 still needs #15 released. This repository's settings are still to move to it (consequences.md §7)."
     },
     {
       "name": "`PUBLISHED` out of Experimental",
@@ -3531,6 +4675,11 @@ window.dashboardLive&&window.dashboardLive("plan",
       "label": "The release of `1.1.0`",
       "path": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/releases/tag/1.1.0",
       "note": "released on 2026-12-29 without this change, which therefore takes `1.2.0`"
+    },
+    {
+      "label": "The release of `1.2.0`",
+      "path": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/releases/tag/1.2.0",
+      "note": "released on 2026-12-29, the first release that holds the setting"
     }
   ],
   "notes": {
@@ -3559,7 +4708,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "issueBoards": {
     "65": "../65-roadmap-after-1-0-0/dashboard.html",
     "68": "../68-kotlin-consumer-floor/dashboard.html",
-    "78": "../78-plugin-and-catalog-modules/dashboard.html"
+    "78": "../78-plugin-and-catalog-modules/dashboard.html",
+    "79": "../79-self-publication/dashboard.html"
   }
 }
 );
