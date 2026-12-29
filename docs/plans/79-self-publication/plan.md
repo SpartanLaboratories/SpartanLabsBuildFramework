@@ -422,10 +422,19 @@ repository's contract with the tests (`publishAllPublicationsToTestRepository`, 
 
 - **A later release is faulty:** the version line alone goes back, to `1.1.0` at the lowest, since the scripts need the
   two kinds of module and `kotlinFloor`.
-- **The release publishes a plugin module or a catalog wrongly:** the `four-modules` unit alone is reverted
-  ([roadmap 7.1](../65-roadmap-after-1-0-0/architecture.md#71-this-repositorys-own-build)). The fix is published as
-  1.0.0 was, and the unit is made again on the fixed release. The other units and the guard's test stay and work on the
-  old scripts. The contributors' guide and the changelog are set right in the same change.
+- **The release publishes a plugin module or a catalog wrongly:** the `four-modules` unit is reverted
+  ([roadmap 7.1](../65-roadmap-after-1-0-0/architecture.md#71-this-repositorys-own-build)). The revert conflicts in two
+  gating tests of `build-logic`, which gained checks after the unit, and both go back with it:
+  - `PublishedModuleScriptsGatingTest` is deleted. It reads the scripts that go, and does not compile without what goes
+    with them: the shared helper `pluginLines`, and `PLUGIN_MODULE_KOTLIN_FLOOR` and `INCEPTION_YEAR` of
+    `RepositoryBuild`.
+  - `ConventionsApplyGatingTest` takes back the whole text it had before the unit, without the import of
+    `declareTestSets`.
+
+  The rest of the code uses nothing the unit brought, so it stays and works on the old scripts: the other units with the
+  guard's test, the footer check in `MultiplatformPublicationComponentTest` and the nested builds of
+  `buildframework.test-sets`. The contributors' guide and the changelog are set right in the same change. The fix is
+  published as 1.0.0 was, and the unit is made again on the fixed release, with both tests.
 
 ## 6. File-by-file changes
 
@@ -699,7 +708,7 @@ Both functions log at info already. Without the `publishing` extension the conve
 
 ### `four-modules`
 
-Its revert alone is the way back of [5.10](#510-when-a-release-is-at-fault).
+Its revert, with the two tests that [5.10](#510-when-a-release-is-at-fault) names, is the way back.
 
 **The root and the comments:**
 
@@ -1732,9 +1741,10 @@ The branch is `feat/issue-79-self-publication`. The units and their conventional
 | The nested builds of `buildframework.test-sets` ([section 13](#from-the-code-at-df00001)) | `test` |
 | `prose`, and this plan with the version it replaces in `superseded/` | `docs` |
 
-`four-modules` lands whole, since its revert is the way back. One pull request of type `build` closes [#79][i79] and
-[#56][i56]. No version moves (`CONTRIBUTING.md:364`). Kept out: the boards' changes of [8.4](#84-the-boards),
-`hs_err_pid*.log` and unrelated working-tree changes.
+`four-modules` lands whole, since its revert, with the two tests that [5.10](#510-when-a-release-is-at-fault) names, is
+the way back. One pull request of type `build` closes [#79][i79] and [#56][i56]. No version moves
+(`CONTRIBUTING.md:364`). Kept out: the boards' changes of [8.4](#84-the-boards), `hs_err_pid*.log` and unrelated
+working-tree changes.
 
 ## 12. Interfaces with sibling units
 
