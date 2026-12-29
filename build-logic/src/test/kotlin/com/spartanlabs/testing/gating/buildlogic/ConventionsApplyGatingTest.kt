@@ -71,6 +71,10 @@ class ConventionsApplyGatingTest {
         assertTrue("buildframework.testkit.home" in integrationTest.systemProperties, integrationTest.systemProperties.toString())
     }
 
+    private fun Project.assertTestRepository() {
+        assertTrue("publishAllPublicationsToTestRepository" in tasks.names, tasks.names.toString())
+    }
+
     private fun Project.assertCoordinates(publication: String) {
         val maven = extensions.getByType(PublishingExtension::class.java).publications.getByName(publication) as MavenPublication
         assertEquals("io.github.spartanlaboratories", maven.groupId)
@@ -93,6 +97,7 @@ class ConventionsApplyGatingTest {
     fun `a Gradle plugin module applies its conventions and evaluates`() {
         val project = project().published().applying(
             "buildframework.plugin-module", "buildframework.test-sets", "buildframework.nested-build-tests", "buildframework.publication",
+            "buildframework.test-repository",
         )
         project.extensions.getByType(GradlePluginDevelopmentExtension::class.java).plugins.create("sample") {
             id = "io.github.spartanlaboratories.sample"
@@ -108,18 +113,21 @@ class ConventionsApplyGatingTest {
         )
         project.assertTestSetTasks()
         project.assertCoordinates("pluginMaven")
+        project.assertTestRepository()
     }
 
     @JUnitTest
     fun `a version catalog module applies its conventions and evaluates`() {
         val project = project().published().applying(
             "version-catalog", "buildframework.kotlin-jvm", "buildframework.test-sets", "buildframework.publication",
+            "buildframework.test-repository",
         )
         project.extensions.getByType(TestSetsExtension::class.java).declare(TestSet.GATING, TestSet.DETERMINISTIC)
 
         project.evaluated()
 
         project.assertCoordinates("maven")
+        project.assertTestRepository()
         assertTrue(project.tasks.names.containsAll(listOf("gatingTest", "deterministicTest")), project.tasks.names.toString())
         assertFalse("dokkaGeneratePublicationHtml" in project.tasks.names, project.tasks.names.toString())
     }
@@ -132,6 +140,7 @@ class ConventionsApplyGatingTest {
             "buildframework.test-sets",
             "buildframework.nested-build-tests",
             "buildframework.publication",
+            "buildframework.test-repository",
         )
         project.declareComponentAndIntegration()
 
@@ -149,6 +158,7 @@ class ConventionsApplyGatingTest {
             listOf("io.github.spartanlaboratories", "module", "2.0.0-SNAPSHOT"),
             listOf(root.groupId, root.artifactId, root.version),
         )
+        project.assertTestRepository()
     }
 
     @JUnitTest

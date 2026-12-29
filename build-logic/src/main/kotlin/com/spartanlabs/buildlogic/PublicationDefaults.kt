@@ -196,7 +196,8 @@ fun Project.addTestRepository() {
  * Security-sensitive: this decides whether an artifact is signed. Only a build that publishes the
  * module to the test repository alone leaves signing off; every other case falls to signing.
  *
- * Applied after the module's signing is configured and its test repository added ([addTestRepository]).
+ * Applied after the module's test repository is added ([addTestRepository]). The module's signing may be configured
+ * before or after this call: the condition is set on every `Sign` task, also one registered later.
  */
 fun Project.leaveTestPublicationsUnsigned() {
     val signs = objects.property<Boolean>().convention(true)

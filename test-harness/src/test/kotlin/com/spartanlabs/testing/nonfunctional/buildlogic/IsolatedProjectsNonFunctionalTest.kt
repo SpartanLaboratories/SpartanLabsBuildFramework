@@ -108,18 +108,18 @@ class IsolatedProjectsNonFunctionalTest {
 
     @JUnitTest
     fun `of the two publishing modules, a signs nothing and b signs`() {
-        // One task for each of a module's publications, the implementation and the plugin marker.
+        // One task for each of a module's publications, the root module and the JVM module.
         assertEquals(
             mapOf(
-                ":a:signPluginMavenPublication" to TaskOutcome.SKIPPED,
-                ":a:signAPluginMarkerMavenPublication" to TaskOutcome.SKIPPED,
+                ":a:signKotlinMultiplatformPublication" to TaskOutcome.SKIPPED,
+                ":a:signJvmPublication" to TaskOutcome.SKIPPED,
             ),
             publishingModules.signingOutcomes("a"),
         )
         assertEquals(
             mapOf(
-                ":b:signPluginMavenPublication" to TaskOutcome.SUCCESS,
-                ":b:signBPluginMarkerMavenPublication" to TaskOutcome.SUCCESS,
+                ":b:signKotlinMultiplatformPublication" to TaskOutcome.SUCCESS,
+                ":b:signJvmPublication" to TaskOutcome.SUCCESS,
             ),
             publishingModules.signingOutcomes("b"),
         )

@@ -43,7 +43,7 @@ class AcceptanceModuleGatingTest {
             listOf("alias(spartan.plugins.build.jvm.library)", """id("buildframework.nested-build-tests")"""),
             plugins.lines().map { it.trim() }.filter { it.isNotEmpty() },
         )
-        listOf("buildframework.publication", "build.publishing", "maven-publish", "maven.publish")
+        listOf("buildframework.publication", "buildframework.test-repository", "build.publishing", "maven-publish", "maven.publish")
             .forEach { assertFalse(it in script, it) }
     }
 

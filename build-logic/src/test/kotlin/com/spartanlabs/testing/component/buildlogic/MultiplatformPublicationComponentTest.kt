@@ -37,16 +37,16 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Component tests - the multiplatform kind of `buildframework.publication`, with
- * `buildframework.multiplatform-library` applied before or after it, on an evaluated in-memory project: the
+ * Component tests - the multiplatform kind of `buildframework.publication`, with `buildframework.multiplatform-library`
+ * applied before or after it and `buildframework.test-repository` after it, on an evaluated in-memory project: the
  * publications `kotlinMultiplatform`, artifact `module`, and `jvm`, artifact `module-jvm`; the javadoc jar of each,
- * built by its Dokka jar task, and its sources jar; the generated root POM with its one dependency, on the JVM
- * artifact at scope `compile`, in place of any dependency written before it, and the documented failure of a module
- * with no JVM publication; the organization's entries in both generated POMs; Dokka's theme, failing a publication on
- * a warning, reporting undocumented declarations, and with one source link each from the module's `src` directory to
- * its folder on GitHub, and its source sets at language and API version 2.3; in a subproject, the theme's files under
- * the root project directory and the source links from the module's; and the test repository's signing condition on
- * every `Sign` task, satisfied with no task graph.
+ * built by its Dokka jar task, and its sources jar; the generated root POM with its one dependency, on the JVM artifact
+ * at scope `compile`, in place of any dependency written before it, and the documented failure of a module with no JVM
+ * publication; the organization's entries in both generated POMs; Dokka's theme, failing a publication on a warning,
+ * reporting undocumented declarations, and with one source link each from the module's `src` directory to its folder on
+ * GitHub, and its source sets at language and API version 2.3; in a subproject, the theme's files under the root
+ * project directory and the source links from the module's; and the test repository's signing condition on every `Sign`
+ * task, satisfied with no task graph.
  */
 class MultiplatformPublicationComponentTest {
 
@@ -55,8 +55,8 @@ class MultiplatformPublicationComponentTest {
     @TempDir lateinit var gradleUserHome: File
 
     private val orders = listOf(
-        listOf("buildframework.multiplatform-library", "buildframework.publication"),
-        listOf("buildframework.publication", "buildframework.multiplatform-library"),
+        listOf("buildframework.multiplatform-library", "buildframework.publication", "buildframework.test-repository"),
+        listOf("buildframework.publication", "buildframework.test-repository", "buildframework.multiplatform-library"),
     )
 
     // One for each publication.
@@ -72,7 +72,7 @@ class MultiplatformPublicationComponentTest {
     private fun Project.publication(name: String): MavenPublication =
         extensions.getByType(PublishingExtension::class.java).publications.getByName(name) as MavenPublication
 
-    // Each order of the two conventions, with the project built for it.
+    // Each order of the conventions, with the project built for it.
     private fun eachOrder(check: (Project, List<String>) -> Unit) = orders.indices.forEach { check(module(it), orders[it]) }
 
     //region publications and their jars

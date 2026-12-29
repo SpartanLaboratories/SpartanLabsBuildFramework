@@ -97,10 +97,10 @@ internal object ConventionSamples {
 
     /**
      * Sample two, a Gradle plugin module named `sample-plugin` in the group `sample.conventions` at `1.0.0-SNAPSHOT`: it
-     * applies `buildframework.plugin-module` and `buildframework.publication` and registers one plugin,
-     * `sample.conventions.greeter`. It holds the plugin's documented class and the two files the publication's Dokka
-     * theme copies from the root project directory, as placeholders. It holds no detekt baseline: no build of the sample
-     * runs detekt.
+     * applies `buildframework.plugin-module`, `buildframework.publication` and `buildframework.test-repository` and
+     * registers one plugin, `sample.conventions.greeter`. It holds the plugin's documented class and the two files the
+     * publication's Dokka theme copies from the root project directory, as placeholders. It holds no detekt baseline: no
+     * build of the sample runs detekt.
      *
      * @return the sample.
      */
@@ -118,12 +118,12 @@ internal object ConventionSamples {
 
     /**
      * Sample three, a Kotlin Multiplatform library named `sample-library` in the group `sample.conventions`, with the
-     * framework line at `1.0.0-SNAPSHOT` and the markers line at `2.0.0-SNAPSHOT`, which differ so that a publication at
-     * the wrong one shows: it applies `buildframework.markers-line`, `buildframework.multiplatform-library` and
-     * `buildframework.publication`, in that order, and sets its POM's name and description. It holds one documented
-     * interface in its shared sources, `sample.conventions.Greeter`, and the two files the publication's Dokka theme
-     * copies from the root project directory, as placeholders. It has no JavaScript target, so its Gradle properties
-     * need no switch for one.
+     * framework line at `1.0.0-SNAPSHOT` and the markers line at `2.0.0-SNAPSHOT`, which differ so that a publication
+     * at the wrong one shows: it applies `buildframework.markers-line`, `buildframework.multiplatform-library`,
+     * `buildframework.publication` and `buildframework.test-repository`, in that order, and sets its POM's name and
+     * description. It holds one documented interface in its shared sources, `sample.conventions.Greeter`, and the two
+     * files the publication's Dokka theme copies from the root project directory, as placeholders. It has no JavaScript
+     * target, so its Gradle properties need no switch for one.
      *
      * @return the sample.
      */
@@ -143,12 +143,13 @@ internal object ConventionSamples {
             .withFile("docs/brand/spartan-laboratories-logo.png", "placeholder\n")
 
     /**
-     * Sample four, two Gradle plugin modules `a` and `b` under a root project `sample-modules`, in the group
-     * `sample.conventions` at `1.0.0-SNAPSHOT`: each applies `buildframework.plugin-module` and
-     * `buildframework.publication` and registers one plugin, `sample.conventions.a` and `sample.conventions.b`, so that
-     * one build can publish each module to a repository of its own. The root project applies no plugin. It holds each
-     * plugin's documented class and, at the root, the two files the publication's Dokka theme copies from the root
-     * project directory, as placeholders.
+     * Sample four, two Kotlin Multiplatform libraries `a` and `b` under a root project `sample-modules`, in the group
+     * `sample.conventions` at `1.0.0-SNAPSHOT`: each applies `buildframework.multiplatform-library`,
+     * `buildframework.publication` and `buildframework.test-repository`, so that one build can publish each module to a
+     * repository of its own. Neither applies `buildframework.markers-line`, so the build's `version` is theirs and
+     * `-Pversion` sets it. The root project applies no plugin. It holds one documented interface in each module's shared
+     * sources, `sample.conventions.a.Greeter` and `sample.conventions.b.Greeter`, and, at the root, the two files the
+     * publication's Dokka theme copies from the root project directory, as placeholders.
      *
      * @return the sample.
      */
@@ -166,7 +167,7 @@ internal object ConventionSamples {
         ) { sample, module ->
             sample
                 .withFile("$module/${SampleProject.BUILD_SCRIPT_FILE}", publishingModuleScript(module))
-                .withFile("$module/src/main/kotlin/sample/conventions/$module/Plugin${module.uppercase()}.kt", modulePlugin(module))
+                .withFile("$module/src/commonMain/kotlin/sample/conventions/$module/Greeter.kt", moduleGreeter(module))
         }
 
     /**
@@ -287,6 +288,7 @@ internal object ConventionSamples {
         plugins {
             id("buildframework.plugin-module")
             id("buildframework.publication")
+            id("buildframework.test-repository")
         }
 
         gradlePlugin {
@@ -328,6 +330,7 @@ internal object ConventionSamples {
             id("buildframework.markers-line")
             id("buildframework.multiplatform-library")
             id("buildframework.publication")
+            id("buildframework.test-repository")
         }
 
         mavenPublishing {
@@ -338,22 +341,14 @@ internal object ConventionSamples {
         }
         """.trimIndent() + "\n"
 
-    // A module of the publishing-modules sample: its one plugin, `sample.conventions.<module>`, and its POM.
+    // A module of the publishing-modules sample, with its POM's name and description.
     private fun publishingModuleScript(module: String): String =
         //language=kotlin
         """
         plugins {
-            id("buildframework.plugin-module")
+            id("buildframework.multiplatform-library")
             id("buildframework.publication")
-        }
-
-        gradlePlugin {
-            plugins {
-                register("$module") {
-                    id = "sample.conventions.$module"
-                    implementationClass = "sample.conventions.$module.Plugin${module.uppercase()}"
-                }
-            }
+            id("buildframework.test-repository")
         }
 
         mavenPublishing {
@@ -364,20 +359,16 @@ internal object ConventionSamples {
         }
         """.trimIndent() + "\n"
 
-    // The plugin class of a module of the publishing-modules sample; applying it does nothing.
-    private fun modulePlugin(module: String): String =
+    // The shared API of a module of the publishing-modules sample.
+    private fun moduleGreeter(module: String): String =
         //language=kotlin
         """
         package sample.conventions.$module
 
-        import org.gradle.api.Plugin
-        import org.gradle.api.Project
-
-        /** A plugin of the publishing-modules sample; applying it does nothing. */
-        public class Plugin${module.uppercase()} : Plugin<Project> {
-            /** Does nothing. */
-            override fun apply(target: Project) {
-            }
+        /** Greets by name: the shared API of a module of the publishing-modules sample. */
+        public interface Greeter {
+            /** Returns a greeting for [name]. */
+            public fun greet(name: String): String
         }
         """.trimIndent() + "\n"
 

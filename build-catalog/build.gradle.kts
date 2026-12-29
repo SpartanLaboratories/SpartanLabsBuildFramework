@@ -18,6 +18,7 @@ plugins {
     id("buildframework.kotlin-jvm")
     id("buildframework.test-sets")
     id("buildframework.publication")
+    id("buildframework.test-repository")
 }
 
 //region the catalog and its publication

@@ -6,18 +6,15 @@ import com.spartanlabs.testing.support.buildlogic.applying
 import com.spartanlabs.testing.support.buildlogic.assertOrganizationPom
 import com.spartanlabs.testing.support.buildlogic.conventionProject
 import com.spartanlabs.testing.support.buildlogic.evaluated
-import com.spartanlabs.testing.support.buildlogic.onlyIfConditions
 //endregion
 
 //region 2. Intended Function
 import com.vanniktech.maven.publish.DeploymentValidation
 import org.gradle.api.Project
-import org.gradle.api.artifacts.repositories.MavenArtifactRepository
 import org.gradle.api.provider.Provider
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.plugin.devel.GradlePluginDevelopmentExtension
-import org.gradle.plugins.signing.Sign
 import org.gradle.plugins.signing.SigningExtension
 import org.jetbrains.dokka.gradle.DokkaExtension
 import org.jetbrains.dokka.gradle.engine.plugins.DokkaHtmlPluginParameters
@@ -42,19 +39,17 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Component tests - `buildframework.publication` applied by id to an in-memory project. For a version-catalog module,
- * without evaluation: the `maven` publication's coordinates and generated POM, signing by version, the `test`
- * repository and its deletion, and no Dokka, with or without the Kotlin JVM plugin, in any order. For a Gradle plugin
- * module, evaluated, with the convention applied before and after the kind plugin: `pluginMaven` and the marker
- * publication, the javadoc and sources jars. For a Gradle plugin module in Kotlin, in any order: Dokka with the
- * organization's theme, read from the root project directory in a subproject too; undocumented declarations reported in
- * every source set; one source link on every source set from the module's `src` directory to its folder on `main`, in a
- * subproject too; language and API versions that follow the compiler options; and the Maven Central task. No Dokka for
- * a Gradle plugin module without Kotlin, and neither Dokka nor a publication for a Kotlin module with no kind plugin.
- * For these two kinds, the wiring of the rule that leaves test publications unsigned: every `Sign` task carries its
- * condition, which holds while no task graph has decided otherwise. For a version-catalog module, with the Maven publish
- * plugin's Gradle properties set to the contrary: an upload to Maven Central releases nothing, and a release waits for
- * Central's validation. At a release version, the two tasks of the Maven publish plugin that the check of an upload
- * looks up exist, and the upload's has the version the check reads.
+ * without evaluation: the `maven` publication's coordinates and generated POM, signing by version, and no Dokka, with
+ * or without the Kotlin JVM plugin, in any order. For a Gradle plugin module, evaluated, with the convention applied
+ * before and after the kind plugin: `pluginMaven` and the marker publication, the javadoc and sources jars. For a
+ * Gradle plugin module in Kotlin, in any order: Dokka with the organization's theme, read from the root project
+ * directory in a subproject too; undocumented declarations reported in every source set; one source link on every
+ * source set from the module's `src` directory to its folder on `main`, in a subproject too; language and API versions
+ * that follow the compiler options; and the Maven Central task. No Dokka for a Gradle plugin module without Kotlin, and
+ * neither Dokka nor a publication for a Kotlin module with no kind plugin. For a version-catalog module, with the Maven
+ * publish plugin's Gradle properties set to the contrary: an upload to Maven Central releases nothing, and a release
+ * waits for Central's validation. At a release version, the two tasks of the Maven publish plugin that the check of an
+ * upload looks up exist, and the upload's has the version the check reads.
  */
 class PublicationConventionComponentTest {
 
@@ -129,29 +124,6 @@ class PublicationConventionComponentTest {
     @JUnitTest
     fun `catalog - signing is required at a release version`() {
         assertTrue(catalogModule("1.0.0").extensions.getByType(SigningExtension::class.java).isRequired)
-    }
-
-    @JUnitTest
-    fun `catalog - the test repository is a file repository in the build directory, emptied before a publication`() {
-        val project = catalogModule()
-
-        val repository = project.extensions.getByType(PublishingExtension::class.java).repositories.getByName("test")
-            as MavenArtifactRepository
-        assertEquals("file", repository.url.scheme)
-        assertEquals(projectDir.resolve("build/test-repo").canonicalFile, File(repository.url).canonicalFile)
-        assertTrue("deleteTestRepository" in project.tasks.names)
-        val publishAll = project.tasks.getByName("publishAllPublicationsToTestRepository")
-        assertTrue("deleteTestRepository" in publishAll.taskDependencies.getDependencies(publishAll).map { it.name })
-    }
-
-    @JUnitTest
-    fun `catalog - publishing to the test repository empties it first and publishing to Maven Central does not`() {
-        val project = catalogModule()
-
-        val toTest = project.tasks.getByName("publishMavenPublicationToTestRepository")
-        assertTrue("deleteTestRepository" in toTest.taskDependencies.getDependencies(toTest).map { it.name })
-        val toCentral = project.tasks.getByName("publishMavenPublicationToMavenCentralRepository")
-        assertFalse("deleteTestRepository" in toCentral.taskDependencies.getDependencies(toCentral).map { it.name })
     }
 
     @JUnitTest
@@ -398,36 +370,6 @@ class PublicationConventionComponentTest {
         assertFalse(project.pluginManager.hasPlugin("org.jetbrains.dokka"))
         assertFalse("dokkaGeneratePublicationHtml" in project.tasks.names)
         assertEquals(emptySet(), project.publicationNames())
-    }
-    //endregion
-
-    //region signing rule wiring
-    private val signingRuleReason = "a publication goes to another repository than the test repository"
-
-    // Each kind's module, by the names of its Sign tasks, one for each of its publications.
-    private fun modulesBySignTasks(): Map<Set<String>, Project> = mapOf(
-        setOf("signMavenPublication") to catalogModule(),
-        setOf("signPluginMavenPublication", "signSamplePluginMarkerMavenPublication") to pluginModule(conventionFirst = false),
-    )
-
-    @JUnitTest
-    fun `signing - every Sign task of a published module carries the test repository's condition`() {
-        modulesBySignTasks().forEach { (names, project) ->
-            val signTasks = project.tasks.withType(Sign::class.java).toList()
-
-            assertEquals(names, signTasks.map { it.name }.toSet())
-            signTasks.forEach { assertTrue(signingRuleReason in it.onlyIfConditions(), "${it.name}: ${it.onlyIfConditions()}") }
-        }
-    }
-
-    @JUnitTest
-    fun `signing - with no task graph the condition is satisfied, so signing stays as the plugin set it`() {
-        modulesBySignTasks().forEach { (names, project) ->
-            val signTasks = project.tasks.withType(Sign::class.java).toList()
-
-            assertEquals(names, signTasks.map { it.name }.toSet())
-            signTasks.forEach { assertEquals(true, it.onlyIfConditions()[signingRuleReason], it.name) }
-        }
     }
     //endregion
 }

@@ -13,8 +13,8 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Deterministic tests - the signing decision of `buildframework.publication`, on the names of the publish tasks
- * Gradle registers: a build signs a module's publications unless every publish task of the module it runs publishes to
+ * Deterministic tests - the signing decision of `buildframework.test-repository`, on the names of the publish
+ * tasks Gradle registers: a build signs a module's publications unless every publish task of the module it runs publishes to
  * the test repository; a repository whose name merely ends in `Test` is another repository.
  */
 class SigningDecisionDeterministicTest {

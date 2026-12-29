@@ -213,8 +213,9 @@ registerBuildLogicTestSetTask(
 ).configure { readsRepositoryFiles() }
 registerBuildLogicTestSetTask(
     "deterministic",
-    "Deterministic - pure checks of the test sets, their selection, the catalog helpers, the publication " +
-        "convention's signing and upload decisions and the readers and link rules of the project site's tests.",
+    "Deterministic - pure checks of the test sets, their selection, the catalog helpers, the test repository's " +
+        "signing decision, the publication convention's upload decision and the readers and link rules of the " +
+        "project site's tests.",
 )
 registerBuildLogicTestSetTask(
     "nonfunctional",

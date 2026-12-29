@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Gating tests - build-logic's convention ids: its script plugins are exactly the eight `buildframework.*` ids, none
+ * Gating tests - build-logic's convention ids: its script plugins are exactly the `buildframework.*` ids listed here, none
  * carries the framework's own id prefix, build-logic sets no group, every test set folder has its task, and `test`
  * selects each but the integration and nonfunctional sets, which are off `check`, and no script reads a version catalog,
  * which an in-memory project does not have.
@@ -34,7 +34,7 @@ class ConventionIdsGatingTest {
     private fun File.pluginId(): String = name.removeSuffix(".gradle.kts")
 
     @JUnitTest
-    fun `the script plugins are exactly the eight conventions`() {
+    fun `the script plugins are exactly these conventions`() {
         assertEquals(
             listOf(
                 "buildframework.common-check",
@@ -44,6 +44,7 @@ class ConventionIdsGatingTest {
                 "buildframework.nested-build-tests",
                 "buildframework.plugin-module",
                 "buildframework.publication",
+                "buildframework.test-repository",
                 "buildframework.test-sets",
             ),
             scripts().map { it.pluginId() },

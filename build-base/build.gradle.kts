@@ -13,6 +13,7 @@ plugins {
     id("buildframework.test-sets")
     id("buildframework.nested-build-tests")
     id("buildframework.publication")
+    id("buildframework.test-repository")
 }
 
 //region the plugin and its publication

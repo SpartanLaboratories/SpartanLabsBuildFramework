@@ -1,9 +1,7 @@
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.buildlogic.RepositoryBuild
-import com.spartanlabs.buildlogic.addTestRepository
 import com.spartanlabs.buildlogic.dependOnJvmPublication
-import com.spartanlabs.buildlogic.leaveTestPublicationsUnsigned
 import com.spartanlabs.buildlogic.organizationDefaults
 import com.spartanlabs.buildlogic.refuseReleasingUpload
 import com.spartanlabs.buildlogic.themeDokka
@@ -22,9 +20,8 @@ import com.vanniktech.maven.publish.VersionCatalog
 // does not depend on the order in which the module's kind plugin and this convention are applied; Maven Central with
 // signing; the organization's POM; the coordinates at the module's group, name and version; Dokka with the
 // organization's theme for a Gradle plugin module written in Kotlin and for a Kotlin Multiplatform library, whose root
-// POM depends on its JVM artifact; and the `test` file repository the tests resolve from, whose publications are left
-// unsigned in a build that publishes nowhere else. Each module sets its own POM name and description. A module on
-// another version line sets `version` before applying this convention, as `buildframework.markers-line` does.
+// POM depends on its JVM artifact. Each module sets its own POM name and description. A module on another version line
+// sets `version` before applying this convention, as `buildframework.markers-line` does.
 // An upload to Maven Central releases nothing; `publishAndReleaseToMavenCentral` releases.
 // A build that releases another module and only uploads this one fails before any of its tasks runs.
 // The release is the irreversible step: a version released to Maven Central cannot be changed or uploaded again.
@@ -84,11 +81,4 @@ plugins.withId("java-gradle-plugin") {
         logger.info("buildframework: Dokka applied and themed in {}", path)
     }
 }
-//endregion
-
-//region test repository
-addTestRepository()
-// After the signing above and the test repository: the rule skips the Sign tasks signAllPublications() made in a build
-// whose publish tasks all end in the test repository's name.
-leaveTestPublicationsUnsigned()
 //endregion

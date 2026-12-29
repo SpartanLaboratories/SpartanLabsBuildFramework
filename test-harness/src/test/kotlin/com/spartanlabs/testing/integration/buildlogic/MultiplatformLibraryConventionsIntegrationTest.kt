@@ -34,14 +34,14 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Integration tests - `buildframework.markers-line`, `buildframework.multiplatform-library` and
- * `buildframework.publication` in a nested build of a Kotlin Multiplatform library that holds a signing key, published
- * twice to its `test` repository: the root module and the JVM module at the markers line's version with their files,
- * Dokka's pages in both javadoc jars and the shared sources in the JVM module's sources jar; the root POM's one
- * dependency, on the JVM artifact, and the JVM POM's on the standard library 2.3.0; Java 11 on the JVM module's
- * variants and its classes; and no signature, although the key is there. Then the same library with no signing key,
- * published at the release version `2.0.0` to its `test` repository: the build succeeds and signs nothing, where the
- * publishing plugin alone requires a signature.
+ * Integration tests - `buildframework.markers-line`, `buildframework.multiplatform-library`,
+ * `buildframework.publication` and `buildframework.test-repository` in a nested build of a Kotlin Multiplatform library
+ * that holds a signing key, published twice to its `test` repository: the root module and the JVM module at the markers
+ * line's version with their files, Dokka's pages in both javadoc jars and the shared sources in the JVM module's
+ * sources jar; the root POM's one dependency, on the JVM artifact, and the JVM POM's on the standard library 2.3.0;
+ * Java 11 on the JVM module's variants and its classes; and no signature, although the key is there. Then the same
+ * library with no signing key, published at the release version `2.0.0` to its `test` repository: the build succeeds
+ * and signs nothing, where the publishing plugin alone requires a signature.
  *
  * The sample reaches the conventions through an included copy of `build-logic`. All three publications run before the
  * methods, the release in a workspace of its own, so every method that reads the snapshot reads the files of the second.
