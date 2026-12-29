@@ -11,7 +11,7 @@
       {"id": "platform", "label": "platform", "value": "**Gradle plugin · Java 17**"},
       {"id": "plugin-id", "label": "plugin id", "value": "**io.github.spartanlaboratories.build.jvm-library**"},
       {"id": "module", "label": "module", "value": "**build-jvm-library**"},
-      {"id": "release", "label": "release", "value": "**1.0.1 · 2026-12-27**"},
+      {"id": "release", "label": "release", "value": "**1.1.0 · 2026-12-29**"},
       {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
@@ -671,7 +671,7 @@
           "id": "list",
           "kind": "list",
           "items": [
-            {"id": "version-1-0-0-framework", "text": "Version `1.1.0`, the framework's line. The last release is `1.0.1`, of 2026-12-27."},
+            {"id": "version-1-0-0-framework", "text": "Version `1.2.0`, the framework's line. The last release is `1.1.0`, of 2026-12-29."},
             {
               "id": "checked-on-check-api-build",
               "text": "Checked on `check`: `api/build-jvm-library.api`, which is empty and has to stay so until something is made public."
@@ -732,7 +732,7 @@
             },
             {
               "id": "consumed-by-libraries-this-organization",
-              "text": "Consumed by libraries of this organization, and by this repository's own build, whose two test modules apply the latest release; both resolve it from Maven Central."
+              "text": "Consumed by libraries of this organization, and by this repository's own build, whose two test modules apply the release `1.0.0`; both resolve it from Maven Central."
             }
           ]
         }
@@ -743,7 +743,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-28",
+      "sub": "2 items · 2026-12-29",
       "body": [
         {
           "id": "roadmap",
@@ -813,7 +813,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
               "chain": {
-                "landed": 8,
+                "landed": 9,
                 "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
@@ -826,8 +826,8 @@
                   {"name": "Plugin modules and catalogs in the publishing plugin", "state": "done"},
                   {"name": "The framework's modules on a release", "state": "todo"},
                   {"name": "KotlinBottools onto the framework", "state": "done"},
-                  {"name": "The Kotlin a library promises its consumers", "state": "current"},
-                  {"name": "Test fixtures of a published module", "state": "todo"},
+                  {"name": "The Kotlin a library promises its consumers", "state": "done"},
+                  {"name": "Test fixtures of a published module", "state": "current"},
                   {"name": "WebTools: the JVM modules", "state": "todo"},
                   {"name": "MyGameTools onto the framework", "state": "todo"},
                   {"name": "The Gradle the framework is tested on", "state": "todo"},
@@ -908,6 +908,14 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The Kotlin a library promises its consumers",
                       "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-69",
+                      "issue": 69,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "Test fixtures of a published module",
+                      "board": true,
                       "badges": [{"id": "open", "text": "open"}]
                     },
                     {
@@ -923,7 +931,7 @@
                 {
                   "id": "31-more-its-issues-touch",
                   "kind": "text",
-                  "text": "31 more of its issues touch other systems, or are other repositories'.",
+                  "text": "30 more of its issues touch other systems, or are other repositories'.",
                   "role": "more"
                 }
               ]
@@ -935,7 +943,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-28",
+      "sub": "1 open · 2026-12-29",
       "body": [
         {
           "id": "issues",
@@ -1007,6 +1015,10 @@
               "text": "[#68](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/68) [The Kotlin a library promises its consumers](board:68) — the issue board that made the setting `kotlinFloor` the default of the language version and of the standard library a library publishes; [as built](file:docs/plans/68-kotlin-consumer-floor/final-implementation.md), [its consequences and known gaps](file:docs/plans/68-kotlin-consumer-floor/consequences.md)"
             },
             {
+              "id": "69-test-fixtures-published-module",
+              "text": "[#69](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/69) [Test fixtures of a published module](board:69) — the issue board that took the framework's line to `1.2.0`; [as built](file:docs/plans/69-test-fixtures/final-implementation.md), [its consequences and known gaps](file:docs/plans/69-test-fixtures/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -1031,6 +1043,7 @@
       "63": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder",
       "65": "at:docs/plans/65-roadmap-after-1-0-0",
       "68": "at:docs/plans/68-kotlin-consumer-floor",
+      "69": "at:docs/plans/69-test-fixtures",
       "78": "at:docs/plans/78-plugin-and-catalog-modules"
     }
   }

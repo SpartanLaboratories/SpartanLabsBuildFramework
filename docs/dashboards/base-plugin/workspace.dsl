@@ -1,5 +1,5 @@
 // base-plugin — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-68-kotlin-consumer-floor 5270ce3 (2026-12-28). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-69-test-fixtures 9deefea (2026-12-29). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -17,7 +17,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 seam = component "Target seam" "registerTestSetTasks and addTestDependencies: what a plugin that brings a Kotlin target calls for the seven set tasks and the test dependencies." "extension functions · experimental" "Public"
                 framework = component "SpartanBuildFramework" "The framework version of this build-base, which the other plugins compare with their own." "object · experimental" "Public"
                 kotlinFloor = component "kotlinFloorRelease" "The Kotlin release the setting kotlinFloor names, or a failure that names the setting." "function · experimental" "Public"
-                optin = component "ExperimentalSpartanBuildApi" "The opt-in marker of what the other plugins call: a use without it does not compile." "annotation" "Public"
+                optin = component "ExperimentalSpartanBuildApi" "The opt-in marker of the framework's experimental API, most of it what the other plugins call: a use without it does not compile." "annotation" "Public"
                 testset = component "TestSet" "The seven named test sets, their task names and the package pattern each selects." "internal enum" "Internal"
                 // ---- what the plugin does ----
                 plugin = component "BuildBasePlugin" "The plugin's entry: creates the extension, sets the defaults, and reacts to the Java and Kotlin plugins." "internal class · Plugin of Project" "Internal"
@@ -37,7 +37,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.jvm -> repo.base.seam "Calls, with the test source set"
         repo.jvm -> repo.base.framework "Compares its version with"
         repo.pub -> repo.base.plugin "Applies"
-        repo.pub -> repo.base.ext "Adds four blocks to"
+        repo.pub -> repo.base.ext "Adds five blocks to"
         repo.pub -> repo.base.framework "Compares its version with"
         repo.jvm -> repo.base.kotlinFloor "Reads the floor with"
         repo.pub -> repo.base.kotlinFloor "Reads the floor its checks hold a module to with"

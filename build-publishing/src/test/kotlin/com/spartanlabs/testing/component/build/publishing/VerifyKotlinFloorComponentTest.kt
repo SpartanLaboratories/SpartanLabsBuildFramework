@@ -38,8 +38,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Component tests - the action of `verifyKotlinFloor`, on a task of an in-memory project whose inputs are files and
  * records the test writes: a pass and its report, each kind of finding and their order, a standard library that is
  * missing or is reported once, a floor that is no release, a jar of the module or of a dependency and a module metadata
- * file that cannot be read, a version that cannot be compared, dependencies that do not match their names, and the
- * report of an earlier run, which each failure removes.
+ * file that cannot be read, a version that cannot be compared, dependencies that do not match their names, the
+ * report of an earlier run, which each failure removes, and the same of test fixtures and of the libraries they bring.
  */
 class VerifyKotlinFloorComponentTest {
 
@@ -177,6 +177,134 @@ class VerifyKotlinFloorComponentTest {
 
         val findings = message.lines().filter { it.startsWith("  - ") }
         assertEquals(listOf("  - $STDLIB:2.5.0, above 2.3: asked for by $newer, through $middle"), findings)
+    }
+    //endregion
+
+    //region test fixtures
+    /** The task with test fixtures of its module: their [jar], and what a consumer compiles against through them. */
+    private fun VerifyKotlinFloor.withFixtures(
+        jar: File,
+        graph: ConsumerGraph,
+        vararg dependencies: Pair<File, String>,
+    ): VerifyKotlinFloor = also { task ->
+        task.testFixturesJars.from(jar)
+        task.testFixturesDependencies.set(dependencies.map { it.first })
+        task.testFixturesDependencyNames.set(dependencies.map { it.second })
+        task.testFixturesGraph.set(graph)
+    }
+
+    private fun fixturesJar(version: List<Int> = listOf(2, 3, 0)): File =
+        jar("own-test-fixtures.jar", "a/F.class" to classFile(version))
+
+    private fun above(name: String): File = jar(name, "x/X.class" to classFile(listOf(2, 5, 0)))
+
+    @JUnitTest
+    fun `test fixtures at the floor pass, and the report counts them apart`() {
+        val shared = jar("dep.jar", "d/D.class" to classFile()) to newer
+        val more = jar("more.jar", "m/M.class" to classFile()) to "com.example:more:1.0"
+        val task = task(dependencies = listOf(shared)).withFixtures(fixturesJar(), graph("2.3.0"), shared, more)
+
+        task.verify()
+
+        assertEquals(
+            "kotlin floor 2.3.0 (Kotlin metadata and kotlin-stdlib up to 2.3): 1 Kotlin class in 1 jar, 1 metadata " +
+                "file, 1 Kotlin class in 1 dependency jar; test fixtures: 1 Kotlin class in 1 jar, 1 Kotlin class in " +
+                "1 dependency jar more\n",
+            task.report.get().asFile.readText(),
+        )
+    }
+
+    @JUnitTest
+    fun `what is above the floor in test fixtures is listed after the module's own, with their hint`() {
+        val task = task(jars = listOf(above("own.jar"))).withFixtures(
+            fixturesJar(listOf(2, 5, 0)),
+            graph("2.5.0"),
+            above("kotlin-stdlib-2.5.0.jar") to "$STDLIB:2.5.0",
+            above("newer-1.0.jar") to newer,
+        )
+
+        assertEquals(
+            """
+            |:verifyKotlinFloor: the module breaks its Kotlin 2.3.0 floor (Kotlin metadata and kotlin-stdlib up to 2.3):
+            |  - own.jar!x/X.class: Kotlin metadata 2.5.0, above 2.3
+            |  - own-test-fixtures.jar!a/F.class: Kotlin metadata 2.5.0, above 2.3
+            |  - $STDLIB:2.5.0, above 2.3: asked for by $newer, through $middle, on the test fixtures' compile classpath
+            |  - newer-1.0.jar!x/X.class: Kotlin metadata 2.5.0, above 2.3, of $newer, through $middle, on the test fixtures' compile classpath
+            |Compile the module and its test fixtures at the floor, take an older version of the dependency or declare it with implementation, in the test fixtures with testFixturesImplementation, or raise spartanBuild.kotlinFloor. A compiler often reads one line ahead, which Kotlin does not promise, so the check holds the module to the floor's own line.
+            """.trimMargin(),
+            assertFailsWith<VerificationException> { task.verify() }.message,
+        )
+        assertFalse(task.report.get().asFile.exists())
+    }
+
+    @JUnitTest
+    fun `what is on both class paths is reported once, as the module's, with the module's hint`() {
+        val shared = arrayOf(
+            above("kotlin-stdlib-2.5.0.jar") to "$STDLIB:2.5.0",
+            above("newer-1.0.jar") to newer,
+        )
+        val task = task(dependencies = shared.toList(), graph = graph("2.5.0"))
+            .withFixtures(fixturesJar(), graph("2.5.0"), *shared)
+
+        val message = assertFailsWith<VerificationException> { task.verify() }.message.orEmpty()
+
+        assertEquals(
+            listOf(
+                "  - $STDLIB:2.5.0, above 2.3: asked for by $newer, through $middle",
+                "  - newer-1.0.jar!x/X.class: Kotlin metadata 2.5.0, above 2.3, of $newer, through $middle",
+            ),
+            message.lines().filter { it.startsWith("  - ") },
+        )
+        assertFalse("testFixturesImplementation" in message, message)
+    }
+
+    @JUnitTest
+    fun `a standard library that the test fixtures' variant publishes too is reported once`() {
+        val task = task(metadata = metadata("2.5.0")).withFixtures(fixturesJar(), graph("2.5.0"))
+
+        val message = assertFailsWith<VerificationException> { task.verify() }.message.orEmpty()
+
+        assertEquals(
+            listOf(
+                "  - $STDLIB:2.5.0, above 2.3: asked for by $newer, through $middle, on the test fixtures' compile " +
+                    "classpath",
+            ),
+            message.lines().filter { it.startsWith("  - ") },
+        )
+    }
+
+    private fun assertCannotRead(broken: File, task: VerifyKotlinFloor) {
+        assertEquals(
+            ":verifyKotlinFloor: cannot read $broken: broken.jar!a/A.class: not a class file",
+            assertFailsWith<GradleException> { task.verify() }.message,
+        )
+        assertFalse(task.report.get().asFile.exists())
+    }
+
+    @JUnitTest
+    fun `a jar of the test fixtures that cannot be read fails with its path, and leaves no report`() {
+        val broken = jar("broken.jar", "a/A.class" to "not a class".toByteArray())
+
+        assertCannotRead(broken, task().withFixtures(broken, graph("2.3.0")))
+    }
+
+    @JUnitTest
+    fun `a library of the test fixtures that cannot be read fails with its path, and leaves no report`() {
+        val broken = jar("broken.jar", "a/A.class" to "not a class".toByteArray())
+
+        assertCannotRead(broken, task().withFixtures(fixturesJar(), graph("2.3.0"), broken to "more"))
+    }
+
+    @JUnitTest
+    fun `libraries of the test fixtures that do not match their names fail, and leave no report`() {
+        val task = task().withFixtures(fixturesJar(), graph("2.3.0"))
+        task.testFixturesDependencyNames.add(middle)
+
+        assertEquals(
+            ":verifyKotlinFloor: 0 dependencies with 1 names",
+            assertFailsWith<IllegalStateException> { task.verify() }.message,
+        )
+        assertFalse(task.report.get().asFile.exists())
     }
     //endregion
 

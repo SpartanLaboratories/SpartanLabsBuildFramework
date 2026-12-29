@@ -5,13 +5,13 @@
   "header": {
     "trail": "[SpartanLabsBuildFramework](at:docs/dashboards) › publishing-plugin",
     "name": "Publishing plugin",
-    "function": "Publishes a Kotlin/JVM library, a module of Gradle plugins written in Kotlin or a version catalog, signed, to Maven Central, with a POM and, for the first two, their sources and their API reference, from four blocks it adds to spartanBuild, and registers the published-output checks.",
+    "function": "Publishes a Kotlin/JVM library, a module of Gradle plugins written in Kotlin or a version catalog, signed, to Maven Central, with a POM and, for the first two, their sources and their API reference, from five blocks it adds to spartanBuild; does with a module's test fixtures what the module says; and registers the published-output checks.",
     "chips": [
       {"from": "version"},
       {"id": "platform", "label": "platform", "value": "**Gradle plugin · Java 17**"},
       {"id": "plugin-id", "label": "plugin id", "value": "**io.github.spartanlaboratories.build.publishing**"},
       {"id": "module", "label": "module", "value": "**build-publishing**"},
-      {"id": "release", "label": "release", "value": "**1.0.1 · 2026-12-27**"},
+      {"id": "release", "label": "release", "value": "**1.1.0 · 2026-12-29**"},
       {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
@@ -19,12 +19,12 @@
     ]
   },
   "figures": [
-    {"id": "source", "label": "Source", "value": "12 files", "note": "1,139 lines · one package, the checks' files apart"},
-    {"id": "types", "label": "Types", "value": "6 public", "note": "4 internal"},
+    {"id": "source", "label": "Source", "value": "15 files", "note": "1,388 lines · one package, the checks' files apart"},
+    {"id": "types", "label": "Types", "value": "8 public", "note": "4 internal"},
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
     {"id": "required-settings", "label": "Required settings", "value": "3", "note": "repository.url · pom.description · apiDocs.footer, or Dokka's own"},
-    {"id": "tests", "label": "Tests", "value": "33 classes", "note": "across 4 test sets, the checks' apart"},
-    {"id": "open-issues", "label": "Open issues", "value": "6", "note": "6 untyped"}
+    {"id": "tests", "label": "Tests", "value": "36 classes", "note": "across 4 test sets, the checks' apart"},
+    {"id": "open-issues", "label": "Open issues", "value": "5", "note": "5 untyped"}
   ],
   "sides": {"server": "the settings", "client": "the publication", "wire": "the API reference", "consumer": "a library's build", "external": "outside the build"},
   "words": {"sends": "Hands on"},
@@ -36,7 +36,7 @@
       "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
       "alt": "Component map of publishing-plugin",
       "map": {
-        "h": 570,
+        "h": 640,
         "lanes": [
           {"id": "what-build-script-sets", "text": "WHAT A BUILD SCRIPT SETS", "at": {"x": 40, "y": 34}, "align": "start"},
           {"id": "what-plugin-does-with-it", "text": "WHAT THE PLUGIN DOES WITH IT", "at": {"x": 420, "y": 34}, "align": "start"}
@@ -106,6 +106,23 @@
             }
           },
           {
+            "id": "testFixtures",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 328,
+            "w": 320,
+            "h": 74,
+            "t": "testFixtures { … } · TestFixturesSettings",
+            "s": ["publication: no default", "KEPT_OUT leaves the test fixtures out", "PUBLISHED publishes them on purpose"],
+            "d": {
+              "role": "What the publication does with the test fixtures of a module that applies Gradle's java-test-fixtures. Unset, Gradle publishes them as it always does. PUBLISHED is Experimental: a script that names it opts in with @OptIn(ExperimentalSpartanBuildApi::class). The setting is final once the script and its afterEvaluate actions have run, or once one of those has read what the module publishes; on a version catalog it has no effect.",
+              "vis": "public · abstract class, with the enum TestFixturesPublication",
+              "files": ["TestFixturesSettings.kt"],
+              "threads": ["configuration", "task-worker"]
+            }
+          },
+          {
             "id": "id",
             "side": "client",
             "vis": "pub",
@@ -130,11 +147,11 @@
             "x": 420,
             "y": 106,
             "w": 540,
-            "h": 436,
+            "h": 506,
             "t": "BuildPublishingPlugin",
             "s": "applies base, Dokka and the Maven publish plugin's base; reads nothing while applied",
             "d": {
-              "role": "Checks the framework version, applies its three plugins, adds the blocks to spartanBuild, then configures the publications, the API reference and the checks. What depends on the whole script waits for its end: the module's kind first, then the publication, then the source links, the organization and the markers.",
+              "role": "Checks the framework version, applies its three plugins, adds the blocks to spartanBuild, then configures the publications, the API reference, the test fixtures and the checks. What depends on the whole script waits for its end: the module's kind first, then the publication and the fixtures it keeps out, then the source links, the organization, the markers and the fixtures it publishes.",
               "vis": "internal · Plugin<Project>",
               "files": ["BuildPublishingPlugin.kt", "FrameworkVersion.kt", "RequiredSetting.kt"],
               "threads": ["configuration"]
@@ -231,6 +248,26 @@
               "files": ["GitHubRepository.kt"],
               "threads": ["configuration", "task-worker"]
             }
+          },
+          {
+            "id": "fixtures",
+            "side": "client",
+            "vis": "int",
+            "x": 440,
+            "y": 534,
+            "w": 500,
+            "h": 56,
+            "t": "The module's test fixtures",
+            "s": [
+              "kept out: no variant of theirs is published · on purpose: under the",
+              "module's published coordinates, in the API reference, in explicit API mode"
+            ],
+            "d": {
+              "role": "KEPT_OUT leaves the three variants java-test-fixtures makes out of the publication, their sources included; the other modules of the build can still use the fixtures. PUBLISHED puts them in the API reference, compiles them in the explicit API mode of the module's own code and has a consumer find them by the coordinates the module is published under, beside the project's own where the two differ. A script can take either back in Dokka's or the compile task's own settings.",
+              "vis": "internal · functions",
+              "files": ["TestFixtures.kt", "TestFixturesExplicitApi.kt"],
+              "threads": ["configuration"]
+            }
           }
         ]
       },
@@ -257,7 +294,9 @@
         "publication": "repo.pub.publication",
         "supported": "repo.pub.supported",
         "docs": "repo.pub.docs",
-        "links": "repo.pub.links"
+        "links": "repo.pub.links",
+        "testFixtures": "repo.pub.testFixtures",
+        "fixtures": "repo.pub.fixtures"
       }
     },
     {
@@ -276,11 +315,11 @@
           "kind": "Gradle's configuration thread",
           "daemon": false,
           "created": "by Gradle, when the module is configured; not at all when the configuration cache is reused",
-          "runs": "the plugin's apply, the module's script, then the module check, the main publication, the source links, the organization and the markers' names and descriptions, after the script has run.",
+          "runs": "the plugin's apply, the module's script, then the module check, the main publication, the test fixtures it keeps out, the source links, the organization, the markers' names and descriptions and the test fixtures it publishes, after the script has run.",
           "sends": ["the configured tasks, to Gradle"],
           "note": "",
           "start": {"kind": "eager", "word": "eager"},
-          "short": "the plugin, and two steps after the script"
+          "short": "the plugin, and what follows the script"
         },
         {
           "name": "graph-ready",
@@ -570,15 +609,15 @@
             "id": "add-four-blocks",
             "from": "plugin",
             "to": "spartanbuild",
-            "label": "add four blocks",
-            "n": "repository, pom, apiDocs and checks open beside the base plugin's own settings."
+            "label": "add five blocks",
+            "n": "repository, pom, apiDocs, checks and testFixtures open beside the base plugin's own settings."
           },
           {
             "id": "register-five-checks",
             "from": "plugin",
             "to": "checks",
-            "label": "register the six checks",
-            "n": "The release-metadata check at once, in a module of any kind; the five checks of the jar once the Kotlin JVM plugin is applied. The checks have a board of their own."
+            "label": "register the checks",
+            "n": "The release-metadata check at once, in a module of any kind; the five checks of the jar and the test-fixtures check once the Kotlin JVM plugin is applied. The checks have a board of their own."
           },
           {
             "id": "url-description-footer",
@@ -600,7 +639,7 @@
             "from": "plugin",
             "to": "publication",
             "label": "make the main publication",
-            "n": "For a library: the jar, the sources jar and the API reference as the javadoc jar, at the project's coordinates. A Gradle plugin has the same and a marker for each plugin; a catalog has its file alone."
+            "n": "For a library: the jar, the sources jar and the API reference as the javadoc jar, at the project's coordinates, and the test fixtures of a module that has some, unless it keeps them out. A Gradle plugin has the same and a marker for each plugin; a catalog has its file alone."
           },
           {
             "id": "publishandreleasetomavencentral",
@@ -628,7 +667,7 @@
             "from": "publication",
             "to": "checks",
             "label": "metadata fit to go?",
-            "n": "verifyReleasableMetadata runs before every publication; its failure stops the upload."
+            "n": "verifyReleasableMetadata runs before every publication, and so does verifyTestFixturesPublication in a module with a jar; it is skipped while testFixtures.publication is unset. A failure of either stops the upload."
           },
           {"id": "upload-signed", "from": "publication", "to": "maven-central", "label": "upload, signed", "n": "All modules of the build as one deployment."},
           {
@@ -667,7 +706,7 @@
                 {"id": "base-plugin", "text": "the base plugin"},
                 {"id": "dokka", "text": "Dokka"},
                 {"id": "base-maven-publish-plugin", "text": "the base of the Maven publish plugin"},
-                {"id": "four-blocks-on-spartanbuild", "text": "four blocks on `spartanBuild`"},
+                {"id": "four-blocks-on-spartanbuild", "text": "five blocks on `spartanBuild`"},
                 {"id": "publication-s-defaults", "text": "the publication's defaults"},
                 {"id": "api-reference", "text": "the API reference"},
                 {"id": "checks", "text": "the checks"}
@@ -686,9 +725,11 @@
               "items": [
                 {"id": "is-module-kotlin-jvm-library", "text": "which kind of module is it? A library, a Gradle plugin, a version catalog, or refused"},
                 {"id": "make-publication-maven", "text": "make the main publication: `maven`, or have Gradle's `pluginMaven` completed"},
+                {"id": "keep-fixtures-out", "text": "leave the test fixtures' variants out, with `KEPT_OUT`"},
                 {"id": "link-sources", "text": "link the sources"},
                 {"id": "name-organization-in-pom", "text": "name the organization in the POMs"},
-                {"id": "name-and-describe-markers", "text": "name and describe each plugin's marker"}
+                {"id": "name-and-describe-markers", "text": "name and describe each plugin's marker"},
+                {"id": "publish-fixtures", "text": "put the fixtures in the API reference and under the published coordinates, with `PUBLISHED`"}
               ]
             },
             {"id": "another-plugin-s-order-does", "kind": "note", "text": "Another plugin's order does not matter: each of these waits for the script's end."}
@@ -740,12 +781,17 @@
             {
               "id": "script-s-own-value-wins",
               "kind": "note",
-              "text": "**A script's own value wins** in Dokka's block and on a POM, a marker's included; a licence or developer added there comes beside the plugin's."
+              "text": "**A script's own value wins** in Dokka's block and on a POM, a marker's included; a licence or developer added there comes beside the plugin's. So it does on the fixtures' compile task, unless something made that task before the script says `PUBLISHED`."
             },
             {
               "id": "script-chooses-jars",
               "kind": "note",
               "text": "**The script may choose the jars** with `mavenPublishing { configure(…) }`, in a module of any kind. The main publication itself is the plugin's: a script that makes one of its name in another way fails the build."
+            },
+            {
+              "id": "unset-changes-nothing",
+              "kind": "note",
+              "text": "**An unset `testFixtures.publication` changes nothing.** Gradle publishes the fixtures of a module that has some, and the plugin adds nothing to them and leaves none out."
             }
           ]
         }
@@ -776,13 +822,29 @@
               "text": "Once the script has run: a module of none of the three kinds or of two, one with `com.gradle.plugin-publish`, a Gradle plugin module that cannot be published as one (a precompiled script plugin, no declared plugin, `automatedPublishing` off, a publication beside Gradle's own), and one whose Kotlin plugin Dokka cannot see. The message names the reason and, where there is one, the way out."
             },
             {"id": "when-task-graph-is-ready", "text": "When the task graph is ready: an upload another module's release would release."},
+            {
+              "id": "fixtures-after-a-read",
+              "text": "At the script's end: `KEPT_OUT` where something has already read the artifacts of the publication. Gradle then takes no change of it, and the build fails with Gradle's own refusal."
+            },
             {"id": "dokka-warning-fails-api-reference", "text": "A Dokka warning fails the API reference. Nothing is retried by the plugin."},
             {"id": "gap-messages-say-library", "text": "{gap|Gap: the message for a missing `pom.description` says \"library\" whatever the module's kind.}"},
             {
               "id": "gap-no-upload-of-new-kinds",
               "text": "{gap|Gap: no Gradle plugin module and no version catalog has been uploaded to Maven Central with this plugin yet; the tests publish both to file repositories.}"
             },
-            {"id": "gap-groovy-precompiled", "text": "{gap|Gap: a precompiled script plugin in Groovy is not refused by name.}"}
+            {"id": "gap-groovy-precompiled", "text": "{gap|Gap: a precompiled script plugin in Groovy is not refused by name.}"},
+            {
+              "id": "gap-coordinates-of-fixtures",
+              "text": "{gap|Gap: published fixtures of a module whose coordinates are not its project's own carry both names. Gradle refuses a consumer of two such modules whose projects share a group and a name, and refuses to add the coordinates where something has resolved a class path that holds the fixtures while the module is configured.}"
+            },
+            {
+              "id": "gap-early-compile-task",
+              "text": "{gap|Gap: where something has read the explicit API mode of the fixtures' compile task before the script says `PUBLISHED`, Gradle fails the build.}"
+            },
+            {
+              "id": "gap-lock-state",
+              "text": "{gap|Gap: under strict dependency locking a module with test fixtures needs lock state for one more configuration, `kotlinFloorTestFixturesClasspath`.}"
+            }
           ]
         }
       ]
@@ -796,6 +858,10 @@
           "kind": "list",
           "items": [
             {"id": "pom-customize-rest-gradle-s", "text": "`pom.customize { … }`: the rest of Gradle's own POM, for what the settings do not cover"},
+            {
+              "id": "test-fixtures-published",
+              "text": "`TestFixturesPublication.PUBLISHED`: test fixtures for a consumer's tests, published on purpose {badge|Experimental · @ExperimentalSpartanBuildApi}"
+            },
             {
               "id": "settings-types-are-abstract-but",
               "text": "The settings types are abstract, but only Gradle creates them: their constructors are internal and their KDoc says not for subclassing."
@@ -812,17 +878,17 @@
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "33 classes",
+      "sub": "36 classes",
       "body": [
         {
           "id": "bars",
           "kind": "bars",
           "label": "Test classes per test set",
           "rows": [
-            {"id": "integration", "name": "integration", "count": 11, "text": "11"},
-            {"id": "gating", "name": "gating", "count": 8, "text": "8"},
+            {"id": "integration", "name": "integration", "count": 12, "text": "12"},
+            {"id": "gating", "name": "gating", "count": 9, "text": "9"},
             {"id": "deterministic", "name": "deterministic", "count": 6, "text": "6"},
-            {"id": "component", "name": "component", "count": 8, "text": "8"}
+            {"id": "component", "name": "component", "count": 9, "text": "9"}
           ]
         },
         {
@@ -842,9 +908,12 @@
           "items": [
             {
               "id": "version-1-0-0-framework",
-              "text": "Version `1.1.0`, the framework's line: two more kinds of module is a feature release. The last release is `1.0.1`, of 2026-12-27."
+              "text": "Version `1.2.0`, the framework's line: a setting for test fixtures is a feature release. The last release is `1.1.0`, of 2026-12-29, which has neither that setting nor its check."
             },
-            {"id": "checked-on-check-api-build", "text": "Checked on `check`: `api/build-publishing.api`, which also holds the checks' settings."},
+            {
+              "id": "checked-on-check-api-build",
+              "text": "Checked on `check`: `api/build-publishing.api`, which also holds the checks' settings. It leaves out `TestFixturesPublication.PUBLISHED`, and `apiCheck` sees no change in a module's published test fixtures."
+            },
             {"id": "runs-on-gradle-9-with", "text": "Runs on Gradle 9 with Java 17 or newer; compiled at Kotlin 2.4."},
             {"id": "build-base-another-framework-version", "text": "A `build-base` of another framework version fails when the plugin is applied."}
           ]
@@ -915,7 +984,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-28",
+      "sub": "2 items · 2026-12-29",
       "body": [
         {
           "id": "roadmap",
@@ -985,7 +1054,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
               "chain": {
-                "landed": 8,
+                "landed": 9,
                 "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
@@ -998,8 +1067,8 @@
                   {"name": "Plugin modules and catalogs in the publishing plugin", "state": "done"},
                   {"name": "The framework's modules on a release", "state": "todo"},
                   {"name": "KotlinBottools onto the framework", "state": "done"},
-                  {"name": "The Kotlin a library promises its consumers", "state": "current"},
-                  {"name": "Test fixtures of a published module", "state": "todo"},
+                  {"name": "The Kotlin a library promises its consumers", "state": "done"},
+                  {"name": "Test fixtures of a published module", "state": "current"},
                   {"name": "WebTools: the JVM modules", "state": "todo"},
                   {"name": "MyGameTools onto the framework", "state": "todo"},
                   {"name": "The Gradle the framework is tested on", "state": "todo"},
@@ -1064,7 +1133,7 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The Kotlin a library promises its consumers",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "spartanlabsbuildframework-69",
@@ -1107,7 +1176,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-28",
+      "sub": "1 open · 2026-12-29",
       "body": [
         {
           "id": "issues",
@@ -1171,6 +1240,10 @@
               "text": "[#68](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/68) [The Kotlin a library promises its consumers](board:68) — the issue board that handed the Kotlin floor of the base plugin to the checks this plugin registers; [as built](file:docs/plans/68-kotlin-consumer-floor/final-implementation.md), [its consequences and known gaps](file:docs/plans/68-kotlin-consumer-floor/consequences.md)"
             },
             {
+              "id": "69-test-fixtures-published-module",
+              "text": "[#69](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/69) [Test fixtures of a published module](board:69) — the issue board that added the setting `testFixtures.publication`, what the plugin does with a module's test fixtures under each value, and took the framework's line to `1.2.0`; [as built](file:docs/plans/69-test-fixtures/final-implementation.md), [its consequences and known gaps](file:docs/plans/69-test-fixtures/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -1193,6 +1266,7 @@
       "63": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder",
       "65": "at:docs/plans/65-roadmap-after-1-0-0",
       "68": "at:docs/plans/68-kotlin-consumer-floor",
+      "69": "at:docs/plans/69-test-fixtures",
       "78": "at:docs/plans/78-plugin-and-catalog-modules"
     }
   }

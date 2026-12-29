@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-28T06:18:08Z",
-  "asOf": "2026-12-28",
+  "generated": "2026-12-29T03:30:48Z",
+  "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "b801bc7"
+    "sha": "7745306"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -897,8 +897,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 68,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-28T06:35:14Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -1018,9 +1020,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "7 of 37 units landed; #68 in progress; #69 up next.",
+      "detail": "9 of 37 units landed; #79 up next.",
       "since": "2026-12-25T16:52:29Z",
-      "updated": "2026-12-27T22:31:31Z",
+      "updated": "2026-12-28T06:37:26Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -1028,28 +1030,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 7,
+        "landed": 9,
         "total": 37
       },
       "active": false,
       "chain": {
         "total": 37,
-        "landed": 7,
+        "landed": 9,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
         "planned": false,
         "done": false,
-        "current": [
-          {
-            "issue": 68,
-            "slug": "kotlin-consumer-floor",
-            "step": "document"
-          }
-        ],
+        "current": [],
         "next": {
-          "issue": 69,
-          "slug": "test-fixtures",
+          "issue": 79,
+          "slug": "self-publication",
           "blockedBy": []
         },
         "units": [
@@ -1113,19 +1109,19 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "issue": 89,
             "repo": "SpartanLaboratories/KotlinBottools",
             "name": "KotlinBottools onto the framework",
-            "state": "todo"
+            "state": "done"
           },
           {
             "n": 11,
             "issue": 68,
             "name": "The Kotlin a library promises its consumers",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 12,
             "issue": 69,
             "name": "Test fixtures of a published module",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 13,
@@ -8114,7 +8110,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     {
       "issue": 68,
       "title": "The Kotlin a library promises its consumers",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-25",
       "parent": null,
       "waitsOn": [],
@@ -8122,52 +8119,52 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 80,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 22,
           "repo": "SpartanLaboratories/SpartanGraphics",
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 65,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 20,
           "repo": "SpartanLaboratories/SpartanGraphics",
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 41,
           "repo": "SpartanLaboratories/GeneralTools",
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 162,
           "repo": "SpartanLabsGaming/MyGameTools",
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 128,
           "repo": "SpartanLaboratories/WebTools",
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "68-kotlin-consumer-floor/dashboard.html",
       "folder": "68-kotlin-consumer-floor/",
-      "branch": "feat/issue-68-kotlin-consumer-floor",
+      "branch": null,
       "system": "base-plugin",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-28T04:37:38Z",
-      "updated": "2026-12-28T06:14:41Z",
+      "step": "landed",
+      "detail": "Landed in PR #97.",
+      "since": "2026-12-28T06:40:55Z",
+      "updated": "2026-12-28T06:40:55Z",
       "qa": [
         {
           "pass": 1,
@@ -8206,15 +8203,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 97,
+        "merge": "52c27b7578a42215368c74d25e75f6a48434932c",
+        "version": null,
+        "date": "2026-12-28"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Base plugin",
       "run": {
         "visits": [
@@ -8298,9 +8300,36 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "from": "2026-12-28T04:24:26Z",
             "to": "2026-12-28T04:37:38Z",
             "ms": 792000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-28T04:37:38Z",
+            "to": "2026-12-28T06:21:13Z",
+            "ms": 6215000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-28T06:21:13Z",
+            "to": "2026-12-28T06:22:14Z",
+            "ms": 61000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-28T06:22:14Z",
+            "to": "2026-12-28T06:35:13Z",
+            "ms": 779000
           }
         ],
-        "activeMs": 20377000,
+        "activeMs": 27432000,
         "untimed": 1,
         "rows": 8,
         "asBuilt": {
@@ -8330,7 +8359,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-27T22:47:45Z",
-        "merged": null
+        "merged": "2026-12-28T06:35:13Z"
       },
       "group": "other",
       "order": 35
@@ -8355,23 +8384,176 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "69-test-fixtures/dashboard.html",
+      "folder": "69-test-fixtures/",
+      "branch": "feat/issue-69-test-fixtures",
       "system": "publishing-plugin",
-      "step": null,
-      "detail": "",
-      "qa": [],
-      "status": "not-started",
-      "tracker": {
-        "branch": null,
-        "pr": null
-      },
-      "active": false,
+      "step": "document",
+      "detail": "The state boards of the changed systems show the test fixtures as built at the code-landing commit.",
+      "since": "2026-12-29T01:47:25Z",
+      "updated": "2026-12-29T03:28:15Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-28",
+          "at": "2026-12-28T22:17:06Z",
+          "findings": {},
+          "route": "re-plan-then-remediation",
+          "note": "Changes requested on 12 findings, none of them minor: six gaps in the design, counted with the code, and six in the tests. The code does what the plan says. While the setting is unset, an explicit API mode set on the fixtures before the publishing plugin is applied is overwritten, and a build that reads the publication's artifacts early can fail. Two modules of the same group and project name, published under other names, cannot both have their fixtures used by one consumer. Two checks read Gradle's own API as if the fixtures brought it to a consumer. The new check mistakes a module whose own name ends in `-test-fixtures`. The added capability comes too late for a test class path resolved during configuration. The findings touch five Rows: the setting that keeps fixtures out, the way to publish them, the new check, the other checks and the tests. The run reports that all 822 tests of the three changed modules pass. The plan is revised and the fixes are made, then comes Quality Review 2."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-29",
+          "at": "2026-12-29T01:28:53Z",
+          "findings": {
+            "test": 4,
+            "code": 2
+          },
+          "severity": {
+            "minor": 6,
+            "other": 0
+          },
+          "report": "build/reports/tests/index.html",
+          "note": "Changes requested on six findings, all of them minor: four in the tests and two in the code. All twelve findings of Quality Review 1 are closed. Four test cases are to be added or sharpened, all in one class: two outcomes of the explicit API mode, Gradle's refusal of the second coordinates after an early reading, coordinates that differ in the group alone, and the messages of two refusals. Two narrow limits are to be named where the code and the plan describe them. A build fails where its script reads the explicit API mode of the fixtures' compile task before it says that the fixtures are published. And a module published under another name than its project's is taken for test fixtures where its script declares the project's own name, ending in `-test-fixtures`, as a capability. The findings touch four Rows: the setting that keeps fixtures out, the way to publish them, the new check and the tests. The run reports that all 831 tests of the three changed modules pass. The fixes are made on the spot, the change's own tests are run again, and no further review follows.",
+          "route": "on-the-spot",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Publishing plugin",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-28T06:52:18Z",
+            "to": "2026-12-28T07:21:59Z",
+            "ms": 1781000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-28T17:18:27Z",
+            "to": "2026-12-28T17:23:13Z",
+            "ms": 286000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-28T17:23:13Z",
+            "to": "2026-12-28T17:23:13Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-28T17:23:13Z",
+            "to": "2026-12-28T20:58:53Z",
+            "ms": 12940000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-28T20:58:53Z",
+            "to": "2026-12-28T21:00:28Z",
+            "ms": 95000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-28T21:00:28Z",
+            "to": "2026-12-28T21:51:44Z",
+            "ms": 3076000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-28T21:51:44Z",
+            "to": "2026-12-28T22:17:06Z",
+            "ms": 1522000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-28T22:17:06Z",
+            "to": "2026-12-29T01:03:02Z",
+            "ms": 9956000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T01:03:02Z",
+            "to": "2026-12-29T01:28:53Z",
+            "ms": 1551000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-29T01:28:53Z",
+            "to": "2026-12-29T01:47:25Z",
+            "ms": 1112000
+          }
+        ],
+        "activeMs": 32319000,
+        "untimed": 1,
+        "rows": 9,
+        "asBuilt": {
+          "amended": 7,
+          "pending": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-28T22:17:06Z",
+            "findings": {},
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-29T01:28:53Z",
+            "findings": {
+              "test": 4,
+              "code": 2
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-28T06:52:18Z",
+        "merged": null
+      },
       "group": "other",
       "order": 36
     },
@@ -9004,8 +9186,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 68,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-28T06:35:14Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -9210,7 +9394,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 68,
           "title": "The Kotlin a library promises its consumers",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 67,
@@ -9305,6 +9490,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "unscheduled": [
+    {
+      "issue": 98,
+      "title": "`verifyJavaFloor` and `verifyNoLoggingBackend` fail a Gradle plugin module over files no consumer gets, such as `gradleTestKit()`",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "published-output-checks"
+    },
     {
       "issue": 96,
       "title": "Record what KotlinBottools' move answers in the roadmap's consequences",

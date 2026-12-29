@@ -28,6 +28,9 @@ internal const val VERIFY_NO_LOGGING_BACKEND = "verifyNoLoggingBackend"
 /** The task of the release-metadata check. */
 internal const val VERIFY_RELEASABLE_METADATA = "verifyReleasableMetadata"
 
+/** The task of the test-fixtures check. */
+internal const val VERIFY_TEST_FIXTURES_PUBLICATION = "verifyTestFixturesPublication"
+
 /** The task of the umbrella's sources-jar check. */
 internal const val VERIFY_UMBRELLA_SOURCES_JAR = "verifyUmbrellaSourcesJar"
 
@@ -38,17 +41,21 @@ internal const val VERIFY_UMBRELLA_JAVADOC_JAR = "verifyUmbrellaJavadocJar"
 //region registration
 /**
  * Registers the published-output checks of a module: the release-metadata check in every module, and, once the
- * Kotlin plugin is applied, before or after this plugin, the configuration [KOTLIN_FLOOR_CLASSPATH] and the five checks
- * of the jar. It reads no setting.
+ * Kotlin plugin is applied, before or after this plugin, the configuration [KOTLIN_FLOOR_CLASSPATH], the five checks
+ * of the jar and the test-fixtures check. Once `java-test-fixtures` is applied too, before or after this plugin, it
+ * registers the configuration [KOTLIN_FLOOR_TEST_FIXTURES_CLASSPATH] and has the checks of the jar that look at
+ * classes and dependencies read the test fixtures as well, while they are published on purpose. It reads no setting.
  *
  * @param settings the block `checks`.
  * @param javaFloor the setting `spartanBuild.javaFloor`.
  * @param kotlinFloor the setting `spartanBuild.kotlinFloor`.
+ * @param testFixtures the setting `spartanBuild.testFixtures.publication`.
  */
 internal fun Project.configureChecks(
     settings: ChecksSettings,
     javaFloor: Property<Int>,
     kotlinFloor: Property<String>,
+    testFixtures: Provider<TestFixturesPublication>,
 ) {
     val kind = moduleKind()
     val metadata = publishedMetadata(kind)
@@ -56,7 +63,14 @@ internal fun Project.configureChecks(
     pluginManager.withPlugin(KOTLIN_JVM_PLUGIN) {
         registerConsumerClassPath()
         val publishesJar = kind.map { module -> module.publishesJar }
-        registerJarChecks(settings, javaFloor, kotlinFloor, kotlinJvmOutputs(metadata), publishesJar)
+        val outputs = kotlinJvmOutputs(metadata)
+        registerJarChecks(settings, javaFloor, kotlinFloor, outputs, publishesJar)
+        registerTestFixturesCheck(testFixtures, metadata, publishesJar)
+        pluginManager.withPlugin(TEST_FIXTURES_PLUGIN) {
+            registerTestFixturesClassPath()
+            val published = publishesTestFixtures(testFixtures)
+            checkTestFixtures(published, settings.loggingBackend.enabled, kotlinFloor, testFixturesOutputs(outputs.jar))
+        }
     }
 }
 
@@ -215,8 +229,14 @@ private fun Project.umbrellaInputs(
 //endregion
 
 //region helpers
-// The tasks, or none while the check is off; read when the task graph is built.
-private fun whenOn(on: Provider<Boolean>, vararg tasks: TaskProvider<*>): Provider<List<TaskProvider<*>>> =
+/**
+ * What a task depends on while a switch is on.
+ *
+ * @param on the switch; it is read when the task graph is built.
+ * @param tasks the tasks.
+ * @return a provider of the tasks, or of none while [on] holds false.
+ */
+internal fun whenOn(on: Provider<Boolean>, vararg tasks: TaskProvider<*>): Provider<List<TaskProvider<*>>> =
     on.map { if (it) tasks.toList() else emptyList() }
 
 // The files, or none while the check is off. `map` hands a file tree over whole, with the root its paths are relative

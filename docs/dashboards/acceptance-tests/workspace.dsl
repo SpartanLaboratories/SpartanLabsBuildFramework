@@ -1,5 +1,5 @@
 // acceptance-tests — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-68-kotlin-consumer-floor 5270ce3 (2026-12-28). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-69-test-fixtures 9deefea (2026-12-29). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -10,7 +10,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo = softwareSystem "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
             at = container "Acceptance tests" "Proves the framework as a library consumes it, from published files alone; unpublished." "Kotlin/JVM test module · unpublished" {
                 // ---- the module ----
-                script = component "Build script" "Applies the latest release of the JVM library plugin, names the three test sets, publishes the four framework modules to their test repositories before the sets that need them, and hands those sets the repository's directory and the build's version." "Gradle Kotlin DSL" "Public"
+                script = component "Build script" "Applies a release of the JVM library plugin, names the three test sets, publishes the four framework modules to their test repositories before the sets that need them, and hands those sets the repository's directory and the build's version." "Gradle Kotlin DSL" "Public"
                 gating = component "Module checks" "Hold the build script's wiring, the root settings' include, the named sets and the one logging provider to what the module is for." "gating tests" "Internal"
                 repos = component "AcceptanceRepositories" "The four test repositories as one plugin source: the framework's group comes from them alone, the rest from Maven Central." "internal object" "Internal"
                 // ---- the framework's own files ----
@@ -23,7 +23,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 kinds = component "Module-kind tests" "Publish a Gradle plugin and a version catalog, unsigned and signed, and have a consumer take each; and publish a module with kotlin-dsl, or have it refused for a precompiled script plugin." "end-to-end tests" "Internal"
                 kindSample = component "PublishedModuleSample" "What the samples of a Gradle plugin module and of a version catalog share: the publishing settings, a repository of the build's own, the sample's Gradle plugin and the signing key of a release." "internal object" "Internal"
                 kotlinFloor = component "Kotlin-floor tests" "Publish a library that promises Kotlin 2.2.0 and have a consumer on it compile, and have the same consumer refused by a library without a floor; and publish libraries on a newer Kotlin plugin." "end-to-end tests" "Internal"
-                cache = component "Cache and isolation tests" "The configuration cache stored and reused, and a publication under isolated projects, each with the Kotlin-floor check." "nonfunctional tests" "Internal"
+                fixtures = component "Test-fixtures tests" "Publish libraries that publish their test fixtures on purpose and one that keeps them out, and have the tests of another build ask for them." "end-to-end tests" "Internal"
+                cache = component "Cache and isolation tests" "The configuration cache stored and reused, and a publication under isolated projects, each with the Kotlin-floor check and the test-fixtures check." "nonfunctional tests" "Internal"
                 readme = component "README tests" "Build the library the README describes, its other form, and every other Kotlin block as a module's script, under the README's own settings." "end-to-end tests" "Internal"
             }
             rb = container "Repository build" "Gives nested-build tasks their lock, directories and timeout, and names the release that builds the module." "Included build"
@@ -38,7 +39,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.ci -> repo.at.script "Runs the test sets of"
         repo.rb -> repo.at.script "Gives the nested-build tasks their lock, directories and timeout in"
         repo.at.script -> repo.base "Publishes to a test repository first"
-        repo.at.script -> repo.jvm "Publishes to a test repository first, and applies the latest release of"
+        repo.at.script -> repo.jvm "Publishes to a test repository first, and applies a release of"
         repo.at.script -> repo.pub "Publishes to a test repository first"
         repo.at.script -> repo.cat "Publishes to a test repository first"
         repo.at.gating -> repo.at.script "Checks"
@@ -68,6 +69,12 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.at.kotlinFloor -> repo.cat "Import, as published"
         repo.at.kotlinFloor -> repo.jvm "Apply, as published"
         repo.at.kotlinFloor -> repo.pub "Apply, as published"
+        repo.at.fixtures -> repo.at.repos "Take the framework from"
+        repo.at.fixtures -> repo.at.sample "Take the group, the version and the settings' values of"
+        repo.at.fixtures -> repo.th "Run nested builds with"
+        repo.at.fixtures -> repo.cat "Import, as published"
+        repo.at.fixtures -> repo.jvm "Apply, as published"
+        repo.at.fixtures -> repo.pub "Apply, as published"
         repo.at.cache -> repo.at.repos "Take the framework from"
         repo.at.cache -> repo.th "Run nested builds with"
         repo.at.readme -> repo.at.repos "Take the framework from"

@@ -96,15 +96,17 @@ internal object JavaFloorScan {
      *
      * @param root a jar, or a folder of class files.
      * @param maxMajor the highest class-file major version allowed, such as 61 for Java 17.
+     * @param origin what each violation says of where [root] comes from; empty for the module's own.
      * @return the scan, with a violation for each class above [maxMajor] or without a class file's header; or a failure
      *   when [root] does not exist, is a file that cannot be read as a zip file, or holds a class that cannot be read.
      */
-    fun classFiles(root: File, maxMajor: Int): Result<FloorScan> = runCatching {
-        when {
+    fun classFiles(root: File, maxMajor: Int, origin: String = ""): Result<FloorScan> = runCatching {
+        val scan = when {
             root.isDirectory -> scanFolder(root, maxMajor)
             root.isFile -> scanJar(root, maxMajor)
             else -> throw FileNotFoundException("$root does not exist")
         }
+        scan.copy(violations = scan.violations.map { it + origin })
     }
 
     /**

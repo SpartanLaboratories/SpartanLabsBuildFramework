@@ -8,6 +8,7 @@ import com.spartanlabs.testing.support.build.ProjectWorkspace
 import com.spartanlabs.testing.support.build.SampleProject
 import com.spartanlabs.testing.support.publishing.CheckSamples
 import com.spartanlabs.testing.support.publishing.LibrarySamples
+import com.spartanlabs.testing.support.publishing.LibrarySamples.withFixture
 import com.spartanlabs.testing.support.publishing.LibrarySamples.withGreeter
 import com.spartanlabs.testing.support.publishing.LibrarySamples.withPluginClass
 //endregion
@@ -37,10 +38,11 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Integration tests - Gradle's configuration cache and isolated projects, in a build that publishes two libraries with
  * a theme to a directory. The first build stores the cache with no problem, and creates neither of the Maven publish
  * plugin's tasks for an upload to Maven Central. The second reuses it and does not generate the API references again.
- * The third has one more style sheet, which reaches the pages. The release-metadata check and the Kotlin-floor check of
- * the libraries, which have a floor, run in the first and are up to date in the second. A Gradle plugin module, and a
- * version catalog, which has no footer, stand beside the libraries in all three: both are published in the second as
- * well, and the catalog's API reference is skipped.
+ * The third has one more style sheet, which reaches the pages. The release-metadata check, the Kotlin-floor check and
+ * the test-fixtures check of the libraries, which have a floor and of which `a` publishes its test fixtures and `b`
+ * keeps them out, run in the first and are up to date in the second. A Gradle plugin module, and a version catalog,
+ * which has no footer, stand beside the libraries in all three: both are published in the second as well, and the
+ * catalog's API reference is skipped.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class BuildFeaturesIntegrationTest {
@@ -55,7 +57,9 @@ class BuildFeaturesIntegrationTest {
     fun buildThreeTimes() {
         // At a snapshot version and without a key nothing is signed.
         val body = LibrarySamples.published("1.0-SNAPSHOT") + LibrarySamples.CREATED
-        val modules = MODULES.associateWith { LibrarySamples.script(body + CheckSamples.KOTLIN_FLOOR) } + mapOf(
+        val modules = FIXTURES.mapValues { (_, fixtures) ->
+            LibrarySamples.script(body + CheckSamples.KOTLIN_FLOOR + fixtures, LibrarySamples.WITH_TEST_FIXTURES)
+        } + mapOf(
             PLUGIN to LibrarySamples.pluginScript(
                 LibrarySamples.published("1.0-SNAPSHOT") + LibrarySamples.twoPlugins("com.example"),
             ),
@@ -75,7 +79,8 @@ class BuildFeaturesIntegrationTest {
                 """<svg xmlns="http://www.w3.org/2000/svg"/>""",
             )
         workspace = ProjectWorkspace.create("bf").getOrThrow()
-        workspace.write(sample.withGreeter("a").withGreeter("b").withPluginClass(PLUGIN)).getOrThrow()
+        val sources = MODULES.fold(sample) { libraries, module -> libraries.withGreeter(module).withFixture(module) }
+        workspace.write(sources.withPluginClass(PLUGIN)).getOrThrow()
 
         val build = NestedBuild(workspace, PluginSource.Injected)
         first = build.build(*ARGUMENTS)
@@ -142,6 +147,14 @@ class BuildFeaturesIntegrationTest {
     }
 
     @JUnitTest
+    fun `the test-fixtures check runs in the first build and is up to date in the second, for either value`() {
+        MODULES.map { ":$it:verifyTestFixturesPublication" }.forEach {
+            assertEquals(TaskOutcome.SUCCESS, first.task(it)?.outcome, first.output)
+            assertEquals(TaskOutcome.UP_TO_DATE, second.task(it)?.outcome, second.output)
+        }
+    }
+
+    @JUnitTest
     fun `a style sheet added between two builds reaches the pages`() {
         assertEquals(MODULES.map { TaskOutcome.SUCCESS }, third.references(), third.output)
         MODULES.forEach {
@@ -185,7 +198,10 @@ class BuildFeaturesIntegrationTest {
     private companion object {
         const val PLUGIN = "plugin"
         const val CATALOG = "catalog"
-        val MODULES = listOf("a", "b")
+
+        /** The libraries, each with what it does with its test fixtures. */
+        val FIXTURES = mapOf("a" to LibrarySamples.FIXTURES_PUBLISHED, "b" to LibrarySamples.FIXTURES_KEPT_OUT)
+        val MODULES = FIXTURES.keys.toList()
         val ARGUMENTS = arrayOf(
             "publishAllPublicationsToLocalRepository", "dokkaGeneratePublicationHtml", "verifyKotlinFloor",
             // Switches Gradle's isolated projects on for the nested build. Gradle names the property `unsafe` because

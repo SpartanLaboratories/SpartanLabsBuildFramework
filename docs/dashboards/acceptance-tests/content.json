@@ -22,8 +22,8 @@
     {"id": "source", "label": "Source", "value": "0 files", "note": "tests only"},
     {"id": "types", "label": "Types", "value": "0 public", "note": "tests only"},
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "its tests wait for the builds they start"},
-    {"id": "nested-builds", "label": "Nested builds", "value": "50", "note": "in 19 workspaces, one at a time"},
-    {"id": "tests", "label": "Tests", "value": "19 classes", "note": "across 3 test sets"},
+    {"id": "nested-builds", "label": "Nested builds", "value": "53", "note": "in 21 workspaces, one at a time"},
+    {"id": "tests", "label": "Tests", "value": "20 classes", "note": "across 3 test sets"},
     {"id": "open-issues", "label": "Open issues", "value": "2", "note": "2 untyped"}
   ],
   "sides": {"wire": "the module", "server": "the framework's own files", "client": "a library's builds", "consumer": "a test class", "external": "Gradle builds"},
@@ -36,11 +36,12 @@
       "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
       "alt": "Component map of acceptance-tests",
       "map": {
-        "h": 792,
+        "h": 692,
         "lanes": [
           {"id": "module", "text": "THE MODULE", "at": {"x": 40, "y": 34}, "align": "start"},
           {"id": "framework-s-own-files", "text": "THE FRAMEWORK'S OWN FILES", "at": {"x": 360, "y": 34}, "align": "start"},
-          {"id": "library-s-builds", "text": "A LIBRARY'S BUILDS", "at": {"x": 680, "y": 34}, "align": "start"}
+          {"id": "library-s-builds", "text": "A LIBRARY'S BUILDS", "at": {"x": 680, "y": 34}, "align": "start"},
+          {"id": "sample-modules", "text": "THE SAMPLES IT BUILDS", "at": {"x": 40, "y": 368}, "align": "start"}
         ],
         "notes": [],
         "nodes": [
@@ -55,7 +56,7 @@
             "t": "Build script",
             "s": ["e2eTest · nonfunctionalTest · gatingTest", "publishes the four modules first", "hands the tests the version and", "the repository's directory"],
             "d": {
-              "role": "Makes each nested-build set depend on the four modules' publication to their test repositories, by the task's path, and take each repository as an input; the end-to-end set takes the README too. The framework's latest release builds the module through its JVM library plugin: the script sets Java 17, turns detekt off, names the three sets and leaves the plugin's logging provider out of the tests' class path. It applies no publication convention.",
+              "role": "Makes each nested-build set depend on the four modules' publication to their test repositories, by the task's path, and take each repository as an input; the end-to-end set takes the README too. The framework's release 1.0.0 builds the module through its JVM library plugin: the script sets Java 17, turns detekt off, names the three sets and leaves the plugin's logging provider out of the tests' class path. It applies no publication convention.",
               "vis": "public · Gradle script",
               "files": ["build.gradle.kts"],
               "threads": ["outer-build"]
@@ -171,8 +172,8 @@
             "id": "sample",
             "side": "client",
             "vis": "int",
-            "x": 680,
-            "y": 46,
+            "x": 40,
+            "y": 380,
             "w": 280,
             "h": 86,
             "t": "LibrarySample",
@@ -189,14 +190,14 @@
             "side": "client",
             "vis": "int",
             "x": 680,
-            "y": 146,
+            "y": 46,
             "w": 280,
             "h": 50,
             "t": "A library's conventions",
             "s": ["compiling, ABI, detekt, tests, POM,", "API reference and the output checks"],
             "d": {
-              "role": "The framework's acceptance: a library that applies the JVM library and publishing plugins by alias gets every convention, with its own settings. It sets no Kotlin floor, so that check is skipped.",
-              "vis": "end-to-end tests · 13",
+              "role": "The framework's acceptance: a library that applies the JVM library and publishing plugins by alias gets every convention, with its own settings. It sets no Kotlin floor and says nothing of test fixtures, so those two checks are skipped.",
+              "vis": "end-to-end tests · 15",
               "files": ["src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/LibraryConventionsEndToEndTest.kt"],
               "threads": ["test-thread", "nested-daemon", "library-tests"]
             }
@@ -206,7 +207,7 @@
             "side": "client",
             "vis": "int",
             "x": 680,
-            "y": 204,
+            "y": 104,
             "w": 280,
             "h": 50,
             "t": "A library's release",
@@ -219,11 +220,28 @@
             }
           },
           {
+            "id": "fixtures",
+            "side": "client",
+            "vis": "int",
+            "x": 680,
+            "y": 162,
+            "w": 280,
+            "h": 50,
+            "t": "A library's test fixtures",
+            "s": ["another build's tests run against them;", "kept out, they are not found"],
+            "d": {
+              "role": "Publishes three libraries with test fixtures: one publishes them on purpose, one does so under another artifact id than its project's name, and one keeps them out. In a second build the tests of the first two's consumers compile and run against the fixtures, asked for by the published coordinates. The third's consumer compiles against the library, and its tests do not find the fixtures.",
+              "vis": "end-to-end tests · 4",
+              "files": ["src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/TestFixturesEndToEndTest.kt"],
+              "threads": ["test-thread", "nested-daemon"]
+            }
+          },
+          {
             "id": "convention",
             "side": "client",
             "vis": "int",
             "x": 680,
-            "y": 262,
+            "y": 336,
             "w": 280,
             "h": 50,
             "t": "A library's own convention",
@@ -244,7 +262,7 @@
             "side": "client",
             "vis": "int",
             "x": 680,
-            "y": 320,
+            "y": 394,
             "w": 280,
             "h": 50,
             "t": "Root scripts",
@@ -261,7 +279,7 @@
             "side": "client",
             "vis": "int",
             "x": 680,
-            "y": 378,
+            "y": 452,
             "w": 280,
             "h": 50,
             "t": "Base plugin alone",
@@ -278,7 +296,7 @@
             "side": "client",
             "vis": "int",
             "x": 680,
-            "y": 436,
+            "y": 510,
             "w": 280,
             "h": 50,
             "t": "Two framework versions",
@@ -295,14 +313,14 @@
             "side": "client",
             "vis": "int",
             "x": 680,
-            "y": 494,
+            "y": 568,
             "w": 280,
             "h": 50,
             "t": "Cache and isolated projects",
             "s": ["the configuration cache stored and reused;", "two modules published in isolation"],
             "d": {
-              "role": "Two modules with a Kotlin floor and one API reference at the root; one is an `api` dependency of the other. The Kotlin-floor check runs in the build that stores the cache entry, is up to date in the one that reuses it, and runs again under isolated projects. None of the three builds reports a problem.",
-              "vis": "nonfunctional tests · 3",
+              "role": "Two modules with a Kotlin floor and one API reference at the root; one publishes its test fixtures on purpose and is an `api` dependency of the other. The Kotlin-floor check and the test-fixtures check run in the build that stores the cache entry, are up to date in the one that reuses it, and run again under isolated projects. None of the three builds reports a problem.",
+              "vis": "nonfunctional tests · 5",
               "files": ["src/test/kotlin/com/spartanlabs/testing/nonfunctional/build/acceptance/ConfigurationCacheAndIsolatedProjectsNonFunctionalTest.kt"],
               "threads": ["test-thread", "nested-daemon"]
             }
@@ -312,7 +330,7 @@
             "side": "client",
             "vis": "int",
             "x": 680,
-            "y": 552,
+            "y": 626,
             "w": 280,
             "h": 50,
             "t": "What the README shows",
@@ -332,14 +350,14 @@
             "side": "client",
             "vis": "int",
             "x": 680,
-            "y": 610,
+            "y": 278,
             "w": 280,
             "h": 50,
             "t": "A plugin's and a catalog's release",
             "s": ["both signed and used by a consumer;", "a module with kotlin-dsl"],
             "d": {
               "role": "Publishes a Gradle plugin with two markers and a version catalog, unsigned as a snapshot and signed as a release, and has a second build use each. The catalog's entry at a snapshot fails the release and passes with the setting off. With kotlin-dsl, a plugin that is a class is published, and passes the Kotlin-floor check though it publishes no Kotlin standard library; a precompiled script is refused by its name.",
-              "vis": "end-to-end tests · 13, in three classes",
+              "vis": "end-to-end tests · 14, in three classes",
               "files": [
                 "src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/GradlePluginReleaseEndToEndTest.kt",
                 "src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/VersionCatalogReleaseEndToEndTest.kt",
@@ -352,10 +370,10 @@
             "id": "kindSample",
             "side": "client",
             "vis": "int",
-            "x": 680,
-            "y": 668,
+            "x": 40,
+            "y": 482,
             "w": 280,
-            "h": 50,
+            "h": 62,
             "t": "PublishedModuleSample",
             "s": ["publishing settings, a repository of its", "own, the signing key of a release"],
             "d": {
@@ -370,7 +388,7 @@
             "side": "client",
             "vis": "int",
             "x": 680,
-            "y": 726,
+            "y": 220,
             "w": 280,
             "h": 50,
             "t": "An older Kotlin promised",
@@ -378,7 +396,8 @@
             "d": {
               "role": "Publishes a library with kotlinFloor at 2.2.0, whose check passes, and one without a floor, and compiles a consumer of each on the Kotlin plugin 2.2.0: the first compiles, the second fails on the incompatible version of Kotlin. A third build names a newer Kotlin plugin than the framework carries. There a library with a floor publishes the floor's standard library and passes its check, one without publishes that plugin's own, and one that states a version publishes the version it states.",
               "files": ["src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/KotlinFloorEndToEndTest.kt"],
-              "threads": ["test-thread", "nested-daemon"]
+              "threads": ["test-thread", "nested-daemon"],
+              "vis": "end-to-end tests · 7"
             }
           }
         ]
@@ -415,7 +434,8 @@
         "readme": "repo.at.readme",
         "kinds": "repo.at.kinds",
         "kindSample": "repo.at.kindSample",
-        "kotlinFloor": "repo.at.kotlinFloor"
+        "kotlinFloor": "repo.at.kotlinFloor",
+        "fixtures": "repo.at.fixtures"
       }
     },
     {
@@ -810,6 +830,7 @@
                 {"id": "base-plugin-alone", "cells": ["The base plugin alone", "3"]},
                 {"id": "gradle-plugin-s-release", "cells": ["A Gradle plugin's release", "3, in two workspaces"]},
                 {"id": "older-kotlin-promised", "cells": ["An older Kotlin promised", "3, in three workspaces"]},
+                {"id": "library-s-test-fixtures", "cells": ["A library's test fixtures", "3, in two workspaces"]},
                 {"id": "configuration-cache-isolated-projects", "cells": ["Configuration cache, isolated projects", "3"]},
                 {"id": "library-s-own-convention-plugin", "cells": ["A library's own convention plugin, two classes", "2"]},
                 {"id": "modules-with-kotlin-dsl", "cells": ["Modules with `kotlin-dsl`", "2, in two workspaces"]},
@@ -913,14 +934,14 @@
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "19 classes",
+      "sub": "20 classes",
       "body": [
         {
           "id": "bars",
           "kind": "bars",
           "label": "Test classes per test set",
           "rows": [
-            {"id": "e2e", "name": "e2e", "count": 15, "text": "15"},
+            {"id": "e2e", "name": "e2e", "count": 16, "text": "16"},
             {"id": "gating", "name": "gating", "count": 3, "text": "3"},
             {"id": "nonfunctional", "name": "nonfunctional", "count": 1, "text": "1"}
           ]
@@ -941,13 +962,16 @@
           "kind": "list",
           "items": [
             {"id": "unpublished-unversioned-it-may-change", "text": "Unpublished and unversioned: it may change with any commit."},
-            {"id": "it-tests-framework-at-build", "text": "It tests the framework at the build's own version, `1.1.0` at this commit."},
+            {"id": "it-tests-framework-at-build", "text": "It tests the framework at the build's own version, `1.2.0` at this commit."},
             {"id": "readme-has-to-name-framework", "text": "The README has to name the framework at that version, or its test fails."},
-            {"id": "framework-s-latest-release-builds", "text": "The framework's latest release builds the module itself; the version it tests is the build's."},
+            {
+              "id": "framework-s-latest-release-builds",
+              "text": "The framework's release `1.0.0` builds the module itself; the version it tests is the build's."
+            },
             {"id": "compiled-for-java-17-at", "text": "Compiled for Java 17 at Kotlin API version 2.4, as the harness is."},
             {
               "id": "gap-files-do-not-show",
-              "text": "{gap|Gap: the files the tests read do not show the framework's own signatures or that Maven Central accepts it; the release of `1.0.1` on 2026-12-27 showed both for that version. The sample plugin and the sample catalog go to a file repository alone, so no test shows that Maven Central takes either kind from the publishing plugin.}"
+              "text": "{gap|Gap: the files the tests read do not show the framework's own signatures or that Maven Central accepts it; the release of `1.1.0` on 2026-12-29 showed both for that version. The sample plugin and the sample catalog go to a file repository alone, so no test shows that Maven Central takes either kind from the publishing plugin.}"
             }
           ]
         }
@@ -1011,7 +1035,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-28",
+      "sub": "2 items · 2026-12-29",
       "body": [
         {
           "id": "roadmap",
@@ -1073,7 +1097,7 @@
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
               "chain": {
-                "landed": 8,
+                "landed": 9,
                 "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
@@ -1086,8 +1110,8 @@
                   {"name": "Plugin modules and catalogs in the publishing plugin", "state": "done"},
                   {"name": "The framework's modules on a release", "state": "todo"},
                   {"name": "KotlinBottools onto the framework", "state": "done"},
-                  {"name": "The Kotlin a library promises its consumers", "state": "current"},
-                  {"name": "Test fixtures of a published module", "state": "todo"},
+                  {"name": "The Kotlin a library promises its consumers", "state": "done"},
+                  {"name": "Test fixtures of a published module", "state": "current"},
                   {"name": "WebTools: the JVM modules", "state": "todo"},
                   {"name": "MyGameTools onto the framework", "state": "todo"},
                   {"name": "The Gradle the framework is tested on", "state": "todo"},
@@ -1144,6 +1168,14 @@
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The Kotlin a library promises its consumers",
                       "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-69",
+                      "issue": 69,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "Test fixtures of a published module",
+                      "board": true,
                       "badges": [{"id": "open", "text": "open"}]
                     },
                     {
@@ -1159,7 +1191,7 @@
                 {
                   "id": "34-more-its-issues-touch",
                   "kind": "text",
-                  "text": "34 more of its issues touch other systems, or are other repositories'.",
+                  "text": "33 more of its issues touch other systems, or are other repositories'.",
                   "role": "more"
                 }
               ]
@@ -1171,7 +1203,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "0 open · 2026-12-28",
+      "sub": "0 open · 2026-12-29",
       "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
     },
     {
@@ -1220,6 +1252,10 @@
               "text": "[#68](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/68) [The Kotlin a library promises its consumers](board:68) — the issue board that added the test of a library that promises an older Kotlin, read by a consumer on that Kotlin; [as built](file:docs/plans/68-kotlin-consumer-floor/final-implementation.md), [its consequences and known gaps](file:docs/plans/68-kotlin-consumer-floor/consequences.md)"
             },
             {
+              "id": "69-test-fixtures-published-module",
+              "text": "[#69](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/69) [Test fixtures of a published module](board:69) — the issue board that added the test of published and kept-out test fixtures in another build; [as built](file:docs/plans/69-test-fixtures/final-implementation.md), [its consequences and known gaps](file:docs/plans/69-test-fixtures/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -1241,6 +1277,7 @@
       "34": "at:docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope",
       "65": "at:docs/plans/65-roadmap-after-1-0-0",
       "68": "at:docs/plans/68-kotlin-consumer-floor",
+      "69": "at:docs/plans/69-test-fixtures",
       "78": "at:docs/plans/78-plugin-and-catalog-modules"
     }
   }

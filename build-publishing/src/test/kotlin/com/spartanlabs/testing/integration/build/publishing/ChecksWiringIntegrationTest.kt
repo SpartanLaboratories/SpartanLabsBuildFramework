@@ -33,12 +33,12 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Integration tests - how the checks join a build of two libraries and a module that publishes nothing: `a` with the
- * checks as they come, and `b` with the logging check off, the umbrella checks over `a`, and `c` on its runtime
- * classpath. `check` runs the checks that are on; every publication, to Maven Local, to a repository of the script and
- * to Maven Central, comes after the release-metadata check; with isolated projects both libraries' checks run, but for
- * the Kotlin-floor check, which is skipped without a floor and leaves the published standard library the Kotlin
- * plugin's; and a check run by name from the root skips the library that switched it off, without building its
- * dependency.
+ * checks as they come, and `b` with the logging check off, its test fixtures kept out, the umbrella checks over `a`,
+ * and `c` on its runtime classpath. `check` runs the checks that are on; every publication, to Maven Local, to a
+ * repository of the script and to Maven Central, comes after the release-metadata check and the test-fixtures check,
+ * which is skipped without its setting; with isolated projects both libraries' checks run, but for the Kotlin-floor
+ * check, which is skipped without a floor and leaves the published standard library the Kotlin plugin's; and a check
+ * run by name from the root skips the library that switched it off, without building its dependency.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class ChecksWiringIntegrationTest {
@@ -57,7 +57,7 @@ class ChecksWiringIntegrationTest {
         val modules = mapOf(
             "a" to LibrarySamples.script(body),
             "b" to LibrarySamples.script(
-                body + CheckSamples.LOGGING_OFF + umbrellaOverA +
+                body + CheckSamples.LOGGING_OFF + LibrarySamples.FIXTURES_KEPT_OUT + umbrellaOverA +
                     CheckSamples.dependency("implementation", "project(\":c\")"),
             ),
             "c" to LibrarySamples.script("", listOf(PluginIds.JVM_LIBRARY)),
@@ -73,6 +73,7 @@ class ChecksWiringIntegrationTest {
         logging = build.build("verifyNoLoggingBackend")
         isolated = build.build(
             "verifyJavaFloor", "verifyKotlinFloor", "verifyReleasableMetadata", "verifyNoLoggingBackend",
+            FIXTURES_CHECK,
             // Switches Gradle's isolated projects on; Gradle names the property `unsafe` because it is incubating.
             "-Dorg.gradle.unsafe.isolated-projects=true",
         )
@@ -99,17 +100,20 @@ class ChecksWiringIntegrationTest {
             assertTrue(":b:$it" in listed, check.output)
         }
         assertTrue(":b:verifyJavaFloor" in listed && ":b:verifyReleasableMetadata" in listed, check.output)
+        assertTrue(":b:$FIXTURES_CHECK" in listed, check.output)
         assertFalse(":b:verifyNoLoggingBackend" in listed, check.output)
     }
 
     @JUnitTest
-    fun `every publication comes after the release-metadata check`() {
+    fun `every publication comes after the release-metadata check and the test-fixtures check`() {
         PUBLICATIONS.forEach { (task, publication) ->
             val listed = publications.getValue(task).listed()
             listOf("a", "b").forEach {
-                val metadata = listed.indexOf(":$it:verifyReleasableMetadata")
-                assertTrue(metadata >= 0, "$task: $listed")
-                assertTrue(metadata < listed.indexOf(":$it:$publication"), "$task: $listed")
+                listOf("verifyReleasableMetadata", FIXTURES_CHECK).forEach { name ->
+                    val check = listed.indexOf(":$it:$name")
+                    assertTrue(check >= 0, "$name in $task: $listed")
+                    assertTrue(check < listed.indexOf(":$it:$publication"), "$name in $task: $listed")
+                }
             }
         }
     }
@@ -137,6 +141,12 @@ class ChecksWiringIntegrationTest {
     }
 
     @JUnitTest
+    fun `the test-fixtures check runs where its setting is set, and is skipped where it is not`() {
+        assertEquals(TaskOutcome.SUCCESS, isolated.task(":b:$FIXTURES_CHECK")?.outcome, isolated.output)
+        assertEquals(TaskOutcome.SKIPPED, isolated.task(":a:$FIXTURES_CHECK")?.outcome, isolated.output)
+    }
+
+    @JUnitTest
     fun `a check run by name skips the library that switched it off, and does not build its dependency`() {
         assertEquals(TaskOutcome.SUCCESS, logging.task(":a:verifyNoLoggingBackend")?.outcome, logging.output)
         assertEquals(TaskOutcome.SKIPPED, logging.task(":b:verifyNoLoggingBackend")?.outcome, logging.output)
@@ -145,6 +155,7 @@ class ChecksWiringIntegrationTest {
 
     private companion object {
         const val DRY_RUN = "--dry-run"
+        const val FIXTURES_CHECK = "verifyTestFixturesPublication"
 
         // Each task that publishes every library, and the task of it that publishes the library's publication.
         val PUBLICATIONS = mapOf(

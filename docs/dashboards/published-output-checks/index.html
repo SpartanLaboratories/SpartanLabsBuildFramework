@@ -783,13 +783,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   "header": {
     "trail": "[SpartanLabsBuildFramework](at:docs/dashboards) › published-output-checks",
     "name": "Published-output checks",
-    "function": "Fails a build whose published output breaks an organization rule: the Java floor, the Kotlin floor, no logging backend, releasable metadata, a version catalog's entries among it, and complete umbrella jars, each a scan of the files a consumer would receive.",
+    "function": "Fails a build whose published output breaks an organization rule: the Java floor, the Kotlin floor, no logging backend, releasable metadata, a version catalog's entries among it, test fixtures published only as the module says, and complete umbrella jars, each a scan of the files a consumer would receive.",
     "chips": [
       {"from": "version"},
       {"id": "platform", "label": "platform", "value": "**Gradle tasks · Java 17**"},
       {"id": "module", "label": "module", "value": "**build-publishing**"},
       {"id": "registered-by", "label": "registered by", "value": "**the publishing plugin**"},
-      {"id": "release", "label": "release", "value": "**1.0.1 · 2026-12-27**"},
+      {"id": "release", "label": "release", "value": "**1.1.0 · 2026-12-29**"},
       {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
@@ -797,17 +797,17 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     ]
   },
   "figures": [
-    {"id": "source", "label": "Source", "value": "23 files", "note": "2,980 lines · in the publishing plugin's package"},
-    {"id": "types", "label": "Types", "value": "4 public", "note": "34 internal"},
+    {"id": "source", "label": "Source", "value": "27 files", "note": "3,593 lines · in the publishing plugin's package"},
+    {"id": "types", "label": "Types", "value": "4 public", "note": "39 internal"},
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "each check on its task's thread"},
     {
       "id": "checks",
       "label": "Checks",
-      "value": "6 tasks",
-      "note": "1 on every module · 1 on every jar · 1 with a Kotlin floor · 1 by default · 2 for an umbrella"
+      "value": "7 tasks",
+      "note": "1 on every module · 1 on every jar · 1 with a Kotlin floor · 1 with the setting for test fixtures · 1 by default · 2 for an umbrella"
     },
-    {"id": "tests", "label": "Tests", "value": "35 classes", "note": "across 4 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "8", "note": "8 untyped"}
+    {"id": "tests", "label": "Tests", "value": "40 classes", "note": "across 4 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "9", "note": "9 untyped"}
   ],
   "sides": {"server": "the settings", "client": "the tasks", "wire": "the scans", "consumer": "a library's build", "external": "the module's published files"},
   "words": {"sends": "Hands on"},
@@ -819,11 +819,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
       "alt": "Component map of published-output-checks",
       "map": {
-        "h": 692,
+        "h": 780,
         "lanes": [
           {"id": "what-build-script-sets", "text": "WHAT A BUILD SCRIPT SETS", "at": {"x": 40, "y": 34}, "align": "start"},
           {"id": "one-task-for-each-check", "text": "ONE TASK FOR EACH CHECK", "at": {"x": 40, "y": 204}, "align": "start"},
-          {"id": "one-scan-behind-each-task", "text": "THE SCANS BEHIND THE TASKS · NO GRADLE TYPE", "at": {"x": 40, "y": 432}, "align": "start"}
+          {"id": "one-scan-behind-each-task", "text": "THE SCANS BEHIND THE TASKS · NO GRADLE TYPE", "at": {"x": 40, "y": 508}, "align": "start"}
         ],
         "notes": [],
         "nodes": [
@@ -842,7 +842,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "umbrellaJars { modules }"
             ],
             "d": {
-              "role": "The fourth block the publishing plugin adds to spartanBuild. The two floors have no setting here: they are spartanBuild's own javaFloor and kotlinFloor. failOnCatalogSnapshots reaches a version catalog alone, and strictPins every other module.",
+              "role": "The fourth block the publishing plugin adds to spartanBuild. Three checks have their setting elsewhere: the two floors are spartanBuild's own javaFloor and kotlinFloor, and the test-fixtures check follows testFixtures.publication, a block of its own. failOnCatalogSnapshots reaches a version catalog alone, and strictPins every other module.",
               "vis": "public · abstract class, with LoggingBackendSettings, ReleaseMetadataSettings and UmbrellaJarsSettings",
               "files": ["ChecksSettings.kt"],
               "threads": ["configuration", "task-worker"]
@@ -857,11 +857,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "w": 440,
             "h": 62,
             "t": "configureChecks",
-            "s": ["the metadata check in a module of any kind, before every publication;", "five checks of the jar once the Kotlin JVM plugin is applied"],
+            "s": ["the metadata check in a module of any kind; with the Kotlin JVM", "plugin, five checks of the jar and the test-fixtures check"],
             "d": {
-              "role": "Registers the tasks and wires their inputs lazily, so a check that is off builds nothing, and joins them to check. The logging check and the two umbrella checks join it by their settings, and the Kotlin-floor check is skipped while no floor is set; in a version catalog, which has no jar, the five checks of the jar are off.",
+              "role": "Registers the tasks and wires their inputs lazily, so a check that is off builds nothing, and joins them to check. The logging check and the two umbrella checks join it by their settings; the Kotlin-floor check and the test-fixtures check are on it in every module with a jar and are skipped while their setting is unset. Every publication waits for the metadata check, and in a module with a jar for the test-fixtures check. In a version catalog, which has no jar, the metadata check alone is on.",
               "vis": "internal · functions",
-              "files": ["Checks.kt", "MetadataCheck.kt"],
+              "files": ["Checks.kt", "MetadataCheck.kt", "TestFixturesCheck.kt"],
               "threads": ["configuration"]
             }
           },
@@ -893,7 +893,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "t": "verifyJavaFloor",
             "s": ["the jar, its metadata and the", "runtime class path, always"],
             "d": {
-              "role": "Fails when the module's published bytes, what its metadata declares or a dependency is above its Java floor.",
+              "role": "Fails when the module's published bytes, what its metadata declares or a dependency is above its Java floor. Where the module publishes its test fixtures on purpose, it reads their jar and what a consumer's tests load with them too.",
               "vis": "internal · cacheable task",
               "files": ["VerifyJavaFloor.kt"],
               "threads": ["task-worker"]
@@ -910,7 +910,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "t": "verifyNoLoggingBackend",
             "s": ["the runtime class path,", "unless switched off"],
             "d": {
-              "role": "A library logs through an API and leaves the backend to the application. The slf4j API, the bridges to it and kotlin-logging pass.",
+              "role": "A library logs through an API and leaves the backend to the application. The slf4j API, the bridges to it and kotlin-logging pass. Where the module publishes its test fixtures on purpose, it reads their runtime class path too.",
               "vis": "internal · cacheable task",
               "files": ["VerifyNoLoggingBackend.kt"],
               "threads": ["task-worker"]
@@ -961,7 +961,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "t": "verifyKotlinFloor",
             "s": ["the jar, its metadata and what a consumer compiles against;", "skipped while kotlinFloor is unset"],
             "d": {
-              "role": "Fails when a compiler of the floor's line need not read what the module publishes: the module's own classes, those of its api dependencies, or the Kotlin standard library a consumer gets. A finding on a dependency names what asks for it and through which dependency of the script.",
+              "role": "Fails when a compiler of the floor's line need not read what the module publishes: the module's own classes, those of its api dependencies, or the Kotlin standard library a consumer gets. A finding on a dependency names what asks for it and through which dependency of the script. Where the module publishes its test fixtures on purpose, it reads their classes and what they bring a consumer's tests too.",
               "files": ["VerifyKotlinFloor.kt", "KotlinFloorCheck.kt", "KotlinFloorFindings.kt"],
               "threads": ["configuration", "task-worker"]
             }
@@ -983,13 +983,47 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             }
           },
           {
+            "id": "fixturesTask",
+            "side": "client",
+            "vis": "int",
+            "x": 40,
+            "y": 378,
+            "w": 450,
+            "h": 62,
+            "t": "verifyTestFixturesPublication",
+            "s": ["the module metadata: no test fixtures in it, or some tests can use;", "before every publication; skipped while the setting is unset"],
+            "d": {
+              "role": "Fails when the publication does not do with the module's test fixtures what spartanBuild.testFixtures.publication says. KEPT_OUT allows no variant of them, one of their sources included, whoever added it; PUBLISHED asks for at least one that a consumer's tests can use. Unset, Gradle publishes the fixtures as it always does and the task is skipped.",
+              "vis": "internal · cacheable task",
+              "files": ["VerifyTestFixturesPublication.kt", "TestFixturesCheck.kt"],
+              "threads": ["task-worker"]
+            }
+          },
+          {
+            "id": "fixturesOutputs",
+            "side": "client",
+            "vis": "int",
+            "x": 510,
+            "y": 378,
+            "w": 450,
+            "h": 62,
+            "t": "TestFixturesOutputs",
+            "s": ["the fixtures' jar and the libraries they bring a consumer's tests,", "for the Java-floor, Kotlin-floor and logging-backend checks"],
+            "d": {
+              "role": "What those three checks read of a module's test fixtures, only while it publishes them on purpose. The module's own jar is left out, since the checks read it already, and so is a file of no module, such as Gradle's own API, which no consumer gets. What the fixtures' users compile against is a configuration of its own, kotlinFloorTestFixturesClasspath.",
+              "vis": "internal · class",
+              "files": ["TestFixturesOutputs.kt", "ConsumerClassPath.kt"],
+              "threads": ["configuration", "task-worker"]
+            }
+          },
+          {
             "id": "floorScan",
             "side": "wire",
             "vis": "int",
             "x": 40,
-            "y": 444,
+            "y": 520,
             "w": 215,
-            "h": 62,
+            "h": 50,
             "t": "JavaFloorScan",
             "s": ["class-file major ≤ floor + 44;", "org.gradle.jvm.version = floor"],
             "d": {
@@ -1004,9 +1038,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "int",
             "x": 275,
-            "y": 444,
+            "y": 520,
             "w": 215,
-            "h": 62,
+            "h": 50,
             "t": "LoggingBackendScan",
             "s": ["16 barred modules;", "slf4j's provider file or binder"],
             "d": {
@@ -1021,9 +1055,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "int",
             "x": 510,
-            "y": 444,
+            "y": 520,
             "w": 215,
-            "h": 62,
+            "h": 50,
             "t": "ReleasableMetadataScan",
             "s": ["version · strict pins ·", "snapshots · release tag"],
             "d": {
@@ -1038,9 +1072,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "int",
             "x": 510,
-            "y": 520,
+            "y": 578,
             "w": 215,
-            "h": 62,
+            "h": 50,
             "t": "ReleasableCatalogScan",
             "s": ["at a release, each entry of a", "catalog that asks for a snapshot"],
             "d": {
@@ -1055,9 +1089,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "int",
             "x": 745,
-            "y": 520,
+            "y": 578,
             "w": 215,
-            "h": 62,
+            "h": 50,
             "t": "CatalogReader",
             "s": ["libs.versions.toml, line by line,", "in the forms Gradle writes"],
             "d": {
@@ -1072,9 +1106,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "int",
             "x": 40,
-            "y": 520,
+            "y": 578,
             "w": 215,
-            "h": 62,
+            "h": 50,
             "t": "KotlinFloorScan",
             "s": ["metadata version ≤ floor's line;", "kotlin-stdlib in API variants"],
             "d": {
@@ -1088,9 +1122,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "int",
             "x": 275,
-            "y": 520,
+            "y": 578,
             "w": 215,
-            "h": 62,
+            "h": 50,
             "t": "KotlinClassFile · KotlinLine",
             "s": ["the stamp a compiler leaves in", "a class · the line, major.minor"],
             "d": {
@@ -1100,13 +1134,30 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             }
           },
           {
+            "id": "fixturesScan",
+            "side": "wire",
+            "vis": "int",
+            "x": 40,
+            "y": 636,
+            "w": 450,
+            "h": 50,
+            "t": "TestFixturesScan",
+            "s": ["a capability whose name ends in -test-fixtures,", "or a variant's name that starts with testFixtures"],
+            "d": {
+              "role": "Tells which variants of a module metadata file are test fixtures, and which of them hold sources alone. A capability that names the published module itself does not count, because the module may be called http-test-fixtures.",
+              "vis": "internal · object",
+              "files": ["TestFixturesScan.kt"],
+              "threads": ["task-worker"]
+            }
+          },
+          {
             "id": "jarScan",
             "side": "wire",
             "vis": "int",
             "x": 745,
-            "y": 444,
+            "y": 520,
             "w": 215,
-            "h": 62,
+            "h": 50,
             "t": "UmbrellaJarScan",
             "s": ["entries against the modules'", "own Kotlin files"],
             "d": {
@@ -1121,7 +1172,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "int",
             "x": 40,
-            "y": 610,
+            "y": 698,
             "w": 920,
             "h": 50,
             "t": "Check results",
@@ -1165,7 +1216,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         "kotlinTask": "repo.chk.kotlinTask",
         "consumer": "repo.chk.consumer",
         "kotlinScan": "repo.chk.kotlinScan",
-        "classFile": "repo.chk.classFile"
+        "classFile": "repo.chk.classFile",
+        "fixturesTask": "repo.chk.fixturesTask",
+        "fixturesOutputs": "repo.chk.fixturesOutputs",
+        "fixturesScan": "repo.chk.fixturesScan"
       }
     },
     {
@@ -1184,7 +1238,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "kind": "Gradle's configuration thread",
           "daemon": false,
           "created": "by Gradle, when the module is configured; not at all when the configuration cache is reused",
-          "runs": "the registration of the six tasks and of the configuration kotlinFloorClasspath, their place on check and before the publish tasks. A version catalog without the Kotlin JVM plugin gets the release-metadata check alone.",
+          "runs": "the registration of the seven tasks and of the configuration kotlinFloorClasspath, with java-test-fixtures of kotlinFloorTestFixturesClasspath too, their place on check and before the publish tasks. A version catalog without the Kotlin JVM plugin gets the release-metadata check alone.",
           "sends": ["the registered tasks, to Gradle"],
           "note": "The version is read when the task graph is ready, because a script may set it late.",
           "start": {"kind": "eager", "word": "eager"},
@@ -1218,7 +1272,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "id": "datagrams",
       "label": "Decision path",
       "title": "Which checks run, and what one makes of a finding",
-      "lede": "Four variants: whether a check runs, release metadata with a jar and in a catalog, and the Kotlin floor.",
+      "lede": "Five variants: whether a check runs, release metadata with a jar and in a catalog, the Kotlin floor, and test fixtures.",
       "alt": "Decision path",
       "flows": [
         {
@@ -1226,14 +1280,21 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "label": "does it run",
           "kicker": "DECISION PATH",
           "runsOn": "configuration",
-          "foot": "decided from the module's kind, the settings of the block checks and, for the Kotlin floor, spartanBuild.kotlinFloor",
+          "foot": "decided from the module's kind, the settings of the block checks and, for two of the checks, spartanBuild.kotlinFloor and testFixtures.publication",
           "controls": [
             {"id": "mod", "label": "The module", "def": "jar", "options": [["jar", "has a jar"], ["cat", "is a version catalog"]]},
             {
               "id": "check",
               "label": "Check",
               "def": "log",
-              "options": [["floor", "Java floor"], ["kotlin", "Kotlin floor"], ["meta", "release metadata"], ["log", "logging backend"], ["jar", "umbrella jars"]]
+              "options": [
+                ["floor", "Java floor"],
+                ["kotlin", "Kotlin floor"],
+                ["meta", "release metadata"],
+                ["fixtures", "test fixtures"],
+                ["log", "logging backend"],
+                ["jar", "umbrella jars"]
+              ]
             },
             {"id": "set", "label": "Its setting", "def": "on", "options": [["on", "as by default"], ["changed", "changed"]]},
             {"id": "build", "label": "The build runs", "def": "check", "options": [["check", "check"], ["publish", "a publish task"]]}
@@ -1243,12 +1304,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "meta": "the release-metadata check",
             "log": "the logging-backend check",
             "jar": "the umbrella checks",
-            "kotlin": "the Kotlin-floor check"
+            "kotlin": "the Kotlin-floor check",
+            "fixtures": "the test-fixtures check"
           },
           "nodes": {
             "IN": {"c": 0, "r": 0, "k": "p", "t": ["a build of a", "module starts"]},
             "P": {"c": 1, "r": 0, "k": "d", "t": ["does it only", "publish?"]},
-            "M": {"c": 2, "r": 1, "k": "d", "t": ["the release", "metadata check?"]},
+            "M": {"c": 2, "r": 1, "k": "d", "t": ["does a publication", "wait for it?"]},
             "NO": {"c": 3, "r": 2, "k": "t", "status": "neutral", "t": ["not part of", "this build"]},
             "S": {"c": 3, "r": 0, "k": "d", "t": ["can a setting", "turn it off?"]},
             "E": {"c": 4, "r": 0, "k": "d", "t": ["is it on?", ""]},
@@ -1261,7 +1323,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             ["IN", "P"],
             ["P", "J", "no"],
             ["P", "M", "yes"],
-            ["M", "ALW", "yes"],
+            ["M", "S", "yes"],
             ["M", "NO", "no"],
             ["J", "S", "yes"],
             ["J", "OFF", "no"],
@@ -1300,25 +1362,60 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "irrelevant": []
             },
             {
+              "id": "fixtures-on-check",
+              "when": {"check": "fixtures", "set": "on", "build": "check", "mod": "jar"},
+              "path": ["IN", "P", "J", "S", "E", "OFF"],
+              "outcome": "Off by default: with no spartanBuild.testFixtures.publication the task is on check and is skipped.",
+              "irrelevant": []
+            },
+            {
+              "id": "fixtures-changed-check",
+              "when": {"check": "fixtures", "set": "changed", "build": "check", "mod": "jar"},
+              "path": ["IN", "P", "J", "S", "E", "RUN"],
+              "outcome": "On, because testFixtures.publication says what becomes of the module's test fixtures: kept out or published.",
+              "irrelevant": []
+            },
+            {
               "id": "cat-check",
-              "when": {"check": ["floor", "log", "jar", "kotlin"], "mod": "cat", "build": "check"},
+              "when": {"check": ["floor", "log", "jar", "kotlin", "fixtures"], "mod": "cat", "build": "check"},
               "path": ["IN", "P", "J", "OFF"],
-              "outcome": "A version catalog has no jar, so the five checks of one are off, also where Kotlin is applied for its tests.",
+              "outcome": "A version catalog has no jar, so the checks of a module that has one are off, also where Kotlin is applied for its tests.",
               "irrelevant": ["set"]
             },
             {
               "id": "floor-log-jar-publish",
               "when": {"check": ["floor", "log", "jar", "kotlin"], "build": "publish"},
               "path": ["IN", "P", "M", "NO"],
-              "outcome": "Only the release-metadata check stands before a publication; the others are on check.",
+              "outcome": "No publication waits for this check: it is on check alone.",
               "irrelevant": ["mod", "set"]
             },
             {
               "id": "meta-publish",
               "when": {"check": "meta", "build": "publish"},
-              "path": ["IN", "P", "M", "ALW"],
+              "path": ["IN", "P", "M", "S", "ALW"],
               "outcome": "Every publication, to any repository, waits for this check, and its failure stops it.",
               "irrelevant": ["mod", "set"]
+            },
+            {
+              "id": "fixtures-cat-publish",
+              "when": {"check": "fixtures", "mod": "cat", "build": "publish"},
+              "path": ["IN", "P", "M", "NO"],
+              "outcome": "A version catalog publishes no jar and no test fixtures, so its publication does not wait for this check.",
+              "irrelevant": ["set"]
+            },
+            {
+              "id": "fixtures-on-publish",
+              "when": {"check": "fixtures", "mod": "jar", "set": "on", "build": "publish"},
+              "path": ["IN", "P", "M", "S", "E", "OFF"],
+              "outcome": "Skipped by default: with testFixtures.publication unset, Gradle publishes the module's test fixtures as it always does.",
+              "irrelevant": []
+            },
+            {
+              "id": "fixtures-changed-publish",
+              "when": {"check": "fixtures", "mod": "jar", "set": "changed", "build": "publish"},
+              "path": ["IN", "P", "M", "S", "E", "RUN"],
+              "outcome": "Every publication, that of a plugin's marker included, waits for this check, and its failure stops it.",
+              "irrelevant": []
             },
             {
               "id": "log-on-check",
@@ -1588,6 +1685,83 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "irrelevant": []
             }
           ]
+        },
+        {
+          "id": "fixtures",
+          "label": "test fixtures",
+          "kicker": "DECISION PATH",
+          "runsOn": "task-worker",
+          "foot": "for a library and a Gradle plugin; Gradle makes the variants where a module applies java-test-fixtures; metadata with no variant at all fails under both settings",
+          "controls": [
+            {"id": "set", "label": "testFixtures.publication", "def": "kept", "options": [["none", "unset"], ["kept", "KEPT_OUT"], ["pub", "PUBLISHED"]]},
+            {
+              "id": "found",
+              "label": "Variants of test fixtures",
+              "def": "none",
+              "options": [["none", "none"], ["src", "their sources alone"], ["lib", "one tests can use"]]
+            }
+          ],
+          "names": {"none": "a module that says nothing", "kept": "a module that keeps its fixtures out", "pub": "a module that publishes its fixtures"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["module metadata,", "as published"]},
+            "U": {"c": 1, "r": 0, "k": "d", "t": ["is the setting", "set?"]},
+            "SK": {"c": 2, "r": 1, "k": "t", "status": "neutral", "t": ["skipped: nothing", "is read"]},
+            "K": {"c": 2, "r": 0, "k": "d", "t": ["are they to be", "kept out?"]},
+            "A": {"c": 3, "r": 0, "k": "d", "t": ["a variant of", "test fixtures?"]},
+            "L": {"c": 3, "r": 1, "k": "d", "t": ["one a consumer's", "tests can use?"]},
+            "OA": {"c": 4, "r": 0, "k": "t", "status": "good", "t": ["one report line,", "it may go"]},
+            "FA": {"c": 5, "r": 1, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["names the variant", "and its capability"]},
+            "FL": {"c": 4, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["no variant that", "tests can use"]},
+            "OL": {"c": 4, "r": 1, "k": "t", "status": "good", "t": ["one report line,", "it may go"]}
+          },
+          "edges": [
+            ["IN", "U"],
+            ["U", "SK", "no"],
+            ["U", "K", "yes"],
+            ["K", "A", "yes"],
+            ["K", "L", "no"],
+            ["A", "OA", "no"],
+            ["A", "FA", "yes"],
+            ["L", "OL", "yes"],
+            ["L", "FL", "no"]
+          ],
+          "paths": [
+            {
+              "id": "unset",
+              "when": {"set": "none"},
+              "path": ["IN", "U", "SK"],
+              "outcome": "Gradle publishes the fixtures of a module that has some, as it always does, and no check looks at them.",
+              "irrelevant": ["found"]
+            },
+            {
+              "id": "kept-none",
+              "when": {"set": "kept", "found": "none"},
+              "path": ["IN", "U", "K", "A", "OA"],
+              "outcome": "The publication holds no trace of the fixtures. The plugin has left out the variants Gradle made.",
+              "irrelevant": []
+            },
+            {
+              "id": "kept-found",
+              "when": {"set": "kept", "found": ["src", "lib"]},
+              "path": ["IN", "U", "K", "A", "FA"],
+              "outcome": "The script or another plugin has added the variant, because the publishing plugin leaves out those Gradle makes. Their sources count too.",
+              "irrelevant": []
+            },
+            {
+              "id": "pub-lib",
+              "when": {"set": "pub", "found": "lib"},
+              "path": ["IN", "U", "K", "L", "OL"],
+              "outcome": "A consumer's tests can ask for the fixtures by the coordinates the module is published under.",
+              "irrelevant": []
+            },
+            {
+              "id": "pub-none-src",
+              "when": {"set": "pub", "found": ["none", "src"]},
+              "path": ["IN", "U", "K", "L", "FL"],
+              "outcome": "The module promises fixtures and publishes none that a test can use: it lacks java-test-fixtures, or something leaves the variants out.",
+              "irrelevant": []
+            }
+          ]
         }
       ]
     },
@@ -1613,7 +1787,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "from": "library-build",
             "to": "registration",
             "label": "Kotlin JVM applied",
-            "n": "The publishing plugin registers the five checks of the jar once the module has the Kotlin JVM plugin; the release-metadata check is there from the start."
+            "n": "The publishing plugin registers the five checks of the jar and the test-fixtures check once the module has the Kotlin JVM plugin; the release-metadata check is there from the start."
           },
           {
             "id": "register-on-check",
@@ -1706,6 +1880,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                 {"id": "verifyjavafloor", "cells": ["`verifyJavaFloor`", "always", "no", "off"]},
                 {"id": "verifykotlinfloor", "cells": ["`verifyKotlinFloor`", "always, and skipped while `spartanBuild.kotlinFloor` is unset", "no", "off"]},
                 {"id": "verifyreleasablemetadata", "cells": ["`verifyReleasableMetadata`", "always", "always, to any repository", "the same"]},
+                {
+                  "id": "verifytestfixturespublication",
+                  "cells": ["`verifyTestFixturesPublication`", "always, and skipped while `testFixtures.publication` is unset", "always, and skipped alike", "off"]
+                },
                 {"id": "verifynologgingbackend", "cells": ["`verifyNoLoggingBackend`", "while `loggingBackend.enabled`, the default", "no", "off"]},
                 {
                   "id": "verifyumbrellasourcesjar-verifyumbrellajavadocjar",
@@ -1757,6 +1935,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   ]
                 },
                 {
+                  "id": "test-fixtures",
+                  "cells": [
+                    "Test fixtures",
+                    "with `KEPT_OUT`, a variant of test fixtures in the published metadata, one of their sources included; with `PUBLISHED`, no variant a consumer's tests can use; under both, metadata with no variant at all"
+                  ]
+                },
+                {
                   "id": "umbrella-jars",
                   "cells": ["Umbrella jars", "a listed module with no folder; a module's source file or pages missing; a source file of no module"]
                 }
@@ -1788,6 +1973,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "id": "kotlin-floor-is-line",
               "kind": "note",
               "text": "**The Kotlin floor is a line.** The check compares the major and minor number, so a newer patch passes. That a compiler often reads one line ahead does not count: Kotlin does not promise it."
+            },
+            {
+              "id": "published-fixtures-are-held",
+              "kind": "note",
+              "text": "**Fixtures published on purpose are held like the module.** The two floors' checks read their jar and the libraries they bring a consumer's tests, and the logging-backend check reads their runtime class path. A finding there says that it is on a class path of the test fixtures."
             },
             {
               "id": "catalog-line-not-skipped",
@@ -1870,11 +2060,19 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             {"id": "gap-catalog-with-jars", "text": "{gap|Gap: a version catalog whose script chooses a library's jars gets no check of them.}"},
             {
               "id": "gap-kotlin-faults-hidden",
-              "text": "{gap|Gap: the Kotlin-floor check does not find what a `force` or a rule on every configuration hides, an `api` library that `versionMapping` raises, the classes of a further variant, an inline function that calls a newer standard library, or a class without a stable ABI.}"
+              "text": "{gap|Gap: the Kotlin-floor check does not find what a `force` or a rule on every configuration hides, an `api` library that `versionMapping` raises, the classes of a further variant other than test fixtures published on purpose, an inline function that calls a newer standard library, or a class without a stable ABI.}"
+            },
+            {
+              "id": "gap-fixtures-faults-hidden",
+              "text": "{gap|Gap: the test-fixtures check passes published fixtures that use the kept-out fixtures of another module, an empty fixtures jar, a fixtures jar added as a bare artifact, a publication the script adds beside the framework's, and a logging backend inside the fixtures' own jar.}"
+            },
+            {
+              "id": "gap-files-no-consumer-gets",
+              "text": "{gap|Gap: in a Gradle plugin module `verifyJavaFloor` and `verifyNoLoggingBackend` also judge files of the module's own class path that no consumer gets, such as those of `gradleTestKit()`, and fail over them ([#98](issue:98)).}"
             },
             {
               "id": "gap-one-file-name-twice",
-              "text": "{gap|Gap: the logging-backend check knows a jar's module by its file name, so a barred module passes where another module's jar has the same name.}"
+              "text": "{gap|Gap: the logging-backend check knows a jar's module on the module's own class path by its file name, so a barred module passes where another module's jar has the same name.}"
             }
           ]
         }
@@ -1890,7 +2088,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "items": [
             {
               "id": "none-to-implement-checks-their",
-              "text": "None to implement: the checks and their input are internal, and a library sets them in `spartanBuild { checks { … } }`."
+              "text": "None to implement: the checks and their input are internal, and a library sets them in `spartanBuild { checks { … } }`, with the floors and `testFixtures.publication` beside that block."
             },
             {
               "id": "additionalbarredmodules-strictpins-add-to-what",
@@ -1908,16 +2106,16 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "35 classes",
+      "sub": "40 classes",
       "body": [
         {
           "id": "bars",
           "kind": "bars",
           "label": "Test classes per test set",
           "rows": [
-            {"id": "component", "name": "component", "count": 14, "text": "14"},
-            {"id": "integration", "name": "integration", "count": 9, "text": "9"},
-            {"id": "deterministic", "name": "deterministic", "count": 9, "text": "9"},
+            {"id": "component", "name": "component", "count": 17, "text": "17"},
+            {"id": "integration", "name": "integration", "count": 10, "text": "10"},
+            {"id": "deterministic", "name": "deterministic", "count": 10, "text": "10"},
             {"id": "gating", "name": "gating", "count": 3, "text": "3"}
           ]
         },
@@ -1938,12 +2136,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "items": [
             {
               "id": "version-1-0-0-framework",
-              "text": "Version `1.1.0`, the framework's line, with the publishing plugin's module. The last release is `1.0.1`, of 2026-12-27; it has no Kotlin-floor check, no check of a version catalog and no `failOnCatalogSnapshots`."
+              "text": "Version `1.2.0`, the framework's line, with the publishing plugin's module. The last release is `1.1.0`, of 2026-12-29; it has no test-fixtures check."
             },
             {"id": "checked-on-check-settings-types", "text": "Checked on `check`: the settings types, in the module's API dump `api/build-publishing.api`."},
             {
               "id": "five-task-names-property-spartanbuild",
-              "text": "The six task names and the property `spartanBuild.releaseTag` are the framework's surface: a release that breaks one is a major release. What a check reports is not."
+              "text": "The seven task names and the property `spartanBuild.releaseTag` are the framework's surface: a release that breaks one is a major release. What a check reports is not."
             }
           ]
         }
@@ -1997,7 +2195,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-28",
+      "sub": "2 items · 2026-12-29",
       "body": [
         {
           "id": "roadmap",
@@ -2059,7 +2257,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
               "chain": {
-                "landed": 8,
+                "landed": 9,
                 "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
@@ -2072,8 +2270,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "Plugin modules and catalogs in the publishing plugin", "state": "done"},
                   {"name": "The framework's modules on a release", "state": "todo"},
                   {"name": "KotlinBottools onto the framework", "state": "done"},
-                  {"name": "The Kotlin a library promises its consumers", "state": "current"},
-                  {"name": "Test fixtures of a published module", "state": "todo"},
+                  {"name": "The Kotlin a library promises its consumers", "state": "done"},
+                  {"name": "Test fixtures of a published module", "state": "current"},
                   {"name": "WebTools: the JVM modules", "state": "todo"},
                   {"name": "MyGameTools onto the framework", "state": "todo"},
                   {"name": "The Gradle the framework is tested on", "state": "todo"},
@@ -2138,6 +2336,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The Kotlin a library promises its consumers",
                       "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-69",
+                      "issue": 69,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "Test fixtures of a published module",
+                      "board": true,
                       "badges": [{"id": "open", "text": "open"}]
                     },
                     {
@@ -2153,7 +2359,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                 {
                   "id": "33-more-its-issues-touch",
                   "kind": "text",
-                  "text": "33 more of its issues touch other systems, or are other repositories'.",
+                  "text": "32 more of its issues touch other systems, or are other repositories'.",
                   "role": "more"
                 }
               ]
@@ -2165,7 +2371,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "6 open · 2026-12-28",
+      "sub": "7 open · 2026-12-29",
       "body": [
         {
           "id": "issues",
@@ -2218,6 +2424,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "title": "`verifyNoLoggingBackend` passes a barred module when another module's jar has the same file name",
               "board": true,
               "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartanlabsbuildframework-98",
+              "issue": 98,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+              "title": "`verifyJavaFloor` and `verifyNoLoggingBackend` fail a Gradle plugin module over files no consumer gets, such as `gradleTestKit()`",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
             }
           ]
         }
@@ -2233,7 +2447,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "items": [
             {
               "id": "readme-publishing-plugin-block-checks",
-              "text": "[README, The publishing plugin](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md#the-publishing-plugin) — the block `checks`, what each check looks at, and the release tag"
+              "text": "[README, The publishing plugin](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/README.md#the-publishing-plugin) — the blocks `checks` and `testFixtures`, what each check looks at, and the release tag"
             },
             {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
             {
@@ -2265,6 +2479,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "text": "[#68](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/68) [The Kotlin a library promises its consumers](board:68) — the issue board that added the Kotlin-floor check, `verifyKotlinFloor`; [as built](file:docs/plans/68-kotlin-consumer-floor/final-implementation.md), [its consequences and known gaps](file:docs/plans/68-kotlin-consumer-floor/consequences.md)"
             },
             {
+              "id": "69-test-fixtures-published-module",
+              "text": "[#69](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/69) [Test fixtures of a published module](board:69) — the issue board that added the test-fixtures check, `verifyTestFixturesPublication`, and made three of the checks read fixtures published on purpose; [as built](file:docs/plans/69-test-fixtures/final-implementation.md), [its consequences and known gaps](file:docs/plans/69-test-fixtures/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -2285,6 +2503,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "63": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder",
       "65": "at:docs/plans/65-roadmap-after-1-0-0",
       "68": "at:docs/plans/68-kotlin-consumer-floor",
+      "69": "at:docs/plans/69-test-fixtures",
       "73": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes",
       "78": "at:docs/plans/78-plugin-and-catalog-modules"
     }
@@ -2297,14 +2516,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <script type="application/json" id="state">
 {
   "slug": "published-output-checks",
-  "version": "1.1.0",
-  "asIs": {"ref": "feat/issue-68-kotlin-consumer-floor", "sha": "5270ce3", "date": "2026-12-28T04:39:05Z"},
-  "lastAmended": {"issue": 68, "title": "The Kotlin a library promises its consumers", "sha": "5270ce3"},
-  "written": {"sha": "5270ce3"},
-  "surface": {"computed": {"sha": "5270ce3", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/", "modules": [{"module": "build-publishing", "explicitApi": true, "version": null, "dump": {"path": "build-publishing/api/build-publishing.api", "lines": 63, "classes": 10, "members": 33}}], "types": [{"name": "ChecksSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 32, "ref": "build-publishing/com.spartanlabs.build.publishing/-checks-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 6, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "loggingBackend", "how": "abstract", "kind": "val", "protected": false, "line": 35}, {"name": "releaseMetadata", "how": "abstract", "kind": "val", "protected": false, "line": 48}, {"name": "umbrellaJars", "how": "abstract", "kind": "val", "protected": false, "line": 61}]}, {"name": "LoggingBackendSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 86, "ref": "build-publishing/com.spartanlabs.build.publishing/-logging-backend-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getLoggingBackend", "system": "published-output-checks"}], "hooks": [{"name": "enabled", "how": "abstract", "kind": "val", "protected": false, "line": 91}, {"name": "additionalBarredModules", "how": "abstract", "kind": "val", "protected": false, "line": 97}]}, {"name": "ReleaseMetadataSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 116, "ref": "build-publishing/com.spartanlabs.build.publishing/-release-metadata-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getReleaseMetadata", "system": "published-output-checks"}], "hooks": [{"name": "strictPins", "how": "abstract", "kind": "val", "protected": false, "line": 123}, {"name": "failOnCatalogSnapshots", "how": "abstract", "kind": "val", "protected": false, "line": 131}]}, {"name": "UmbrellaJarsSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 147, "ref": "build-publishing/com.spartanlabs.build.publishing/-umbrella-jars-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getUmbrellaJars", "system": "published-output-checks"}], "hooks": [{"name": "modules", "how": "abstract", "kind": "val", "protected": false, "line": 153}]}], "functions": [], "taken": []},
-  "consumers": {"computed": {"sha": "5270ce3", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-28T06:11:21Z", "inside": [{"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Registers, with the settings of its block checks"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Tests in a library's build"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build and the nested-build test sets of"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Holds as the block checks"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Builds and tests"}], "artifact": {"module": "build-publishing", "coordinates": "io.github.spartanlaboratories:build-publishing", "version": "1.1.0", "unreleased": false, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "8116494", "found": []}, {"repo": "KotlinBottools", "sha": "265db47", "found": []}, {"repo": "SpartanGraphics", "sha": "e8b11c3", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "45bca42", "found": []}, {"repo": "MagicBot", "sha": "9cdcc59", "found": []}, {"repo": "OrganizationPage", "sha": "c0cc5dc", "found": []}, {"repo": ".dashboards", "sha": "8e89d93", "found": []}, {"repo": "MyGameTools", "sha": "85cdfcb", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}, {"repo": "MyGameClient", "sha": "02974ac", "found": []}, {"repo": "RivenFell", "sha": "b414068", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Sets"}], "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}},
-  "figures": {"computed": {"sha": "5270ce3", "from": "git"}, "source": {"files": 23, "lines": 2980}, "types": {"public": 4, "internal": 34}, "seams": 4, "dump": {"lines": 63, "classes": 10, "members": 33}, "tests": {"classes": 35, "tests": 241}},
-  "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 12, "lines": 1601}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 24, "tests": 124}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 12, "lines": 1601}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 24, "tests": 124}}, {"sha": "99fd868", "date": "2026-12-26T18:53:55Z", "source": {"files": 12, "lines": 1622}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 25, "tests": 130}}, {"sha": "186bcab", "date": "2026-12-27T00:07:34Z", "source": {"files": 12, "lines": 1651}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 25, "tests": 133}}, {"sha": "c73a36b", "date": "2026-12-27T20:32:55Z", "source": {"files": 15, "lines": 2008}, "types": {"public": 4, "internal": 21}, "seams": 4, "dump": {"lines": 63, "classes": 10, "members": 33}, "tests": {"classes": 28, "tests": 169}}, {"sha": "5270ce3", "date": "2026-12-28T04:39:05Z", "source": {"files": 23, "lines": 2980}, "types": {"public": 4, "internal": 34}, "seams": 4, "dump": {"lines": 63, "classes": 10, "members": 33}, "tests": {"classes": 35, "tests": 241}}]
+  "version": "1.2.0",
+  "asIs": {"ref": "feat/issue-69-test-fixtures", "sha": "9deefea", "date": "2026-12-29T01:46:25Z"},
+  "lastAmended": {"issue": 69, "title": "Test fixtures of a published module", "sha": "9deefea"},
+  "written": {"sha": "9deefea"},
+  "surface": {"computed": {"sha": "9deefea", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/", "modules": [{"module": "build-publishing", "explicitApi": true, "version": null, "dump": {"path": "build-publishing/api/build-publishing.api", "lines": 74, "classes": 12, "members": 38}}], "types": [{"name": "ChecksSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 33, "ref": "build-publishing/com.spartanlabs.build.publishing/-checks-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 6, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "loggingBackend", "how": "abstract", "kind": "val", "protected": false, "line": 36}, {"name": "releaseMetadata", "how": "abstract", "kind": "val", "protected": false, "line": 49}, {"name": "umbrellaJars", "how": "abstract", "kind": "val", "protected": false, "line": 62}]}, {"name": "LoggingBackendSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 88, "ref": "build-publishing/com.spartanlabs.build.publishing/-logging-backend-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getLoggingBackend", "system": "published-output-checks"}], "hooks": [{"name": "enabled", "how": "abstract", "kind": "val", "protected": false, "line": 93}, {"name": "additionalBarredModules", "how": "abstract", "kind": "val", "protected": false, "line": 99}]}, {"name": "ReleaseMetadataSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 118, "ref": "build-publishing/com.spartanlabs.build.publishing/-release-metadata-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getReleaseMetadata", "system": "published-output-checks"}], "hooks": [{"name": "strictPins", "how": "abstract", "kind": "val", "protected": false, "line": 125}, {"name": "failOnCatalogSnapshots", "how": "abstract", "kind": "val", "protected": false, "line": 133}]}, {"name": "UmbrellaJarsSettings", "kind": "class", "mods": "abstract", "system": "published-output-checks", "set": "main", "file": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt", "line": 149, "ref": "build-publishing/com.spartanlabs.build.publishing/-umbrella-jars-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [], "returnedBy": [{"member": "ChecksSettings.getUmbrellaJars", "system": "published-output-checks"}], "hooks": [{"name": "modules", "how": "abstract", "kind": "val", "protected": false, "line": 155}]}], "functions": [], "taken": []},
+  "consumers": {"computed": {"sha": "9deefea", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-29T03:23:13Z", "inside": [{"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Registers, with the settings of its blocks checks and testFixtures"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Tests in a library's build"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build and the nested-build test sets of"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Holds as the block checks"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Builds and tests"}], "artifact": {"module": "build-publishing", "coordinates": "io.github.spartanlaboratories:build-publishing", "version": "1.2.0", "unreleased": false, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "8116494", "found": []}, {"repo": "KotlinBottools", "sha": "f60d01d", "found": []}, {"repo": "SpartanGraphics", "sha": "e8b11c3", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "45bca42", "found": []}, {"repo": "MagicBot", "sha": "9cdcc59", "found": []}, {"repo": "OrganizationPage", "sha": "c0cc5dc", "found": []}, {"repo": ".dashboards", "sha": "8e89d93", "found": []}, {"repo": "MyGameTools", "sha": "85cdfcb", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}, {"repo": "MyGameClient", "sha": "02974ac", "found": []}, {"repo": "RivenFell", "sha": "b414068", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Sets"}], "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}},
+  "figures": {"computed": {"sha": "9deefea", "from": "git"}, "source": {"files": 27, "lines": 3593}, "types": {"public": 4, "internal": 39}, "seams": 4, "dump": {"lines": 74, "classes": 12, "members": 38}, "tests": {"classes": 40, "tests": 299}},
+  "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 12, "lines": 1601}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 24, "tests": 124}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 12, "lines": 1601}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 24, "tests": 124}}, {"sha": "99fd868", "date": "2026-12-26T18:53:55Z", "source": {"files": 12, "lines": 1622}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 25, "tests": 130}}, {"sha": "186bcab", "date": "2026-12-27T00:07:34Z", "source": {"files": 12, "lines": 1651}, "types": {"public": 4, "internal": 15}, "seams": 4, "dump": {"lines": 62, "classes": 10, "members": 32}, "tests": {"classes": 25, "tests": 133}}, {"sha": "c73a36b", "date": "2026-12-27T20:32:55Z", "source": {"files": 15, "lines": 2008}, "types": {"public": 4, "internal": 21}, "seams": 4, "dump": {"lines": 63, "classes": 10, "members": 33}, "tests": {"classes": 28, "tests": 169}}, {"sha": "5270ce3", "date": "2026-12-28T04:39:05Z", "source": {"files": 23, "lines": 2980}, "types": {"public": 4, "internal": 34}, "seams": 4, "dump": {"lines": 63, "classes": 10, "members": 33}, "tests": {"classes": 35, "tests": 241}}, {"sha": "9deefea", "date": "2026-12-29T01:46:25Z", "source": {"files": 27, "lines": 3593}, "types": {"public": 4, "internal": 39}, "seams": 4, "dump": {"lines": 74, "classes": 12, "members": 38}, "tests": {"classes": 40, "tests": 299}}]
 }
 </script>
 
@@ -2312,7 +2531,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // published-output-checks — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-68-kotlin-consumer-floor 5270ce3 (2026-12-28). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-69-test-fixtures 9deefea (2026-12-29). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -2324,13 +2543,15 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 // ---- the settings ----
                 settings = component "ChecksSettings" "The block checks and its three blocks: loggingBackend, releaseMetadata and umbrellaJars." "abstract classes" "Public"
                 // ---- the tasks ----
-                register = component "Registration" "Registers the metadata check in a module of any kind, before every publication, and the five checks of the jar once the Kotlin JVM plugin is applied, and joins them to check." "internal functions" "Internal"
+                register = component "Registration" "Registers the metadata check in a module of any kind, before every publication, and, once the Kotlin JVM plugin is applied, the five checks of the jar and the test-fixtures check, which every publication of a jar waits for too; and joins them to check." "internal functions" "Internal"
                 outputs = component "PublishedOutputs" "What a module publishes, looked up only when a task needs it: the module metadata and the version of any kind, and a module with a jar's jar, class path, sources, sources jar and javadoc jar." "internal interfaces" "Internal"
                 floorTask = component "verifyJavaFloor" "Holds the jar, the module metadata and the runtime class path to the Java floor." "cacheable task" "Internal"
                 logTask = component "verifyNoLoggingBackend" "Finds a logging backend on the runtime class path." "cacheable task" "Internal"
                 metaTask = component "verifyReleasableMetadata" "Checks the version, the pins, the snapshots and the release tag before every publication, and a version catalog's entries for snapshots." "cacheable task" "Internal"
                 kotlinTask = component "verifyKotlinFloor" "Holds the jar, the module metadata and what a consumer compiles against to the Kotlin floor, while one is set." "cacheable task" "Internal"
                 consumer = component "Consumer class path" "The configuration kotlinFloorClasspath, what a consumer compiles against through the module, and the records of its graph: the Kotlin standard libraries and who asks for them." "internal types" "Internal"
+                fixturesTask = component "verifyTestFixturesPublication" "Fails when the module's publication does not do with its test fixtures what the setting says, before every publication; skipped while the setting is unset." "cacheable task" "Internal"
+                fixturesOutputs = component "TestFixturesOutputs" "The jar of a module's test fixtures and the libraries they bring a consumer's tests, for the checks that read them while the module publishes them on purpose." "internal class" "Internal"
                 jarTask = component "verifyUmbrellaSourcesJar and verifyUmbrellaJavadocJar" "Check that each listed module has a folder and that an umbrella's jars hold the modules' sources and pages." "two cacheable tasks" "Internal"
                 results = component "Check results" "The report line of a pass and the failure of a finding, the same for every check." "internal functions" "Internal"
                 // ---- the scans ----
@@ -2341,15 +2562,16 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 catReader = component "CatalogReader" "Reads the versions of a catalog's published file line by line, in the forms Gradle writes, and fails on any other." "internal object" "Internal"
                 kotlinScan = component "KotlinFloorScan" "Reads the metadata version of classes and module files, and the standard library the module metadata publishes." "internal object" "Internal"
                 classFile = component "KotlinClassFile and KotlinLine" "Read what a Kotlin compiler states in a class of itself, and compare two versions by their major and minor number." "internal types" "Internal"
+                fixturesScan = component "TestFixturesScan" "Tells which variants of a module metadata file are test fixtures, and which of them hold sources alone." "internal object" "Internal"
                 jarScan = component "UmbrellaJarScan" "Compares a jar's entries with the modules' own source files, and finds the listed modules with no folder." "internal object" "Internal"
             }
-            pub = container "Publishing plugin" "Adds the block checks to spartanBuild and registers these checks." "Gradle plugin"
+            pub = container "Publishing plugin" "Adds the blocks checks and testFixtures to spartanBuild and registers these checks." "Gradle plugin"
             base = container "Base plugin" "Holds the Java floor and the Kotlin floor two of the checks read." "Gradle plugin"
             rb = container "Repository build" "Builds, tests and publishes the module these are in." "Included build"
             th = container "Test harness" "Runs these checks in nested builds, in their tests." "Kotlin/JVM test module"
         }
         user -> repo.chk.settings "Sets"
-        repo.pub -> repo.chk.register "Registers, with the settings of its block checks"
+        repo.pub -> repo.chk.register "Registers, with the settings of its blocks checks and testFixtures"
         repo.pub -> repo.chk.settings "Holds as the block checks"
         repo.rb -> repo.chk "Builds and tests"
         repo.chk.register -> repo.chk.settings "Reads what is on from"
@@ -2359,6 +2581,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.chk.register -> repo.chk.consumer "Registers"
         repo.chk.register -> repo.chk.logTask "Registers"
         repo.chk.register -> repo.chk.metaTask "Registers"
+        repo.chk.register -> repo.chk.fixturesTask "Registers"
+        repo.chk.register -> repo.chk.fixturesOutputs "Hands to three checks"
         repo.chk.register -> repo.chk.jarTask "Registers"
         repo.chk.floorTask -> repo.base "Takes the floor from"
         repo.chk.floorTask -> repo.chk.floorScan "Scans with"
@@ -2370,11 +2594,17 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.chk.metaTask -> repo.chk.metaScan "Scans with"
         repo.chk.metaTask -> repo.chk.catScan "Scans a version catalog with"
         repo.chk.catScan -> repo.chk.catReader "Reads the file with"
+        repo.chk.fixturesTask -> repo.chk.fixturesScan "Scans with"
+        repo.chk.floorTask -> repo.chk.fixturesOutputs "Reads published test fixtures from"
+        repo.chk.kotlinTask -> repo.chk.fixturesOutputs "Reads published test fixtures from"
+        repo.chk.logTask -> repo.chk.fixturesOutputs "Reads the libraries of published test fixtures from"
+        repo.chk.fixturesOutputs -> repo.chk.consumer "Takes a class path and its graph from"
         repo.chk.jarTask -> repo.chk.jarScan "Scans with"
         repo.chk.floorTask -> repo.chk.results "Reports with"
         repo.chk.kotlinTask -> repo.chk.results "Reports with"
         repo.chk.logTask -> repo.chk.results "Reports with"
         repo.chk.metaTask -> repo.chk.results "Reports with"
+        repo.chk.fixturesTask -> repo.chk.results "Reports with"
         repo.chk.jarTask -> repo.chk.results "Reports with"
         repo.chk -> repo.th "Tests use"
     }
@@ -2392,11 +2622,14 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             include *
             autoLayout tb
         }
-        dynamic repo.chk "BeforeAPublication" "The release-metadata check runs before a module is published." {
+        dynamic repo.chk "BeforeAPublication" "The release-metadata check and, in a module with a jar, the test-fixtures check run before a module is published." {
             repo.pub -> repo.chk.register "Registers the checks while the module is configured"
             repo.chk.register -> repo.chk.metaTask "Makes every publish task wait for it"
             repo.chk.metaTask -> repo.chk.metaScan "Reads the module metadata"
             repo.chk.metaTask -> repo.chk.results "Writes the report line, or fails with the findings"
+            repo.chk.register -> repo.chk.fixturesTask "Makes every publish task of a module with a jar wait for it"
+            repo.chk.fixturesTask -> repo.chk.fixturesScan "Reads which variants are test fixtures"
+            repo.chk.fixturesTask -> repo.chk.results "Writes the report line, or fails with the findings"
             autoLayout lr
         }
         styles {

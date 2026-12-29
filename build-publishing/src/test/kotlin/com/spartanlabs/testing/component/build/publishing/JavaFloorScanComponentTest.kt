@@ -25,9 +25,9 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Component tests - the Java-floor scan on files on disk: a jar written as the JDK writes one, with its manifest, a
- * multi-release jar, a jar cut short, a file that does not exist, a tree of folders, and metadata files that are
- * missing or not JSON.
+ * Component tests - the Java-floor scan on files on disk: a jar written as the JDK writes one, with its manifest, where
+ * a violation says the jar comes from, a multi-release jar, a jar cut short, a file that does not exist, a tree of
+ * folders, and metadata files that are missing or not JSON.
  */
 class JavaFloorScanComponentTest {
 
@@ -62,6 +62,21 @@ class JavaFloorScanComponentTest {
         assertEquals(
             FloorScan(3, listOf("lib.jar!a/b/C.class: class-file major 65 (Java 21), above 61 (Java 17)")),
             JavaFloorScan.classFiles(jar, maxMajor = 61).getOrThrow(),
+        )
+    }
+
+    @JUnitTest
+    fun `each violation ends with the origin given, and with nothing more without one`() {
+        val jar = realJar("lib.jar", "a/A.class" to 61, "a/B.class" to 65, "a/C.class" to 66)
+        val violations = listOf(
+            "lib.jar!a/B.class: class-file major 65 (Java 21), above 61 (Java 17)",
+            "lib.jar!a/C.class: class-file major 66 (Java 22), above 61 (Java 17)",
+        )
+
+        assertEquals(FloorScan(3, violations), JavaFloorScan.classFiles(jar, maxMajor = 61).getOrThrow())
+        assertEquals(
+            FloorScan(3, violations.map { "$it, on another class path" }),
+            JavaFloorScan.classFiles(jar, maxMajor = 61, origin = ", on another class path").getOrThrow(),
         )
     }
 

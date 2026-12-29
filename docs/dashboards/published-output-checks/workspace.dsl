@@ -1,5 +1,5 @@
 // published-output-checks — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-68-kotlin-consumer-floor 5270ce3 (2026-12-28). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-69-test-fixtures 9deefea (2026-12-29). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -11,13 +11,15 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 // ---- the settings ----
                 settings = component "ChecksSettings" "The block checks and its three blocks: loggingBackend, releaseMetadata and umbrellaJars." "abstract classes" "Public"
                 // ---- the tasks ----
-                register = component "Registration" "Registers the metadata check in a module of any kind, before every publication, and the five checks of the jar once the Kotlin JVM plugin is applied, and joins them to check." "internal functions" "Internal"
+                register = component "Registration" "Registers the metadata check in a module of any kind, before every publication, and, once the Kotlin JVM plugin is applied, the five checks of the jar and the test-fixtures check, which every publication of a jar waits for too; and joins them to check." "internal functions" "Internal"
                 outputs = component "PublishedOutputs" "What a module publishes, looked up only when a task needs it: the module metadata and the version of any kind, and a module with a jar's jar, class path, sources, sources jar and javadoc jar." "internal interfaces" "Internal"
                 floorTask = component "verifyJavaFloor" "Holds the jar, the module metadata and the runtime class path to the Java floor." "cacheable task" "Internal"
                 logTask = component "verifyNoLoggingBackend" "Finds a logging backend on the runtime class path." "cacheable task" "Internal"
                 metaTask = component "verifyReleasableMetadata" "Checks the version, the pins, the snapshots and the release tag before every publication, and a version catalog's entries for snapshots." "cacheable task" "Internal"
                 kotlinTask = component "verifyKotlinFloor" "Holds the jar, the module metadata and what a consumer compiles against to the Kotlin floor, while one is set." "cacheable task" "Internal"
                 consumer = component "Consumer class path" "The configuration kotlinFloorClasspath, what a consumer compiles against through the module, and the records of its graph: the Kotlin standard libraries and who asks for them." "internal types" "Internal"
+                fixturesTask = component "verifyTestFixturesPublication" "Fails when the module's publication does not do with its test fixtures what the setting says, before every publication; skipped while the setting is unset." "cacheable task" "Internal"
+                fixturesOutputs = component "TestFixturesOutputs" "The jar of a module's test fixtures and the libraries they bring a consumer's tests, for the checks that read them while the module publishes them on purpose." "internal class" "Internal"
                 jarTask = component "verifyUmbrellaSourcesJar and verifyUmbrellaJavadocJar" "Check that each listed module has a folder and that an umbrella's jars hold the modules' sources and pages." "two cacheable tasks" "Internal"
                 results = component "Check results" "The report line of a pass and the failure of a finding, the same for every check." "internal functions" "Internal"
                 // ---- the scans ----
@@ -28,15 +30,16 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 catReader = component "CatalogReader" "Reads the versions of a catalog's published file line by line, in the forms Gradle writes, and fails on any other." "internal object" "Internal"
                 kotlinScan = component "KotlinFloorScan" "Reads the metadata version of classes and module files, and the standard library the module metadata publishes." "internal object" "Internal"
                 classFile = component "KotlinClassFile and KotlinLine" "Read what a Kotlin compiler states in a class of itself, and compare two versions by their major and minor number." "internal types" "Internal"
+                fixturesScan = component "TestFixturesScan" "Tells which variants of a module metadata file are test fixtures, and which of them hold sources alone." "internal object" "Internal"
                 jarScan = component "UmbrellaJarScan" "Compares a jar's entries with the modules' own source files, and finds the listed modules with no folder." "internal object" "Internal"
             }
-            pub = container "Publishing plugin" "Adds the block checks to spartanBuild and registers these checks." "Gradle plugin"
+            pub = container "Publishing plugin" "Adds the blocks checks and testFixtures to spartanBuild and registers these checks." "Gradle plugin"
             base = container "Base plugin" "Holds the Java floor and the Kotlin floor two of the checks read." "Gradle plugin"
             rb = container "Repository build" "Builds, tests and publishes the module these are in." "Included build"
             th = container "Test harness" "Runs these checks in nested builds, in their tests." "Kotlin/JVM test module"
         }
         user -> repo.chk.settings "Sets"
-        repo.pub -> repo.chk.register "Registers, with the settings of its block checks"
+        repo.pub -> repo.chk.register "Registers, with the settings of its blocks checks and testFixtures"
         repo.pub -> repo.chk.settings "Holds as the block checks"
         repo.rb -> repo.chk "Builds and tests"
         repo.chk.register -> repo.chk.settings "Reads what is on from"
@@ -46,6 +49,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.chk.register -> repo.chk.consumer "Registers"
         repo.chk.register -> repo.chk.logTask "Registers"
         repo.chk.register -> repo.chk.metaTask "Registers"
+        repo.chk.register -> repo.chk.fixturesTask "Registers"
+        repo.chk.register -> repo.chk.fixturesOutputs "Hands to three checks"
         repo.chk.register -> repo.chk.jarTask "Registers"
         repo.chk.floorTask -> repo.base "Takes the floor from"
         repo.chk.floorTask -> repo.chk.floorScan "Scans with"
@@ -57,11 +62,17 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.chk.metaTask -> repo.chk.metaScan "Scans with"
         repo.chk.metaTask -> repo.chk.catScan "Scans a version catalog with"
         repo.chk.catScan -> repo.chk.catReader "Reads the file with"
+        repo.chk.fixturesTask -> repo.chk.fixturesScan "Scans with"
+        repo.chk.floorTask -> repo.chk.fixturesOutputs "Reads published test fixtures from"
+        repo.chk.kotlinTask -> repo.chk.fixturesOutputs "Reads published test fixtures from"
+        repo.chk.logTask -> repo.chk.fixturesOutputs "Reads the libraries of published test fixtures from"
+        repo.chk.fixturesOutputs -> repo.chk.consumer "Takes a class path and its graph from"
         repo.chk.jarTask -> repo.chk.jarScan "Scans with"
         repo.chk.floorTask -> repo.chk.results "Reports with"
         repo.chk.kotlinTask -> repo.chk.results "Reports with"
         repo.chk.logTask -> repo.chk.results "Reports with"
         repo.chk.metaTask -> repo.chk.results "Reports with"
+        repo.chk.fixturesTask -> repo.chk.results "Reports with"
         repo.chk.jarTask -> repo.chk.results "Reports with"
         repo.chk -> repo.th "Tests use"
     }
@@ -79,11 +90,14 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             include *
             autoLayout tb
         }
-        dynamic repo.chk "BeforeAPublication" "The release-metadata check runs before a module is published." {
+        dynamic repo.chk "BeforeAPublication" "The release-metadata check and, in a module with a jar, the test-fixtures check run before a module is published." {
             repo.pub -> repo.chk.register "Registers the checks while the module is configured"
             repo.chk.register -> repo.chk.metaTask "Makes every publish task wait for it"
             repo.chk.metaTask -> repo.chk.metaScan "Reads the module metadata"
             repo.chk.metaTask -> repo.chk.results "Writes the report line, or fails with the findings"
+            repo.chk.register -> repo.chk.fixturesTask "Makes every publish task of a module with a jar wait for it"
+            repo.chk.fixturesTask -> repo.chk.fixturesScan "Reads which variants are test fixtures"
+            repo.chk.fixturesTask -> repo.chk.results "Writes the report line, or fails with the findings"
             autoLayout lr
         }
         styles {

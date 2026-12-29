@@ -2,10 +2,13 @@ package com.spartanlabs.testing.component.build.publishing
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.build.ExperimentalSpartanBuildApi
+import com.spartanlabs.build.publishing.TestFixturesPublication
 import com.spartanlabs.build.publishing.VERIFY_JAVA_FLOOR
 import com.spartanlabs.build.publishing.VERIFY_KOTLIN_FLOOR
 import com.spartanlabs.build.publishing.VERIFY_NO_LOGGING_BACKEND
 import com.spartanlabs.build.publishing.VERIFY_RELEASABLE_METADATA
+import com.spartanlabs.build.publishing.VERIFY_TEST_FIXTURES_PUBLICATION
 import com.spartanlabs.build.publishing.VERIFY_UMBRELLA_JAVADOC_JAR
 import com.spartanlabs.build.publishing.VERIFY_UMBRELLA_SOURCES_JAR
 import com.spartanlabs.build.publishing.VerifyReleasableMetadata
@@ -20,6 +23,7 @@ import com.spartanlabs.testing.support.publishing.inMemoryCatalog
 import com.spartanlabs.testing.support.publishing.pomSettings
 import com.spartanlabs.testing.support.publishing.skipReason
 import com.spartanlabs.testing.support.publishing.spartanBuild
+import com.spartanlabs.testing.support.publishing.testFixturesSettings
 import com.spartanlabs.testing.support.publishing.trueFromValueSource
 //endregion
 
@@ -54,15 +58,15 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Component tests - an evaluated in-memory version catalog, without Kotlin and with it: its one publication and the
  * file it holds, its POM, what the script chooses or makes itself, what `check` depends on, the API reference, which is
- * off, the checks of the jar, which are off too, and what the release-metadata check takes.
+ * off, the checks of the jar and of the test fixtures, which are off too, and what the release-metadata check takes.
  */
 class VersionCatalogModuleComponentTest {
 
     //region fixtures
     @TempDir lateinit var directory: File
 
-    // A catalog alone, and one with Kotlin for its tests, with which the tasks of the jar's checks exist too, each in
-    // both orders of the plugins.
+    // A catalog alone, and one with Kotlin for its tests, with which the tasks of the jar's checks and of the
+    // test-fixtures check exist too, each in both orders of the plugins.
     private val pluginSets = listOf(
         listOf("version-catalog", PluginIds.PUBLISHING),
         listOf(PluginIds.PUBLISHING, "version-catalog"),
@@ -70,10 +74,11 @@ class VersionCatalogModuleComponentTest {
         listOf(PluginIds.PUBLISHING, "version-catalog", PluginIds.KOTLIN_JVM),
     )
 
-    private val jarChecks = setOf(
+    private val kotlinChecks = setOf(
         VERIFY_JAVA_FLOOR,
         VERIFY_KOTLIN_FLOOR,
         VERIFY_NO_LOGGING_BACKEND,
+        VERIFY_TEST_FIXTURES_PUBLICATION,
         VERIFY_UMBRELLA_SOURCES_JAR,
         VERIFY_UMBRELLA_JAVADOC_JAR,
     )
@@ -192,23 +197,59 @@ class VersionCatalogModuleComponentTest {
 
     //region the checks
     @JUnitTest
-    fun `with Kotlin the checks of the jar are out of check, skipped for want of a jar, and build no input`() {
+    fun `with Kotlin the checks that come with it are out of check, skipped for want of a jar, and build no input`() {
         // Each check's own setting is on, so the kind alone switches it off.
         val switchedOn: Project.() -> Unit = {
             checksSettings().umbrellaJars { it.modules.add("core") }
             spartanBuild.kotlinFloor.set("2.3.0")
+            testFixturesSettings.publication.set(TestFixturesPublication.KEPT_OUT)
         }
 
         forEachPluginSet(switchedOn) { project, plugins ->
             project.evaluated()
 
-            val present = jarChecks.filter { it in project.tasks.names }.toSet()
-            assertEquals(if (PluginIds.KOTLIN_JVM in plugins) jarChecks else emptySet(), present, plugins)
+            val present = kotlinChecks.filter { it in project.tasks.names }.toSet()
+            assertEquals(if (PluginIds.KOTLIN_JVM in plugins) kotlinChecks else emptySet(), present, plugins)
             assertEquals(emptySet(), present intersect project.dependenciesOf("check"), plugins)
             present.forEach {
                 assertEquals("the module publishes a jar", project.tasks.getByName(it).skipReason(), "$plugins: $it")
                 assertEquals(emptySet(), project.dependenciesOf(it), "$plugins: $it")
             }
+            val beforeThePublication = project.dependenciesOf("publishMavenPublicationToMavenLocal")
+            assertTrue(VERIFY_RELEASABLE_METADATA in beforeThePublication, "$plugins: $beforeThePublication")
+            assertFalse(VERIFY_TEST_FIXTURES_PUBLICATION in beforeThePublication, "$plugins: $beforeThePublication")
+        }
+    }
+
+    @JUnitTest
+    fun `with its setting unset too, the test-fixtures check is still skipped for want of a jar`() {
+        val project = inMemoryCatalog(directory, PluginIds.KOTLIN_JVM, "version-catalog", PluginIds.PUBLISHING)
+
+        assertEquals(
+            "the module publishes a jar",
+            project.evaluated().tasks.getByName(VERIFY_TEST_FIXTURES_PUBLICATION).skipReason(),
+        )
+    }
+
+    @OptIn(ExperimentalSpartanBuildApi::class)
+    @JUnitTest
+    fun `with test fixtures published on purpose, the files are the same and the checks are still off`() {
+        listOf(
+            listOf(PluginIds.KOTLIN_JVM, "java-test-fixtures", "version-catalog", PluginIds.PUBLISHING),
+            listOf(PluginIds.PUBLISHING, "version-catalog", "java-test-fixtures", PluginIds.KOTLIN_JVM),
+        ).forEachIndexed { index, plugins ->
+            val project = inMemoryCatalog(directory.resolve("$index"), *plugins.toTypedArray())
+            // The Kotlin floor's check has inputs only with a floor.
+            project.spartanBuild.kotlinFloor.set("2.3.0")
+            project.testFixturesSettings.publication.set(TestFixturesPublication.PUBLISHED)
+
+            val files = project.evaluated().publishedFiles()
+            assertEquals(listOf<Pair<String?, String>>(null to "toml"), files, "$plugins")
+            assertFalse(VERIFY_TEST_FIXTURES_PUBLICATION in project.dependenciesOf("check"), "$plugins")
+            val skipReason = project.tasks.getByName(VERIFY_TEST_FIXTURES_PUBLICATION).skipReason()
+            assertEquals("the module publishes a jar", skipReason, "$plugins")
+            // No check asks for the fixtures' jar or their libraries either.
+            kotlinChecks.forEach { assertEquals(emptySet(), project.dependenciesOf(it), "$plugins: $it") }
         }
     }
 

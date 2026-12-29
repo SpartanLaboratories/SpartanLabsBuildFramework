@@ -8,7 +8,7 @@
   "title": "Kotlin consumer floor",
   "issueTitle": "The Kotlin a library promises its consumers",
   "function": "A library promises its consumers two things beyond its API: the Java it runs on and the Kotlin that can read it. The framework has a setting and a check for the first, `javaFloor`, and nothing that states the second. The language and API version have settings, but the standard library a library publishes stays at the Kotlin plugin's own version, which an older compiler cannot read. This work adds a setting for the Kotlin a library promises: its language version, API version and published standard library follow it, as defaults a script can still override, and a published-output check holds the module's own classes and what its `api` dependencies expose to it. Unset, a library publishes what it does today. A module that publishes no Kotlin standard library does not fail for that, but its classes are still checked. It is a unit of the roadmap after 1.0.0 (#65). The moves of WebTools, MyGameTools, GeneralTools and SpartanGraphics need it, and #15 is designed with it in place.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-27T22:47:45Z",
   "parent": null,
   "fixOf": null,
@@ -18,7 +18,897 @@
     "sha": "197ce0f22cb4a20ef0da094ea7947fc6f3bdcb0f",
     "date": "2026-12-27"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "52c27b7578a42215368c74d25e75f6a48434932c",
+    "merge": "52c27b7578a42215368c74d25e75f6a48434932c",
+    "pr": 97,
+    "date": "2026-12-28",
+    "at": "2026-12-28T06:35:13Z",
+    "commits": [
+      {
+        "sha": "bb91ba8",
+        "at": "2026-12-27T23:30:13Z",
+        "step": "research"
+      },
+      {
+        "sha": "180be7a",
+        "at": "2026-12-27T23:45:55Z",
+        "step": "research"
+      },
+      {
+        "sha": "2dc6adb",
+        "at": "2026-12-28T00:12:26Z",
+        "step": "research"
+      },
+      {
+        "sha": "2a33fe9",
+        "at": "2026-12-28T01:52:01Z",
+        "step": "research"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "bf1340b",
+        "merge": "52c27b7",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 102,
+        "add": 30346,
+        "del": 2235,
+        "byKind": {
+          "code": {
+            "files": 20,
+            "add": 1191,
+            "del": 45
+          },
+          "tests": {
+            "files": 36,
+            "add": 2570,
+            "del": 69
+          },
+          "dump": {
+            "files": 1,
+            "add": 1,
+            "del": 0
+          },
+          "documents": {
+            "files": 11,
+            "add": 2895,
+            "del": 33
+          },
+          "boards": {
+            "files": 34,
+            "add": 23689,
+            "del": 2088
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 43,
+          "add": 26519,
+          "del": 2091,
+          "kinds": {
+            "documents": 2833,
+            "boards": 25777
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 18,
+              "add": 25215,
+              "del": 1639,
+              "kinds": {
+                "documents": 2833,
+                "boards": 24021
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/68-kotlin-consumer-floor/",
+                  "files": 10,
+                  "add": 19443,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 2816,
+                    "boards": 16627
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/68-kotlin-consumer-floor/research/",
+                      "files": 4,
+                      "add": 1231,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 1231
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "docs/plans/78-plugin-and-catalog-modules/",
+                  "files": 3,
+                  "add": 4969,
+                  "del": 1459,
+                  "kinds": {
+                    "boards": 6428
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/plans/1-jvm-build-framework/",
+                  "files": 1,
+                  "add": 11,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 11
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/plans/65-roadmap-after-1-0-0/",
+                  "files": 1,
+                  "add": 3,
+                  "del": 3,
+                  "kinds": {
+                    "documents": 6
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 25,
+              "add": 1304,
+              "del": 452,
+              "kinds": {
+                "boards": 1756
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/published-output-checks/",
+                  "files": 4,
+                  "add": 584,
+                  "del": 120,
+                  "kinds": {
+                    "boards": 704
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/jvm-library-plugin/",
+                  "files": 4,
+                  "add": 184,
+                  "del": 68,
+                  "kinds": {
+                    "boards": 252
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/base-plugin/",
+                  "files": 4,
+                  "add": 150,
+                  "del": 68,
+                  "kinds": {
+                    "boards": 218
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/acceptance-tests/",
+                  "files": 4,
+                  "add": 126,
+                  "del": 50,
+                  "kinds": {
+                    "boards": 176
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/publishing-plugin/",
+                  "files": 4,
+                  "add": 66,
+                  "del": 40,
+                  "kinds": {
+                    "boards": 106
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-publishing/",
+          "files": 33,
+          "add": 2819,
+          "del": 68,
+          "kinds": {
+            "code": 1050,
+            "tests": 1837
+          },
+          "system": null,
+          "systems": 2,
+          "children": [
+            {
+              "path": "build-publishing/src/",
+              "files": 33,
+              "add": 2819,
+              "del": 68,
+              "kinds": {
+                "code": 1050,
+                "tests": 1837
+              },
+              "system": null,
+              "systems": 2,
+              "children": [
+                {
+                  "path": "build-publishing/src/test/",
+                  "files": 20,
+                  "add": 1798,
+                  "del": 39,
+                  "kinds": {
+                    "tests": 1837
+                  },
+                  "system": null,
+                  "systems": 2,
+                  "children": [
+                    {
+                      "path": "build-publishing/src/test/kotlin/",
+                      "files": 20,
+                      "add": 1798,
+                      "del": 39,
+                      "kinds": {
+                        "tests": 1837
+                      },
+                      "system": null,
+                      "systems": 2
+                    }
+                  ]
+                },
+                {
+                  "path": "build-publishing/src/main/",
+                  "files": 13,
+                  "add": 1021,
+                  "del": 29,
+                  "kinds": {
+                    "code": 1050
+                  },
+                  "system": null,
+                  "systems": 2,
+                  "children": [
+                    {
+                      "path": "build-publishing/src/main/kotlin/",
+                      "files": 13,
+                      "add": 1021,
+                      "del": 29,
+                      "kinds": {
+                        "code": 1050
+                      },
+                      "system": null,
+                      "systems": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-jvm-library/",
+          "files": 11,
+          "add": 370,
+          "del": 22,
+          "kinds": {
+            "code": 101,
+            "tests": 291
+          },
+          "system": "jvm-library-plugin",
+          "children": [
+            {
+              "path": "build-jvm-library/src/",
+              "files": 11,
+              "add": 370,
+              "del": 22,
+              "kinds": {
+                "code": 101,
+                "tests": 291
+              },
+              "system": "jvm-library-plugin",
+              "children": [
+                {
+                  "path": "build-jvm-library/src/test/",
+                  "files": 8,
+                  "add": 275,
+                  "del": 16,
+                  "kinds": {
+                    "tests": 291
+                  },
+                  "system": "jvm-library-plugin",
+                  "children": [
+                    {
+                      "path": "build-jvm-library/src/test/kotlin/",
+                      "files": 8,
+                      "add": 275,
+                      "del": 16,
+                      "kinds": {
+                        "tests": 291
+                      },
+                      "system": "jvm-library-plugin"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-jvm-library/src/main/",
+                  "files": 3,
+                  "add": 95,
+                  "del": 6,
+                  "kinds": {
+                    "code": 101
+                  },
+                  "system": "jvm-library-plugin",
+                  "children": [
+                    {
+                      "path": "build-jvm-library/src/main/kotlin/",
+                      "files": 3,
+                      "add": 95,
+                      "del": 6,
+                      "kinds": {
+                        "code": 101
+                      },
+                      "system": "jvm-library-plugin"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "acceptance-tests/",
+          "files": 4,
+          "add": 323,
+          "del": 12,
+          "kinds": {
+            "tests": 335
+          },
+          "system": "acceptance-tests",
+          "children": [
+            {
+              "path": "acceptance-tests/src/",
+              "files": 4,
+              "add": 323,
+              "del": 12,
+              "kinds": {
+                "tests": 335
+              },
+              "system": "acceptance-tests",
+              "children": [
+                {
+                  "path": "acceptance-tests/src/test/",
+                  "files": 4,
+                  "add": 323,
+                  "del": 12,
+                  "kinds": {
+                    "tests": 335
+                  },
+                  "system": "acceptance-tests",
+                  "children": [
+                    {
+                      "path": "acceptance-tests/src/test/kotlin/",
+                      "files": 4,
+                      "add": 323,
+                      "del": 12,
+                      "kinds": {
+                        "tests": 335
+                      },
+                      "system": "acceptance-tests"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-base/",
+          "files": 9,
+          "add": 250,
+          "del": 12,
+          "kinds": {
+            "code": 85,
+            "tests": 176,
+            "dump": 1
+          },
+          "system": "base-plugin",
+          "children": [
+            {
+              "path": "build-base/src/",
+              "files": 8,
+              "add": 249,
+              "del": 12,
+              "kinds": {
+                "code": 85,
+                "tests": 176
+              },
+              "system": "base-plugin",
+              "children": [
+                {
+                  "path": "build-base/src/test/",
+                  "files": 4,
+                  "add": 174,
+                  "del": 2,
+                  "kinds": {
+                    "tests": 176
+                  },
+                  "system": "base-plugin",
+                  "children": [
+                    {
+                      "path": "build-base/src/test/kotlin/",
+                      "files": 4,
+                      "add": 174,
+                      "del": 2,
+                      "kinds": {
+                        "tests": 176
+                      },
+                      "system": "base-plugin"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-base/src/main/",
+                  "files": 4,
+                  "add": 75,
+                  "del": 10,
+                  "kinds": {
+                    "code": 85
+                  },
+                  "system": "base-plugin",
+                  "children": [
+                    {
+                      "path": "build-base/src/main/kotlin/",
+                      "files": 4,
+                      "add": 75,
+                      "del": 10,
+                      "kinds": {
+                        "code": 85
+                      },
+                      "system": "base-plugin"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "build-base/api/",
+              "files": 1,
+              "add": 1,
+              "del": 0,
+              "kinds": {
+                "dump": 1
+              },
+              "system": "base-plugin"
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/68-kotlin-consumer-floor/dashboard.html",
+          "add": 9356,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/68-kotlin-consumer-floor/plan.js",
+          "add": 3637,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/68-kotlin-consumer-floor/plan.json",
+          "add": 3634,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/78-plugin-and-catalog-modules/dashboard.html",
+          "add": 1657,
+          "del": 487,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/78-plugin-and-catalog-modules/plan.js",
+          "add": 1656,
+          "del": 486,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/78-plugin-and-catalog-modules/plan.json",
+          "add": 1656,
+          "del": 486,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/68-kotlin-consumer-floor/plan.md",
+          "add": 1217,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/KotlinFloorCheckIntegrationTest.kt",
+          "add": 401,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/plans/68-kotlin-consumer-floor/research/README.md",
+          "add": 399,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/published-output-checks/index.html",
+          "add": 292,
+          "del": 60,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 263,
+          "del": 59,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 263,
+          "del": 59,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 263,
+          "del": 59,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/published-output-checks/content.json",
+          "add": 271,
+          "del": 50,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/68-kotlin-consumer-floor/research/consumer-compile-class-path.md",
+          "add": 303,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/68-kotlin-consumer-floor/research/published-standard-library.md",
+          "add": 280,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/KotlinFloorScanComponentTest.kt",
+          "add": 274,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/KotlinFloorEndToEndTest.kt",
+          "add": 260,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "acceptance-tests"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/VerifyKotlinFloorComponentTest.kt",
+          "add": 258,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/plans/68-kotlin-consumer-floor/research/kotlin-version-of-a-jar.md",
+          "add": 249,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinClassFile.kt",
+          "add": 233,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/plans/68-kotlin-consumer-floor/consequences.md",
+          "add": 224,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/support/publishing/KotlinFiles.kt",
+          "add": 200,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/KotlinFloorFindingsDeterministicTest.kt",
+          "add": 185,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/KotlinClassFileDeterministicTest.kt",
+          "add": 184,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinFloorScan.kt",
+          "add": 178,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyKotlinFloor.kt",
+          "add": 155,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ConsumerGraph.kt",
+          "add": 150,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 97,
+          "del": 53,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/68-kotlin-consumer-floor/final-implementation.md",
+          "add": 144,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/component/build/jvm/KotlinStandardLibraryComponentTest.kt",
+          "add": 129,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/index.html",
+          "add": 92,
+          "del": 34,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/base-plugin/index.html",
+          "add": 75,
+          "del": 34,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/jvm-library-plugin/content.json",
+          "add": 81,
+          "del": 26,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 60,
+          "del": 32,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "README.md",
+          "add": 59,
+          "del": 30,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/acceptance-tests/index.html",
+          "add": 63,
+          "del": 25,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinFloorFindings.kt",
+          "add": 85,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "docs/dashboards/base-plugin/content.json",
+          "add": 60,
+          "del": 24,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/component/build/publishing/ChecksRegistrationComponentTest.kt",
+          "add": 72,
+          "del": 7,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/deterministic/build/KotlinFloorDeterministicTest.kt",
+          "add": 71,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/KotlinStandardLibrary.kt",
+          "add": 71,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "jvm-library-plugin"
+        },
+        {
+          "path": "docs/dashboards/acceptance-tests/content.json",
+          "add": 48,
+          "del": 17,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-publishing/src/test/kotlin/com/spartanlabs/testing/deterministic/build/publishing/KotlinLineDeterministicTest.kt",
+          "add": 64,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ConsumerClassPath.kt",
+          "add": 63,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinFloorCheck.kt",
+          "add": 59,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Checks.kt",
+          "add": 39,
+          "del": 19,
+          "bin": false,
+          "kind": "code",
+          "system": "published-output-checks"
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/component/build/SpartanBuildExtensionComponentTest.kt",
+          "add": 51,
+          "del": 2,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        },
+        {
+          "path": "docs/dashboards/publishing-plugin/index.html",
+          "add": 33,
+          "del": 20,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-base/src/test/kotlin/com/spartanlabs/testing/gating/build/KotlinFloorGatingTest.kt",
+          "add": 51,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "base-plugin"
+        }
+      ],
+      "rest": {
+        "files": 52,
+        "add": 681,
+        "del": 166
+      }
+    }
+  },
   "systems": [
     {
       "slug": "base-plugin",
@@ -46,10 +936,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-28T04:37:38Z",
-    "updated": "2026-12-28T06:19:06Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-28T06:40:55Z",
+    "updated": "2026-12-28T06:40:55Z",
+    "detail": "Landed in PR #97.",
     "steps": [
       "sizing",
       "interview",
@@ -64,9 +954,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -291,9 +1179,8 @@
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-28T06:19:06Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-28T06:40:55Z"
     },
     "history": {
       "sizing": [
@@ -814,6 +1701,99 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-28T04:37:38Z",
+          "ended": "2026-12-28T06:21:13Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-28T06:19:06Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-28T04:37:38Z",
+                "finished": "2026-12-28T05:05:23Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-28T05:05:23Z",
+                "finished": "2026-12-28T05:24:30Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-28T05:24:30Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-28T05:24:30Z",
+                "finished": "2026-12-28T05:58:18Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-28T05:58:18Z",
+                "finished": "2026-12-28T06:00:38Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-28T06:01:41Z",
+                "finished": "2026-12-28T06:13:32Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-28T06:13:32Z",
+                "finished": "2026-12-28T06:19:06Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-28T06:21:13Z",
+          "ended": "2026-12-28T06:22:14Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-28T06:21:13Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-28T06:22:14Z",
+          "ended": "2026-12-28T06:40:55Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-28T06:37:06Z"
+          },
+          "detail": "Landed in PR #97."
+        }
       ]
     },
     "next": null,
@@ -943,6 +1923,13 @@
       "date": "2026-12-28",
       "ref": "plan.md",
       "note": "One setting with three readers, `kotlinFloor`, and a sixth published-output check. The plan departs from the issue in one place: a module that publishes no standard library is held to the floor for its own classes."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-28",
+      "ref": "PR #97",
+      "note": "merged as 52c27b7"
     }
   ],
   "trail": [
@@ -1129,6 +2116,22 @@
       "date": "2026-12-28",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-28",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-28",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-28",
+      "column": "built",
+      "label": "Landed in PR #97, merge 52c27b7",
+      "ref": "PR #97"
     }
   ],
   "rows": [
@@ -1199,49 +2202,6 @@
           "link": "plan.md#51-the-setting"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`spartanBuild` was given `kotlinFloor`, a Kotlin release written in full."
-          },
-          {
-            "state": "as-planned",
-            "text": "It was built with no default, as planned."
-          },
-          {
-            "state": "as-planned",
-            "text": "With the setting unset, the language version kept its own default. The nested build that holds the published standard library to the Kotlin plugin's own there, in `ChecksWiringIntegrationTest`, passes."
-          },
-          {
-            "state": "as-planned",
-            "text": "While it is set, the default of the library's Kotlin language version follows it."
-          },
-          {
-            "state": "as-planned",
-            "text": "A language version that a script states itself was left to win over it, as planned."
-          },
-          {
-            "state": "as-planned",
-            "text": "A value that is no release was made to fail every build that needs it, with a message that names the setting: a build that reads the language version, one that runs the check and, with the JVM library plugin, every Kotlin compilation, also where the script states the language version itself. A build that needs none of these, such as `help`, passes."
-          },
-          {
-            "state": "as-planned",
-            "text": "It was made final once a plugin has read it, as planned."
-          }
-        ],
-        "files": [
-          "build-base/api/build-base.api",
-          "build-base/src/main/kotlin/com/spartanlabs/build/BuildBasePlugin.kt",
-          "build-base/src/main/kotlin/com/spartanlabs/build/ExperimentalSpartanBuildApi.kt",
-          "build-base/src/main/kotlin/com/spartanlabs/build/KotlinFloor.kt",
-          "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildExtension.kt"
-        ],
-        "commits": [
-          "4a1ee96"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1360,6 +2320,49 @@
         ],
         "source": "plan.md §5.1, §6.1 to §6.5, §3, §10",
         "link": "plan.md#51-the-setting"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`spartanBuild` was given `kotlinFloor`, a Kotlin release written in full."
+          },
+          {
+            "state": "as-planned",
+            "text": "It was built with no default, as planned."
+          },
+          {
+            "state": "as-planned",
+            "text": "With the setting unset, the language version kept its own default. The nested build that holds the published standard library to the Kotlin plugin's own there, in `ChecksWiringIntegrationTest`, passes."
+          },
+          {
+            "state": "as-planned",
+            "text": "While it is set, the default of the library's Kotlin language version follows it."
+          },
+          {
+            "state": "as-planned",
+            "text": "A language version that a script states itself was left to win over it, as planned."
+          },
+          {
+            "state": "as-planned",
+            "text": "A value that is no release was made to fail every build that needs it, with a message that names the setting: a build that reads the language version, one that runs the check and, with the JVM library plugin, every Kotlin compilation, also where the script states the language version itself. A build that needs none of these, such as `help`, passes."
+          },
+          {
+            "state": "as-planned",
+            "text": "It was made final once a plugin has read it, as planned."
+          }
+        ],
+        "files": [
+          "build-base/api/build-base.api",
+          "build-base/src/main/kotlin/com/spartanlabs/build/BuildBasePlugin.kt",
+          "build-base/src/main/kotlin/com/spartanlabs/build/ExperimentalSpartanBuildApi.kt",
+          "build-base/src/main/kotlin/com/spartanlabs/build/KotlinFloor.kt",
+          "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildExtension.kt"
+        ],
+        "commits": [
+          "4a1ee96"
+        ]
       }
     },
     {
@@ -1422,51 +2425,6 @@
           "link": "research/published-standard-library.md#recommendation"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "state": "amended",
-            "text": "While `kotlinFloor` is set, a library with the JVM library plugin was made to publish the `kotlin-stdlib` of that release. An invalid value leaves the version alone and fails every Kotlin compilation. The value behind that has another name in the code than in the plan.",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "A local value has another name (section 6.7). In `BuildJvmLibraryPlugin.configureCompilers` the floor's release is `kotlinRelease`, not `release`, since the function already has a `release`, that of the Java compiler. The plan has the name from the sketch in `published-standard-library.md`. · The KDoc differs from the plan's in three points (section 6). · That of `kotlinLanguageVersion` also says that an invalid floor fails a build that needs the value while the setting is unset. Section 5.1 has it so, and throwaway builds showed it. · That of `coreKotlinLibrariesVersion` says that the Kotlin …",
-              "hash": "af6bcc3e94f9"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "A version of the standard library that the script states was left to win, at once or in an `afterEvaluate`. On the Kotlin plugin 2.5.0, a `coreLibrariesVersion` at the plugin's own version counts as none stated, as the plan says."
-          },
-          {
-            "state": "as-planned",
-            "text": "Both ways were built. On the Kotlin plugin 2.5.0 the version is written once the scripts have run, and on a newer one it is the default of the plugin's own property. The end-to-end build of a library on the Kotlin plugin 2.5.20-Beta1 publishes the standard library of its floor. The fixes for Quality Review 1 test two more libraries on the newer plugin: one without a floor, and one that states its version."
-          },
-          {
-            "state": "as-planned",
-            "text": "The nested build of a library with the setting, in `CompilationIntegrationTest`, passes: its main class paths hold the promised standard library, and its tests keep the one that `kotlin-test` asks for."
-          }
-        ],
-        "changes": [
-          {
-            "what": "A local value in `BuildJvmLibraryPlugin` that holds the floor's release is named `kotlinRelease`, where the plan has `release`.",
-            "why": "The function already has a `release`, for the Java compiler.",
-            "when": "As-built record",
-            "link": "final-implementation.md#deviations",
-            "ref": "9a133e3"
-          }
-        ],
-        "files": [
-          "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/BuildJvmLibraryPlugin.kt",
-          "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/KotlinStandardLibrary.kt",
-          "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/SettingValues.kt"
-        ],
-        "commits": [
-          "9a133e3"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1554,6 +2512,51 @@
         ],
         "source": "plan.md §5.2, §6.6 to §6.8, §3, §10",
         "link": "plan.md#52-the-published-standard-library"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "state": "amended",
+            "text": "While `kotlinFloor` is set, a library with the JVM library plugin was made to publish the `kotlin-stdlib` of that release. An invalid value leaves the version alone and fails every Kotlin compilation. The value behind that has another name in the code than in the plan.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "A local value has another name (section 6.7). In `BuildJvmLibraryPlugin.configureCompilers` the floor's release is `kotlinRelease`, not `release`, since the function already has a `release`, that of the Java compiler. The plan has the name from the sketch in `published-standard-library.md`. · The KDoc differs from the plan's in three points (section 6). · That of `kotlinLanguageVersion` also says that an invalid floor fails a build that needs the value while the setting is unset. Section 5.1 has it so, and throwaway builds showed it. · That of `coreKotlinLibrariesVersion` says that the Kotlin …",
+              "hash": "af6bcc3e94f9"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "A version of the standard library that the script states was left to win, at once or in an `afterEvaluate`. On the Kotlin plugin 2.5.0, a `coreLibrariesVersion` at the plugin's own version counts as none stated, as the plan says."
+          },
+          {
+            "state": "as-planned",
+            "text": "Both ways were built. On the Kotlin plugin 2.5.0 the version is written once the scripts have run, and on a newer one it is the default of the plugin's own property. The end-to-end build of a library on the Kotlin plugin 2.5.20-Beta1 publishes the standard library of its floor. The fixes for Quality Review 1 test two more libraries on the newer plugin: one without a floor, and one that states its version."
+          },
+          {
+            "state": "as-planned",
+            "text": "The nested build of a library with the setting, in `CompilationIntegrationTest`, passes: its main class paths hold the promised standard library, and its tests keep the one that `kotlin-test` asks for."
+          }
+        ],
+        "changes": [
+          {
+            "what": "A local value in `BuildJvmLibraryPlugin` that holds the floor's release is named `kotlinRelease`, where the plan has `release`.",
+            "why": "The function already has a `release`, for the Java compiler.",
+            "when": "As-built record",
+            "link": "final-implementation.md#deviations",
+            "ref": "9a133e3"
+          }
+        ],
+        "files": [
+          "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/BuildJvmLibraryPlugin.kt",
+          "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/KotlinStandardLibrary.kt",
+          "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/SettingValues.kt"
+        ],
+        "commits": [
+          "9a133e3"
+        ]
       }
     },
     {
@@ -1627,65 +2630,6 @@
           "link": "plan.md#55-what-a-jar-says"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`verifyKotlinFloor` was built, the sixth published-output check beside the five there were."
-          },
-          {
-            "state": "as-planned",
-            "text": "It was made part of `check` in every module that publishes a jar, a library as much as a Gradle plugin module. In a version catalog it is off."
-          },
-          {
-            "state": "as-planned",
-            "text": "It was built to be skipped while `kotlinFloor` is unset, with nothing built or resolved for it. The end-to-end build of a library without a floor shows the skip."
-          },
-          {
-            "state": "as-planned",
-            "text": "The classes and the module files in the module's own jar are held to the floor whether or not the module publishes a standard library. A class made by a pre-release compiler is a finding whatever its version. In `KotlinFloorCheckIntegrationTest`, a module with the Kotlin plugin alone fails for its own classes."
-          },
-          {
-            "state": "as-planned",
-            "text": "A module that publishes no standard library has no finding for that. The end-to-end build of a `kotlin-dsl` module, which publishes none, passes the check. The nested build of a Gradle plugin module, in `KotlinFloorCheckIntegrationTest`, shows that Gradle's own API and the Kotlin it brings are not read."
-          },
-          {
-            "state": "as-planned",
-            "text": "It was built to read the standard library that a consumer compiles against, by the version Gradle selects and by the one in the published metadata, and the Kotlin classes and module files that the module's `api` dependencies expose. The fixes for Quality Review 1 brought its nested builds, in `KotlinFloorCheckIntegrationTest`, from 11 tests to 16, and those for Quality Review 2 to 17."
-          },
-          {
-            "state": "as-planned",
-            "text": "Dependencies declared with `implementation` were left out, as planned. The nested build shows it on a module with a newer `implementation` dependency, which passes. The standard library of such a dependency is a finding only where a `versionMapping` publishes its version to those who compile against the module."
-          },
-          {
-            "state": "as-planned",
-            "text": "Versions are compared by their major and minor number, with no allowance for a line above the floor. A newer patch of the floor's own line passes. `KotlinLineDeterministicTest` holds the comparison."
-          },
-          {
-            "state": "as-planned",
-            "text": "A finding on a dependency's classes names the dependency, and the one of the script it comes through. A finding on a standard library names who asks for it, or gives Gradle's reasons where nothing asks for a version above the floor, as with a `force`. The nested build shows these on real modules, also for a newer module reached through another module."
-          }
-        ],
-        "files": [
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/BuildPublishingPlugin.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Checks.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ConsumerClassPath.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ConsumerGraph.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/JavaFloorScan.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinClassFile.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinFloorCheck.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinFloorFindings.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinFloorScan.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinLine.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PublishedOutputs.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyKotlinFloor.kt"
-        ],
-        "commits": [
-          "3783df2"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1852,6 +2796,65 @@
         ],
         "source": "plan.md §1, §5.3 to §5.6, §6.9 to §6.20, §10",
         "link": "plan.md#53-the-check"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`verifyKotlinFloor` was built, the sixth published-output check beside the five there were."
+          },
+          {
+            "state": "as-planned",
+            "text": "It was made part of `check` in every module that publishes a jar, a library as much as a Gradle plugin module. In a version catalog it is off."
+          },
+          {
+            "state": "as-planned",
+            "text": "It was built to be skipped while `kotlinFloor` is unset, with nothing built or resolved for it. The end-to-end build of a library without a floor shows the skip."
+          },
+          {
+            "state": "as-planned",
+            "text": "The classes and the module files in the module's own jar are held to the floor whether or not the module publishes a standard library. A class made by a pre-release compiler is a finding whatever its version. In `KotlinFloorCheckIntegrationTest`, a module with the Kotlin plugin alone fails for its own classes."
+          },
+          {
+            "state": "as-planned",
+            "text": "A module that publishes no standard library has no finding for that. The end-to-end build of a `kotlin-dsl` module, which publishes none, passes the check. The nested build of a Gradle plugin module, in `KotlinFloorCheckIntegrationTest`, shows that Gradle's own API and the Kotlin it brings are not read."
+          },
+          {
+            "state": "as-planned",
+            "text": "It was built to read the standard library that a consumer compiles against, by the version Gradle selects and by the one in the published metadata, and the Kotlin classes and module files that the module's `api` dependencies expose. The fixes for Quality Review 1 brought its nested builds, in `KotlinFloorCheckIntegrationTest`, from 11 tests to 16, and those for Quality Review 2 to 17."
+          },
+          {
+            "state": "as-planned",
+            "text": "Dependencies declared with `implementation` were left out, as planned. The nested build shows it on a module with a newer `implementation` dependency, which passes. The standard library of such a dependency is a finding only where a `versionMapping` publishes its version to those who compile against the module."
+          },
+          {
+            "state": "as-planned",
+            "text": "Versions are compared by their major and minor number, with no allowance for a line above the floor. A newer patch of the floor's own line passes. `KotlinLineDeterministicTest` holds the comparison."
+          },
+          {
+            "state": "as-planned",
+            "text": "A finding on a dependency's classes names the dependency, and the one of the script it comes through. A finding on a standard library names who asks for it, or gives Gradle's reasons where nothing asks for a version above the floor, as with a `force`. The nested build shows these on real modules, also for a newer module reached through another module."
+          }
+        ],
+        "files": [
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/BuildPublishingPlugin.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/Checks.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ConsumerClassPath.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ConsumerGraph.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/JavaFloorScan.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinClassFile.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinFloorCheck.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinFloorFindings.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinFloorScan.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/KotlinLine.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/PublishedOutputs.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/VerifyKotlinFloor.kt"
+        ],
+        "commits": [
+          "3783df2"
+        ]
       }
     },
     {
@@ -1875,6 +2878,141 @@
         ],
         "source": "#68",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/68"
+      },
+      "options": [
+        {
+          "id": "nested-builds-and-end-to-end",
+          "name": "In memory, nested builds and an end-to-end proof",
+          "verdict": "accepted",
+          "why": "Only builds outside the three plugins show that an older compiler reads the library and that the next Kotlin plugin publishes the promised standard library.",
+          "summary": "The rules are held in memory, the three plugins run on real files in nested builds, and builds of their own show the older compiler and the next Kotlin plugin.",
+          "source": "plan.md §9",
+          "link": "plan.md#9-test-plan"
+        },
+        {
+          "id": "nested-builds-alone",
+          "name": "In memory and nested builds alone",
+          "verdict": "declined",
+          "why": "A stand-in for the newer Kotlin plugin proves only what the test assumes, and nothing shows that an older compiler reads the library.",
+          "summary": "A stand-in takes the place of the newer Kotlin plugin, and no consumer on an older Kotlin is built.",
+          "source": "plan.md §9",
+          "link": "plan.md#9-test-plan"
+        },
+        {
+          "id": "every-kotlin-release",
+          "name": "Consumers on every Kotlin release known today",
+          "verdict": "declined",
+          "why": "The Kotlin plugin 2.5.0 compiles for nothing below 2.2, so this tests more than can be promised, and each release costs a build.",
+          "summary": "A consumer on each release compiles against the library.",
+          "source": "plan.md §9",
+          "link": "plan.md#9-test-plan"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "Tests in memory hold the rules of the setting, the reader and the findings.",
+            "ref": "plan.md#9-test-plan",
+            "excerpt": {
+              "ref": "plan.md#9-test-plan",
+              "heading": "9. Test plan",
+              "paragraph": "Three kinds of proof, each needed:",
+              "hash": "309deaf60693"
+            }
+          },
+          {
+            "text": "Nested builds run the three plugins on real files.",
+            "ref": "plan.md#94-build-publishing-nested-builds",
+            "excerpt": {
+              "ref": "plan.md#94-build-publishing-nested-builds",
+              "heading": "9.4 `build-publishing`, nested builds",
+              "paragraph": "Each class runs whole builds of sample modules, which apply the framework's plugins as a library does.",
+              "hash": "a8fed3746475"
+            }
+          },
+          {
+            "text": "A consumer on Kotlin 2.2.0 compiles against a library that promises it.",
+            "ref": "plan.md#95-acceptance-tests-end-to-end",
+            "excerpt": {
+              "ref": "plan.md#95-acceptance-tests-end-to-end",
+              "heading": "9.5 `acceptance-tests`, end to end",
+              "paragraph": "`KotlinFloorEndToEndTest`:",
+              "hash": "0937bb2f4243"
+            }
+          },
+          {
+            "text": "A build on the Kotlin plugin 2.5.20-Beta1 publishes the promised standard library.",
+            "ref": "plan.md#95-acceptance-tests-end-to-end",
+            "excerpt": {
+              "ref": "plan.md#95-acceptance-tests-end-to-end",
+              "heading": "9.5 `acceptance-tests`, end to end",
+              "paragraph": "`KotlinFloorEndToEndTest`:",
+              "hash": "0937bb2f4243"
+            }
+          }
+        ],
+        "defense": "Each kind of proof shows what the others cannot. Rules and wiring are held in memory, where a case costs little. Nested builds show the plugins on real files, with the configuration cache and isolated projects on. The e2e builds alone show the promise itself: a compiler of Kotlin 2.2.0 reads a library that promises it, and refuses the same library without the setting. The third of them has to show by its log which way it went, so it cannot pass on the carried Kotlin plugin.",
+        "steps": [
+          {
+            "id": "nested-check",
+            "what": "Run the check on modules that pass and modules that fail, in one nested build.",
+            "files": [
+              "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/KotlinFloorCheckIntegrationTest.kt"
+            ],
+            "check": "`./gradlew :build-publishing:integrationTest`",
+            "link": "plan.md#94-build-publishing-nested-builds"
+          },
+          {
+            "id": "nested-plugins",
+            "what": "Give the existing nested builds of the three modules a floor, or the assertion that nothing moves without one.",
+            "files": [
+              "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/BuildScriptIntegrationTest.kt",
+              "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/CompilationIntegrationTest.kt",
+              "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/InvalidSettingIntegrationTest.kt",
+              "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ChecksWiringIntegrationTest.kt",
+              "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ConfigurationCacheReuseIntegrationTest.kt",
+              "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/BuildFeaturesIntegrationTest.kt",
+              "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/GradlePluginPublicationIntegrationTest.kt",
+              "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/VersionCatalogPublicationIntegrationTest.kt"
+            ],
+            "check": "the three modules' `integrationTest` tasks pass",
+            "link": "plan.md#9-test-plan"
+          },
+          {
+            "id": "acceptance-floor",
+            "what": "Publish a library with a floor and one without, compile consumers on Kotlin 2.2.0 against both, and publish once on the Kotlin plugin 2.5.20-Beta1.",
+            "files": [
+              "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/KotlinFloorEndToEndTest.kt"
+            ],
+            "check": "`./gradlew :acceptance-tests:e2eTest`",
+            "link": "plan.md#95-acceptance-tests-end-to-end"
+          },
+          {
+            "id": "acceptance-samples",
+            "what": "Set a floor in the `kotlin-dsl` sample, and hold that the check is skipped in a library without one.",
+            "files": [
+              "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/KotlinDslModuleEndToEndTest.kt",
+              "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/LibraryConventionsEndToEndTest.kt"
+            ],
+            "check": "`./gradlew :acceptance-tests:e2eTest`",
+            "link": "plan.md#95-acceptance-tests-end-to-end"
+          }
+        ],
+        "tests": [
+          "deterministic — four new classes, and `SettingValuesDeterministicTest`, changed",
+          "component — three new classes, and those that hold the settings and the checks, changed",
+          "gating — `ChecksNamesGatingTest` and `PluginAppliesGatingTest`, changed",
+          "integration — `KotlinFloorCheckIntegrationTest`, new, and eight classes changed",
+          "e2e — `KotlinFloorEndToEndTest`, new, and two classes changed"
+        ],
+        "risks": [
+          "The sets that start nested builds take longer. They are timed before and after, and the documented time is corrected where it no longer holds.",
+          "The e2e builds need Maven Central, which may answer 429, and one needs the Kotlin plugin 2.5.20-Beta1 from there.",
+          "One older compiler is under test, 2.2.0. For the others the rule stands on Kotlin's sources."
+        ],
+        "source": "plan.md §9, §3, §10; consequences.md §8",
+        "link": "plan.md#9-test-plan"
       },
       "asBuilt": {
         "state": "amended",
@@ -2020,141 +3158,6 @@
           "3783df2",
           "9dd405b"
         ]
-      },
-      "options": [
-        {
-          "id": "nested-builds-and-end-to-end",
-          "name": "In memory, nested builds and an end-to-end proof",
-          "verdict": "accepted",
-          "why": "Only builds outside the three plugins show that an older compiler reads the library and that the next Kotlin plugin publishes the promised standard library.",
-          "summary": "The rules are held in memory, the three plugins run on real files in nested builds, and builds of their own show the older compiler and the next Kotlin plugin.",
-          "source": "plan.md §9",
-          "link": "plan.md#9-test-plan"
-        },
-        {
-          "id": "nested-builds-alone",
-          "name": "In memory and nested builds alone",
-          "verdict": "declined",
-          "why": "A stand-in for the newer Kotlin plugin proves only what the test assumes, and nothing shows that an older compiler reads the library.",
-          "summary": "A stand-in takes the place of the newer Kotlin plugin, and no consumer on an older Kotlin is built.",
-          "source": "plan.md §9",
-          "link": "plan.md#9-test-plan"
-        },
-        {
-          "id": "every-kotlin-release",
-          "name": "Consumers on every Kotlin release known today",
-          "verdict": "declined",
-          "why": "The Kotlin plugin 2.5.0 compiles for nothing below 2.2, so this tests more than can be promised, and each release costs a build.",
-          "summary": "A consumer on each release compiles against the library.",
-          "source": "plan.md §9",
-          "link": "plan.md#9-test-plan"
-        }
-      ],
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "Tests in memory hold the rules of the setting, the reader and the findings.",
-            "ref": "plan.md#9-test-plan",
-            "excerpt": {
-              "ref": "plan.md#9-test-plan",
-              "heading": "9. Test plan",
-              "paragraph": "Three kinds of proof, each needed:",
-              "hash": "309deaf60693"
-            }
-          },
-          {
-            "text": "Nested builds run the three plugins on real files.",
-            "ref": "plan.md#94-build-publishing-nested-builds",
-            "excerpt": {
-              "ref": "plan.md#94-build-publishing-nested-builds",
-              "heading": "9.4 `build-publishing`, nested builds",
-              "paragraph": "Each class runs whole builds of sample modules, which apply the framework's plugins as a library does.",
-              "hash": "a8fed3746475"
-            }
-          },
-          {
-            "text": "A consumer on Kotlin 2.2.0 compiles against a library that promises it.",
-            "ref": "plan.md#95-acceptance-tests-end-to-end",
-            "excerpt": {
-              "ref": "plan.md#95-acceptance-tests-end-to-end",
-              "heading": "9.5 `acceptance-tests`, end to end",
-              "paragraph": "`KotlinFloorEndToEndTest`:",
-              "hash": "0937bb2f4243"
-            }
-          },
-          {
-            "text": "A build on the Kotlin plugin 2.5.20-Beta1 publishes the promised standard library.",
-            "ref": "plan.md#95-acceptance-tests-end-to-end",
-            "excerpt": {
-              "ref": "plan.md#95-acceptance-tests-end-to-end",
-              "heading": "9.5 `acceptance-tests`, end to end",
-              "paragraph": "`KotlinFloorEndToEndTest`:",
-              "hash": "0937bb2f4243"
-            }
-          }
-        ],
-        "defense": "Each kind of proof shows what the others cannot. Rules and wiring are held in memory, where a case costs little. Nested builds show the plugins on real files, with the configuration cache and isolated projects on. The e2e builds alone show the promise itself: a compiler of Kotlin 2.2.0 reads a library that promises it, and refuses the same library without the setting. The third of them has to show by its log which way it went, so it cannot pass on the carried Kotlin plugin.",
-        "steps": [
-          {
-            "id": "nested-check",
-            "what": "Run the check on modules that pass and modules that fail, in one nested build.",
-            "files": [
-              "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/KotlinFloorCheckIntegrationTest.kt"
-            ],
-            "check": "`./gradlew :build-publishing:integrationTest`",
-            "link": "plan.md#94-build-publishing-nested-builds"
-          },
-          {
-            "id": "nested-plugins",
-            "what": "Give the existing nested builds of the three modules a floor, or the assertion that nothing moves without one.",
-            "files": [
-              "build-base/src/test/kotlin/com/spartanlabs/testing/integration/build/BuildScriptIntegrationTest.kt",
-              "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/CompilationIntegrationTest.kt",
-              "build-jvm-library/src/test/kotlin/com/spartanlabs/testing/integration/build/jvm/InvalidSettingIntegrationTest.kt",
-              "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ChecksWiringIntegrationTest.kt",
-              "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/ConfigurationCacheReuseIntegrationTest.kt",
-              "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/BuildFeaturesIntegrationTest.kt",
-              "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/GradlePluginPublicationIntegrationTest.kt",
-              "build-publishing/src/test/kotlin/com/spartanlabs/testing/integration/build/publishing/VersionCatalogPublicationIntegrationTest.kt"
-            ],
-            "check": "the three modules' `integrationTest` tasks pass",
-            "link": "plan.md#9-test-plan"
-          },
-          {
-            "id": "acceptance-floor",
-            "what": "Publish a library with a floor and one without, compile consumers on Kotlin 2.2.0 against both, and publish once on the Kotlin plugin 2.5.20-Beta1.",
-            "files": [
-              "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/KotlinFloorEndToEndTest.kt"
-            ],
-            "check": "`./gradlew :acceptance-tests:e2eTest`",
-            "link": "plan.md#95-acceptance-tests-end-to-end"
-          },
-          {
-            "id": "acceptance-samples",
-            "what": "Set a floor in the `kotlin-dsl` sample, and hold that the check is skipped in a library without one.",
-            "files": [
-              "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/KotlinDslModuleEndToEndTest.kt",
-              "acceptance-tests/src/test/kotlin/com/spartanlabs/testing/e2e/build/acceptance/LibraryConventionsEndToEndTest.kt"
-            ],
-            "check": "`./gradlew :acceptance-tests:e2eTest`",
-            "link": "plan.md#95-acceptance-tests-end-to-end"
-          }
-        ],
-        "tests": [
-          "deterministic — four new classes, and `SettingValuesDeterministicTest`, changed",
-          "component — three new classes, and those that hold the settings and the checks, changed",
-          "gating — `ChecksNamesGatingTest` and `PluginAppliesGatingTest`, changed",
-          "integration — `KotlinFloorCheckIntegrationTest`, new, and eight classes changed",
-          "e2e — `KotlinFloorEndToEndTest`, new, and two classes changed"
-        ],
-        "risks": [
-          "The sets that start nested builds take longer. They are timed before and after, and the documented time is corrected where it no longer holds.",
-          "The e2e builds need Maven Central, which may answer 429, and one needs the Kotlin plugin 2.5.20-Beta1 from there.",
-          "One older compiler is under test, 2.2.0. For the others the rule stands on Kotlin's sources."
-        ],
-        "source": "plan.md §9, §3, §10; consequences.md §8",
-        "link": "plan.md#9-test-plan"
       }
     },
     {
@@ -2177,78 +3180,6 @@
         ],
         "source": "#68",
         "link": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/68"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The README was given the Kotlin floor: how to choose a value, what follows it, what a script can still set, and the check. Every Kotlin block it shows builds. The fixes for Quality Review 1 corrected one sentence on checks that are off, which contradicted the new text."
-          },
-          {
-            "state": "amended",
-            "text": "The KDoc says what the setting and `kotlinFloorRelease` promise, that the language version follows the setting, and when the check runs. It says more than the plan's, or says it otherwise, in three points. The API reference was built from it and has a page for each of the two.",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "A local value has another name (section 6.7). In `BuildJvmLibraryPlugin.configureCompilers` the floor's release is `kotlinRelease`, not `release`, since the function already has a `release`, that of the Java compiler. The plan has the name from the sketch in `published-standard-library.md`. · The KDoc differs from the plan's in three points (section 6). · That of `kotlinLanguageVersion` also says that an invalid floor fails a build that needs the value while the setting is unset. Section 5.1 has it so, and throwaway builds showed it. · That of `coreKotlinLibrariesVersion` says that the Kotlin …",
-              "hash": "af6bcc3e94f9"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The CHANGELOG names both under `1.1.0`, and the release documents pass their test."
-          },
-          {
-            "state": "as-planned",
-            "text": "Three passages of the roadmap and two of the framework's design were made to say what now holds."
-          }
-        ],
-        "files": [
-          "README.md",
-          "CHANGELOG.md",
-          "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildExtension.kt",
-          "build-base/src/main/kotlin/com/spartanlabs/build/KotlinFloor.kt",
-          "build-base/src/main/kotlin/com/spartanlabs/build/ExperimentalSpartanBuildApi.kt",
-          "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/BuildJvmLibraryPlugin.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt",
-          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/BuildPublishingPlugin.kt",
-          "docs/plans/65-roadmap-after-1-0-0/architecture.md",
-          "docs/plans/1-jvm-build-framework/architecture.md"
-        ],
-        "commits": [
-          "4a1ee96",
-          "9a133e3",
-          "3783df2",
-          "b5220d4",
-          "b9ee3a6",
-          "dfc363e"
-        ],
-        "changes": [
-          {
-            "what": "The KDoc of `kotlinLanguageVersion` also says that an invalid floor fails a build that needs the language version while that is unset.",
-            "why": "The plan's design has it so, and throwaway builds showed it. The plan's text of the KDoc leaves it out.",
-            "when": "Document",
-            "link": "final-implementation.md#deviations",
-            "ref": "b9ee3a6"
-          },
-          {
-            "what": "The KDoc of `coreKotlinLibrariesVersion` says that the Kotlin plugin has the property from 2.5.20-Beta1 on, where the plan has 2.5.20.",
-            "why": "The beta has the property already.",
-            "when": "Document",
-            "link": "final-implementation.md#deviations",
-            "ref": "b9ee3a6"
-          },
-          {
-            "what": "The KDoc of the internal declarations has the parameters, the properties and the failures that the plan's sketches leave out.",
-            "why": "What does not parse is a failure in the plan's design, so the KDoc of the class file's reader names two failures more.",
-            "when": "Document",
-            "link": "final-implementation.md#deviations",
-            "ref": "b9ee3a6"
-          }
-        ]
       },
       "options": [
         {
@@ -2363,6 +3294,78 @@
         ],
         "source": "plan.md §8, §8.1, §8.2; consequences.md §2",
         "link": "plan.md#81-the-documents-that-move"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The README was given the Kotlin floor: how to choose a value, what follows it, what a script can still set, and the check. Every Kotlin block it shows builds. The fixes for Quality Review 1 corrected one sentence on checks that are off, which contradicted the new text."
+          },
+          {
+            "state": "amended",
+            "text": "The KDoc says what the setting and `kotlinFloorRelease` promise, that the language version follows the setting, and when the check runs. It says more than the plan's, or says it otherwise, in three points. The API reference was built from it and has a page for each of the two.",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "A local value has another name (section 6.7). In `BuildJvmLibraryPlugin.configureCompilers` the floor's release is `kotlinRelease`, not `release`, since the function already has a `release`, that of the Java compiler. The plan has the name from the sketch in `published-standard-library.md`. · The KDoc differs from the plan's in three points (section 6). · That of `kotlinLanguageVersion` also says that an invalid floor fails a build that needs the value while the setting is unset. Section 5.1 has it so, and throwaway builds showed it. · That of `coreKotlinLibrariesVersion` says that the Kotlin …",
+              "hash": "af6bcc3e94f9"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The CHANGELOG names both under `1.1.0`, and the release documents pass their test."
+          },
+          {
+            "state": "as-planned",
+            "text": "Three passages of the roadmap and two of the framework's design were made to say what now holds."
+          }
+        ],
+        "files": [
+          "README.md",
+          "CHANGELOG.md",
+          "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildExtension.kt",
+          "build-base/src/main/kotlin/com/spartanlabs/build/KotlinFloor.kt",
+          "build-base/src/main/kotlin/com/spartanlabs/build/ExperimentalSpartanBuildApi.kt",
+          "build-jvm-library/src/main/kotlin/com/spartanlabs/build/jvm/BuildJvmLibraryPlugin.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/ChecksSettings.kt",
+          "build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/BuildPublishingPlugin.kt",
+          "docs/plans/65-roadmap-after-1-0-0/architecture.md",
+          "docs/plans/1-jvm-build-framework/architecture.md"
+        ],
+        "commits": [
+          "4a1ee96",
+          "9a133e3",
+          "3783df2",
+          "b5220d4",
+          "b9ee3a6",
+          "dfc363e"
+        ],
+        "changes": [
+          {
+            "what": "The KDoc of `kotlinLanguageVersion` also says that an invalid floor fails a build that needs the language version while that is unset.",
+            "why": "The plan's design has it so, and throwaway builds showed it. The plan's text of the KDoc leaves it out.",
+            "when": "Document",
+            "link": "final-implementation.md#deviations",
+            "ref": "b9ee3a6"
+          },
+          {
+            "what": "The KDoc of `coreKotlinLibrariesVersion` says that the Kotlin plugin has the property from 2.5.20-Beta1 on, where the plan has 2.5.20.",
+            "why": "The beta has the property already.",
+            "when": "Document",
+            "link": "final-implementation.md#deviations",
+            "ref": "b9ee3a6"
+          },
+          {
+            "what": "The KDoc of the internal declarations has the parameters, the properties and the failures that the plan's sketches leave out.",
+            "why": "What does not parse is a failure in the plan's design, so the KDoc of the class file's reader names two failures more.",
+            "when": "Document",
+            "link": "final-implementation.md#deviations",
+            "ref": "b9ee3a6"
+          }
+        ]
       }
     },
     {
@@ -2394,33 +3397,6 @@
           "link": "../65-roadmap-after-1-0-0/architecture.md#102-the-releases-the-order-implies"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "It was recorded as one: the changelog names the setting and the check under a feature release of the framework."
-          },
-          {
-            "state": "as-planned",
-            "text": "The entries were put under `1.1.0`, which is set and not released yet."
-          },
-          {
-            "state": "as-planned",
-            "text": "This was not needed so far, as `1.0.1` is still the latest release of the framework."
-          },
-          {
-            "state": "as-planned",
-            "text": "The markers' version did not move: `markersVersion` stays at `1.0.0`, and the change does not touch `gradle.properties`."
-          }
-        ],
-        "files": [
-          "CHANGELOG.md"
-        ],
-        "commits": [
-          "b5220d4"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2487,6 +3463,33 @@
         ],
         "source": "plan.md §8.3; consequences.md §1, §3",
         "link": "plan.md#83-the-version"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "It was recorded as one: the changelog names the setting and the check under a feature release of the framework."
+          },
+          {
+            "state": "as-planned",
+            "text": "The entries were put under `1.1.0`, which was set and not released when this landed. It was released on 2026-12-29."
+          },
+          {
+            "state": "as-planned",
+            "text": "This was not needed: when this landed, `1.0.1` was still the latest release of the framework."
+          },
+          {
+            "state": "as-planned",
+            "text": "The markers' version did not move: `markersVersion` stays at `1.0.0`, and the change does not touch `gradle.properties`."
+          }
+        ],
+        "files": [
+          "CHANGELOG.md"
+        ],
+        "commits": [
+          "b5220d4"
+        ]
       }
     },
     {
@@ -2526,22 +3529,6 @@
           "link": "../65-roadmap-after-1-0-0/architecture.md#9-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "Multiplatform modules were left to #15, which is open. The publishing plugin still refuses such a module, and `kotlinFloor` stands on the base plugin's extension, where #15 can read it.",
-            "ref": "consequences.md#4-sibling-units",
-            "excerpt": {
-              "ref": "consequences.md#4-sibling-units",
-              "heading": "4. Sibling units",
-              "paragraph": "What each of the roadmap's later units takes from here is in `plan.md` section 12. What this change means for them besides:",
-              "hash": "6dd586101161"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2564,6 +3551,22 @@
         ],
         "source": "plan.md §4, §12; consequences.md §4",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "Multiplatform modules were left to #15, which is open. The publishing plugin still refuses such a module, and `kotlinFloor` stands on the base plugin's extension, where #15 can read it.",
+            "ref": "consequences.md#4-sibling-units",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units",
+              "heading": "4. Sibling units",
+              "paragraph": "What each of the roadmap's later units takes from here is in `plan.md` section 12. What this change means for them besides:",
+              "hash": "6dd586101161"
+            }
+          }
+        ]
       }
     },
     {
@@ -2594,33 +3597,6 @@
           "link": "../65-roadmap-after-1-0-0/architecture.md#101-the-units-in-order"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "No library's build was changed by this work, and none can take `kotlinFloor` yet: the latest release of the framework, `1.0.1`, does not have it.",
-            "ref": "consequences.md#3-adoption",
-            "excerpt": {
-              "ref": "consequences.md#3-adoption",
-              "heading": "3. Adoption",
-              "paragraph": "No library and no module takes the setting with this change. Each states its floor in the work the table names, and needs a release that holds the setting. What the libraries hold by hand today is in the roadmap's section 2.5, and who compiles against them in its section 2.4.",
-              "hash": "edea81de5258"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "This repository's own floors stayed. The files of `build-logic` and `gradle/build.versions.toml` that hold them did not change. The markers' floor is left to #80, and that of the framework's own plugin modules to #79 or the first change after it. Both issues are open.",
-            "ref": "consequences.md#3-adoption",
-            "excerpt": {
-              "ref": "consequences.md#3-adoption",
-              "heading": "3. Adoption",
-              "paragraph": "No library and no module takes the setting with this change. Each states its floor in the work the table names, and needs a release that holds the setting. What the libraries hold by hand today is in the roadmap's section 2.5, and who compiles against them in its section 2.4.",
-              "hash": "edea81de5258"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2653,16 +3629,43 @@
         ],
         "source": "plan.md §2.3, §4; consequences.md §3",
         "link": "plan.md#23-where-this-repository-holds-a-kotlin-floor-by-hand"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "No library's build was changed by this work. `1.1.0`, released on 2026-12-29, is the first release with `kotlinFloor`, so each can take it from there.",
+            "ref": "consequences.md#3-adoption",
+            "excerpt": {
+              "ref": "consequences.md#3-adoption",
+              "heading": "3. Adoption",
+              "paragraph": "No library and no module takes the setting with this change. Each states its floor in the work the table names, and needs a release that holds the setting. What the libraries hold by hand today is in the roadmap's section 2.5, and who compiles against them in its section 2.4.",
+              "hash": "edea81de5258"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "This repository's own floors stayed. The files of `build-logic` and `gradle/build.versions.toml` that hold them did not change. The markers' floor is left to #80, and that of the framework's own plugin modules to #79 or the first change after it. Both issues are open.",
+            "ref": "consequences.md#3-adoption",
+            "excerpt": {
+              "ref": "consequences.md#3-adoption",
+              "heading": "3. Adoption",
+              "paragraph": "No library and no module takes the setting with this change. Each states its floor in the work the table names, and needs a release that holds the setting. What the libraries hold by hand today is in the roadmap's section 2.5, and who compiles against them in its section 2.4.",
+              "hash": "edea81de5258"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "A library can state the Kotlin release it promises to those who compile against it. While it does, it publishes classes and a `kotlin-stdlib` that a compiler of that release reads, and its `check` fails where something a consumer's compiler reads is above it. A library that states none publishes the same files as today. The change itself publishes nothing: it reaches a build with the framework's next feature release.",
+    "basis": "as-built",
+    "summary": "A library can state the Kotlin release it promises to those who compile against it. While it does, it publishes classes and a `kotlin-stdlib` that a compiler of that release reads, and its `check` fails where something a consumer's compiler reads is above it. A library that states none publishes the same files as before. The change itself publishes nothing: it reaches a build with `1.1.0`, the framework's feature release of 2026-12-29.",
     "release": {
       "bump": "none",
       "rides": "1.1.0",
-      "note": "`1.1.0` is set and not released yet; where it is released before this lands, the change takes `1.2.0`. The markers' version does not move."
+      "note": "`1.1.0` was set before this change and was released on 2026-12-29 with it. The markers' version does not move."
     },
     "none": null,
     "downstream": [
@@ -2671,7 +3674,7 @@
         "kind": "artifact",
         "system": "base-plugin",
         "effect": "additive",
-        "summary": "One public setting more, and one function behind `@ExperimentalSpartanBuildApi`. Nothing is removed or renamed.",
+        "summary": "One public setting more, and one function behind `@ExperimentalSpartanBuildApi`, each with a page of its own in the API reference. Nothing is removed or renamed.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -2727,7 +3730,7 @@
         "kind": "repository",
         "system": null,
         "effect": "additive",
-        "summary": "Each can state its floor in its own move to the framework, once a release holds the setting. None takes it with this change, and GeneralTools and SpartanGraphics wait for #15 as well.",
+        "summary": "Each can state its floor in its own move to the framework, from `1.1.0` on, which holds the setting. None takes it with this change, and GeneralTools and SpartanGraphics wait for #15 as well.",
         "link": "consequences.md#3-adoption"
       },
       {
@@ -2743,7 +3746,7 @@
         "kind": "operator",
         "system": null,
         "effect": "additive",
-        "summary": "The integration set of `build-publishing` and the e2e set run one class more each, so both take longer. The new e2e class fetches the Kotlin plugin 2.5.20-Beta1 from Maven Central.",
+        "summary": "The integration set of `build-publishing` and the e2e set run one class more each, and the nonfunctional set runs the check in its builds. The new e2e class fetches the Kotlin plugin 2.5.20-Beta1 from Maven Central, about 115 MB.",
         "link": "consequences.md#2-blast-radius-in-this-repository"
       }
     ],
@@ -2814,9 +3817,194 @@
       }
     ],
     "conversion": [],
-    "changes": [],
-    "source": "consequences.md §1 to §4, §8; plan.md §5.8, §8.1, §8.3, §10",
-    "link": "consequences.md#1-published-artifacts"
+    "changes": [
+      {
+        "what": "The change is released with `1.1.0`. The plan left `1.2.0` open, for the case that `1.1.0` was released before this landed.",
+        "why": "When this landed, `1.1.0` was not released, and the latest release of the framework was `1.0.1`.",
+        "when": "Document",
+        "ref": "b801bc7",
+        "link": "consequences.md#1-published-artifacts"
+      },
+      {
+        "entry": "downstream.0",
+        "system": "base-plugin",
+        "what": "The setting has a page of its own in the API reference too. The plan named one for `kotlinFloorRelease` alone.",
+        "why": "The reference built from the finished KDoc has a page for each of the two.",
+        "when": "Document",
+        "ref": "final-implementation.md#verification",
+        "link": "consequences.md#1-published-artifacts"
+      },
+      {
+        "entry": "downstream.9",
+        "what": "The nonfunctional set of `acceptance-tests` runs the check in its builds too. The plan had only the integration set of `build-publishing` and the e2e set run more.",
+        "why": "The check between two modules is now tested under the configuration cache and isolated projects, which the plan's tests left out.",
+        "when": "Fixes for Quality Review 1's findings",
+        "ref": "9dd405b",
+        "link": "consequences.md#2-blast-radius-in-this-repository"
+      },
+      {
+        "entry": "downstream.9",
+        "what": "The plan expected the integration set of `build-publishing` and the e2e set to take longer. The runs do not show it for the first, which took 2 min 56 s against 3 min 42 s before. The e2e and nonfunctional sets together took 6 min 9 s, against 4 min 3 s in #78's record.",
+        "why": "Each time is a single run with the downloads in place. How long a first run takes was not measured.",
+        "when": "Document",
+        "ref": "final-implementation.md#verification",
+        "link": "consequences.md#8-known-gaps"
+      },
+      {
+        "entry": "downstream.6",
+        "system": "published-output-checks",
+        "what": "One more known gap is recorded: no one test has a module that publishes no standard library fail for its own classes.",
+        "why": "The two halves are tested apart, and only a throwaway build had both in one module.",
+        "when": "Document",
+        "ref": "b801bc7",
+        "link": "consequences.md#8-known-gaps"
+      },
+      {
+        "entry": "downstream.5",
+        "system": "published-output-checks",
+        "what": "One more known gap is recorded: a dependency that asks for a standard library by a strict version alone has no test. It bears only on whether a finding names that dependency.",
+        "why": "No build script asks that way, since Gradle's `strictly` sets the required version too.",
+        "when": "Document",
+        "ref": "b801bc7",
+        "link": "consequences.md#8-known-gaps"
+      }
+    ],
+    "source": "consequences.md §1 to §4, §7, §8; final-implementation.md; plan.md §5.8, §8.1, §8.3, §10",
+    "link": "consequences.md#1-published-artifacts",
+    "dump": {
+      "computed": {
+        "base": "bf1340b",
+        "merge": "52c27b7",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "acceptance-tests/api/acceptance-tests.api",
+          "module": "acceptance-tests",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-base/api/build-base.api",
+          "module": "build-base",
+          "changed": true,
+          "before": {
+            "lines": 27,
+            "classes": 5,
+            "members": 12
+          },
+          "after": {
+            "lines": 28,
+            "classes": 5,
+            "members": 13
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 1,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-jvm-library/api/build-jvm-library.api",
+          "module": "build-jvm-library",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "build-publishing/api/build-publishing.api",
+          "module": "build-publishing",
+          "changed": false,
+          "before": {
+            "lines": 63,
+            "classes": 10,
+            "members": 33
+          },
+          "after": {
+            "lines": 63,
+            "classes": 10,
+            "members": 33
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "markers-core/api/markers-core.api",
+          "module": "markers-core",
+          "changed": false,
+          "before": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "after": {
+            "lines": 3,
+            "classes": 1,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "base": "197ce0f",
@@ -3523,12 +4711,8 @@
   "roadmap": null,
   "followUps": [
     {
-      "name": "CI's first run with this change",
-      "note": "On the pull request, before the merge. It shows whether CI reaches Maven Central for the Kotlin plugin 2.5.20-Beta1, and what the longer test sets take (consequences.md §7)."
-    },
-    {
       "name": "The release that holds the setting",
-      "note": "A step of its own, which the moves of the libraries wait for. This repository's settings move to it afterwards (consequences.md §7)."
+      "note": "Done: `1.1.0` was released on 2026-12-29, as a step of its own, so the moves of the libraries no longer wait for it. This repository's settings are still to move to it (consequences.md §7)."
     },
     {
       "name": "The final Kotlin plugin 2.5.20 in the e2e test",
@@ -3629,6 +4813,8 @@
     }
   },
   "issueBoards": {
-    "65": "../65-roadmap-after-1-0-0/dashboard.html"
+    "65": "../65-roadmap-after-1-0-0/dashboard.html",
+    "69": "../69-test-fixtures/dashboard.html",
+    "78": "../78-plugin-and-catalog-modules/dashboard.html"
   }
 }

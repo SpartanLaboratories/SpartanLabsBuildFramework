@@ -8,6 +8,7 @@ import com.spartanlabs.build.publishing.ChecksSettings
 import com.spartanlabs.build.publishing.JAVA_GRADLE_PLUGIN
 import com.spartanlabs.build.publishing.PomSettings
 import com.spartanlabs.build.publishing.RepositorySettings
+import com.spartanlabs.build.publishing.TestFixturesSettings
 import com.spartanlabs.build.publishing.VERSION_CATALOG_PLUGIN
 import com.spartanlabs.testing.support.build.PomFile
 import com.spartanlabs.testing.support.build.inMemoryProject
@@ -17,6 +18,7 @@ import com.spartanlabs.testing.support.build.inMemoryProject
 import org.gradle.api.Project
 import org.gradle.api.Task
 import org.gradle.api.internal.TaskInternal
+import org.gradle.api.internal.component.SoftwareComponentInternal
 import org.gradle.api.internal.project.ProjectInternal
 import org.gradle.api.internal.tasks.execution.DescribingAndSpec
 import org.gradle.api.plugins.ExtensionAware
@@ -125,6 +127,19 @@ internal val Project.apiDocsSettings: ApiDocsSettings
  */
 internal fun Project.checksSettings(): ChecksSettings =
     (spartanBuild as ExtensionAware).extensions.getByType(ChecksSettings::class.java)
+
+/** The block `testFixtures`. */
+internal val Project.testFixturesSettings: TestFixturesSettings
+    get() = (spartanBuild as ExtensionAware).extensions.getByType(TestFixturesSettings::class.java)
+
+/**
+ * The variants the module publishes, by the names its module metadata gives them.
+ *
+ * @return the variants' names.
+ */
+// Read through Gradle's internal model of a publication: its public one does not list the variants.
+internal fun Project.publishedVariants(): Set<String> =
+    (components.getByName("java") as SoftwareComponentInternal).usages.map { it.name }.toSet()
 
 /** A value source whose value is `true`, as a script may take a setting from outside the build. */
 internal abstract class TrueSource : ValueSource<Boolean, ValueSourceParameters.None> {

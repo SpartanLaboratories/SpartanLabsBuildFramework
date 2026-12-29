@@ -57,6 +57,17 @@ public abstract class com/spartanlabs/build/publishing/RepositorySettings {
 	public abstract fun getUrl ()Lorg/gradle/api/provider/Property;
 }
 
+public final class com/spartanlabs/build/publishing/TestFixturesPublication : java/lang/Enum {
+	public static final field KEPT_OUT Lcom/spartanlabs/build/publishing/TestFixturesPublication;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/spartanlabs/build/publishing/TestFixturesPublication;
+	public static fun values ()[Lcom/spartanlabs/build/publishing/TestFixturesPublication;
+}
+
+public abstract class com/spartanlabs/build/publishing/TestFixturesSettings {
+	public abstract fun getPublication ()Lorg/gradle/api/provider/Property;
+}
+
 public abstract class com/spartanlabs/build/publishing/UmbrellaJarsSettings {
 	public abstract fun getModules ()Lorg/gradle/api/provider/SetProperty;
 }

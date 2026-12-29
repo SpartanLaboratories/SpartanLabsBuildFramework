@@ -114,8 +114,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "implementation",
     "since": "2026-12-25T16:52:29Z",
-    "updated": "2026-12-26T01:05:27Z",
-    "detail": "1 of 37 units landed; #23 in progress; #57 up next.",
+    "updated": "2026-12-28T06:37:26Z",
+    "detail": "9 of 37 units landed; #79 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -128,9 +128,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "implementation",
       "landed"
     ],
-    "current": [
-      "self-hosting.built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -140,7 +138,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     "open": [],
     "event": null,
     "history": {},
-    "next": "own-release-guard",
+    "next": "self-publication",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -201,6 +199,46 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-26",
       "column": "built",
       "label": "#23 started"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "#57 landed"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "SpartanLaboratories/.github#36 landed"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "#63 landed"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "#23 landed"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "#73 landed"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "#78 landed"
+    },
+    {
+      "date": "2026-12-28",
+      "column": "built",
+      "label": "SpartanLaboratories/KotlinBottools#89 landed"
+    },
+    {
+      "date": "2026-12-28",
+      "column": "built",
+      "label": "#68 landed"
     }
   ],
   "rows": [
@@ -217,20 +255,20 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 46,
         "blockedBy": [],
         "versions": "no version of the framework moves",
+        "dates": {
+          "created": "2026-12-20",
+          "landed": "2026-12-25"
+        },
         "reading": {
           "status": "landed",
-          "board": null,
-          "asOf": "2026-12-26",
+          "board": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dashboard.html",
+          "asOf": "2026-12-29",
           "created": "2026-12-20",
           "landed": {
             "pr": 75,
             "merge": "988ddeaff5c4b809a74939cb2aabf71f2b34bcc3",
             "date": "2026-12-25"
           }
-        },
-        "dates": {
-          "created": "2026-12-20",
-          "landed": "2026-12-25"
         }
       },
       "gap": {
@@ -263,7 +301,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           }
         ],
@@ -297,16 +335,20 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 23,
         "blockedBy": [],
         "versions": "no version of the framework moves",
-        "reading": {
-          "status": "building",
-          "step": "document",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-07"
-        },
         "dates": {
           "created": "2026-12-07",
-          "landed": null
+          "landed": "2026-12-26"
+        },
+        "reading": {
+          "status": "landed",
+          "board": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/docs/plans/23-self-hosting/dashboard.html",
+          "asOf": "2026-12-29",
+          "created": "2026-12-07",
+          "landed": {
+            "pr": 81,
+            "merge": "c9b3b6aebef5d44871065e3739eae297e5d45912",
+            "date": "2026-12-26"
+          }
         }
       },
       "gap": {
@@ -347,7 +389,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -367,7 +409,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -377,7 +419,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#104-what-is-new",
               "heading": "10.4 What is new",
               "paragraph": "Each row of the first table is work with no issue at the baseline. This document files none.",
-              "hash": "b8d8c202f48e"
+              "hash": "a19eed5205ff"
             }
           },
           {
@@ -387,7 +429,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#104-what-is-new",
               "heading": "10.4 What is new",
               "paragraph": "Each row of the first table is work with no issue at the baseline. This document files none.",
-              "hash": "b8d8c202f48e"
+              "hash": "a19eed5205ff"
             }
           }
         ],
@@ -403,8 +445,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#101-the-units-in-order"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#23's run is under way: the released JVM library plugin builds `test-harness` and `acceptance-tests`, and the documents that go with it are being written. #23's own board says what is built. No other unit blocks it."
+        "state": "landed",
+        "summary": "#23 landed through PR #81 as c9b3b6a. The framework's `1.0.0`, as Maven Central serves it, builds `test-harness` and `acceptance-tests` through its JVM library plugin, and `build-logic` builds every other module. The settings name the release once. Detekt stays off in both modules, and explicit API mode and the API check in `test-harness`, since their sources do not meet them yet. Dependabot may move the release's version and nothing else; it first ran right after the merge, read `1.0.0` from the settings and had no later one to offer.",
+        "merge": "c9b3b6aebef5d44871065e3739eae297e5d45912",
+        "pr": 81
       }
     },
     {
@@ -420,15 +464,20 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 57,
         "blockedBy": [],
         "versions": "no version of the framework moves",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-23"
-        },
         "dates": {
           "created": "2026-12-23",
-          "landed": null
+          "landed": "2026-12-26"
+        },
+        "reading": {
+          "status": "landed",
+          "board": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/docs/plans/1-jvm-build-framework/3-repository-build/57-own-release-guard/dashboard.html",
+          "asOf": "2026-12-29",
+          "created": "2026-12-23",
+          "landed": {
+            "pr": 83,
+            "merge": "cb54f18e6139cb17a8c1e67da046069df6049493",
+            "date": "2026-12-26"
+          }
         }
       },
       "gap": {
@@ -460,7 +509,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -493,8 +542,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#101-the-units-in-order"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #57; its run has not started. No other unit blocks it."
+        "state": "landed",
+        "summary": "#57 landed through PR #83 as cb54f18. A build that releases one module and only uploads another at a release version fails before any task runs, and the failure names the module and the release. Every other build passes as before while isolated projects are off, as they are here. With them on, an upload at a release version without its release is refused even where nothing would release it.",
+        "merge": "cb54f18e6139cb17a8c1e67da046069df6049493",
+        "pr": 83
       }
     },
     {
@@ -511,7 +562,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "blockedBy": [],
         "versions": "no artifact: the organization's documents",
         "reading": {
-          "unread": true
+          "status": "landed",
+          "board": "https://github.com/SpartanLaboratories/.github/blob/main/docs/plans/36-release-process/dashboard.html",
+          "asOf": "2026-12-26",
+          "created": "2026-12-25",
+          "landed": {
+            "pr": 48,
+            "merge": "e9cae6a21d5d1d2cc80e3f0516bba93794d95871",
+            "date": "2026-12-26"
+          }
         }
       },
       "gap": {
@@ -543,7 +602,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -576,8 +635,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#101-the-units-in-order"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as SpartanLaboratories/.github#36; its run has not started. No other unit blocks it."
+        "state": "landed",
+        "summary": "SpartanLaboratories/.github#36 landed through pull request SpartanLaboratories/.github#48 as e9cae6a. The shared rehearsal's file check asks for the marker of each plugin a module declares and for a version catalog's file, and a missing one stops a rehearsal and a publish. The framework's `1.0.0` files pass. No plugin module or version catalog published by the publishing plugin has been checked: `1.1.0`, the first release whose publishing plugin takes either kind, came out on 2026-12-29, and none has been published with it yet.",
+        "merge": "e9cae6a21d5d1d2cc80e3f0516bba93794d95871",
+        "pr": 48
       }
     },
     {
@@ -593,19 +654,24 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 63,
         "blockedBy": [],
         "versions": "a fix release of the framework, with #73 and #37",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-24"
-        },
         "dates": {
           "created": "2026-12-24",
-          "landed": null
+          "landed": "2026-12-26"
         },
         "after": [
           57
-        ]
+        ],
+        "reading": {
+          "status": "landed",
+          "board": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/dashboard.html",
+          "asOf": "2026-12-29",
+          "created": "2026-12-24",
+          "landed": {
+            "pr": 85,
+            "merge": "1972e019ceb0a37e3b582d6587bd07a8c3b44e57",
+            "date": "2026-12-26"
+          }
+        }
       },
       "gap": {
         "kind": "bug",
@@ -636,7 +702,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -645,8 +711,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#102-the-releases-the-order-implies",
               "heading": "10.2 The releases the order implies",
-              "paragraph": "Units 1 to 3, `self-publication` (5b), `markers-on-a-release` (13a) and unit 20's part here, and this repository's units beside the stages but [#71][i71], move no version of the framework: none changes what it publishes (R-150). 5b and 13a leave the published files identical (section 7.1). · Unit 5 is a fix release of the framework line. What a check reports is no part of the surface (`README.md:169-173`). · `plugin-and-catalog-modules` (5a) is a feature release of the framework line: two kinds of module publish where the build failed before. `build-logic`'s convention publishes it, as it …",
-              "hash": "b2ea497853b3"
+              "paragraph": "Units 1 to 3, `self-publication` (5b), `markers-on-a-release` (13a) and unit 20's part here, and this repository's units beside the stages but [#71][i71], move no version of the framework: none changes what it publishes (R-150). 5b and 13a leave the published files identical (section 7.1). · Unit 5 is a fix release of the framework line. What a check reports is no part of the surface (`README.md:169-173`). Note 2026-12-26 ([#63][i63] as built): [#63][i63] is the first of the three to be built, and moves the framework line to `1.0.1`. The three are one fix release, as sections 5, 6 and 10.1 …",
+              "hash": "05de90dce4a0"
             }
           },
           {
@@ -669,8 +735,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#101-the-units-in-order"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #63; its run has not started. It starts once #57 has landed."
+        "state": "landed",
+        "summary": "#63 landed through PR #85 as 1972e01. Both umbrella checks fail on a listed module name that is no folder under the settings directory, whatever the jar holds, and removing a listed folder runs them again. A wrong name that happens to name a folder with no Kotlin source can still pass. The framework line in the repository is at `1.0.1`.",
+        "merge": "1972e019ceb0a37e3b582d6587bd07a8c3b44e57",
+        "pr": 85
       }
     },
     {
@@ -689,15 +757,20 @@ window.dashboardLive&&window.dashboardLive("plan",
           57
         ],
         "versions": "a fix release of the framework, with #63 and #37",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-25"
-        },
         "dates": {
           "created": "2026-12-25",
-          "landed": null
+          "landed": "2026-12-27"
+        },
+        "reading": {
+          "status": "landed",
+          "board": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/docs/plans/1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/dashboard.html",
+          "asOf": "2026-12-29",
+          "created": "2026-12-25",
+          "landed": {
+            "pr": 88,
+            "merge": "f72c54bfee86afa13f7ba7107837e19a7f6c9bd8",
+            "date": "2026-12-27"
+          }
         }
       },
       "gap": {
@@ -734,7 +807,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -743,8 +816,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#102-the-releases-the-order-implies",
               "heading": "10.2 The releases the order implies",
-              "paragraph": "Units 1 to 3, `self-publication` (5b), `markers-on-a-release` (13a) and unit 20's part here, and this repository's units beside the stages but [#71][i71], move no version of the framework: none changes what it publishes (R-150). 5b and 13a leave the published files identical (section 7.1). · Unit 5 is a fix release of the framework line. What a check reports is no part of the surface (`README.md:169-173`). · `plugin-and-catalog-modules` (5a) is a feature release of the framework line: two kinds of module publish where the build failed before. `build-logic`'s convention publishes it, as it …",
-              "hash": "b2ea497853b3"
+              "paragraph": "Units 1 to 3, `self-publication` (5b), `markers-on-a-release` (13a) and unit 20's part here, and this repository's units beside the stages but [#71][i71], move no version of the framework: none changes what it publishes (R-150). 5b and 13a leave the published files identical (section 7.1). · Unit 5 is a fix release of the framework line. What a check reports is no part of the surface (`README.md:169-173`). Note 2026-12-26 ([#63][i63] as built): [#63][i63] is the first of the three to be built, and moves the framework line to `1.0.1`. The three are one fix release, as sections 5, 6 and 10.1 …",
+              "hash": "05de90dce4a0"
             }
           },
           {
@@ -763,8 +836,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#101-the-units-in-order"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #73; its run has not started. It starts once #57 has landed."
+        "state": "landed",
+        "summary": "#73 landed through PR #88 as f72c54b. `verifyJavaFloor` leaves a class out only where it sits in the folder of a release above the floor under `META-INF/versions/`, and holds every other class of the jars and the runtime classpath to the floor. A class there built for a newer release than its folder names still passes, a follow-up under #86. The fix is out in `1.0.1`, released on 2026-12-27.",
+        "merge": "f72c54bfee86afa13f7ba7107837e19a7f6c9bd8",
+        "pr": 88
       }
     },
     {
@@ -780,19 +855,24 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 37,
         "blockedBy": [],
         "versions": "a fix release of the framework, with #63 and #73",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-15"
-        },
         "dates": {
           "created": "2026-12-15",
-          "landed": null
+          "landed": "2026-12-27"
         },
         "after": [
           57
-        ]
+        ],
+        "reading": {
+          "status": "landed",
+          "board": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/docs/plans/1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library/dashboard.html",
+          "asOf": "2026-12-29",
+          "created": "2026-12-15",
+          "landed": {
+            "pr": 89,
+            "merge": "e2f198c1e4cb5940e23ef3bd3553536debf6b497",
+            "date": "2026-12-27"
+          }
+        }
       },
       "gap": {
         "kind": "bug",
@@ -832,7 +912,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -852,7 +932,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           }
         ],
@@ -868,7 +948,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #37; its run has not started. It starts once #57 has landed."
+        "summary": "#37 is open. Its interim part landed through PR #89 as e2f198c and is out in `1.0.1`; its rest waits for #19."
       }
     },
     {
@@ -887,15 +967,20 @@ window.dashboardLive&&window.dashboardLive("plan",
           57
         ],
         "versions": "a feature release of the framework",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-26"
-        },
         "dates": {
           "created": "2026-12-26",
-          "landed": null
+          "landed": "2026-12-27"
+        },
+        "reading": {
+          "status": "landed",
+          "board": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/docs/plans/78-plugin-and-catalog-modules/dashboard.html",
+          "asOf": "2026-12-29",
+          "created": "2026-12-26",
+          "landed": {
+            "pr": 93,
+            "merge": "197ce0f22cb4a20ef0da094ea7947fc6f3bdcb0f",
+            "date": "2026-12-27"
+          }
         }
       },
       "gap": {
@@ -960,7 +1045,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -970,7 +1055,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -980,7 +1065,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -990,7 +1075,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#8-extension-and-stability",
               "heading": "8. Extension and stability",
               "paragraph": "Every unit here adds to the framework's surface or leaves it alone. None changes a Stable Core name or default. Unit 2, `self-publication` (5b) and `markers-on-a-release` (13a) leave it alone: they change what builds this repository's modules, and what those modules publish stays identical (section 7.1).",
-              "hash": "3bc836c98213"
+              "hash": "372ad00dcf62"
             }
           },
           {
@@ -1000,7 +1085,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#4-non-goals",
               "heading": "4. Non-goals",
               "paragraph": "No unit's design. Setting names, task names, file lists and tests belong to each unit's own design or plan. · No dates and no version numbers. R-150 gives each release its number from what it changes. Section 10.2 says only which kind of release a unit rides. · No library's own roadmap. KotlinBottools' phases, GeneralTools `3.0.0`, SpartanGraphics' steps to its first release and MyGameTools' next major release are named only where a move attaches to them. · Module kinds no build of the organization has. The Android and web device-family modules R-133 names (`-android`, `-web`). No unit here …",
-              "hash": "5e45bcb59792"
+              "hash": "94b835a4fef1"
             }
           },
           {
@@ -1019,8 +1104,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#102-the-releases-the-order-implies",
               "heading": "10.2 The releases the order implies",
-              "paragraph": "Units 1 to 3, `self-publication` (5b), `markers-on-a-release` (13a) and unit 20's part here, and this repository's units beside the stages but [#71][i71], move no version of the framework: none changes what it publishes (R-150). 5b and 13a leave the published files identical (section 7.1). · Unit 5 is a fix release of the framework line. What a check reports is no part of the surface (`README.md:169-173`). · `plugin-and-catalog-modules` (5a) is a feature release of the framework line: two kinds of module publish where the build failed before. `build-logic`'s convention publishes it, as it …",
-              "hash": "b2ea497853b3"
+              "paragraph": "Units 1 to 3, `self-publication` (5b), `markers-on-a-release` (13a) and unit 20's part here, and this repository's units beside the stages but [#71][i71], move no version of the framework: none changes what it publishes (R-150). 5b and 13a leave the published files identical (section 7.1). · Unit 5 is a fix release of the framework line. What a check reports is no part of the surface (`README.md:169-173`). Note 2026-12-26 ([#63][i63] as built): [#63][i63] is the first of the three to be built, and moves the framework line to `1.0.1`. The three are one fix release, as sections 5, 6 and 10.1 …",
+              "hash": "05de90dce4a0"
             }
           },
           {
@@ -1039,8 +1124,24 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#101-the-units-in-order"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #78; its run has not started. It starts once #57 has landed."
+        "state": "landed",
+        "summary": "#78 landed through PR #93 as 197ce0f. The publishing plugin publishes a Gradle plugin module written in Kotlin and a version catalog beside a library, and applies its checks and the API reference by the module's kind. A plugin marker's POM takes its name and description from the settings where the plugin's declaration states none. At a release version a catalog that names a snapshot fails its check, unless the one new setting turns that rule off. A module of any other kind is refused with an error that says why. It is out in `1.1.0`, released on 2026-12-29; no module of either kind has been uploaded by this plugin.",
+        "merge": "197ce0f22cb4a20ef0da094ea7947fc6f3bdcb0f",
+        "pr": 93,
+        "changes": [
+          {
+            "what": "One setting is added, `checks.releaseMetadata.failOnCatalogSnapshots`, `true` by default. The Verdict has the unit add none.",
+            "why": "A catalog that names a snapshot fails at a release version by default, and a library that means to publish one needs a way to allow it.",
+            "when": "#78 landing",
+            "ref": "architecture.md#8-extension-and-stability"
+          },
+          {
+            "what": "A module that applies `com.gradle.plugin-publish` is refused, with an error that names that plugin. The Verdict left such a module uncovered.",
+            "why": "No build of the organization has one, and the error tells its author why the module is not published.",
+            "when": "#78 landing",
+            "ref": "architecture.md#4-non-goals"
+          }
+        ]
       }
     },
     {
@@ -1062,19 +1163,21 @@ window.dashboardLive&&window.dashboardLive("plan",
         "needs": [
           {
             "from": 78,
-            "artifact": "io.github.spartanlaboratories:build-publishing"
+            "artifact": "io.github.spartanlaboratories:build-publishing",
+            "version": "1.1.0",
+            "out": true
           }
         ],
         "versions": "no version of the framework moves",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-26"
-        },
         "dates": {
           "created": "2026-12-26",
           "landed": null
+        },
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-26"
         }
       },
       "gap": {
@@ -1150,7 +1253,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -1160,7 +1263,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -1190,7 +1293,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -1199,8 +1302,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#102-the-releases-the-order-implies",
               "heading": "10.2 The releases the order implies",
-              "paragraph": "Units 1 to 3, `self-publication` (5b), `markers-on-a-release` (13a) and unit 20's part here, and this repository's units beside the stages but [#71][i71], move no version of the framework: none changes what it publishes (R-150). 5b and 13a leave the published files identical (section 7.1). · Unit 5 is a fix release of the framework line. What a check reports is no part of the surface (`README.md:169-173`). · `plugin-and-catalog-modules` (5a) is a feature release of the framework line: two kinds of module publish where the build failed before. `build-logic`'s convention publishes it, as it …",
-              "hash": "b2ea497853b3"
+              "paragraph": "Units 1 to 3, `self-publication` (5b), `markers-on-a-release` (13a) and unit 20's part here, and this repository's units beside the stages but [#71][i71], move no version of the framework: none changes what it publishes (R-150). 5b and 13a leave the published files identical (section 7.1). · Unit 5 is a fix release of the framework line. What a check reports is no part of the surface (`README.md:169-173`). Note 2026-12-26 ([#63][i63] as built): [#63][i63] is the first of the three to be built, and moves the framework line to `1.0.1`. The three are one fix release, as sections 5, 6 and 10.1 …",
+              "hash": "05de90dce4a0"
             }
           },
           {
@@ -1220,7 +1323,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #79; its run has not started. It is held for a published version."
+        "summary": "Filed as #79; its run has not started. It starts next."
       }
     },
     {
@@ -1238,18 +1341,23 @@ window.dashboardLive&&window.dashboardLive("plan",
           "SpartanLaboratories/.github#36"
         ],
         "versions": "KotlinBottools' own: `1.0.0-SNAPSHOT` today, nothing released",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-24"
-        },
         "after": [
           23,
           63,
           73,
           37
-        ]
+        ],
+        "reading": {
+          "status": "landed",
+          "board": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/89-library-on-the-framework/dashboard.html",
+          "asOf": "2026-12-29",
+          "created": "2026-12-24",
+          "landed": {
+            "pr": 106,
+            "merge": "92bb51decd1e8f04283b8542684d6207888ef5f5",
+            "date": "2026-12-28"
+          }
+        }
       },
       "gap": {
         "kind": "debt",
@@ -1305,7 +1413,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -1335,7 +1443,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           }
         ],
@@ -1356,8 +1464,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#101-the-units-in-order"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as SpartanLaboratories/KotlinBottools#89; its run has not started. It starts once SpartanLaboratories/.github#36, #23, #63, #73 and #37 have landed."
+        "state": "landed",
+        "summary": "SpartanLaboratories/KotlinBottools#89 landed through pull request SpartanLaboratories/KotlinBottools#106 as 92bb51d. Its six modules build on the framework's JVM library and publishing plugins at `1.0.1`, with `markers-core` `1.0.0` for the marker. A smaller build of its own keeps the test-fixtures skip with its check, the values the modules share and the tests of its own scripts and workflows; the root script keeps the API reference over the modules. The skip works on top of the publishing plugin once the library's convention makes the publication itself. The pull request's four required checks and its release rehearsal passed on hosted runners. Nothing has been uploaded.",
+        "merge": "92bb51decd1e8f04283b8542684d6207888ef5f5",
+        "pr": 106
       }
     },
     {
@@ -1373,15 +1483,20 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 68,
         "blockedBy": [],
         "versions": "a feature release of the framework",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-25"
-        },
         "dates": {
           "created": "2026-12-25",
-          "landed": null
+          "landed": "2026-12-28"
+        },
+        "reading": {
+          "status": "landed",
+          "board": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/docs/plans/68-kotlin-consumer-floor/dashboard.html",
+          "asOf": "2026-12-29",
+          "created": "2026-12-25",
+          "landed": {
+            "pr": 97,
+            "merge": "52c27b7578a42215368c74d25e75f6a48434932c",
+            "date": "2026-12-28"
+          }
         }
       },
       "gap": {
@@ -1430,7 +1545,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -1440,7 +1555,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#104-what-is-new",
               "heading": "10.4 What is new",
               "paragraph": "Each row of the first table is work with no issue at the baseline. This document files none.",
-              "hash": "b8d8c202f48e"
+              "hash": "a19eed5205ff"
             }
           },
           {
@@ -1450,7 +1565,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#8-extension-and-stability",
               "heading": "8. Extension and stability",
               "paragraph": "Every unit here adds to the framework's surface or leaves it alone. None changes a Stable Core name or default. Unit 2, `self-publication` (5b) and `markers-on-a-release` (13a) leave it alone: they change what builds this repository's modules, and what those modules publish stays identical (section 7.1).",
-              "hash": "3bc836c98213"
+              "hash": "372ad00dcf62"
             }
           },
           {
@@ -1460,7 +1575,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#8-extension-and-stability",
               "heading": "8. Extension and stability",
               "paragraph": "Every unit here adds to the framework's surface or leaves it alone. None changes a Stable Core name or default. Unit 2, `self-publication` (5b) and `markers-on-a-release` (13a) leave it alone: they change what builds this repository's modules, and what those modules publish stays identical (section 7.1).",
-              "hash": "3bc836c98213"
+              "hash": "372ad00dcf62"
             }
           },
           {
@@ -1483,8 +1598,18 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#101-the-units-in-order"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #68; its run has not started. No other unit blocks it."
+        "state": "landed",
+        "summary": "#68 landed through PR #97 as 52c27b7. `spartanBuild.kotlinFloor` names the Kotlin release a library promises, with no default. While it is set, the library's language version follows it and, with the JVM library plugin, so does the `kotlin-stdlib` it publishes; a version that the script states itself wins. `verifyKotlinFloor`, the sixth published-output check, holds to it what a consumer's compiler reads: the module's own classes, the standard library and what the `api` dependencies expose. A library that sets none publishes what it did before. It is out in `1.1.0`, released on 2026-12-29, and no library has taken the setting.",
+        "merge": "52c27b7578a42215368c74d25e75f6a48434932c",
+        "pr": 97,
+        "changes": [
+          {
+            "what": "A module that publishes no Kotlin standard library is held for its own classes all the same, and fails where they are above the floor. The Verdict has the check pass such a module. For a version catalog the check is off.",
+            "why": "A consumer's compiler reads the module's classes whatever standard library is published. A version catalog publishes no jar.",
+            "when": "#68 landing",
+            "ref": "architecture.md#104-what-is-new"
+          }
+        ]
       }
     },
     {
@@ -1500,19 +1625,20 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 69,
         "blockedBy": [],
         "versions": "a feature release of the framework",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-25"
-        },
         "dates": {
           "created": "2026-12-25",
           "landed": null
         },
         "after": [
           "SpartanLaboratories/KotlinBottools#89"
-        ]
+        ],
+        "reading": {
+          "status": "building",
+          "step": "document",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-25"
+        }
       },
       "gap": {
         "kind": "missing",
@@ -1552,7 +1678,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -1562,7 +1688,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#8-extension-and-stability",
               "heading": "8. Extension and stability",
               "paragraph": "Every unit here adds to the framework's surface or leaves it alone. None changes a Stable Core name or default. Unit 2, `self-publication` (5b) and `markers-on-a-release` (13a) leave it alone: they change what builds this repository's modules, and what those modules publish stays identical (section 7.1).",
-              "hash": "3bc836c98213"
+              "hash": "372ad00dcf62"
             }
           },
           {
@@ -1572,7 +1698,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#8-extension-and-stability",
               "heading": "8. Extension and stability",
               "paragraph": "Every unit here adds to the framework's surface or leaves it alone. None changes a Stable Core name or default. Unit 2, `self-publication` (5b) and `markers-on-a-release` (13a) leave it alone: they change what builds this repository's modules, and what those modules publish stays identical (section 7.1).",
-              "hash": "3bc836c98213"
+              "hash": "372ad00dcf62"
             }
           },
           {
@@ -1595,8 +1721,16 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#101-the-units-in-order"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #69; its run has not started. It starts once SpartanLaboratories/KotlinBottools#89 has landed."
+        "state": "complete",
+        "summary": "Built on #69's branch, with the findings of its two Quality Reviews fixed; not merged yet. `spartanBuild.testFixtures.publication` says what a library's or a Gradle plugin module's publication does with its test fixtures, with no default. `KEPT_OUT` leaves out every variant of them, the one with their sources included. `PUBLISHED`, behind `@ExperimentalSpartanBuildApi`, publishes them on purpose: a consumer finds them by the module's published coordinates, and they join its API reference and its explicit API mode. `verifyTestFixturesPublication`, the seventh published-output check, holds the publication to the setting. A module that sets nothing publishes what it did before. The version is `1.2.0`, which is not released.",
+        "changes": [
+          {
+            "what": "The new check holds fixtures that are published on purpose too, and `verifyJavaFloor`, `verifyKotlinFloor` and `verifyNoLoggingBackend` then read the fixtures as well. The Verdict has a check for keeping them out alone.",
+            "why": "Fixtures that are published reach a consumer's tests, and whether they are held to the Kotlin floor was left to this unit's design by #68.",
+            "when": "#69",
+            "ref": "../69-test-fixtures/plan.md#56-what-the-other-checks-read"
+          }
+        ]
       }
     },
     {
@@ -1615,18 +1749,20 @@ window.dashboardLive&&window.dashboardLive("plan",
           "SpartanLaboratories/.github#36"
         ],
         "versions": "WebTools' own: each module at its own version",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-25"
-        },
         "needs": [
           {
             "from": 68,
-            "artifact": "io.github.spartanlaboratories:build-base"
+            "artifact": "io.github.spartanlaboratories:build-base",
+            "version": "1.1.0",
+            "out": true
           }
-        ]
+        ],
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-25"
+        }
       },
       "gap": {
         "kind": "debt",
@@ -1674,7 +1810,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -1713,7 +1849,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as SpartanLaboratories/WebTools#128; its run has not started. It is held for a published version."
+        "summary": "Filed as SpartanLaboratories/WebTools#128; its run has not started. No other unit blocks it."
       }
     },
     {
@@ -1733,18 +1869,20 @@ window.dashboardLive&&window.dashboardLive("plan",
           "SpartanLaboratories/.github#36"
         ],
         "versions": "MyGameTools' own",
-        "reading": {
-          "unread": true
-        },
         "needs": [
           {
             "from": 68,
-            "artifact": "io.github.spartanlaboratories:build-base"
+            "artifact": "io.github.spartanlaboratories:build-base",
+            "version": "1.1.0",
+            "out": true
           }
         ],
         "after": [
           "SpartanLaboratories/WebTools#128"
-        ]
+        ],
+        "reading": {
+          "unread": true
+        }
       },
       "gap": {
         "kind": "debt",
@@ -1843,7 +1981,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as SpartanLabsGaming/MyGameTools#162; its run has not started. It is held for a published version."
+        "summary": "Filed as SpartanLabsGaming/MyGameTools#162; its run has not started. It starts once SpartanLabsGaming/MyGameTools#127 and SpartanLaboratories/WebTools#128 have landed."
       }
     },
     {
@@ -1859,15 +1997,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 70,
         "blockedBy": [],
         "versions": "a release of the framework only where the plugins have to change for the new Gradle",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-25"
-        },
         "dates": {
           "created": "2026-12-25",
           "landed": null
+        },
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-25"
         }
       },
       "gap": {
@@ -1908,7 +2046,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -1928,7 +2066,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -1937,8 +2075,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#102-the-releases-the-order-implies",
               "heading": "10.2 The releases the order implies",
-              "paragraph": "Units 1 to 3, `self-publication` (5b), `markers-on-a-release` (13a) and unit 20's part here, and this repository's units beside the stages but [#71][i71], move no version of the framework: none changes what it publishes (R-150). 5b and 13a leave the published files identical (section 7.1). · Unit 5 is a fix release of the framework line. What a check reports is no part of the surface (`README.md:169-173`). · `plugin-and-catalog-modules` (5a) is a feature release of the framework line: two kinds of module publish where the build failed before. `build-logic`'s convention publishes it, as it …",
-              "hash": "b2ea497853b3"
+              "paragraph": "Units 1 to 3, `self-publication` (5b), `markers-on-a-release` (13a) and unit 20's part here, and this repository's units beside the stages but [#71][i71], move no version of the framework: none changes what it publishes (R-150). 5b and 13a leave the published files identical (section 7.1). · Unit 5 is a fix release of the framework line. What a check reports is no part of the surface (`README.md:169-173`). Note 2026-12-26 ([#63][i63] as built): [#63][i63] is the first of the three to be built, and moves the framework line to `1.0.1`. The three are one fix release, as sections 5, 6 and 10.1 …",
+              "hash": "05de90dce4a0"
             }
           }
         ],
@@ -1971,19 +2109,19 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 15,
         "blockedBy": [],
         "versions": "a feature release of the framework",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-07"
-        },
         "dates": {
           "created": "2026-12-07",
           "landed": null
         },
         "after": [
           68
-        ]
+        ],
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-07"
+        }
       },
       "gap": {
         "kind": "missing",
@@ -2039,7 +2177,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -2049,7 +2187,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#8-extension-and-stability",
               "heading": "8. Extension and stability",
               "paragraph": "Every unit here adds to the framework's surface or leaves it alone. None changes a Stable Core name or default. Unit 2, `self-publication` (5b) and `markers-on-a-release` (13a) leave it alone: they change what builds this repository's modules, and what those modules publish stays identical (section 7.1).",
-              "hash": "3bc836c98213"
+              "hash": "372ad00dcf62"
             }
           },
           {
@@ -2069,7 +2207,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -2105,7 +2243,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #15; its run has not started. It starts once #68 has landed."
+        "summary": "Filed as #15; its run has not started. No other unit blocks it."
       }
     },
     {
@@ -2121,19 +2259,19 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 20,
         "blockedBy": [],
         "versions": "a feature release of the markers line alone",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-07"
-        },
         "dates": {
           "created": "2026-12-07",
           "landed": null
         },
         "after": [
           57
-        ]
+        ],
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-07"
+        }
       },
       "gap": {
         "kind": "missing",
@@ -2172,7 +2310,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -2182,7 +2320,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -2192,7 +2330,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#8-extension-and-stability",
               "heading": "8. Extension and stability",
               "paragraph": "Every unit here adds to the framework's surface or leaves it alone. None changes a Stable Core name or default. Unit 2, `self-publication` (5b) and `markers-on-a-release` (13a) leave it alone: they change what builds this repository's modules, and what those modules publish stays identical (section 7.1).",
-              "hash": "3bc836c98213"
+              "hash": "372ad00dcf62"
             }
           },
           {
@@ -2212,7 +2350,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -2238,7 +2376,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #20; its run has not started. It starts once #57 has landed."
+        "summary": "Filed as #20; its run has not started. No other unit blocks it."
       }
     },
     {
@@ -2260,7 +2398,9 @@ window.dashboardLive&&window.dashboardLive("plan",
         "needs": [
           {
             "from": 68,
-            "artifact": "io.github.spartanlaboratories:build-base"
+            "artifact": "io.github.spartanlaboratories:build-base",
+            "version": "1.1.0",
+            "out": true
           },
           {
             "from": 15,
@@ -2271,15 +2411,15 @@ window.dashboardLive&&window.dashboardLive("plan",
           79
         ],
         "versions": "no version of the markers moves",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-26"
-        },
         "dates": {
           "created": "2026-12-26",
           "landed": null
+        },
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-26"
         }
       },
       "gap": {
@@ -2335,7 +2475,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -2345,7 +2485,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -2365,7 +2505,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -2394,8 +2534,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#102-the-releases-the-order-implies",
               "heading": "10.2 The releases the order implies",
-              "paragraph": "Units 1 to 3, `self-publication` (5b), `markers-on-a-release` (13a) and unit 20's part here, and this repository's units beside the stages but [#71][i71], move no version of the framework: none changes what it publishes (R-150). 5b and 13a leave the published files identical (section 7.1). · Unit 5 is a fix release of the framework line. What a check reports is no part of the surface (`README.md:169-173`). · `plugin-and-catalog-modules` (5a) is a feature release of the framework line: two kinds of module publish where the build failed before. `build-logic`'s convention publishes it, as it …",
-              "hash": "b2ea497853b3"
+              "paragraph": "Units 1 to 3, `self-publication` (5b), `markers-on-a-release` (13a) and unit 20's part here, and this repository's units beside the stages but [#71][i71], move no version of the framework: none changes what it publishes (R-150). 5b and 13a leave the published files identical (section 7.1). · Unit 5 is a fix release of the framework line. What a check reports is no part of the surface (`README.md:169-173`). Note 2026-12-26 ([#63][i63] as built): [#63][i63] is the first of the three to be built, and moves the framework line to `1.0.1`. The three are one fix release, as sections 5, 6 and 10.1 …",
+              "hash": "05de90dce4a0"
             }
           }
         ],
@@ -2427,16 +2567,12 @@ window.dashboardLive&&window.dashboardLive("plan",
           "SpartanLaboratories/GeneralTools#21"
         ],
         "versions": "GeneralTools' own: its `3.0.0`, a major release",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-25"
-        },
         "needs": [
           {
             "from": 68,
-            "artifact": "io.github.spartanlaboratories:build-base"
+            "artifact": "io.github.spartanlaboratories:build-base",
+            "version": "1.1.0",
+            "out": true
           },
           {
             "from": 15,
@@ -2446,7 +2582,13 @@ window.dashboardLive&&window.dashboardLive("plan",
             "from": 20,
             "artifact": "io.github.spartanlaboratories:markers-core"
           }
-        ]
+        ],
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-26",
+          "created": "2026-12-25"
+        }
       },
       "gap": {
         "kind": "debt",
@@ -2494,7 +2636,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -2571,22 +2713,24 @@ window.dashboardLive&&window.dashboardLive("plan",
           "SpartanLaboratories/.github#36"
         ],
         "versions": "SpartanGraphics' own: `0.1.0-SNAPSHOT` today, nothing released",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-25",
-          "created": "2026-12-25"
-        },
         "needs": [
           {
             "from": 68,
-            "artifact": "io.github.spartanlaboratories:build-base"
+            "artifact": "io.github.spartanlaboratories:build-base",
+            "version": "1.1.0",
+            "out": true
           },
           {
             "from": 15,
             "artifact": "io.github.spartanlaboratories:build-multiplatform-library"
           }
-        ]
+        ],
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-25"
+        }
       },
       "gap": {
         "kind": "debt",
@@ -2691,12 +2835,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "SpartanLaboratories/.github#36"
         ],
         "versions": "WebTools' own: each module at its own version",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-25"
-        },
         "needs": [
           {
             "from": 69,
@@ -2706,7 +2844,13 @@ window.dashboardLive&&window.dashboardLive("plan",
             "from": 15,
             "artifact": "io.github.spartanlaboratories:build-multiplatform-library"
           }
-        ]
+        ],
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-25"
+        }
       },
       "gap": {
         "kind": "debt",
@@ -2746,7 +2890,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -2798,15 +2942,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 22,
         "blockedBy": [],
         "versions": "a feature release of the framework",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-07"
-        },
         "dates": {
           "created": "2026-12-07",
           "landed": null
+        },
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-07"
         }
       },
       "gap": {
@@ -2838,7 +2982,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -2848,7 +2992,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#8-extension-and-stability",
               "heading": "8. Extension and stability",
               "paragraph": "Every unit here adds to the framework's surface or leaves it alone. None changes a Stable Core name or default. Unit 2, `self-publication` (5b) and `markers-on-a-release` (13a) leave it alone: they change what builds this repository's modules, and what those modules publish stays identical (section 7.1).",
-              "hash": "3bc836c98213"
+              "hash": "372ad00dcf62"
             }
           },
           {
@@ -2858,7 +3002,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#8-extension-and-stability",
               "heading": "8. Extension and stability",
               "paragraph": "Every unit here adds to the framework's surface or leaves it alone. None changes a Stable Core name or default. Unit 2, `self-publication` (5b) and `markers-on-a-release` (13a) leave it alone: they change what builds this repository's modules, and what those modules publish stays identical (section 7.1).",
-              "hash": "3bc836c98213"
+              "hash": "372ad00dcf62"
             }
           },
           {
@@ -2868,7 +3012,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           }
         ],
@@ -2898,12 +3042,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 21,
         "blockedBy": [],
         "versions": "a feature release of the framework",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-07"
-        },
         "dates": {
           "created": "2026-12-07",
           "landed": null
@@ -2911,7 +3049,13 @@ window.dashboardLive&&window.dashboardLive("plan",
         "after": [
           "SpartanLaboratories/KotlinBottools#89",
           79
-        ]
+        ],
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-07"
+        }
       },
       "gap": {
         "kind": "missing",
@@ -2942,7 +3086,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#8-extension-and-stability",
               "heading": "8. Extension and stability",
               "paragraph": "Every unit here adds to the framework's surface or leaves it alone. None changes a Stable Core name or default. Unit 2, `self-publication` (5b) and `markers-on-a-release` (13a) leave it alone: they change what builds this repository's modules, and what those modules publish stays identical (section 7.1).",
-              "hash": "3bc836c98213"
+              "hash": "372ad00dcf62"
             }
           },
           {
@@ -2976,7 +3120,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #21; its run has not started. It starts once SpartanLaboratories/KotlinBottools#89 and #79 have landed."
+        "summary": "Filed as #21; its run has not started. It starts once #79 has landed."
       }
     },
     {
@@ -2992,12 +3136,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 17,
         "blockedBy": [],
         "versions": "a feature release of the framework",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-07"
-        },
         "dates": {
           "created": "2026-12-07",
           "landed": null
@@ -3007,7 +3145,13 @@ window.dashboardLive&&window.dashboardLive("plan",
           15,
           22,
           21
-        ]
+        ],
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-07"
+        }
       },
       "gap": {
         "kind": "missing",
@@ -3047,7 +3191,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -3067,7 +3211,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           }
         ],
@@ -3083,7 +3227,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #17; its run has not started. It starts once SpartanLaboratories/KotlinBottools#89, #15, #22 and #21 have landed."
+        "summary": "Filed as #17; its run has not started. It starts once #15, #22 and #21 have landed."
       }
     },
     {
@@ -3099,12 +3243,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 18,
         "blockedBy": [],
         "versions": "a feature release of the framework",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-07"
-        },
         "dates": {
           "created": "2026-12-07",
           "landed": null
@@ -3114,7 +3252,13 @@ window.dashboardLive&&window.dashboardLive("plan",
           15,
           22,
           21
-        ]
+        ],
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-07"
+        }
       },
       "gap": {
         "kind": "missing",
@@ -3146,7 +3290,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -3170,7 +3314,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #18; its run has not started. It starts once SpartanLaboratories/KotlinBottools#89, #15, #22 and #21 have landed."
+        "summary": "Filed as #18; its run has not started. It starts once #15, #22 and #21 have landed."
       }
     },
     {
@@ -3186,15 +3330,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 67,
         "blockedBy": [],
         "versions": "a feature release of the framework",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-25"
-        },
         "dates": {
           "created": "2026-12-25",
           "landed": null
+        },
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-25"
         }
       },
       "gap": {
@@ -3235,7 +3379,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -3298,15 +3442,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 26,
         "blockedBy": [],
         "versions": "no version of the framework moves",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-13"
-        },
         "dates": {
           "created": "2026-12-13",
           "landed": null
+        },
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-13"
         }
       },
       "gap": {
@@ -3339,7 +3483,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           }
         ],
@@ -3369,15 +3513,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 27,
         "blockedBy": [],
         "versions": "no version of the framework moves",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-13"
-        },
         "dates": {
           "created": "2026-12-13",
           "landed": null
+        },
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-13"
         }
       },
       "gap": {
@@ -3409,7 +3553,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           }
         ],
@@ -3439,19 +3583,19 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 38,
         "blockedBy": [],
         "versions": "no version of the framework moves",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-15"
-        },
         "dates": {
           "created": "2026-12-15",
           "landed": null
         },
         "after": [
           23
-        ]
+        ],
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-15"
+        }
       },
       "gap": {
         "kind": "debt",
@@ -3483,7 +3627,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -3517,7 +3661,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #38; its run has not started. It starts once #23 has landed."
+        "summary": "Filed as #38; its run has not started. No other unit blocks it."
       }
     },
     {
@@ -3533,19 +3677,19 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 35,
         "blockedBy": [],
         "versions": "no version of the framework moves",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-15"
-        },
         "dates": {
           "created": "2026-12-15",
           "landed": null
         },
         "after": [
           23
-        ]
+        ],
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-15"
+        }
       },
       "gap": {
         "kind": "missing",
@@ -3576,7 +3720,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -3586,7 +3730,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           }
         ],
@@ -3600,7 +3744,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #35; its run has not started. It starts once #23 has landed."
+        "summary": "Filed as #35; its run has not started. No other unit blocks it."
       }
     },
     {
@@ -3616,15 +3760,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 29,
         "blockedBy": [],
         "versions": "no version of the framework moves",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-13"
-        },
         "dates": {
           "created": "2026-12-13",
           "landed": null
+        },
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-13"
         }
       },
       "gap": {
@@ -3656,7 +3800,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -3696,15 +3840,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 74,
         "title": "The Pages workflow still resolves from Maven Central alone, so Central's HTTP 429 can fail a site deploy",
         "versions": "no version of the framework moves",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-25"
-        },
         "dates": {
           "created": "2026-12-25",
           "landed": null
+        },
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-25"
         }
       },
       "gap": {
@@ -3740,7 +3884,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           }
         ],
@@ -3766,15 +3910,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 71,
         "title": "Check the Java floor of a module that is not published",
         "versions": "a feature release of the framework",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-26",
-          "created": "2026-12-25"
-        },
         "dates": {
           "created": "2026-12-25",
           "landed": null
+        },
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-12-25"
         }
       },
       "gap": {
@@ -3811,7 +3955,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -3851,7 +3995,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#8-extension-and-stability",
               "heading": "8. Extension and stability",
               "paragraph": "Every unit here adds to the framework's surface or leaves it alone. None changes a Stable Core name or default. Unit 2, `self-publication` (5b) and `markers-on-a-release` (13a) leave it alone: they change what builds this repository's modules, and what those modules publish stays identical (section 7.1).",
-              "hash": "3bc836c98213"
+              "hash": "372ad00dcf62"
             }
           }
         ],
@@ -3878,7 +4022,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "blockedBy": [],
         "versions": "no artifact: the organization's documents",
         "reading": {
-          "unread": true
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-26",
+          "created": "2026-12-25"
         }
       },
       "gap": {
@@ -3943,7 +4090,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "reading": {
           "status": "not-started",
           "board": null,
-          "asOf": "2026-12-26",
+          "asOf": "2026-12-29",
           "created": "2026-12-25"
         }
       },
@@ -3976,7 +4123,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           }
         ],
@@ -4039,7 +4186,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -4126,7 +4273,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#101-the-units-in-order",
               "heading": "10.1 The units, in order",
               "paragraph": "In \"Needs\", a number is a unit of this table, and L or P says how the need is met: L by the needed unit's landing on its default branch, P only by a published version of the artifact named, as Maven Central serves it. \"After\" is an order, for the reason section 6 gives, and no need. Section 10.4 says what \"amended\" changes in an issue's text. A landed unit is built and closed.",
-              "hash": "f78f49d01533"
+              "hash": "38afa790cab5"
             }
           },
           {
@@ -4182,7 +4329,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "repository",
         "system": null,
         "effect": "none",
-        "summary": "No repository adopts anything by the roadmap. With the framework at `1.0.0`, a build on conventions of its own needs a reason on its state board, and the roadmap names it for each: the unit it waits for.",
+        "summary": "KotlinBottools is the first library on the framework, since SpartanLaboratories/KotlinBottools#89 landed. No repository adopts anything by the roadmap itself. With the framework at `1.0.0`, a build that stays on conventions of its own needs a reason on its state board, and the roadmap names it for each: the unit it waits for.",
         "link": "consequences.md#3-adoption"
       },
       {
@@ -4190,7 +4337,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "consumer",
         "system": null,
         "effect": "none",
-        "summary": "A move keeps the Kotlin a library's consumers need: #68 is released before a released library moves.",
+        "summary": "A move keeps the Kotlin a library's consumers need: the library states it with `kotlinFloor`, which #68 built. `1.1.0`, the release that holds the setting, had to come before a released library moves; it came out on 2026-12-29.",
         "link": "consequences.md#4-downstream-consumers"
       },
       {
@@ -4214,7 +4361,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "who": "The organization's rules and release process",
         "system": null,
         "need": "required",
-        "summary": "The release process recognises a module on the publishing plugin before #79 and the first library's move, and the rules a unit changes ride that unit.",
+        "summary": "The release process recognises a module on the publishing plugin since SpartanLaboratories/.github#36 landed, as #79 needs and the first library's move needed. The organization's page on Dokka still has a library's own convention plugin apply Dokka and set the javadoc jar, which the publishing plugin does: its wording was to change with KotlinBottools' move and is still to be changed. The other rules a unit changes ride that unit.",
         "link": "consequences.md#5-the-organizations-rules-and-documents"
       }
     ],
@@ -4254,6 +4401,230 @@ window.dashboardLive&&window.dashboardLive("plan",
             "ref": "../1-jvm-build-framework/5-ci/consequences.md#8-known-gaps"
           }
         ]
+      },
+      {
+        "unit": "own-release-guard",
+        "basis": "as-built",
+        "summary": "No published file changes and no version moves. In this repository, a build that releases one module and only uploads another at a release version now fails before any task runs, where it used to release both. Whoever releases from a computer names `publishAndReleaseToMavenCentral` for each module the build uploads at a release version.",
+        "release": {
+          "bump": "none",
+          "nothingPublished": true
+        },
+        "source": "../1-jvm-build-framework/3-repository-build/57-own-release-guard/final-implementation.md; ../1-jvm-build-framework/3-repository-build/consequences.md §8",
+        "link": "../1-jvm-build-framework/3-repository-build/57-own-release-guard/final-implementation.md#as-built",
+        "changes": [
+          {
+            "what": "Two limits of the check are recorded as known gaps: with isolated projects it refuses an upload that nothing would release, and it does not run again on a hit of the configuration cache.",
+            "why": "The plan named both among its risks and edge cases; the record of the repository's own build (#3) now holds them.",
+            "when": "#57 landing",
+            "system": "repository-build",
+            "ref": "../1-jvm-build-framework/3-repository-build/consequences.md#8-known-gaps"
+          }
+        ]
+      },
+      {
+        "unit": "release-process",
+        "basis": "as-built",
+        "summary": "Nothing is published and no version moves. Every library that calls the shared rehearsal meets two more demands since the merge: a plugin's missing marker, or a version catalog's missing file, stops a rehearsal and a publish that passed before. The framework's `1.0.0` files pass; no other library's build has run the check.",
+        "release": {
+          "bump": "none",
+          "nothingPublished": true
+        },
+        "source": "https://github.com/SpartanLaboratories/.github/blob/main/docs/plans/36-release-process/consequences.md §1, §4, §5; https://github.com/SpartanLaboratories/.github/blob/main/docs/plans/36-release-process/final-implementation.md",
+        "link": "https://github.com/SpartanLaboratories/.github/blob/main/docs/plans/36-release-process/consequences.md#1-what-the-change-reaches",
+        "changes": [
+          {
+            "what": "`README.md` of the organization repository changed, where the planned impact left it as it was: it points at that repository's boards.",
+            "why": "The repository's first boards came with this change.",
+            "when": "SpartanLaboratories/.github#36 landing",
+            "system": "another-repository",
+            "ref": "https://github.com/SpartanLaboratories/.github/blob/main/docs/plans/36-release-process/consequences.md#1-what-the-change-reaches"
+          }
+        ]
+      },
+      {
+        "unit": "umbrella-check-missing-folder",
+        "basis": "as-built",
+        "summary": "From `1.0.1` on, a library whose umbrella setting names a folder that is not there fails `check`, where both umbrella checks passed; it corrects the name or takes it out. Every other library sees no difference. No setting, task name or API changes.",
+        "release": {
+          "bump": "fix",
+          "version": "1.0.1",
+          "note": "the framework line alone; the markers line stays at `1.0.0`"
+        },
+        "source": "../1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/final-implementation.md; ../1-jvm-build-framework/9-published-output-checks/consequences.md §7, §8",
+        "link": "../1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/final-implementation.md#as-built",
+        "changes": [
+          {
+            "what": "Two limits of the checks are recorded as known gaps: a wrong name that names a folder with no Kotlin source passes, and the names `\"\"`, `\".\"` and `\"..\"` get no finding for a missing folder.",
+            "why": "The plan named the first among its risks and edge cases, and not the second: each of those names is a directory that exists. The record of the published-output checks (#9) now holds both.",
+            "when": "#63 landing",
+            "system": "published-output-checks",
+            "ref": "../1-jvm-build-framework/9-published-output-checks/consequences.md#8-known-gaps"
+          }
+        ]
+      },
+      {
+        "unit": "self-hosting",
+        "basis": "as-built",
+        "summary": "No published file changes and no version moves. This repository's own builds need the framework's latest release from now on, and fail at their start without it. A change to the framework reaches `test-harness` and `acceptance-tests` only with the release that holds it, and each later release is taken up here by a change of its own. The pull request's CI run, on hosted runners, passed in every job.",
+        "release": {
+          "bump": "none",
+          "nothingPublished": true
+        },
+        "source": "../23-self-hosting/consequences.md §1 to §4, §8; ../23-self-hosting/final-implementation.md",
+        "link": "../23-self-hosting/consequences.md#2-blast-radius-in-this-repository",
+        "changes": [
+          {
+            "what": "A later release is taken up by hand where Dependabot does not offer the step: one that adds, changes or drops the letter at the end of the version.",
+            "why": "The plan as first accepted had Dependabot offer every release.",
+            "when": "#23 landing",
+            "system": "repository-build",
+            "ref": "../23-self-hosting/consequences.md#8-known-gaps"
+          },
+          {
+            "what": "A Gradle that renames its slf4j provider needs an edit of `LoggingProviderGatingTest`.",
+            "why": "The new test names two internal classes of Gradle.",
+            "when": "#23 landing",
+            "system": "repository-build",
+            "ref": "../23-self-hosting/consequences.md#8-known-gaps"
+          },
+          {
+            "what": "A set folder added to one of the two modules or taken away changes two things: `testSets` in the script and the list of sets in `TestSetsGatingTest`. The plan as first accepted named the script alone.",
+            "why": "The test holds the folders to a list of its own as well.",
+            "when": "#23 landing",
+            "system": "test-harness",
+            "ref": "../23-self-hosting/consequences.md#2-blast-radius-in-this-repository"
+          }
+        ]
+      },
+      {
+        "unit": "java-floor-versioned-classes",
+        "basis": "as-built",
+        "summary": "From `1.0.1` on, a library fails `check` where its jar or its runtime classpath holds a versioned class too new for its Java floor, in a folder that is not a release above it. The check passed such a library before. No setting, task name or API changes. `1.0.1` was released on 2026-12-27.",
+        "release": {
+          "bump": "none",
+          "rides": "1.0.1"
+        },
+        "source": "../1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/final-implementation.md; ../1-jvm-build-framework/9-published-output-checks/consequences.md §7, §8",
+        "link": "../1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/final-implementation.md#as-built",
+        "changes": [
+          {
+            "what": "Two limits of the check are recorded as known gaps: a class in a release folder above the floor is not held to that folder's own release (#86), and a run that refuses `javaFloor` leaves the report of an earlier pass (#87).",
+            "why": "The plan had the first recorded and did not name the second, which was found when the task's KDoc was corrected and is older than this fix. The record of the published-output checks (#9) now holds both.",
+            "when": "#73 landing",
+            "system": "published-output-checks",
+            "ref": "../1-jvm-build-framework/9-published-output-checks/consequences.md#8-known-gaps"
+          }
+        ]
+      },
+      {
+        "unit": "plugin-and-catalog-modules",
+        "basis": "as-built",
+        "summary": "The publishing plugin publishes two more kinds of module, a Gradle plugin written in Kotlin and a version catalog, where the build failed before, and gains one setting. A library that publishes today publishes the same files and has nothing to set. A catalog that names a snapshot fails at a release version, unless the new setting is off. The change itself published nothing: it reaches a build with `1.1.0`, a release of its own, which has been on Maven Central since 2026-12-29, so #79 no longer waits for it.",
+        "release": {
+          "bump": "feat",
+          "version": "1.1.0",
+          "note": "the framework's four modules move together from `1.0.1`; the markers line stays at `1.0.0`"
+        },
+        "source": "../78-plugin-and-catalog-modules/consequences.md §1 to §4, §7, §8; ../78-plugin-and-catalog-modules/final-implementation.md",
+        "link": "../78-plugin-and-catalog-modules/consequences.md#1-published-artifacts",
+        "changes": [
+          {
+            "what": "The pages of nine of the publishing plugin's ten public types change in the API reference. The plan named five.",
+            "why": "The KDoc says \"module\" wherever a contract holds for more than a library.",
+            "when": "#78 landing",
+            "system": "publishing-plugin",
+            "ref": "../78-plugin-and-catalog-modules/consequences.md#1-published-artifacts"
+          },
+          {
+            "what": "The sets that start nested builds take about as long as before, where the plan expected them to take longer.",
+            "why": "Measured with the downloads in place; the time of a first run was not measured.",
+            "when": "#78 landing",
+            "system": "publishing-plugin",
+            "ref": "../78-plugin-and-catalog-modules/final-implementation.md#verification"
+          },
+          {
+            "what": "Two limits more are recorded as known gaps: a precompiled Groovy script plugin is not refused by name, and some messages say \"library\" whatever the module's kind (#92).",
+            "why": "The plugin looks for `.gradle.kts` scripts alone, and the texts stayed as the plan has them while the KDoc was brought to \"module\".",
+            "when": "#78 landing",
+            "system": "publishing-plugin",
+            "ref": "../78-plugin-and-catalog-modules/consequences.md#8-known-gaps"
+          }
+        ]
+      },
+      {
+        "unit": "move-kotlinbottools",
+        "basis": "as-built",
+        "summary": "Nothing is published and no version moves: the six artifacts stay at `1.0.0-SNAPSHOT`, and none has ever been released. `bottools-core`, and the umbrella through it, brings `markers-core` `1.0.0` at compile and run time, and the organization's marker takes the place of the library's own. The move answers what the roadmap kept open until it: Maven Central serves `markers-core`, the test-fixtures skip works on top of the publishing plugin, the framework needed no change beyond `1.0.1`, and 12 test classes that start nested builds stay with the library.",
+        "release": {
+          "bump": "none",
+          "unreleased": true,
+          "note": "the six artifacts stay at `1.0.0-SNAPSHOT`; their first release is still to come"
+        },
+        "source": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/89-library-on-the-framework/consequences.md §1, §2.3, §3, §5, §6; https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/89-library-on-the-framework/final-implementation.md",
+        "link": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/89-library-on-the-framework/consequences.md#1-published-artifacts",
+        "changes": [
+          {
+            "what": "The sources jars, the API pages and the line numbers of two classes differ in small places that the planned consequences did not name.",
+            "why": "The plan's own changes to comments, the newer Dokka and a hash that changes from run to run cause them. None changes what the library does.",
+            "when": "SpartanLaboratories/KotlinBottools#89 landing",
+            "system": "another-repository",
+            "ref": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/89-library-on-the-framework/final-implementation.md#the-published-files-differ-in-more-places-than-the-plans-list"
+          }
+        ]
+      },
+      {
+        "unit": "kotlin-consumer-floor",
+        "basis": "as-built",
+        "summary": "The change itself publishes nothing: it reaches a build with `1.1.0`, a release of its own, made on 2026-12-29. A library can then state the Kotlin it promises, and publishes classes and a `kotlin-stdlib` that a compiler of that release reads. A library that states none publishes the same files as before. The moves of WebTools, MyGameTools, GeneralTools and SpartanGraphics, and that of the markers here (#80), no longer wait for that release; each states a floor of its own, none below `\"2.3.0\"` once the marker of `markers-core` is in the library's API.",
+        "release": {
+          "bump": "none",
+          "rides": "1.1.0",
+          "note": "`1.1.0` was set before this change and was released on 2026-12-29 with it; the markers line stays at `1.0.0`"
+        },
+        "source": "../68-kotlin-consumer-floor/consequences.md §1 to §4, §7, §8; ../68-kotlin-consumer-floor/final-implementation.md",
+        "link": "../68-kotlin-consumer-floor/consequences.md#1-published-artifacts",
+        "changes": [
+          {
+            "what": "The change is released with `1.1.0`. The plan left `1.2.0` open, for the case that `1.1.0` was released first.",
+            "why": "`1.1.0` was not released yet when the unit landed.",
+            "when": "#68 landing",
+            "ref": "../68-kotlin-consumer-floor/consequences.md#1-published-artifacts"
+          },
+          {
+            "what": "The nonfunctional set of `acceptance-tests` runs the check too. The plan had only the integration set of `build-publishing` and the e2e set run more.",
+            "why": "The check between two modules is now tested under the configuration cache and isolated projects.",
+            "when": "#68 landing",
+            "system": "published-output-checks",
+            "ref": "../68-kotlin-consumer-floor/consequences.md#2-blast-radius-in-this-repository"
+          },
+          {
+            "what": "The runs do not show that the integration set of `build-publishing` takes longer, as the plan expected.",
+            "why": "Each time is a single run with the downloads in place; the time of a first run was not measured.",
+            "when": "#68 landing",
+            "system": "published-output-checks",
+            "ref": "../68-kotlin-consumer-floor/final-implementation.md#verification"
+          },
+          {
+            "what": "Two more known gaps are recorded, both of tests: a module without a standard library that fails for its own classes, and a dependency that asks for a standard library by a strict version alone.",
+            "why": "The first is tested in two halves, and no build script asks for a version in the second way.",
+            "when": "#68 landing",
+            "system": "published-output-checks",
+            "ref": "../68-kotlin-consumer-floor/consequences.md#8-known-gaps"
+          }
+        ]
+      },
+      {
+        "unit": "test-fixtures",
+        "basis": "plan",
+        "summary": "The change itself publishes nothing: it reaches a build with the framework's next feature release, `1.2.0`. A library or a Gradle plugin module can then say whether its publication leaves its test fixtures out or publishes them on purpose, held by a check. One that says nothing publishes the same files as before. A library that keeps out fixtures an earlier release of it had makes a breaking change of its own. KotlinBottools (KotlinBottools#17) and WebTools (WebTools#129, which needs #15 released as well) can each give up what they hold by hand.",
+        "release": {
+          "bump": "feat",
+          "version": "1.2.0",
+          "note": "not released yet; the markers line stays at `1.0.0`"
+        },
+        "source": "../69-test-fixtures/consequences.md §1 to §4, §7, §8",
+        "link": "../69-test-fixtures/consequences.md#1-published-artifacts"
       }
     ],
     "changes": [
@@ -4263,6 +4634,73 @@ window.dashboardLive&&window.dashboardLive("plan",
         "none": true,
         "why": "It publishes nothing and changes only this repository's CI and its tests; no library's build, consumer or rule the roadmap's impact names is touched.",
         "ref": "../1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/final-implementation.md#as-built"
+      },
+      {
+        "unit": "own-release-guard",
+        "when": "#57 landing",
+        "none": true,
+        "why": "It changes only this repository's own build; no library's build, consumer or rule the roadmap's impact names is touched.",
+        "ref": "../1-jvm-build-framework/3-repository-build/57-own-release-guard/final-implementation.md#as-built"
+      },
+      {
+        "unit": "release-process",
+        "entry": "adaptation.1",
+        "when": "SpartanLaboratories/.github#36 landing",
+        "what": "The release process recognises a module on the publishing plugin. The roadmap had it still to come, before #79 and the first library's move.",
+        "why": "The unit landed, so neither waits for it any more.",
+        "ref": "https://github.com/SpartanLaboratories/.github/blob/main/docs/plans/36-release-process/consequences.md#2-neighbouring-issues"
+      },
+      {
+        "unit": "umbrella-check-missing-folder",
+        "when": "#63 landing",
+        "none": true,
+        "why": "It corrects one published check; the libraries' moves, their consumers and the rules the roadmap's impact names stay as they were.",
+        "ref": "../1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/final-implementation.md#as-built"
+      },
+      {
+        "unit": "self-hosting",
+        "when": "#23 landing",
+        "none": true,
+        "why": "It publishes nothing and changes only how this repository builds two of its own modules; no library's build, consumer or rule the roadmap's impact names is touched.",
+        "ref": "../23-self-hosting/final-implementation.md#as-built"
+      },
+      {
+        "unit": "java-floor-versioned-classes",
+        "when": "#73 landing",
+        "none": true,
+        "why": "It corrects one published check; the libraries' moves, their consumers and the rules the roadmap's impact names stay as they were.",
+        "ref": "../1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/final-implementation.md#as-built"
+      },
+      {
+        "unit": "plugin-and-catalog-modules",
+        "when": "#78 landing",
+        "none": true,
+        "why": "No library's move waits for it, and a library that publishes today sees no change; the consumers and the rules the roadmap's impact names stay as they were.",
+        "ref": "../78-plugin-and-catalog-modules/consequences.md#3-adoption"
+      },
+      {
+        "unit": "move-kotlinbottools",
+        "entry": "downstream.0",
+        "when": "SpartanLaboratories/KotlinBottools#89 landing",
+        "what": "KotlinBottools builds on the framework, the first library to do so. The roadmap had every library still on conventions of its own.",
+        "why": "The unit landed, so its build has no move left to wait for. What it still keeps of its own is what the roadmap left with it.",
+        "ref": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/89-library-on-the-framework/consequences.md#3-adoption"
+      },
+      {
+        "unit": "move-kotlinbottools",
+        "entry": "adaptation.1",
+        "when": "SpartanLaboratories/KotlinBottools#89 landing",
+        "what": "The wording of the organization's page on Dokka for a build on the framework is still to be changed. The roadmap had it change with this move.",
+        "why": "The move changed its own repository alone and left the page as a follow-up in SpartanLaboratories/.github.",
+        "ref": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/89-library-on-the-framework/consequences.md#6-follow-ups"
+      },
+      {
+        "unit": "kotlin-consumer-floor",
+        "entry": "downstream.1",
+        "when": "#68 landing",
+        "what": "The setting by which a library keeps the Kotlin its consumers need is built. The roadmap had it still to come.",
+        "why": "The unit landed. The release that holds it, `1.1.0`, came out on 2026-12-29, so the moves no longer wait for it.",
+        "ref": "../68-kotlin-consumer-floor/consequences.md#3-adoption"
       }
     ],
     "source": "consequences.md",
@@ -4293,7 +4731,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     {
       "name": "A published test harness",
-      "note": "a unit if KotlinBottools and WebTools both keep tests that start nested builds after their first moves"
+      "note": "a unit if WebTools too keeps tests that start nested builds after its first move; KotlinBottools keeps 12 classes of them after its own"
     },
     {
       "name": "A platform (BOM) module in the publishing plugin",
@@ -4322,6 +4760,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     {
       "name": "A plugin of the framework for Gradle plugin modules, with an id of its own",
       "note": "a unit once a second repository publishes a Gradle plugin"
+    },
+    {
+      "name": "The organization's page on Dokka for a build on the framework",
+      "note": "its lines on a library's own convention plugin were to change with KotlinBottools' move; a change of SpartanLaboratories/.github, still to be made"
     }
   ],
   "documents": [
@@ -4401,8 +4843,17 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   },
   "issueBoards": {
+    "3": "../1-jvm-build-framework/3-repository-build/dashboard.html",
+    "9": "../1-jvm-build-framework/9-published-output-checks/dashboard.html",
     "23": "../23-self-hosting/dashboard.html",
-    "46": "../1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dashboard.html"
+    "37": "../1-jvm-build-framework/7-jvm-library-plugin/37-isolated-projects-root-library/dashboard.html",
+    "46": "../1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dashboard.html",
+    "57": "../1-jvm-build-framework/3-repository-build/57-own-release-guard/dashboard.html",
+    "63": "../1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder/dashboard.html",
+    "68": "../68-kotlin-consumer-floor/dashboard.html",
+    "69": "../69-test-fixtures/dashboard.html",
+    "73": "../1-jvm-build-framework/9-published-output-checks/73-java-floor-versioned-classes/dashboard.html",
+    "78": "../78-plugin-and-catalog-modules/dashboard.html"
   }
 }
 );
