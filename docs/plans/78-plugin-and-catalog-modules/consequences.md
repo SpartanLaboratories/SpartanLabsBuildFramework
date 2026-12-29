@@ -105,6 +105,8 @@ What each of the roadmap's later units takes from here is in
   it adds to a catalog's file may not show there (section 8).
 - **The release process** has a [known gap][gh36-gaps]: it has checked no plugin module and no catalog that this plugin
   publishes. The first are this repository's, once [#79][i79] has landed.
+  > **Met 2026-12-29 (#79 as built):** the publishing plugin publishes this repository's three plugin modules and its
+  > catalog, and the release process's file check accepts their files.
 
 ## 5. Neighbouring issues
 
