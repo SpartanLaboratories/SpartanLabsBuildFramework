@@ -29,8 +29,9 @@ import org.junit.jupiter.api.Test as JUnitTest
  * problem; and of the multiplatform library with its check module, whose first `check` of the check module stores an
  * entry with the shared-sources guard in place and whose second reuses it, neither reporting a problem.
  *
- * Each sample reaches the conventions through an included copy of `build-logic`, in a workspace of its own. All six
- * runs happen before the methods.
+ * Each sample reaches the conventions through an included copy of `build-logic`, in a workspace of its own, and the
+ * Kotlin module takes the framework's JVM library plugin from the release this build runs on. All six runs happen before
+ * the methods.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class ConfigurationCacheNonFunctionalTest {
@@ -50,7 +51,7 @@ class ConfigurationCacheNonFunctionalTest {
         // A short label: the Kotlin plugin's intermediate paths under the workspace are deep.
         workspace = ProjectWorkspace.create("cc").getOrThrow()
         BuildLogicSource.copyInto(workspace).getOrThrow()
-        workspace.write(ConventionSamples.kotlinModule()).getOrThrow()
+        workspace.write(ConventionSamples.kotlinModule(ConventionSamples.releaseVersion)).getOrThrow()
         val build = NestedBuild(workspace, injectPluginClasspath = false)
 
         first = build.build("integrationTest")

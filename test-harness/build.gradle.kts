@@ -2,7 +2,7 @@
 // 1.1 Spartan Laboratories
 import com.spartanlabs.buildlogic.RepositoryBuild
 import com.spartanlabs.buildlogic.TestSet
-import com.spartanlabs.buildlogic.selectedByTest
+import com.spartanlabs.buildlogic.declareTestSets
 //endregion
 
 //region 3. Utility / Catch-all
@@ -72,23 +72,19 @@ dependencies {
 //endregion
 
 //region test sets
-// The sets this module has. The framework's plugin registers a task for each of the organization's sets, lets one
-// without tests pass, and leaves `test` to run them all. Here a named set fails when it selects no test, and `test` is
-// narrowed to the named sets that start no nested build.
-val testSets = setOf(TestSet.GATING, TestSet.COMPONENT, TestSet.DETERMINISTIC, TestSet.INTEGRATION, TestSet.NONFUNCTIONAL)
-
-testSets.forEach { set -> tasks.named<Test>(set.taskName) { filter.isFailOnNoMatchingTests = true } }
-tasks.test { filter { selectedByTest(testSets).forEach(::includeTestsMatching) } }
+declareTestSets(TestSet.GATING, TestSet.COMPONENT, TestSet.DETERMINISTIC, TestSet.INTEGRATION, TestSet.NONFUNCTIONAL)
 //endregion
 
 //region the repository files the convention samples copy
 // The nested-build tests copy build-logic's sources and the two catalog files into their samples, so the repository
 // directory reaches them as a system property and the copied files are inputs of the tasks that read them. A directory is
-// declared as a fileTree (inputs.dir fails the task when the directory is missing).
+// declared as a fileTree (inputs.dir fails the task when the directory is missing). A sample that takes the framework
+// from a release is given the release this build runs on.
 val repositoryDir: String = isolated.rootProject.projectDirectory.asFile.absolutePath
 
 fun Test.readsRepositoryFiles() {
     systemProperty("buildframework.repository.dir", repositoryDir)
+    systemProperty("buildframework.release.version", spartan.plugins.build.jvm.library.get().version.toString())
     inputs.files(
         "../build-logic/settings.gradle.kts", "../build-logic/build.gradle.kts",
         "../gradle/libs.versions.toml", "../gradle/build.versions.toml",

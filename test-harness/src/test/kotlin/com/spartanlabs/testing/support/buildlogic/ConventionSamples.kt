@@ -8,20 +8,38 @@ import com.spartanlabs.testing.support.build.SampleProject
 /**
  * The five sample builds that put `build-logic`'s conventions under nested-build test, each the smallest module that has
  * the behaviour it shows. A sample is written beside a copy of `build-logic` ([BuildLogicSource]) and includes it, as
- * the repository's own settings do; it holds every file it needs and nothing of the JDK.
+ * the repository's own settings do; it holds every file it needs and nothing of the JDK. The Kotlin module takes the
+ * framework's JVM library plugin from a release, as this repository's modules do, and `build-logic` gives it only what no
+ * release does.
  */
 internal object ConventionSamples {
+
+    //region the release
+    /** The system property that names the release this build runs on; `integrationTest` and `nonfunctionalTest` set it. */
+    internal const val RELEASE_VERSION_PROPERTY: String = "buildframework.release.version"
+
+    /**
+     * The release of the framework this build runs on, for a sample that takes the framework from a release.
+     *
+     * @throws IllegalStateException if [RELEASE_VERSION_PROPERTY] is not set.
+     */
+    internal val releaseVersion: String
+        get() = checkNotNull(System.getProperty(RELEASE_VERSION_PROPERTY)) {
+            "System property $RELEASE_VERSION_PROPERTY is not set; run the test through integrationTest or nonfunctionalTest"
+        }
+    //endregion
 
     //region settings
     /**
      * The settings of a sample: the repository's root settings in small, with the copy of `build-logic` included, Maven
-     * Central alone for plugins and dependencies, a build that fails on a project repository, and the catalog
-     * `buildLibs`.
+     * Central alone for plugins and dependencies, a build that fails on a project repository, the catalog `buildLibs`
+     * and, for a sample that takes the framework from a release, that release's catalog as `spartan`.
      *
      * @param rootProjectName the root project's name, written into the text as it is given.
+     * @param releaseVersion the release whose catalog the settings import, `null` for none.
      * @return the settings text.
      */
-    fun settings(rootProjectName: String): String =
+    fun settings(rootProjectName: String, releaseVersion: String? = null): String =
         //language=kotlin
         """
         pluginManagement {
@@ -33,30 +51,36 @@ internal object ConventionSamples {
             repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
             repositories { mavenCentral() }
             versionCatalogs {
-                create("buildLibs") { from(files("gradle/build.versions.toml")) }
+                create("buildLibs") { from(files("gradle/build.versions.toml")) }${spartanImport(releaseVersion)}
             }
         }
 
         rootProject.name = "$rootProjectName"
         """.trimIndent() + "\n"
+
+    // The line that imports the release's catalog, at the indentation of the settings text above; empty without a release.
+    private fun spartanImport(releaseVersion: String?): String =
+        releaseVersion
+            ?.let { "\n" + " ".repeat(16) + "create(\"spartan\") { from(\"io.github.spartanlaboratories:build-catalog:$it\") }" }
+            .orEmpty()
     //endregion
 
     //region samples
     /**
-     * Sample one, an unpublished Kotlin module named `kotlin-module`: it applies `buildframework.kotlin-jvm`,
-     * `buildframework.test-sets` and `buildframework.nested-build-tests` and declares the integration and nonfunctional
-     * sets. It holds one main class, `sample.Greeter`, a test class in each declared set's package and one in the
-     * package of the component set, which it does not declare, and it reports what `runtimeClasspath` and
-     * `testRuntimeClasspath` resolve to.
+     * Sample one, an unpublished Kotlin module named `kotlin-module`: it applies the JVM library plugin of the
+     * framework's release [releaseVersion] and then `buildframework.nested-build-tests`, and names the integration,
+     * nonfunctional and end-to-end sets with `declareTestSets`. It holds one documented main class, `sample.Greeter`, a
+     * test class in the packages of the integration and nonfunctional sets, none in that of the end-to-end set, so its
+     * task has no test to select, and one in the package of the component set, which it does not name.
      *
+     * @param releaseVersion the release of the framework the sample takes the plugin from.
      * @return the sample.
      */
-    fun kotlinModule(): SampleProject =
+    fun kotlinModule(releaseVersion: String): SampleProject =
         SampleProject.EMPTY
-            .withFile(SampleProject.SETTINGS_FILE, settings("kotlin-module"))
+            .withFile(SampleProject.SETTINGS_FILE, settings("kotlin-module", releaseVersion))
             .withFile(SampleProject.GRADLE_PROPERTIES_FILE, GRADLE_PROPERTIES)
             .withFile(SampleProject.BUILD_SCRIPT_FILE, KOTLIN_MODULE_SCRIPT)
-            .withResolutionReport(listOf("runtimeClasspath", "testRuntimeClasspath"))
             .withFile("src/main/kotlin/sample/Greeter.kt", GREETER)
             .withFile(
                 "src/test/kotlin/com/spartanlabs/testing/integration/sample/GreeterIntegrationTest.kt",
@@ -186,21 +210,28 @@ internal object ConventionSamples {
     //language=kotlin
     private val KOTLIN_MODULE_SCRIPT: String = """
         import com.spartanlabs.buildlogic.TestSet
+        import com.spartanlabs.buildlogic.declareTestSets
 
         plugins {
-            id("buildframework.kotlin-jvm")
-            id("buildframework.test-sets")
+            alias(spartan.plugins.build.jvm.library)
             id("buildframework.nested-build-tests")
         }
 
-        testSets { declare(TestSet.INTEGRATION, TestSet.NONFUNCTIONAL) }
+        dependencies { implementation(kotlin("stdlib")) }
+
+        declareTestSets(TestSet.INTEGRATION, TestSet.NONFUNCTIONAL, TestSet.E2E)
         """.trimIndent() + "\n"
 
+    // The release's plugin turns explicit API mode on.
     //language=kotlin
     private val GREETER: String = """
         package sample
 
-        class Greeter { fun greet(name: String): String = "Hello, " + name }
+        /** Greets by name. */
+        public class Greeter {
+            /** Returns a greeting for [name]. */
+            public fun greet(name: String): String = "Hello, " + name
+        }
         """.trimIndent() + "\n"
 
     // A test class of a set whose task starts nested builds: the method `greets`, and the method

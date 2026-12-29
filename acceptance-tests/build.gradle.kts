@@ -2,7 +2,7 @@
 // 1.1 Spartan Laboratories
 import com.spartanlabs.buildlogic.RepositoryBuild
 import com.spartanlabs.buildlogic.TestSet
-import com.spartanlabs.buildlogic.selectedByTest
+import com.spartanlabs.buildlogic.declareTestSets
 //endregion
 
 //region 3. Utility / Catch-all
@@ -39,13 +39,7 @@ tasks.withType<Detekt>().configureEach { enabled = false }
 //endregion
 
 //region tests
-// The sets this module has. The framework's plugin registers a task for each of the organization's sets, lets one
-// without tests pass, and leaves `test` to run them all. Here a named set fails when it selects no test, and `test` is
-// narrowed to the named sets that start no nested build.
-val testSets = setOf(TestSet.GATING, TestSet.E2E, TestSet.NONFUNCTIONAL)
-
-testSets.forEach { set -> tasks.named<Test>(set.taskName) { filter.isFailOnNoMatchingTests = true } }
-tasks.test { filter { selectedByTest(testSets).forEach(::includeTestsMatching) } }
+declareTestSets(TestSet.GATING, TestSet.E2E, TestSet.NONFUNCTIONAL)
 
 dependencies {
     // gradle.properties turns the Kotlin plugin's own standard-library dependency off, so the module declares it.

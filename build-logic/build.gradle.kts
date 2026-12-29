@@ -202,8 +202,8 @@ registerBuildLogicTestSetTask(
 ).configure { readsRepositoryFiles() }
 registerBuildLogicTestSetTask(
     "component",
-    "Component - each convention applied by id to an in-memory project, the task that generates a plugin module's " +
-        "versions, and the test JVM's environment.",
+    "Component - each convention applied by id to an in-memory project, the function that names a module's test " +
+        "sets, the task that generates a plugin module's versions, and the test JVM's environment.",
 )
 registerBuildLogicTestSetTask(
     "integration",

@@ -14,9 +14,10 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Deterministic tests - the convention samples' files: each sample holds exactly its files, the settings name the root
- * project given, the classes of sample one's two declared sets check the TestKit properties and its component class
- * does not, and no sample's `gradle.properties` names a JDK.
+ * Deterministic tests - the convention samples' files: each sample holds exactly its files; the settings name the root
+ * project given, and import a release's catalog only when given its version, as the Kotlin sample's do; the classes of
+ * that sample's integration and nonfunctional sets check the TestKit properties and its component class does not; and no
+ * sample's `gradle.properties` names a JDK.
  */
 class ConventionSamplesDeterministicTest {
 
@@ -27,13 +28,12 @@ class ConventionSamplesDeterministicTest {
                 "settings.gradle.kts",
                 "gradle.properties",
                 "build.gradle.kts",
-                "resolution-report.gradle.kts",
                 "src/main/kotlin/sample/Greeter.kt",
                 "$TEST_SOURCES/integration/sample/GreeterIntegrationTest.kt",
                 "$TEST_SOURCES/nonfunctional/sample/GreeterNonFunctionalTest.kt",
                 "$TEST_SOURCES/component/sample/GreeterComponentTest.kt",
             ),
-            ConventionSamples.kotlinModule().files.keys,
+            ConventionSamples.kotlinModule(RELEASE).files.keys,
         )
     }
 
@@ -115,8 +115,20 @@ class ConventionSamplesDeterministicTest {
     }
 
     @JUnitTest
-    fun `the classes of the two declared sets check the TestKit properties and the component class does not`() {
-        val files = ConventionSamples.kotlinModule().files
+    fun `the settings import the release's catalog only when given its version`() {
+        val import = "        create(\"spartan\") { from(\"io.github.spartanlaboratories:build-catalog:$RELEASE\") }"
+
+        assertFalse("spartan" in ConventionSamples.settings("x"))
+        assertTrue(import in ConventionSamples.settings("x", RELEASE).lines(), ConventionSamples.settings("x", RELEASE))
+        assertEquals(
+            ConventionSamples.settings("kotlin-module", RELEASE),
+            ConventionSamples.kotlinModule(RELEASE).files.getValue("settings.gradle.kts"),
+        )
+    }
+
+    @JUnitTest
+    fun `the classes of the two nested-build sets check the TestKit properties and the component class does not`() {
+        val files = ConventionSamples.kotlinModule(RELEASE).files
 
         listOf("integration/sample/GreeterIntegrationTest.kt", "nonfunctional/sample/GreeterNonFunctionalTest.kt").forEach { path ->
             val text = files.getValue("$TEST_SOURCES/$path")
@@ -130,7 +142,7 @@ class ConventionSamplesDeterministicTest {
     @JUnitTest
     fun `no sample's Gradle properties name a JDK`() {
         val samples = listOf(
-            ConventionSamples.kotlinModule(),
+            ConventionSamples.kotlinModule(RELEASE),
             ConventionSamples.pluginModule(),
             ConventionSamples.multiplatformLibrary(),
             ConventionSamples.publishingModules(),
@@ -144,5 +156,8 @@ class ConventionSamplesDeterministicTest {
 
     private companion object {
         const val TEST_SOURCES = "src/test/kotlin/com/spartanlabs/testing"
+
+        // No build resolves it: the test reads the samples' text alone.
+        const val RELEASE = "0.0.0"
     }
 }
