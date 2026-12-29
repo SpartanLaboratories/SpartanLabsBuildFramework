@@ -259,6 +259,9 @@ internal interface InjectedBuildFeatures {
  * any other fails beside another module's release and, with isolated projects, wherever the build has other projects,
  * whose tasks the module cannot see. Safe for the configuration cache and for isolated projects.
  *
+ * Security-sensitive: this decides whether an upload that a release could make permanent goes ahead. Where that cannot be
+ * ruled out, the build fails.
+ *
  * Requires the Maven publish plugin's base, with Maven Central configured.
  *
  * @throws InvalidUserDataException once the task graph is ready, if an upload of this module could be released without

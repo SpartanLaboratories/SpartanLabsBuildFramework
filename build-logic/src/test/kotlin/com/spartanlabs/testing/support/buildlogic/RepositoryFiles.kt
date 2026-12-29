@@ -20,8 +20,8 @@ internal val repositoryRoot: File
     )
 
 /**
- * The text of the repository file at [path], read as UTF-8, its line endings unchanged: a Windows checkout's CRLF
- * reaches the caller.
+ * The text of the repository file at [path], read as UTF-8 on the calling thread, its line endings unchanged: a Windows
+ * checkout's CRLF reaches the caller.
  *
  * @param path the file's path relative to the repository root, with forward slashes.
  * @return the file's text.
@@ -33,7 +33,7 @@ internal fun readRepositoryFile(path: String): String = repositoryRoot.resolve(p
 
 /**
  * The lines of a build script's `plugins` block, up to its closing brace, trimmed, without the blank ones and the
- * comments.
+ * comments. The script is read on the calling thread.
  *
  * @param path the script's path relative to the repository root, with forward slashes.
  * @return the block's lines in order, none when the script has no such block.

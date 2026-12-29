@@ -80,6 +80,7 @@ class ConventionIdsGatingTest {
 
         assertEquals(listOf("component", "deterministic", "gating", "integration", "nonfunctional"), sets)
         sets.forEach { set ->
+            // The call that registers the set's task: the script may break the line before the set's name.
             //language=RegExp
             assertTrue(Regex("""registerBuildLogicTestSetTask\(\s*"$set",""").containsMatchIn(script), "no task for $set")
             // The integration and nonfunctional sets are off `check`, as in every module: `test` does not run them.

@@ -52,6 +52,7 @@ internal object RepositoryBuildFiles {
         repositoryDirectory: String? = System.getProperty(REPOSITORY_PROPERTY),
     ): Result<Unit> =
         BuildLogicSource.copyInto(workspace, repositoryDirectory)
+            // Never null here, since the copy above fails on null: the check only narrows the type.
             .mapCatching { copy(Path.of(checkNotNull(repositoryDirectory)), workspace.dir) }
             .onSuccess { count -> log.info { "copied $count files of the repository's build into ${workspace.dir}" } }
             .onFailure { log.warn(it) { "could not copy the repository's build files into ${workspace.dir}" } }

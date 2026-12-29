@@ -79,6 +79,7 @@ class PluginModuleConventionsIntegrationTest {
         val build = NestedBuild(workspace, injectPluginClasspath = false)
 
         first = build.build("publishAllPublicationsToTestRepository")
+        // Planted so that the second publication can be seen to delete the repository first.
         Files.createDirectories(strayFile().parent)
         Files.writeString(strayFile(), "left by an earlier publication")
         second = build.build("publishAllPublicationsToTestRepository")
