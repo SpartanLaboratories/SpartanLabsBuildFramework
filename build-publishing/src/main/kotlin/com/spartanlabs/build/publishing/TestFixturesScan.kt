@@ -15,7 +15,8 @@ import java.io.File
  * @property name the variant's name.
  * @property capabilities the capabilities of test fixtures it carries, each as `group:name`; empty when its name alone
  *   tells what it is.
- * @property isLibrary whether it is one a consumer's tests can use; the variant of the fixtures' sources is not.
+ * @property isLibrary whether it is one a consumer's tests can use: whether its category is another than
+ *   `documentation`, which the variant of the fixtures' sources has.
  */
 internal data class FixturesVariant(val name: String, val capabilities: List<String>, val isLibrary: Boolean)
 
@@ -46,7 +47,11 @@ internal object TestFixturesScan {
     //endregion
 
     /**
-     * Finds the variants of test fixtures in a module metadata file.
+     * Finds the variants of test fixtures in a module metadata file, the JSON document in Gradle's module metadata
+     * format that Gradle publishes with a module. It reads the group and the module of the `component`, which is the
+     * published module, and of each of the `variants` its name, its `capabilities` and the attribute
+     * `org.gradle.category`. A variant of test fixtures of the category `documentation` holds the fixtures' sources and
+     * is no library. In a file without `component` no capability is left out as the module's own.
      *
      * @param file the module metadata file Gradle writes for the publication.
      * @return the scan; or a failure when [file] cannot be read, is not a JSON object or has no `variants` list.

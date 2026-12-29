@@ -71,6 +71,8 @@ internal fun Project.configureTestFixtures(publication: Provider<TestFixturesPub
 internal fun Project.keepOutTestFixtures(kind: ModuleKind, publication: Property<TestFixturesPublication>) {
     if (!kind.publishesJar) return
     pluginManager.withPlugin(TEST_FIXTURES_PLUGIN) {
+        // Gradle refuses the action once something has read the publication's artifacts. That matters only to a module
+        // that keeps its fixtures out, and the value may still change until every action has run.
         try {
             skipTestFixtures(publication)
         } catch (refusal: GradleException) {
@@ -107,6 +109,7 @@ internal fun Project.publishTestFixtures(kind: ModuleKind, publication: Provider
         extensions.getByType(DokkaExtension::class.java).dokkaSourceSets
             .matching { sourceSet -> sourceSet.name == TEST_FIXTURES }
             .configureEach { sourceSet -> sourceSet.suppress.convention(false) }
+        // The Maven publish plugin silences these warnings in a library alone, so they are silenced here.
         if (kind == ModuleKind.GRADLE_PLUGIN) {
             val main = mavenPublications.getByName(PLUGIN_PUBLICATION)
             LIBRARY_VARIANTS.forEach(main::suppressPomMetadataWarningsFor)

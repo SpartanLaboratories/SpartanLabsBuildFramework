@@ -32,6 +32,7 @@ internal fun Project.followExplicitApiMode(published: Provider<Boolean>) {
     // Set, and no convention: the Kotlin plugin has set a value itself, off for every compilation but the main one. It
     // is off here too where a later value of the setting takes the fixtures back.
     val mode = published.zip(own) { on, mode -> if (on) mode else ExplicitApiMode.Disabled }
+    // The compile tasks made before the setting publishes the fixtures, which get the mode later, once it does.
     val early = mutableListOf<KotlinCompile>()
     tasks.named(COMPILE_TEST_FIXTURES, KotlinCompile::class.java) { task ->
         if (published.get()) task.explicitApiMode.set(mode) else early += task

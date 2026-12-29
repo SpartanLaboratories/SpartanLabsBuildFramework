@@ -816,6 +816,8 @@ internal fun Project.configureTestFixtures(publication: Provider<TestFixturesPub
 internal fun Project.keepOutTestFixtures(kind: ModuleKind, publication: Property<TestFixturesPublication>) {
     if (!kind.publishesJar) return
     pluginManager.withPlugin(TEST_FIXTURES_PLUGIN) {
+        // Gradle refuses the action once something has read the publication's artifacts. That matters only to a module
+        // that keeps its fixtures out, and the value may still change until every action has run.
         try {
             skipTestFixtures(publication)
         } catch (refusal: GradleException) {
@@ -852,6 +854,7 @@ internal fun Project.publishTestFixtures(kind: ModuleKind, publication: Provider
         extensions.getByType(DokkaExtension::class.java).dokkaSourceSets
             .matching { sourceSet -> sourceSet.name == TEST_FIXTURES }
             .configureEach { sourceSet -> sourceSet.suppress.convention(false) }
+        // The Maven publish plugin silences these warnings in a library alone, so they are silenced here.
         if (kind == ModuleKind.GRADLE_PLUGIN) {
             val main = mavenPublications.getByName(PLUGIN_PUBLICATION)
             LIBRARY_VARIANTS.forEach(main::suppressPomMetadataWarningsFor)
@@ -905,6 +908,7 @@ internal fun Project.followExplicitApiMode(published: Provider<Boolean>) {
     // Set, and no convention: the Kotlin plugin has set a value itself, off for every compilation but the main one. It
     // is off here too where a later value of the setting takes the fixtures back.
     val mode = published.zip(own) { on, mode -> if (on) mode else ExplicitApiMode.Disabled }
+    // The compile tasks made before the setting publishes the fixtures, which get the mode later, once it does.
     val early = mutableListOf<KotlinCompile>()
     tasks.named(COMPILE_TEST_FIXTURES, KotlinCompile::class.java) { task ->
         if (published.get()) task.explicitApiMode.set(mode) else early += task
@@ -934,7 +938,8 @@ Tells which variants of a module metadata file are test fixtures.
  * @property name the variant's name.
  * @property capabilities the capabilities of test fixtures it carries, each as `group:name`; empty when its name alone
  *   tells what it is.
- * @property isLibrary whether it is one a consumer's tests can use; the variant of the fixtures' sources is not.
+ * @property isLibrary whether it is one a consumer's tests can use: whether its category is another than
+ *   `documentation`, which the variant of the fixtures' sources has.
  */
 internal data class FixturesVariant(val name: String, val capabilities: List<String>, val isLibrary: Boolean)
 
@@ -965,7 +970,11 @@ internal object TestFixturesScan {
     //endregion
 
     /**
-     * Finds the variants of test fixtures in a module metadata file.
+     * Finds the variants of test fixtures in a module metadata file, the JSON document in Gradle's module metadata
+     * format that Gradle publishes with a module. It reads the group and the module of the `component`, which is the
+     * published module, and of each of the `variants` its name, its `capabilities` and the attribute
+     * `org.gradle.category`. A variant of test fixtures of the category `documentation` holds the fixtures' sources and
+     * is no library. In a file without `component` no capability is left out as the module's own.
      *
      * @param file the module metadata file Gradle writes for the publication.
      * @return the scan; or a failure when [file] cannot be read, is not a JSON object or has no `variants` list.

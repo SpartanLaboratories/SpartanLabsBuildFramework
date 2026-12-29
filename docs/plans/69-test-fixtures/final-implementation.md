@@ -69,16 +69,13 @@ in place. A time is that of the whole command.
 
 | Command | Result | Time |
 |---|---|---|
-| `./gradlew :build-publishing:check` | passed, 489 tests in `test`, with detekt and `apiCheck` | 1 min 24 s |
+| `./gradlew :build-publishing:check` | passed, 489 tests in `test`, with detekt and `apiCheck` | 1 min 44 s |
+| `./gradlew assemble` | passed, 7 tasks run and 38 up to date | 9 s |
+| `./gradlew dokkaGeneratePublicationHtml --rerun-tasks` | passed, all 23 tasks run, without a warning; `build/dokka/html` has pages for `TestFixturesSettings` and `TestFixturesPublication` | 1 min 12 s |
 | `./gradlew :build-base:test --rerun :build-base:integrationTest --rerun :build-publishing:test --rerun :build-publishing:integrationTest --rerun :acceptance-tests:test --rerun :acceptance-tests:e2eTest --rerun :acceptance-tests:nonfunctionalTest --rerun --continue` | passed, 836 tests: 87, 21, 489, 124, 11, 99 and 5 | 11 min 35 s |
 | `./gradlew :build-logic:test --tests '*ReleaseDocumentsGatingTest' --rerun` | passed, 3 tests | 4 s |
 
-These ran on 2026-12-28, at version `1.1.0`, and not again since:
-
-| Command | Result | Time |
-|---|---|---|
-| `./gradlew assemble` | passed | 3 s, 33 of 45 tasks up to date |
-| `./gradlew dokkaGeneratePublicationHtml` | passed; `build/dokka/html` has pages for `TestFixturesSettings` and `TestFixturesPublication` | 38 s |
+The last two rows ran before the last changes to the code, which reworded KDoc and line comments alone.
 
 - **No test failed or was skipped** in these runs.
 - **What the sets had before this work:** 101 tests in `:build-publishing:integrationTest`, and 94 and 4 in the two
