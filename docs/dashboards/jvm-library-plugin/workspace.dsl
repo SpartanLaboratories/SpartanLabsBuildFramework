@@ -1,5 +1,5 @@
 // jvm-library-plugin — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-68-kotlin-consumer-floor 5270ce3 (2026-12-28). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-69-test-fixtures 9deefea (2026-12-29). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -25,8 +25,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
             pub = container "Publishing plugin" "Publishes a library this plugin has made; applied beside it, in either order." "Gradle plugin"
             rb = container "Repository build" "Builds, tests and publishes this module." "Included build"
             cat = container "Version catalog" "Names the plugin under the alias build-jvm-library." "Gradle version catalog"
-            th = container "Test harness" "Runs this module's nested-build tests; the plugin's latest release builds it." "Kotlin/JVM test module"
-            at = container "Acceptance tests" "Test this module from its published files; the plugin's latest release builds them." "Kotlin/JVM test module"
+            th = container "Test harness" "Runs this module's nested-build tests; a release of the plugin builds it." "Kotlin/JVM test module"
+            at = container "Acceptance tests" "Test this module from its published files; a release of the plugin builds them." "Kotlin/JVM test module"
         }
         user -> repo.jvm.id "Applies"
         repo.cat -> repo.jvm.id "Names, at the framework's version"
@@ -46,8 +46,8 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.jvm.api -> repo.jvm.values "Checks the marker's name with"
         repo.jvm.tests -> repo.base "Calls the target seam of"
         repo.jvm -> repo.th "Tests use"
-        repo.th -> repo.jvm.id "Applies the latest release of"
-        repo.at -> repo.jvm.id "Tests, from its published files, and applies the latest release of"
+        repo.th -> repo.jvm.id "Applies a release of"
+        repo.at -> repo.jvm.id "Tests, from its published files, and applies a release of"
     }
 
     views {

@@ -789,7 +789,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       {"id": "platform", "label": "platform", "value": "**Gradle plugin · Java 17**"},
       {"id": "plugin-id", "label": "plugin id", "value": "**io.github.spartanlaboratories.build.base**"},
       {"id": "module", "label": "module", "value": "**build-base**"},
-      {"id": "release", "label": "release", "value": "**1.0.1 · 2026-12-27**"},
+      {"id": "release", "label": "release", "value": "**1.1.0 · 2026-12-29**"},
       {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
@@ -797,7 +797,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     ]
   },
   "figures": [
-    {"id": "source", "label": "Source", "value": "13 files", "note": "654 lines · one package"},
+    {"id": "source", "label": "Source", "value": "13 files", "note": "659 lines · one package"},
     {"id": "types", "label": "Types", "value": "6 public", "note": "4 internal"},
     {"id": "threads", "label": "Threads", "value": "none of its own", "note": "Gradle's configuration thread and task workers"},
     {"id": "settings", "label": "Settings", "value": "9", "note": "6 with a default, 3 optional"},
@@ -840,7 +840,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "t": "SpartanBuildExtension",
             "s": "spartanBuild { … } · the library in nine settings",
             "d": {
-              "role": "The settings that describe a library to every plugin of the framework: javaFloor, javaToolchain, kotlinFloor, the Kotlin release a library promises to those who compile against it, kotlinLanguageVersion, kotlinApiVersion and experimentalMarker, and the two blocks below. The other plugins read it, and the publishing plugin adds four blocks of its own to it.",
+              "role": "The settings that describe a library to every plugin of the framework: javaFloor, javaToolchain, kotlinFloor, the Kotlin release a library promises to those who compile against it, kotlinLanguageVersion, kotlinApiVersion and experimentalMarker, and the two blocks below. The other plugins read it, and the publishing plugin adds five blocks of its own to it.",
               "vis": "public · abstract class, created by Gradle",
               "files": ["SpartanBuildExtension.kt"],
               "threads": ["configuration", "task-worker"]
@@ -1026,7 +1026,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "t": "ExperimentalSpartanBuildApi",
             "s": ["opt-in marker: a use without @OptIn does not compile"],
             "d": {
-              "role": "Marks what a plugin built on this one calls and no library's script needs. The annotation stays when nothing carries it any more, so an opt-in keeps compiling.",
+              "role": "Marks the experimental part of the framework's API. Most of it is what a plugin built on this one calls; a library's script meets it in one value, the publishing plugin's TestFixturesPublication.PUBLISHED. The compiler's message says how to opt in. The annotation stays when nothing carries it any more, so an opt-in keeps compiling.",
               "vis": "public · annotation",
               "files": ["ExperimentalSpartanBuildApi.kt"]
             }
@@ -1495,7 +1495,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "id": "list",
           "kind": "list",
           "items": [
-            {"id": "version-1-0-0-framework", "text": "Version `1.1.0`, the framework's line. The last release is `1.0.1`, of 2026-12-27."},
+            {"id": "version-1-0-0-framework", "text": "Version `1.2.0`, the framework's line. The last release is `1.1.0`, of 2026-12-29."},
             {"id": "checked-on-check-api-build", "text": "Checked on `check`: `api/build-base.api`, which leaves out what carries the opt-in marker."},
             {"id": "runs-on-gradle-9-with", "text": "Runs on Gradle 9 with Java 17 or newer; compiled at Kotlin 2.4."},
             {
@@ -1550,7 +1550,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             },
             {
               "id": "consumed-by-libraries-this-organization",
-              "text": "Consumed by libraries of this organization, and by this repository's own build, whose two test modules get the latest release through the JVM library plugin; both resolve it from Maven Central."
+              "text": "Consumed by libraries of this organization, and by this repository's own build, whose two test modules get the release `1.0.0` through the JVM library plugin; both resolve it from Maven Central."
             }
           ]
         }
@@ -1561,7 +1561,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-28",
+      "sub": "2 items · 2026-12-29",
       "body": [
         {
           "id": "roadmap",
@@ -1639,7 +1639,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
               "title": "[Roadmap after 1.0.0](board:65) {small|tracking issue}",
               "chain": {
-                "landed": 8,
+                "landed": 9,
                 "total": 38,
                 "units": [
                   {"name": "CI's dependency resolution", "state": "done"},
@@ -1652,8 +1652,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "Plugin modules and catalogs in the publishing plugin", "state": "done"},
                   {"name": "The framework's modules on a release", "state": "todo"},
                   {"name": "KotlinBottools onto the framework", "state": "done"},
-                  {"name": "The Kotlin a library promises its consumers", "state": "current"},
-                  {"name": "Test fixtures of a published module", "state": "todo"},
+                  {"name": "The Kotlin a library promises its consumers", "state": "done"},
+                  {"name": "Test fixtures of a published module", "state": "current"},
                   {"name": "WebTools: the JVM modules", "state": "todo"},
                   {"name": "MyGameTools onto the framework", "state": "todo"},
                   {"name": "The Gradle the framework is tested on", "state": "todo"},
@@ -1726,6 +1726,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                       "title": "The Kotlin a library promises its consumers",
                       "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-69",
+                      "issue": 69,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "Test fixtures of a published module",
+                      "board": true,
                       "badges": [{"id": "open", "text": "open"}]
                     },
                     {
@@ -1773,7 +1781,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                 {
                   "id": "28-more-its-issues-touch",
                   "kind": "text",
-                  "text": "28 more of its issues touch other systems, or are other repositories'.",
+                  "text": "27 more of its issues touch other systems, or are other repositories'.",
                   "role": "more"
                 }
               ]
@@ -1785,7 +1793,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-28",
+      "sub": "1 open · 2026-12-29",
       "body": [
         {
           "id": "issues",
@@ -1853,6 +1861,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "text": "[#68](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/68) [The Kotlin a library promises its consumers](board:68) — the issue board that added the setting `kotlinFloor`, the language version's default from it and `kotlinFloorRelease`; [as built](file:docs/plans/68-kotlin-consumer-floor/final-implementation.md), [its consequences and known gaps](file:docs/plans/68-kotlin-consumer-floor/consequences.md)"
             },
             {
+              "id": "69-test-fixtures-published-module",
+              "text": "[#69](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/69) [Test fixtures of a published module](board:69) — the issue board that gave the opt-in marker its one use in a library's script, with a message that says how to opt in, and took the framework's line to `1.2.0`; [as built](file:docs/plans/69-test-fixtures/final-implementation.md), [its consequences and known gaps](file:docs/plans/69-test-fixtures/consequences.md)"
+            },
+            {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
@@ -1876,6 +1888,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "63": "at:docs/plans/1-jvm-build-framework/9-published-output-checks/63-umbrella-missing-module-folder",
       "65": "at:docs/plans/65-roadmap-after-1-0-0",
       "68": "at:docs/plans/68-kotlin-consumer-floor",
+      "69": "at:docs/plans/69-test-fixtures",
       "78": "at:docs/plans/78-plugin-and-catalog-modules"
     }
   }
@@ -1887,14 +1900,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <script type="application/json" id="state">
 {
   "slug": "base-plugin",
-  "version": "1.1.0",
-  "asIs": {"ref": "feat/issue-68-kotlin-consumer-floor", "sha": "5270ce3", "date": "2026-12-28T04:39:05Z"},
-  "lastAmended": {"issue": 68, "title": "The Kotlin a library promises its consumers", "sha": "5270ce3"},
-  "written": {"sha": "5270ce3"},
-  "surface": {"computed": {"sha": "5270ce3", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/", "modules": [{"module": "build-base", "explicitApi": true, "version": null, "dump": {"path": "build-base/api/build-base.api", "lines": 28, "classes": 5, "members": 13}}], "types": [{"name": "ExperimentalSpartanBuildApi", "kind": "annotation", "mods": "annotation", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/ExperimentalSpartanBuildApi.kt", "line": 24, "ref": "build-base/com.spartanlabs.build/-experimental-spartan-build-api/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "kotlinFloorRelease", "kind": "fun", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/KotlinFloor.kt", "line": 22, "ref": "build-base/com.spartanlabs.build/kotlin-floor-release.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 21, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "SpartanBuildDsl", "kind": "annotation", "mods": "annotation", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildDsl.kt", "line": 21, "ref": "build-base/com.spartanlabs.build/-spartan-build-dsl/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "SpartanBuildExtension", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildExtension.kt", "line": 37, "ref": "build-base/com.spartanlabs.build/-spartan-build-extension/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 10, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "javaFloor", "how": "abstract", "kind": "val", "protected": false, "line": 46}, {"name": "javaToolchain", "how": "abstract", "kind": "val", "protected": false, "line": 54}, {"name": "kotlinFloor", "how": "abstract", "kind": "val", "protected": false, "line": 68}, {"name": "kotlinLanguageVersion", "how": "abstract", "kind": "val", "protected": false, "line": 77}, {"name": "kotlinApiVersion", "how": "abstract", "kind": "val", "protected": false, "line": 86}, {"name": "experimentalMarker", "how": "abstract", "kind": "val", "protected": false, "line": 97}, {"name": "testSets", "how": "abstract", "kind": "val", "protected": false, "line": 101}, {"name": "staticAnalysis", "how": "abstract", "kind": "val", "protected": false, "line": 114}]}, {"name": "SpartanBuildFramework", "kind": "object", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildFramework.kt", "line": 5, "ref": "build-base/com.spartanlabs.build/-spartan-build-framework/index.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 4, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "StaticAnalysisSettings", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/StaticAnalysisSettings.kt", "line": 15, "ref": "build-base/com.spartanlabs.build/-static-analysis-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [], "returnedBy": [{"member": "SpartanBuildExtension.getStaticAnalysis", "system": "base-plugin"}], "hooks": [{"name": "configFile", "how": "abstract", "kind": "val", "protected": false, "line": 22}]}, {"name": "registerTestSetTasks", "kind": "fun", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 33, "ref": "build-base/com.spartanlabs.build/register-test-set-tasks.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 32, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "addTestDependencies", "kind": "fun", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 67, "ref": "build-base/com.spartanlabs.build/add-test-dependencies.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 66, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "TestSetsSettings", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TestSetsSettings.kt", "line": 16, "ref": "build-base/com.spartanlabs.build/-test-sets-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "SpartanBuildExtension.getTestSets", "system": "base-plugin"}], "hooks": [{"name": "packageRoot", "how": "abstract", "kind": "val", "protected": false, "line": 23}, {"name": "packageSuffix", "how": "abstract", "kind": "val", "protected": false, "line": 31}]}], "functions": [{"name": "kotlinFloorRelease", "kind": "fun", "system": "base-plugin", "file": "build-base/src/main/kotlin/com/spartanlabs/build/KotlinFloor.kt", "line": 22, "inDump": false}, {"name": "registerTestSetTasks", "kind": "fun", "system": "base-plugin", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 33, "inDump": false}, {"name": "addTestDependencies", "kind": "fun", "system": "base-plugin", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 67, "inDump": false}], "taken": []},
-  "consumers": {"computed": {"sha": "5270ce3", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-28T06:11:21Z", "inside": [{"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Depends on (api) and applies"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Depends on (api) and applies"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Tests, from its published files"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Applies"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Reads the compiler settings of"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Calls, with the test source set"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Compares its version with"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Applies"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Adds four blocks to"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Compares its version with"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Reads the floor with"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Reads the floor its checks hold a module to with"}], "artifact": {"module": "build-base", "coordinates": "io.github.spartanlaboratories:build-base", "version": "1.1.0", "unreleased": false, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "8116494", "found": []}, {"repo": "KotlinBottools", "sha": "265db47", "found": []}, {"repo": "SpartanGraphics", "sha": "e8b11c3", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "45bca42", "found": []}, {"repo": "MagicBot", "sha": "9cdcc59", "found": []}, {"repo": "OrganizationPage", "sha": "c0cc5dc", "found": []}, {"repo": ".dashboards", "sha": "8e89d93", "found": []}, {"repo": "MyGameTools", "sha": "85cdfcb", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}, {"repo": "MyGameClient", "sha": "02974ac", "found": []}, {"repo": "RivenFell", "sha": "b414068", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Sets the values of"}], "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}},
-  "figures": {"computed": {"sha": "5270ce3", "from": "git"}, "source": {"files": 13, "lines": 654}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 28, "classes": 5, "members": 13}, "tests": {"classes": 19, "tests": 69}},
-  "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}}, {"sha": "a264202", "date": "2026-12-26T04:17:06Z", "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}}, {"sha": "99fd868", "date": "2026-12-26T18:53:55Z", "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}}, {"sha": "c73a36b", "date": "2026-12-27T20:32:55Z", "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}}, {"sha": "5270ce3", "date": "2026-12-28T04:39:05Z", "source": {"files": 13, "lines": 654}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 28, "classes": 5, "members": 13}, "tests": {"classes": 19, "tests": 69}}]
+  "version": "1.2.0",
+  "asIs": {"ref": "feat/issue-69-test-fixtures", "sha": "9deefea", "date": "2026-12-29T01:46:25Z"},
+  "lastAmended": {"issue": 69, "title": "Test fixtures of a published module", "sha": "9deefea"},
+  "written": {"sha": "9deefea"},
+  "surface": {"computed": {"sha": "9deefea", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/SpartanLabsBuildFramework/api/", "modules": [{"module": "build-base", "explicitApi": true, "version": null, "dump": {"path": "build-base/api/build-base.api", "lines": 28, "classes": 5, "members": 13}}], "types": [{"name": "ExperimentalSpartanBuildApi", "kind": "annotation", "mods": "annotation", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/ExperimentalSpartanBuildApi.kt", "line": 27, "ref": "build-base/com.spartanlabs.build/-experimental-spartan-build-api/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "kotlinFloorRelease", "kind": "fun", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/KotlinFloor.kt", "line": 22, "ref": "build-base/com.spartanlabs.build/kotlin-floor-release.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 21, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "SpartanBuildDsl", "kind": "annotation", "mods": "annotation", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildDsl.kt", "line": 21, "ref": "build-base/com.spartanlabs.build/-spartan-build-dsl/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "SpartanBuildExtension", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildExtension.kt", "line": 37, "ref": "build-base/com.spartanlabs.build/-spartan-build-extension/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 10, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "javaFloor", "how": "abstract", "kind": "val", "protected": false, "line": 46}, {"name": "javaToolchain", "how": "abstract", "kind": "val", "protected": false, "line": 54}, {"name": "kotlinFloor", "how": "abstract", "kind": "val", "protected": false, "line": 68}, {"name": "kotlinLanguageVersion", "how": "abstract", "kind": "val", "protected": false, "line": 78}, {"name": "kotlinApiVersion", "how": "abstract", "kind": "val", "protected": false, "line": 87}, {"name": "experimentalMarker", "how": "abstract", "kind": "val", "protected": false, "line": 98}, {"name": "testSets", "how": "abstract", "kind": "val", "protected": false, "line": 102}, {"name": "staticAnalysis", "how": "abstract", "kind": "val", "protected": false, "line": 115}]}, {"name": "SpartanBuildFramework", "kind": "object", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/SpartanBuildFramework.kt", "line": 5, "ref": "build-base/com.spartanlabs.build/-spartan-build-framework/index.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 4, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "StaticAnalysisSettings", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/StaticAnalysisSettings.kt", "line": 15, "ref": "build-base/com.spartanlabs.build/-static-analysis-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [], "returnedBy": [{"member": "SpartanBuildExtension.getStaticAnalysis", "system": "base-plugin"}], "hooks": [{"name": "configFile", "how": "abstract", "kind": "val", "protected": false, "line": 22}]}, {"name": "registerTestSetTasks", "kind": "fun", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 33, "ref": "build-base/com.spartanlabs.build/register-test-set-tasks.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 32, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "addTestDependencies", "kind": "fun", "mods": "", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 67, "ref": "build-base/com.spartanlabs.build/add-test-dependencies.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 66, "tierText": null, "gate": null, "optIn": "ExperimentalSpartanBuildApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "TestSetsSettings", "kind": "class", "mods": "abstract", "system": "base-plugin", "set": "main", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TestSetsSettings.kt", "line": 16, "ref": "build-base/com.spartanlabs.build/-test-sets-settings/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [{"member": "SpartanBuildExtension.getTestSets", "system": "base-plugin"}], "hooks": [{"name": "packageRoot", "how": "abstract", "kind": "val", "protected": false, "line": 23}, {"name": "packageSuffix", "how": "abstract", "kind": "val", "protected": false, "line": 31}]}], "functions": [{"name": "kotlinFloorRelease", "kind": "fun", "system": "base-plugin", "file": "build-base/src/main/kotlin/com/spartanlabs/build/KotlinFloor.kt", "line": 22, "inDump": false}, {"name": "registerTestSetTasks", "kind": "fun", "system": "base-plugin", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 33, "inDump": false}, {"name": "addTestDependencies", "kind": "fun", "system": "base-plugin", "file": "build-base/src/main/kotlin/com/spartanlabs/build/TargetSeam.kt", "line": 67, "inDump": false}], "taken": []},
+  "consumers": {"computed": {"sha": "9deefea", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-29T03:23:13Z", "inside": [{"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Depends on (api) and applies"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Depends on (api) and applies"}, {"slug": "repository-build", "element": "repo.rb", "status": "built", "rel": "Configures"}, {"slug": "acceptance-tests", "element": "repo.at", "status": "built", "rel": "Tests, from its published files"}, {"slug": "continuous-integration", "element": "repo.ci", "status": "built", "rel": "Runs the build, the API reference and the nested-build test sets of"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Applies"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Reads the compiler settings of"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Calls, with the test source set"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Compares its version with"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Applies"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Adds five blocks to"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Compares its version with"}, {"slug": "jvm-library-plugin", "element": "repo.jvm", "status": "built", "rel": "Reads the floor with"}, {"slug": "publishing-plugin", "element": "repo.pub", "status": "built", "rel": "Reads the floor its checks hold a module to with"}], "artifact": {"module": "build-base", "coordinates": "io.github.spartanlaboratories:build-base", "version": "1.2.0", "unreleased": false, "visibility": "internal-org"}, "org": [{"repo": "WebTools", "sha": "8116494", "found": []}, {"repo": "KotlinBottools", "sha": "f60d01d", "found": []}, {"repo": "SpartanGraphics", "sha": "e8b11c3", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "45bca42", "found": []}, {"repo": "MagicBot", "sha": "9cdcc59", "found": []}, {"repo": "OrganizationPage", "sha": "c0cc5dc", "found": []}, {"repo": ".dashboards", "sha": "8e89d93", "found": []}, {"repo": "MyGameTools", "sha": "85cdfcb", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}, {"repo": "MyGameClient", "sha": "02974ac", "found": []}, {"repo": "RivenFell", "sha": "b414068", "found": []}], "outside": [{"kind": "person", "name": "Library author", "rel": "Sets the values of"}], "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}},
+  "figures": {"computed": {"sha": "9deefea", "from": "git"}, "source": {"files": 13, "lines": 659}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 28, "classes": 5, "members": 13}, "tests": {"classes": 19, "tests": 69}},
+  "figureStamps": [{"sha": "aa4fb16", "date": "2026-12-22T18:58:41Z", "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}}, {"sha": "eaa20ff", "date": "2026-12-24T04:46:40Z", "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}}, {"sha": "a264202", "date": "2026-12-26T04:17:06Z", "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}}, {"sha": "99fd868", "date": "2026-12-26T18:53:55Z", "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}}, {"sha": "c73a36b", "date": "2026-12-27T20:32:55Z", "source": {"files": 12, "lines": 591}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 27, "classes": 5, "members": 12}, "tests": {"classes": 18, "tests": 63}}, {"sha": "5270ce3", "date": "2026-12-28T04:39:05Z", "source": {"files": 13, "lines": 654}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 28, "classes": 5, "members": 13}, "tests": {"classes": 19, "tests": 69}}, {"sha": "9deefea", "date": "2026-12-29T01:46:25Z", "source": {"files": 13, "lines": 659}, "types": {"public": 6, "internal": 4}, "seams": 3, "dump": {"lines": 28, "classes": 5, "members": 13}, "tests": {"classes": 19, "tests": 69}}]
 }
 </script>
 
@@ -1902,7 +1915,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // base-plugin — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanLabsBuildFramework feat/issue-68-kotlin-consumer-floor 5270ce3 (2026-12-28). Code is authoritative on any conflict.
+// As-is at SpartanLabsBuildFramework feat/issue-69-test-fixtures 9deefea (2026-12-29). Code is authoritative on any conflict.
 workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM libraries." {
 
     !identifiers hierarchical
@@ -1920,7 +1933,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
                 seam = component "Target seam" "registerTestSetTasks and addTestDependencies: what a plugin that brings a Kotlin target calls for the seven set tasks and the test dependencies." "extension functions · experimental" "Public"
                 framework = component "SpartanBuildFramework" "The framework version of this build-base, which the other plugins compare with their own." "object · experimental" "Public"
                 kotlinFloor = component "kotlinFloorRelease" "The Kotlin release the setting kotlinFloor names, or a failure that names the setting." "function · experimental" "Public"
-                optin = component "ExperimentalSpartanBuildApi" "The opt-in marker of what the other plugins call: a use without it does not compile." "annotation" "Public"
+                optin = component "ExperimentalSpartanBuildApi" "The opt-in marker of the framework's experimental API, most of it what the other plugins call: a use without it does not compile." "annotation" "Public"
                 testset = component "TestSet" "The seven named test sets, their task names and the package pattern each selects." "internal enum" "Internal"
                 // ---- what the plugin does ----
                 plugin = component "BuildBasePlugin" "The plugin's entry: creates the extension, sets the defaults, and reacts to the Java and Kotlin plugins." "internal class · Plugin of Project" "Internal"
@@ -1940,7 +1953,7 @@ workspace "SpartanLabsBuildFramework" "The organization's build logic for JVM li
         repo.jvm -> repo.base.seam "Calls, with the test source set"
         repo.jvm -> repo.base.framework "Compares its version with"
         repo.pub -> repo.base.plugin "Applies"
-        repo.pub -> repo.base.ext "Adds four blocks to"
+        repo.pub -> repo.base.ext "Adds five blocks to"
         repo.pub -> repo.base.framework "Compares its version with"
         repo.jvm -> repo.base.kotlinFloor "Reads the floor with"
         repo.pub -> repo.base.kotlinFloor "Reads the floor its checks hold a module to with"
