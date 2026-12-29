@@ -71,8 +71,6 @@ internal class BuildPublishingPlugin @Inject constructor(private val features: B
         repository.sourceRef.convention(DEFAULT_SOURCE_REF)
         checks.loggingBackend.enabled.convention(true)
         checks.releaseMetadata.failOnCatalogSnapshots.convention(true)
-        // A value set after the plugin has read it would reach some of what follows from it and not the rest.
-        testFixtures.publication.finalizeValueOnRead()
 
         target.configurePublication(pom, repository, features.isolatedProjects.active)
         target.configureApiDocs(apiDocs)
@@ -91,6 +89,8 @@ internal class BuildPublishingPlugin @Inject constructor(private val features: B
                 it.linkSources(repository)
                 it.nameOrganization(pom.organization)
                 it.describeMarkers(pom)
+                // A value set after this would reach some of what follows from it and not the rest.
+                testFixtures.publication.finalizeValue()
                 it.publishTestFixtures(kind, testFixtures.publication)
             }
         }

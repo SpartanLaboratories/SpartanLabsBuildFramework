@@ -6,8 +6,10 @@ import com.spartanlabs.build.ExperimentalSpartanBuildApi
 //endregion
 
 //region 2. Intended Function
+import org.gradle.api.GradleException
 import org.gradle.api.Project
 import org.gradle.api.component.AdhocComponentWithVariants
+import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
 import org.gradle.api.publish.maven.MavenPublication
 import org.jetbrains.dokka.gradle.DokkaExtension
@@ -43,7 +45,7 @@ internal fun Project.publishesTestFixtures(publication: Provider<TestFixturesPub
 /**
  * Has test fixtures that are published on purpose compile in the explicit API mode of the module's own code. It does
  * nothing in a module without the Kotlin JVM plugin or without `java-test-fixtures`; either may be applied before this
- * plugin or after it. It reads no setting.
+ * plugin or after it. The setting is read when Gradle makes the compile task of the fixtures.
  *
  * @param publication the setting `spartanBuild.testFixtures.publication`.
  */
@@ -56,22 +58,35 @@ internal fun Project.configureTestFixtures(publication: Provider<TestFixturesPub
 /**
  * Leaves the variants of the test fixtures out of the module's publication where the setting keeps them out. It is for
  * a module whose script has run and is supported, and comes after [addPublication], with which the variant of the
- * sources joins the others. An `afterEvaluate` action may still apply `java-test-fixtures` after it. It does nothing in
- * a module without test fixtures and in one of a kind that publishes no jar. The setting is not read here: Gradle asks
- * for it when it works out what the module publishes.
+ * sources joins the others. An `afterEvaluate` action may still apply `java-test-fixtures` after it, or set the value:
+ * the setting is asked when Gradle works out what the module publishes, and is final from then on. It does nothing in
+ * a module without test fixtures and in one of a kind that publishes no jar.
+ *
+ * Gradle refuses the change once something has read the artifacts of the publication. A module that does not keep its
+ * fixtures out has nothing to change and goes on; one that does fails with Gradle's refusal after every action.
  *
  * @param kind the module's kind.
  * @param publication the setting `spartanBuild.testFixtures.publication`.
  */
-internal fun Project.keepOutTestFixtures(kind: ModuleKind, publication: Provider<TestFixturesPublication>) {
+internal fun Project.keepOutTestFixtures(kind: ModuleKind, publication: Property<TestFixturesPublication>) {
     if (!kind.publishesJar) return
-    val java = components.getByName("java") as AdhocComponentWithVariants
     pluginManager.withPlugin(TEST_FIXTURES_PLUGIN) {
-        // By name, and only those the module has: Gradle refuses an action for a configuration that is no variant.
-        VARIANTS.mapNotNull(configurations::findByName).forEach { variant ->
-            java.withVariantsFromConfiguration(variant) { details ->
-                if (publication.orNull == TestFixturesPublication.KEPT_OUT) details.skip()
-            }
+        try {
+            skipTestFixtures(publication)
+        } catch (refusal: GradleException) {
+            afterEvaluate { if (publication.orNull == TestFixturesPublication.KEPT_OUT) throw refusal }
+        }
+    }
+}
+
+private fun Project.skipTestFixtures(publication: Property<TestFixturesPublication>) {
+    val java = components.getByName("java") as AdhocComponentWithVariants
+    // By name, and only those the module has: Gradle refuses an action for a configuration that is no variant.
+    VARIANTS.mapNotNull(configurations::findByName).forEach { variant ->
+        java.withVariantsFromConfiguration(variant) { details ->
+            // A value set after this would come too late for what the module publishes.
+            publication.finalizeValue()
+            if (publication.orNull == TestFixturesPublication.KEPT_OUT) details.skip()
         }
     }
 }
@@ -81,7 +96,7 @@ internal fun Project.keepOutTestFixtures(kind: ModuleKind, publication: Provider
  * has a consumer find them by the coordinates the module is published under, where those are not the project's own. In
  * a Gradle plugin module it also silences Gradle's warnings that the POM cannot hold their variants, as the Maven
  * publish plugin does in a library. It does nothing in a module without test fixtures. It is for a module whose script
- * and `afterEvaluate` actions have run: it reads the setting, which is final from then on, and the coordinates.
+ * and `afterEvaluate` actions have run: it reads the setting, which is final by then, and the coordinates.
  *
  * @param kind the module's kind.
  * @param publication the setting `spartanBuild.testFixtures.publication`.

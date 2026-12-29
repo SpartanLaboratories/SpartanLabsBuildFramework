@@ -12,9 +12,13 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 private const val COMPILE_TEST_FIXTURES = "compileTestFixturesKotlin"
 
 /**
- * Compiles the module's test fixtures in the explicit API mode of its own code while they are published on purpose, and
- * in none otherwise, as the Kotlin plugin does by itself. A mode the script sets on the task wins. It is for a module
- * with the Kotlin JVM plugin and `java-test-fixtures`.
+ * Compiles the module's test fixtures in the explicit API mode of its own code where they are published on purpose. In
+ * any other module their mode is never written, and one that a script or another plugin has chosen stands. It is for a
+ * module with the Kotlin JVM plugin and `java-test-fixtures`.
+ *
+ * The mode is set as Gradle makes the compile task, and one that is set on the task after that wins. A task that is
+ * made before the setting publishes the fixtures gets the mode once the module's script has run, or after every
+ * `afterEvaluate` action where one of those sets the value.
  *
  * @param published whether the module publishes its test fixtures on purpose.
  * @throws org.gradle.api.UnknownTaskException when the module has no test fixtures.
@@ -24,8 +28,22 @@ private const val COMPILE_TEST_FIXTURES = "compileTestFixturesKotlin"
 internal fun Project.followExplicitApiMode(published: Provider<Boolean>) {
     val kotlin = extensions.getByType(KotlinJvmProjectExtension::class.java)
     val own = providers.provider { kotlin.explicitApi ?: ExplicitApiMode.Disabled }
+    // Set, and no convention: the Kotlin plugin has set a value itself, off for every compilation but the main one. It
+    // is off here too where a later value of the setting takes the fixtures back.
+    val mode = published.zip(own) { on, mode -> if (on) mode else ExplicitApiMode.Disabled }
+    val early = mutableListOf<KotlinCompile>()
     tasks.named(COMPILE_TEST_FIXTURES, KotlinCompile::class.java) { task ->
-        // Set, and no convention: the Kotlin plugin has set a value itself, off for every compilation but the main one.
-        task.explicitApiMode.set(published.zip(own) { on, mode -> if (on) mode else ExplicitApiMode.Disabled })
+        if (published.get()) task.explicitApiMode.set(mode) else early += task
+    }
+    val catchUp = {
+        if (early.isNotEmpty() && published.get()) {
+            early.forEach { task -> task.explicitApiMode.set(mode) }
+            early.clear()
+        }
+    }
+    // Before the script's own actions, so that a mode one of them sets wins, and after them, for a value one sets.
+    afterEvaluate { project ->
+        catchUp()
+        project.afterEvaluate { catchUp() }
     }
 }

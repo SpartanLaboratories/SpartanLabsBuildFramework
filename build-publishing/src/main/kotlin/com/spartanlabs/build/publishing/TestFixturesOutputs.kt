@@ -15,7 +15,8 @@ import org.gradle.jvm.tasks.Jar
  *
  * @property jar the archive of the fixtures' jar.
  * @property runtimeArtifacts what a consumer's tests load with the fixtures: the artifacts of their runtime class path,
- *   without the module's own jar.
+ *   without the module's own jar. A file of no module, such as Gradle's own API, is in no consumer's metadata and is
+ *   left out.
  * @property consumerArtifacts what a consumer's tests compile against through the fixtures, without the module's own
  *   jar.
  * @property consumerRoot the root of the resolved graph [consumerArtifacts] come from.
@@ -40,12 +41,11 @@ internal fun Project.testFixturesOutputs(ownJar: Provider<RegularFile>): TestFix
     fun Provider<Set<ResolvedArtifactResult>>.withoutOwn(): Provider<List<ResolvedArtifactResult>> =
         zip(ownJar) { artifacts, own -> artifacts.filterNot { it.file == own.asFile } }
 
-    val runtime = configurations.named("testFixturesRuntimeClasspath")
-        .flatMap { it.incoming.artifacts.resolvedArtifacts }
+    val runtime = ConsumerClassPath(configurations.named("testFixturesRuntimeClasspath"))
     val consumer = ConsumerClassPath(configurations.named(KOTLIN_FLOOR_TEST_FIXTURES_CLASSPATH))
     return TestFixturesOutputs(
         jar = tasks.named("testFixturesJar", Jar::class.java).flatMap { it.archiveFile },
-        runtimeArtifacts = runtime.withoutOwn(),
+        runtimeArtifacts = runtime.artifacts.withoutOwn(),
         consumerArtifacts = consumer.artifacts.withoutOwn(),
         consumerRoot = consumer.root,
     )

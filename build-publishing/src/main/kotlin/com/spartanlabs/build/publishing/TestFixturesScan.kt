@@ -33,7 +33,8 @@ internal data class FixturesScan(val variants: Int, val fixtures: List<FixturesV
  * it and keeps no state between calls.
  *
  * A variant is one of test fixtures when it carries a capability whose name ends in `-test-fixtures`, by which a
- * consumer asks for a module's fixtures, or when its own name starts with `testFixtures`, as Gradle names them.
+ * consumer asks for a module's fixtures, or when its own name starts with `testFixtures`, as Gradle names them. A
+ * capability that names the published module itself does not count: the module may be called `http-test-fixtures`.
  * Variants of every category are read, since the sources of the fixtures are published too.
  */
 internal object TestFixturesScan {
@@ -54,15 +55,16 @@ internal object TestFixturesScan {
             ?: throw IllegalArgumentException("$file is not a JSON object")
         val variants = (root["variants"] as? List<*>)?.filterIsInstance<Map<*, *>>()
             ?: throw IllegalArgumentException("No 'variants' list in $file")
-        FixturesScan(variants.size, variants.mapNotNull(::fixtures))
+        val module = (root["component"] as? Map<*, *>)?.let { "${it["group"]}:${it["module"]}" }
+        FixturesScan(variants.size, variants.mapNotNull { fixtures(it, module) })
     }
 
-    // The variant, when it is one of test fixtures.
-    private fun fixtures(variant: Map<*, *>): FixturesVariant? {
+    // The variant, when it is one of test fixtures. The module is the published one, as `group:name`.
+    private fun fixtures(variant: Map<*, *>, module: String?): FixturesVariant? {
         val name = "${variant["name"]}"
         val capabilities = (variant["capabilities"] as? List<*>).orEmpty().filterIsInstance<Map<*, *>>()
-            .filter { "${it["name"]}".endsWith(CAPABILITY_SUFFIX) }
             .map { "${it["group"]}:${it["name"]}" }
+            .filter { it.endsWith(CAPABILITY_SUFFIX) && it != module }
         val category = (variant["attributes"] as? Map<*, *>)?.get(CATEGORY)
         return FixturesVariant(name, capabilities, isLibrary = category != "documentation")
             .takeIf { capabilities.isNotEmpty() || name.startsWith(NAME_PREFIX) }

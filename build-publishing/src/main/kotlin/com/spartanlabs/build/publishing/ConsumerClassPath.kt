@@ -67,8 +67,9 @@ private fun Project.registerClassPath(
 }
 
 /**
- * What a consumer compiles against, resolved only when a value of it is asked for, while the thread that asks waits. A
- * dependency that cannot be resolved fails the build in Gradle's own words.
+ * What a consumer gets on a class path through the module, to compile against or to run with, resolved only when a
+ * value of it is asked for, while the thread that asks waits. A dependency that cannot be resolved fails the build in
+ * Gradle's own words.
  *
  * @param configuration the configuration to resolve.
  */

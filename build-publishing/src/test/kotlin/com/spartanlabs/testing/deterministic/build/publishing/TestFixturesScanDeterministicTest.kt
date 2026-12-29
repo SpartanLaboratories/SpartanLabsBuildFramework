@@ -22,19 +22,21 @@ import org.junit.jupiter.api.Test as JUnitTest
 /**
  * Deterministic tests - the scan of the test-fixtures check on metadata texts the test writes: a variant found by a
  * capability of test fixtures, whatever its name, or by its own name; the variant of the fixtures' sources, which is no
- * library; the variants of a module's own code and of another feature, which are no test fixtures; and the count of all
- * of them.
+ * library; the variants of a module's own code, also where the module is named like test fixtures, and of another
+ * feature, which are no test fixtures; and the count of all of them.
  */
 class TestFixturesScanDeterministicTest {
 
     //region fixtures
     @TempDir lateinit var directory: File
 
-    private fun scan(vararg variants: String): FixturesScan {
+    private fun scan(vararg variants: String, module: String = "core"): FixturesScan {
         val file = File(directory, "module.json")
+        //language=JSON
+        val component = """{"group": "com.example", "module": "$module", "version": "1.0.0"}"""
         file.writeText(
             //language=JSON
-            """{"formatVersion": "1.1", "variants": [${variants.joinToString(", ")}]}""",
+            """{"formatVersion": "1.1", "component": $component, "variants": [${variants.joinToString(", ")}]}""",
         )
         return TestFixturesScan.scan(file).getOrThrow()
     }
@@ -87,6 +89,18 @@ class TestFixturesScanDeterministicTest {
         val features = arrayOf("core", "core-test-fixtures-extra", "core-testFixtures")
 
         assertEquals(emptyList(), scan(variant("extraApiElements", *features)).fixtures)
+    }
+
+    @JUnitTest
+    fun `a capability that names the published module is none of test fixtures, whatever the module is called`() {
+        val own = variant("apiElements", "http-test-fixtures", "legacy")
+        val ofFixtures = variant("testFixturesApiElements", "http-test-fixtures-test-fixtures")
+
+        assertEquals(
+            listOf("com.example:http-test-fixtures-test-fixtures"),
+            scan(own, ofFixtures, module = "http-test-fixtures").fixtures.single().capabilities,
+        )
+        assertEquals(1, scan(own, module = "http").fixtures.size)
     }
 
     @JUnitTest

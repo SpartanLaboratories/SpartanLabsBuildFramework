@@ -15,7 +15,7 @@ import com.spartanlabs.testing.support.build.catalogVersion
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
 import kotlin.test.assertEquals
-import kotlin.test.assertNotEquals
+import kotlin.test.assertTrue
 import org.gradle.testkit.runner.BuildResult
 import org.gradle.testkit.runner.TaskOutcome
 import org.junit.jupiter.api.AfterAll
@@ -121,10 +121,12 @@ class TestFixturesEndToEndTest {
     @JUnitTest
     fun `it compiles against a library that keeps its fixtures out, and does not find them`() {
         val library = consumed.task(":${consumer(KEPT_OUT)}:compileKotlin")?.outcome
-        val fixtures = refused.task(":${consumer(KEPT_OUT)}:compileTestKotlin")?.outcome
 
         assertEquals(TaskOutcome.SUCCESS, library, consumed.output)
-        assertNotEquals(TaskOutcome.SUCCESS, fixtures, refused.output)
+        // Gradle names the library it looked in and the feature it did not find there.
+        listOf("${LibrarySample.GROUP}:$KEPT_OUT:${LibrarySample.VERSION}", "test-fixtures").forEach {
+            assertTrue(it in refused.output, refused.output)
+        }
     }
     //endregion
 

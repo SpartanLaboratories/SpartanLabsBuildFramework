@@ -39,7 +39,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  * build of libraries at the floors 11 and 2.4.0. Published fixtures that are above both floors in their own classes and
  * in the libraries they bring, and bring a logging backend, fail all three checks, each finding with the dependency of
  * the script it comes from; the same fixtures pass while the setting is unset. A module barred by the script fails the
- * logging check, a library that switched the check off skips it, and fixtures within the floors pass all three.
+ * logging check, a library that switched the check off skips it, and fixtures within the floors pass all three, which
+ * read neither the module's own jar with them nor a file that belongs to no module.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class TestFixturesChecksIntegrationTest {
@@ -52,13 +53,13 @@ class TestFixturesChecksIntegrationTest {
     fun runTheChecks() {
         val backend = CheckSamples.dependency("testFixturesRuntimeOnly", "\"${CheckSamples.BACKEND}\"")
         val above = ABOVE_THE_FLOORS + backend +
-            CheckSamples.dependency("testFixturesRuntimeOnly", "files(\"${CheckSamples.TOO_NEW_JAR}\")") +
+            CheckSamples.dependency("testFixturesRuntimeOnly", "\"${CheckSamples.TOO_NEW}\"") +
             CheckSamples.dependency("testFixturesApi", "project(\":$NEWER\")")
         val modules = mapOf(
             NEWER to LibrarySamples.script(),
             ABOVE to library(LibrarySamples.FIXTURES_PUBLISHED + above),
             UNSET to library(above),
-            WITHIN to library(LibrarySamples.FIXTURES_PUBLISHED),
+            WITHIN to library(LibrarySamples.FIXTURES_PUBLISHED + FILES_OF_NO_MODULE),
             BARRED to library(LibrarySamples.FIXTURES_PUBLISHED + BACKEND_BARRED + backend),
             OFF to library(LibrarySamples.FIXTURES_PUBLISHED + CheckSamples.LOGGING_OFF + backend),
         )
@@ -67,9 +68,8 @@ class TestFixturesChecksIntegrationTest {
         workspace = ProjectWorkspace.create("tc").getOrThrow()
         workspace.write((modules.keys - NEWER).fold(sample) { libraries, module -> libraries.withFixture(module) })
             .getOrThrow()
-        listOf(ABOVE, UNSET).forEach {
-            CheckSamples.writeJarOfMajor(workspace, "$it/${CheckSamples.TOO_NEW_JAR}", major = 66)
-        }
+        CheckSamples.writeJarOfMajor(workspace, "$WITHIN/${CheckSamples.TOO_NEW_JAR}", major = 66)
+        CheckSamples.writeTooNewModule(workspace)
         CheckSamples.writeBackendModule(workspace)
 
         // --continue runs every module's checks whatever another's do.
@@ -111,8 +111,8 @@ class TestFixturesChecksIntegrationTest {
         assertEquals(
             listOf(
                 "$ABOVE-test-fixtures.jar!sample/Fixture.class: class-file major 65 (Java 21), above 55 (Java 11)",
-                "too-new.jar!${CheckSamples.TOO_NEW_CLASS}: class-file major 66 (Java 22), above 55 (Java 11), on " +
-                    "the test fixtures' runtime classpath",
+                "too-new-1.0.jar!${CheckSamples.TOO_NEW_CLASS}: class-file major 66 (Java 22), above 55 (Java 11), " +
+                    "on the test fixtures' runtime classpath",
             ),
             findings(ABOVE, JAVA),
             result.output,
@@ -177,14 +177,19 @@ class TestFixturesChecksIntegrationTest {
     }
 
     @JUnitTest
-    fun `published fixtures within the floors pass, and each report counts them`() {
+    fun `published fixtures within the floors pass, read without the module's own jar and the files of no module`() {
         listOf(JAVA, KOTLIN, LOGGING).forEach {
             assertEquals(TaskOutcome.SUCCESS, outcome(WITHIN, it), result.output)
         }
-        assertTrue("; test fixtures: 1 class in 1 jar, " in report(WITHIN, "java-floor/$JAVA"))
-        assertTrue("; test fixtures: 1 Kotlin class in 1 jar, " in report(WITHIN, "kotlin-floor/$KOTLIN"))
-        val logging = report(WITHIN, "logging-backend/$LOGGING")
-        assertTrue(logging.endsWith(" more on the test fixtures' runtime classpath"), logging)
+        assertEquals(
+            listOf(
+                "test fixtures: 1 class in 1 jar, 0 classes more on their runtime classpath",
+                "test fixtures: 1 Kotlin class in 1 jar, 0 Kotlin classes in 0 dependency jars more",
+                "0 artifacts more on the test fixtures' runtime classpath",
+            ),
+            listOf("java-floor/$JAVA", "kotlin-floor/$KOTLIN", "logging-backend/$LOGGING")
+                .map { report(WITHIN, it).substringAfter("; ") },
+        )
     }
     //endregion
 
@@ -217,6 +222,13 @@ class TestFixturesChecksIntegrationTest {
             |    }
             |}
             |""".trimMargin()
+
+        /**
+         * Two dependencies that no consumer gets, since no published metadata can name them: Gradle's test kit, whose
+         * jars hold an slf4j 2 provider file, and a plain jar whose class is above the Java floor.
+         */
+        val FILES_OF_NO_MODULE = CheckSamples.dependency("testFixturesApi", "gradleTestKit()") +
+            CheckSamples.dependency("testFixturesRuntimeOnly", "files(\"${CheckSamples.TOO_NEW_JAR}\")")
 
         /** [CheckSamples.BACKEND] barred by its coordinates. */
         //language=kotlin

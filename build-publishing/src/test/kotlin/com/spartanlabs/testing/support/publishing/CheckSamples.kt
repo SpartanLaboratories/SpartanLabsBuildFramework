@@ -50,6 +50,9 @@ internal object CheckSamples {
     /** The class in [TOO_NEW_JAR]. */
     const val TOO_NEW_CLASS: String = "sample/TooNew.class"
 
+    /** A module the file repository serves, whose jar holds [TOO_NEW_CLASS] alone: [writeTooNewModule] writes it. */
+    const val TOO_NEW: String = "com.example:too-new:1.0"
+
     /** [TOO_NEW_JAR] on the runtime classpath alone, off the compile classpath, whose readers reject the class. */
     //language=kotlin
     val TOO_NEW_AT_RUNTIME: String = """
@@ -80,7 +83,7 @@ internal object CheckSamples {
     //language=kotlin
     const val FILE_REPOSITORY: String = """maven { name = "files"; url = uri("repository") }"""
 
-    /** The module the file repository serves, a logging backend by content: [writeBackendModule] writes it. */
+    /** A module the file repository serves, a logging backend by content: [writeBackendModule] writes it. */
     const val BACKEND: String = "com.example:backend:1.0"
 
     /** A jar with no module coordinates that holds an slf4j 2 provider file. */
@@ -228,19 +231,36 @@ internal object CheckSamples {
      * @param workspace the workspace of the build.
      */
     fun writeBackendModule(workspace: ProjectWorkspace) {
-        val directory = "repository/com/example/backend/1.0"
-        writeProviderJar(workspace, "$directory/backend-1.0.jar")
+        writeProviderJar(workspace, "${moduleFile("backend")}.jar")
+        writePom(workspace, "backend")
+    }
+
+    /**
+     * Writes [TOO_NEW] into the file repository: a jar whose one class is of major 66 (Java 22), and a POM with no
+     * dependency.
+     *
+     * @param workspace the workspace of the build.
+     */
+    fun writeTooNewModule(workspace: ProjectWorkspace) {
+        writeJarOfMajor(workspace, "${moduleFile("too-new")}.jar", major = 66)
+        writePom(workspace, "too-new")
+    }
+
+    // The files of the module `com.example:<name>:1.0` in the file repository, without their extension.
+    private fun moduleFile(name: String): String = "repository/com/example/$name/1.0/$name-1.0"
+
+    private fun writePom(workspace: ProjectWorkspace, name: String) {
         //language=XML
         val pom = """
             |<?xml version="1.0" encoding="UTF-8"?>
             |<project xmlns="http://maven.apache.org/POM/4.0.0">
             |  <modelVersion>4.0.0</modelVersion>
             |  <groupId>com.example</groupId>
-            |  <artifactId>backend</artifactId>
+            |  <artifactId>$name</artifactId>
             |  <version>1.0</version>
             |</project>
             |""".trimMargin()
-        Files.writeString(workspace.resolve("$directory/backend-1.0.pom"), pom)
+        Files.writeString(workspace.resolve("${moduleFile(name)}.pom"), pom)
     }
 
     private fun writeJar(workspace: ProjectWorkspace, path: String, entries: Map<String, ByteArray>) {

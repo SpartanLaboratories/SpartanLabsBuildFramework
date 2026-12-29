@@ -28,8 +28,9 @@ public abstract class TestFixturesSettings internal constructor() {
      * What the module's publication does with its test fixtures. No default: unset, Gradle publishes the fixtures of a
      * module that applies `java-test-fixtures`, and the task `verifyTestFixturesPublication` is skipped.
      *
-     * The plugin reads it once the script and its `afterEvaluate` actions have run. It is final from then on: a value
-     * set later fails the build.
+     * The value that counts is the one that stands once the script and its `afterEvaluate` actions have run. It is
+     * final from then on, or from when one of those actions reads what the module publishes: a value set later fails
+     * the build.
      */
     public abstract val publication: Property<TestFixturesPublication>
 }

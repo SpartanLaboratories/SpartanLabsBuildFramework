@@ -6,6 +6,7 @@ import com.spartanlabs.build.ExperimentalSpartanBuildApi
 import com.spartanlabs.build.publishing.JAVA_GRADLE_PLUGIN
 import com.spartanlabs.build.publishing.TEST_FIXTURES_PLUGIN
 import com.spartanlabs.build.publishing.TestFixturesPublication
+import com.spartanlabs.build.publishing.mavenPublications
 import com.spartanlabs.testing.support.build.inMemoryProject
 import com.spartanlabs.testing.support.publishing.PluginIds
 import com.spartanlabs.testing.support.publishing.declarePlugin
@@ -17,8 +18,12 @@ import com.spartanlabs.testing.support.publishing.testFixturesSettings
 //endregion
 
 //region 2. Intended Function
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.KotlinJvm
 import com.vanniktech.maven.publish.MavenPublishBaseExtension
+import com.vanniktech.maven.publish.SourcesJar
 import org.gradle.api.Project
+import org.gradle.api.ProjectConfigurationException
 import org.jetbrains.dokka.gradle.DokkaExtension
 import org.jetbrains.dokka.gradle.engine.parameters.DokkaSourceSetSpec
 import org.jetbrains.kotlin.gradle.dsl.ExplicitApiMode
@@ -44,9 +49,11 @@ import org.junit.jupiter.api.Test as JUnitTest
  * Component tests - what an evaluated in-memory module publishes of its test fixtures, a library and a Gradle plugin
  * module in every order of their plugins: every variant while the setting is unset or publishes them, and none where it
  * keeps them out, also where the script applies `java-test-fixtures` or sets the value in an `afterEvaluate` of its
- * own. The setting is final once it is read. Published on purpose, the fixtures are in the API reference, compile in
- * the explicit API mode of the module's own code, each unless the script says otherwise, and carry the capability of
- * the coordinates the module is published under where those are not the project's.
+ * own. The setting is final once the module's artifacts are read or its `afterEvaluate` actions have run. Published on
+ * purpose, the fixtures are in the API reference, compile in the explicit API mode of the module's own code, each
+ * unless the script says otherwise, and carry the capability of the coordinates the module is published under where
+ * those are not the project's. Any other module goes on as it does without the setting: a mode its script chose for the
+ * fixtures stands, and so does an early reading of its artifacts.
  */
 @OptIn(ExperimentalSpartanBuildApi::class)
 class TestFixturesPublicationComponentTest {
@@ -105,6 +112,20 @@ class TestFixturesPublicationComponentTest {
         }
     }
 
+    // Gradle takes no change of what a module publishes once something has read the artifacts of its publications.
+    private fun Project.readTheArtifacts() = mavenPublications.forEach { it.artifacts.size }
+
+    /** A library with test fixtures whose `afterEvaluate`, before the plugin's, chooses its jars and reads them. */
+    private fun readBeforeThePlugin(): Project =
+        module(libraryPlugins - PluginIds.PUBLISHING + PluginIds.MAVEN_PUBLISH_BASE).also { project ->
+            project.afterEvaluate {
+                it.extensions.getByType(MavenPublishBaseExtension::class.java)
+                    .configure(KotlinJvm(JavadocJar.Empty(), SourcesJar.Sources()))
+                it.readTheArtifacts()
+            }
+            project.pluginManager.apply(PluginIds.PUBLISHING)
+        }
+
     /** Checks a module of each kind whose script applies the fixtures late, set up by [configure]. */
     private fun forEachAppliedLate(configure: Project.() -> Unit, assertion: (Project, Set<String>, String) -> Unit) {
         listOf(libraryPlugins to everyVariant, pluginModulePlugins to libraryVariants).forEach { (plugins, variants) ->
@@ -158,10 +179,19 @@ class TestFixturesPublicationComponentTest {
     }
 
     @JUnitTest
-    fun `fixtures the script applies in an afterEvaluate are published in full, and are in the reference`() {
-        forEachAppliedLate({ publish() }) { project, variants, case ->
+    fun `fixtures the script applies in an afterEvaluate are published on purpose as any others are`() {
+        val configure: Project.() -> Unit = {
+            publish()
+            explicitApi(ExplicitApiMode.Strict)
+            coordinates("org.other", "own")
+        }
+        forEachAppliedLate(configure) { project, variants, case ->
             assertEquals(variants, project.publishedFixtures(), case)
             assertEquals(false, project.fixturesReference.suppress.get(), case)
+            assertEquals(ExplicitApiMode.Strict, project.fixturesCompilation.explicitApiMode.get(), case)
+            variants.forEach {
+                assertTrue("org.other:own-test-fixtures:1.0.3" in project.capabilities(it), "$case: $it")
+            }
         }
     }
 
@@ -175,13 +205,34 @@ class TestFixturesPublicationComponentTest {
     }
 
     @JUnitTest
-    fun `a value the script sets in an afterEvaluate counts`() {
+    fun `a value the script sets in an afterEvaluate counts, also where a later one reads the artifacts`() {
         listOf(libraryPlugins, pluginModulePlugins).forEach { plugins ->
             val project = module(plugins)
             project.afterEvaluate { it.keepOut() }
+            project.afterEvaluate { it.readTheArtifacts() }
 
             assertEquals(emptySet(), project.publishedFixtures(), "$plugins")
         }
+    }
+
+    @JUnitTest
+    fun `a value the script sets after something has read the artifacts is refused`() {
+        val project = module(libraryPlugins)
+        project.afterEvaluate { it.readTheArtifacts() }
+        project.afterEvaluate { it.keepOut() }
+
+        assertFailsWith<ProjectConfigurationException> { project.evaluated() }
+    }
+
+    @JUnitTest
+    fun `a module whose artifacts are read before the plugin's turn publishes its fixtures, or is told`() {
+        val unset = readBeforeThePlugin()
+        val published = readBeforeThePlugin().also { it.publish() }
+        val keptOut = readBeforeThePlugin().also { it.keepOut() }
+
+        assertEquals(everyVariant, unset.publishedFixtures())
+        assertEquals(everyVariant, published.publishedFixtures())
+        assertFailsWith<ProjectConfigurationException> { keptOut.evaluated() }
     }
 
     @JUnitTest
@@ -234,6 +285,16 @@ class TestFixturesPublicationComponentTest {
         extensions.getByType(KotlinJvmProjectExtension::class.java).explicitApi = mode
     }
 
+    // The mode a script sets on the compile task of the fixtures, whether Gradle has made the task or not.
+    private fun Project.fixturesMode(mode: ExplicitApiMode) {
+        tasks.named("compileTestFixturesKotlin", KotlinCompile::class.java) { it.explicitApiMode.set(mode) }
+    }
+
+    /** Has Gradle make the compile task of the fixtures now, as a script's `tasks.all { }` does. */
+    private fun Project.makeTheCompilation() {
+        fixturesCompilation
+    }
+
     @JUnitTest
     fun `published fixtures compile in the explicit API mode of the module's own code`() {
         (inEveryOrder(libraryPlugins) + inEveryOrder(pluginModulePlugins)).forEach { (project, plugins) ->
@@ -262,14 +323,51 @@ class TestFixturesPublicationComponentTest {
     }
 
     @JUnitTest
-    fun `a mode the script sets on the compile task of published fixtures wins`() {
-        val project = module(libraryPlugins).also { it.publish() }
-        project.explicitApi(ExplicitApiMode.Strict)
-        project.tasks.named("compileTestFixturesKotlin", KotlinCompile::class.java) {
-            it.explicitApiMode.set(ExplicitApiMode.Disabled)
-        }
+    fun `a mode chosen before the plugin was applied stands where fixtures are kept out or not spoken of`() {
+        listOf(libraryPlugins, pluginModulePlugins).forEach { plugins ->
+            listOf<Project.() -> Unit>({}, { keepOut() }, { makeTheCompilation() }).forEach { configure ->
+                val project = module(plugins - PluginIds.PUBLISHING)
+                project.fixturesMode(ExplicitApiMode.Strict)
+                project.pluginManager.apply(PluginIds.PUBLISHING)
+                project.configure()
 
-        assertEquals(ExplicitApiMode.Disabled, project.evaluated().fixturesCompilation.explicitApiMode.get())
+                val mode = project.evaluated().fixturesCompilation.explicitApiMode.get()
+                assertEquals(ExplicitApiMode.Strict, mode, "$plugins")
+            }
+        }
+    }
+
+    @JUnitTest
+    fun `published fixtures whose compile task is made before the setting is given follow the module's mode too`() {
+        listOf<Project.() -> Unit>({ publish() }, { afterEvaluate { it.publish() } }).forEach { configure ->
+            val project = module(libraryPlugins)
+            project.explicitApi(ExplicitApiMode.Strict)
+            project.makeTheCompilation()
+            project.configure()
+
+            assertEquals(ExplicitApiMode.Strict, project.evaluated().fixturesCompilation.explicitApiMode.get())
+        }
+    }
+
+    @JUnitTest
+    fun `a mode the script sets on the compile task of published fixtures wins`() {
+        listOf<Project.() -> Unit>(
+            {
+                publish()
+                fixturesMode(ExplicitApiMode.Disabled)
+            },
+            {
+                makeTheCompilation()
+                publish()
+                afterEvaluate { it.fixturesMode(ExplicitApiMode.Disabled) }
+            },
+        ).forEach { configure ->
+            val project = module(libraryPlugins)
+            project.explicitApi(ExplicitApiMode.Strict)
+            project.configure()
+
+            assertEquals(ExplicitApiMode.Disabled, project.evaluated().fixturesCompilation.explicitApiMode.get())
+        }
     }
     //endregion
 
