@@ -91,6 +91,8 @@ parent's [section 3](../consequences.md#3-adoption) says. Two mechanisms do the 
 - **`buildframework.plugin-module`** compiles this repository's own plugin modules: the language version, Java 17,
   explicit API mode and the validator, set by hand, because a build cannot apply a plugin it is still building.
   `test-harness` and `acceptance-tests` move onto a release of this plugin in [#23][i23].
+  > **Corrected 2026-12-29 (#79 as built):** the latest release's JVM library plugin compiles the plugin modules.
+  > `buildframework.plugin-module` adds the `compileOnly` standard library and `-Xsam-conversions=class` alone.
 - **KotlinBottools' convention `bottools.kotlin-library`** is the source of the port, with its tests;
   [`plan.md`](plan.md#2-current-state) section 2 says where each test case went. KotlinBottools removes its own copy in
   its move.

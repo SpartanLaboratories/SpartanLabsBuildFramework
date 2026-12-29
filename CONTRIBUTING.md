@@ -24,12 +24,12 @@ download.
 | `./gradlew :build-logic:integrationTest` | `build-logic`'s integration set: the Pages workflow's assembly script run with bash on copies of the repository's files, on Linux only (on another system these tests are reported as skipped), and the init script that makes CI's builds ask a mirror of Maven Central first, applied by offline nested builds on any system; is not on `check`, and runs under the root's `integrationTest` |
 | `./gradlew :build-logic:nonfunctionalTest` | `build-logic`'s nonfunctional set, the accessibility of the project site's pages and the check that they load no code or style from another origin; reads the repository's files, starts no nested build, is not on `check`, and runs under the root's `nonfunctionalTest` |
 | `./gradlew dokkaGeneratePublicationHtml` | the API reference, aggregated at the root; not part of `check` |
-| `./gradlew apiDump` | writes the public API of each plugin module and of `markers-core` into its `api/` directory; a change to the API comes with its new dump. It also writes the empty dump of `acceptance-tests`, which has no main source |
-| `./gradlew <set>Test` | one test set, for example `componentTest`, in each module that declares it. `test-harness` and `acceptance-tests` have a task for every set, and one they do not name passes without a test |
+| `./gradlew apiDump` | writes the public API of each plugin module and of `markers-core` into its `api/` directory; a change to the API comes with its new dump. It also writes the empty dumps of `acceptance-tests` and `build-catalog`, which have no main source |
+| `./gradlew <set>Test` | one test set, for example `componentTest`, in each module that declares it. A module the latest release builds has a task for every set, and one it does not declare passes without a test |
 | `./gradlew integrationTest e2eTest nonfunctionalTest` | the sets that start nested builds, in each module that declares one; the root `integrationTest` and `nonfunctionalTest` also run `build-logic`'s sets of those names; not on `check`; the first run downloads about 1.5 GB into `build/testkit/home`, needs the network, Maven Central and the Gradle Plugin Portal, and takes about half an hour on a fast connection |
 | `./gradlew :test-harness:test` | the harness's own gating, component and deterministic tests, which `build` also runs |
 | `./gradlew :acceptance-tests:gatingTest` | the acceptance module's gating tests, which its `check` and `build` run |
-| `./gradlew :build-catalog:check` | the catalog module's gating tests, with the generation of the catalog, its POM and its module metadata they read |
+| `./gradlew :build-catalog:check` | the catalog module's gating tests, with the generation of the catalog, its POM and its module metadata they read, and what the release checks, including detekt over the tests, the empty API dump and the versions the catalog names |
 | `./gradlew :markers-core:check` | the markers' API check, detekt and their gating and component tests, with the generation of the POMs and module metadata they read |
 | `./gradlew :markers-core-commoncheck:check` | compiles the markers' shared sources for JavaScript, after checking that the directory holds Kotlin sources; `build` runs it too |
 
@@ -135,25 +135,25 @@ The included `build-logic` build holds this repository's own conventions. It is 
 sets: gating, component and deterministic run with `check`; integration, the Pages workflow's assembly script run with
 bash on Linux and the init script of CI's mirror applied by offline nested builds, and nonfunctional, the project site's
 accessibility and the check that it loads no code or style from another origin, are off `check` and run under the root's
-`integrationTest` and `nonfunctionalTest`. Its conventions build every module but `test-harness` and `acceptance-tests`,
-which take the nested-build convention alone from it
+`integrationTest` and `nonfunctionalTest`. Its conventions build `markers-core` and `markers-core-commoncheck`. Every
+other module is built by the framework's latest release, and takes from `build-logic` only what no release gives
 ([The modules the latest release builds](#the-modules-the-latest-release-builds)). Each convention is a separate
 concern, applied by id:
 
 | Id | Applied by | Adds |
 |---|---|---|
-| `buildframework.kotlin-jvm` | the catalog module, for its tests alone | the Kotlin JVM plugin, the JDK 21 toolchain, the standard library on `implementation` |
-| `buildframework.plugin-module` | a Gradle plugin module | `java-gradle-plugin` and the Kotlin JVM plugin, language and API version 2.4, Java 17 bytecode, explicit API mode, the binary-compatibility validator, which leaves out what the framework's opt-in marker marks, detekt, the standard library as `compileOnly` |
+| `buildframework.plugin-module` | a Gradle plugin module, after the plugins of the release | the standard library as `compileOnly`, at the version Gradle embeds, and the compiler option `-Xsam-conversions=class` |
 | `buildframework.multiplatform-library` | a Kotlin Multiplatform library | the Kotlin Multiplatform plugin with the JVM target, the JDK 21 toolchain, explicit API mode, language and API version 2.3, Java 11 bytecode and `org.gradle.jvm.version` 11 on the published variants, the markers' standard library 2.3.0 as `api`, the binary-compatibility validator, detekt |
 | `buildframework.markers-line` | a module on the markers line, before `buildframework.publication` | `markersVersion` as the module's version; applied after the publication convention, it fails the build |
 | `buildframework.common-check` | a `<library>-commoncheck` module | the Kotlin Multiplatform plugin with a JavaScript target that compiles `<library>/src/commonMain/kotlin` and runs nothing, the guard `verifySharedSources` before the compilation, the compilation on `check` |
-| `buildframework.test-sets` | any module with tests but `test-harness` and `acceptance-tests`, after the convention or plugin of its kind | the `testSets` extension, one `Test` task per declared set over the kind's test source set (`test` with `java`, `jvmTest` on a multiplatform module, which also gets a `test` task that runs `jvmTest`), the selection on that source set's test task, the JUnit dependencies; it applies neither `java` nor a Kotlin plugin |
+| `buildframework.test-sets` | `markers-core`, after the convention of its kind | the `testSets` extension, one `Test` task per declared set over the kind's test source set (`test` with `java`, `jvmTest` on a multiplatform module, which also gets a `test` task that runs `jvmTest`), the selection on that source set's test task, the JUnit dependencies; it applies neither `java` nor a Kotlin plugin |
 | `buildframework.nested-build-tests` | a module with a set that starts nested builds | the single-permit lock, the two TestKit system properties and the timeout on `integrationTest`, `e2eTest` and `nonfunctionalTest` |
-| `buildframework.publication` | a published module | the publishing plugin with every choice explicit, signing, the POM, Dokka with the organization's theme on a Gradle plugin module and on a multiplatform library, whose root POM depends on its JVM artifact, the `test` repository; a build that publishes only to the `test` repository signs nothing, at any version, whatever key the machine holds (#32); an upload to Maven Central releases nothing, whatever Gradle property is set (#36); a build that releases another module and only uploads this one fails before any task runs (#57) |
+| `buildframework.publication` | a published module that no release builds, `markers-core` | the publishing plugin with every choice explicit, signing, the POM, Dokka with the organization's theme on a multiplatform library, whose root POM depends on its JVM artifact; an upload to Maven Central releases nothing, whatever Gradle property is set (#36); a build that releases another module and only uploads this one fails before any task runs (#57) |
+| `buildframework.test-repository` | every published module, after the plugin or convention that publishes it | the `test` repository at the module's `build/test-repo`, emptied before each publication to it; a build that publishes the module only there signs nothing, at any version, whatever key the machine holds (#32) |
 
 A module applies each concern once: the conventions apply no one another, and no two of them add the same thing.
 
-A module that applies `buildframework.test-sets` declares its test sets in its script:
+`markers-core` applies `buildframework.test-sets` and declares its test sets in its script:
 
 ```kotlin
 import com.spartanlabs.buildlogic.TestSet
@@ -161,41 +161,68 @@ import com.spartanlabs.buildlogic.TestSet
 testSets { declare(TestSet.COMPONENT, TestSet.INTEGRATION) }
 ```
 
+A module the latest release builds has the release's set tasks, and names its sets with `declareTestSets`, which is on a
+script's class path once the script applies a convention of `build-logic`:
+
+```kotlin
+import com.spartanlabs.buildlogic.TestSet
+import com.spartanlabs.buildlogic.declareTestSets
+
+declareTestSets(TestSet.COMPONENT, TestSet.INTEGRATION)
+```
+
+A set named there fails when it selects no test, and `test` runs the named sets that start no nested build.
+
 ## The modules the latest release builds
 
-`test-harness` and `acceptance-tests`, which are never published, are built by the framework's latest release as Maven
-Central serves it, and not by the plugins beside them in this repository. They apply the framework as the README tells a
-library to: the root settings import the released catalog as `spartan`, the root script requests the JVM library plugin
-with `apply false`, and each of the two applies `alias(spartan.plugins.build.jvm.library)`. After it each applies
-`buildframework.nested-build-tests`, the one convention it takes from `build-logic`.
+`build-base`, `build-jvm-library`, `build-publishing`, `build-catalog`, `test-harness` and `acceptance-tests` are built
+by the framework's latest release as Maven Central serves it, and not by the plugins beside them in this repository.
+They apply the framework as the README tells a library to: the root settings import the released catalog as `spartan`,
+the root script requests the JVM library and publishing plugins with `apply false`, and each module applies what it needs
+by alias. From `build-logic` each takes only what no release gives:
+
+| Module | From the release | From `build-logic` |
+|---|---|---|
+| `build-base`, `build-jvm-library`, `build-publishing` | the JVM library and publishing plugins | `buildframework.plugin-module`, `buildframework.nested-build-tests`, `buildframework.test-repository` |
+| `build-catalog` | the JVM library and publishing plugins | `buildframework.test-repository` |
+| `test-harness`, `acceptance-tests` | the JVM library plugin | `buildframework.nested-build-tests` |
 
 - **The release is named in one place**, the version of the catalog that `settings.gradle.kts` imports. Once Maven
-  Central serves the next release, that version moves in a change of its own, opened by Dependabot or by hand:
+  Central serves the next release, that version moves in a change of its own, opened by Dependabot or by hand, or, where
+  a change needs what the release holds, in a commit of its own ahead of the rest of that change.
   `.github/dependabot.yml` lets Dependabot move this version and no other. What the release newly reports or needs, such
-  as a finding, a dump to write again or a setting, is added to that change by hand. A release that breaks this build
-  fails the change's checks and is not taken up. One found faulty later is undone by setting the version back.
+  as a finding, a dump to write again or a setting, is added with the move by hand. A release that breaks this build
+  fails the change's checks and is not taken up. One found faulty later is undone by setting the version back, to
+  `1.1.0` at the lowest: the scripts need the two kinds of module and `kotlinFloor`, which that release brought.
 - **A step that adds, changes or drops the letter** at the end of the version is made by hand: Dependabot offers none
   from `1.0.0` to `1.0.0a`, or from `1.0.0a` to `1.0.0b` or `1.0.1`.
-- **A change to a plugin module reaches the two modules with the release that holds it**, and not before.
-- **Each tool that plugin brings loads once for the whole build.** Gradle loads the copy the root script's `plugins { }`
+- **A change to a plugin module reaches this build with the release that holds it**, and not before. So each release is
+  built, checked and published by the one before it.
+- **Each tool those plugins bring loads once for the whole build.** Gradle loads the copy the root script's `plugins { }`
   block asks for, gives it to every module and hides the one `build-logic` brings. So the root script also names each of
-  them, the Kotlin plugin, detekt and the validator, from `gradle/libs.versions.toml`, and Gradle takes the newer of the
-  two versions: a tool moved in that file moves for every module at once. A version below the release's has no effect
-  there, and a tool that a later release adds gets its line in the block.
-- **What their sources do not meet is switched off in their scripts**: detekt in both, and in `test-harness` explicit
-  API mode and the API dump as well. `acceptance-tests` keeps those two on. It has no main source, so its dump is empty,
-  and it is committed because `apiCheck` fails without it.
-- **Their test sets** are named in the script's `testSets`. The plugin registers a task for every set, lets one without
-  tests pass, and runs all of them under `test`. The two statements below that value make a named set fail when it
-  selects no test, and keep the sets that start nested builds out of `test`. A module that gains or loses a set changes
-  that value and the list in its `TestSetsGatingTest`, which fails until both match the set folders.
+  them, the Kotlin plugin, detekt, the validator, Dokka and the Maven publish plugin, from `gradle/libs.versions.toml`,
+  and Gradle takes the newer of the two versions: a tool moved in that file moves for every module at once. A version
+  below the release's has no effect there, and a tool that a later release adds gets its line in the block.
+- **The values the four published modules share** are constants of `RepositoryBuild`, such as the Java floor and the
+  repository's address, and so are those of the plugin modules alone, such as the Kotlin floor. Each script states its
+  own in `spartanBuild`, since `build-logic` takes nothing from a release and cannot compile that block, and a gating
+  test of `build-logic` holds the four scripts to them.
+- **The four published modules meet every convention** of the release. `build-jvm-library` has no public API and
+  `build-catalog` no main source, so their dumps are empty, and they are committed because `apiCheck` fails without them.
+- **What a test module's sources do not meet is switched off in its script**: detekt in both, and in `test-harness`
+  explicit API mode and the API dump as well. `acceptance-tests` keeps those two on. It has no main source, so its dump
+  is empty, and it is committed for the same reason.
+- **Each module's test sets** are named by one call of `declareTestSets`. The release's plugin registers a task for every
+  set and lets one without tests pass. A module that gains or loses a set changes that call and the list in its
+  `TestSetsGatingTest`, which fails until both match the set folders.
 
 ## A plugin module
 
-A module that holds a plugin of the framework applies `buildframework.plugin-module`, `buildframework.test-sets`,
-`buildframework.nested-build-tests` and `buildframework.publication`, declares its plugin in `gradlePlugin`, and sets
-the name and the description of its POM. `build-base/build.gradle.kts`, `build-jvm-library/build.gradle.kts` and
-`build-publishing/build.gradle.kts` are the examples.
+A module that holds a plugin of the framework applies `java-gradle-plugin`, the release's JVM library and publishing
+plugins and, after them, `buildframework.plugin-module`, `buildframework.nested-build-tests` and
+`buildframework.test-repository`. It states its settings in `spartanBuild`, names its test sets with `declareTestSets`,
+declares its plugin in `gradlePlugin` and leaves logback out of its tests' run time. `build-base/build.gradle.kts`,
+`build-jvm-library/build.gradle.kts` and `build-publishing/build.gradle.kts` are the examples.
 
 - **The plugins it carries** come from their catalog entries: `implementation(libs.plugins.detekt.marker())`. A plugin
   it only reacts to is `compileOnly`, and one class of the module alone names that plugin's types: Gradle then loads the
@@ -224,12 +251,14 @@ the name and the description of its POM. `build-base/build.gradle.kts`, `build-j
   directory. The dump of `build-jvm-library` is empty, because its classes are internal, and it is committed all the
   same: `apiCheck` fails without it.
 - **detekt analyses its tests too**, at the default rule set's 120 characters a line.
+- **Its two floors** are promises. The classes are Java 17, since Gradle 9 runs on it, and Kotlin 2.4.0, the one Gradle
+  9.7.1 embeds, reads them. `check` holds both.
 
 ## A catalog module
 
-`build-catalog` publishes the framework's version catalog. It applies `version-catalog`, `buildframework.kotlin-jvm`,
-`buildframework.test-sets` and `buildframework.publication`, and no nested-build convention. The Kotlin plugin is there
-for its tests alone: the module has no main source and no API reference.
+`build-catalog` publishes the framework's version catalog. It applies `version-catalog`, the release's JVM library and
+publishing plugins and `buildframework.test-repository`, and no nested-build convention. The JVM library plugin is there
+for its tests alone: the module has no main source, publishes no jar and has no API reference.
 
 - **Its `catalog` block** imports `gradle/libs.versions.toml` and adds the framework's three plugins at the build's
   version, `build-base`, `build-jvm-library` and `build-publishing`.
@@ -242,7 +271,8 @@ for its tests alone: the module has no main source and no API reference.
 
 `markers-core` is the repository's Kotlin Multiplatform library. It applies, in this order,
 `buildframework.markers-line`, `buildframework.multiplatform-library`, `buildframework.test-sets`,
-`buildframework.nested-build-tests` and `buildframework.publication`, and sets the name and the description of its POM.
+`buildframework.nested-build-tests`, `buildframework.publication` and `buildframework.test-repository`, and sets the name
+and the description of its POM.
 
 - **Its version** is `markersVersion` of the root `gradle.properties`, which `buildframework.markers-line` sets before
   `buildframework.publication` reads the version once.
@@ -290,9 +320,9 @@ for its tests alone: the module has no main source and no API reference.
   as `test-harness`'s tests do, with a copy of `LogbackProviderSessionListener`, its `META-INF/services` file and a
   `testImplementation` of `junit-platform-launcher`: the listener sets the system property `slf4j.provider` only while
   slf4j binds, before any test runs. Set on a `Test` task, the property also reaches the copies of slf4j in Gradle's
-  test worker and in the Tooling API, which cannot load logback and print an error, and every nested build. A module on
-  the framework's JVM library plugin has logback at run time already: it names it in the same way, or leaves it out of
-  `testRuntimeClasspath`, as `acceptance-tests` does.
+  test worker and in the Tooling API, which cannot load logback and print an error, and every nested build. A module the
+  latest release builds has logback at run time already: it names it in the same way, as `test-harness` does, or leaves
+  it out of `testRuntimeClasspath`, as every other one here does.
 - The harness is compiled for Java 17, the level of a plugin module, so that a plugin module's tests can depend on it: a
   test class path asks for the module's own Java level, and a variant of a newer level does not resolve there.
 - **A sample's script that a test must observe at configuration time records it in a file; it does not print a line.**
@@ -320,8 +350,9 @@ publication convention, is not in the API reference and reads no signing key.
   other is the script of one more module of it. So a new block of the README is built without a change to the test. A
   block that is no build script, such as a library's own source, does not fit that rule and needs a place in
   `ReadmeLibrary`.
-- **A new module of the framework line** is added to the script's list of four, `frameworkModules`, and to
-  `AcceptanceRepositories.MODULES`.
+- **A new module of the framework line** is added to the script's list, `frameworkModules`, to
+  `AcceptanceRepositories.MODULES`, to the modules that `test-harness`'s `RepositoryReleaseIntegrationTest` names, and,
+  with its script, to `build-logic`'s `PublishedModuleScriptsGatingTest`.
 - **Its gating tests** run on `check` and start no nested build.
 
 ## The catalogs
@@ -387,5 +418,6 @@ version alone, `1.0.0`, and a markers release has `markers-core-<version>`.
   not necessarily dropped and can still be published. When the validation failed, nothing was published, and the same
   version can be uploaded again once the cause is corrected. The wait is `SONATYPE_CLOSE_TIMEOUT_SECONDS` in
   `gradle.properties`.
-- **After a framework release**, this repository's own build moves to it in a change of its own
+- **After a framework release**, this repository's own build moves to it, in a change of its own or, where a change needs
+  what the release holds, in a commit of its own ahead of the rest
   ([The modules the latest release builds](#the-modules-the-latest-release-builds)).

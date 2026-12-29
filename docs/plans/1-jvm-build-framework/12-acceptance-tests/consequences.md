@@ -213,6 +213,8 @@ What the build leaves open. What the design leaves out on purpose is in the plan
   classifier and not through the module metadata. The issue asks for no javadoc variant. `PluginModuleFilesEndToEndTest`
   asserts the javadoc jar as a file and the sources variant, and nothing of a javadoc variant, so one added later
   changes no assertion here.
+  > **Corrected 2026-12-29 (#79 as built):** the framework's publishing plugin configures the javadoc jar now. The gap
+  > stays: it is a file of the publication, and no variant.
 - **The fixture of the framework's files has no test of its own, and its release branch has not run.**
   `FrameworkFilesFixture` writes a published file's name as the tests do: at a snapshot version it replaces the
   timestamp and the build number after the version with `-SNAPSHOT`, and at a release version it keeps the name as

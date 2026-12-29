@@ -83,6 +83,9 @@ requires, and its own project site.
 > are to follow, as [section 7.1](../65-roadmap-after-1-0-0/architecture.md#71-this-repositorys-own-build) of the
 > roadmap says.
 
+> **Corrected 2026-12-29 (#79 as built):** the latest release also builds `build-base`, `build-jvm-library`,
+> `build-publishing` and `build-catalog`. `build-logic` still builds `markers-core` and `markers-core-commoncheck`.
+
 **Acceptance.**
 
 1. The five artifacts above are on Maven Central under `io.github.spartanlaboratories`.
@@ -402,6 +405,10 @@ for JavaScript.
 > `acceptance-tests` through its JVM library plugin. This part configures the other modules, still without the
 > framework's plugins, and gives the two the nested-build convention. See
 > [`../23-self-hosting/plan.md`](../23-self-hosting/plan.md#53-what-each-module-takes-and-from-where), section 5.3.
+
+> **Corrected 2026-12-29 (#79 as built):** the release's plugins configure and publish the four modules of the framework
+> line too. This part configures the markers' modules, and gives the modules on the release the plugin-module,
+> nested-build and test-repository conventions.
 
 - **Placement.** An included, unpublished `build-logic` build of precompiled script plugins, as the libraries' build logic
   is today; the root `settings.gradle.kts` and `build.gradle.kts`; `gradle/libs.versions.toml` and a second catalog file.

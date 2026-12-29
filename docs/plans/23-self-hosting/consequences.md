@@ -58,8 +58,8 @@ build, with its verdict:
 | Module | Built by a release | Why |
 |---|---|---|
 | `test-harness`, `acceptance-tests` | From this change on | They publish nothing, and the JVM library plugin of `1.0.0` gives them what `build-logic` gave |
-| `build-catalog`, for its tests | With [#79][i79] | The last user of `buildframework.kotlin-jvm`. Its script changes once, together with its publication |
-| `build-base`, `build-jvm-library`, `build-publishing` | With [#79][i79] | Their scripts change once, together with their publication, which no release can take yet |
+| `build-catalog`, for its tests | With [#79][i79] | The last user of `buildframework.kotlin-jvm`. Its script changes once, together with its publication. **Met** by [#79][i79] |
+| `build-base`, `build-jvm-library`, `build-publishing` | With [#79][i79] | Their scripts change once, together with their publication, which no release can take yet. **Met** by [#79][i79] |
 | `markers-core` | With [#80][i80] | No release configures a multiplatform module yet |
 | `markers-core-commoncheck` | Never | It goes when [#20][i20] gives the markers their JavaScript target |
 | `build-logic` | Never | It has to build whatever a release does |
@@ -76,6 +76,7 @@ What each of the roadmap's later units takes from here is in
 - **[#79][i79], `self-publication`.** The need it has of this unit is met. It still waits for the release process
   ([SpartanLaboratories/.github#36][gh36]) and for a release that holds [#78][i78]. The script that compares the
   published files of two trees ([`plan.md`](plan.md#93-the-published-files-compared) section 9.3) serves it too.
+  > **Met 2026-12-29 (#79 as built):** the release builds the four modules.
 - **[#70][i70], `gradle-version`.** The wrapper now moves only to a Gradle that the release in the settings runs on,
   since that release builds two modules. Until this change no release was part of the build. A Gradle that renames its
   slf4j provider also needs an edit of `LoggingProviderGatingTest` (section 8).
@@ -134,9 +135,9 @@ The follow-ups of [`plan.md`](plan.md#follow-ups) section 13, and what else is s
 | `test-modules-conventions`: the 20 declarations of `test-harness` that name no visibility, its API dump, and detekt's 344 and 57 findings; then the lines of the two scripts that switch the conventions off go ([`plan.md`](plan.md#23-what-the-two-modules-meet-of-it) section 2.3) | An issue of its own, which is not filed yet. The roadmap's [section 10.3](../65-roadmap-after-1-0-0/architecture.md#103-what-waits-and-for-what) makes it due with this change. Not decided: whether it is filed now, or once [#71][i71] has settled what a module that holds only tests takes. `acceptance-tests` is one | The two modules under every convention of the plugin that builds them |
 | How the framework numbers its own bug-fix releases: with a higher last number alone, or with a letter too. The README allows both ([How releases are versioned](../../../README.md#how-releases-are-versioned)) | **Decided** for the first bug-fix release, which [#63][i63] makes: `1.0.1`, a higher last number and no letter. Open for the bug-fix releases after it | With the last number alone, Dependabot offers every later release here, and no step is left to make by hand (section 8) |
 | The first runs on GitHub with the import in the settings ([`plan.md`](plan.md#95-what-only-a-run-on-github-shows) section 9.5) | CI on this change, before the merge; the Pages workflow at the merge; `release.yml` at the next change that moves a version | The plan's assumption 1 shown (section 9), and each workflow seen to resolve the release. The runs are later than this file, so it does not say how they came out |
-| The version in the settings moved to the next release, and a look at the change Dependabot opens for it | The change that follows the first release after this one, by Dependabot where it offers the move and else by hand (section 8) | This repository on its newest release, and the plan's assumption 3 shown. The first change that Dependabot opens shows assumption 2 (section 9) |
+| The version in the settings moved to the next release, and a look at the change Dependabot opens for it | The change that follows the first release after this one, by Dependabot where it offers the move and else by hand (section 8) | This repository on its newest release, and the plan's assumption 3 shown. The first change that Dependabot opens shows assumption 2 (section 9). **Closed** by [#79][i79], which moves the version to `1.2.0` by hand. What Dependabot opens is still to be seen |
 | Whether Dependabot reads the version: the settings script among the files that the repository's page Insights, Dependency graph, Dependabot lists | A look right after the merge | A mistake in the file found before the first release that needs it |
-| The two test-set statements that both scripts repeat, in one place | [#79][i79], which gives four more modules the same need | One definition instead of a copy in each script |
+| The two test-set statements that both scripts repeat, in one place | [#79][i79], which gives four more modules the same need | One definition instead of a copy in each script. **Closed** by [#79][i79]: `declareTestSets` |
 | The action pins of the workflows moved by the same Dependabot file | A later change to that file. It has no issue: no move of a library needs it ([the roadmap](../65-roadmap-after-1-0-0/architecture.md#103-what-waits-and-for-what), section 10.3) | Pins that do not grow old unnoticed |
 | The mirror for the Pages workflow | [#74][i74] | A deploy of the site that Maven Central's answer 429 does not fail |
 
@@ -149,6 +150,7 @@ What the change leaves open. What it leaves out on purpose is in the plan's non-
 
 - **A change to the framework reaches the two modules late.** It builds them only once it is released and the version in
   the settings has moved.
+  > **Corrected 2026-12-29 (#79 as built):** this now holds for the six modules on the release.
 - **Dependabot does not offer every release.** It passes over one that does not end as the version in the settings does:
   from `1.0.0` it offers no `1.0.0a`, and from `1.0.0a` no `1.0.0b` and none without a letter, such as `1.0.1`
   ([`plan.md`](plan.md#51-what-names-the-release) section 5.1). So a step that adds, changes or drops the letter is made
@@ -162,6 +164,8 @@ What the change leaves open. What it leaves out on purpose is in the plan's non-
 - **The gating tests read most of the two scripts as text.** They hold that the statements stand there. Java 17 alone is
   read from the class files, and the logging provider of `acceptance-tests` in its test JVM. That a set without a test
   fails was tried by hand ([`plan.md`](plan.md#94-faults-put-in-on-purpose) section 9.4), and no test repeats it.
+  > **Closed in part 2026-12-29 (#79 as built):** `KotlinModuleConventionsIntegrationTest` shows that a named set
+  > without a test fails. The gating tests still read the scripts as text.
 - **A test names two internal classes of Gradle.** `LoggingProviderGatingTest` compares the logging provider of the test
   JVM of `acceptance-tests` with `StaticLoggerProvider` and `OutputEventListenerBackedLoggerContext`. Gradle promises
   neither name, so an upgrade that renames one fails the test although the provider is the right one.
@@ -176,7 +180,7 @@ The assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and what is kno
 |---|---|
 | 1: the hosted runners resolve the release through CI's mirror | Open until CI's first run on this change (section 7). It holds in a build with an empty Gradle home on a work machine |
 | 2: Dependabot reads the version of a catalog that the settings import, and GitHub accepts its change | Open until Dependabot opens its first change, which the first release may not bring (section 8) |
-| 3: a later release runs on this build's Gradle and beside its own tools | Open until the settings name the first release after this change (section 7) |
+| 3: a later release runs on this build's Gradle and beside its own tools | Open until the settings name the first release after this change (section 7). **Since [#79][i79] (2026-12-29):** settled for `1.2.0`; open again with each later release |
 
 [i17]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/17
 [i18]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/18

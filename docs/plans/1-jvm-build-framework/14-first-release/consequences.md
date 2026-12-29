@@ -154,6 +154,7 @@ work after it takes from here:
   it. The README's library applies no plugin of the framework in its root.
 - **[#39][i39] and [#56][i56]**, open: two branches of the publication convention that no published module reaches. The
   nine publications of the release take neither.
+  > **Closed 2026-12-29 (#79 as built):** [#56][i56] ends with the convention's plugin-module branch.
 - **[#60][i60] and [#61][i61]**, closed by this change: two faults in the look of the dark headers. The word "SPARTAN"
   of the redrawn logo could not be read on the project site's and the API reference's, and on a narrow screen the
   reference's had a black row with the version. They are corrected before the release because a javadoc jar keeps the
@@ -182,7 +183,7 @@ What this unit does with the rows of the landed units' files that concern it. Th
 | #8, [section 7](../8-publishing-plugin/consequences.md#7-follow-ups-this-unit-leaves): three rules in the README's account | Met there too |
 | #8, section 7: the setting `repository.defaultBranch` and the block `checks`, looked at once more | Met: the first is `repository.sourceRef`, the second stays ([`plan.md`](plan.md#52-the-settings-surface-frozen) section 5.2) |
 | #9, [section 7](../9-published-output-checks/consequences.md#7-follow-ups-this-unit-leaves): the names of the checks, their settings and the release-tag property, looked at once more | Met: all stay |
-| #9, known gap ([section 8](../9-published-output-checks/consequences.md#8-known-gaps)): no test uploads to Maven Central | Stays: the framework's own release runs none of the checks, so the first upload with them is that of the first library that moves |
+| #9, known gap ([section 8](../9-published-output-checks/consequences.md#8-known-gaps)): no test uploads to Maven Central | Stays: the framework's own release runs none of the checks, so the first upload with them is that of the first library that moves. Since [#79][i79] the framework's releases of its own line run the checks |
 | #10, [section 7](../10-published-version-catalog/consequences.md#7-follow-ups-this-unit-leaves): the catalog published at `1.0.0`, and the README's account | The account is met. The publication is the release's |
 | #11, [section 7](../11-markers/consequences.md#7-follow-ups-this-unit-leaves): the markers' first release at `1.0.0` | Both changelogs are met. The publication is the release's |
 | #12, [section 7](../12-acceptance-tests/consequences.md#7-follow-ups-this-unit-leaves): the test of the README's snippets | Met: `ReadmeSnippetsEndToEndTest` |
@@ -280,6 +281,7 @@ The assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and what is kno
 [i59]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/pull/59
 [i60]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/60
 [i61]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/61
+[i79]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/79
 [g33]: https://github.com/SpartanLaboratories/.github/issues/33
 [g35]: https://github.com/SpartanLaboratories/.github/issues/35
 [k83]: https://github.com/SpartanLaboratories/KotlinBottools/issues/83

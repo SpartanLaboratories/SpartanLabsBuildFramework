@@ -102,7 +102,7 @@ Each of these has a place in the roadmap. What is to change in an issue's text i
 |---|---|---|---|
 | This repository | The twenty-six open at the baseline | A unit with an order, or a reason to wait | 10.1, 10.3 |
 | This repository | [#16][i16] | Closed or built, as the design of unit 19 settles | 10.3 |
-| This repository | [#39][i39], [#56][i56] | Ended by this repository's own build on releases: the first has nothing left to do and closes with this roadmap, the second closes with `self-publication` (5b) | 10.3 |
+| This repository | [#39][i39], [#56][i56] | Ended by this repository's own build on releases: the first has nothing left to do and closes with this roadmap, the second closes with `self-publication` (5b). [#56][i56] is **closed** by [#79][i79] | 10.3 |
 | This repository | [#71][i71] | The Java floor's check for a module that is not published. It also decides for `acceptance-tests`, a module that holds only tests | 6, 7.1 |
 | SpartanGraphics | [SpartanGraphics#22][sg22] | A second roadmap with nine issues of this one. Four things it settles are part of this design | 2 |
 | Five libraries | [KotlinBottools#89][kb89], [WebTools#128][wt128], [WebTools#129][wt129], [MyGameTools#162][mgt162], [GeneralTools#41][gt41], [SpartanGraphics#20][sg20] | The moves | 10.1 |
@@ -154,6 +154,8 @@ own build as the third thing the roadmap covers.
 **To close:** [#39][i39], with the reason [`architecture.md`](architecture.md#103-what-waits-and-for-what) section 10.3
 gives. [#56][i56] closes with `self-publication` (5b).
 
+> **Closed 2026-12-29 (#79 as built):** [#56][i56] is closed by [#79][i79].
+
 ### 8.2 What waits
 
 These wait for evidence, each with the rule that then settles it
@@ -164,7 +166,7 @@ its rule says so.
 |---|---|
 | A published test harness, the unit `published-test-harness` | KotlinBottools' move and WebTools' first move, which show whether both keep tests that start nested builds |
 | The conventions unit 2 switches off in `test-harness` and `acceptance-tests`, the unit `test-modules-conventions` | Unit 2, which shows what each of the two modules meets as it is. Shown by [#23][i23]: detekt in both, and in `test-harness` explicit API mode and the API dump as well ([`../23-self-hosting/consequences.md`](../23-self-hosting/consequences.md#7-follow-ups-this-unit-leaves), section 7) |
-| [#56][i56] | `self-publication` (5b) |
+| [#56][i56] | `self-publication` (5b). **Closed** by [#79][i79] |
 | [#16][i16] | The design of the library's root, [#17][i17] with [#18][i18] |
 | A platform (BOM) module in the publishing plugin, the unit `platform-modules` | A second library that has one |
 | A plugin of the framework for Gradle plugin modules, with an id of its own | A second repository that publishes a Gradle plugin |
@@ -234,6 +236,7 @@ baseline, what a trial build has shown, or what first shows whether it holds.
 [i71]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/71
 [i73]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/73
 [i74]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/74
+[i79]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/79
 [gh36]: https://github.com/SpartanLaboratories/.github/issues/36
 [gh37]: https://github.com/SpartanLaboratories/.github/issues/37
 [kb6]: https://github.com/SpartanLaboratories/KotlinBottools/issues/6

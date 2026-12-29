@@ -74,6 +74,8 @@ repository's own modules, and both stay:
 - **`buildframework.test-sets`**, with its own `TestSet`, registers the set tasks of this repository's modules, because
   a build cannot apply a plugin it is still building. `test-harness` and `acceptance-tests` move onto a release of the
   framework in [#23][i23].
+  > **Corrected 2026-12-29 (#79 as built):** the plugin modules and the catalog take their set tasks from the release
+  > and name them with `declareTestSets`. `buildframework.test-sets` serves `markers-core` alone.
 - **`build-logic/build.gradle.kts`** keeps its own copies of `GenerateBuildVersions`, `marker()` and `notation()`,
   because a build cannot use its main classes in its own script
   ([`plan.md`](plan.md#510-what-build-logic-and-the-harness-gain) section 5.10).

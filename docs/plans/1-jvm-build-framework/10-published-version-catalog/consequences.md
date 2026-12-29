@@ -202,6 +202,8 @@ What the build leaves open. What the design leaves out on purpose is in the plan
   plugin module without the Kotlin JVM plugin has no Dokka`, pins that the module has neither Dokka nor its task, and no
   test builds the jar. No module of this build is of that kind: the three plugin modules get both plugins from
   `buildframework.plugin-module`.
+  > **Closed 2026-12-29 (#79 as built):** the convention's branch is gone, and the publishing plugin refuses such a
+  > module with a reason ([#56][i56]).
 
 ## 9. The plan's assumptions
 
@@ -256,4 +258,5 @@ shown here: a file repository takes it in [#12][i12]'s tests, and Maven Central 
 [i38]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/38
 [i39]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/39
 [i46]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/46
+[i56]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/56
 [g32]: https://github.com/SpartanLaboratories/.github/issues/32

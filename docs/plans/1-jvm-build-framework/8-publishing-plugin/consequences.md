@@ -115,6 +115,8 @@ parent's [section 3](../consequences.md#3-adoption) says. These do the same work
 - **`buildframework.publication`**, with `PublicationDefaults.kt`, publishes this repository's own modules, because a
   build cannot apply a plugin it is still building. Its POMs have the licence's long name with an `http` address, and an
   SCM connection over `git://`, where the plugin writes other forms ([#33][i33], section 5).
+  > **Corrected 2026-12-29 (#79 as built):** the latest release publishes the four modules of the framework line. The
+  > convention publishes `markers-core` alone.
 - **KotlinBottools' convention `bottools.published-library` and its twin in WebTools** are the source of the port, with
   their tests; [`plan.md`](plan.md#2-current-state) section 2 says where each part and each test case went. Each library
   removes its own copy in its move.
