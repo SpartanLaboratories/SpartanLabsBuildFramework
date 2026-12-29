@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-29T03:30:48Z",
+  "generated": "2026-12-29T04:55:17Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "7745306"
+    "sha": "d630027"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -263,8 +263,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 69,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-29T03:47:34Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -7739,7 +7741,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 69,
       "title": "Test fixtures of a published module",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-25",
       "parent": null,
       "waitsOn": [],
@@ -7747,13 +7750,13 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 65,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 129,
           "repo": "SpartanLaboratories/WebTools",
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "69-test-fixtures/dashboard.html",
@@ -7761,9 +7764,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": "feat/issue-69-test-fixtures",
       "system": "publishing-plugin",
       "step": "document",
-      "detail": "The state boards of the changed systems show the test fixtures as built at the code-landing commit.",
+      "detail": "Document: 7 of 7 stages done; every stage done.",
       "since": "2026-12-29T01:47:25Z",
-      "updated": "2026-12-29T03:28:15Z",
+      "updated": "2026-12-29T03:32:15Z",
       "qa": [
         {
           "pass": 1,
@@ -8761,7 +8764,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 69,
           "title": "Test fixtures of a published module",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 68,
