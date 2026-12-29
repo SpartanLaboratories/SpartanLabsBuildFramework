@@ -11,8 +11,8 @@
 
 ## 1. Published artifacts
 
-This change publishes nothing. What it adds reaches a build with the framework's next feature release, `1.1.0` or
-`1.2.0` ([`plan.md`](plan.md#83-the-version) section 8.3).
+This change publishes nothing. What it adds reaches a build with the framework's next feature release, `1.2.0`
+([`plan.md`](plan.md#83-the-version) section 8.3).
 
 - **`io.github.spartanlaboratories:build-publishing`** has two public types more, `TestFixturesSettings` and the enum
   `TestFixturesPublication`. The enum's value `PUBLISHED` stands behind `@ExperimentalSpartanBuildApi`, so the API dump
@@ -43,8 +43,8 @@ This change publishes nothing. What it adds reaches a build with the framework's
   comment of the build script.
 - **Tests:** nine new classes, eight in `build-publishing` and one in `acceptance-tests`, and the classes and the test
   support that hold what changes ([`plan.md`](plan.md#9-test-plan) section 9).
-- **Changed at the root:** `README.md`, `CHANGELOG.md` and `CONTRIBUTING.md`, and `gradle.properties` only where the
-  version moves.
+- **Changed at the root:** `README.md`, `CHANGELOG.md` and `CONTRIBUTING.md`, and `gradle.properties`, whose `version`
+  moves to `1.2.0`.
 - **Changed documents of earlier work:** three dated notes in the framework's design
   ([`plan.md`](plan.md#82-the-landed-documents) section 8.2).
 - **Not changed:** `build-jvm-library`, `build-catalog`, `build-logic`, `test-harness`, `markers-core` and
@@ -56,11 +56,11 @@ This change publishes nothing. What it adds reaches a build with the framework's
 - **What changes for a command:** `./gradlew :build-publishing:integrationTest` runs two classes more, and
   `./gradlew :acceptance-tests:e2eTest` one class and three blocks of the README more, so both take longer.
   `./gradlew :acceptance-tests:nonfunctionalTest` has a module with published fixtures in its builds.
-- **What runs on GitHub before the merge:** CI, and `post-footer.yml`, which builds nothing. The release workflow starts
-  on a pull request that changes `gradle.properties` or the workflow itself (`.github/workflows/release.yml:24-27`), so
-  it rehearses the release only where the version moves.
+- **What runs on GitHub before the merge:** CI; the release workflow, since `gradle.properties` changes
+  (`.github/workflows/release.yml:24-27`), which rehearses the release and publishes nothing; and `post-footer.yml`,
+  which builds nothing.
 - **What the merge to `main` does:** CI and the Pages workflow run, as for every merge. From then on the README
-  describes the setting, which Maven Central does not serve until the release that holds it.
+  describes the setting and names the catalog of `1.2.0`, which Maven Central does not serve until that release.
 
 ## 3. Adoption
 
@@ -83,7 +83,7 @@ section 2.5). Each takes it in work of its own, once a release holds it.
   script, whose value replaces the convention's.
 - **A consumer asks for fixtures by the coordinates of the module that has them.** An umbrella such as KotlinBottools'
   `bottools`, which re-exports its modules, has none of its own. Both modules of the table are published under the group
-  and the name of their project, so neither gains a second capability.
+  and the name of their project, so neither gains a second capability or meets what Gradle refuses with one (section 8).
 - **A build that includes the library's own build gets the fixtures from there,** kept-out ones too
   ([`plan.md`](plan.md#22-the-facts-this-work-rests-on) section 2.2). MagicBot is to include KotlinBottools' build in
   that way, but its build has to work from a repository too, where only published fixtures exist
@@ -124,6 +124,8 @@ section 12. What this change means for them besides:
   of them ([`plan.md`](plan.md#4-non-goals) section 4), and none is closed here. What the checks read of the fixtures is
   free of [#91][i91] and [#95][i95] too: its switches go through `flatMap`, and the fixtures' files and their
   coordinates are two lists, the form [#95][i95] proposes for the module's own class path, which keeps its map.
+- **A fifth defect has no issue yet:** two of those checks read files on a module's own class path that no consumer gets
+  (section 7). On the fixtures' class paths they pass such files over.
 - **[#86][i86]**, open: a versioned class built for a newer release than its folder names. It now holds for the jar of
   published fixtures too, which `verifyJavaFloor` reads with the same scan.
 - **[#84][i84]**, open: the inputs of the umbrella checks. Nothing here touches it.
@@ -144,7 +146,7 @@ What this change does with the rows of the landed documents that concern it.
 | #68, [section 4](../68-kotlin-consumer-floor/consequences.md#4-sibling-units): this unit's design says whether the classes of published fixtures are held to the Kotlin floor | Met: they are, while the module publishes them on purpose ([`plan.md`](plan.md#56-what-the-other-checks-read) section 5.6) |
 | #68, [section 8](../68-kotlin-consumer-floor/consequences.md#8-known-gaps): the classes of a further variant pass the check of the Kotlin floor | Met for fixtures published on purpose. Stays for fixtures while the setting is unset, and for every other variant |
 | #78, [section 4](../78-plugin-and-catalog-modules/consequences.md#4-sibling-units): this unit's design says which kinds of module its check is for | Met: a library and a Gradle plugin module ([`plan.md`](plan.md#55-the-check) section 5.5) |
-| #68, [section 7](../68-kotlin-consumer-floor/consequences.md#7-follow-ups-this-unit-leaves), and #78, [section 7](../78-plugin-and-catalog-modules/consequences.md#7-follow-ups-this-unit-leaves): the release of `1.1.0` | Stays. It holds this change where this lands first |
+| #68, [section 7](../68-kotlin-consumer-floor/consequences.md#7-follow-ups-this-unit-leaves), and #78, [section 7](../78-plugin-and-catalog-modules/consequences.md#7-follow-ups-this-unit-leaves): the release of `1.1.0`, then the change that moves this repository's settings to it | Released on 2026-12-29 from `main` at `52c27b7`, without this change. The settings' move stays |
 | #78, sections 7 and [8](../78-plugin-and-catalog-modules/consequences.md#8-known-gaps): the rows of [#91][i91] and [#92][i92] | Stay (section 5) |
 | #68 and #78, section 8 of each: how long a first run of the nested-build tests takes | Stays (section 8) |
 | #8, [section 3](../1-jvm-build-framework/8-publishing-plugin/consequences.md#3-adoption): KotlinBottools' skip and its check have no counterpart in the plugin | The setting and the check are the counterpart. That library keeps its own until [KotlinBottools#17][kb17] |
@@ -162,10 +164,11 @@ The follow-ups of [`plan.md`](plan.md#follow-ups) section 13, and what else is s
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
 | CI's first run with this change | The pull request, before the merge | What the longer sets take in CI's jobs |
-| The release that holds the setting | A step of its own ([Releases](../../../CONTRIBUTING.md#releases)), then the change that moves this repository's settings to it ([The modules the latest release builds](../../../CONTRIBUTING.md#the-modules-the-latest-release-builds)) | The setting and the check on Maven Central, which [KotlinBottools#17][kb17] and [WebTools#129][wt129] wait for |
+| The release of `1.2.0` | A step of its own ([Releases](../../../CONTRIBUTING.md#releases)), then the change that moves this repository's settings to it ([The modules the latest release builds](../../../CONTRIBUTING.md#the-modules-the-latest-release-builds)) | The setting and the check on Maven Central, which [KotlinBottools#17][kb17] and [WebTools#129][wt129] wait for |
 | `PUBLISHED`, and what follows from it alone, out of Experimental | A release after a consumer has built against fixtures published with the setting. For KotlinBottools' fixtures that consumer is to be MagicBot ([C1][kb-c1]) | Both values of the setting as Stable Core, with the promotion named in the CHANGELOG |
 | The binary-compatibility dump of published fixtures | When a consumer needs one | `apiCheck` holds what a consumer's tests compile against (section 8) |
 | The skip and the variants that two libraries write by hand | The work section 3 names for each | One way to say what happens to a module's fixtures, and one check of it |
+| Files of no module on a module's own runtime class path, such as Gradle's API and test kit | An issue of its own, which is still to be filed | `verifyJavaFloor` and `verifyNoLoggingBackend` pass a module that has them. Today both fail a Gradle plugin module with `implementation(gradleTestKit())`, although no consumer gets those files. `ConsumerClassPath` leaves them out of what is read of the fixtures already |
 
 The boards have an owner of their own and are not edited with this change ([`plan.md`](plan.md#84-the-boards) section
 8.4).
@@ -183,6 +186,18 @@ What the change leaves open. What it leaves out on purpose is in the plan's non-
   finding (section 7).
 - **The opt-in holds in Kotlin scripts alone.** `valueOf("PUBLISHED")` and a Groovy script take the experimental value
   without it ([`plan.md`](plan.md#51-the-setting) section 5.1).
+- **A library cannot keep its fixtures out where something reads the artifacts of its publication before the plugin's
+  turn.** Gradle takes no change of the publication after that, and the build fails with its refusal
+  ([`plan.md`](plan.md#52-kept-out) section 5.2).
+- **Under `PUBLISHED` an explicit API mode that a script chose for the fixtures can give way to the module's own:** one
+  chosen before the publishing plugin came, and some that are chosen after it. It does not come back where a later value
+  takes `PUBLISHED` back ([`plan.md`](plan.md#53-published-on-purpose) section 5.3).
+- **Two modules whose projects share a group and a name cannot both be used for their fixtures by one consumer,** where
+  they are published under other coordinates. Gradle refuses the two on one class path
+  ([`plan.md`](plan.md#54-the-coordinates-a-consumer-asks-for) section 5.4).
+- **Where a module publishes its fixtures under other coordinates than its project's, nothing may use them while the
+  module is still being configured,** neither through a class path that holds them nor by reading the artifacts of the
+  publication. Gradle then refuses the second capability (the same section).
 - **Coordinates that a script changes after its `afterEvaluate` actions are not seen,** and a consumer then does not
   find the fixtures by them ([`plan.md`](plan.md#54-the-coordinates-a-consumer-asks-for) section 5.4).
 - **Strict dependency locking needs lock state for `kotlinFloorTestFixturesClasspath`** in every module with
@@ -194,12 +209,12 @@ What the change leaves open. What it leaves out on purpose is in the plan's non-
 
 ## 9. The plan's assumptions
 
-The assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and what is known of each at the baseline.
+The assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and what is known of each before the landing.
 
 | Assumption | Outcome |
 |---|---|
-| 1: the code of the plan's section 6 compiles in the module and passes detekt | Open until the build. It did on a copy of the baseline ([`plan.md`](plan.md#22-the-facts-this-work-rests-on) section 2.2) |
-| 2: `1.1.0` may be released before this lands, or not | Open until the landing. It is not released at the baseline |
+| 1: the code of the plan's section 6 compiles in the module and passes detekt | Holds for what the branch has at `78cd8bb`. The rest did on a copy of that commit ([`plan.md`](plan.md#22-the-facts-this-work-rests-on) section 2.2) and is open until the build |
+| 2: no other work moves the version before this one lands | Open until the landing. `main` was at `52c27b7`, the commit of `1.1.0`, after that release |
 | 3: Gradle keeps the names of the two variants, the capability's suffix and the configurations | Holds on 9.7.1. Open again with each Gradle the framework is tested on, first with [#70][i70] |
 | 4: the Maven publish plugin keeps the name `testFixturesSourcesElements` | Holds in 0.37.0. Open again when it moves |
 | 5: what a multiplatform module needs can be added without changing the names | Open until the design of [#15][i15] |

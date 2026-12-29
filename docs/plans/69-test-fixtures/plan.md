@@ -6,16 +6,18 @@
   [8](../65-roadmap-after-1-0-0/architecture.md#8-extension-and-stability) and
   [10.1](../65-roadmap-after-1-0-0/architecture.md#101-the-units-in-order) of its architecture. The framework's design
   is [`../1-jvm-build-framework/architecture.md`](../1-jvm-build-framework/architecture.md), sections 6.5, 6.6 and 9.
-- **Branch:** `feat/issue-69-test-fixtures`, cut from `main` at `52c27b7`. The plan is committed with the work.
+- **Branch:** `feat/issue-69-test-fixtures`, cut from `main` at `52c27b7`. The plan is committed with the work. The
+  branch holds most of the work at `78cd8bb`; [section 13](#from-the-code-at-78cd8bb) lists what this plan asks beyond
+  that.
 - **What this plans:** the setting `spartanBuild.testFixtures.publication`, what the publishing plugin does for each of
   its two values, the published-output check `verifyTestFixturesPublication`, what three other checks read of published
   test fixtures, the documents and the tests.
-- **Status:** planning only. **Target version:** `1.1.0` while that is unreleased when this lands, `1.2.0` otherwise.
+- **Status:** planning only. **Target version:** `1.2.0` ([8.3](#83-the-version)).
 
 Paths are shortened once. `B/` is `build-base/src/main/kotlin/com/spartanlabs/build/` and `M/` is
 `build-publishing/src/main/kotlin/com/spartanlabs/build/publishing/`. `TB/` and `TM/` are
 `src/test/kotlin/com/spartanlabs/testing/` of those two modules, and `A/` is that folder of `acceptance-tests`. Line
-numbers are those of the baseline.
+numbers are those of the baseline, save in the diffs of [section 13](#from-the-code-at-78cd8bb).
 
 ## 1. Requirements
 
@@ -27,28 +29,35 @@ publication to it.
    `KEPT_OUT` and `PUBLISHED`, in a block `testFixtures` of its own beside `repository`, `pom`, `apiDocs` and `checks`.
    A later value replaces an earlier one.
 2. It has no default. Unset, nothing moves: the published files, the outcome of `check` and the three checks that read
-   more under `PUBLISHED` are what they are today, and the new check is skipped.
+   more under `PUBLISHED` are what they are today, and the new check is skipped. An explicit API mode that a script or
+   another plugin has chosen for the fixtures stands, and a module in which something reads the artifacts of the
+   publication early is configured as it is today.
 3. `KEPT_OUT`: the publication holds no variant of test fixtures, neither the two a consumer's tests can use nor the one
    with their sources, and none of the fixtures' libraries in the POM. It holds in a library and in a Gradle plugin
    module, in every order of the plugins and where the script applies `java-test-fixtures` only in an `afterEvaluate`,
-   although the publication is added only after the module's script has run. The other modules of the build can still
-   use the fixtures.
+   although the publication is added only after the module's script has run. Where Gradle no longer lets the plugin
+   leave them out, the build fails and says so. The other modules of the build can still use the fixtures, and an
+   explicit API mode that a script or another plugin has chosen for them stands.
 4. `PUBLISHED`: the fixtures are published as Gradle writes them. They are in the module's API reference and so in its
    javadoc jar, and they compile in the explicit API mode of the module's own code, so a public declaration of theirs
    without KDoc or without a visibility modifier fails the build. A script can turn each of the two off in the tool's
-   own settings. A consumer finds them by the coordinates the module is published under. In a Gradle plugin module
-   Gradle's two warnings about the POM are silenced, as they already are in a library.
+   own settings; [5.3](#53-published-on-purpose) says when a mode of its own wins. A consumer finds them by the
+   coordinates the module is published under, with the two limits of
+   [5.4](#54-the-coordinates-a-consumer-asks-for). In a Gradle plugin module Gradle's two warnings about the POM are
+   silenced, as they already are in a library.
 5. A seventh published-output check, the task `verifyTestFixturesPublication`, holds the publication to the setting, for
    both values: `KEPT_OUT` fails when the publication holds fixtures; `PUBLISHED` fails when it holds none, and the
    message says to apply `java-test-fixtures` or to remove the setting. A module that keeps fixtures out and has none
-   passes. It reads the module metadata a consumer receives and fails when there is nothing to read.
+   passes, also one whose own name ends in `-test-fixtures`. It reads the module metadata a consumer receives and fails
+   when there is nothing to read.
 6. The check is part of `check` in every module that publishes a jar and runs before every publication, a plugin
    marker's included. It has no switch of its own: the setting is the switch, also when it comes from an environment
    variable, a system property or a `ValueSource`. It deletes the report of an earlier run before anything can fail.
    Its texts say "module" and not "library".
 7. While fixtures are published on purpose, `verifyJavaFloor` and `verifyKotlinFloor` hold their classes and the
    libraries they bring a consumer's tests, and `verifyNoLoggingBackend` reads their runtime class path. Each finding on
-   a class path of the fixtures says so. Unset and kept out, the three read what they read today.
+   a class path of the fixtures says so. What stands there and reaches no consumer, such as Gradle's own API or a plain
+   file, none of the three reads. Unset and kept out, the three read what they read today.
    `checks.loggingBackend.enabled` and `checks.loggingBackend.additionalBarredModules` hold for the module and its
    fixtures alike.
 8. The setting is for a library and for a Gradle plugin module. A version catalog publishes no fixtures: the setting has
@@ -66,7 +75,7 @@ publication to it.
 | 1 | Settings for a module's test fixtures. | [5.1](#51-the-setting) | `AppliedPluginsComponentTest`, `TestFixturesPublicationComponentTest`, `SettingsBlocksIntegrationTest` |
 | 2 | Kept out of the publication, with a published-output check, the seventh. | [5.2](#52-kept-out), [5.5](#55-the-check) | `VerifyTestFixturesPublicationComponentTest`, `TestFixturesPublicationIntegrationTest`, `TestFixturesEndToEndTest` |
 | 3 | Published as a variant on purpose. | [5.3](#53-published-on-purpose), [5.4](#54-the-coordinates-a-consumer-asks-for), [5.6](#56-what-the-other-checks-read) | `TestFixturesPublicationIntegrationTest`, `TestFixturesChecksIntegrationTest`, `TestFixturesEndToEndTest` |
-| 4 | Unset, fixtures are published as Gradle publishes them today. | [5.1](#51-the-setting), [5.5](#55-the-check), [5.6](#56-what-the-other-checks-read) | `TestFixturesPublicationComponentTest`, `ChecksRegistrationComponentTest`, `LibraryConventionsEndToEndTest` |
+| 4 | Unset, fixtures are published as Gradle publishes them today. | [5.1](#51-the-setting), [5.2](#52-kept-out), [5.3](#53-published-on-purpose), [5.5](#55-the-check), [5.6](#56-what-the-other-checks-read) | `TestFixturesPublicationComponentTest`, `ChecksRegistrationComponentTest`, `LibraryConventionsEndToEndTest` |
 | 5 | What KotlinBottools' move ([KotlinBottools#89][kb89]) showed: three variants, the sources' one among them, and a publication that is added only after the script ran. | [5.2](#52-kept-out) | `TestFixturesPublicationComponentTest` |
 | 6 | What WebTools' multiplatform move needs. The names of the setting and the check say nothing of the JVM; the multiplatform support itself is [#15][i15]'s. | [5.9](#59-seams-and-tiers), [section 12](#12-interfaces-with-sibling-units) | `ChecksNamesGatingTest` |
 | 7 | Whether the classes of published fixtures are held to the Kotlin floor, which [#68's record](../68-kotlin-consumer-floor/consequences.md#4-sibling-units) leaves to this design: they are. | [5.6](#56-what-the-other-checks-read) | `VerifyKotlinFloorComponentTest`, `TestFixturesChecksIntegrationTest` |
@@ -144,7 +153,8 @@ Baseline of the code: `52c27b7`.
   ([`TestFixtures.kt`](https://github.com/vanniktech/gradle-maven-publish-plugin/blob/0.37.0/plugin/src/main/kotlin/com/vanniktech/maven/publish/workaround/TestFixtures.kt#L46-L51)).
 
 **Every part was tried** in throwaway builds on Gradle 9.7.1 with the configuration cache, on the Kotlin plugin 2.5.0,
-the code of [section 6](#6-file-by-file-changes) as it stands included, on a copy of this repository at the baseline:
+the code of [section 6](#6-file-by-file-changes) as it stands included, on copies of this repository at the baseline and
+at `78cd8bb`:
 
 - **Kept out:** no variant in a library in every order of the plugins, with the script's own
   `configure(KotlinJvm(...))`, and in a Gradle plugin module; none in either where the script applies
@@ -162,8 +172,28 @@ the code of [section 6](#6-file-by-file-changes) as it stands included, on a cop
 - **Other coordinates:** without the added capability another build does not find the fixtures; with it, it does, with
   another artifact id and with another group, in both kinds; the other modules of the build still find them; a
   capability the script adds itself is not doubled; the POM names no dependency on the module itself.
+- **Two modules whose projects share a group and a name,** `:x:core` and `:y:core` published as `x-core` and `y-core`:
+  another build finds the fixtures of either alone, and Gradle refuses it when it asks for both. With projects named
+  like their artifacts it takes both.
+- **A class path resolved in an `afterEvaluate`** is refused only where the plugin adds a capability, and only one that
+  holds the fixtures: `testRuntimeClasspath` and `testFixturesCompileClasspath` are, `compileClasspath` and
+  `runtimeClasspath` are not.
+- **The explicit API mode,** in 2,160 evaluated modules of both kinds: the orders of the plugins, six moments at which
+  something makes the compile task of the fixtures, the setting unset or given in the script's body or in an
+  `afterEvaluate`, and a mode that a script chooses before the publishing plugin comes or after it. In the 1,296 that
+  are unset or kept out the mode is the baseline's. In the 288 that are published and in which nothing chooses a mode
+  after the plugin it is the module's own. In the other 576, and in 64 more that take `PUBLISHED` back,
+  [5.3](#53-published-on-purpose) says which one wins.
+- **The artifacts of the publication read in an `afterEvaluate`.** Where the plugin's action comes first, a module goes
+  on whatever the setting says, unless the plugin adds a capability, and a value set after the reading is refused. Where
+  the reading comes first, in a library that chooses its jars itself in the same action, one that is unset or publishes
+  its fixtures goes on as at the baseline, and one that keeps them out fails with Gradle's refusal. In a Gradle plugin
+  module a reading that early fails at the baseline too.
 - **The three other checks:** the texts of [5.7](#57-findings-and-texts) are their output. The fixtures' class path can
-  select another version than the module's (`slf4j-api` 2.0.19 beside 2.0.17).
+  select another version than the module's (`slf4j-api` 2.0.19 beside 2.0.17). Gradle's test kit and a plain jar that
+  the fixtures bring are passed over.
+- **A library called `http-test-fixtures`** passes the check while it keeps fixtures out, and fails it at `PUBLISHED`
+  while it has none.
 - **The setting from an environment variable** with the configuration cache: the entry is stored, reused, and
   invalidated when the variable changes. Isolated projects with the configuration cache report no problem.
 - **The repository with the change:** `build-publishing` compiles; detekt, `apiCheck` and `validatePlugins` pass; its
@@ -171,6 +201,8 @@ the code of [section 6](#6-file-by-file-changes) as it stands included, on a cop
   with the README of [8.1](#81-the-documents-that-move). One existing test of the whole repository breaks:
   `BuildScriptIntegrationTest` of `build-base`, "a call of the target seam does not compile without the opt-in"
   (`TB/integration/build/BuildScriptIntegrationTest.kt:90-100`), whose assertion (`:99`) pins the marker's old message.
+  With the tests of [section 9](#9-test-plan), the 484 tests of `build-publishing` in memory, its 124 with nested builds
+  and the end-to-end tests of the fixtures and of the README's blocks pass.
 
 ### 2.3 What the tests and documents pin
 
@@ -200,8 +232,8 @@ the code of [section 6](#6-file-by-file-changes) as it stands included, on a cop
 
 | # | Assumption | If it is false |
 |---|---|---|
-| 1 | The code of [section 6](#6-file-by-file-changes) compiles in the module and passes detekt, as it did on a copy of the baseline. | The form changes in its file, the design does not, and `final-implementation.md` says what differs. |
-| 2 | `1.1.0` may be released before this lands, or not. | [8.3](#83-the-version) has both forms. |
+| 1 | The code of [section 6](#6-file-by-file-changes) compiles in the module and passes detekt, as it did on a copy of this repository. | The form changes in its file, the design does not, and `final-implementation.md` says what differs. |
+| 2 | No other work moves the version before this one lands: `main` says `1.1.0`, the last release. | The version is still the next feature release after the last one. Where `main` says that already, no version file moves, and the two entries join its section of the CHANGELOG. |
 | 3 | Gradle keeps the names of the two variants, the capability's suffix and the configurations' names. | Kept out, the check fails and names the variant that stayed; published, the evaluation or the check fails. It is met when [#70][i70] moves the tested Gradle. |
 | 4 | The Maven publish plugin keeps the name `testFixturesSourcesElements`. | The same: the check names it. |
 | 5 | What a multiplatform module needs can be added without changing the names. | `PUBLISHED` may change in a minor release; what `KEPT_OUT` means holds. |
@@ -217,7 +249,9 @@ the code of [section 6](#6-file-by-file-changes) as it stands included, on a cop
 - **Fixtures of the modules an umbrella folds in.**
 - **The open defects of the other checks:** an earlier report left in place ([#87][i87]), a setting from a value source
   that leaves a check out of `check` ([#91][i91]), texts that say library ([#92][i92]) and two jars of one name
-  ([#95][i95]). The new code has none of them.
+  ([#95][i95]). One more has no issue yet: on a module's own runtime class path `verifyJavaFloor` and
+  `verifyNoLoggingBackend` read files that no consumer gets, so a Gradle plugin module with
+  `implementation(gradleTestKit())` fails both. The new code has none of the five.
 - **The moves of KotlinBottools and WebTools onto the setting,** each its own work.
 
 ## 5. Design
@@ -254,14 +288,17 @@ flowchart LR
   on the enclosing `spartanBuild` block works, on the assignment alone it does not; without it the script does not
   compile. `valueOf("PUBLISHED")` and a Groovy script get round it.
 - **No convention is set:** absent means as Gradle publishes.
-- **`finalizeValueOnRead()`.** The plugin reads the setting once the script and its `afterEvaluate` actions have run. A
-  value set later fails the build in Gradle's own words ("The value for extension 'testFixtures' property 'publication'
-  is final and cannot be changed any further."), because it would otherwise reach some of what follows from it and not
-  the rest. A value set in an `afterEvaluate` of the script counts.
+- **Final once it counts.** The plugin makes the value final when every `afterEvaluate` action of the script has run,
+  and before that where one of them has Gradle work out what the module publishes. A value set later fails the build in
+  Gradle's own words ("The value for extension 'testFixtures' property 'publication' is final and cannot be changed any
+  further."), because it would otherwise reach some of what follows from it and not the rest. A value set in an
+  `afterEvaluate` of the script counts.
 - **A script imports** `com.spartanlabs.build.publishing.TestFixturesPublication`.
 
 **Not:** a Boolean; the opt-in on the whole block or type, since a script that keeps fixtures out would need it too; the
-setting inside `checks`, since it changes what is published and not what a check does.
+setting inside `checks`, since it changes what is published and not what a check does; `finalizeValueOnRead()`, since
+the plugin asks for the setting as soon as Gradle makes the compile task of the fixtures
+([5.3](#53-published-on-purpose)), which may be before the script gives it.
 
 ### 5.2 Kept out
 
@@ -277,11 +314,21 @@ setting inside `checks`, since it changes what is published and not what a check
   `java-test-fixtures` makes is thus left out, and one that the check still finds comes from the script or from another
   plugin, as its message says.
 - **The setting is read inside the action.** Gradle runs it when it works out what the module publishes, so a value set
-  in a later `afterEvaluate` counts, and a module that does not set it keeps every variant.
+  in a later `afterEvaluate` counts, and a module that does not set it keeps every variant. The action makes the value
+  final, since one set after that would come too late.
+- **Gradle may refuse the skip.** Once something has read the artifacts of the publication, Gradle takes no change of
+  what the module publishes ("Gradle Module Metadata can't be modified after an eagerly populated publication."). In a
+  library that happens where an `afterEvaluate` action registered before the publishing plugin's chooses the jars with
+  `configure(…)` and reads the artifacts. A module that does not keep its fixtures out has nothing to change, so the
+  refusal is passed over there. One that does fails with it after every action, when the setting is known. The way round
+  is to read the artifacts in an action registered after the plugin's.
 - **The names are listed and not matched by a prefix:** Gradle refuses an action for a configuration that is no variant,
   and a filter over `configurations.matching { }` also returns names of configurations not yet realized.
 - **The fixtures' libraries leave the POM with the variants,** where they are optional dependencies otherwise.
 - **`testFixtures(project(":core"))` keeps working:** the project's outgoing configurations are untouched.
+
+**Not:** the skip registered only where the setting already says `KEPT_OUT`, which would miss a value from a later
+`afterEvaluate`. **Not:** the skip registered while the plugin is applied, when the sources variant does not exist yet.
 
 ### 5.3 Published on purpose
 
@@ -292,15 +339,29 @@ without `java-test-fixtures` gets none of it, the log line included; the check s
   call it a published one. The plugin sets the convention of its `suppress` to false, so a script's own
   `suppress = true` wins. The source links already cover every source set (`linkSources`).
 - **The explicit API mode.** The Kotlin plugin sets the mode of every compilation but the main one to `Disabled` itself,
-  so a convention would lose. The plugin sets the value of `compileTestFixturesKotlin` to
-  `published.zip(own mode)`: the main code's mode while published on purpose, `Disabled` otherwise, and a value a script
-  sets on the task later wins. With the Kotlin plugin alone the main code has no explicit API mode, and the fixtures get
-  none either. This stands in a file of its own, because its class names types of the Kotlin plugin, which the module
-  compiles against and does not bring, as `M/KotlinVersions.kt` does.
+  so a convention would lose. The plugin sets the value on `compileTestFixturesKotlin`, to the mode of the module's own
+  code, and only in a module that publishes its fixtures on purpose. In any other it writes nothing, so a mode that a
+  script or another plugin has chosen stands. It asks for the setting when Gradle makes the task. A task made before the
+  setting says `PUBLISHED` gets the mode in the plugin's `afterEvaluate`, or after every action where one of those gives
+  the value. With the Kotlin plugin alone the main code has no explicit API mode, and the fixtures get none either. This
+  stands in a file of its own, because its class names types of the Kotlin plugin, which the module compiles against and
+  does not bring, as `M/KotlinVersions.kt` does.
+- **A mode of the script's own** on that task wins where it comes after the plugin's. One that an `afterEvaluate` sets
+  does wherever the script's body says `PUBLISHED`. One that the body sets does too, unless something has made the task
+  before the setting is said, such as a `tasks.withType<KotlinCompile> { … }` above it or in a convention plugin, or
+  `java-test-fixtures` comes only in an `afterEvaluate`. Where only an `afterEvaluate` says `PUBLISHED`, a task made
+  before that gets the module's own mode whatever the script sets. A mode chosen before the publishing plugin came is
+  replaced as well, since to publish the fixtures on purpose is to ask for the module's own. Nor can it be told apart
+  from the value of the Kotlin plugin: to read the property makes it final, and nothing says who set it. A mode that the
+  plugin has replaced does not come back where a later value takes `PUBLISHED` back: the task then has `Disabled`.
 - **The POM warnings** of a Gradle plugin module are silenced for the two library variants. In a library the Maven
   publish plugin already does it for all three.
 - **One info line** says that the module publishes its fixtures on purpose.
 - **Fixtures of a Gradle plugin module have no sources variant,** as today.
+
+**Not:** a mode written in every module, `Disabled` where the fixtures are not published on purpose, which would take
+from a module that says nothing the mode it has chosen for its fixtures. **Not:** the mode written only after every
+action, which would beat one that the script sets.
 
 ### 5.4 The coordinates a consumer asks for
 
@@ -314,17 +375,35 @@ differ, beside the project's own, by which the other modules of the build find t
 is exactly Gradle's. The coordinates are read in the innermost `afterEvaluate`, so those a script sets in an
 `afterEvaluate` of its own count.
 
+Two limits stand, only in a module whose coordinates are not its project's. In both Gradle refuses the build in its own
+words:
+
+- **A consumer of two modules whose projects share a group and a name,** such as `:x:core` and `:y:core` published as
+  `x-core` and `y-core`. The fixtures of both carry `<group>:core-test-fixtures`, and Gradle lets one of them on a class
+  path ("Cannot select module with conflict on capability …"). Either is found alone.
+- **A configuration already in use.** While the module is still being configured, something resolves a class path that
+  holds the fixtures, such as `testRuntimeClasspath`, or reads the artifacts of the publication ("Cannot declare
+  capability '…' on configuration '…' after the configuration was consumed as a variant.", and "… was published as a
+  variant.").
+
+A project that has the group and the name of its artifact meets neither. Its name is set in `settings.gradle.kts`.
+
 **Not:** adding it always, since where the two are the same the capability a consumer asks for is there already, and the
 metadata of such a module stays what Gradle writes. **Not:** putting it in the place of the project's own, by which
-`testFixtures(project(":core"))` finds the fixtures inside the build.
+`testFixtures(project(":core"))` finds the fixtures inside the build. **Not:** a capability that Gradle works out from a
+provider when it first needs it. Gradle refuses nothing then, but where a class path is resolved before an
+`afterEvaluate` of the script states the coordinates, the published files hold the project's name alone, and a consumer
+does not find the fixtures although no build has failed.
 
 ### 5.5 The check
 
 - **The scan.** `TestFixturesScan` reads one module metadata file and touches no Gradle type. A variant is one of test
   fixtures when it carries a capability whose name ends in `-test-fixtures`, or when its own name starts with
-  `testFixtures`; both are case-sensitive. Variants of every category are read, since the sources of the fixtures are
-  published too. `isLibrary` is false for a variant of category `documentation`. It returns `Result`: a file that is
-  missing, is not JSON, is no object or has no `variants` list is a failure.
+  `testFixtures`; both are case-sensitive. A capability that names the published module itself, which the file gives as
+  its `component`, does not count, since the module may be called `http-test-fixtures`. Variants of every category are
+  read, since the sources of the fixtures are published too. `isLibrary` is false for a variant of category
+  `documentation`. It returns `Result`: a file that is missing, is not JSON, is no object or has no `variants` list is a
+  failure.
 - **The task.** `VerifyTestFixturesPublication` is cacheable. It deletes the report, scans, and fails with "cannot be
   checked" when no variant is there. Under `KEPT_OUT` it lists each variant of test fixtures with what gave it away;
   under `PUBLISHED` it fails when none of them is one a consumer's tests can use. The `when` over the enum is
@@ -348,7 +427,7 @@ that plugin gets nothing new.
 
 | Check | Switched by | What it reads of the fixtures |
 |---|---|---|
-| `verifyJavaFloor` | published on purpose | the fixtures' jar, and the files of `testFixturesRuntimeClasspath` that the module's own runtime class path does not hold |
+| `verifyJavaFloor` | published on purpose | the fixtures' jar, and the artifacts of `testFixturesRuntimeClasspath` that the module's own runtime class path does not hold |
 | `verifyKotlinFloor` | published on purpose and `kotlinFloor` set | the fixtures' jar, and what a consumer's tests compile against through the fixtures, resolved in a new configuration |
 | `verifyNoLoggingBackend` | published on purpose and `loggingBackend.enabled` | the artifacts of `testFixturesRuntimeClasspath` with their coordinates |
 
@@ -357,6 +436,10 @@ that plugin gets nothing new.
 - **The new configuration** is `kotlinFloorTestFixturesClasspath`, the twin of `kotlinFloorClasspath`: its parents are
   `testFixturesApi` and `testFixturesCompileOnlyApi`, the attributes of `testFixturesCompileClasspath` are copied
   lazily, and its library elements are `jar`.
+- **Only what a consumer gets is read,** an artifact of a module or of a project of the build. Both class paths of the
+  fixtures go through `ConsumerClassPath`, which leaves out a file that belongs to neither: Gradle's own API and test
+  kit, and a plain `files(…)`. No published metadata can name such a file. The test kit's jars would fail
+  `verifyJavaFloor` and, by the provider file they hold, `verifyNoLoggingBackend`.
 - **The fixtures' own jar is not scanned for a logging backend,** as the module's own jar is not.
 - **The module's own jar is left out of all of them by its file,** since the fixtures depend on their module. For the
   same reason `scriptDependencies` passes over the edge from the root to itself, so a finding names the script's
@@ -447,8 +530,10 @@ no logging backend on the runtime classpath: 2 artifacts checked; 1 artifact mor
 - **Expected failures are `Result` inside and one exception at the edge:** `VerificationException` for findings,
   `GradleException` for a file that cannot be read. A fixtures configuration that does not resolve fails in Gradle's own
   words.
-- **Immutable.** The scan's records are data classes of values with read-only lists. No object keeps state between
-  calls, and no new declaration has a `var`.
+- **Immutable, but for one list.** The scan's records are data classes of values with read-only lists, no object keeps
+  state between calls, and no new declaration has a `var`. The list is `followExplicitApiMode`'s, of the compile tasks
+  made before the setting is given. Only the thread that configures the project uses it, and it is emptied once they
+  have their mode.
 - **Threads.** Plugins and registrations run on the thread that configures the project. The scan runs synchronously on
   the task's thread.
 - **`IllegalStateException` from `check(...)`** stands only for two lists of different length, a fault of the plugin
@@ -458,9 +543,11 @@ Each new or changed function, by how it fails; "none" means it has no failure of
 
 | Function | Fails how | Kind |
 |---|---|---|
-| a value set on `publication` after it was read | Gradle's final-value error | a fault of the script; thrown |
+| a value set on `publication` once it is final | Gradle's final-value error | a fault of the script; thrown |
 | `publishesTestFixtures`, `configureTestFixtures` | none | – |
-| `keepOutTestFixtures`, `publishTestFixtures` | Gradle's own exception when the `java` component or the main publication is missing | a fault of the plugin; thrown |
+| `skipTestFixtures` | a `GradleException`: Gradle's refusal once something has read the artifacts ([5.2](#52-kept-out)), or its own error when the `java` component is missing | its one caller, `keepOutTestFixtures`, decides |
+| `keepOutTestFixtures` | the same exception after every action, in a module that keeps its fixtures out; in any other it is passed over | the order of the script's actions, or a fault of the plugin; thrown |
+| `publishTestFixtures` | Gradle's refusal of the capability for a configuration in use ([5.4](#54-the-coordinates-a-consumer-asks-for)), and its own exception when the main publication is missing | the order of the script's actions, or a fault of the plugin; thrown |
 | `followExplicitApiMode` | `UnknownTaskException` without test fixtures | a fault of the caller; thrown |
 | `TestFixturesScan.scan` | `Result.failure` | expected; `VerifyTestFixturesPublication.verify` unwraps it with `orUnreadable` into a `GradleException` |
 | `VerifyTestFixturesPublication.verify` | `VerificationException`, `GradleException` | findings; a file that cannot be read |
@@ -559,8 +646,9 @@ public abstract class TestFixturesSettings internal constructor() {
      * What the module's publication does with its test fixtures. No default: unset, Gradle publishes the fixtures of a
      * module that applies `java-test-fixtures`, and the task `verifyTestFixturesPublication` is skipped.
      *
-     * The plugin reads it once the script and its `afterEvaluate` actions have run. It is final from then on: a value
-     * set later fails the build.
+     * The value that counts is the one that stands once the script and its `afterEvaluate` actions have run. It is
+     * final from then on, or from when one of those actions reads what the module publishes: a value set later fails
+     * the build.
      */
     public abstract val publication: Property<TestFixturesPublication>
 }
@@ -591,8 +679,9 @@ public enum class TestFixturesPublication {
 
 ### 6.3 `M/BuildPublishingPlugin.kt`, changed
 
-Creates the block, makes the setting final once read, and calls the three steps: the explicit API mode while the plugin
-is applied, the skip after `addPublication`, and what publishing on purpose needs in the innermost `afterEvaluate`.
+Creates the block and calls the three steps: the explicit API mode while the plugin is applied, the skip after
+`addPublication`, and what publishing on purpose needs in the innermost `afterEvaluate`, once it has made the setting
+final.
 
 ```diff
 @@ -18,10 +18,10 @@
@@ -629,8 +718,6 @@ is applied, the skip after `addPublication`, and what publishing on purpose need
          repository.sourceRef.convention(DEFAULT_SOURCE_REF)
          checks.loggingBackend.enabled.convention(true)
          checks.releaseMetadata.failOnCatalogSnapshots.convention(true)
-+        // A value set after the plugin has read it would reach some of what follows from it and not the rest.
-+        testFixtures.publication.finalizeValueOnRead()
 
          target.configurePublication(pom, repository, features.isolatedProjects.active)
          target.configureApiDocs(apiDocs)
@@ -653,6 +740,8 @@ is applied, the skip after `addPublication`, and what publishing on purpose need
                  it.linkSources(repository)
                  it.nameOrganization(pom.organization)
                  it.describeMarkers(pom)
++                // A value set after this would reach some of what follows from it and not the rest.
++                testFixtures.publication.finalizeValue()
 +                it.publishTestFixtures(kind, testFixtures.publication)
              }
          }
@@ -661,7 +750,8 @@ is applied, the skip after `addPublication`, and what publishing on purpose need
 
 ### 6.4 `M/TestFixtures.kt`, new
 
-What the setting does to the publication. It imports `org.gradle.api.component.AdhocComponentWithVariants`.
+What the setting does to the publication. It imports `org.gradle.api.GradleException`,
+`org.gradle.api.component.AdhocComponentWithVariants` and `org.gradle.api.provider.Property`.
 
 ```kotlin
 //region the names
@@ -694,7 +784,7 @@ internal fun Project.publishesTestFixtures(publication: Provider<TestFixturesPub
 /**
  * Has test fixtures that are published on purpose compile in the explicit API mode of the module's own code. It does
  * nothing in a module without the Kotlin JVM plugin or without `java-test-fixtures`; either may be applied before this
- * plugin or after it. It reads no setting.
+ * plugin or after it. The setting is read when Gradle makes the compile task of the fixtures.
  *
  * @param publication the setting `spartanBuild.testFixtures.publication`.
  */
@@ -707,22 +797,35 @@ internal fun Project.configureTestFixtures(publication: Provider<TestFixturesPub
 /**
  * Leaves the variants of the test fixtures out of the module's publication where the setting keeps them out. It is for
  * a module whose script has run and is supported, and comes after [addPublication], with which the variant of the
- * sources joins the others. An `afterEvaluate` action may still apply `java-test-fixtures` after it. It does nothing in
- * a module without test fixtures and in one of a kind that publishes no jar. The setting is not read here: Gradle asks
- * for it when it works out what the module publishes.
+ * sources joins the others. An `afterEvaluate` action may still apply `java-test-fixtures` after it, or set the value:
+ * the setting is asked when Gradle works out what the module publishes, and is final from then on. It does nothing in
+ * a module without test fixtures and in one of a kind that publishes no jar.
+ *
+ * Gradle refuses the change once something has read the artifacts of the publication. A module that does not keep its
+ * fixtures out has nothing to change and goes on; one that does fails with Gradle's refusal after every action.
  *
  * @param kind the module's kind.
  * @param publication the setting `spartanBuild.testFixtures.publication`.
  */
-internal fun Project.keepOutTestFixtures(kind: ModuleKind, publication: Provider<TestFixturesPublication>) {
+internal fun Project.keepOutTestFixtures(kind: ModuleKind, publication: Property<TestFixturesPublication>) {
     if (!kind.publishesJar) return
-    val java = components.getByName("java") as AdhocComponentWithVariants
     pluginManager.withPlugin(TEST_FIXTURES_PLUGIN) {
-        // By name, and only those the module has: Gradle refuses an action for a configuration that is no variant.
-        VARIANTS.mapNotNull(configurations::findByName).forEach { variant ->
-            java.withVariantsFromConfiguration(variant) { details ->
-                if (publication.orNull == TestFixturesPublication.KEPT_OUT) details.skip()
-            }
+        try {
+            skipTestFixtures(publication)
+        } catch (refusal: GradleException) {
+            afterEvaluate { if (publication.orNull == TestFixturesPublication.KEPT_OUT) throw refusal }
+        }
+    }
+}
+
+private fun Project.skipTestFixtures(publication: Property<TestFixturesPublication>) {
+    val java = components.getByName("java") as AdhocComponentWithVariants
+    // By name, and only those the module has: Gradle refuses an action for a configuration that is no variant.
+    VARIANTS.mapNotNull(configurations::findByName).forEach { variant ->
+        java.withVariantsFromConfiguration(variant) { details ->
+            // A value set after this would come too late for what the module publishes.
+            publication.finalizeValue()
+            if (publication.orNull == TestFixturesPublication.KEPT_OUT) details.skip()
         }
     }
 }
@@ -732,7 +835,7 @@ internal fun Project.keepOutTestFixtures(kind: ModuleKind, publication: Provider
  * has a consumer find them by the coordinates the module is published under, where those are not the project's own. In
  * a Gradle plugin module it also silences Gradle's warnings that the POM cannot hold their variants, as the Maven
  * publish plugin does in a library. It does nothing in a module without test fixtures. It is for a module whose script
- * and `afterEvaluate` actions have run: it reads the setting, which is final from then on, and the coordinates.
+ * and `afterEvaluate` actions have run: it reads the setting, which is final by then, and the coordinates.
  *
  * @param kind the module's kind.
  * @param publication the setting `spartanBuild.testFixtures.publication`.
@@ -776,9 +879,13 @@ The explicit API mode, apart from the rest because it names the Kotlin plugin's 
 private const val COMPILE_TEST_FIXTURES = "compileTestFixturesKotlin"
 
 /**
- * Compiles the module's test fixtures in the explicit API mode of its own code while they are published on purpose, and
- * in none otherwise, as the Kotlin plugin does by itself. A mode the script sets on the task wins. It is for a module
- * with the Kotlin JVM plugin and `java-test-fixtures`.
+ * Compiles the module's test fixtures in the explicit API mode of its own code where they are published on purpose. In
+ * any other module their mode is never written, and one that a script or another plugin has chosen stands. It is for a
+ * module with the Kotlin JVM plugin and `java-test-fixtures`.
+ *
+ * The mode is set as Gradle makes the compile task, and one that is set on the task after that wins. A task that is
+ * made before the setting publishes the fixtures gets the mode once the module's script has run, or after every
+ * `afterEvaluate` action where one of those sets the value.
  *
  * @param published whether the module publishes its test fixtures on purpose.
  * @throws org.gradle.api.UnknownTaskException when the module has no test fixtures.
@@ -788,9 +895,23 @@ private const val COMPILE_TEST_FIXTURES = "compileTestFixturesKotlin"
 internal fun Project.followExplicitApiMode(published: Provider<Boolean>) {
     val kotlin = extensions.getByType(KotlinJvmProjectExtension::class.java)
     val own = providers.provider { kotlin.explicitApi ?: ExplicitApiMode.Disabled }
+    // Set, and no convention: the Kotlin plugin has set a value itself, off for every compilation but the main one. It
+    // is off here too where a later value of the setting takes the fixtures back.
+    val mode = published.zip(own) { on, mode -> if (on) mode else ExplicitApiMode.Disabled }
+    val early = mutableListOf<KotlinCompile>()
     tasks.named(COMPILE_TEST_FIXTURES, KotlinCompile::class.java) { task ->
-        // Set, and no convention: the Kotlin plugin has set a value itself, off for every compilation but the main one.
-        task.explicitApiMode.set(published.zip(own) { on, mode -> if (on) mode else ExplicitApiMode.Disabled })
+        if (published.get()) task.explicitApiMode.set(mode) else early += task
+    }
+    val catchUp = {
+        if (early.isNotEmpty() && published.get()) {
+            early.forEach { task -> task.explicitApiMode.set(mode) }
+            early.clear()
+        }
+    }
+    // Before the script's own actions, so that a mode one of them sets wins, and after them, for a value one sets.
+    afterEvaluate { project ->
+        catchUp()
+        project.afterEvaluate { catchUp() }
     }
 }
 ```
@@ -824,7 +945,8 @@ internal data class FixturesScan(val variants: Int, val fixtures: List<FixturesV
  * it and keeps no state between calls.
  *
  * A variant is one of test fixtures when it carries a capability whose name ends in `-test-fixtures`, by which a
- * consumer asks for a module's fixtures, or when its own name starts with `testFixtures`, as Gradle names them.
+ * consumer asks for a module's fixtures, or when its own name starts with `testFixtures`, as Gradle names them. A
+ * capability that names the published module itself does not count: the module may be called `http-test-fixtures`.
  * Variants of every category are read, since the sources of the fixtures are published too.
  */
 internal object TestFixturesScan {
@@ -845,15 +967,16 @@ internal object TestFixturesScan {
             ?: throw IllegalArgumentException("$file is not a JSON object")
         val variants = (root["variants"] as? List<*>)?.filterIsInstance<Map<*, *>>()
             ?: throw IllegalArgumentException("No 'variants' list in $file")
-        FixturesScan(variants.size, variants.mapNotNull(::fixtures))
+        val module = (root["component"] as? Map<*, *>)?.let { "${it["group"]}:${it["module"]}" }
+        FixturesScan(variants.size, variants.mapNotNull { fixtures(it, module) })
     }
 
-    // The variant, when it is one of test fixtures.
-    private fun fixtures(variant: Map<*, *>): FixturesVariant? {
+    // The variant, when it is one of test fixtures. The module is the published one, as `group:name`.
+    private fun fixtures(variant: Map<*, *>, module: String?): FixturesVariant? {
         val name = "${variant["name"]}"
         val capabilities = (variant["capabilities"] as? List<*>).orEmpty().filterIsInstance<Map<*, *>>()
-            .filter { "${it["name"]}".endsWith(CAPABILITY_SUFFIX) }
             .map { "${it["group"]}:${it["name"]}" }
+            .filter { it.endsWith(CAPABILITY_SUFFIX) && it != module }
         val category = (variant["attributes"] as? Map<*, *>)?.get(CATEGORY)
         return FixturesVariant(name, capabilities, isLibrary = category != "documentation")
             .takeIf { capabilities.isNotEmpty() || name.startsWith(NAME_PREFIX) }
@@ -1018,7 +1141,8 @@ internal fun Project.registerTestFixturesCheck(
 
 ### 6.9 `M/ConsumerClassPath.kt`, changed
 
-The second class path. What the two share is one private function.
+The second class path. What the two share is one private function. The KDoc of `ConsumerClassPath` now covers a class
+path to run with too.
 
 ```diff
 @@ -1,6 +1,7 @@
@@ -1039,7 +1163,7 @@ The second class path. What the two share is one private function.
  /**
   * Registers [KOTLIN_FLOOR_CLASSPATH]: the module's `api` dependencies, and its `compileOnlyApi` dependencies where
   * `java-library` is applied, resolved as its own compile class path is, to jars. It is for a module with the Kotlin JVM
-@@ -22,25 +26,47 @@
+@@ -22,27 +26,50 @@
   * @throws org.gradle.api.InvalidUserDataException when the configuration exists.
   */
  internal fun Project.registerConsumerClassPath() {
@@ -1064,6 +1188,8 @@ The second class path. What the two share is one private function.
  }
 
  /**
+- * What a consumer compiles against, resolved only when a value of it is asked for, while the thread that asks waits. A
+- * dependency that cannot be resolved fails the build in Gradle's own words.
 + * Registers [KOTLIN_FLOOR_TEST_FIXTURES_CLASSPATH]: the `testFixturesApi` and `testFixturesCompileOnlyApi` dependencies
 + * of the module, the module itself among them, resolved as the compile class path of its test fixtures is, to jars. It
 + * is for a module with `java-test-fixtures`, and is called once.
@@ -1097,9 +1223,12 @@ The second class path. What the two share is one private function.
 +}
 +
 +/**
-  * What a consumer compiles against, resolved only when a value of it is asked for, while the thread that asks waits. A
-  * dependency that cannot be resolved fails the build in Gradle's own words.
++ * What a consumer gets on a class path through the module, to compile against or to run with, resolved only when a
++ * value of it is asked for, while the thread that asks waits. A dependency that cannot be resolved fails the build in
++ * Gradle's own words.
   *
+  * @param configuration the configuration to resolve.
+  */
 ```
 
 ### 6.10 `M/ConsumerGraph.kt`, changed
@@ -1134,7 +1263,8 @@ What the three other checks read of the fixtures, and how it is handed to them. 
  *
  * @property jar the archive of the fixtures' jar.
  * @property runtimeArtifacts what a consumer's tests load with the fixtures: the artifacts of their runtime class path,
- *   without the module's own jar.
+ *   without the module's own jar. A file of no module, such as Gradle's own API, is in no consumer's metadata and is
+ *   left out.
  * @property consumerArtifacts what a consumer's tests compile against through the fixtures, without the module's own
  *   jar.
  * @property consumerRoot the root of the resolved graph [consumerArtifacts] come from.
@@ -1159,12 +1289,11 @@ internal fun Project.testFixturesOutputs(ownJar: Provider<RegularFile>): TestFix
     fun Provider<Set<ResolvedArtifactResult>>.withoutOwn(): Provider<List<ResolvedArtifactResult>> =
         zip(ownJar) { artifacts, own -> artifacts.filterNot { it.file == own.asFile } }
 
-    val runtime = configurations.named("testFixturesRuntimeClasspath")
-        .flatMap { it.incoming.artifacts.resolvedArtifacts }
+    val runtime = ConsumerClassPath(configurations.named("testFixturesRuntimeClasspath"))
     val consumer = ConsumerClassPath(configurations.named(KOTLIN_FLOOR_TEST_FIXTURES_CLASSPATH))
     return TestFixturesOutputs(
         jar = tasks.named("testFixturesJar", Jar::class.java).flatMap { it.archiveFile },
-        runtimeArtifacts = runtime.withoutOwn(),
+        runtimeArtifacts = runtime.artifacts.withoutOwn(),
         consumerArtifacts = consumer.artifacts.withoutOwn(),
         consumerRoot = consumer.root,
     )
@@ -1816,9 +1945,9 @@ leaves out what carries the marker (`RepositoryBuild.EXPERIMENTAL_MARKER`,
 
 ### 6.20 Tests and repository files
 
-The tests are [section 9](#9-test-plan)'s. `README.md`, `CHANGELOG.md` and `CONTRIBUTING.md`, and `gradle.properties` in
-one form of the version, are [section 8](#8-documentation-impact)'s. No catalog entry and no dependency changes.
-`M/VerifyReleasableMetadata.kt`, `M/MetadataCheck.kt` and `build-jvm-library` do not change.
+The tests are [section 9](#9-test-plan)'s. `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md` and `gradle.properties` are
+[section 8](#8-documentation-impact)'s. No catalog entry and no dependency changes. `M/VerifyReleasableMetadata.kt`,
+`M/MetadataCheck.kt` and `build-jvm-library` do not change.
 
 ## 7. Logging events
 
@@ -1859,6 +1988,7 @@ passage says what holds from which version.
 
 **`README.md`,** each place given by its line at the baseline:
 
+- `:29`: the version of the catalog ([8.3](#83-the-version)).
 - `:162`: seven published-output checks.
 - `:177-179`: what carries the marker, and the one value of it that a library's script meets.
 - `:336`: five blocks.
@@ -1879,6 +2009,15 @@ own `plugins { }` after them, and the block with the opt-outs applies `java-test
 `compileTestFixturesKotlin` does not exist. The three blocks were built that way.
 
 ````diff
+@@ -26,7 +26,7 @@
+ dependencyResolutionManagement {
+     repositories { mavenCentral() }
+     versionCatalogs {
+-        create("spartan") { from("io.github.spartanlaboratories:build-catalog:1.1.0") }
++        create("spartan") { from("io.github.spartanlaboratories:build-catalog:1.2.0") }
+     }
+ }
+
 @@ -159,7 +159,7 @@
 
  - the ids of the three plugins;
@@ -1920,7 +2059,7 @@ own `plugins { }` after them, and the block with the opt-outs applies `java-test
 
  On `apiDocs.styleSheets` and `apiDocs.assets`, `from(…)` adds to the default, and `setFrom(…)` and `=` replace it. The
  fourth block, `checks`, holds the settings of the published-output checks:
-@@ -493,6 +496,65 @@
+@@ -493,6 +496,77 @@
    spartanBuild { checks { releaseMetadata { failOnCatalogSnapshots = false } } }
    ```
 
@@ -1981,12 +2120,24 @@ own `plugins { }` after them, and the block with the opt-outs applies `java-test
 +  tasks.named<KotlinCompile>("compileTestFixturesKotlin") { explicitApiMode = ExplicitApiMode.Disabled }
 +  ```
 +
++  A mode set there wins, unless something has made that compile task before the script says `PUBLISHED`, such as a
++  `tasks.withType<KotlinCompile> { … }` above it or in a convention plugin. The script then says `PUBLISHED` in its
++  body and sets the mode in an `afterEvaluate`.
++
++  Where a module's coordinates differ from the group and the name of its project, its fixtures carry both: the
++  coordinates for a consumer, and the project's for the other modules of the build. Gradle then refuses a consumer that
++  uses the fixtures of two modules whose projects share a group and a name, such as `:x:core` and `:y:core`. It also
++  refuses to add the coordinates where something resolves a class path that holds the fixtures, such as
++  `testRuntimeClasspath`, or reads the artifacts of the module's publication, while the module is still being
++  configured. A project with the group and the name of its artifact meets neither; `settings.gradle.kts` sets the name.
++
 +  Unset, Gradle publishes the fixtures as it always does, and the framework adds nothing to them. The setting is final
-+  once the plugin has read it, after the script and its `afterEvaluate` actions have run.
++  once the script and its `afterEvaluate` actions have run, or once one of those actions has read what the module
++  publishes.
  - **The published-output checks** look at what the module publishes. Each fails with a message that names what it
    found, and writes a line under `build/reports/` when it passes. A check whose inputs have not changed does not run
    again, and its result can come from Gradle's build cache:
-@@ -512,18 +574,27 @@
+@@ -512,18 +586,27 @@
      release version, carries each pin of `strictPins` as `strictly`, and matches the release tag when there is one. Of
      a version catalog it asks for the version and the tag, and, while `failOnCatalogSnapshots` is true, that no entry of
      the published file asks for a `-SNAPSHOT` version at a release version.
@@ -2016,12 +2167,12 @@ own `plugins { }` after them, and the block with the opt-outs applies `java-test
 +
 +  Where a module publishes its test fixtures on purpose, the Java-floor and Kotlin-floor checks read them and their
 +  libraries too, and the logging-backend check reads their runtime classpath. A finding says when it is on a class path
-+  of the test fixtures. `checks.loggingBackend.enabled` and `additionalBarredModules` hold for the module and its
-+  fixtures alike.
++  of the test fixtures. A file of no module there, such as Gradle's own API, is passed over, since no consumer gets it.
++  `checks.loggingBackend.enabled` and `additionalBarredModules` hold for the module and its fixtures alike.
 
    A Gradle plugin module has the same checks as a library, on the module metadata of `pluginMaven`. In a version catalog
    `check` runs the release-metadata check alone.
-@@ -565,8 +636,9 @@
+@@ -565,8 +648,9 @@
    JDK that runs Gradle, not from the toolchain, and reports a type that JDK does not have as unresolved: a module that
    uses the API of Java 21 needs Gradle on a JDK 21 or newer. Each declaration links to its source on GitHub, except in a
    module whose sources are outside the settings directory, which has no links. A link to a branch shows the branch as it
@@ -2033,7 +2184,7 @@ own `plugins { }` after them, and the block with the opt-outs applies `java-test
  - **What a script can still set.** A value that a script sets in Dokka's `dokka { }`, or on a POM in Gradle's
    `publishing { }` or in `mavenPublishing { pom { } }`, wins over the setting. What a script adds there,
    a licence, a developer, a style sheet, an asset or a source link, comes beside that of the settings, not in its place.
-@@ -596,7 +668,7 @@
+@@ -596,7 +680,7 @@
    while the plugins are applied, with the same message; its `POM_*` properties set the POM over the settings.
  - **A convention of the library's own,** in its build logic, can state what its modules share, such as the address and
    the footer. With this plugin's marker, `<id>:<id>.gradle.plugin:<version>`, as a dependency it compiles
@@ -2042,7 +2193,7 @@ own `plugins { }` after them, and the block with the opt-outs applies `java-test
    `org.jetbrains.dokka` or of `com.vanniktech.maven.publish` as well, at the version this plugin brings.
  - **A library of several modules.** When the root script names this plugin, or Dokka for one API reference over the
    modules, it names both plugins above, with `apply false`. Without those lines the build of the modules fails, because
-@@ -717,12 +789,13 @@
+@@ -717,12 +801,13 @@
  published catalog; its gating tests read the module's own build files. The two sets check the plugin modules' jars, POMs
  and plugin markers and the catalog; a library that gets every convention, publishes a signed release and is resolved by
  a consumer; a library with a Kotlin floor that a consumer on an older Kotlin compiles against, and its publication on
@@ -2064,7 +2215,8 @@ own `plugins { }` after them, and the block with the opt-outs applies `java-test
 
 ````
 
-**`CHANGELOG.md`,** two entries under "Added" and none under "Changed":
+**`CHANGELOG.md`,** two entries under "Added", in the section `1.2.0` ([8.3](#83-the-version)), and none under
+"Changed":
 
 ```markdown
 - `spartanBuild.testFixtures.publication` says what a module's publication does with its test fixtures, which Gradle's
@@ -2116,13 +2268,13 @@ at its baseline; 349 and 1017 name the unit; 738 and 951 say what later work wai
 published-output check", with the tiers of [5.9](#59-seams-and-tiers); and 929-931 weighs an option.
 
 **The framework's design,** [`../1-jvm-build-framework/architecture.md`](../1-jvm-build-framework/architecture.md),
-takes three dated notes in its own form, written when the change is built, with `<date>` and `<version>` filled in then.
+takes three dated notes in its own form, written when the change is built, with `<date>` filled in then.
 
 In section 6.5, in the bullet "Four settings blocks attached to `spartanBuild`" (`:557`), after the note it has, which
 ends at `:564`:
 
 ```markdown
-    > **Corrected <date> (#69 as built):** from `<version>` there is a fifth block, `testFixtures`. Its one setting,
+    > **Corrected <date> (#69 as built):** from `1.2.0` there is a fifth block, `testFixtures`. Its one setting,
     > `publication`, keeps a module's test fixtures out of its publication or publishes them on purpose. It has no
     > default: unset, they are published as Gradle publishes them. Published on purpose, they are in the API reference,
     > compile in the explicit API mode of the module's own code and are found by the coordinates the module is published
@@ -2133,7 +2285,7 @@ ends at `:564`:
 In section 6.6, after the note of #68 (`:592-596`):
 
 ```markdown
-  > **Corrected <date> (#69 as built):** from `<version>` there is a sixth check, `verifyTestFixturesPublication`, and
+  > **Corrected <date> (#69 as built):** from `1.2.0` there is a sixth check, `verifyTestFixturesPublication`, and
   > its name joins the task names of section 9. It holds the module metadata a consumer receives to
   > `spartanBuild.testFixtures.publication`: no variant of test fixtures where the setting keeps them out, and one a
   > consumer's tests can use where it publishes them. It is part of `check`, runs before every publication as the
@@ -2146,7 +2298,7 @@ In section 6.6, after the note of #68 (`:592-596`):
 In section 9, after the bullet "The framework's own opt-in marker" (`:1005`):
 
 ```markdown
-  > **Corrected <date> (#69 as built):** from `<version>` the marker is also on one value of a setting,
+  > **Corrected <date> (#69 as built):** from `1.2.0` the marker is also on one value of a setting,
   > `TestFixturesPublication.PUBLISHED`. So "the settings are Stable Core" above holds for every setting except this
   > value and what follows from it alone. Those are Experimental, since one library's hand-built variant was all the
   > evidence for them, and graduate once a consumer has built against them. The rest of the block `testFixtures` and the
@@ -2160,15 +2312,23 @@ this issue's `consequences.md`, not by editing them.
 ### 8.3 The version
 
 A feature release (R-150 (Versioning)): a setting and a check are added, and nothing a library publishes today changes.
+It is `1.2.0`: `1.1.0` was released on 2026-12-29 from `main` at `52c27b7`, without this work. The places that name it:
 
-- **`1.1.0` not released yet** (the state at the baseline: `gradle.properties:6` says `1.1.0`, `CHANGELOG.md:11` has its
-  section, and the latest release is `1.0.1`): no version moves, since the step a feature calls for, from `1.0.1` to
-  `1.1.0`, is already set for the next release. The two entries join `## [1.1.0]`, under "Added", after #68's.
-- **`1.1.0` released first:** `1.2.0`. `gradle.properties:6`, the README's coordinate (`README.md:29`) and a new
-  `## [1.2.0] - <date>` section move in the same change, which `ReleaseDocumentsGatingTest` holds. A pull request that
-  changes `gradle.properties` also starts the release workflow's checks (`.github/workflows/release.yml:24-27`).
+- `gradle.properties:6`: `version=1.2.0`.
+- `README.md:29`: `io.github.spartanlaboratories:build-catalog:1.2.0`.
+- `CHANGELOG.md`: a section `## [1.2.0] - <date>` between `## [Unreleased]` and `## [1.1.0]`, with "Added" and the two
+  entries of [8.1](#81-the-documents-that-move). `## [1.1.0]` holds neither.
+- The three notes of [8.2](#82-the-landed-documents) in the framework's design,
+  `docs/plans/1-jvm-build-framework/architecture.md`.
+- `final-implementation.md`, where it says which version the change goes out with and at which one its commands ran.
 
-`markersVersion` does not move, and this work publishes nothing.
+`ReleaseDocumentsGatingTest` holds the README's coordinate and the newest dated section of the CHANGELOG to
+`gradle.properties`. No test reads the three notes or the record.
+
+A pull request that changes `gradle.properties` also starts the release workflow
+(`.github/workflows/release.yml:24-27`), which rehearses the release and publishes nothing. Where `main` has moved past
+`52c27b7`, the branch takes that in before the version moves. `markersVersion` does not move, and this work publishes
+nothing.
 
 ### 8.4 The boards
 
@@ -2203,16 +2363,16 @@ assertions, as the classes beside them.
 | Set | Class (under `TM/`) | Locks down |
 |---|---|---|
 | gating | `gating/build/publishing/TestFixturesGatingTest`, new; patterns `KotlinFloorGatingTest`, `UmbrellaModuleFolderGatingTest` | the smoke test of the new behaviour: the scan finds a variant by its capability, and the task of an evaluated in-memory library fails on metadata with fixtures while they are kept out, with the whole message |
-| deterministic | `deterministic/build/publishing/TestFixturesScanDeterministicTest`, new; pattern `ReleasableMetadataScanDeterministicTest` | the capability's suffix under any variant name; the name's prefix without a capability; several capabilities; the sources variant is no library; another feature's capability is no fixtures; upper and lower case count; the count of variants; no `capabilities` and no `attributes` |
+| deterministic | `deterministic/build/publishing/TestFixturesScanDeterministicTest`, new; pattern `ReleasableMetadataScanDeterministicTest` | the capability's suffix under any variant name; the name's prefix without a capability; several capabilities; the sources variant is no library; another feature's capability is no fixtures, and neither is one that names the published module, whatever that is called; upper and lower case count; the count of variants; no `capabilities` and no `attributes` |
 | component | `component/build/publishing/TestFixturesScanComponentTest`, new; pattern `ReleasableMetadataScanComponentTest` | a missing file, text that is no JSON, JSON that is no object, no `variants` list: each a failed result |
 | component | `component/build/publishing/VerifyTestFixturesPublicationComponentTest`, new; pattern `VerifyReleasableMetadataComponentTest` | pass and the report's line for each value; each failure with its whole text; no variant at all; an unreadable file; the old report gone on a finding and on an unreadable file |
-| component | `component/build/publishing/TestFixturesPublicationComponentTest`, new | unset, kept out and published, in a library and a Gradle plugin module and in every order of the plugins: the variants of the publication; `java-test-fixtures` applied in an `afterEvaluate` of the script, before the plugin's own and after it, in both kinds; `PUBLISHED` without test fixtures changes nothing in the publication, and the setting is final there too; a value set in the script's own `afterEvaluate`; a value set after the plugin has read it is refused; the reference's source set and the explicit API mode, with the script's two opt-outs; the coordinates: other ones in both kinds, the capability added once, and not at all where they are the project's |
+| component | `component/build/publishing/TestFixturesPublicationComponentTest`, new | unset, kept out and published, in a library and a Gradle plugin module and in every order of the plugins: the variants of the publication; `java-test-fixtures` applied in an `afterEvaluate` of the script, before the plugin's own and after it, in both kinds: kept out, and published on purpose with the reference, the explicit API mode and the capability of other coordinates; `PUBLISHED` without test fixtures changes nothing in the publication, and the setting is final there too; a value set in the script's own `afterEvaluate`, also where a later one reads the artifacts; a value set after that reading, or after every action, is refused; artifacts read before the plugin's turn: unset and published go on, and kept out fails; the reference's source set, with the script's opt-out; the explicit API mode: the module's own in every order, also on a task made before the setting is given; one chosen before the plugin came stands while unset and while kept out, also on a task made early; the script's own wins, also from an `afterEvaluate` on a task made early; the coordinates: other ones in both kinds, stated in the script and in its `afterEvaluate`, the capability added once, and not at all where they are the project's or while the fixtures are not published on purpose |
 | component | `component/build/publishing/TestFixturesChecksComponentTest`, new | what the three checks take of published fixtures: the tasks that build their inputs with a constant and with a value source, and none while unset, while kept out, and while the check's own switch is off; the new configuration's parents and attributes |
 | gating | `gating/build/publishing/ChecksNamesGatingTest` (`:27`) | "the six tasks keep their names" becomes seven, with the seventh name |
 | gating | `gating/build/publishing/PluginAppliesGatingTest` (`:49`, `:72`, `:86`) | five blocks, and the check among the tasks of `check`; "has the six checks" becomes seven; the plugin module. The catalog's test (`:102`) stays true as it is, since a catalog without Kotlin has no such task |
 | component | `component/build/publishing/ChecksRegistrationComponentTest` (`:83`) | the seventh in its lists, "the other five with Kotlin" becomes six; its type, cacheable, on `check`, before every publication, no input while unset and with a constant and a value source, its skip reasons in their order, no setting read while registering |
 | component | `component/build/publishing/AppliedPluginsComponentTest` (`:64`, `:77`) | "the four blocks" becomes five; nothing reads the new setting before the script has run |
-| component | `component/build/publishing/VersionCatalogModuleComponentTest` (`:195`) | with the new setting on: out of `check`, skipped "the module publishes a jar", no input, not before the publication |
+| component | `component/build/publishing/VersionCatalogModuleComponentTest` (`:195`) | with the new setting on, at each of its values: out of `check`, skipped "the module publishes a jar", also while the setting is unset, no input, not before the publication; a catalog with Kotlin and test fixtures at `PUBLISHED` publishes its TOML file alone |
 | component | `component/build/publishing/GradlePluginModuleComponentTest` (`:267`, `:285`) | the seventh on `check` and before the module's own publication and a marker's |
 | component | `VerifyJavaFloorComponentTest`, `VerifyKotlinFloorComponentTest`, `VerifyNoLoggingBackendComponentTest`, in `component/build/publishing/` | the findings of the fixtures with their whole texts, the report's added part, a file on both class paths reported once as the module's, an unreadable fixtures file; in the logging test two jars of one name from two modules, in both orders, and that the new lists may be empty, which the existing helper leaves them |
 | component | `component/build/publishing/JavaFloorScanComponentTest` | the `origin` at the end of a violation, and none without it |
@@ -2230,8 +2390,8 @@ what the new nested builds share.
 
 | Set | Class (under `TM/integration/build/publishing/`) | Locks down |
 |---|---|---|
-| integration | `TestFixturesPublicationIntegrationTest`, new; pattern `KotlinFloorCheckIntegrationTest` | one build of several modules with `--continue`, read through the harness's `ModuleMetadata` and `PomFile`: kept out and published, in both kinds; unset; a value set late; `KEPT_OUT` without `java-test-fixtures` passes; `PUBLISHED` without it fails with its text; a variant the script adds to a module that keeps fixtures out is named; other coordinates; the fixtures' libraries in the POM as optional dependencies and out of it; the pages of the reference; a fixture without KDoc and one without a modifier fail; and, in a build of its own, a script that names `PUBLISHED` without the opt-in does not compile |
-| integration | `TestFixturesChecksIntegrationTest`, new; the same pattern | fixtures above the Java floor, above the Kotlin floor, and with a backend, each in their own classes or in a library they bring; a finding names the script's dependency and not the module itself; the two logging settings hold for the fixtures; the same fixtures unset pass |
+| integration | `TestFixturesPublicationIntegrationTest`, new; pattern `KotlinFloorCheckIntegrationTest` | one build of several modules with `--continue`, read through the harness's `ModuleMetadata` and `PomFile`: kept out and published, in both kinds; unset; a value set late; `KEPT_OUT` without `java-test-fixtures` passes; `PUBLISHED` without it fails with its text; a variant the script adds to a module that keeps fixtures out is named; other coordinates; the fixtures' libraries in the POM as optional dependencies and out of it; the pages of the reference; a fixture without KDoc and one without a modifier fail; and, each in a build of its own: another module of the build compiles its tests against fixtures that are kept out, and against those published under another artifact id, asked for by their project; the info line stands for a module that publishes its fixtures on purpose, and not for one without `java-test-fixtures`; a script that names `PUBLISHED` without the opt-in does not compile |
+| integration | `TestFixturesChecksIntegrationTest`, new; the same pattern | fixtures above the Java floor, above the Kotlin floor, and with a backend, each in their own classes or in a library they bring; a finding names the script's dependency and not the module itself; the two logging settings hold for the fixtures; the same fixtures unset pass; fixtures within the floors pass, and the fixtures' part of each report, pinned whole, counts neither the module's own jar nor a file of no module: Gradle's test kit and a plain jar whose class is above the floor |
 | integration | `ChecksWiringIntegrationTest` (`:91`, `:106`, `:125`) | `check` runs the check while the setting is set; every publication comes after it too; unset, it is skipped, in the form of the test at `:125` |
 | integration | `SettingsBlocksIntegrationTest` (`:29`, `:76`) | a script opens the fifth block and reads its value back; the block opens inside no other, and no other opens inside it |
 | integration | `ConfigurationCacheReuseIntegrationTest` (`:78`, `:86`), `BuildFeaturesIntegrationTest` (`:102`, `:137`, `:156`) | with the setting on: stored, reused and up to date, and isolated projects |
@@ -2242,7 +2402,7 @@ what the new nested builds share.
 
 | Set | Class (under `A/`) | Locks down |
 |---|---|---|
-| e2e | `e2e/build/acceptance/TestFixturesEndToEndTest`, new, in the form of `KotlinFloorEndToEndTest` | a workspace of libraries published to a file repository (one that publishes its fixtures, one that does so under another artifact id, one that keeps them out), and a workspace of consumers of that repository: the tests of the first two compile and run against `testFixtures("group:name:version")`; the third does not resolve. No text of Gradle's own failure is quoted |
+| e2e | `e2e/build/acceptance/TestFixturesEndToEndTest`, new, in the form of `KotlinFloorEndToEndTest` | a workspace of libraries published to a file repository (one that publishes its fixtures, one that does so under another artifact id, one that keeps them out), and a workspace of consumers of that repository: the tests of the first two compile and run against `testFixtures("group:name:version")`; the third does not resolve, and Gradle's refusal names that library's coordinates and the feature `test-fixtures`. No more of Gradle's text is pinned |
 | e2e | `e2e/build/acceptance/LibraryConventionsEndToEndTest` (`:195`) | without the setting the check is skipped in `check`, as the test at `:195` shows for the Kotlin floor |
 | e2e | `e2e/build/acceptance/ReadmeSnippetsEndToEndTest` | unchanged: it builds the three new blocks of the README |
 | nonfunctional | `nonfunctional/build/acceptance/ConfigurationCacheAndIsolatedProjectsNonFunctionalTest` | a module with published fixtures under the configuration cache and isolated projects |
@@ -2289,7 +2449,14 @@ multiplatform module. An aggregated reference and a build that includes the libr
 
 **What a library's build meets**
 
-- A value set after the plugin has read the setting fails the build.
+- A value set once the setting is final fails the build.
+- A library that keeps its fixtures out fails where an action before the plugin's chooses its jars and reads its
+  artifacts ([5.2](#52-kept-out)).
+- Under `PUBLISHED`, an explicit API mode of the script's own can be replaced by the module's
+  ([5.3](#53-published-on-purpose)).
+- Where the published coordinates are not the project's, Gradle refuses a consumer of two modules whose projects share a
+  group and a name, and a module that resolves a class path of its fixtures while it is being configured
+  ([5.4](#54-the-coordinates-a-consumer-asks-for)).
 - The opt-in holds in Kotlin scripts alone.
 - Coordinates a script changes after its `afterEvaluate` actions are not seen by the capability.
 - Strict dependency locking needs lock state for `kotlinFloorTestFixturesClasspath`, which exists in every module with
@@ -2314,9 +2481,11 @@ No published API of a library changes, and nothing is persisted. No other reposi
 
 - **Branch:** `feat/issue-69-test-fixtures`.
 - **`feat`, landing together:** the code of `build-publishing` and the marker of `build-base` with their tests, the API
-  dump, the README, the CHANGELOG, `CONTRIBUTING.md` and, in the second form of [8.3](#83-the-version), the version.
-  Scopes are those of `CONTRIBUTING.md:340-344`.
-- **`docs`:** this plan, `consequences.md`, `final-implementation.md` and the design's notes.
+  dump, the README, the CHANGELOG and `CONTRIBUTING.md`. Scopes are those of `CONTRIBUTING.md:340-344`.
+- **`build`, a commit of its own after that:** the version ([8.3](#83-the-version)), in `gradle.properties`, the README
+  and the CHANGELOG.
+- **`docs`:** this plan with the version it replaces in `superseded/`, `consequences.md`, `final-implementation.md` and
+  the design's notes.
 - **Kept out:** the boards and any `hs_err_pid*.log`.
 - Commit messages end with the attribution trailers the repository's commits carry.
 
@@ -2380,11 +2549,566 @@ stage that makes it true. A module's integration set is timed before its first c
 `verify-docs` runs `dokkaGeneratePublicationHtml` and searches `build/dokka/html` for `TestFixturesPublication`.
 `verify-record` records the outcomes and the measured times in `final-implementation.md`.
 
+### From the code at `78cd8bb`
+
+The branch has the design of this plan at `78cd8bb`, except for what follows. The steps are in the order in which they
+are made, and each leaves the `check` of its module green. Where a step names a block of section 6, the file becomes
+that block, whole. The numbers in the diffs are lines of `78cd8bb`.
+
+**1. The setting, the skip and the explicit API mode** ([5.1](#51-the-setting) to [5.3](#53-published-on-purpose)):
+
+- `M/TestFixturesSettings.kt`: the KDoc of `publication`, from [6.2](#62-mtestfixturessettingskt-new).
+- `M/TestFixtures.kt`: [6.4](#64-mtestfixtureskt-new), with two imports more, `org.gradle.api.GradleException` and
+  `org.gradle.api.provider.Property`.
+- `M/TestFixturesExplicitApi.kt`: [6.5](#65-mtestfixturesexplicitapikt-new), with the imports it has.
+- `M/BuildPublishingPlugin.kt`:
+
+  ```diff
+  @@ -71,8 +71,6 @@
+           repository.sourceRef.convention(DEFAULT_SOURCE_REF)
+           checks.loggingBackend.enabled.convention(true)
+           checks.releaseMetadata.failOnCatalogSnapshots.convention(true)
+  -        // A value set after the plugin has read it would reach some of what follows from it and not the rest.
+  -        testFixtures.publication.finalizeValueOnRead()
+
+           target.configurePublication(pom, repository, features.isolatedProjects.active)
+           target.configureApiDocs(apiDocs)
+  @@ -91,6 +89,8 @@
+                   it.linkSources(repository)
+                   it.nameOrganization(pom.organization)
+                   it.describeMarkers(pom)
+  +                // A value set after this would reach some of what follows from it and not the rest.
+  +                testFixtures.publication.finalizeValue()
+                   it.publishTestFixtures(kind, testFixtures.publication)
+               }
+           }
+  ```
+
+- `TM/component/build/publishing/TestFixturesPublicationComponentTest.kt`:
+
+  ```diff
+  @@ -6,6 +6,7 @@
+   import com.spartanlabs.build.publishing.JAVA_GRADLE_PLUGIN
+   import com.spartanlabs.build.publishing.TEST_FIXTURES_PLUGIN
+   import com.spartanlabs.build.publishing.TestFixturesPublication
+  +import com.spartanlabs.build.publishing.mavenPublications
+   import com.spartanlabs.testing.support.build.inMemoryProject
+   import com.spartanlabs.testing.support.publishing.PluginIds
+   import com.spartanlabs.testing.support.publishing.declarePlugin
+  @@ -17,8 +18,12 @@
+   //endregion
+
+   //region 2. Intended Function
+  +import com.vanniktech.maven.publish.JavadocJar
+  +import com.vanniktech.maven.publish.KotlinJvm
+   import com.vanniktech.maven.publish.MavenPublishBaseExtension
+  +import com.vanniktech.maven.publish.SourcesJar
+   import org.gradle.api.Project
+  +import org.gradle.api.ProjectConfigurationException
+   import org.jetbrains.dokka.gradle.DokkaExtension
+   import org.jetbrains.dokka.gradle.engine.parameters.DokkaSourceSetSpec
+   import org.jetbrains.kotlin.gradle.dsl.ExplicitApiMode
+  @@ -44,9 +49,11 @@
+    * Component tests - what an evaluated in-memory module publishes of its test fixtures, a library and a Gradle plugin
+    * module in every order of their plugins: every variant while the setting is unset or publishes them, and none where it
+    * keeps them out, also where the script applies `java-test-fixtures` or sets the value in an `afterEvaluate` of its
+  - * own. The setting is final once it is read. Published on purpose, the fixtures are in the API reference, compile in
+  - * the explicit API mode of the module's own code, each unless the script says otherwise, and carry the capability of
+  - * the coordinates the module is published under where those are not the project's.
+  + * own. The setting is final once the module's artifacts are read or its `afterEvaluate` actions have run. Published on
+  + * purpose, the fixtures are in the API reference, compile in the explicit API mode of the module's own code, each
+  + * unless the script says otherwise, and carry the capability of the coordinates the module is published under where
+  + * those are not the project's. Any other module goes on as it does without the setting: a mode its script chose for the
+  + * fixtures stands, and so does an early reading of its artifacts.
+    */
+   @OptIn(ExperimentalSpartanBuildApi::class)
+   class TestFixturesPublicationComponentTest {
+  @@ -105,6 +112,20 @@
+           }
+       }
+
+  +    // Gradle takes no change of what a module publishes once something has read the artifacts of its publications.
+  +    private fun Project.readTheArtifacts() = mavenPublications.forEach { it.artifacts.size }
+  +
+  +    /** A library with test fixtures whose `afterEvaluate`, before the plugin's, chooses its jars and reads them. */
+  +    private fun readBeforeThePlugin(): Project =
+  +        module(libraryPlugins - PluginIds.PUBLISHING + PluginIds.MAVEN_PUBLISH_BASE).also { project ->
+  +            project.afterEvaluate {
+  +                it.extensions.getByType(MavenPublishBaseExtension::class.java)
+  +                    .configure(KotlinJvm(JavadocJar.Empty(), SourcesJar.Sources()))
+  +                it.readTheArtifacts()
+  +            }
+  +            project.pluginManager.apply(PluginIds.PUBLISHING)
+  +        }
+  +
+       /** Checks a module of each kind whose script applies the fixtures late, set up by [configure]. */
+       private fun forEachAppliedLate(configure: Project.() -> Unit, assertion: (Project, Set<String>, String) -> Unit) {
+           listOf(libraryPlugins to everyVariant, pluginModulePlugins to libraryVariants).forEach { (plugins, variants) ->
+  @@ -158,10 +179,19 @@
+       }
+
+       @JUnitTest
+  -    fun `fixtures the script applies in an afterEvaluate are published in full, and are in the reference`() {
+  -        forEachAppliedLate({ publish() }) { project, variants, case ->
+  +    fun `fixtures the script applies in an afterEvaluate are published on purpose as any others are`() {
+  +        val configure: Project.() -> Unit = {
+  +            publish()
+  +            explicitApi(ExplicitApiMode.Strict)
+  +            coordinates("org.other", "own")
+  +        }
+  +        forEachAppliedLate(configure) { project, variants, case ->
+               assertEquals(variants, project.publishedFixtures(), case)
+               assertEquals(false, project.fixturesReference.suppress.get(), case)
+  +            assertEquals(ExplicitApiMode.Strict, project.fixturesCompilation.explicitApiMode.get(), case)
+  +            variants.forEach {
+  +                assertTrue("org.other:own-test-fixtures:1.0.3" in project.capabilities(it), "$case: $it")
+  +            }
+           }
+       }
+
+  @@ -175,16 +205,37 @@
+       }
+
+       @JUnitTest
+  -    fun `a value the script sets in an afterEvaluate counts`() {
+  +    fun `a value the script sets in an afterEvaluate counts, also where a later one reads the artifacts`() {
+           listOf(libraryPlugins, pluginModulePlugins).forEach { plugins ->
+               val project = module(plugins)
+               project.afterEvaluate { it.keepOut() }
+  +            project.afterEvaluate { it.readTheArtifacts() }
+
+               assertEquals(emptySet(), project.publishedFixtures(), "$plugins")
+           }
+       }
+
+       @JUnitTest
+  +    fun `a value the script sets after something has read the artifacts is refused`() {
+  +        val project = module(libraryPlugins)
+  +        project.afterEvaluate { it.readTheArtifacts() }
+  +        project.afterEvaluate { it.keepOut() }
+  +
+  +        assertFailsWith<ProjectConfigurationException> { project.evaluated() }
+  +    }
+  +
+  +    @JUnitTest
+  +    fun `a module whose artifacts are read before the plugin's turn publishes its fixtures, or is told`() {
+  +        val unset = readBeforeThePlugin()
+  +        val published = readBeforeThePlugin().also { it.publish() }
+  +        val keptOut = readBeforeThePlugin().also { it.keepOut() }
+  +
+  +        assertEquals(everyVariant, unset.publishedFixtures())
+  +        assertEquals(everyVariant, published.publishedFixtures())
+  +        assertFailsWith<ProjectConfigurationException> { keptOut.evaluated() }
+  +    }
+  +
+  +    @JUnitTest
+       fun `a value set after the plugin has read the setting is refused, with test fixtures and without`() {
+           listOf(libraryPlugins, libraryPlugins - TEST_FIXTURES_PLUGIN).forEach { plugins ->
+               listOf<Project.() -> Unit>({}, { keepOut() }, { publish() }).forEach { configure ->
+  @@ -234,6 +285,16 @@
+           extensions.getByType(KotlinJvmProjectExtension::class.java).explicitApi = mode
+       }
+
+  +    // The mode a script sets on the compile task of the fixtures, whether Gradle has made the task or not.
+  +    private fun Project.fixturesMode(mode: ExplicitApiMode) {
+  +        tasks.named("compileTestFixturesKotlin", KotlinCompile::class.java) { it.explicitApiMode.set(mode) }
+  +    }
+  +
+  +    /** Has Gradle make the compile task of the fixtures now, as a script's `tasks.all { }` does. */
+  +    private fun Project.makeTheCompilation() {
+  +        fixturesCompilation
+  +    }
+  +
+       @JUnitTest
+       fun `published fixtures compile in the explicit API mode of the module's own code`() {
+           (inEveryOrder(libraryPlugins) + inEveryOrder(pluginModulePlugins)).forEach { (project, plugins) ->
+  @@ -262,14 +323,51 @@
+       }
+
+       @JUnitTest
+  -    fun `a mode the script sets on the compile task of published fixtures wins`() {
+  -        val project = module(libraryPlugins).also { it.publish() }
+  -        project.explicitApi(ExplicitApiMode.Strict)
+  -        project.tasks.named("compileTestFixturesKotlin", KotlinCompile::class.java) {
+  -            it.explicitApiMode.set(ExplicitApiMode.Disabled)
+  +    fun `a mode chosen before the plugin was applied stands where fixtures are kept out or not spoken of`() {
+  +        listOf(libraryPlugins, pluginModulePlugins).forEach { plugins ->
+  +            listOf<Project.() -> Unit>({}, { keepOut() }, { makeTheCompilation() }).forEach { configure ->
+  +                val project = module(plugins - PluginIds.PUBLISHING)
+  +                project.fixturesMode(ExplicitApiMode.Strict)
+  +                project.pluginManager.apply(PluginIds.PUBLISHING)
+  +                project.configure()
+  +
+  +                val mode = project.evaluated().fixturesCompilation.explicitApiMode.get()
+  +                assertEquals(ExplicitApiMode.Strict, mode, "$plugins")
+  +            }
+  +        }
+  +    }
+  +
+  +    @JUnitTest
+  +    fun `published fixtures whose compile task is made before the setting is given follow the module's mode too`() {
+  +        listOf<Project.() -> Unit>({ publish() }, { afterEvaluate { it.publish() } }).forEach { configure ->
+  +            val project = module(libraryPlugins)
+  +            project.explicitApi(ExplicitApiMode.Strict)
+  +            project.makeTheCompilation()
+  +            project.configure()
+  +
+  +            assertEquals(ExplicitApiMode.Strict, project.evaluated().fixturesCompilation.explicitApiMode.get())
+           }
+  +    }
+
+  -        assertEquals(ExplicitApiMode.Disabled, project.evaluated().fixturesCompilation.explicitApiMode.get())
+  +    @JUnitTest
+  +    fun `a mode the script sets on the compile task of published fixtures wins`() {
+  +        listOf<Project.() -> Unit>(
+  +            {
+  +                publish()
+  +                fixturesMode(ExplicitApiMode.Disabled)
+  +            },
+  +            {
+  +                makeTheCompilation()
+  +                publish()
+  +                afterEvaluate { it.fixturesMode(ExplicitApiMode.Disabled) }
+  +            },
+  +        ).forEach { configure ->
+  +            val project = module(libraryPlugins)
+  +            project.explicitApi(ExplicitApiMode.Strict)
+  +            project.configure()
+  +
+  +            assertEquals(ExplicitApiMode.Disabled, project.evaluated().fixturesCompilation.explicitApiMode.get())
+  +        }
+       }
+       //endregion
+
+  ```
+
+**2. The scan** ([5.5](#55-the-check)):
+
+- `M/TestFixturesScan.kt`: [6.6](#66-mtestfixturesscankt-new), with the imports it has.
+- `TM/deterministic/build/publishing/TestFixturesScanDeterministicTest.kt`:
+
+  ```diff
+  @@ -22,19 +22,21 @@
+   /**
+    * Deterministic tests - the scan of the test-fixtures check on metadata texts the test writes: a variant found by a
+    * capability of test fixtures, whatever its name, or by its own name; the variant of the fixtures' sources, which is no
+  - * library; the variants of a module's own code and of another feature, which are no test fixtures; and the count of all
+  - * of them.
+  + * library; the variants of a module's own code, also where the module is named like test fixtures, and of another
+  + * feature, which are no test fixtures; and the count of all of them.
+    */
+   class TestFixturesScanDeterministicTest {
+
+       //region fixtures
+       @TempDir lateinit var directory: File
+
+  -    private fun scan(vararg variants: String): FixturesScan {
+  +    private fun scan(vararg variants: String, module: String = "core"): FixturesScan {
+           val file = File(directory, "module.json")
+  +        //language=JSON
+  +        val component = """{"group": "com.example", "module": "$module", "version": "1.0.0"}"""
+           file.writeText(
+               //language=JSON
+  -            """{"formatVersion": "1.1", "variants": [${variants.joinToString(", ")}]}""",
+  +            """{"formatVersion": "1.1", "component": $component, "variants": [${variants.joinToString(", ")}]}""",
+           )
+           return TestFixturesScan.scan(file).getOrThrow()
+       }
+  @@ -90,6 +92,18 @@
+       }
+
+       @JUnitTest
+  +    fun `a capability that names the published module is none of test fixtures, whatever the module is called`() {
+  +        val own = variant("apiElements", "http-test-fixtures", "legacy")
+  +        val ofFixtures = variant("testFixturesApiElements", "http-test-fixtures-test-fixtures")
+  +
+  +        assertEquals(
+  +            listOf("com.example:http-test-fixtures-test-fixtures"),
+  +            scan(own, ofFixtures, module = "http-test-fixtures").fixtures.single().capabilities,
+  +        )
+  +        assertEquals(1, scan(own, module = "http").fixtures.size)
+  +    }
+  +
+  +    @JUnitTest
+       fun `upper and lower case count, in the name and in the capability`() {
+           val names = listOf("TestFixturesApiElements", "testfixturesApiElements").map { variant(it) }
+
+  ```
+
+**3. What the checks read of the fixtures** ([5.6](#56-what-the-other-checks-read)):
+
+- `M/TestFixturesOutputs.kt`: [6.11](#611-mtestfixturesoutputskt-new), with the imports it has.
+- `M/ConsumerClassPath.kt`, KDoc alone:
+
+  ```diff
+  @@ -67,8 +67,9 @@
+   }
+
+   /**
+  - * What a consumer compiles against, resolved only when a value of it is asked for, while the thread that asks waits. A
+  - * dependency that cannot be resolved fails the build in Gradle's own words.
+  + * What a consumer gets on a class path through the module, to compile against or to run with, resolved only when a
+  + * value of it is asked for, while the thread that asks waits. A dependency that cannot be resolved fails the build in
+  + * Gradle's own words.
+    *
+    * @param configuration the configuration to resolve.
+    */
+  ```
+
+- `TM/support/publishing/CheckSamples.kt`, a library above the Java floor in the file repository, since a plain jar is
+  read no more:
+
+  ```diff
+  @@ -50,6 +50,9 @@
+       /** The class in [TOO_NEW_JAR]. */
+       const val TOO_NEW_CLASS: String = "sample/TooNew.class"
+
+  +    /** A module the file repository serves, whose jar holds [TOO_NEW_CLASS] alone: [writeTooNewModule] writes it. */
+  +    const val TOO_NEW: String = "com.example:too-new:1.0"
+  +
+       /** [TOO_NEW_JAR] on the runtime classpath alone, off the compile classpath, whose readers reject the class. */
+       //language=kotlin
+       val TOO_NEW_AT_RUNTIME: String = """
+  @@ -80,7 +83,7 @@
+       //language=kotlin
+       const val FILE_REPOSITORY: String = """maven { name = "files"; url = uri("repository") }"""
+
+  -    /** The module the file repository serves, a logging backend by content: [writeBackendModule] writes it. */
+  +    /** A module the file repository serves, a logging backend by content: [writeBackendModule] writes it. */
+       const val BACKEND: String = "com.example:backend:1.0"
+
+       /** A jar with no module coordinates that holds an slf4j 2 provider file. */
+  @@ -228,19 +231,36 @@
+        * @param workspace the workspace of the build.
+        */
+       fun writeBackendModule(workspace: ProjectWorkspace) {
+  -        val directory = "repository/com/example/backend/1.0"
+  -        writeProviderJar(workspace, "$directory/backend-1.0.jar")
+  +        writeProviderJar(workspace, "${moduleFile("backend")}.jar")
+  +        writePom(workspace, "backend")
+  +    }
+  +
+  +    /**
+  +     * Writes [TOO_NEW] into the file repository: a jar whose one class is of major 66 (Java 22), and a POM with no
+  +     * dependency.
+  +     *
+  +     * @param workspace the workspace of the build.
+  +     */
+  +    fun writeTooNewModule(workspace: ProjectWorkspace) {
+  +        writeJarOfMajor(workspace, "${moduleFile("too-new")}.jar", major = 66)
+  +        writePom(workspace, "too-new")
+  +    }
+  +
+  +    // The files of the module `com.example:<name>:1.0` in the file repository, without their extension.
+  +    private fun moduleFile(name: String): String = "repository/com/example/$name/1.0/$name-1.0"
+  +
+  +    private fun writePom(workspace: ProjectWorkspace, name: String) {
+           //language=XML
+           val pom = """
+               |<?xml version="1.0" encoding="UTF-8"?>
+               |<project xmlns="http://maven.apache.org/POM/4.0.0">
+               |  <modelVersion>4.0.0</modelVersion>
+               |  <groupId>com.example</groupId>
+  -            |  <artifactId>backend</artifactId>
+  +            |  <artifactId>$name</artifactId>
+               |  <version>1.0</version>
+               |</project>
+               |""".trimMargin()
+  -        Files.writeString(workspace.resolve("$directory/backend-1.0.pom"), pom)
+  +        Files.writeString(workspace.resolve("${moduleFile(name)}.pom"), pom)
+       }
+
+       private fun writeJar(workspace: ProjectWorkspace, path: String, entries: Map<String, ByteArray>) {
+  ```
+
+- `TM/integration/build/publishing/TestFixturesChecksIntegrationTest.kt`:
+
+  ```diff
+  @@ -39,7 +39,8 @@
+    * build of libraries at the floors 11 and 2.4.0. Published fixtures that are above both floors in their own classes and
+    * in the libraries they bring, and bring a logging backend, fail all three checks, each finding with the dependency of
+    * the script it comes from; the same fixtures pass while the setting is unset. A module barred by the script fails the
+  - * logging check, a library that switched the check off skips it, and fixtures within the floors pass all three.
+  + * logging check, a library that switched the check off skips it, and fixtures within the floors pass all three, which
+  + * read neither the module's own jar with them nor a file that belongs to no module.
+    */
+   @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+   class TestFixturesChecksIntegrationTest {
+  @@ -52,13 +53,13 @@
+       fun runTheChecks() {
+           val backend = CheckSamples.dependency("testFixturesRuntimeOnly", "\"${CheckSamples.BACKEND}\"")
+           val above = ABOVE_THE_FLOORS + backend +
+  -            CheckSamples.dependency("testFixturesRuntimeOnly", "files(\"${CheckSamples.TOO_NEW_JAR}\")") +
+  +            CheckSamples.dependency("testFixturesRuntimeOnly", "\"${CheckSamples.TOO_NEW}\"") +
+               CheckSamples.dependency("testFixturesApi", "project(\":$NEWER\")")
+           val modules = mapOf(
+               NEWER to LibrarySamples.script(),
+               ABOVE to library(LibrarySamples.FIXTURES_PUBLISHED + above),
+               UNSET to library(above),
+  -            WITHIN to library(LibrarySamples.FIXTURES_PUBLISHED),
+  +            WITHIN to library(LibrarySamples.FIXTURES_PUBLISHED + FILES_OF_NO_MODULE),
+               BARRED to library(LibrarySamples.FIXTURES_PUBLISHED + BACKEND_BARRED + backend),
+               OFF to library(LibrarySamples.FIXTURES_PUBLISHED + CheckSamples.LOGGING_OFF + backend),
+           )
+  @@ -67,9 +68,8 @@
+           workspace = ProjectWorkspace.create("tc").getOrThrow()
+           workspace.write((modules.keys - NEWER).fold(sample) { libraries, module -> libraries.withFixture(module) })
+               .getOrThrow()
+  -        listOf(ABOVE, UNSET).forEach {
+  -            CheckSamples.writeJarOfMajor(workspace, "$it/${CheckSamples.TOO_NEW_JAR}", major = 66)
+  -        }
+  +        CheckSamples.writeJarOfMajor(workspace, "$WITHIN/${CheckSamples.TOO_NEW_JAR}", major = 66)
+  +        CheckSamples.writeTooNewModule(workspace)
+           CheckSamples.writeBackendModule(workspace)
+
+           // --continue runs every module's checks whatever another's do.
+  @@ -111,8 +111,8 @@
+           assertEquals(
+               listOf(
+                   "$ABOVE-test-fixtures.jar!sample/Fixture.class: class-file major 65 (Java 21), above 55 (Java 11)",
+  -                "too-new.jar!${CheckSamples.TOO_NEW_CLASS}: class-file major 66 (Java 22), above 55 (Java 11), on " +
+  -                    "the test fixtures' runtime classpath",
+  +                "too-new-1.0.jar!${CheckSamples.TOO_NEW_CLASS}: class-file major 66 (Java 22), above 55 (Java 11), " +
+  +                    "on the test fixtures' runtime classpath",
+               ),
+               findings(ABOVE, JAVA),
+               result.output,
+  @@ -177,14 +177,19 @@
+       }
+
+       @JUnitTest
+  -    fun `published fixtures within the floors pass, and each report counts them`() {
+  +    fun `published fixtures within the floors pass, read without the module's own jar and the files of no module`() {
+           listOf(JAVA, KOTLIN, LOGGING).forEach {
+               assertEquals(TaskOutcome.SUCCESS, outcome(WITHIN, it), result.output)
+           }
+  -        assertTrue("; test fixtures: 1 class in 1 jar, " in report(WITHIN, "java-floor/$JAVA"))
+  -        assertTrue("; test fixtures: 1 Kotlin class in 1 jar, " in report(WITHIN, "kotlin-floor/$KOTLIN"))
+  -        val logging = report(WITHIN, "logging-backend/$LOGGING")
+  -        assertTrue(logging.endsWith(" more on the test fixtures' runtime classpath"), logging)
+  +        assertEquals(
+  +            listOf(
+  +                "test fixtures: 1 class in 1 jar, 0 classes more on their runtime classpath",
+  +                "test fixtures: 1 Kotlin class in 1 jar, 0 Kotlin classes in 0 dependency jars more",
+  +                "0 artifacts more on the test fixtures' runtime classpath",
+  +            ),
+  +            listOf("java-floor/$JAVA", "kotlin-floor/$KOTLIN", "logging-backend/$LOGGING")
+  +                .map { report(WITHIN, it).substringAfter("; ") },
+  +        )
+       }
+       //endregion
+
+  @@ -218,6 +223,13 @@
+               |}
+               |""".trimMargin()
+
+  +        /**
+  +         * Two dependencies that no consumer gets, since no published metadata can name them: Gradle's test kit, whose
+  +         * jars hold an slf4j 2 provider file, and a plain jar whose class is above the Java floor.
+  +         */
+  +        val FILES_OF_NO_MODULE = CheckSamples.dependency("testFixturesApi", "gradleTestKit()") +
+  +            CheckSamples.dependency("testFixturesRuntimeOnly", "files(\"${CheckSamples.TOO_NEW_JAR}\")")
+  +
+           /** [CheckSamples.BACKEND] barred by its coordinates. */
+           //language=kotlin
+           val BACKEND_BARRED = """
+  ```
+
+**4. The end-to-end test** ([9.4](#94-acceptance-tests-end-to-end)). Gradle's refusal names the library and the feature,
+not the capability, and `compileTestKotlin` has no outcome there, since the build fails before a task runs. So the test
+looks for the two names in the output of `A/e2e/build/acceptance/TestFixturesEndToEndTest.kt`'s failed build:
+
+```diff
+@@ -15,7 +15,7 @@
+ //region 4. Programming Infrastructure and Support
+ // 4.3 Testing
+ import kotlin.test.assertEquals
+-import kotlin.test.assertNotEquals
++import kotlin.test.assertTrue
+ import org.gradle.testkit.runner.BuildResult
+ import org.gradle.testkit.runner.TaskOutcome
+ import org.junit.jupiter.api.AfterAll
+@@ -121,10 +121,12 @@
+     @JUnitTest
+     fun `it compiles against a library that keeps its fixtures out, and does not find them`() {
+         val library = consumed.task(":${consumer(KEPT_OUT)}:compileKotlin")?.outcome
+-        val fixtures = refused.task(":${consumer(KEPT_OUT)}:compileTestKotlin")?.outcome
+
+         assertEquals(TaskOutcome.SUCCESS, library, consumed.output)
+-        assertNotEquals(TaskOutcome.SUCCESS, fixtures, refused.output)
++        // Gradle names the library it looked in and the feature it did not find there.
++        listOf("${LibrarySample.GROUP}:$KEPT_OUT:${LibrarySample.VERSION}", "test-fixtures").forEach {
++            assertTrue(it in refused.output, refused.output)
++        }
+     }
+     //endregion
+
+```
+
+**5. `README.md`** ([8.1](#81-the-documents-that-move)):
+
+````diff
+@@ -553,8 +553,20 @@
+   tasks.named<KotlinCompile>("compileTestFixturesKotlin") { explicitApiMode = ExplicitApiMode.Disabled }
+   ```
+
++  A mode set there wins, unless something has made that compile task before the script says `PUBLISHED`, such as a
++  `tasks.withType<KotlinCompile> { … }` above it or in a convention plugin. The script then says `PUBLISHED` in its
++  body and sets the mode in an `afterEvaluate`.
++
++  Where a module's coordinates differ from the group and the name of its project, its fixtures carry both: the
++  coordinates for a consumer, and the project's for the other modules of the build. Gradle then refuses a consumer that
++  uses the fixtures of two modules whose projects share a group and a name, such as `:x:core` and `:y:core`. It also
++  refuses to add the coordinates where something resolves a class path that holds the fixtures, such as
++  `testRuntimeClasspath`, or reads the artifacts of the module's publication, while the module is still being
++  configured. A project with the group and the name of its artifact meets neither; `settings.gradle.kts` sets the name.
++
+   Unset, Gradle publishes the fixtures as it always does, and the framework adds nothing to them. The setting is final
+-  once the plugin has read it, after the script and its `afterEvaluate` actions have run.
++  once the script and its `afterEvaluate` actions have run, or once one of those actions has read what the module
++  publishes.
+ - **The published-output checks** look at what the module publishes. Each fails with a message that names what it
+   found, and writes a line under `build/reports/` when it passes. A check whose inputs have not changed does not run
+   again, and its result can come from Gradle's build cache:
+@@ -593,8 +605,8 @@
+
+   Where a module publishes its test fixtures on purpose, the Java-floor and Kotlin-floor checks read them and their
+   libraries too, and the logging-backend check reads their runtime classpath. A finding says when it is on a class path
+-  of the test fixtures. `checks.loggingBackend.enabled` and `additionalBarredModules` hold for the module and its
+-  fixtures alike.
++  of the test fixtures. A file of no module there, such as Gradle's own API, is passed over, since no consumer gets it.
++  `checks.loggingBackend.enabled` and `additionalBarredModules` hold for the module and its fixtures alike.
+
+   A Gradle plugin module has the same checks as a library, on the module metadata of `pluginMaven`. In a version catalog
+   `check` runs the release-metadata check alone.
+````
+
+**6. The version,** from `1.1.0` to `1.2.0` ([8.3](#83-the-version)). Every text of `78cd8bb` that moves:
+
+- `gradle.properties:6`: `version=1.1.0` becomes `version=1.2.0`.
+- `README.md:29`: `build-catalog:1.1.0` becomes `build-catalog:1.2.0`.
+- `CHANGELOG.md:27-35`: the two entries leave `## [1.1.0]`, where they are the last of "Added", for a new section
+  `## [1.2.0] - <date>` above it, under "Added".
+- `docs/plans/1-jvm-build-framework/architecture.md:566`, `:605` and `:1022`: "from `1.1.0`" becomes "from `1.2.0`".
+- `docs/plans/69-test-fixtures/final-implementation.md:30-31`: "The version stays `1.1.0`, which is not released yet, and
+  the entries stand in its section." becomes a sentence that says `1.2.0` and the new section.
+- `docs/plans/69-test-fixtures/final-implementation.md:62`: the version of the runs, once they have been made again.
+
+**7. The runs:**
+
+- `./gradlew :build-publishing:check :build-publishing:integrationTest`, with 484 tests in memory and 124 with nested
+  builds. The API dump does not change;
+- `./gradlew :build-logic:test --tests '*ReleaseDocumentsGatingTest'`;
+- `./gradlew :acceptance-tests:e2eTest --tests '*TestFixturesEndToEndTest' --tests '*ReadmeSnippetsEndToEndTest'`, with
+  4 and 9 tests.
+
 ### Follow-ups
 
 - `PUBLISHED` and what follows from it graduates once a consumer has built against it, with the promotion named in the
   CHANGELOG.
 - The binary-compatibility dump of published fixtures, if a consumer ever needs one.
+- The files of no module on a module's own class path ([section 4](#4-non-goals)), in an issue of its own.
+  `ConsumerClassPath` leaves such files out already.
 
 ## 14. Considerations
 
