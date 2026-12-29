@@ -668,6 +668,10 @@ version, and none needs a release that cannot be made ([index][f-index], summary
 | Maven Central refuses an upload | Nothing was published, and the version is free. The module's script sets what is missing, or one of the ways above applies |
 | The fault is in files already published | They cannot be changed. The fix is a new version, by one of the ways above |
 
+> **Corrected 2026-12-29 (#79 as built):** 5b's change has several parts, and the one to revert is `four-modules`, which
+> holds the scripts and the convention's two kinds. What goes back with it, and what stays, is in
+> [`../79-self-publication/plan.md`](../79-self-publication/plan.md#510-when-a-release-is-at-fault), section 5.10.
+
 **How each step is shown done.** R-12's rule for a build file moved onto shared build logic governs 5b and 13a as it
 governs a library's move (section 7): the files each module publishes, and the API reference over the modules, are
 compared with those of the convention it leaves, and each difference is named. For 5b's four modules the trial found

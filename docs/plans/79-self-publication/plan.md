@@ -423,18 +423,21 @@ repository's contract with the tests (`publishAllPublicationsToTestRepository`, 
 - **A later release is faulty:** the version line alone goes back, to `1.1.0` at the lowest, since the scripts need the
   two kinds of module and `kotlinFloor`.
 - **The release publishes a plugin module or a catalog wrongly:** the `four-modules` unit is reverted
-  ([roadmap 7.1](../65-roadmap-after-1-0-0/architecture.md#71-this-repositorys-own-build)). The revert conflicts in two
-  gating tests of `build-logic`, which gained checks after the unit, and both go back with it:
+  ([roadmap 7.1](../65-roadmap-after-1-0-0/architecture.md#71-this-repositorys-own-build)). Each file in which the
+  revert conflicts goes back whole to what it was before the unit. What this change adds to those files after the unit
+  is comments, the title of a region, and further checks in two gating tests of `build-logic`, which go with the revert:
   - `PublishedModuleScriptsGatingTest` is deleted. It reads the scripts that go, and does not compile without what goes
     with them: the shared helper `pluginLines`, and `PLUGIN_MODULE_KOTLIN_FLOOR` and `INCEPTION_YEAR` of
     `RepositoryBuild`.
   - `ConventionsApplyGatingTest` takes back the whole text it had before the unit, without the import of
     `declareTestSets`.
 
-  The rest of the code uses nothing the unit brought, so it stays and works on the old scripts: the other units with the
-  guard's test, the footer check in `MultiplatformPublicationComponentTest` and the nested builds of
-  `buildframework.test-sets`. The contributors' guide and the changelog are set right in the same change. The fix is
-  published as 1.0.0 was, and the unit is made again on the fixed release, with both tests.
+  One place is set right by hand, since neither a conflict nor a test shows it: the KDoc of `organizationDefaults()`
+  names `INCEPTION_YEAR`, and says `2026` again. The rest of the code uses nothing the unit brought, so it stays and
+  works on the old scripts: the other units with the guard's test, the footer check in
+  `MultiplatformPublicationComponentTest` and the nested builds of `buildframework.test-sets`. The contributors' guide
+  and the changelog are set right in the same change. The fix is published as 1.0.0 was, and the unit is made again on
+  the fixed release, with both tests.
 
 ## 6. File-by-file changes
 
@@ -1459,6 +1462,14 @@ under `docs/plans/`.
   ```markdown
   > **Corrected <date> (#79 as built):** the test is `RepositoryReleaseIntegrationTest`, in the integration set of
   > `test-harness`: three dry runs on a copy of this repository's build files.
+  ```
+
+- A callout under the table of "**When the release that builds this repository is at fault.**" (`:645-653`):
+
+  ```markdown
+  > **Corrected <date> (#79 as built):** 5b's change has several parts, and the one to revert is `four-modules`, which
+  > holds the scripts and the convention's two kinds. What goes back with it, and what stays, is in
+  > [`../79-self-publication/plan.md`](../79-self-publication/plan.md#510-when-a-release-is-at-fault), section 5.10.
   ```
 
 - The rows of [#56][i56] (`:151`, `:1093`): `**Closed** by [#79][i79]`.

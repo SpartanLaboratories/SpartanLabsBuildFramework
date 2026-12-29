@@ -18,8 +18,10 @@ makes the framework's files.
 
 - **The five published modules** give the same 41 files but for one comment. The style sheet of the API references says
   what loads it, and that comment is rewritten. So the four javadoc jars that hold the sheet differ in it: those of
-  `build-base`, `build-publishing`, `markers-core` and `markers-core-jvm`. No POM and no module metadata changes
-  ([`plan.md`](plan.md#93-the-published-files-and-the-api-reference-compared) section 9.3).
+  `build-base`, `build-publishing`, `markers-core` and `markers-core-jvm`. The fifth, that of `build-jvm-library`, holds
+  a manifest and no page, as before, since the module has no public API (#7,
+  [section 1](../1-jvm-build-framework/7-jvm-library-plugin/consequences.md#1-published-artifacts)). No POM and no
+  module metadata changes ([`plan.md`](plan.md#93-the-published-files-and-the-api-reference-compared) section 9.3).
 - **The API reference** has the same 78 pages, and the same new comment in its style sheet.
 - **The files of the framework line's next release** are made by the release before it, which also holds them to its
   checks. `build-logic` made those of every release up to `1.2.0`. It still makes those of `markers-core`.
@@ -166,7 +168,7 @@ The follow-ups of [`plan.md`](plan.md#follow-ups) section 13, and what else is s
 
 | Follow-up | Where it lands | What it brings |
 |---|---|---|
-| The first runs on GitHub with this change: CI, and the rehearsal of the release (section 2) | The pull request, before the merge | The plan's assumption 1 shown (section 9), and the files of the two kinds checked by the release process itself. The runs are later than this file, so it does not say how they came out |
+| The first runs on GitHub with this change: CI, and the rehearsal of the release (section 2) | The pull request, before the merge | The rest of the plan's assumption 1 shown (section 9), and the files of the two kinds checked by the release process itself. The runs are later than this file, so it does not say how they came out |
 | The first upload of files that the framework's own publishing plugin made | The next release of the framework line ([Releases](../../../CONTRIBUTING.md#releases)) | Maven Central's answer to a Gradle plugin module and a version catalog from that plugin, the roadmap's A10 |
 | `markers-core` on a release | [#80][i80] | The last library conventions out of `build-logic` (section 4) |
 | The values that the four scripts repeat, and the lines of the root script | [#21][i21], then the roadmap's unit `roots-adopt` | Each value stated once, in the way a library states it |
@@ -202,6 +204,16 @@ What the change leaves open. What it leaves out on purpose is in the plan's non-
 - **The `java` branch of `buildframework.test-sets` has no user** until the convention goes with [#80][i80]. The tests
   of `build-logic` still hold it. Of the branch that `markers-core` uses, they hold two claims that no nested build
   shows ([`plan.md`](plan.md#91-the-tests) section 9.1).
+- **No test holds that the API reference of `markers-core` takes the language version and the API version each from its
+  own compiler option.** `themeDokka()` of `build-logic` reads the two, and `markers-core`, the one module that uses it,
+  sets both from one constant, so a mix-up changes nothing there ([`plan.md`](plan.md#91-the-tests) section 9.1). The
+  function goes with [#80][i80].
+- **`buildframework.publication` does not refuse a module of another kind.** It makes the API reference and the jars of
+  a multiplatform library alone, as planned
+  ([`plan.md`](plan.md#56-the-publication-convention-and-the-test-repository) section 5.6). A Gradle plugin module that
+  applied it would be published with no API reference and no javadoc jar, and a Kotlin module would have no publication,
+  which `PublicationConventionComponentTest` holds. `markers-core` alone applies the convention, and it goes with
+  [#80][i80].
 - **Most component tests of `test-harness` work on real files.** Twelve of the fifteen classes of that set, among them
   `RepositoryBuildFilesComponentTest`, which this change adds, use temporary folders, where R-12 (Testing — Named Test
   Sets) has a component test mock every external call. Whether the tests of such support classes belong in the
@@ -223,7 +235,7 @@ The assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and what is kno
 
 | Assumption | Outcome |
 |---|---|
-| 1: hosted runners resolve release `1.2.0` through CI's mirror or from Maven Central | Open until CI's first run on this change (section 7). On a work machine the build resolves it |
+| 1: hosted runners resolve release `1.2.0` through CI's mirror or from Maven Central | Shown for Maven Central: GitHub's dependency submission, which runs on each push, resolves the whole build on a hosted runner without the mirror. Open for CI's mirror until its first run on this change (section 7) |
 | 2: a later release runs on this build's Gradle and beside its own tools | Holds for `1.2.0`. Open again with each later release, as the roadmap's A11 is |
 
 [i15]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/15
