@@ -14,8 +14,6 @@ import org.gradle.api.Project
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.tasks.testing.Test
-import org.gradle.plugin.devel.GradlePluginDevelopmentExtension
-import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 //endregion
 
@@ -27,7 +25,6 @@ import java.io.File
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import org.gradle.testfixtures.ProjectBuilder
@@ -36,11 +33,11 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Gating tests - the conventions applied together, in each module shape they serve: an unpublished Kotlin module, a
- * Gradle plugin module, a version catalog module, a multiplatform library module and its JavaScript check module each
- * apply their conventions and evaluate without failure, with one mark of each convention present. The test's Gradle
- * user home gives `markersVersion` and switches the warning for a JavaScript target with no environment off, as the
- * repository's `gradle.properties` does.
+ * Gating tests - the conventions applied together, in each module shape they serve: a Gradle plugin module, whose other
+ * plugins the framework's latest release applies in this repository and this test applies itself, a multiplatform
+ * library module and its JavaScript check module each apply their conventions and evaluate without failure, with one
+ * mark of each convention present. The test's Gradle user home gives `markersVersion` and switches the warning for a
+ * JavaScript target with no environment off, as the repository's `gradle.properties` does.
  */
 class ConventionsApplyGatingTest {
 
@@ -56,17 +53,11 @@ class ConventionsApplyGatingTest {
         return conventionProject(projectDir, gradleUserHome)
     }
 
-    private fun Project.published(): Project = also { project ->
-        project.group = "io.github.spartanlaboratories"
-        project.version = "1.0.0-SNAPSHOT"
-    }
-
     private fun Project.declareComponentAndIntegration() {
         extensions.getByType(TestSetsExtension::class.java).declare(TestSet.COMPONENT, TestSet.INTEGRATION)
     }
 
-    private fun Project.assertTestSetTasks() {
-        assertTrue(tasks.names.containsAll(listOf("componentTest", "integrationTest")), tasks.names.toString())
+    private fun Project.assertNestedBuildProperty() {
         val integrationTest = tasks.getByName("integrationTest") as Test
         assertTrue("buildframework.testkit.home" in integrationTest.systemProperties, integrationTest.systemProperties.toString())
     }
@@ -75,61 +66,24 @@ class ConventionsApplyGatingTest {
         assertTrue("publishAllPublicationsToTestRepository" in tasks.names, tasks.names.toString())
     }
 
-    private fun Project.assertCoordinates(publication: String) {
-        val maven = extensions.getByType(PublishingExtension::class.java).publications.getByName(publication) as MavenPublication
-        assertEquals("io.github.spartanlaboratories", maven.groupId)
-        assertEquals(name, maven.artifactId)
-        assertEquals("1.0.0-SNAPSHOT", maven.version)
-    }
-
-    @JUnitTest
-    fun `an unpublished Kotlin module applies its conventions and evaluates`() {
-        val project = project().applying("buildframework.kotlin-jvm", "buildframework.test-sets", "buildframework.nested-build-tests")
-        project.declareComponentAndIntegration()
-
-        project.evaluated()
-
-        assertNotNull(project.extensions.findByType(KotlinJvmProjectExtension::class.java))
-        project.assertTestSetTasks()
-    }
-
     @JUnitTest
     fun `a Gradle plugin module applies its conventions and evaluates`() {
-        val project = project().published().applying(
-            "buildframework.plugin-module", "buildframework.test-sets", "buildframework.nested-build-tests", "buildframework.publication",
-            "buildframework.test-repository",
+        // The plugins that a release of the framework applies in the repository's modules, from build-logic's own class
+        // path, and a stand-in for the set task that the release registers.
+        val project = project().applying(
+            "java-gradle-plugin", "org.jetbrains.kotlin.jvm", "com.vanniktech.maven.publish.base",
+            "buildframework.plugin-module", "buildframework.nested-build-tests", "buildframework.test-repository",
         )
-        project.extensions.getByType(GradlePluginDevelopmentExtension::class.java).plugins.create("sample") {
-            id = "io.github.spartanlaboratories.sample"
-            implementationClass = "io.github.spartanlaboratories.sample.SamplePlugin"
-        }
-        project.declareComponentAndIntegration()
+        project.tasks.register("integrationTest", Test::class.java)
 
         project.evaluated()
 
         assertTrue(
-            project.tasks.names.containsAll(listOf("apiCheck", "dokkaGeneratePublicationHtml")),
-            project.tasks.names.toString(),
+            project.configurations.getByName("compileOnly").dependencies.any { it.name == "kotlin-stdlib" },
+            project.configurations.getByName("compileOnly").dependencies.toString(),
         )
-        project.assertTestSetTasks()
-        project.assertCoordinates("pluginMaven")
+        project.assertNestedBuildProperty()
         project.assertTestRepository()
-    }
-
-    @JUnitTest
-    fun `a version catalog module applies its conventions and evaluates`() {
-        val project = project().published().applying(
-            "version-catalog", "buildframework.kotlin-jvm", "buildframework.test-sets", "buildframework.publication",
-            "buildframework.test-repository",
-        )
-        project.extensions.getByType(TestSetsExtension::class.java).declare(TestSet.GATING, TestSet.DETERMINISTIC)
-
-        project.evaluated()
-
-        project.assertCoordinates("maven")
-        project.assertTestRepository()
-        assertTrue(project.tasks.names.containsAll(listOf("gatingTest", "deterministicTest")), project.tasks.names.toString())
-        assertFalse("dokkaGeneratePublicationHtml" in project.tasks.names, project.tasks.names.toString())
     }
 
     @JUnitTest
@@ -151,7 +105,8 @@ class ConventionsApplyGatingTest {
             project.tasks.names.containsAll(listOf("apiCheck", "dokkaGeneratePublicationHtml", "test")),
             project.tasks.names.toString(),
         )
-        project.assertTestSetTasks()
+        assertTrue(project.tasks.names.containsAll(listOf("componentTest", "integrationTest")), project.tasks.names.toString())
+        project.assertNestedBuildProperty()
         val root = project.extensions.getByType(PublishingExtension::class.java).publications.getByName("kotlinMultiplatform")
             as MavenPublication
         assertEquals(

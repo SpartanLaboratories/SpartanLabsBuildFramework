@@ -15,9 +15,9 @@ import org.junit.jupiter.api.Test as JUnitTest
 
 /**
  * Deterministic tests - the convention samples' files: each sample holds exactly its files; the settings name the root
- * project given, and import a release's catalog only when given its version, as the Kotlin sample's do; the classes of
- * that sample's integration and nonfunctional sets check the TestKit properties and its component class does not; and no
- * sample's `gradle.properties` names a JDK.
+ * project given, and import a release's catalog only when given its version, as the Kotlin and the plugin sample's do;
+ * the classes of the Kotlin sample's integration and nonfunctional sets check the TestKit properties and its component
+ * class does not; and no sample's `gradle.properties` names a JDK.
  */
 class ConventionSamplesDeterministicTest {
 
@@ -45,10 +45,8 @@ class ConventionSamplesDeterministicTest {
                 "gradle.properties",
                 "build.gradle.kts",
                 "src/main/kotlin/sample/conventions/GreeterPlugin.kt",
-                "docs/dokka/styles/dokka-styles.css",
-                "docs/brand/spartan-laboratories-logo.png",
             ),
-            ConventionSamples.pluginModule().files.keys,
+            ConventionSamples.pluginModule(RELEASE).files.keys,
         )
     }
 
@@ -124,6 +122,10 @@ class ConventionSamplesDeterministicTest {
             ConventionSamples.settings("kotlin-module", RELEASE),
             ConventionSamples.kotlinModule(RELEASE).files.getValue("settings.gradle.kts"),
         )
+        assertEquals(
+            ConventionSamples.settings("sample-plugin", RELEASE),
+            ConventionSamples.pluginModule(RELEASE).files.getValue("settings.gradle.kts"),
+        )
     }
 
     @JUnitTest
@@ -143,7 +145,7 @@ class ConventionSamplesDeterministicTest {
     fun `no sample's Gradle properties name a JDK`() {
         val samples = listOf(
             ConventionSamples.kotlinModule(RELEASE),
-            ConventionSamples.pluginModule(),
+            ConventionSamples.pluginModule(RELEASE),
             ConventionSamples.multiplatformLibrary(),
             ConventionSamples.publishingModules(),
             ConventionSamples.commonCheck(),

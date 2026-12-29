@@ -1,24 +1,35 @@
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.buildlogic.RepositoryBuild
 import com.spartanlabs.buildlogic.TestSet
-//endregion
-
-//region 3. Utility / Catch-all
-// 3.3 Third party
-import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import com.spartanlabs.buildlogic.declareTestSets
 //endregion
 
 // The framework's version catalog: gradle/libs.versions.toml, the versions the conventions use, published as a Gradle
 // version catalog with the framework's three plugins added at the build's version. The module has no main source. The
-// Kotlin plugin is applied for the module's tests alone, which read the catalog, the POM and the module metadata this
-// build generates: the plugin adds no jar to the publication, and no API reference is rendered for the module.
+// framework's latest release checks and publishes it: the JVM library plugin is there for the module's tests alone,
+// which read the catalog, the POM and the module metadata this build generates, and the publishing plugin publishes the
+// catalog's file, with no jar and no API reference.
 
 plugins {
     `version-catalog`
-    id("buildframework.kotlin-jvm")
-    id("buildframework.test-sets")
-    id("buildframework.publication")
+    alias(spartan.plugins.build.jvm.library)
+    alias(spartan.plugins.build.publishing)
     id("buildframework.test-repository")
+}
+
+spartanBuild {
+    // The harness's variants are Java 17.
+    javaFloor = RepositoryBuild.PLUGIN_MODULE_JAVA_FLOOR
+    // The harness puts Gradle's own Kotlin standard library, 2.4.0, beside this module's on the test classpath, so the
+    // tests compile at API version 2.4, where every standard-library call exists in both.
+    kotlinApiVersion = "2.4"
+    repository { url = RepositoryBuild.REPOSITORY_URL }
+    pom {
+        description = "The version catalog of the Spartan Laboratories build framework: the versions its conventions " +
+            "use and its three plugins, under aliases a library names."
+        inceptionYear = RepositoryBuild.INCEPTION_YEAR
+    }
 }
 
 //region the catalog and its publication
@@ -36,24 +47,20 @@ catalog {
         plugin("build-publishing", "io.github.spartanlaboratories.build.publishing").version(project.version.toString())
     }
 }
-
-mavenPublishing {
-    pom {
-        name = "build-catalog"
-        description = "The version catalog of the Spartan Laboratories build framework: the versions its conventions " +
-            "use and its three plugins, under aliases a library names."
-    }
-}
 //endregion
 
 //region tests
-testSets { declare(TestSet.GATING) }
+declareTestSets(TestSet.GATING)
 
-// The harness puts Gradle's own Kotlin standard library, 2.4.0, beside this module's on the test classpath, so the
-// tests compile at API version 2.4, where every standard-library call exists in both.
-kotlin { compilerOptions { apiVersion.set(KotlinVersion.KOTLIN_2_4) } }
+dependencies {
+    // gradle.properties turns the Kotlin plugin's own standard-library dependency off, so the module declares it.
+    implementation(kotlin("stdlib"))
+    testImplementation(project(":test-harness"))
+}
 
-dependencies { testImplementation(project(":test-harness")) }
+// The release adds logback at run time. The harness brings Gradle's own slf4j provider, the one these tests log
+// through, and beside logback slf4j would find two.
+configurations.testRuntimeClasspath { exclude(group = "ch.qos.logback") }
 //endregion
 
 //region the files the gating tests read

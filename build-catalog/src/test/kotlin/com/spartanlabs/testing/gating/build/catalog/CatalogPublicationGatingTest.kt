@@ -25,8 +25,8 @@ class CatalogPublicationGatingTest {
 
         assertEquals("build-catalog", pom.text("name"))
         assertEquals(
-            "The version catalog of the Spartan Laboratories build framework: the versions its conventions use and its " +
-                "three plugins, under aliases a library names.",
+            "The version catalog of the Spartan Laboratories build framework: the versions its conventions use and " +
+                "its three plugins, under aliases a library names.",
             pom.text("description"),
         )
     }

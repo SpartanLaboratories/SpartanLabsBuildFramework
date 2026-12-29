@@ -33,7 +33,10 @@ class CatalogAliasesGatingTest {
     @JUnitTest
     fun `the versions table has exactly the listed aliases`() {
         assertEquals(
-            listOf("binary-compatibility-validator", "detekt", "dokka", "junit", "kotlin", "logback", "vanniktech-maven-publish"),
+            listOf(
+                "binary-compatibility-validator", "detekt", "dokka", "junit", "kotlin", "logback",
+                "vanniktech-maven-publish",
+            ),
             PublishedCatalog.generated().versions().keys.sorted(),
         )
     }

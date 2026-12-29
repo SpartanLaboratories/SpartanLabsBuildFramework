@@ -6,11 +6,11 @@ import com.spartanlabs.testing.support.build.SampleProject
 //endregion
 
 /**
- * The five sample builds that put `build-logic`'s conventions under nested-build test, each the smallest module that has
- * the behaviour it shows. A sample is written beside a copy of `build-logic` ([BuildLogicSource]) and includes it, as
- * the repository's own settings do; it holds every file it needs and nothing of the JDK. The Kotlin module takes the
- * framework's JVM library plugin from a release, as this repository's modules do, and `build-logic` gives it only what no
- * release does.
+ * The five sample builds that put `build-logic`'s conventions under nested-build test, each the smallest module that
+ * has the behaviour it shows. A sample is written beside a copy of `build-logic` ([BuildLogicSource]) and includes it,
+ * as the repository's own settings do; it holds every file it needs and nothing of the JDK. The Kotlin module and the
+ * Gradle plugin module take the framework's plugins from a release, as this repository's modules do, and `build-logic`
+ * gives them only what no release does.
  */
 internal object ConventionSamples {
 
@@ -96,25 +96,22 @@ internal object ConventionSamples {
             )
 
     /**
-     * Sample two, a Gradle plugin module named `sample-plugin` in the group `sample.conventions` at `1.0.0-SNAPSHOT`: it
-     * applies `buildframework.plugin-module`, `buildframework.publication` and `buildframework.test-repository` and
-     * registers one plugin, `sample.conventions.greeter`. It holds the plugin's documented class and the two files the
-     * publication's Dokka theme copies from the root project directory, as placeholders. It holds no detekt baseline: no
-     * build of the sample runs detekt.
+     * Sample two, a Gradle plugin module named `sample-plugin` in the group `sample.conventions` at `1.0.0-SNAPSHOT`:
+     * it applies `java-gradle-plugin`, the JVM library and publishing plugins of the framework's release
+     * [releaseVersion], and then `buildframework.plugin-module` and `buildframework.test-repository`, as the
+     * framework's own plugin modules do, and registers one plugin, `sample.conventions.greeter`. Beside its build files
+     * it holds the plugin's documented class alone.
      *
+     * @param releaseVersion the release of the framework the sample takes the two plugins from.
      * @return the sample.
      */
-    fun pluginModule(): SampleProject =
+    fun pluginModule(releaseVersion: String): SampleProject =
         SampleProject.EMPTY
-            .withFile(SampleProject.SETTINGS_FILE, settings("sample-plugin"))
-            // The publication convention reads the group and the version once, when it is applied.
+            .withFile(SampleProject.SETTINGS_FILE, settings("sample-plugin", releaseVersion))
             //language=Properties
             .withFile(SampleProject.GRADLE_PROPERTIES_FILE, GRADLE_PROPERTIES + "group=sample.conventions\nversion=1.0.0-SNAPSHOT\n")
             .withFile(SampleProject.BUILD_SCRIPT_FILE, PLUGIN_MODULE_SCRIPT)
             .withFile("src/main/kotlin/sample/conventions/GreeterPlugin.kt", GREETER_PLUGIN)
-            // Dokka copies both theme files without reading them, so a text placeholder is enough.
-            .withFile("docs/dokka/styles/dokka-styles.css", "/* placeholder */\n")
-            .withFile("docs/brand/spartan-laboratories-logo.png", "placeholder\n")
 
     /**
      * Sample three, a Kotlin Multiplatform library named `sample-library` in the group `sample.conventions`, with the
@@ -286,9 +283,19 @@ internal object ConventionSamples {
     //language=kotlin
     private val PLUGIN_MODULE_SCRIPT: String = """
         plugins {
+            `java-gradle-plugin`
+            alias(spartan.plugins.build.jvm.library)
+            alias(spartan.plugins.build.publishing)
             id("buildframework.plugin-module")
-            id("buildframework.publication")
             id("buildframework.test-repository")
+        }
+
+        spartanBuild {
+            javaFloor = 17
+            kotlinFloor = "2.4.0"
+            repository { url = "https://github.com/example/sample" }
+            pom { description = "The Gradle plugin module of the conventions' integration test." }
+            apiDocs { footer = "Sample" }
         }
 
         gradlePlugin {
@@ -297,13 +304,6 @@ internal object ConventionSamples {
                     id = "sample.conventions.greeter"
                     implementationClass = "sample.conventions.GreeterPlugin"
                 }
-            }
-        }
-
-        mavenPublishing {
-            pom {
-                name.set("Sample plugin")
-                description.set("The Gradle plugin module of the conventions' integration test.")
             }
         }
         """.trimIndent() + "\n"

@@ -36,7 +36,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
  */
 fun MavenPom.organizationDefaults() {
     url.set(RepositoryBuild.REPOSITORY_URL)
-    inceptionYear.set("2026")
+    inceptionYear.set(RepositoryBuild.INCEPTION_YEAR)
     licenses {
         license {
             name.set("Apache-2.0")

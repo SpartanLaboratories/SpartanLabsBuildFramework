@@ -29,7 +29,7 @@ spartanBuild {
     javaFloor = RepositoryBuild.PLUGIN_MODULE_JAVA_FLOOR
     // gradleTestKit() puts Gradle's own Kotlin standard library, 2.4.0, beside this module's 2.5.0 on every classpath the
     // harness reaches, in no guaranteed order. At API version 2.4 every standard-library call compiled here exists in
-    // both, whichever comes first, as in buildframework.plugin-module for its own reason.
+    // both, whichever comes first.
     kotlinApiVersion = "2.4"
 }
 //endregion

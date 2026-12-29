@@ -38,7 +38,6 @@ class ConventionIdsGatingTest {
         assertEquals(
             listOf(
                 "buildframework.common-check",
-                "buildframework.kotlin-jvm",
                 "buildframework.markers-line",
                 "buildframework.multiplatform-library",
                 "buildframework.nested-build-tests",

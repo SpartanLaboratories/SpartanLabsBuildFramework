@@ -36,21 +36,22 @@ import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Integration tests - `buildframework.plugin-module`, `buildframework.publication` and `buildframework.test-repository`
- * in a nested build of a Gradle plugin module that holds a signing key, published twice to its `test` repository: the
- * implementation with its jars, POM and module metadata, the plugin marker with its dependency on the implementation,
- * Java 17 classes and variants, the POM's name and description and the variants' usage and files as the sample declares
- * them, the repository emptied before the second publication, detekt configured with a baseline file that the sample
- * does not have, and no configuration-cache problem. Then the signing rule: a publication to the `test` repository
- * alone is not signed, at a snapshot version or at the release version `2.0.0`, although the key is there; a
- * publication of `2.0.0` to Maven local signs every file of both publications; and one build that publishes `3.0.0` to
- * the `test` repository and to Maven local signs every file in both.
+ * Integration tests - `buildframework.plugin-module` and `buildframework.test-repository` beside the JVM library and
+ * publishing plugins of the framework's latest release, in a nested build of a Gradle plugin module that holds a
+ * signing key, published twice to its `test` repository: the implementation with its jars, POM and module metadata, the
+ * plugin marker with its dependency on the implementation, Java 17 classes and variants, the project's name and the
+ * sample's description in the POM, the variants' usage and files, the repository emptied before the second publication,
+ * and no configuration-cache problem. Then the signing rule: a publication to the `test` repository alone is not
+ * signed, at a snapshot version or at the release version `2.0.0`, although the key is there; a publication of `2.0.0`
+ * to Maven local signs every file of both publications; and one build that publishes `3.0.0` to the `test` repository
+ * and to Maven local signs every file in both.
  *
- * The sample reaches the conventions through an included copy of `build-logic`. All five builds run before the methods,
- * with a stray file planted in the repository between the first two. The third publishes `2.0.0` beside the snapshot
- * without emptying the repository first, the fourth publishes to a Maven local directory in the workspace, and the fifth
- * publishes `3.0.0` beside them without emptying the repository, to a Maven local directory of its own, so every method
- * that reads the snapshot reads the files of the second publication.
+ * The sample reaches the conventions through an included copy of `build-logic` and the release's plugins through its
+ * catalog. All five builds run before the methods, with a stray file planted in the repository between the first two.
+ * The third publishes `2.0.0` beside the snapshot without emptying the repository first, the fourth publishes to a
+ * Maven local directory in the workspace, and the fifth publishes `3.0.0` beside them without emptying the repository,
+ * to a Maven local directory of its own, so every method that reads the snapshot reads the files of the second
+ * publication.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class PluginModuleConventionsIntegrationTest {
@@ -71,7 +72,7 @@ class PluginModuleConventionsIntegrationTest {
         // A key the publishing plugin would sign with, as a developer's machine may hold one.
         val key = ThrowawayPgpKey.generate(PASSPHRASE).getOrThrow()
         workspace.write(
-            ConventionSamples.pluginModule()
+            ConventionSamples.pluginModule(ConventionSamples.releaseVersion)
                 .withGradleProperty("signingInMemoryKey", ThrowawayPgpKey.asPropertyValue(key))
                 .withGradleProperty("signingInMemoryKeyPassword", PASSPHRASE),
         ).getOrThrow()
@@ -178,7 +179,7 @@ class PluginModuleConventionsIntegrationTest {
         val metadata = ModuleMetadata.parse(implementationDirectory().published(".module")).getOrThrow()
         val files = metadata.variant("apiElements").getOrThrow().files
 
-        assertEquals("Sample plugin", pom.text("name"))
+        assertEquals("sample-plugin", pom.text("name"))
         assertEquals("The Gradle plugin module of the conventions' integration test.", pom.text("description"))
         listOf(implementationDirectory(), markerDirectory()).forEach { directory ->
             val versionMetadata = PomFile.parse(directory.resolve("maven-metadata.xml")).getOrThrow()
@@ -190,7 +191,7 @@ class PluginModuleConventionsIntegrationTest {
     }
     //endregion
 
-    //region the emptied repository, detekt and the configuration cache
+    //region the emptied repository and the configuration cache
     @JUnitTest
     fun `the second publication emptied the repository first`() {
         assertEquals(TaskOutcome.SUCCESS, second.task(":deleteTestRepository")?.outcome)
@@ -198,15 +199,6 @@ class PluginModuleConventionsIntegrationTest {
         listOf(implementationDirectory(), markerDirectory()).forEach { directory ->
             val metadata = Files.readString(directory.resolve("maven-metadata.xml"))
             assertTrue("<buildNumber>1</buildNumber>" in metadata, metadata)
-        }
-    }
-
-    @JUnitTest
-    fun `configuring detekt with a missing baseline does not fail a build that never runs check`() {
-        assertFalse(Files.exists(workspace.resolve("build-base/src/main/resources/META-INF/spartanlabs/detekt-baseline.yml")))
-        listOf(first, second).forEach { result ->
-            assertEquals(TaskOutcome.SUCCESS, result.task(":publishAllPublicationsToTestRepository")?.outcome)
-            assertTrue(result.tasks.none { "detekt" in it.path }, result.tasks.map { it.path }.toString())
         }
     }
 

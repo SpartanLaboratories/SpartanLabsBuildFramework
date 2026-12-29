@@ -3,6 +3,7 @@ package com.spartanlabs.testing.gating.buildlogic
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.buildlogic.TestSet
+import com.spartanlabs.testing.support.buildlogic.pluginLines
 import com.spartanlabs.testing.support.buildlogic.readRepositoryFile
 //endregion
 
@@ -36,12 +37,12 @@ import org.junit.jupiter.api.Test as JUnitTest
  * `failOnWarning`, the organization's theme and footer, and it has a task for each test set that starts nested builds,
  * and its `integrationTest` and `nonfunctionalTest` depend on build-logic's; the root settings import `buildLibs` and,
  * as `spartan`, the catalog of one release of the framework, and build-logic's settings both catalog files; build-logic
- * takes nothing from a release; the root script loads the release's JVM library plugin with detekt and the validator of
- * this build's own catalog and applies none of them; Dependabot may move the release's version and nothing else, and
- * its file is an input of the tests that read it; the script of `markers-core-commoncheck` applies
- * `buildframework.common-check`, which is all that compiles the markers for JavaScript; `.gitignore` keeps the `build`
- * directories under `src/main` and `src/test`; `.gitattributes` keeps `gradlew` at LF, batch files at CRLF and the jar
- * binary.
+ * takes nothing from a release; the root script loads the release's JVM library and publishing plugins with detekt, the
+ * validator and the Maven publish plugin of this build's own catalog and applies none of them; Dependabot may move the
+ * release's version and nothing else, and its file is an input of the tests that read it; the script of
+ * `markers-core-commoncheck` applies `buildframework.common-check`, which is all that compiles the markers for
+ * JavaScript; `.gitignore` keeps the `build` directories under `src/main` and `src/test`; `.gitattributes` keeps
+ * `gradlew` at LF, batch files at CRLF and the jar binary.
  */
 class RootBuildFilesGatingTest {
 
@@ -51,11 +52,6 @@ class RootBuildFilesGatingTest {
 
     private fun properties(path: String): Properties =
         Properties().apply { load(StringReader(readRepositoryFile(path))) }
-
-    // The lines of a build script's plugins block, up to its closing brace, without the blank ones and the comments.
-    private fun pluginLines(path: String): List<String> = readRepositoryFile(path).lines().map(String::trim)
-        .dropWhile { it != "plugins {" }.drop(1).takeWhile { it != "}" }
-        .filterNot { it.isEmpty() || it.startsWith("//") }
 
     //region gradle.properties and the wrapper
     @JUnitTest
@@ -223,15 +219,17 @@ class RootBuildFilesGatingTest {
 
     //region the root build script
     @JUnitTest
-    fun `the root script loads the release's JVM library plugin with the tools it carries and applies none of them`() {
+    fun `the root script loads the release's two plugins with the tools they carry and applies none of them`() {
         assertEquals(
             listOf(
                 "base",
                 "alias(libs.plugins.kotlin.jvm) apply false",
                 "alias(libs.plugins.dokka)",
                 "alias(spartan.plugins.build.jvm.library) apply false",
+                "alias(spartan.plugins.build.publishing) apply false",
                 "alias(libs.plugins.detekt) apply false",
                 "alias(libs.plugins.binary.compatibility.validator) apply false",
+                "alias(libs.plugins.vanniktech.maven.publish) apply false",
             ),
             pluginLines("build.gradle.kts"),
         )

@@ -30,3 +30,17 @@ internal val repositoryRoot: File
  * @throws java.io.FileNotFoundException if the file does not exist.
  */
 internal fun readRepositoryFile(path: String): String = repositoryRoot.resolve(path).readText()
+
+/**
+ * The lines of a build script's `plugins` block, up to its closing brace, trimmed, without the blank ones and the
+ * comments.
+ *
+ * @param path the script's path relative to the repository root, with forward slashes.
+ * @return the block's lines in order, none when the script has no such block.
+ * @throws IllegalStateException if the system property `buildframework.repository.dir` is not set, as
+ *   [repositoryRoot] says.
+ * @throws java.io.FileNotFoundException if the file does not exist.
+ */
+internal fun pluginLines(path: String): List<String> = readRepositoryFile(path).lines().map(String::trim)
+    .dropWhile { it != "plugins {" }.drop(1).takeWhile { it != "}" }
+    .filterNot { it.isEmpty() || it.startsWith("//") }

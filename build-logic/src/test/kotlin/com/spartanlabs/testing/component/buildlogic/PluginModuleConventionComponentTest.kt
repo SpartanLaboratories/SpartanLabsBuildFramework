@@ -4,20 +4,12 @@ package com.spartanlabs.testing.component.buildlogic
 // 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.buildlogic.applying
 import com.spartanlabs.testing.support.buildlogic.conventionProject
-import com.spartanlabs.testing.support.buildlogic.evaluated
 //endregion
 
 //region 2. Intended Function
-import dev.detekt.gradle.extensions.DetektExtension
-import kotlinx.validation.ApiValidationExtension
-import org.gradle.api.JavaVersion
 import org.gradle.api.Project
-import org.gradle.api.plugins.JavaPluginExtension
-import org.gradle.jvm.toolchain.JavaLanguageVersion
-import org.jetbrains.kotlin.gradle.dsl.ExplicitApiMode
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
-import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import org.gradle.api.tasks.SourceSetContainer
+import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 //endregion
 
 //region 3. Utility / Catch-all
@@ -28,19 +20,16 @@ import java.io.File
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
 import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
-import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.io.TempDir
 import org.junit.jupiter.api.Test as JUnitTest
 //endregion
 
 /**
- * Component tests - `buildframework.plugin-module` applied by id to an in-memory project: the four plugins, Kotlin 2.4
- * for Java 17 on the JDK 21 toolchain in explicit API mode, the API check and detekt's per-compilation tasks on `check`,
- * the framework's opt-in marker kept out of the API dump, detekt's baseline under the root project directory, in a
- * subproject too, the standard library as compileOnly at Gradle's embedded version, and one evaluation of the whole
- * project.
+ * Component tests - `buildframework.plugin-module` applied by id to an in-memory project that already has
+ * `java-gradle-plugin` and the Kotlin JVM plugin: the standard library as `compileOnly` at Gradle's embedded version
+ * and in no other configuration, SAM conversions compiled to classes in every Kotlin compilation, also one added after
+ * the convention, and no plugin applied by the convention.
  */
 class PluginModuleConventionComponentTest {
 
@@ -48,112 +37,45 @@ class PluginModuleConventionComponentTest {
 
     @TempDir lateinit var gradleUserHome: File
 
-    private fun project(): Project = conventionProject(projectDir, gradleUserHome).applying("buildframework.plugin-module")
+    // The module before the convention is applied.
+    private fun pluginModule(): Project =
+        conventionProject(projectDir, gradleUserHome).applying("java-gradle-plugin", "org.jetbrains.kotlin.jvm")
 
-    private fun Project.kotlinExtension(): KotlinJvmProjectExtension = extensions.getByType(KotlinJvmProjectExtension::class.java)
-
-    private fun Project.checkDependencies(): Set<String> {
-        val check = tasks.getByName("check")
-        return check.taskDependencies.getDependencies(check).map { it.name }.toSet()
-    }
-
-    private fun Project.declared(configuration: String): List<String> =
-        configurations.getByName(configuration).dependencies.map { "${it.group}:${it.name}:${it.version}" }
-
-    @JUnitTest
-    fun `the four plugins are applied`() {
-        val project = project()
-
-        listOf(
-            "java-gradle-plugin", "org.jetbrains.kotlin.jvm", "org.jetbrains.kotlinx.binary-compatibility-validator", "dev.detekt",
-        ).forEach { assertTrue(project.pluginManager.hasPlugin(it), it) }
-    }
-
-    @JUnitTest
-    fun `the compiler options are Kotlin 2_4 for Java 17`() {
-        val options = project().kotlinExtension().compilerOptions
-
-        assertEquals(KotlinVersion.KOTLIN_2_4, options.languageVersion.get())
-        assertEquals(KotlinVersion.KOTLIN_2_4, options.apiVersion.get())
-        assertEquals(JvmTarget.JVM_17, options.jvmTarget.get())
-        assertTrue(options.freeCompilerArgs.get().containsAll(listOf("-Xjdk-release=17", "-Xsam-conversions=class")))
-    }
-
-    @JUnitTest
-    fun `Java compatibility is 17 on the JDK 21 toolchain`() {
-        val java = project().extensions.getByType(JavaPluginExtension::class.java)
-
-        assertEquals(JavaVersion.VERSION_17, java.sourceCompatibility)
-        assertEquals(JavaVersion.VERSION_17, java.targetCompatibility)
-        assertEquals(JavaLanguageVersion.of(21), java.toolchain.languageVersion.get())
-    }
-
-    @JUnitTest
-    fun `explicit API mode is strict`() {
-        assertEquals(ExplicitApiMode.Strict, project().kotlinExtension().explicitApi)
-    }
-
-    @JUnitTest
-    fun `the API check exists and is on check`() {
-        val project = project()
-
-        assertNotNull(project.extensions.findByType(ApiValidationExtension::class.java))
-        assertTrue(project.tasks.names.containsAll(listOf("apiBuild", "apiCheck", "apiDump")))
-        assertTrue("apiCheck" in project.checkDependencies())
-    }
-
-    @JUnitTest
-    fun `what carries the framework's opt-in marker is left out of the API dump`() {
-        assertEquals(
-            setOf("com.spartanlabs.build.ExperimentalSpartanBuildApi"),
-            project().extensions.getByType(ApiValidationExtension::class.java).nonPublicMarkers,
-        )
-    }
-
-    @JUnitTest
-    fun `detekt builds upon its defaults with the one baseline file`() {
-        val detekt = project().extensions.getByType(DetektExtension::class.java)
-
-        assertTrue(detekt.buildUponDefaultConfig.get())
-        assertEquals(
-            setOf(projectDir.resolve("build-base/src/main/resources/META-INF/spartanlabs/detekt-baseline.yml")),
-            detekt.config.files,
-        )
-    }
-
-    @JUnitTest
-    fun `in a subproject the detekt baseline is under the root project directory, not the module's`() {
-        val root = conventionProject(projectDir, gradleUserHome, name = "root")
-        val subproject = ProjectBuilder.builder().withName("module").withParent(root).withProjectDir(projectDir.resolve("module"))
-            .build().applying("buildframework.plugin-module")
-
-        assertEquals(
-            setOf(projectDir.resolve("build-base/src/main/resources/META-INF/spartanlabs/detekt-baseline.yml")),
-            subproject.extensions.getByType(DetektExtension::class.java).config.files,
-        )
-    }
-
-    @JUnitTest
-    fun `detekt's per-compilation tasks exist and are on check`() {
-        val project = project()
-
-        assertTrue(project.tasks.names.containsAll(listOf("detektMain", "detektTest")))
-        assertTrue(project.checkDependencies().containsAll(listOf("detektMain", "detektTest")), project.checkDependencies().toString())
-    }
+    private fun project(): Project = pluginModule().applying("buildframework.plugin-module")
 
     @JUnitTest
     fun `the standard library is compileOnly at the embedded Kotlin version and nowhere else`() {
-        val project = project()
+        val declared = project().configurations.associate { configuration ->
+            configuration.name to configuration.dependencies.filter { it.name.startsWith("kotlin-stdlib") }
+                .map { "${it.group}:${it.name}:${it.version}" }
+        }.filterValues { it.isNotEmpty() }
 
         // The Kotlin version that the Gradle of this build embeds; a Gradle upgrade can change it.
-        assertEquals(listOf("org.jetbrains.kotlin:kotlin-stdlib:2.4.0"), project.declared("compileOnly"))
-        listOf("api", "implementation").forEach { configuration ->
-            assertTrue(project.declared(configuration).none { "kotlin-stdlib" in it }, configuration)
+        assertEquals(mapOf("compileOnly" to listOf("org.jetbrains.kotlin:kotlin-stdlib:2.4.0")), declared)
+    }
+
+    @JUnitTest
+    fun `every Kotlin compilation turns SAM conversions into classes, also one added after the convention`() {
+        val project = project()
+        project.extensions.getByType(SourceSetContainer::class.java).create("extra")
+
+        val compilations = project.tasks.withType(KotlinJvmCompile::class.java)
+
+        assertEquals(setOf("compileKotlin", "compileTestKotlin", "compileExtraKotlin"), compilations.map { it.name }.toSet())
+        compilations.forEach {
+            val arguments = it.compilerOptions.freeCompilerArgs.get()
+            assertTrue("-Xsam-conversions=class" in arguments, "${it.name}: $arguments")
         }
     }
 
     @JUnitTest
-    fun `the project evaluates without failure`() {
-        project().evaluated()
+    fun `the convention applies no plugin`() {
+        val project = pluginModule()
+        val before = project.plugins.toSet()
+
+        project.applying("buildframework.plugin-module")
+
+        // Gradle counts the convention itself, a script plugin, among the project's plugins.
+        assertEquals(1, (project.plugins.toSet() - before).size, project.plugins.map { it.javaClass.name }.toString())
     }
 }

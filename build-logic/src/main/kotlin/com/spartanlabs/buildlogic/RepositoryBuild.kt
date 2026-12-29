@@ -6,8 +6,9 @@ import java.time.Duration
 //endregion
 
 /**
- * The constants this repository's conventions share: the toolchain and bytecode levels, the paths they read under the
- * root project directory, the task, repository and system-property names they set, and the values of the API reference.
+ * The constants this repository's conventions and its modules' scripts share: the toolchain and bytecode levels, the
+ * paths the conventions read under the root project directory, the task, repository and system-property names they set,
+ * and the values of the published modules' POMs and API reference.
  */
 object RepositoryBuild {
     //region compilation
@@ -19,6 +20,14 @@ object RepositoryBuild {
      * modules' published variants declare 17.
      */
     const val PLUGIN_MODULE_JAVA_FLOOR: Int = 17
+
+    /**
+     * The oldest Kotlin whose compiler reads a plugin module's classes: the one Gradle 9.7.1 embeds and compiles a
+     * library's scripts with. The modules state it as `spartanBuild.kotlinFloor`, which sets their language and API
+     * version. It is written here and not read from `embeddedKotlinVersion`: a floor is a promise, which a change of
+     * the wrapper must not move.
+     */
+    const val PLUGIN_MODULE_KOTLIN_FLOOR: String = "2.4.0"
 
     /**
      * The Java release a multiplatform library's bytecode targets and its published JVM variants declare: a Java 11
@@ -34,9 +43,9 @@ object RepositoryBuild {
     const val MULTIPLATFORM_LIBRARY_KOTLIN: String = "2.3"
 
     /**
-     * The detekt configuration file every plugin module and multiplatform library builds upon, relative to the root
-     * project directory: the framework's baseline, shipped in `build-base`'s resources. detekt fails a run on a listed
-     * file that does not exist.
+     * The detekt configuration file a multiplatform library builds upon, relative to the root project directory: the
+     * framework's baseline, shipped in `build-base`'s resources. detekt fails a run on a listed file that does not
+     * exist.
      */
     const val DETEKT_BASELINE_PATH: String = "build-base/src/main/resources/META-INF/spartanlabs/detekt-baseline.yml"
 
@@ -61,10 +70,14 @@ object RepositoryBuild {
     const val TEST_REPOSITORY_NAME: String = "test"
 
     /**
-     * The repository's address on GitHub: the POM's URL and its SCM URL, and the base of Dokka's source links. The POM's
-     * two SCM connection strings are written out in [organizationDefaults] and do not follow this constant.
+     * The repository's address on GitHub: the POM's URL and its SCM URL, and the base of Dokka's source links. In
+     * `markers-core`'s POM the two SCM connection strings are written out in [organizationDefaults] and do not follow
+     * this constant.
      */
     const val REPOSITORY_URL: String = "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework"
+
+    /** The year of the first release, which every module's POM names. */
+    const val INCEPTION_YEAR: String = "2026"
 
     /** The branch Dokka's source links point at. */
     const val SOURCE_BRANCH: String = "main"

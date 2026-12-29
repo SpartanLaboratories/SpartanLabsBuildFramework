@@ -30,8 +30,9 @@ import org.junit.jupiter.api.Test as JUnitTest
  * modules, which hold a signing key, `:a` is published to its `test` repository and `:b` to Maven local in one build,
  * which signs nothing of `:a` and all of `:b`. Every build succeeds and reports no configuration-cache problem.
  *
- * Each sample reaches the conventions through an included copy of `build-logic`, in a workspace of its own. All four
- * runs happen before the methods.
+ * Each sample reaches the conventions through an included copy of `build-logic`, in a workspace of its own, and the
+ * Gradle plugin module takes the framework's two plugins from the release this build runs on. All four runs happen
+ * before the methods.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class IsolatedProjectsNonFunctionalTest {
@@ -45,7 +46,9 @@ class IsolatedProjectsNonFunctionalTest {
     @BeforeAll
     fun runTheSamples() {
         // Short labels: the intermediate paths of the Kotlin and Dokka plugins under the workspace are deep.
-        pluginModule = buildSample("ip", ConventionSamples.pluginModule(), "publishAllPublicationsToTestRepository")
+        pluginModule = buildSample(
+            "ip", ConventionSamples.pluginModule(ConventionSamples.releaseVersion), "publishAllPublicationsToTestRepository",
+        )
         multiplatformLibrary = buildSample("im", ConventionSamples.multiplatformLibrary(), "publishAllPublicationsToTestRepository")
         commonCheck = buildSample("ic", ConventionSamples.commonCheck(), ":sample-library-commoncheck:check")
         // A key the publishing plugin would sign with, and the release version, at which it requires a signature.

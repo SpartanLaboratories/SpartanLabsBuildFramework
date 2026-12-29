@@ -1,18 +1,37 @@
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.buildlogic.GenerateBuildVersions
+import com.spartanlabs.buildlogic.RepositoryBuild
 import com.spartanlabs.buildlogic.TestSet
+import com.spartanlabs.buildlogic.declareTestSets
 import com.spartanlabs.buildlogic.marker
 //endregion
 
 // The JVM library plugin: Kotlin/JVM on the base plugin, explicit API mode and the binary-compatibility check.
 
 plugins {
+    `java-gradle-plugin`
+    alias(spartan.plugins.build.jvm.library)
+    alias(spartan.plugins.build.publishing)
     id("buildframework.plugin-module")
-    id("buildframework.test-sets")
     id("buildframework.nested-build-tests")
-    id("buildframework.publication")
     id("buildframework.test-repository")
+}
+
+spartanBuild {
+    javaFloor = RepositoryBuild.PLUGIN_MODULE_JAVA_FLOOR
+    kotlinFloor = RepositoryBuild.PLUGIN_MODULE_KOTLIN_FLOOR
+    experimentalMarker = RepositoryBuild.EXPERIMENTAL_MARKER
+    repository {
+        url = RepositoryBuild.REPOSITORY_URL
+        sourceRef = RepositoryBuild.SOURCE_BRANCH
+    }
+    pom {
+        description = "The JVM library plugin of the Spartan Laboratories build framework: Kotlin/JVM on the base " +
+            "plugin, with explicit API mode and the binary-compatibility check."
+        inceptionYear = RepositoryBuild.INCEPTION_YEAR
+    }
+    apiDocs { footer = RepositoryBuild.DOKKA_FOOTER }
 }
 
 //region the plugin and its publication
@@ -20,14 +39,6 @@ gradlePlugin {
     plugins.register("buildJvmLibrary") {
         id = "io.github.spartanlaboratories.build.jvm-library"
         implementationClass = "com.spartanlabs.build.jvm.BuildJvmLibraryPlugin"
-    }
-}
-
-mavenPublishing {
-    pom {
-        name = "build-jvm-library"
-        description = "The JVM library plugin of the Spartan Laboratories build framework: Kotlin/JVM on the base " +
-            "plugin, with explicit API mode and the binary-compatibility check."
     }
 }
 //endregion
@@ -57,9 +68,13 @@ kotlin {
 //endregion
 
 //region tests
-testSets { declare(TestSet.GATING, TestSet.COMPONENT, TestSet.DETERMINISTIC, TestSet.INTEGRATION) }
+declareTestSets(TestSet.GATING, TestSet.COMPONENT, TestSet.DETERMINISTIC, TestSet.INTEGRATION)
 
 dependencies { testImplementation(project(":test-harness")) }
+
+// The release adds logback at run time. The harness brings Gradle's own slf4j provider, the one these tests log
+// through, and beside logback slf4j would find two.
+configurations.testRuntimeClasspath { exclude(group = "ch.qos.logback") }
 //endregion
 
 //region the files the gating tests read

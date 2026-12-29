@@ -34,8 +34,8 @@ import org.junit.jupiter.api.Test as JUnitTest
  *
  * The javadoc jars of `build-base` and `build-publishing` hold Dokka's own pages, scripts and style sheets and the
  * module's package list, so they are Dokka's output. `build-jvm-library` has no public API, and its javadoc jar holds
- * its manifest alone: nothing in it shows which tool made it. What shows Dokka there is the publication convention that
- * is the same for the three plugin modules and whose output the other two jars are.
+ * its manifest alone: nothing in it shows which tool made it. What shows Dokka there is the framework's publishing
+ * plugin, which is the same for the three plugin modules and whose output the other two jars are.
  */
 class PluginModuleFilesEndToEndTest {
 
