@@ -14,70 +14,76 @@ reports and the log lines are the ones the plan gives.
 
 - **The setting** (section [5.1](plan.md#51-the-setting)) is in a block of its own and has no default. Its value
   `PUBLISHED` takes the opt-in of `@ExperimentalSpartanBuildApi`, whose message now says that a change may come in a
-  minor release. The value is final once the plugin has read it.
+  minor release. The value is final once the script and its `afterEvaluate` actions have run, or once one of those
+  actions has read what the module publishes.
 - **Kept out** (section [5.2](plan.md#52-kept-out)), no variant of the fixtures is published, that of their sources
-  included, and their libraries are not in the POM.
+  included, and their libraries are not in the POM. The other modules of the build can still use them. Where an action
+  before the plugin's own chooses the module's jars and reads its artifacts, Gradle takes no change of what is published
+  any more: a module that keeps its fixtures out then fails, and any other goes on.
 - **Published on purpose** (sections [5.3](plan.md#53-published-on-purpose) and
   [5.4](plan.md#54-the-coordinates-a-consumer-asks-for)), the fixtures are in the API reference, compile in the explicit
-  API mode of the module's own code and carry the capability of the coordinates the module is published under. A Gradle
-  plugin module has no POM warning for them.
+  API mode of the module's own code and carry the capability of the coordinates the module is published under, beside
+  the project's own where the two differ. A Gradle plugin module has no POM warning for them. In a module that does not
+  publish its fixtures on purpose, the mode that its script or another plugin chose for them stands.
+- **Two limits** (section [5.4](plan.md#54-the-coordinates-a-consumer-asks-for)) hold for published fixtures of a module
+  whose coordinates are not the group and the name of its project. In both, Gradle refuses the build in its own words:
+  - a consumer that uses the fixtures of two modules whose projects share a group and a name;
+  - a module where something resolves a class path that holds the fixtures, or reads the artifacts of the publication,
+    while the module is still being configured.
 - **The check** (section [5.5](plan.md#55-the-check)) reads the module metadata a consumer receives. It is on `check` and
-  before every publication of a module that publishes a jar, and is skipped while the setting is unset.
+  before every publication of a module that publishes a jar, and is skipped while the setting is unset. A capability
+  that names the published module itself is none of test fixtures, whatever the module is called.
 - **The other checks** (section [5.6](plan.md#56-what-the-other-checks-read)) read the fixtures and the libraries they
-  bring only while the fixtures are published on purpose.
+  bring only while the fixtures are published on purpose. They leave out the module's own jar, and a file that belongs
+  to no module, such as Gradle's own API, since no consumer gets it.
 - **The documents and the version** (sections [8.1](plan.md#81-the-documents-that-move) to
   [8.3](plan.md#83-the-version)). The README, the CHANGELOG and `CONTRIBUTING.md` describe the setting and the check,
-  and the framework's design has three dated notes, in its sections 6.5, 6.6 and 9. The version stays `1.1.0`, which is
-  not released yet, and the entries stand in its section.
+  and the framework's design has three dated notes, in its sections 6.5, 6.6 and 9. The version moves from `1.1.0`,
+  which was released without this work, to `1.2.0`, and the entries stand in a section of their own for it.
 
 ## Deviations
 
-1. **There are test cases the plan does not list** (sections
-   [9.2](plan.md#92-build-publishing-in-memory) and [9.3](plan.md#93-build-publishing-nested-builds)). Each holds
-   something the design says that no listed case would notice if it broke.
-   - `VersionCatalogModuleComponentTest`: a catalog with Kotlin in which the setting is unset as well. The check then has
-     two reasons to be skipped (section [5.5](plan.md#55-the-check)), and the listed case, with the setting on, does not
-     show which one a build reports. It is that the module publishes no jar.
-   - `TestFixturesPublicationComponentTest`: coordinates that the script states in an `afterEvaluate`. The capability is
-     taken from the coordinates after those actions (section
-     [5.4](plan.md#54-the-coordinates-a-consumer-asks-for)), and coordinates stated earlier do not show that.
-   - `TestFixturesPublicationComponentTest`: other coordinates while the fixtures are kept out or the setting is unset.
-     No capability is added there, since unset nothing moves (section [1](plan.md#1-requirements)), and the listed cases
-     look at published fixtures alone.
-   - `VersionCatalogModuleComponentTest`: a catalog with Kotlin and test fixtures whose setting is `PUBLISHED`. It
-     publishes its TOML file alone, and the test-fixtures check is out of `check` and skipped because the module
-     publishes no jar. No check builds the jar of the fixtures. The listed case has the setting at `KEPT_OUT`, with
-     which the fixtures are not read in any kind of module.
-   - `TestFixturesPublicationIntegrationTest`: another module of the same build compiles a test against fixtures that are
-     kept out, and one against fixtures published under another artifact id, asked for by the project. Both settings
-     leave the use inside the build as it is (sections [5.2](plan.md#52-kept-out) and
-     [5.4](plan.md#54-the-coordinates-a-consumer-asks-for)). Each has a nested build of its own, since fixtures that are
-     not found fail a whole build.
-   - `TestFixturesPublicationIntegrationTest`: the line at info level (section
-     [5.3](plan.md#53-published-on-purpose)) is there for a module that publishes its fixtures on purpose, and not for
-     one with the same setting and no `java-test-fixtures`.
+None from the plan as it stands. It was revised after the first review; what differs from
+[the first plan](superseded/plan-2026-12-29.md), and the commit that brought it:
+
+| Difference | Why | Commit |
+|---|---|---|
+| The explicit API mode of the fixtures is written only in a module that publishes them on purpose (section [5.3](plan.md#53-published-on-purpose)). | It was written in every module, and one a script had chosen was lost. | `2df79a0` |
+| The setting is final once the script and its `afterEvaluate` actions have run, or once one of them has read what the module publishes (section [5.1](plan.md#51-the-setting)). It was final at the plugin's first reading. | The compile task of the fixtures now asks for the setting, which may be before the script has set it. | `2df79a0` |
+| A module that does not keep its fixtures out goes on where its artifacts were read before the plugin's turn (section [5.2](plan.md#52-kept-out)). | Gradle's refusal failed a module that had set nothing. | `2df79a0` |
+| The Java-floor and logging-backend checks leave out files of no module on the fixtures' class path (section [5.6](plan.md#56-what-the-other-checks-read)). | No consumer gets them, and `gradleTestKit()` in the fixtures failed both checks. | `2df79a0` |
+| A capability that names the published module itself is none of test fixtures (section [5.5](plan.md#55-the-check)). | A module called `http-test-fixtures` failed the check. | `2df79a0` |
+| Two limits of published fixtures are named (section [5.4](plan.md#54-the-coordinates-a-consumer-asks-for)). | Gradle refuses both cases, and the first plan did not say so. | `5a0a524` |
+| More test cases: a catalog in which the setting is unset, and the coordinates that decide the capability (section [9.2](plan.md#92-build-publishing-in-memory)). | Nothing listed would have noticed a fault there. | `b101adb` |
+| More test cases: a catalog that asks to publish fixtures, fixtures used by another module of the build, and the line at info level (sections [9.2](plan.md#92-build-publishing-in-memory) and [9.3](plan.md#93-build-publishing-nested-builds)). | The first review found them missing. | `78cd8bb` |
+| A build that asks for fixtures that are kept out must fail on the library's coordinates and `test-fixtures` (section [9.4](plan.md#94-acceptance-tests-end-to-end)). | Gradle prints no name of a capability, so the first form proved too little. | `2df79a0` |
+| The version is `1.2.0`, and not `1.1.0` (section [8.3](plan.md#83-the-version)). | `1.1.0` was released without this work. | `562e0ad` |
 
 ## Verification
 
-On 2026-12-28, at version `1.1.0`, on Linux, on the finished code and with the nested builds' downloads already in
-place. `--rerun` makes a task run again whose result is up to date; a time is that of the whole command.
+On 2026-12-29, at version `1.2.0`, on Linux, on the finished code and with most of the nested builds' downloads already
+in place. A time is that of the whole command.
 
 | Command | Result | Time |
 |---|---|---|
-| `./gradlew assemble` | passed, 12 tasks run and 33 up to date | 3 s |
-| `./gradlew :build-base:check :build-publishing:check :acceptance-tests:check` | passed, 5 tasks run and 50 up to date, the tests and detekt among them | 2 s |
-| `./gradlew :build-base:test --rerun :build-publishing:test --rerun :acceptance-tests:test --rerun` | passed, 87, 478 and 11 tests | 1 min 5 s |
-| `./gradlew :build-logic:test --tests '*ReleaseDocumentsGatingTest' --rerun` | passed, 3 tests | 3 s |
+| `./gradlew :build-publishing:check` | passed, 484 tests in `test`, with detekt and `apiCheck` | 1 min 59 s |
+| `./gradlew :build-publishing:integrationTest` | passed, 124 tests | 4 min 12 s; before this work, 101 tests in 4 min 8 s |
+| `./gradlew :build-logic:test --tests '*ReleaseDocumentsGatingTest'` | passed, 3 tests | 3 s |
+| `./gradlew :acceptance-tests:e2eTest --tests '*TestFixturesEndToEndTest' --tests '*ReadmeSnippetsEndToEndTest'` | passed, 4 and 9 tests | 2 min 8 s |
+
+These ran on 2026-12-28, at version `1.1.0`, and not again on the finished code. Since then the publishing plugin has
+changed in what sections [5.1](plan.md#51-the-setting) to [5.6](plan.md#56-what-the-other-checks-read) say of the final
+value, a refused skip, the explicit API mode, the module's own capability and the files of no module:
+
+| Command | Result | Time |
+|---|---|---|
+| `./gradlew assemble` | passed | 3 s, 33 of 45 tasks up to date |
+| `./gradlew :build-base:test --rerun :acceptance-tests:test --rerun`, with `:build-publishing:test` | passed, 87 and 11 tests | 1 min 5 s |
 | `./gradlew :build-base:integrationTest --rerun` | passed, 21 tests | 51 s; before this work, 21 tests in 1 min 47 s |
-| `./gradlew :build-publishing:integrationTest --rerun` | passed, 121 tests | 3 min 28 s; before this work, 101 tests in 4 min 8 s |
 | `./gradlew :acceptance-tests:e2eTest --rerun :acceptance-tests:nonfunctionalTest --rerun` | passed, 99 and 5 tests | 9 min 23 s; [#68's record](../68-kotlin-consumer-floor/final-implementation.md#verification) has 94 and 4 tests in 6 min 9 s |
 | `./gradlew dokkaGeneratePublicationHtml` | passed; `build/dokka/html` has pages for `TestFixturesSettings` and `TestFixturesPublication` | 38 s |
 
 - **No test failed or was skipped** in these runs.
-- **Four test cases came after these runs:** one in `VersionCatalogModuleComponentTest` and three in
-  `TestFixturesPublicationIntegrationTest`. With them `./gradlew :build-publishing:check` passed with 479 tests in
-  `test`, and `TestFixturesPublicationIntegrationTest`, run by itself, with 14. The other integration classes were not
-  run again.
 - **The times are single runs.** The acceptance sets were not timed on the code before this work.
 - **The README and `CONTRIBUTING.md` keep the time they give for a first run,** about half an hour, which was not
   measured.
