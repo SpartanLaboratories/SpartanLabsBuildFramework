@@ -26,7 +26,7 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories { mavenCentral() }
     versionCatalogs {
-        create("spartan") { from("io.github.spartanlaboratories:build-catalog:1.1.0") }
+        create("spartan") { from("io.github.spartanlaboratories:build-catalog:1.2.0") }
     }
 }
 

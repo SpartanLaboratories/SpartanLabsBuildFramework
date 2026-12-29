@@ -563,7 +563,7 @@ target.
     > message that names the setting. See
     > [`8-publishing-plugin/plan.md`](8-publishing-plugin/plan.md#56-the-required-settings), section 5.6.
 
-    > **Corrected 2026-12-28 (#69 as built):** from `1.1.0` there is a fifth block, `testFixtures`. Its one setting,
+    > **Corrected 2026-12-28 (#69 as built):** from `1.2.0` there is a fifth block, `testFixtures`. Its one setting,
     > `publication`, keeps a module's test fixtures out of its publication or publishes them on purpose. It has no
     > default: unset, they are published as Gradle publishes them. Published on purpose, they are in the API reference,
     > compile in the explicit API mode of the module's own code and are found by the coordinates the module is published
@@ -602,7 +602,7 @@ target.
   > Kotlin classes of its `api` dependencies. It is part of `check` and is skipped while the setting is unset. See
   > [`68-kotlin-consumer-floor/final-implementation.md`](../68-kotlin-consumer-floor/final-implementation.md).
 
-  > **Corrected 2026-12-28 (#69 as built):** from `1.1.0` there is a sixth check, `verifyTestFixturesPublication`, and
+  > **Corrected 2026-12-28 (#69 as built):** from `1.2.0` there is a sixth check, `verifyTestFixturesPublication`, and
   > its name joins the task names of section 9. It holds the module metadata a consumer receives to
   > `spartanBuild.testFixtures.publication`: no variant of test fixtures where the setting keeps them out, and one a
   > consumer's tests can use where it publishes them. It is part of `check`, runs before every publication as the
@@ -1019,7 +1019,7 @@ every value a library might reasonably disagree with is a setting whose default 
   overload, never a new parameter. The plugin modules' own binary-compatibility check covers the settings types, and a
   test compiles each script snippet the README documents.
 - **The framework's own opt-in marker** lives in `build-base`, as a library's does in the library.
-  > **Corrected 2026-12-28 (#69 as built):** from `1.1.0` the marker is also on one value of a setting,
+  > **Corrected 2026-12-28 (#69 as built):** from `1.2.0` the marker is also on one value of a setting,
   > `TestFixturesPublication.PUBLISHED`. So "the settings are Stable Core" above holds for every setting except this
   > value and what follows from it alone. Those are Experimental, since one library's hand-built variant was all the
   > evidence for them, and graduate once a consumer has built against them. The rest of the block `testFixtures` and the
