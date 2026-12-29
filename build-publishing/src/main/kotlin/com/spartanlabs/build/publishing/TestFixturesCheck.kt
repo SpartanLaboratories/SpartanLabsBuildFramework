@@ -21,6 +21,7 @@ internal fun Project.registerTestFixturesCheck(
     metadata: PublishedMetadata,
     publishesJar: Provider<Boolean>,
 ) {
+    // Whether the setting has a value, whichever of the two it is: the check runs for both.
     val on = publishesJar.zip(publication.map { true }.orElse(false)) { jar, set -> jar && set }
     val moduleMetadata = elementsWhen(on, metadata.moduleMetadata)
     val check = tasks.register(VERIFY_TEST_FIXTURES_PUBLICATION, VerifyTestFixturesPublication::class.java) { task ->

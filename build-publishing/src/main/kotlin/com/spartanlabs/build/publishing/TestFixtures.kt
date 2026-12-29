@@ -43,7 +43,7 @@ internal fun Project.publishesTestFixtures(publication: Provider<TestFixturesPub
 }
 
 /**
- * Has test fixtures that are published on purpose compile in the explicit API mode of the module's own code. It does
+ * Makes test fixtures that are published on purpose compile in the explicit API mode of the module's own code. It does
  * nothing in a module without the Kotlin JVM plugin or without `java-test-fixtures`; either may be applied before this
  * plugin or after it. The setting is read when Gradle makes the compile task of the fixtures.
  *

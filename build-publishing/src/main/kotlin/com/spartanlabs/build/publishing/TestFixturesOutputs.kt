@@ -52,9 +52,10 @@ internal fun Project.testFixturesOutputs(ownJar: Provider<RegularFile>): TestFix
 }
 
 /**
- * Has the two floors' checks read a module's test fixtures and their libraries beside the module itself, and the
- * logging-backend check those libraries, each while the fixtures are published on purpose and the check itself is on.
- * While one of the two is off, the check reads and builds none of them. It is for a module whose checks of the jar are
+ * Makes the Java-floor and Kotlin-floor checks read a module's test fixtures and their libraries beside the module
+ * itself, and the logging-backend check read those libraries. Each check reads them only while the fixtures are
+ * published on purpose. The Kotlin-floor check also needs [kotlinFloor] to be set, and the logging-backend check needs
+ * to be on. A check that does not read them builds none of them. It is for a module whose checks of the jar are
  * registered.
  *
  * @param published whether the module publishes its test fixtures on purpose.
@@ -82,6 +83,7 @@ internal fun Project.checkTestFixtures(
         task.testFixturesCoordinates.set(logged.map { all -> all.map(::coordinatesOf) })
     }
 
+    // Whether the setting is set, and not whether it is valid: the task's own action refuses a value that is not.
     val floor = published.zip(kotlinFloor.map { true }.orElse(false)) { fixtures, set -> fixtures && set }
     val compiled = artifactsWhen(floor, outputs.consumerArtifacts)
     val noGraph = objects.property(ConsumerGraph::class.java)

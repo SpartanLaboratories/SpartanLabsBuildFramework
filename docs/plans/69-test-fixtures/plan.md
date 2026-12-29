@@ -788,7 +788,7 @@ internal fun Project.publishesTestFixtures(publication: Provider<TestFixturesPub
 }
 
 /**
- * Has test fixtures that are published on purpose compile in the explicit API mode of the module's own code. It does
+ * Makes test fixtures that are published on purpose compile in the explicit API mode of the module's own code. It does
  * nothing in a module without the Kotlin JVM plugin or without `java-test-fixtures`; either may be applied before this
  * plugin or after it. The setting is read when Gradle makes the compile task of the fixtures.
  *
@@ -1122,6 +1122,7 @@ internal fun Project.registerTestFixturesCheck(
     metadata: PublishedMetadata,
     publishesJar: Provider<Boolean>,
 ) {
+    // Whether the setting has a value, whichever of the two it is: the check runs for both.
     val on = publishesJar.zip(publication.map { true }.orElse(false)) { jar, set -> jar && set }
     val moduleMetadata = elementsWhen(on, metadata.moduleMetadata)
     val check = tasks.register(VERIFY_TEST_FIXTURES_PUBLICATION, VerifyTestFixturesPublication::class.java) { task ->
@@ -1171,7 +1172,7 @@ path to run with too.
  /**
   * Registers [KOTLIN_FLOOR_CLASSPATH]: the module's `api` dependencies, and its `compileOnlyApi` dependencies where
   * `java-library` is applied, resolved as its own compile class path is, to jars. It is for a module with the Kotlin JVM
-@@ -22,27 +26,50 @@
+@@ -22,27 +26,51 @@
   * @throws org.gradle.api.InvalidUserDataException when the configuration exists.
   */
  internal fun Project.registerConsumerClassPath() {
@@ -1212,7 +1213,8 @@ path to run with too.
 +        }
 +}
 +
-+// A class path of a consumer, still without dependencies: resolved as the module's own class path [like] is, to jars.
++// A consumer's class path, without dependencies yet: resolved as the module's own class path of the name `like` is, to
++// jars.
 +private fun Project.registerClassPath(
 +    name: String,
 +    through: String,
@@ -1308,9 +1310,10 @@ internal fun Project.testFixturesOutputs(ownJar: Provider<RegularFile>): TestFix
 }
 
 /**
- * Has the two floors' checks read a module's test fixtures and their libraries beside the module itself, and the
- * logging-backend check those libraries, each while the fixtures are published on purpose and the check itself is on.
- * While one of the two is off, the check reads and builds none of them. It is for a module whose checks of the jar are
+ * Makes the Java-floor and Kotlin-floor checks read a module's test fixtures and their libraries beside the module
+ * itself, and the logging-backend check read those libraries. Each check reads them only while the fixtures are
+ * published on purpose. The Kotlin-floor check also needs [kotlinFloor] to be set, and the logging-backend check needs
+ * to be on. A check that does not read them builds none of them. It is for a module whose checks of the jar are
  * registered.
  *
  * @param published whether the module publishes its test fixtures on purpose.
@@ -1338,6 +1341,7 @@ internal fun Project.checkTestFixtures(
         task.testFixturesCoordinates.set(logged.map { all -> all.map(::coordinatesOf) })
     }
 
+    // Whether the setting is set, and not whether it is valid: the task's own action refuses a value that is not.
     val floor = published.zip(kotlinFloor.map { true }.orElse(false)) { fixtures, set -> fixtures && set }
     val compiled = artifactsWhen(floor, outputs.consumerArtifacts)
     val noGraph = objects.property(ConsumerGraph::class.java)
@@ -1795,7 +1799,7 @@ A violation can say where its jar comes from, as the Kotlin floor's already can.
   * It deletes [report] at the start of each run, so a failing run leaves none, and writes a line to it when it passes.
   * Its result is cacheable: an unchanged classpath is not scanned again, in this build or from Gradle's build cache.
   */
-@@ -44,7 +54,21 @@
+@@ -44,7 +54,22 @@
      @get:Input
      abstract val additionalBarredModules: SetProperty<String>
 
@@ -1808,8 +1812,9 @@ A violation can say where its jar comes from, as the Kotlin floor's already can.
 +    abstract val testFixturesFiles: ListProperty<File>
 +
 +    /**
-+     * The module each file of [testFixturesFiles] comes from, as `group:module:version`, in the same order. A file with
-+     * an empty text, such as another module of the build, is checked by its content alone.
++     * The module each file of [testFixturesFiles] comes from, as `group:module:version`, in the same order. A file
++     * whose text is empty, since it has no coordinates, such as one of another module of the build, is checked by its
++     * content alone.
 +     */
 +    @get:Input
 +    abstract val testFixturesCoordinates: ListProperty<String>
@@ -1818,7 +1823,7 @@ A violation can say where its jar comes from, as the Kotlin floor's already can.
      @get:OutputFile
      abstract val report: RegularFileProperty
 
-@@ -63,18 +87,53 @@
+@@ -63,18 +88,53 @@
          val checked = files.files.sortedBy { it.path }
 
          val findings = checked.flatMap { LoggingBackendScan.scan(it, moduleOf[it.name], barred).orUnreadable(path, it) }

@@ -48,7 +48,8 @@ internal fun Project.registerTestFixturesClassPath() {
         }
 }
 
-// A class path of a consumer, still without dependencies: resolved as the module's own class path [like] is, to jars.
+// A consumer's class path, without dependencies yet: resolved as the module's own class path of the name `like` is, to
+// jars.
 private fun Project.registerClassPath(
     name: String,
     through: String,

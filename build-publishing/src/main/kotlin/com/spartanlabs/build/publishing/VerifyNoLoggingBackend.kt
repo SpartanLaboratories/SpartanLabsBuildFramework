@@ -62,8 +62,9 @@ internal abstract class VerifyNoLoggingBackend : DefaultTask() {
     abstract val testFixturesFiles: ListProperty<File>
 
     /**
-     * The module each file of [testFixturesFiles] comes from, as `group:module:version`, in the same order. A file with
-     * an empty text, such as another module of the build, is checked by its content alone.
+     * The module each file of [testFixturesFiles] comes from, as `group:module:version`, in the same order. A file
+     * whose text is empty, since it has no coordinates, such as one of another module of the build, is checked by its
+     * content alone.
      */
     @get:Input
     abstract val testFixturesCoordinates: ListProperty<String>
