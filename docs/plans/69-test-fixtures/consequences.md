@@ -54,8 +54,9 @@ This change publishes nothing. What it adds reaches a build with the framework's
   `build-logic` builds the modules that are published, and `test-harness` and `acceptance-tests` have the JVM library
   plugin of the release the settings name, `1.0.0`. Here the tests alone run the setting and the check.
 - **What changes for a command:** `./gradlew :build-publishing:integrationTest` runs two classes more, and
-  `./gradlew :acceptance-tests:e2eTest` one class and three blocks of the README more, so both take longer.
-  `./gradlew :acceptance-tests:nonfunctionalTest` has a module with published fixtures in its builds.
+  `./gradlew :acceptance-tests:e2eTest` one class and three blocks of the README more.
+  `./gradlew :acceptance-tests:nonfunctionalTest` has a module with published fixtures in its builds. Their times are in
+  the [record](final-implementation.md#verification).
 - **What runs on GitHub before the merge:** CI; the release workflow, since `gradle.properties` changes
   (`.github/workflows/release.yml:24-27`), which rehearses the release and publishes nothing; and `post-footer.yml`,
   which builds nothing.
@@ -72,7 +73,7 @@ section 2.5). Each takes it in work of its own, once a release holds it.
 | Module | Taken with | What goes, and what it meets |
 |---|---|---|
 | KotlinBottools' `bottools-core`, the one of its six modules with test fixtures | [KotlinBottools#17][kb17], which publishes fixtures through the setting | From its convention go the skip of the three variants, the publication it makes itself so that the third exists, and the check `verifyNoPublishedTestFixtures` (`build-logic/src/main/kotlin/bottools.published-library.gradle.kts:28-59`), with the check's two sources and the tests of the skip and of the check. [KotlinBottools#76][kb76], the wording of that check's failure, ends with it. The setting takes the source set as a whole, so the contract suite that stands in it today goes along. Its public declarations name no visibility, which published fixtures have to, and each needs KDoc. Their pages then also stand in the two references that aggregate the modules': the umbrella's javadoc jar (`bottools/build.gradle.kts:16`) and the site (`build.gradle.kts:23`) |
-| WebTools' `webtools-http` | [WebTools#129][wt129], once [#15][i15] is released | The region written by hand goes (`webtools-http/build.gradle.kts:72-172`). Its fixtures are in the reference, in explicit API mode and under the Java floor's check already. The publishing plugin refuses a multiplatform module until [#15][i15] |
+| WebTools' `webtools-http` | [WebTools#129][wt129], once [#15][i15] is released | The region written by hand goes (`webtools-http/build.gradle.kts:72-172`). Its fixtures are in the reference, in explicit API mode and under the Java floor's check already. Their capability is the one the setting gives to a module of those coordinates, so a consumer's script can stay as it is. The rule on logging backends is new to them, and so is a Kotlin floor where the module sets one. The publishing plugin refuses a multiplatform module until [#15][i15] |
 | This repository's modules | None | None has test fixtures |
 
 - **Nothing has to change in either until then.** The names of the setting and of the check differ from KotlinBottools',
@@ -82,8 +83,12 @@ section 2.5). Each takes it in work of its own, once a release holds it.
   KotlinBottools' convention serves six modules, and one has fixtures. A module that publishes them says so in its own
   script, whose value replaces the convention's.
 - **A consumer asks for fixtures by the coordinates of the module that has them.** An umbrella such as KotlinBottools'
-  `bottools`, which re-exports its modules, has none of its own. Both modules of the table are published under the group
-  and the name of their project, so neither gains a second capability or meets what Gradle refuses with one (section 8).
+  `bottools`, which re-exports its modules, has none of its own.
+- **Neither library meets the limits of section 8 on coordinates, on a project's name or on what is read too early.**
+  Every published module of both has the group and the name of its project, so none gains a second capability or meets
+  what Gradle refuses with one, and no project is called `…-test-fixtures`. No script of either reads the explicit API
+  mode of a compile task or the artifacts of a publication. WebTools holds its fixtures to that mode with a compiler
+  argument (`webtools-http/build.gradle.kts:99-103`), which goes with the region.
 - **A build that includes the library's own build gets the fixtures from there,** kept-out ones too
   ([`plan.md`](plan.md#22-the-facts-this-work-rests-on) section 2.2). MagicBot is to include KotlinBottools' build in
   that way, but its build has to work from a repository too, where only published fixtures exist
@@ -106,16 +111,21 @@ section 12. What this change means for them besides:
   `java`, the source set `testFixtures`, the task `compileTestFixturesKotlin` and the configurations of
   `java-test-fixtures`. In `webtools-http` the source set is `jvmTestFixtures`, the task
   `compileTestFixturesKotlinJvm`, and the variants are declared by hand and added to the Kotlin plugin's own
-  publication. Its design says how a multiplatform module gets them, under the same setting and the same check.
-- **[#21][i21], `shared-values`.** The setting is one more value that modules could share, with the limit of section 3:
-  `PUBLISHED` holds only for a module that has fixtures.
+  publication. Its design says how a multiplatform module gets them, under the same setting and the same check. Both
+  apply to a module whose kind publishes a jar (`ModuleKind.publishesJar`), which the kind that issue adds has to say.
+- **[#21][i21], `shared-values`.** The setting is one more value that modules could share, with two limits. `PUBLISHED`
+  holds only for a module that has fixtures (section 3). And a shared value has to reach a module before the setting is
+  final there, so while its `afterEvaluate` actions still run ([`plan.md`](plan.md#51-the-setting) section 5.1).
 - **[#17][i17] with [#18][i18], `library-root`.** The umbrella checks read `src/main/kotlin` of the modules an umbrella
   folds in, so they do not ask for the modules' fixtures ([`plan.md`](plan.md#4-non-goals) section 4). A root reference
   that aggregates the modules' has the pages of published fixtures without a step of its own.
 - **[#67][i67], `application-conventions`.** The setting stands on the publishing plugin, and an application publishes
   nothing.
-- **[#70][i70], `gradle-version`.** A Gradle that renames a variant, a configuration or the capability's suffix fails
-  the tests of `build-publishing` when the wrapper moves ([`plan.md`](plan.md#3-assumptions) section 3).
+- **[#70][i70], `gradle-version`.** The tests of `build-publishing` fail when the wrapper moves to a Gradle that renames
+  a variant, a configuration or the capability's suffix ([`plan.md`](plan.md#3-assumptions) section 3), or that words
+  one of three refusals anew: of a value set once the setting is final, of a change to the publication once something
+  has read its artifacts, and of a capability added after that ([`plan.md`](plan.md#92-build-publishing-in-memory)
+  section 9.2).
 - **[#79][i79], `self-publication`,** does not wait for this change.
 
 ## 5. Neighbouring issues
@@ -192,11 +202,15 @@ What the change leaves open. What it leaves out on purpose is in the plan's non-
 - **Under `PUBLISHED` an explicit API mode that a script chose for the fixtures can give way to the module's own:** one
   chosen before the publishing plugin came, and some that are chosen after it. It does not come back where a later value
   takes `PUBLISHED` back ([`plan.md`](plan.md#53-published-on-purpose) section 5.3).
-- **A script that reads the explicit API mode of the fixtures' compile task and says `PUBLISHED` after that fails,**
-  since the reading makes the mode final. It works with `PUBLISHED` said first (the same section).
-- **A module whose project is called `…-test-fixtures` and that is published under another name can fail the check**
-  while it keeps its fixtures out: its main variant is taken for test fixtures where its script declares the project's
-  name as a capability itself ([`plan.md`](plan.md#55-the-check) section 5.5).
+- **A module that publishes its fixtures on purpose fails where something reads the explicit API mode of their compile
+  task before the plugin has set it,** since the reading makes the mode final. A script does so that says `PUBLISHED`
+  only after such a reading. So does an action that was registered before the publishing plugin came, such as one of a
+  convention plugin, wherever the script says `PUBLISHED`. The way round is to apply the plugin and to say `PUBLISHED`
+  before anything reads the mode (the same section).
+- **The check can take a module's main variant for test fixtures** where its project is called `…-test-fixtures`, it is
+  published under another name, and its script declares the project's name as a capability itself. The check then fails
+  while the module keeps its fixtures out, and passes at `PUBLISHED` without any ([`plan.md`](plan.md#55-the-check)
+  section 5.5).
 - **Two modules whose projects share a group and a name cannot both be used for their fixtures by one consumer,** where
   they are published under other coordinates. Gradle refuses the two on one class path
   ([`plan.md`](plan.md#54-the-coordinates-a-consumer-asks-for) section 5.4).
@@ -214,16 +228,16 @@ What the change leaves open. What it leaves out on purpose is in the plan's non-
 
 ## 9. The plan's assumptions
 
-The assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and what is known of each before the landing.
+The assumptions of [`plan.md`](plan.md#3-assumptions) section 3, and what the build shows of each. None has failed.
 
 | Assumption | Outcome |
 |---|---|
-| 1: the code of the plan's section 6 compiles in the module and passes detekt | Holds: the module compiles and passes detekt with all of it since `2df79a0` |
-| 2: no other work moves the version before this one lands | Open until the landing. `main` was at `52c27b7`, the commit of `1.1.0`, after that release |
-| 3: Gradle keeps the names of the two variants, the capability's suffix and the configurations | Holds on 9.7.1. Open again with each Gradle the framework is tested on, first with [#70][i70] |
-| 4: the Maven publish plugin keeps the name `testFixturesSourcesElements` | Holds in 0.37.0. Open again when it moves |
-| 5: what a multiplatform module needs can be added without changing the names | Open until the design of [#15][i15] |
-| 6: one hand-built variant shows what publishing on purpose needs | Open until a consumer has built against fixtures published with the setting (section 7) |
+| 1: the code of the plan's section 6 compiles in the module and passes detekt | Holds ([the runs](final-implementation.md#verification)) |
+| 2: no other work moves the version before this one lands | Holds: `main` has had no commit after `52c27b7`, from which `1.1.0` was released, while this work was done |
+| 3: Gradle keeps the names of the two variants, the capability's suffix and the configurations | Holds on 9.7.1. A newer Gradle is a known gap (section 8), which [#70][i70] meets (section 4) |
+| 4: the Maven publish plugin keeps the name `testFixturesSourcesElements` | Holds in 0.37.0, the version the framework carries. The tests of `build-publishing` show it again when that version moves |
+| 5: what a multiplatform module needs can be added without changing the names | Not shown here: no multiplatform module was tried (section 8). The design of [#15][i15] settles it (section 4) |
+| 6: one hand-built variant shows what publishing on purpose needs | Not shown yet, which is why `PUBLISHED` is Experimental. A consumer that has built against fixtures published with the setting settles it (section 7) |
 
 [i15]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/15
 [i17]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/17

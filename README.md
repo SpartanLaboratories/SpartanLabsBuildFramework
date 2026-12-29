@@ -555,7 +555,9 @@ both, in a version catalog the POM alone; a build that compiles or runs the test
 
   A mode set there wins, unless something has made that compile task before the script says `PUBLISHED`, such as a
   `tasks.withType<KotlinCompile> { … }` above it or in a convention plugin. The script then says `PUBLISHED` in its
-  body and sets the mode in an `afterEvaluate`.
+  body and sets the mode in an `afterEvaluate`. Nothing may read the mode of that task before the plugin has set it,
+  neither the script above its `PUBLISHED` nor an action registered before the publishing plugin came: the reading
+  makes the mode final, and the build fails.
 
   Where a module's coordinates differ from the group and the name of its project, its fixtures carry both: the
   coordinates for a consumer, and the project's for the other modules of the build. Gradle then refuses a consumer that
@@ -588,7 +590,9 @@ both, in a version catalog the POM alone; a build that compiles or runs the test
     the published file asks for a `-SNAPSHOT` version at a release version.
   - `verifyTestFixturesPublication`: the publication does with the module's test fixtures what
     `testFixtures.publication` says. With `KEPT_OUT` the module metadata has no variant of test fixtures, whoever added
-    it, and with `PUBLISHED` it has at least one that a consumer's tests can use.
+    it, and with `PUBLISHED` it has at least one that a consumer's tests can use. The check knows such a variant by its
+    name, which starts with `testFixtures`, or by a capability whose name ends in `-test-fixtures` and is not the one
+    the module is published under.
   - `verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar`, for a module that folds others into one artifact: its
     sources jar holds every Kotlin file of the modules of `umbrellaJars.modules`, and its javadoc jar the pages of
     each. A name in `umbrellaJars.modules` that is no folder under the settings directory fails both. The module's own
