@@ -553,8 +553,20 @@ both, in a version catalog the POM alone; a build that compiles or runs the test
   tasks.named<KotlinCompile>("compileTestFixturesKotlin") { explicitApiMode = ExplicitApiMode.Disabled }
   ```
 
+  A mode set there wins, unless something has made that compile task before the script says `PUBLISHED`, such as a
+  `tasks.withType<KotlinCompile> { … }` above it or in a convention plugin. The script then says `PUBLISHED` in its
+  body and sets the mode in an `afterEvaluate`.
+
+  Where a module's coordinates differ from the group and the name of its project, its fixtures carry both: the
+  coordinates for a consumer, and the project's for the other modules of the build. Gradle then refuses a consumer that
+  uses the fixtures of two modules whose projects share a group and a name, such as `:x:core` and `:y:core`. It also
+  refuses to add the coordinates where something resolves a class path that holds the fixtures, such as
+  `testRuntimeClasspath`, or reads the artifacts of the module's publication, while the module is still being
+  configured. A project with the group and the name of its artifact meets neither; `settings.gradle.kts` sets the name.
+
   Unset, Gradle publishes the fixtures as it always does, and the framework adds nothing to them. The setting is final
-  once the plugin has read it, after the script and its `afterEvaluate` actions have run.
+  once the script and its `afterEvaluate` actions have run, or once one of those actions has read what the module
+  publishes.
 - **The published-output checks** look at what the module publishes. Each fails with a message that names what it
   found, and writes a line under `build/reports/` when it passes. A check whose inputs have not changed does not run
   again, and its result can come from Gradle's build cache:
@@ -593,8 +605,8 @@ both, in a version catalog the POM alone; a build that compiles or runs the test
 
   Where a module publishes its test fixtures on purpose, the Java-floor and Kotlin-floor checks read them and their
   libraries too, and the logging-backend check reads their runtime classpath. A finding says when it is on a class path
-  of the test fixtures. `checks.loggingBackend.enabled` and `additionalBarredModules` hold for the module and its
-  fixtures alike.
+  of the test fixtures. A file of no module there, such as Gradle's own API, is passed over, since no consumer gets it.
+  `checks.loggingBackend.enabled` and `additionalBarredModules` hold for the module and its fixtures alike.
 
   A Gradle plugin module has the same checks as a library, on the module metadata of `pluginMaven`. In a version catalog
   `check` runs the release-metadata check alone.
