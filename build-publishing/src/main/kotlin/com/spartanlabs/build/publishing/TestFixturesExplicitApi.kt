@@ -18,7 +18,8 @@ private const val COMPILE_TEST_FIXTURES = "compileTestFixturesKotlin"
  *
  * The mode is set as Gradle makes the compile task, and one that is set on the task after that wins. A task that is
  * made before the setting publishes the fixtures gets the mode once the module's script has run, or after every
- * `afterEvaluate` action where one of those sets the value.
+ * `afterEvaluate` action where one of those sets the value. Where something has read the mode of such an early task
+ * before the setting publishes the fixtures, the mode is final and Gradle fails the build.
  *
  * @param published whether the module publishes its test fixtures on purpose.
  * @throws org.gradle.api.UnknownTaskException when the module has no test fixtures.

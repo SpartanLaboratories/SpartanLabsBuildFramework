@@ -52,8 +52,9 @@ import org.junit.jupiter.api.Test as JUnitTest
  * own. The setting is final once the module's artifacts are read or its `afterEvaluate` actions have run. Published on
  * purpose, the fixtures are in the API reference, compile in the explicit API mode of the module's own code, each
  * unless the script says otherwise, and carry the capability of the coordinates the module is published under where
- * those are not the project's. Any other module goes on as it does without the setting: a mode its script chose for the
- * fixtures stands, and so does an early reading of its artifacts.
+ * those are not the project's; Gradle refuses that capability where the artifacts are read before. Any other module
+ * goes on as it does without the setting: a mode its script chose for the fixtures stands, and so does an early reading
+ * of its artifacts.
  */
 @OptIn(ExperimentalSpartanBuildApi::class)
 class TestFixturesPublicationComponentTest {
@@ -125,6 +126,10 @@ class TestFixturesPublicationComponentTest {
             }
             project.pluginManager.apply(PluginIds.PUBLISHING)
         }
+
+    /** Evaluates the module, which fails for one cause, and gives that cause's message. */
+    private fun Project.refusal(): String =
+        assertFailsWith<ProjectConfigurationException> { evaluated() }.causes.single().message.orEmpty()
 
     /** Checks a module of each kind whose script applies the fixtures late, set up by [configure]. */
     private fun forEachAppliedLate(configure: Project.() -> Unit, assertion: (Project, Set<String>, String) -> Unit) {
@@ -221,7 +226,7 @@ class TestFixturesPublicationComponentTest {
         project.afterEvaluate { it.readTheArtifacts() }
         project.afterEvaluate { it.keepOut() }
 
-        assertFailsWith<ProjectConfigurationException> { project.evaluated() }
+        assertEquals(FINAL_VALUE, project.refusal())
     }
 
     @JUnitTest
@@ -232,7 +237,15 @@ class TestFixturesPublicationComponentTest {
 
         assertEquals(everyVariant, unset.publishedFixtures())
         assertEquals(everyVariant, published.publishedFixtures())
-        assertFailsWith<ProjectConfigurationException> { keptOut.evaluated() }
+        assertTrue(METADATA_REFUSAL in keptOut.refusal())
+    }
+
+    @JUnitTest
+    fun `a module whose artifacts are read before the plugin's turn is told where a later action keeps them out`() {
+        val project = readBeforeThePlugin()
+        project.afterEvaluate { it.keepOut() }
+
+        assertTrue(METADATA_REFUSAL in project.refusal())
     }
 
     @JUnitTest
@@ -243,11 +256,7 @@ class TestFixturesPublicationComponentTest {
 
                 val failure = assertFailsWith<IllegalStateException>("$plugins") { project.keepOut() }
 
-                assertEquals(
-                    "The value for extension 'testFixtures' property 'publication' is final and cannot be changed " +
-                        "any further.",
-                    failure.message,
-                )
+                assertEquals(FINAL_VALUE, failure.message)
             }
         }
     }
@@ -350,6 +359,28 @@ class TestFixturesPublicationComponentTest {
     }
 
     @JUnitTest
+    fun `a mode chosen before the plugin was applied is replaced by the module's where fixtures are published`() {
+        val project = module(libraryPlugins - PluginIds.PUBLISHING)
+        project.explicitApi(ExplicitApiMode.Strict)
+        project.fixturesMode(ExplicitApiMode.Disabled)
+        project.pluginManager.apply(PluginIds.PUBLISHING)
+        project.publish()
+
+        assertEquals(ExplicitApiMode.Strict, project.evaluated().fixturesCompilation.explicitApiMode.get())
+    }
+
+    @JUnitTest
+    fun `published fixtures that an afterEvaluate keeps out after all compile in no explicit API mode`() {
+        val project = module(libraryPlugins)
+        project.explicitApi(ExplicitApiMode.Strict)
+        project.publish()
+        project.makeTheCompilation()
+        project.afterEvaluate { it.keepOut() }
+
+        assertEquals(ExplicitApiMode.Disabled, project.evaluated().fixturesCompilation.explicitApiMode.get())
+    }
+
+    @JUnitTest
     fun `a mode the script sets on the compile task of published fixtures wins`() {
         listOf<Project.() -> Unit>(
             {
@@ -408,6 +439,32 @@ class TestFixturesPublicationComponentTest {
     }
 
     @JUnitTest
+    fun `coordinates that differ from the project's in the group alone are other coordinates`() {
+        publishedOfEachKind().forEach { (project, variants) ->
+            project.coordinates("org.other", project.name)
+            project.evaluated()
+
+            variants.forEach { variant ->
+                val capabilities = project.capabilities(variant)
+                assertTrue("org.other:${project.name}-test-fixtures:1.0.3" in capabilities, "$variant: $capabilities")
+            }
+        }
+    }
+
+    @JUnitTest
+    fun `other coordinates are refused where an afterEvaluate reads the artifacts of the publication`() {
+        val project = module(libraryPlugins)
+        project.publish()
+        project.coordinates("org.other", "own")
+        project.afterEvaluate { it.readTheArtifacts() }
+
+        val refusal = project.refusal()
+
+        assertTrue("Cannot declare capability 'org.other:own-test-fixtures:1.0.3'" in refusal, refusal)
+        assertTrue("was published as a variant" in refusal, refusal)
+    }
+
+    @JUnitTest
     fun `coordinates the script states in an afterEvaluate count too`() {
         publishedOfEachKind().forEach { (project, variants) ->
             project.afterEvaluate { it.coordinates("com.example", "late") }
@@ -456,4 +513,13 @@ class TestFixturesPublicationComponentTest {
         }
     }
     //endregion
+
+    private companion object {
+        /** Gradle's refusal of a value set once the setting is final. */
+        const val FINAL_VALUE =
+            "The value for extension 'testFixtures' property 'publication' is final and cannot be changed any further."
+
+        /** What Gradle's refusal to change what a module publishes says, once its artifacts have been read. */
+        const val METADATA_REFUSAL = "can't be modified after an eagerly populated publication"
+    }
 }

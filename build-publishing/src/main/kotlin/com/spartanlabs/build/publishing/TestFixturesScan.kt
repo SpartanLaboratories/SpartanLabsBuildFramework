@@ -34,8 +34,9 @@ internal data class FixturesScan(val variants: Int, val fixtures: List<FixturesV
  *
  * A variant is one of test fixtures when it carries a capability whose name ends in `-test-fixtures`, by which a
  * consumer asks for a module's fixtures, or when its own name starts with `testFixtures`, as Gradle names them. A
- * capability that names the published module itself does not count: the module may be called `http-test-fixtures`.
- * Variants of every category are read, since the sources of the fixtures are published too.
+ * capability that names the published module itself does not count: the module may be called `http-test-fixtures`. The
+ * module is known by its published coordinates, so a capability of the project's own name still counts where the two
+ * differ. Variants of every category are read, since the sources of the fixtures are published too.
  */
 internal object TestFixturesScan {
     //region constants
