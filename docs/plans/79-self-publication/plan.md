@@ -1694,7 +1694,7 @@ One at a time, and undone.
 | A set's task without its package filter (`TestSetsExtension.kt:87`) | `M`, `componentTest runs its own package alone` | Both `TestSets…` component classes |
 | The declared sets not selected on `jvmTest` (`TestSetsExtension.kt:98`) | `M`, `test runs the declared component set alone, through jvmTest` | Both |
 | `test` without its dependency on `jvmTest` (`:55`) | The same method of `M` | `TestSetsMultiplatformConventionComponentTest` |
-| `kotlin-test-junit5` not added (`:42`) | `M` as a whole: the sample's test classes do not compile | Both |
+| `kotlin-test-junit5` not added (`:42`) | `M` and `ConfigurationCacheNonFunctionalTest`, each as a whole: the sample's test classes do not compile | Both |
 | The condition on `jvmTest` reading a value of the script, such as `testSources` (`:35`) | `M` and `ConfigurationCacheNonFunctionalTest` as a whole: a build that runs `test` cannot store the configuration cache | None |
 | The JUnit platform, Jupiter or the launcher not added (`:40`, `:41`, `:43`) | None | Both |
 
