@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-  "generated": "2026-12-29T22:27:03Z",
-  "asOf": "2026-12-29",
+  "generated": "2026-12-30T20:40:36Z",
+  "asOf": "2026-12-30",
   "tree": {
     "ref": "main",
-    "sha": "0debb56"
+    "sha": "7825597"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -9203,6 +9203,13 @@ window.dashboardLive&&window.dashboardLive("board",
   ],
   "unscheduled": [
     {
+      "issue": 110,
+      "title": "`apiDocs { }`: a setting for the visibilities the API reference documents",
+      "labels": [],
+      "created": "2026-12-30",
+      "system": "publishing-plugin"
+    },
+    {
       "issue": 108,
       "title": "Conventions for a Compose Multiplatform module",
       "labels": [],
@@ -9721,6 +9728,11 @@ window.dashboardLive&&window.dashboardLive("board",
       "issue": 108,
       "state": "OPEN",
       "created": "2026-12-29"
+    },
+    {
+      "issue": 110,
+      "state": "OPEN",
+      "created": "2026-12-30"
     }
   ]
 }
